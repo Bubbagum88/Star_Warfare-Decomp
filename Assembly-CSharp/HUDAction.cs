@@ -1,0 +1,12 @@
+public enum HUDAction
+{
+	KILL,
+	SECURE_FLAG,
+	CATCH_FLAG,
+	DROP_FLAG,
+	KILL_VIP,
+	VIP_KILL,
+	SECURE_VIP,
+	BECOME_VIP,
+	HIT_GIFT
+}
