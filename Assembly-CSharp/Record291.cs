@@ -15,6 +15,8 @@ public class Record291 : IRecordset
 
 	public static string EEEversion = "294";
 
+	public static string EEEEversion = "296";
+
 	public Record291(UserState user)
 	{
 		this.user = user;

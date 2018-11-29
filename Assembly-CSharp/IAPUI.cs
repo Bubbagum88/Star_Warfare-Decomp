@@ -94,7 +94,7 @@ public class IAPUI : UIPanelX, UIHandler
 		NetworkManager networkManagerIAP = GameApp.GetInstance().GetNetworkManagerIAP();
 		if (GameApp.GetInstance().IsConnectedToInternet() && networkManagerIAP == null && AndroidConstant.version == AndroidConstant.Version.GooglePlay)
 		{
-			networkManagerIAP = GameApp.GetInstance().CreateNetworkIAP("174.36.196.91", 8095);
+			networkManagerIAP = GameApp.GetInstance().CreateNetworkIAP("sw1.freyrgames.com", 8095);
 			GetMithrilPriceRequest request = new GetMithrilPriceRequest();
 			networkManagerIAP.SendRequest(request);
 			Debug.Log("create networkIAP..");

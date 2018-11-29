@@ -219,7 +219,7 @@ public class MainMenuUI : UIHandler, IUIHandle
 		InitFreeGotMithril();
 		versionTxt = new FrUIText();
 		versionTxt.Rect = new Rect(10f, UIConstant.ScreenLocalHeight - 20f, 100f, 20f);
-		versionTxt.Set("font3", "VER 2.94", UIConstant.fontColor_white, 100f);
+		versionTxt.Set("font3", "VER 2.97", UIConstant.fontColor_white, 100f);
 		stateMgr.m_UIManager.Add(versionTxt);
 		stateMgr.m_UIManager.Add(titleAnima);
 		stateMgr.m_UIPopupManager.Add(navigationMenu);

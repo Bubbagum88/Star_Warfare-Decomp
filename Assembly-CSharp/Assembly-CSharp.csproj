@@ -13,16 +13,16 @@
   <ItemGroup />
   <ItemGroup>
     <Reference Include="UnityEngine">
-      <HintPath>../../../../inputs/v2.94/Managed/UnityEngine.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Core">
-      <HintPath>../../../../inputs/v2.94/Managed/System.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xml">
-      <HintPath>../../../../inputs/v2.94/Managed/System.Xml.dll</HintPath>
+      <HintPath>../../../../inputs/v2.97/Managed/UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>../../../../inputs/v2.94/Managed/Assembly-CSharp-firstpass.dll</HintPath>
+      <HintPath>../../../../inputs/v2.97/Managed/Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>../../../../inputs/v2.97/Managed/System.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>../../../../inputs/v2.97/Managed/System.Xml.dll</HintPath>
     </Reference>
   </ItemGroup>
 </Project>

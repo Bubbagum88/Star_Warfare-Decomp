@@ -85,7 +85,7 @@ public class TimeScript : MonoBehaviour
 			switch (num)
 			{
 			case 0u:
-				_003Curl_003E__0 = "http://174.36.196.91:9001/PromotionServer/NotificationServlet";
+				_003Curl_003E__0 = "http://sw1.freyrgames.com:9001/PromotionServer/NotificationServlet";
 				_003Cwww_003E__1 = new WWW(_003Curl_003E__0, _003C_003Ef__this.GetVersion());
 				_003CstartTime_003E__2 = DateTime.Now;
 				_003Ctimeout_003E__3 = false;
@@ -176,7 +176,6 @@ public class TimeScript : MonoBehaviour
 		{
 			if (_003Cwww_003E__1 != null)
 			{
-				_003Cwww_003E__1.Dispose();
 				_003Cwww_003E__1 = null;
 			}
 		}
@@ -244,7 +243,7 @@ public class TimeScript : MonoBehaviour
 			switch (num)
 			{
 			case 0u:
-				_003Curl_003E__0 = "http://174.36.196.91:9001/PromotionServer/SalesServlet";
+				_003Curl_003E__0 = "http://sw1.freyrgames.com:9001/PromotionServer/SalesServlet";
 				_003Cwww_003E__1 = new WWW(_003Curl_003E__0, _003C_003Ef__this.GetVersion());
 				_003CstartTime_003E__2 = DateTime.Now;
 				_003Ctimeout_003E__3 = false;
@@ -319,7 +318,6 @@ public class TimeScript : MonoBehaviour
 		{
 			if (_003Cwww_003E__1 != null)
 			{
-				_003Cwww_003E__1.Dispose();
 				_003Cwww_003E__1 = null;
 			}
 		}
@@ -482,7 +480,7 @@ public class TimeScript : MonoBehaviour
 
 	private IEnumerator GetLocalNotification()
 	{
-		string url = "http://174.36.196.91:9001/PromotionServer/NotificationServlet";
+		string url = "http://sw1.freyrgames.com:9001/PromotionServer/NotificationServlet";
 		WWW www = new WWW(url, GetVersion());
 		DateTime startTime = DateTime.Now;
 		bool timeout = false;
@@ -552,7 +550,7 @@ public class TimeScript : MonoBehaviour
 
 	private IEnumerator GetSalesOff()
 	{
-		string url = "http://174.36.196.91:9001/PromotionServer/SalesServlet";
+		string url = "http://sw1.freyrgames.com:9001/PromotionServer/SalesServlet";
 		WWW www = new WWW(url, GetVersion());
 		DateTime startTime = DateTime.Now;
 		bool timeout = false;

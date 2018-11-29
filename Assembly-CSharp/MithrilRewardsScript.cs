@@ -97,10 +97,10 @@ public class MithrilRewardsScript : MonoBehaviour
 		switch (AndroidConstant.version)
 		{
 		case AndroidConstant.Version.GooglePlay:
-			iapWWW = new WWW("http://174.36.196.91:7671/IapStatServer/VerifyAgPay?receipt=" + base64UrlEncodedText + "&appcode=ag001&udid=" + GameApp.GetInstance().UUID);
+			iapWWW = new WWW("http://sw1.freyrgames.com:7671/IapStatServer/VerifyAgPay?receipt=" + base64UrlEncodedText + "&appcode=ag001&udid=" + GameApp.GetInstance().UUID);
 			break;
 		case AndroidConstant.Version.Kindle:
-			iapWWW = new WWW("http://174.36.196.91:7671/IapStatServer/VerifyAwsPay?receipt=" + base64UrlEncodedText + "&appcode=ag001&udid=" + GameApp.GetInstance().UUID);
+			iapWWW = new WWW("http://sw1.freyrgames.com:7671/IapStatServer/VerifyAwsPay?receipt=" + base64UrlEncodedText + "&appcode=ag001&udid=" + GameApp.GetInstance().UUID);
 			break;
 		}
 		while (!iapWWW.isDone)
