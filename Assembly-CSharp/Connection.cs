@@ -62,8 +62,16 @@ public class Connection
 		try
 		{
 			networkMgr.IsDisconnected = false;
-			ClientSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-			ServerInfo = new IPEndPoint(IPAddress.Parse(ip), port);
+			IPAddress[] hostAddresses = Dns.GetHostAddresses(ip);
+			if (hostAddresses[0].AddressFamily == AddressFamily.InterNetworkV6)
+			{
+				ClientSocket = new Socket(AddressFamily.InterNetworkV6, SocketType.Stream, ProtocolType.Tcp);
+			}
+			else
+			{
+				ClientSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+			}
+			ServerInfo = new IPEndPoint(hostAddresses[0], port);
 			ClientSocket.SetSocketOption(SocketOptionLevel.Tcp, SocketOptionName.Debug, optionValue: true);
 			Thread thread = new Thread(ConnThreadProc);
 			thread.Start();

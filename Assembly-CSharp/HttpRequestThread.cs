@@ -22,7 +22,7 @@ public class HttpRequestThread
 	{
 		try
 		{
-			string text = "http://174.36.196.91:8088/AdvertServer/GetAward";
+			string text = "http://sw1.freyrgames.com:8088/AdvertServer/GetAward";
 			string uUID = GameApp.GetInstance().UUID;
 			string text2 = CryptMD5String("ag001:ad001:" + uUID + ":B7D02ED9D99A54FBC30FE3CE7659E12EB7D195C6");
 			string text3 = "appcode=ag001&adcode=ad001&udid=" + uUID + "&fhash=" + text2;
@@ -63,7 +63,7 @@ public class HttpRequestThread
 		}
 		try
 		{
-			string text7 = "http://174.36.196.91:8088/AdvertServer/GetAward";
+			string text7 = "http://sw1.freyrgames.com:8088/AdvertServer/GetAward";
 			string uUID2 = GameApp.GetInstance().UUID;
 			string text8 = "ag001:ad002:" + uUID2 + ":42b89fc3b308a25ec6376d29f7d48fec";
 			string text9 = "appcode=ag001&adcode=ad002&udid=" + uUID2 + "&fhash=" + text8;
@@ -93,7 +93,7 @@ public class HttpRequestThread
 		}
 		try
 		{
-			string text12 = "http://174.36.196.91:8088/AdvertServer/GetAward";
+			string text12 = "http://sw1.freyrgames.com:8088/AdvertServer/GetAward";
 			string uUID3 = GameApp.GetInstance().UUID;
 			string text13 = "g001:ad020:" + uUID3 + ":B7D02ED9D99A54FBC30FE3CE7659E12EB7D195C6";
 			string text14 = "appcode=g001&adcode=ad020&udid=" + uUID3 + "&fhash=" + text13;

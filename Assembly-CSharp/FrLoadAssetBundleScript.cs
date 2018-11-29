@@ -59,7 +59,6 @@ public class FrLoadAssetBundleScript : MonoBehaviour
 						yield return www;
 						pd.m_assetBundle = www.assetBundle;
 						pd.m_isDone = true;
-						www?.Dispose();
 					}
 				}
 			}
@@ -82,7 +81,6 @@ public class FrLoadAssetBundleScript : MonoBehaviour
 					yield return www2;
 					pd2.m_prefab.m_assetBundle = www2.assetBundle;
 					pd2.m_prefab.m_isDone = true;
-					www2?.Dispose();
 				}
 			}
 			if (isLoadingOver)
@@ -119,7 +117,6 @@ public class FrLoadAssetBundleScript : MonoBehaviour
 		}
 		stringReader?.Close();
 		reader?.Close();
-		www?.Dispose();
 	}
 
 	private IEnumerator LoadConfig(string path, FrAssetBundleConfig abConfig)
@@ -144,7 +141,6 @@ public class FrLoadAssetBundleScript : MonoBehaviour
 		LoadPrefabDependencys(prefabNode, abConfig);
 		stringReader?.Close();
 		reader?.Close();
-		www?.Dispose();
 	}
 
 	private void LoadGlobalDependencys(XmlNode subNode, FrAssetBundleConfig abConfig)

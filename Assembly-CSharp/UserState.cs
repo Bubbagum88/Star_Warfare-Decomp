@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class UserState
 {
-	public string version = "294";
+	public string version = "296";
 
 	public string key = "Please quit the app immediately";
 
@@ -2015,7 +2015,7 @@ public class UserState
 		{
 			recordset = new Record290(this);
 		}
-		else if (version.Equals(Record291.version) || version.Equals(Record291.Eversion) || version.Equals(Record291.EEversion) || version.Equals(Record291.EEEversion))
+		else if (version.Equals(Record291.version) || version.Equals(Record291.Eversion) || version.Equals(Record291.EEversion) || version.Equals(Record291.EEEversion) || version.Equals(Record291.EEEEversion))
 		{
 			recordset = new Record291(this);
 		}
@@ -2091,7 +2091,7 @@ public class UserState
 		{
 			recordset = new Record290(this);
 		}
-		else if (text.Equals(Record291.version) || version.Equals(Record291.Eversion) || version.Equals(Record291.EEversion) || version.Equals(Record291.EEEversion))
+		else if (text.Equals(Record291.version) || version.Equals(Record291.Eversion) || version.Equals(Record291.EEversion) || version.Equals(Record291.EEEversion) || version.Equals(Record291.EEEEversion))
 		{
 			recordset = new Record291(this);
 		}

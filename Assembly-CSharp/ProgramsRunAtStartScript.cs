@@ -39,7 +39,7 @@ public class ProgramsRunAtStartScript : MonoBehaviour
 		{
 			yield break;
 		}
-		WWW getAppStatusWWW = new WWW("http://174.36.196.91:8088/AdvertServer/GetAppStatus?appcode=ag001&v=" + GameApp.GetInstance().GetUserState().version);
+		WWW getAppStatusWWW = new WWW("http://sw1.freyrgames.com:8088/AdvertServer/GetAppStatus?appcode=ag001&v=" + GameApp.GetInstance().GetUserState().version);
 		while (!getAppStatusWWW.isDone)
 		{
 			yield return new WaitForSeconds(0.5f);

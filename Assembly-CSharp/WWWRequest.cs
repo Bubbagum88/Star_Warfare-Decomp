@@ -136,7 +136,6 @@ public abstract class WWWRequest
 		{
 			if (_003Cwww_003E__0 != null)
 			{
-				_003Cwww_003E__0.Dispose();
 				_003Cwww_003E__0 = null;
 			}
 		}

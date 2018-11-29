@@ -160,7 +160,7 @@ public class AndroidPluginScript
 		{
 			return CurrentActivity.getInstance().JavaObject.Call<int>("GetVersionType", new object[0]);
 		}
-		return 1;
+		return 0;
 	}
 
 	public static bool IsPC()

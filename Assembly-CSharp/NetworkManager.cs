@@ -38,7 +38,7 @@ public class NetworkManager
 	public NetworkManager()
 	{
 		conn = new Connection(this);
-		strIP = "174.36.196.91";
+		strIP = "sw1.freyrgames.com";
 		port = 8095;
 	}
 
