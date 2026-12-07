@@ -1,0 +1,59 @@
+name: ghidra
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/ghidra/**", ".github/workflows/ghidra.yml"]
+  workflow_run:
+    workflows: [decompile]
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decompile
+  cancel-in-progress: false
+
+env:
+  GHIDRA_HOME: ${{ github.workspace }}/../ghidra
+
+jobs:
+  ghidra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Fetch Ghidra (latest release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dl="$RUNNER_TEMP/ghidra-dl"; mkdir -p "$dl"
+          gh release download -R NationalSecurityAgency/ghidra -p 'ghidra_*_PUBLIC_*.zip' -D "$dl"
+          unzip -q "$dl"/*.zip -d "$dl/x"
+          mv "$dl"/x/ghidra_* "$GHIDRA_HOME"
+          sed -i 's/^MAXMEM=.*/MAXMEM=12G/' "$GHIDRA_HOME/support/analyzeHeadless"
+          ls "$GHIDRA_HOME"
+
+      - name: Name and decompile every IL2CPP version
+        run: |
+          for m in inputs/v*/meta.json; do
+            [ "$(jq -r .backend "$m")" = il2cpp ] || continue
+            tools/ghidra/run.sh "$(basename "$(dirname "$m")")"
+          done
+
+      - name: Commit outputs to main
+        if: always()
+        run: |
+          git pull --rebase origin main
+          tools/commit_outputs.sh

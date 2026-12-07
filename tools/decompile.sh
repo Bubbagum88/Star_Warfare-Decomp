@@ -11,7 +11,7 @@ for d in "$root"/inputs/v*/; do
   backend=$(jq -r .backend "$d/meta.json")
   out="$root/versions/$v"
   echo "::group::$v ($backend)"
-  rm -rf "$out"; mkdir -p "$out"
+  rm -rf "$out/src" "$out/il2cpp" "$out/meta.json"; mkdir -p "$out"
   cp "$d/meta.json" "$out/"
 
   case "$backend" in
