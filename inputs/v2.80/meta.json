@@ -1,0 +1,3 @@
+{ "version": "2.80", "released": "2014-04-21", "platform": "iOS", "min_os": "4.3", "bundle_id": "com.ifreyr.starwarfare",
+  "backend": "mono", "source": "archive.org/legacyiosapparchive: Star Warfare-v2.80--iOS4.3-(Clutch-1.4.6).ipa",
+  "notes": "New Black Hole armor, new sniper jump-in, special weapon." }

@@ -1,0 +1,55 @@
+name: decompile
+
+on:
+  push:
+    branches: [main]
+    paths: ["inputs/**", "tools/**", ".github/workflows/decompile.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: decompile
+  cancel-in-progress: false
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  DOTNET_NOLOGO: "1"
+  # Il2CppDumper targets an older .NET; let it run on the installed .NET 10 runtime.
+  DOTNET_ROLL_FORWARD: Major
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install ilspycmd
+        run: |
+          dotnet tool install -g ilspycmd
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Fetch Il2CppDumper
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/get_il2cppdumper.sh
+
+      - name: Decompile every version in inputs/
+        run: tools/decompile.sh
+
+      - name: Commit outputs to main
+        run: tools/commit_outputs.sh
+
+      - name: Rebuild the history branch (one commit per version, release order)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: tools/build_history.sh
