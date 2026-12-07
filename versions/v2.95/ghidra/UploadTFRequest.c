@@ -1,0 +1,48 @@
+// UploadTFRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+
+// void UploadTFRequest___ctor (UploadTFRequest_o* __this, bool twitter, bool facebook, const MethodInfo* method);
+// RVA 0x1a78b0
+
+void UploadTFRequest::_ctor(int param_1,undefined1 param_2,undefined1 param_3)
+
+{
+  Request::_ctor(param_1,0);
+  *(undefined1 *)(param_1 + 8) = param_2;
+  *(undefined1 *)(param_1 + 9) = param_3;
+  return;
+}
+
+
+
+// System_Byte_array* UploadTFRequest__GetBytes (UploadTFRequest_o* __this, const MethodInfo* method);
+// RVA 0x1a78c8
+
+undefined4 UploadTFRequest::GetBytes(int param_1)
+
+{
+  undefined4 uVar1;
+  int iVar2;
+  
+  if (cRam0141dec0 == '\x01') {
+    uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
+  }
+  else {
+    uVar1 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+    cRam0141dec0 = '\x01';
+  }
+  iVar2 = func_0x00e919f4(uVar1);
+  BytesBuffer::_ctor(iVar2,4,0);
+  if (iVar2 == 0) {
+    func_0x00e899f0();
+  }
+  BytesBuffer::AddByte(iVar2,0x1a,0);
+  BytesBuffer::AddByte(iVar2,2,0);
+  BytesBuffer::AddBool(iVar2,*(undefined1 *)(param_1 + 8),0);
+  BytesBuffer::AddBool(iVar2,*(undefined1 *)(param_1 + 9),0);
+  return *(undefined4 *)(iVar2 + 8);
+}
+
+
+

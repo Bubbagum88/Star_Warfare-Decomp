@@ -1,0 +1,1092 @@
+// OperatingInfo - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+
+// void OperatingInfo___ctor (OperatingInfo_o* __this, const MethodInfo* method);
+// RVA 0x1a5efc
+
+int OperatingInfo::_ctor(int param_1)
+
+{
+  int iVar1;
+  
+  if (cRam0141de50 == '\x01') {
+    iVar1 = *(int *)PTR_DAT_0127c380;
+  }
+  else {
+    iVar1 = func_0x00e8e7f8(1);
+    cRam0141de50 = '\x01';
+    *(int *)PTR_DAT_0127c380 = iVar1;
+  }
+  if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
+    func_0x00e97f1c();
+    iVar1 = *(int *)PTR_DAT_0127c380;
+  }
+  *(undefined4 *)(param_1 + 0x10) = **(undefined4 **)(iVar1 + 0x50);
+  return param_1;
+}
+
+
+
+// void OperatingInfo__WriteToBuffer (OperatingInfo_o* __this, BytesBuffer_o* buffer, const MethodInfo* method);
+// RVA 0x1a5f6c
+
+code * OperatingInfo::WriteToBuffer(int param_1,int param_2)
+
+{
+  undefined *puVar1;
+  code *pcVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined1 extraout_r1;
+  undefined4 extraout_r1_00;
+  undefined4 extraout_r2;
+  undefined4 *puVar5;
+  undefined *puVar6;
+  int iVar7;
+  int iVar8;
+  uint uVar9;
+  int iVar10;
+  undefined4 uVar11;
+  undefined *puVar12;
+  undefined *unaff_r8;
+  int iVar13;
+  undefined8 uVar14;
+  undefined4 uStack_b0;
+  undefined4 *puStack_ac;
+  int iStack_a8;
+  int iStack_a4;
+  int iStack_a0;
+  int iStack_9c;
+  code *pcStack_98;
+  int ***pppiStack_94;
+  undefined4 uStack_90;
+  undefined4 uStack_8c;
+  undefined4 *puStack_88;
+  int iStack_84;
+  int iStack_80;
+  undefined *puStack_7c;
+  int iStack_78;
+  code *pcStack_74;
+  int **ppiStack_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 *puStack_64;
+  undefined *puStack_60;
+  int iStack_5c;
+  int *piStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 *puStack_3c;
+  int iStack_24;
+  int iStack_20;
+  int iStack_1c;
+  undefined4 uStack_18;
+  
+  if (cRam0141de54 == '\x01') {
+    iVar3 = *(int *)PTR_DAT_0127cb14;
+  }
+  else {
+    iVar3 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar3;
+    cRam0141de54 = '\x01';
+  }
+  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  iVar3 = GameApp::GetInstance(0,0);
+  if (iVar3 == 0) {
+LAB_001a9ff6:
+    iVar3 = func_0x00e899f0();
+    uStack_18 = (undefined4 *)0x1a9ffb;
+    iStack_24 = param_2;
+    iStack_20 = param_1;
+    iStack_1c = (int)register0x00000054 + -8;
+    pcVar2 = (code *)Request::_ctor(iVar3,0);
+    *(undefined1 *)(iVar3 + 8) = extraout_r1;
+    return pcVar2;
+  }
+  uVar4 = GameApp::get_UUID(iVar3,0);
+  *(undefined4 *)(param_1 + 0x10) = uVar4;
+  if (param_2 == 0) goto LAB_001a9ff6;
+  BytesBuffer::AddInt(param_2,*(undefined4 *)(param_1 + 8),0);
+  BytesBuffer::AddInt(param_2,*(undefined4 *)(param_1 + 0xc),0);
+  uVar4 = *(undefined4 *)(param_1 + 0x10);
+  if (cRam0141db28 == '\x01') {
+    iVar3 = *(int *)PTR_DAT_0127c6c8;
+  }
+  else {
+    iVar3 = func_0x00e8e7f8(0x6c,uVar4,0);
+    *(int *)PTR_DAT_0127c6c8 = iVar3;
+    cRam0141db28 = '\x01';
+  }
+  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  iVar3 = System.Text.Encoding::get_UTF8(0,0);
+  if (iVar3 != 0) {
+    func_0x00e97d5c(&iStack_1c,10);
+    iVar3 = (*(code *)*uStack_18)(iStack_1c,uVar4);
+    if (iVar3 != 0) {
+      BytesBuffer::AddByte(param_2,*(undefined1 *)(iVar3 + 0xc));
+      pcVar2 = (code *)BytesBuffer::AddBytes(param_2,iVar3);
+      return pcVar2;
+    }
+  }
+  uVar14 = func_0x00e899f0();
+  iVar3 = (int)((ulonglong)uVar14 >> 0x20);
+  iVar8 = (int)uVar14;
+  iStack_20 = 0x18a379;
+  pcVar2 = (code *)0x141da58;
+  iStack_24 = (int)register0x00000054 + -8;
+  if (cRam0141da58 == '\0') {
+    unaff_r8 = (undefined *)0x1;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x28a);
+    *(undefined4 *)PTR_DAT_0127e35c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x28d);
+    *(undefined4 *)PTR_DAT_0127e360 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x28e);
+    *(undefined4 *)PTR_DAT_0127e364 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x291);
+    *(undefined4 *)PTR_DAT_0127e368 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x292);
+    *(undefined4 *)PTR_DAT_0127e36c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x294);
+    *(undefined4 *)PTR_DAT_0127e370 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x295);
+    *(undefined4 *)PTR_DAT_0127e374 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x296);
+    *(undefined4 *)PTR_DAT_0127e378 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x297);
+    *(undefined4 *)PTR_DAT_0127e37c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x298);
+    *(undefined4 *)PTR_DAT_0127e380 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x299);
+    *(undefined4 *)PTR_DAT_0127e384 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29a);
+    *(undefined4 *)PTR_DAT_0127e388 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29b);
+    *(undefined4 *)PTR_DAT_0127e38c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29c);
+    *(undefined4 *)PTR_DAT_0127e390 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29e);
+    *(undefined4 *)PTR_DAT_0127e394 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29f);
+    *(undefined4 *)PTR_DAT_0127e398 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a0);
+    *(undefined4 *)PTR_DAT_0127e39c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a1);
+    *(undefined4 *)PTR_DAT_0127e3a0 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a2);
+    *(undefined4 *)PTR_DAT_0127e3a4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a3);
+    *(undefined4 *)PTR_DAT_0127e3a8 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a4);
+    *(undefined4 *)PTR_DAT_0127e3ac = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2b5);
+    *(undefined4 *)PTR_DAT_0127e244 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x3a6);
+    cRam0141da58 = '\x01';
+    *(undefined4 *)PTR_DAT_0127e6a4 = uVar4;
+  }
+  puVar12 = unaff_r8;
+  if (iVar3 == 0) {
+LAB_0018acf4:
+    func_0x00e899f0();
+LAB_0018acf8:
+    *(int *)(iVar8 + 0x44) = *(int *)(iVar8 + 0x44) + 1;
+  }
+  else {
+    uVar4 = *(undefined4 *)(iVar8 + 8);
+    func_0x00e97d5c(&uStack_40,0xf,iVar3);
+    (*(code *)*puStack_3c)(uStack_40,uVar4);
+    uVar4 = *(undefined4 *)(iVar8 + 8);
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    uVar4 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127e6a4,uVar4,0);
+    UnityEngine.Debug::Log(0,uVar4,0);
+    puVar5 = (undefined4 *)PTR_DAT_0127e35c;
+    iVar10 = *(int *)(iVar8 + 8);
+    if (((*(byte *)(*(int *)PTR_DAT_0127e35c + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127e35c + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pcVar2 = (code *)0x0;
+    if (iVar10 == 0) goto LAB_0018acf4;
+    iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*puVar5 + 0x50),0);
+    puVar6 = PTR_DAT_0127e360;
+    if (iVar10 != 1) {
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e360 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e360 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 != 0) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar6 + 0x50) + 4),0);
+      puVar6 = PTR_DAT_0127e364;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e364 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e364 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e368;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e368 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e368 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar6 = PTR_DAT_0127e36c;
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e36c + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e36c + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e370;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e370 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e370 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 != 0) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4),0);
+      puVar6 = PTR_DAT_0127e374;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e374 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e374 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e378;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e378 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e378 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar6 = PTR_DAT_0127e37c;
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e37c + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e37c + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e380;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e380 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e380 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar6 = PTR_DAT_0127e384;
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e384 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e384 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e388;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e388 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e388 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 != 0) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4),0);
+      puVar6 = PTR_DAT_0127e38c;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e38c + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e38c + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e390;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e390 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e390 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 != 0) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4),0);
+      puVar6 = PTR_DAT_0127e394;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e394 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e394 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e398;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e398 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e398 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar6 = PTR_DAT_0127e39c;
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e39c + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e39c + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar1 = PTR_DAT_0127e3a0;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e3a0 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e3a0 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar1 + 0x50),0);
+      puVar6 = PTR_DAT_0127e3a4;
+      puVar5 = (undefined4 *)puVar1;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e3a4 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e3a4 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 != 0) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar6 + 0x50) + 4),0);
+      puVar6 = PTR_DAT_0127e3a8;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e3a8 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e3a8 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar12 = PTR_DAT_0127e3ac;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar10 == 1) goto LAB_0018abd8;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)PTR_DAT_0127e3ac + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127e3ac + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,**(undefined4 **)(*(int *)puVar12 + 0x50),0);
+      if (iVar10 != 0) {
+LAB_0018acee:
+        uVar4 = *(undefined4 *)puVar12;
+        goto LAB_0018abda;
+      }
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar12 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar12 + 0x60) == 0))
+      {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar12 + 0x50) + 4),0)
+      ;
+      if (iVar10 != 0) goto LAB_0018acee;
+      iVar10 = *(int *)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar12 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar12 + 0x60) == 0))
+      {
+        func_0x00e97f1c();
+      }
+      pcVar2 = (code *)0x0;
+      if (iVar10 == 0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals(iVar10,*(undefined4 *)(*(int *)(*(int *)puVar12 + 0x50) + 8),0)
+      ;
+      if (iVar10 != 0) goto LAB_0018acee;
+      pcVar2 = *(code **)(iVar8 + 8);
+      if (((*(byte *)(*(int *)puVar12 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar12 + 0x60) == 0))
+      {
+        func_0x00e97f1c();
+      }
+      if (pcVar2 == (code *)0x0) goto LAB_0018acf4;
+      iVar10 = System.String::Equals
+                         (pcVar2,*(undefined4 *)(*(int *)(*(int *)puVar12 + 0x50) + 0xc),0);
+      if (iVar10 != 0) goto LAB_0018acee;
+      goto LAB_0018acf8;
+    }
+LAB_0018abd8:
+    uVar4 = *puVar5;
+    puVar12 = unaff_r8;
+LAB_0018abda:
+    iVar10 = func_0x00e919f4(uVar4);
+    System.Object::_ctor(iVar10,0);
+    *(int *)(iVar10 + 8) = iVar8;
+    *(int *)(iVar8 + 0x44) = *(int *)(iVar8 + 0x44) + 1;
+    pcVar2 = (code *)0x0;
+    if (iVar10 != 0) {
+      func_0x00e97d9c(&uStack_40,0,*(undefined4 *)PTR_DAT_0127e244,iVar10);
+      pcVar2 = (code *)(*(code *)*puStack_3c)(uStack_40,iVar3);
+      return pcVar2;
+    }
+  }
+  uVar14 = func_0x00e899f0();
+  iVar7 = (int)((ulonglong)uVar14 >> 0x20);
+  iVar10 = (int)uVar14;
+  uStack_44 = 0x18ad03;
+  puVar6 = (undefined *)0x141da5c;
+  puStack_60 = puVar12;
+  iStack_5c = iVar3;
+  piStack_48 = &iStack_24;
+  if (cRam0141da5c == '\0') {
+    pcVar2 = (code *)0x1;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x28a);
+    *(undefined4 *)PTR_DAT_0127e35c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x28d);
+    *(undefined4 *)PTR_DAT_0127e360 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x28e);
+    *(undefined4 *)PTR_DAT_0127e364 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x291);
+    *(undefined4 *)PTR_DAT_0127e368 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x292);
+    *(undefined4 *)PTR_DAT_0127e36c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x294);
+    *(undefined4 *)PTR_DAT_0127e370 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x295);
+    *(undefined4 *)PTR_DAT_0127e374 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x296);
+    *(undefined4 *)PTR_DAT_0127e378 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x297);
+    *(undefined4 *)PTR_DAT_0127e37c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x298);
+    *(undefined4 *)PTR_DAT_0127e380 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x299);
+    *(undefined4 *)PTR_DAT_0127e384 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29a);
+    *(undefined4 *)PTR_DAT_0127e388 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29b);
+    *(undefined4 *)PTR_DAT_0127e38c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29c);
+    *(undefined4 *)PTR_DAT_0127e390 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29e);
+    *(undefined4 *)PTR_DAT_0127e394 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x29f);
+    *(undefined4 *)PTR_DAT_0127e398 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a0);
+    *(undefined4 *)PTR_DAT_0127e39c = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a1);
+    *(undefined4 *)PTR_DAT_0127e3a0 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a2);
+    *(undefined4 *)PTR_DAT_0127e3a4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a3);
+    *(undefined4 *)PTR_DAT_0127e3a8 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2a4);
+    *(undefined4 *)PTR_DAT_0127e3ac = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2b5);
+    *(undefined4 *)PTR_DAT_0127e244 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x3a7);
+    cRam0141da5c = '\x01';
+    *(undefined4 *)PTR_DAT_0127e6a8 = uVar4;
+  }
+  if (iVar7 != 0) {
+    func_0x00e97d5c(&uStack_68,0x16,iVar7);
+    pcVar2 = (code *)(*(code *)*puStack_64)(uStack_68);
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    uVar4 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127e6a8,pcVar2,0);
+    UnityEngine.Debug::Log(0,uVar4,0);
+    puVar6 = PTR_DAT_0127e35c;
+    if (((*(byte *)(*(int *)PTR_DAT_0127e35c + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127e35c + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    if (pcVar2 != (code *)0x0) {
+      iVar3 = System.String::Equals(pcVar2,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+      puVar12 = PTR_DAT_0127e360;
+      puVar5 = (undefined4 *)puVar6;
+      if (iVar3 != 1) {
+        if (((*(byte *)(*(int *)PTR_DAT_0127e360 + 0xad) & 1) != 0) &&
+           (*(int *)(*(int *)PTR_DAT_0127e360 + 0x60) == 0)) {
+          func_0x00e97f1c();
+        }
+        iVar3 = System.String::Equals(pcVar2,**(undefined4 **)(*(int *)puVar12 + 0x50),0);
+        puVar5 = (undefined4 *)puVar12;
+        if (iVar3 == 0) {
+          if (((*(byte *)(*(int *)puVar12 + 0xad) & 1) != 0) &&
+             (*(int *)(*(int *)puVar12 + 0x60) == 0)) {
+            func_0x00e97f1c();
+          }
+          iVar3 = System.String::Equals
+                            (pcVar2,*(undefined4 *)(*(int *)(*(int *)puVar12 + 0x50) + 4),0);
+          puVar12 = PTR_DAT_0127e364;
+          if (iVar3 != 1) {
+            if (((*(byte *)(*(int *)PTR_DAT_0127e364 + 0xad) & 1) != 0) &&
+               (*(int *)(*(int *)PTR_DAT_0127e364 + 0x60) == 0)) {
+              func_0x00e97f1c();
+            }
+            iVar3 = System.String::Equals(pcVar2,**(undefined4 **)(*(int *)puVar12 + 0x50),0);
+            puVar6 = PTR_DAT_0127e368;
+            puVar5 = (undefined4 *)puVar12;
+            if (iVar3 != 1) {
+              if (((*(byte *)(*(int *)PTR_DAT_0127e368 + 0xad) & 1) != 0) &&
+                 (*(int *)(*(int *)PTR_DAT_0127e368 + 0x60) == 0)) {
+                func_0x00e97f1c();
+              }
+              iVar3 = System.String::Equals(pcVar2,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+              puVar12 = PTR_DAT_0127e36c;
+              puVar5 = (undefined4 *)puVar6;
+              if (iVar3 != 1) {
+                if (((*(byte *)(*(int *)PTR_DAT_0127e36c + 0xad) & 1) != 0) &&
+                   (*(int *)(*(int *)PTR_DAT_0127e36c + 0x60) == 0)) {
+                  func_0x00e97f1c();
+                }
+                iVar3 = System.String::Equals(pcVar2,**(undefined4 **)(*(int *)puVar12 + 0x50),0);
+                puVar6 = PTR_DAT_0127e370;
+                puVar5 = (undefined4 *)puVar12;
+                if (iVar3 != 1) {
+                  if (((*(byte *)(*(int *)PTR_DAT_0127e370 + 0xad) & 1) != 0) &&
+                     (*(int *)(*(int *)PTR_DAT_0127e370 + 0x60) == 0)) {
+                    func_0x00e97f1c();
+                  }
+                  iVar3 = System.String::Equals(pcVar2,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+                  puVar5 = (undefined4 *)puVar6;
+                  if (iVar3 == 0) {
+                    if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) &&
+                       (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+                      func_0x00e97f1c();
+                    }
+                    iVar3 = System.String::Equals
+                                      (pcVar2,*(undefined4 *)(*(int *)(*(int *)puVar6 + 0x50) + 4),0
+                                      );
+                    puVar12 = PTR_DAT_0127e374;
+                    if (iVar3 != 1) {
+                      if (((*(byte *)(*(int *)PTR_DAT_0127e374 + 0xad) & 1) != 0) &&
+                         (*(int *)(*(int *)PTR_DAT_0127e374 + 0x60) == 0)) {
+                        func_0x00e97f1c();
+                      }
+                      iVar3 = System.String::Equals
+                                        (pcVar2,**(undefined4 **)(*(int *)puVar12 + 0x50),0);
+                      puVar6 = PTR_DAT_0127e378;
+                      puVar5 = (undefined4 *)puVar12;
+                      if (iVar3 != 1) {
+                        if (((*(byte *)(*(int *)PTR_DAT_0127e378 + 0xad) & 1) != 0) &&
+                           (*(int *)(*(int *)PTR_DAT_0127e378 + 0x60) == 0)) {
+                          func_0x00e97f1c();
+                        }
+                        iVar3 = System.String::Equals
+                                          (pcVar2,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+                        puVar12 = PTR_DAT_0127e37c;
+                        puVar5 = (undefined4 *)puVar6;
+                        if (iVar3 != 1) {
+                          if (((*(byte *)(*(int *)PTR_DAT_0127e37c + 0xad) & 1) != 0) &&
+                             (*(int *)(*(int *)PTR_DAT_0127e37c + 0x60) == 0)) {
+                            func_0x00e97f1c();
+                          }
+                          iVar3 = System.String::Equals
+                                            (pcVar2,**(undefined4 **)(*(int *)puVar12 + 0x50),0);
+                          puVar6 = PTR_DAT_0127e380;
+                          puVar5 = (undefined4 *)puVar12;
+                          if (iVar3 != 1) {
+                            if (((*(byte *)(*(int *)PTR_DAT_0127e380 + 0xad) & 1) != 0) &&
+                               (*(int *)(*(int *)PTR_DAT_0127e380 + 0x60) == 0)) {
+                              func_0x00e97f1c();
+                            }
+                            iVar3 = System.String::Equals
+                                              (pcVar2,**(undefined4 **)(*(int *)puVar6 + 0x50),0);
+                            puVar12 = PTR_DAT_0127e384;
+                            puVar5 = (undefined4 *)puVar6;
+                            if (iVar3 != 1) {
+                              if (((*(byte *)(*(int *)PTR_DAT_0127e384 + 0xad) & 1) != 0) &&
+                                 (*(int *)(*(int *)PTR_DAT_0127e384 + 0x60) == 0)) {
+                                func_0x00e97f1c();
+                              }
+                              iVar3 = System.String::Equals
+                                                (pcVar2,**(undefined4 **)(*(int *)puVar12 + 0x50),0)
+                              ;
+                              puVar6 = PTR_DAT_0127e388;
+                              puVar5 = (undefined4 *)puVar12;
+                              if (iVar3 != 1) {
+                                if (((*(byte *)(*(int *)PTR_DAT_0127e388 + 0xad) & 1) != 0) &&
+                                   (*(int *)(*(int *)PTR_DAT_0127e388 + 0x60) == 0)) {
+                                  func_0x00e97f1c();
+                                }
+                                iVar3 = System.String::Equals
+                                                  (pcVar2,**(undefined4 **)(*(int *)puVar6 + 0x50),0
+                                                  );
+                                puVar5 = (undefined4 *)puVar6;
+                                if (iVar3 == 0) {
+                                  if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) &&
+                                     (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+                                    func_0x00e97f1c();
+                                  }
+                                  iVar3 = System.String::Equals
+                                                    (pcVar2,*(undefined4 *)
+                                                             (*(int *)(*(int *)puVar6 + 0x50) + 4),0
+                                                    );
+                                  puVar12 = PTR_DAT_0127e38c;
+                                  if (iVar3 != 1) {
+                                    if (((*(byte *)(*(int *)PTR_DAT_0127e38c + 0xad) & 1) != 0) &&
+                                       (*(int *)(*(int *)PTR_DAT_0127e38c + 0x60) == 0)) {
+                                      func_0x00e97f1c();
+                                    }
+                                    iVar3 = System.String::Equals
+                                                      (pcVar2,**(undefined4 **)
+                                                                (*(int *)puVar12 + 0x50),0);
+                                    puVar6 = PTR_DAT_0127e390;
+                                    puVar5 = (undefined4 *)puVar12;
+                                    if (iVar3 != 1) {
+                                      if (((*(byte *)(*(int *)PTR_DAT_0127e390 + 0xad) & 1) != 0) &&
+                                         (*(int *)(*(int *)PTR_DAT_0127e390 + 0x60) == 0)) {
+                                        func_0x00e97f1c();
+                                      }
+                                      iVar3 = System.String::Equals
+                                                        (pcVar2,**(undefined4 **)
+                                                                  (*(int *)puVar6 + 0x50),0);
+                                      puVar5 = (undefined4 *)puVar6;
+                                      if (iVar3 == 0) {
+                                        if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) &&
+                                           (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+                                          func_0x00e97f1c();
+                                        }
+                                        iVar3 = System.String::Equals
+                                                          (pcVar2,*(undefined4 *)
+                                                                   (*(int *)(*(int *)puVar6 + 0x50)
+                                                                   + 4),0);
+                                        puVar12 = PTR_DAT_0127e394;
+                                        if (iVar3 != 1) {
+                                          if (((*(byte *)(*(int *)PTR_DAT_0127e394 + 0xad) & 1) != 0
+                                              ) && (*(int *)(*(int *)PTR_DAT_0127e394 + 0x60) == 0))
+                                          {
+                                            func_0x00e97f1c();
+                                          }
+                                          iVar3 = System.String::Equals
+                                                            (pcVar2,**(undefined4 **)
+                                                                      (*(int *)puVar12 + 0x50),0);
+                                          puVar6 = PTR_DAT_0127e398;
+                                          puVar5 = (undefined4 *)puVar12;
+                                          if (iVar3 != 1) {
+                                            if (((*(byte *)(*(int *)PTR_DAT_0127e398 + 0xad) & 1) !=
+                                                 0) && (*(int *)(*(int *)PTR_DAT_0127e398 + 0x60) ==
+                                                        0)) {
+                                              func_0x00e97f1c();
+                                            }
+                                            iVar3 = System.String::Equals
+                                                              (pcVar2,**(undefined4 **)
+                                                                        (*(int *)puVar6 + 0x50),0);
+                                            puVar12 = PTR_DAT_0127e39c;
+                                            puVar5 = (undefined4 *)puVar6;
+                                            if (iVar3 != 1) {
+                                              if (((*(byte *)(*(int *)PTR_DAT_0127e39c + 0xad) & 1)
+                                                   != 0) &&
+                                                 (*(int *)(*(int *)PTR_DAT_0127e39c + 0x60) == 0)) {
+                                                func_0x00e97f1c();
+                                              }
+                                              iVar3 = System.String::Equals
+                                                                (pcVar2,**(undefined4 **)
+                                                                          (*(int *)puVar12 + 0x50),0
+                                                                );
+                                              puVar6 = PTR_DAT_0127e3a0;
+                                              puVar5 = (undefined4 *)puVar12;
+                                              if (iVar3 != 1) {
+                                                if (((*(byte *)(*(int *)PTR_DAT_0127e3a0 + 0xad) & 1
+                                                     ) != 0) &&
+                                                   (*(int *)(*(int *)PTR_DAT_0127e3a0 + 0x60) == 0))
+                                                {
+                                                  func_0x00e97f1c();
+                                                }
+                                                iVar3 = System.String::Equals
+                                                                  (pcVar2,**(undefined4 **)
+                                                                            (*(int *)puVar6 + 0x50),
+                                                                   0);
+                                                puVar12 = PTR_DAT_0127e3a4;
+                                                puVar5 = (undefined4 *)puVar6;
+                                                if (iVar3 != 1) {
+                                                  if (((*(byte *)(*(int *)PTR_DAT_0127e3a4 + 0xad) &
+                                                       1) != 0) &&
+                                                     (*(int *)(*(int *)PTR_DAT_0127e3a4 + 0x60) == 0
+                                                     )) {
+                                                    func_0x00e97f1c();
+                                                  }
+                                                  iVar3 = System.String::Equals
+                                                                    (pcVar2,**(undefined4 **)
+                                                                              (*(int *)puVar12 +
+                                                                              0x50),0);
+                                                  puVar5 = (undefined4 *)puVar12;
+                                                  if (iVar3 == 0) {
+                                                    if (((*(byte *)(*(int *)puVar12 + 0xad) & 1) !=
+                                                         0) && (*(int *)(*(int *)puVar12 + 0x60) ==
+                                                                0)) {
+                                                      func_0x00e97f1c();
+                                                    }
+                                                    iVar3 = System.String::Equals
+                                                                      (pcVar2,*(undefined4 *)
+                                                                               (*(int *)(*(int *)
+                                                  puVar12 + 0x50) + 4),0);
+                                                  puVar12 = PTR_DAT_0127e3a8;
+                                                  if (iVar3 != 1) {
+                                                    if (((*(byte *)(*(int *)PTR_DAT_0127e3a8 + 0xad)
+                                                         & 1) != 0) &&
+                                                       (*(int *)(*(int *)PTR_DAT_0127e3a8 + 0x60) ==
+                                                        0)) {
+                                                      func_0x00e97f1c();
+                                                    }
+                                                    iVar3 = System.String::Equals
+                                                                      (pcVar2,**(undefined4 **)
+                                                                                (*(int *)puVar12 +
+                                                                                0x50),0);
+                                                    puVar6 = PTR_DAT_0127e3ac;
+                                                    puVar5 = (undefined4 *)puVar12;
+                                                    if (iVar3 != 1) {
+                                                      if (((*(byte *)(*(int *)PTR_DAT_0127e3ac +
+                                                                     0xad) & 1) != 0) &&
+                                                         (*(int *)(*(int *)PTR_DAT_0127e3ac + 0x60)
+                                                          == 0)) {
+                                                        func_0x00e97f1c();
+                                                      }
+                                                      iVar3 = System.String::Equals
+                                                                        (pcVar2,**(undefined4 **)
+                                                                                  (*(int *)puVar6 +
+                                                                                  0x50),0);
+                                                      puVar5 = (undefined4 *)puVar6;
+                                                      if (iVar3 == 0) {
+                                                        iVar13 = *(int *)(iVar10 + 8);
+                                                        if (((*(byte *)(*(int *)puVar6 + 0xad) & 1)
+                                                             != 0) &&
+                                                           (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+                                                          func_0x00e97f1c();
+                                                        }
+                                                        iVar3 = 0;
+                                                        if (iVar13 == 0) goto LAB_0018b5b0;
+                                                        iVar3 = System.String::Equals
+                                                                          (iVar13,*(undefined4 *)
+                                                                                   (*(int *)(*(int *
+                                                  )puVar6 + 0x50) + 4),0);
+                                                  if (iVar3 == 0) {
+                                                    iVar13 = *(int *)(iVar10 + 8);
+                                                    if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0
+                                                        ) && (*(int *)(*(int *)puVar6 + 0x60) == 0))
+                                                    {
+                                                      func_0x00e97f1c();
+                                                    }
+                                                    iVar3 = 0;
+                                                    if (iVar13 == 0) goto LAB_0018b5b0;
+                                                    iVar3 = System.String::Equals
+                                                                      (iVar13,*(undefined4 *)
+                                                                               (*(int *)(*(int *)
+                                                  puVar6 + 0x50) + 8),0);
+                                                  if (iVar3 == 0) {
+                                                    iVar13 = *(int *)(iVar10 + 8);
+                                                    if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0
+                                                        ) && (*(int *)(*(int *)puVar6 + 0x60) == 0))
+                                                    {
+                                                      func_0x00e97f1c();
+                                                    }
+                                                    iVar3 = 0;
+                                                    if (iVar13 == 0) goto LAB_0018b5b0;
+                                                    iVar3 = System.String::Equals
+                                                                      (iVar13,*(undefined4 *)
+                                                                               (*(int *)(*(int *)
+                                                  puVar6 + 0x50) + 0xc),0);
+                                                  if (iVar3 != 1) {
+                                                    return pcVar2;
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      iVar3 = func_0x00e919f4(*puVar5);
+      System.Object::_ctor(iVar3,0);
+      *(int *)(iVar3 + 8) = iVar10;
+      if (iVar3 != 0) {
+        func_0x00e97d9c(&uStack_68,1,*(undefined4 *)PTR_DAT_0127e244,iVar3);
+        (*(code *)*puStack_64)(uStack_68,iVar7);
+        *(undefined1 *)(iVar10 + 0x20) = 1;
+      }
+      return pcVar2;
+    }
+  }
+LAB_0018b5b0:
+  uVar14 = func_0x00e899f0();
+  iVar13 = (int)((ulonglong)uVar14 >> 0x20);
+  uStack_6c = 0x18b5b5;
+  iVar7 = 0x141da60;
+  iStack_84 = iVar10;
+  iStack_80 = iVar3;
+  puStack_7c = puVar6;
+  iStack_78 = iVar8;
+  pcStack_74 = pcVar2;
+  ppiStack_70 = &piStack_48;
+  if (cRam0141da60 == '\0') {
+    uVar4 = func_0x00e8e7f8(0xcd);
+    pcVar2 = (code *)0x1;
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x6c);
+    *(undefined4 *)PTR_DAT_0127c6c8 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2b6);
+    cRam0141da60 = '\x01';
+    *(undefined4 *)PTR_DAT_0127e328 = uVar4;
+  }
+  iVar8 = *(int *)((int)uVar14 + 0x1c);
+  if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
+     (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  iVar10 = GameApp::GetInstance(0,0);
+  if (iVar10 != 0) {
+    pcVar2 = (code *)GameApp::get_UUID(iVar10,0);
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    iVar8 = System.String::Concat(0,iVar8,pcVar2,0);
+    if (((*(byte *)(*(int *)PTR_DAT_0127c6c8 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c6c8 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    iVar10 = System.Text.Encoding::get_ASCII(0,0);
+    if (iVar10 != 0) {
+      func_0x00e97d5c(&uStack_8c,10);
+      iVar3 = (*(code *)*puStack_88)(uStack_8c,iVar8);
+      if (iVar13 != 0) {
+        uVar4 = *(undefined4 *)(iVar13 + 0xc);
+        iVar7 = *(int *)PTR_DAT_0127ca38;
+        func_0x00e87108(iVar7);
+        iVar8 = func_0x00e860a0(iVar7,uVar4);
+        func_0x00e97d5c(&uStack_8c,9,iVar13);
+        pcVar2 = (code *)*puStack_88;
+        (*pcVar2)(uStack_8c,iVar8,0);
+        if (iVar3 != 0) {
+          iVar13 = iVar3 + 0x10;
+          iVar7 = iVar8 + 0x10;
+          for (pcVar2 = (code *)0x0; (int)pcVar2 < *(int *)(iVar3 + 0xc); pcVar2 = pcVar2 + 1) {
+            if (iVar8 == 0) goto LAB_0018b7ac;
+            if (*(code **)(iVar8 + 0xc) <= pcVar2) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            if (*(code **)(iVar3 + 0xc) <= pcVar2) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            if (*(code **)(iVar8 + 0xc) <= pcVar2) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            pcVar2[iVar7] = (code)((byte)pcVar2[iVar7] ^ (byte)pcVar2[iVar13]);
+          }
+          iVar10 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e328);
+          System.Security.Cryptography.MD5CryptoServiceProvider::_ctor(iVar10,0);
+          iVar7 = 0;
+          if (iVar10 != 0) {
+            pcVar2 = (code *)System.Security.Cryptography.HashAlgorithm::ComputeHash(iVar10,iVar8,0)
+            ;
+            return pcVar2;
+          }
+        }
+      }
+    }
+  }
+LAB_0018b7ac:
+  func_0x00e899f0();
+  uStack_90 = 0x18b7b1;
+  iStack_a8 = iVar13;
+  iStack_a4 = iVar3;
+  iStack_a0 = iVar7;
+  iStack_9c = iVar8;
+  pcStack_98 = pcVar2;
+  pppiStack_94 = &ppiStack_70;
+  if (cRam0141da64 == '\0') {
+    uVar4 = func_0x00e8e7f8(0x6c);
+    *(undefined4 *)PTR_DAT_0127c6c8 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x2b6);
+    *(undefined4 *)PTR_DAT_0127e328 = uVar4;
+    cRam0141da64 = '\x01';
+  }
+  if (((*(byte *)(*(int *)PTR_DAT_0127c6c8 + 0xad) & 1) != 0) &&
+     (*(int *)(*(int *)PTR_DAT_0127c6c8 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  iVar3 = System.Text.Encoding::get_ASCII(0,0);
+  if (iVar3 != 0) {
+    func_0x00e97d5c(&uStack_b0,10);
+    iVar3 = (*(code *)*puStack_ac)(uStack_b0,extraout_r1_00);
+    iVar8 = System.Text.Encoding::get_ASCII(0,0);
+    if (iVar8 != 0) {
+      func_0x00e97d5c(&uStack_b0,10);
+      iVar8 = (*(code *)*puStack_ac)(uStack_b0,extraout_r2);
+      if (iVar3 != 0) {
+        uVar4 = *(undefined4 *)(iVar3 + 0xc);
+        uVar11 = *(undefined4 *)PTR_DAT_0127ca38;
+        func_0x00e87108(uVar11);
+        iVar10 = func_0x00e860a0(uVar11,uVar4);
+        func_0x00e97d5c(&uStack_b0,9,iVar3);
+        (*(code *)*puStack_ac)(uStack_b0,iVar10,0);
+        if (iVar8 != 0) {
+          for (uVar9 = 0; (int)uVar9 < *(int *)(iVar8 + 0xc); uVar9 = uVar9 + 1) {
+            if (iVar10 == 0) goto LAB_0018b952;
+            if (*(uint *)(iVar10 + 0xc) <= uVar9) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            if (*(uint *)(iVar8 + 0xc) <= uVar9) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            if (*(uint *)(iVar10 + 0xc) <= uVar9) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            *(byte *)(iVar10 + 0x10 + uVar9) =
+                 *(byte *)(iVar10 + 0x10 + uVar9) ^ *(byte *)(iVar8 + 0x10 + uVar9);
+          }
+          iVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e328);
+          System.Security.Cryptography.MD5CryptoServiceProvider::_ctor(iVar3,0);
+          if ((iVar3 != 0) &&
+             (iVar3 = System.Security.Cryptography.HashAlgorithm::ComputeHash(iVar3,iVar10,0),
+             iVar3 != 0)) {
+            func_0x00e97d5c(&uStack_b0,3);
+            pcVar2 = (code *)(*(code *)*puStack_ac)(uStack_b0);
+            return pcVar2;
+          }
+        }
+      }
+    }
+  }
+LAB_0018b952:
+  func_0x00e899f0();
+  return (code *)0x1;
+}
+
+
+

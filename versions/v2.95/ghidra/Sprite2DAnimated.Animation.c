@@ -1,0 +1,14 @@
+// Sprite2DAnimated.Animation - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+
+// void Sprite2DAnimated_Animation___ctor (Sprite2DAnimated_Animation_o* __this, const MethodInfo* method);
+// RVA 0xf3688
+
+void Sprite2DAnimated.Animation::_ctor(void)
+
+{
+  return;
+}
+
+
+
