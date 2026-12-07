@@ -1,3 +1,11 @@
-{ "version": "2.92", "released": "2015-01-29", "platform": "iOS", "min_os": "5.0", "bundle_id": "com.ifreyr.starwarfare",
-  "backend": "mono", "source": "archive.org/legacyiosapparchive: Star Warfare-v2.92--iOS5.0-(Clutch-1.4.6).ipa",
-  "notes": "Lag bug fixed. Last Mono build on iOS." }
+{
+  "version": "2.92",
+  "released": "2015-01-29",
+  "platform": "iOS",
+  "min_os": "5.0",
+  "bundle_id": "com.ifreyr.starwarfare",
+  "backend": "mono",
+  "source": "archive.org/legacyiosapparchive: Star Warfare-v2.92--iOS5.0-(Clutch-1.4.6).ipa",
+  "notes": "Lag bug fixed. Last Mono build on iOS.",
+  "code": "signatures-only: Unity iOS AOT stripped all IL method bodies; logic is AOT-compiled in the executable (not included)"
+}

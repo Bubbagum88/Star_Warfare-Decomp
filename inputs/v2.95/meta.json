@@ -1,3 +1,12 @@
-{ "version": "2.95", "released": "2016-01-29", "platform": "iOS", "min_os": "6.0", "bundle_id": "com.ifreyr.starwarfare",
-  "backend": "il2cpp", "binary": "starwarfare", "source": "archive.org/legacyiosapparchive: Star Warfare-v2.95--iOS6.0-(Clutch-1.4.6).ipa",
-  "notes": "Bug fix. IL2CPP; Clutch-decrypted armv7 slice only (cryptid 0). Ships SymbolMap-32/64." }
+{
+  "version": "2.95",
+  "released": "2016-01-29",
+  "platform": "iOS",
+  "min_os": "6.0",
+  "bundle_id": "com.ifreyr.starwarfare",
+  "backend": "il2cpp",
+  "binary": "starwarfare",
+  "source": "archive.org/legacyiosapparchive: Star Warfare-v2.95--iOS6.0-(Clutch-1.4.6).ipa",
+  "notes": "Bug fix. IL2CPP; Clutch-decrypted armv7 slice only (cryptid 0). Ships SymbolMap-32/64.",
+  "code": "signatures-only C#; logic in the decrypted executable (load il2cpp/script.json into Ghidra)"
+}

@@ -11,9 +11,9 @@ Game bugs are **documented, not fixed**.
 | Path | What |
 |---|---|
 | `inputs/<version>/` | Original files pulled from each build, plus `meta.json` (date, source, backend) |
-| `versions/<version>/src/` | Decompiled C#, written by CI. Mono builds = full source; IL2CPP builds = signatures only |
+| `versions/<version>/src/` | Decompiled C#, written by CI. Android Mono builds = full source; iOS builds = signatures only |
 | `versions/<version>/il2cpp/` | Il2CppDumper output for IL2CPP builds (`dump.cs`, `script.json` for Ghidra, …) |
-| `history` branch | Rebuilt by CI: one commit per full-source version in release order, tagged `v<version>` |
+| `history` branch | Rebuilt by CI: one commit per Mono version in release order, tagged `v<version>` |
 | `docs/` | Findings: glitches, mechanics |
 | `tools/` | Scripts the workflow runs |
 
@@ -21,11 +21,13 @@ Game bugs are **documented, not fixed**.
 
 | Version | Released | Source | Backend | Code |
 |---|---|---|---|---|
-| 2.80 | 2014-04-21 | iOS, Clutch-decrypted IPA (archive.org) | Mono | Full C# |
-| 2.92 | 2015-01-29 | iOS, Clutch-decrypted IPA (archive.org) | Mono (last on iOS) | Full C# |
+| 2.80 | 2014-04-21 | iOS, Clutch-decrypted IPA (archive.org) | Mono, AOT | Signatures + consts (bodies stripped) |
+| 2.92 | 2015-01-29 | iOS, Clutch-decrypted IPA (archive.org) | Mono, AOT (last on iOS) | Signatures + consts (bodies stripped) |
 | 2.95 | 2016-01-29 | iOS, Clutch-decrypted IPA (archive.org) | IL2CPP, armv7, `cryptid 0` | Signatures + Il2CppDumper output |
 
-Wanted: anything from 2012–2013 (1.x, 2.0–2.72), Android 2.96/2.97 (likely the last Mono builds), and the `starwarfarehd` Android package.
+**iOS builds have no method bodies.** Unity's iOS AOT build strips the IL from `Data/Managed/*.dll`, so 2.80 and 2.92 give class/field/method signatures and `const` values only; the logic is ARM code in the app executable, readable only in Ghidra. **Full C# needs Android builds** (Mono JIT keeps the IL).
+
+Wanted: Android 2.97 and older (top priority; likely the last Mono builds), anything from 2012–2013 (1.x, 2.0–2.72), and the `starwarfarehd` Android package.
 
 ## Diffing versions
 

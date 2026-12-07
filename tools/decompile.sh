@@ -20,6 +20,10 @@ for d in "$root"/inputs/v*/; do
         [ -f "$d/Managed/$asm.dll" ] || continue
         ilspycmd -p -o "$out/src/$asm" -r "$d/Managed" "$d/Managed/$asm.dll"
       done
+      stubs=$(grep -r -c "Method body consists only of 'ret'" "$out/src" --include=*.cs | awk -F: '{s+=$2} END{print s+0}')
+      if [ "$stubs" -gt 100 ]; then
+        echo "::warning::$v: $stubs stripped method bodies (AOT build). Signatures only; use an Android build for full source."
+      fi
       ;;
     il2cpp)
       if [ -z "${IL2CPPDUMPER:-}" ]; then
