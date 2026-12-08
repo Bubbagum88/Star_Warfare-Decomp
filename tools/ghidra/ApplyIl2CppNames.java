@@ -16,6 +16,12 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import ghidra.app.cmd.disassemble.DisassembleCommand;
 import ghidra.app.decompiler.DecompInterface;
+import ghidra.app.decompiler.DecompileOptions;
+import ghidra.app.decompiler.parallel.DecompileConfigurer;
+import ghidra.app.decompiler.parallel.DecompilerCallback;
+import ghidra.app.decompiler.parallel.ParallelDecompiler;
+import ghidra.util.task.TaskMonitor;
+import java.util.concurrent.ConcurrentHashMap;
 import ghidra.app.decompiler.DecompileResults;
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
@@ -193,10 +199,41 @@ public class ApplyIl2CppNames extends GhidraScript {
                 byOwner.computeIfAbsent(m.owner, k -> new ArrayList<>()).add(m);
             }
         }
-        DecompInterface di = new DecompInterface();
-        di.openProgram(currentProgram);
+        // Decompile every distinct game function in parallel (one decompiler per core).
+        Set<Function> toDecompile = new HashSet<>();
+        for (List<Method> ms : byOwner.values()) {
+            for (Method m : ms) {
+                Function f = getFunctionAt(m.addr);
+                if (f != null) toDecompile.add(f);
+            }
+        }
+        Map<Address, String> cCode = new ConcurrentHashMap<>();
+        Map<Address, String> errors = new ConcurrentHashMap<>();
+        DecompileConfigurer configurer = new DecompileConfigurer() {
+            @Override
+            public void configure(DecompInterface d) {
+                d.toggleCCode(true);
+                d.setOptions(new DecompileOptions());
+            }
+        };
+        DecompilerCallback<Boolean> cb = new DecompilerCallback<Boolean>(currentProgram, configurer) {
+            @Override
+            public Boolean process(DecompileResults res, TaskMonitor tm) throws Exception {
+                Address a = res.getFunction().getEntryPoint();
+                if (res.decompileCompleted() && res.getDecompiledFunction() != null) {
+                    cCode.put(a, res.getDecompiledFunction().getC());
+                    return true;
+                }
+                errors.put(a, String.valueOf(res.getErrorMessage()));
+                return false;
+            }
+        };
+        cb.setTimeout(120);
+        println("decompiling " + toDecompile.size() + " functions in parallel");
+        ParallelDecompiler.decompileFunctions(cb, toDecompile, monitor);
+        cb.dispose();
+
         int ok = 0, bad = 0;
-        Map<String, String> index = new LinkedHashMap<>();
         try (PrintWriter idx = new PrintWriter(new File(outDir, "INDEX.tsv"), StandardCharsets.UTF_8)) {
             idx.println("rva\tclass\tmethod\tstatus");
             for (Map.Entry<String, List<Method>> e : byOwner.entrySet()) {
@@ -205,30 +242,26 @@ public class ApplyIl2CppNames extends GhidraScript {
                 String file = e.getKey().replaceAll("[^A-Za-z0-9_.-]", "_") + ".c";
                 try (PrintWriter w = new PrintWriter(new File(outDir, file), StandardCharsets.UTF_8)) {
                     w.println("// " + e.getKey() + " - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)");
-                    w.println("// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.");
+                    w.println("// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.");
                     w.println();
                     for (Method m : ms) {
-                        monitor.checkCancelled();
-                        Function f = getFunctionAt(m.addr);
                         String status;
                         w.println("// " + m.signature);
                         w.println("// RVA 0x" + Long.toHexString(m.rva));
-                        if (f == null) {
+                        String c = cCode.get(m.addr);
+                        if (getFunctionAt(m.addr) == null) {
                             status = "no-function";
                             w.println("// (no function at this address)");
                         }
+                        else if (c != null) {
+                            w.println(c);
+                            status = "ok";
+                            ok++;
+                        }
                         else {
-                            DecompileResults res = di.decompileFunction(f, 120, monitor);
-                            if (res != null && res.decompileCompleted() && res.getDecompiledFunction() != null) {
-                                w.println(res.getDecompiledFunction().getC());
-                                status = "ok";
-                                ok++;
-                            }
-                            else {
-                                status = "failed";
-                                w.println("// decompile failed: " + (res == null ? "null" : res.getErrorMessage()));
-                                bad++;
-                            }
+                            status = "failed";
+                            w.println("// decompile failed: " + errors.getOrDefault(m.addr, "unknown"));
+                            bad++;
                         }
                         w.println();
                         idx.println("0x" + Long.toHexString(m.rva) + "\t" + m.owner + "\t" + m.name + "\t" + status);
@@ -236,7 +269,6 @@ public class ApplyIl2CppNames extends GhidraScript {
                 }
             }
         }
-        di.dispose();
         println("decompiled ok: " + ok + ", failed: " + bad + ", classes: " + byOwner.size());
     }
 }

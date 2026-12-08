@@ -54,6 +54,6 @@ jobs:
 
       - name: Commit outputs to main
         if: always()
-        run: |
-          git pull --rebase origin main
-          tools/commit_outputs.sh
+        env:
+          COMMIT_MESSAGE: Ghidra outputs
+        run: tools/commit_outputs.sh

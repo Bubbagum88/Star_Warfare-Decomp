@@ -231,8 +231,10 @@ public class Il2CppTypes {
         }
         Structure s = t.dt;
         try {
-            if (size > s.getLength()) {
-                s.growStructure(size - s.getLength());
+            // An empty structure reports length 1 while not yet defined; count it as 0.
+            int have = s.isNotYetDefined() ? 0 : s.getLength();
+            if (size > have) {
+                s.growStructure(size - have);
             }
             if (t.kind.equals("class")) {
                 s.replaceAtOffset(0, ptr(null), 4, "klass", null);
