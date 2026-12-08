@@ -3,7 +3,9 @@
 //
 // Headless:
 //   analyzeHeadless <proj> sw -import <binary> -noanalysis -scriptPath tools/ghidra \
-//     -postScript ApplyIl2CppNames.java <script.json> <classes.txt> <outDir>
+//     -postScript ApplyIl2CppNames.java <script.json> <classes.txt> <outDir> [dump.cs]
+// With dump.cs, structs are built from its field offsets and typed signatures are applied
+// (Il2CppTypes.java) before decompiling.
 //
 // script.json "Address" values are file offsets into the thin binary (Il2CppDumper RVA; __TEXT
 // starts at file offset 0). Some keep the Thumb bit; it is cleared and TMode=1 is set instead.
@@ -165,6 +167,24 @@ public class ApplyIl2CppNames extends GhidraScript {
             }
         }
         println("functions created: " + created + ", failed: " + failed);
+
+        if (args.length >= 4) {
+            Il2CppTypes types = new Il2CppTypes(currentProgram);
+            types.parse(new File(args[3]));
+            types.createAll();
+            types.fillAll();
+            println("types: structs " + types.structs + ", fields placed " + types.fieldsPlaced + ", field failures " + types.fieldFail);
+            Set<Address> done = new HashSet<>();
+            // Game methods were sorted last, so iterate in reverse: their signature wins on shared addresses.
+            for (int i = methods.size() - 1; i >= 0; i--) {
+                Method m = methods.get(i);
+                if (!done.add(m.addr) || m.signature.isEmpty()) continue;
+                Function f = getFunctionAt(m.addr);
+                if (f != null) types.applySignature(f, m.signature);
+            }
+            println("signatures: applied " + types.sigOk + ", failed " + types.sigFail);
+            for (String l : types.log) println("types: " + l);
+        }
 
         // Decompile game methods, one file per class, ordered by address.
         Map<String, List<Method>> byOwner = new TreeMap<>();

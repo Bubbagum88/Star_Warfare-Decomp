@@ -22,13 +22,13 @@ rm -rf "$out/ghidra"; mkdir -p "$out/ghidra"
 "$GHIDRA_HOME/support/analyzeHeadless" "$tmp/proj" sw \
   -import "$bin" -noanalysis \
   -scriptPath "$root/tools/ghidra" \
-  -postScript ApplyIl2CppNames.java "$json" "$tmp/classes.txt" "$out/ghidra" \
+  -postScript ApplyIl2CppNames.java "$json" "$tmp/classes.txt" "$out/ghidra" "$dump" \
   -deleteProject 2>&1 | tee "$out/ghidra/headless.log"
 
 if [ -f "$out/ghidra/INDEX.tsv" ] && grep -q "decompiled ok:" "$out/ghidra/headless.log"; then
   echo "$stamp" > "$out/ghidra/.stamp"
   # Keep only the script's own lines in the committed log.
-  grep -E "ApplyIl2CppNames|methods:|TMode|disassembled|functions created|decompiled ok|ERROR|Exception" "$out/ghidra/headless.log" > "$tmp/log" || true
+  grep -E "ApplyIl2CppNames|methods:|TMode|disassembled|functions created|types:|signatures:|decompiled ok|ERROR|Exception" "$out/ghidra/headless.log" > "$tmp/log" || true
   mv "$tmp/log" "$out/ghidra/headless.log"
 else
   echo "::error::Ghidra pass failed for $v (see versions/$v/ghidra/headless.log)"
