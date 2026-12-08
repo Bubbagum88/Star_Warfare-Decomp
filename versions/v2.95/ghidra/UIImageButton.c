@@ -1,10 +1,12 @@
 // UIImageButton - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIImageButton___ctor (UIImageButton_o* __this, const MethodInfo* method);
 // RVA 0x33110
 
-void UIImageButton::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::_ctor(UIImageButton *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void UIImageButton::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,122 +23,134 @@ void UIImageButton::_ctor(undefined4 param_1)
 // bool UIImageButton__get_isEnabled (UIImageButton_o* __this, const MethodInfo* method);
 // RVA 0x33118
 
-uint UIImageButton::get_isEnabled(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UIImageButton::get_isEnabled(UIImageButton *__this,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  uint uVar5;
-  undefined4 *puVar6;
-  int iVar7;
-  int unaff_r6;
-  undefined4 ****ppppuVar8;
-  int *piVar9;
-  undefined8 uVar10;
-  int iStack_24;
-  int iStack_20;
-  undefined4 ****ppppuStack_18;
+  bool bVar1;
+  undefined1 uVar2;
+  UnityEngine_Collider *pUVar3;
+  uint uVar4;
+  UIImageButton *__this_00;
+  undefined4 uVar5;
+  UnityEngine_GameObject *go;
+  UnityEngine_Component *__this_01;
+  UIOrthoCamera *pUVar6;
+  void *method_00;
+  void **ppvVar7;
+  System_String *value;
+  UISprite *__this_02;
+  UIImageButton *unaff_r6;
+  UIImageButton *pUVar8;
+  UIImageButton *pUVar9;
+  UIImageButton **ppUVar10;
+  undefined8 uVar11;
+  UIImageButton *pUStack_24;
+  UnityEngine_Collider *pUStack_20;
+  UIImageButton *pUStack_18;
   undefined4 uStack_14;
   
-  iVar1 = UnityEngine.Component::get_collider(param_1,0);
-  iVar2 = UnityEngine.Object::op_Implicit(0,iVar1,0);
-  if (iVar2 != 1) {
-    return 0;
+  pUVar3 = UnityEngine.Component::get_collider((UnityEngine_Component *)__this,(void *)0x0);
+  bVar1 = UnityEngine.Object::op_Implicit((void *)0x0,(UnityEngine_Object *)pUVar3,(void *)0x0);
+  if (!bVar1) {
+    return false;
   }
-  if (iVar1 != 0) {
-    uVar3 = UnityEngine.Collider::get_enabled(iVar1,0);
-    return uVar3;
+  if (pUVar3 != (UnityEngine_Collider *)0x0) {
+    bVar1 = UnityEngine.Collider::get_enabled(pUVar3,(void *)0x0);
+    return bVar1;
   }
-  uVar10 = func_0x00e899f0();
-  uVar5 = (uint)((ulonglong)uVar10 >> 0x20);
-  iVar2 = (int)uVar10;
-  uStack_14 = 0x37149;
-  piVar9 = &iStack_24;
-  iStack_24 = 0;
-  ppppuVar8 = &ppppuStack_18;
-  iStack_20 = iVar1;
-  ppppuStack_18 = (undefined4 ****)((int)register0x00000054 + -8);
-  iVar1 = UnityEngine.Component::get_collider(iVar2,0);
-  uVar3 = UnityEngine.Object::op_Implicit(0,iVar1,0);
-  if (uVar3 != 1) {
-    return uVar3;
+  uVar11 = func_0x00e899f0();
+  __this_00 = (UIImageButton *)uVar11;
+  uStack_14 = (UIImageButton *)(set_isEnabled + 1);
+  ppUVar10 = &pUStack_24;
+  pUStack_24 = (UIImageButton *)0x0;
+  pUVar8 = (UIImageButton *)&pUStack_18;
+  pUStack_20 = pUVar3;
+  pUStack_18 = (UIImageButton *)((int)register0x00000054 + -8);
+  pUVar3 = UnityEngine.Component::get_collider((UnityEngine_Component *)__this_00,(void *)0x0);
+  bVar1 = UnityEngine.Object::op_Implicit((void *)0x0,(UnityEngine_Object *)pUVar3,(void *)0x0);
+  if (!bVar1) {
+    return bVar1;
   }
-  if (iVar1 == 0) {
-    iVar1 = 0x37193;
-    iVar2 = func_0x00e899f0();
-    unaff_r6 = 0;
+  if (pUVar3 == (UnityEngine_Collider *)0x0) {
+    pUVar9 = (UIImageButton *)0x37193;
+    __this_00 = (UIImageButton *)func_0x00e899f0();
+    unaff_r6 = (UIImageButton *)0x0;
   }
   else {
-    uVar3 = UnityEngine.Collider::get_enabled(iVar1,0);
-    uVar3 = uVar3 ^ uVar5;
-    if (uVar3 != 1) {
-      return uVar3;
+    bVar1 = UnityEngine.Collider::get_enabled(pUVar3,(void *)0x0);
+    uVar4 = (uint)bVar1 ^ (uint)((ulonglong)uVar11 >> 0x20);
+    if (uVar4 != 1) {
+      return SUB41(uVar4,0);
     }
-    UnityEngine.Collider::set_enabled(iVar1,uVar5,0);
-    uVar10 = CONCAT44(iStack_20,iStack_24);
-    piVar9 = (int *)((int)register0x00000054 + -0x10);
-    ppppuVar8 = ppppuStack_18;
-    iVar1 = uStack_14;
+    UnityEngine.Collider::set_enabled(pUVar3,SUB81((ulonglong)uVar11 >> 0x20,0),(void *)0x0);
+    uVar11 = CONCAT44(pUStack_20,pUStack_24);
+    ppUVar10 = (UIImageButton **)((int)register0x00000054 + -0x10);
+    pUVar8 = pUStack_18;
+    pUVar9 = uStack_14;
   }
-  piVar9[-1] = iVar1;
-  piVar9[-2] = (int)ppppuVar8;
-  piVar9[-3] = unaff_r6;
-  *(undefined8 *)(piVar9 + -5) = uVar10;
+  ppUVar10[-1] = pUVar9;
+  ppUVar10[-2] = pUVar8;
+  ppUVar10[-3] = unaff_r6;
+  *(undefined8 *)(ppUVar10 + -5) = uVar11;
   if (cRam0141bef4 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar4;
+    uVar5 = func_0x00e8e7f8(0x38);
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar5;
     cRam0141bef4 = '\x01';
   }
-  uVar3 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar2 + 0x10),0,0);
-  if (uVar3 == 1) {
-    iVar1 = get_isEnabled(iVar2);
-    iVar7 = *(int *)(iVar2 + 0x10);
-    if (iVar1 == 1) {
-      uVar4 = UnityEngine.Component::get_gameObject(iVar2,0);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this_00->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  uVar2 = 0;
+  if (bVar1) {
+    bVar1 = get_isEnabled(__this_00,method_00);
+    __this_02 = __this_00->target;
+    if (bVar1) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_00,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar1 = UICamera::IsHighlighted(0,uVar4,0);
-      if (iVar7 == 0) goto LAB_0003724c;
-      puVar6 = (undefined4 *)(iVar2 + 0x14);
-      if (iVar1 != 0) {
-        puVar6 = (undefined4 *)(iVar2 + 0x18);
+      bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      if (__this_02 == (UISprite *)0x0) goto LAB_0003724c;
+      ppvVar7 = &__this_00->normalSprite;
+      if (bVar1) {
+        ppvVar7 = &__this_00->hoverSprite;
       }
-      uVar4 = *puVar6;
+      value = *ppvVar7;
     }
     else {
-      if (iVar7 == 0) goto LAB_0003724c;
-      uVar4 = *(undefined4 *)(iVar2 + 0x20);
+      if (__this_02 == (UISprite *)0x0) goto LAB_0003724c;
+      value = __this_00->disabledSprite;
     }
-    UISprite::set_spriteName(iVar7,uVar4,0);
-    if (*(int *)(iVar2 + 0x10) == 0) {
+    UISprite::set_spriteName(__this_02,value,(void *)0x0);
+    if (__this_00->target == (UISprite *)0x0) {
 LAB_0003724c:
-      iVar1 = func_0x00e899f0();
-      piVar9[-8] = 0x37251;
-      piVar9[-9] = (int)(piVar9 + -2);
-      piVar9[-10] = iVar7;
-      piVar9[-0xb] = iVar2;
+      __this_01 = (UnityEngine_Component *)func_0x00e899f0();
+      ppUVar10[-8] = (UIImageButton *)(Awake + 1);
+      ppUVar10[-9] = (UIImageButton *)(ppUVar10 + -2);
+      ppUVar10[-10] = (UIImageButton *)__this_02;
+      ppUVar10[-0xb] = __this_00;
       if (cRam0141bef0 == '\0') {
-        uVar4 = func_0x00e8e864(0x80000079);
-        *(undefined4 *)PTR_DAT_0127c660 = uVar4;
+        uVar5 = func_0x00e8e864(0x80000079);
+        *(undefined4 *)PTR_DAT_0127c660 = uVar5;
         cRam0141bef0 = '\x01';
       }
-      uVar3 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar1 + 0x10),0,0);
-      if (uVar3 == 1) {
-        uVar3 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                          (iVar1,*(undefined4 *)PTR_DAT_0127c660);
-        *(uint *)(iVar1 + 0x10) = uVar3;
-        return uVar3;
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,__this_01[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        pUVar6 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                           (__this_01,*(void **)PTR_DAT_0127c660);
+        __this_01[1].klass = pUVar6;
+        return SUB41(pUVar6,0);
       }
-      return uVar3;
+      return false;
     }
-    func_0x00e97d5c(piVar9 + -7,0xb);
-    uVar3 = (**(code **)piVar9[-6])(piVar9[-7]);
+    func_0x00e97d5c(ppUVar10 + -7,0xb);
+    uVar2 = (*ppUVar10[-6]->klass)(ppUVar10[-7]);
   }
-  return uVar3;
+  return (bool)uVar2;
 }
 
 
@@ -144,104 +158,116 @@ LAB_0003724c:
 // void UIImageButton__set_isEnabled (UIImageButton_o* __this, bool value, const MethodInfo* method);
 // RVA 0x33148
 
-void UIImageButton::set_isEnabled(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::set_isEnabled(UIImageButton *__this,bool value,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
-  int unaff_r4;
+  bool bVar1;
+  UnityEngine_Collider *exists;
+  UIImageButton *__this_00;
+  undefined4 uVar2;
+  UnityEngine_GameObject *go;
+  UnityEngine_Component *__this_01;
+  UIOrthoCamera *pUVar3;
+  uint uVar4;
+  void *method_00;
+  void **ppvVar5;
+  System_String *value_00;
+  UIImageButton *unaff_r4;
   uint unaff_r5;
-  int iVar6;
+  UISprite *__this_02;
   undefined4 unaff_r6;
   undefined1 *unaff_r7;
+  undefined1 *puVar6;
   undefined1 *puVar7;
-  undefined1 *puVar8;
   undefined4 unaff_lr;
   undefined1 auStack_94 [128];
   
-  puVar8 = auStack_94 + 0x80;
-  puVar7 = auStack_94 + 0x8c;
-  iVar1 = UnityEngine.Component::get_collider(param_1,0);
-  iVar2 = UnityEngine.Object::op_Implicit(0,iVar1,0);
-  if (iVar2 != 1) {
+  uVar4 = (uint)value;
+  puVar7 = auStack_94 + 0x80;
+  puVar6 = auStack_94 + 0x8c;
+  exists = UnityEngine.Component::get_collider((UnityEngine_Component *)__this,(void *)0x0);
+  bVar1 = UnityEngine.Object::op_Implicit((void *)0x0,(UnityEngine_Object *)exists,(void *)0x0);
+  if (!bVar1) {
     return;
   }
-  if (iVar1 == 0) {
+  if (exists == (UnityEngine_Collider *)0x0) {
     unaff_lr = 0x37193;
-    iVar1 = func_0x00e899f0();
+    __this_00 = (UIImageButton *)func_0x00e899f0();
     unaff_r6 = 0;
   }
   else {
-    uVar3 = UnityEngine.Collider::get_enabled(iVar1,0);
-    if ((uVar3 ^ param_2) != 1) {
+    bVar1 = UnityEngine.Collider::get_enabled(exists,(void *)0x0);
+    if (bVar1 == value) {
       return;
     }
-    UnityEngine.Collider::set_enabled(iVar1,param_2,0);
-    iVar1 = param_1;
-    param_1 = unaff_r4;
-    param_2 = unaff_r5;
-    puVar7 = unaff_r7;
-    puVar8 = (undefined1 *)register0x00000054;
+    UnityEngine.Collider::set_enabled(exists,value,(void *)0x0);
+    __this_00 = __this;
+    __this = unaff_r4;
+    uVar4 = unaff_r5;
+    puVar6 = unaff_r7;
+    puVar7 = (undefined1 *)register0x00000054;
   }
-  *(undefined4 *)(puVar8 + -4) = unaff_lr;
-  *(undefined1 **)(puVar8 + -8) = puVar7;
-  *(undefined4 *)(puVar8 + -0xc) = unaff_r6;
-  *(uint *)(puVar8 + -0x10) = param_2;
-  *(int *)(puVar8 + -0x14) = param_1;
+  *(undefined4 *)(puVar7 + -4) = unaff_lr;
+  *(undefined1 **)(puVar7 + -8) = puVar6;
+  *(undefined4 *)(puVar7 + -0xc) = unaff_r6;
+  *(uint *)(puVar7 + -0x10) = uVar4;
+  *(UIImageButton **)(puVar7 + -0x14) = __this;
   if (cRam0141bef4 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar4;
+    uVar2 = func_0x00e8e7f8(0x38);
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
     cRam0141bef4 = '\x01';
   }
-  iVar2 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar1 + 0x10),0,0);
-  if (iVar2 == 1) {
-    iVar2 = get_isEnabled(iVar1);
-    iVar6 = *(int *)(iVar1 + 0x10);
-    if (iVar2 == 1) {
-      uVar4 = UnityEngine.Component::get_gameObject(iVar1,0);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this_00->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    bVar1 = get_isEnabled(__this_00,method_00);
+    __this_02 = __this_00->target;
+    if (bVar1) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_00,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar2 = UICamera::IsHighlighted(0,uVar4,0);
-      if (iVar6 == 0) goto LAB_0003724c;
-      puVar5 = (undefined4 *)(iVar1 + 0x14);
-      if (iVar2 != 0) {
-        puVar5 = (undefined4 *)(iVar1 + 0x18);
+      bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      if (__this_02 == (UISprite *)0x0) goto LAB_0003724c;
+      ppvVar5 = &__this_00->normalSprite;
+      if (bVar1) {
+        ppvVar5 = &__this_00->hoverSprite;
       }
-      uVar4 = *puVar5;
+      value_00 = *ppvVar5;
     }
     else {
-      if (iVar6 == 0) goto LAB_0003724c;
-      uVar4 = *(undefined4 *)(iVar1 + 0x20);
+      if (__this_02 == (UISprite *)0x0) goto LAB_0003724c;
+      value_00 = __this_00->disabledSprite;
     }
-    UISprite::set_spriteName(iVar6,uVar4,0);
-    if (*(int *)(iVar1 + 0x10) == 0) {
+    UISprite::set_spriteName(__this_02,value_00,(void *)0x0);
+    if (__this_00->target == (UISprite *)0x0) {
 LAB_0003724c:
-      iVar2 = func_0x00e899f0();
-      *(undefined4 *)(puVar8 + -0x20) = 0x37251;
-      *(undefined1 **)(puVar8 + -0x24) = puVar8 + -8;
-      *(int *)(puVar8 + -0x28) = iVar6;
-      *(int *)(puVar8 + -0x2c) = iVar1;
+      __this_01 = (UnityEngine_Component *)func_0x00e899f0();
+      *(undefined4 *)(puVar7 + -0x20) = 0x37251;
+      *(undefined1 **)(puVar7 + -0x24) = puVar7 + -8;
+      *(UISprite **)(puVar7 + -0x28) = __this_02;
+      *(UIImageButton **)(puVar7 + -0x2c) = __this_00;
       if (cRam0141bef0 == '\0') {
-        uVar4 = func_0x00e8e864(0x80000079);
-        *(undefined4 *)PTR_DAT_0127c660 = uVar4;
+        uVar2 = func_0x00e8e864(0x80000079);
+        *(undefined4 *)PTR_DAT_0127c660 = uVar2;
         cRam0141bef0 = '\x01';
       }
-      iVar1 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar2 + 0x10),0,0);
-      if (iVar1 == 1) {
-        uVar4 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                          (iVar2,*(undefined4 *)PTR_DAT_0127c660);
-        *(undefined4 *)(iVar2 + 0x10) = uVar4;
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,__this_01[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        pUVar3 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                           (__this_01,*(void **)PTR_DAT_0127c660);
+        __this_01[1].klass = pUVar3;
         return;
       }
       return;
     }
-    func_0x00e97d5c(puVar8 + -0x1c,0xb);
-    (*(code *)**(undefined4 **)(puVar8 + -0x18))(*(undefined4 *)(puVar8 + -0x1c));
+    func_0x00e97d5c(puVar7 + -0x1c,0xb);
+    (*(code *)**(undefined4 **)(puVar7 + -0x18))(*(undefined4 *)(puVar7 + -0x1c));
   }
   return;
 }
@@ -251,68 +277,73 @@ LAB_0003724c:
 // void UIImageButton__UpdateImage (UIImageButton_o* __this, const MethodInfo* method);
 // RVA 0x33194
 
-void UIImageButton::UpdateImage(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::UpdateImage(UIImageButton *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  int iVar6;
+  bool bVar1;
+  undefined4 uVar2;
+  UnityEngine_GameObject *go;
+  UnityEngine_Component *__this_00;
+  UIOrthoCamera *pUVar3;
+  void *method_00;
+  void **ppvVar4;
+  System_String *value;
+  UISprite *__this_01;
   undefined4 uStack_1c;
-  undefined4 uStack_18;
+  undefined4 *puStack_18;
   
-  iVar4 = (int)register0x00000054 + -8;
   if (cRam0141bef4 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar1;
+    uVar2 = func_0x00e8e7f8(0x38);
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
     cRam0141bef4 = '\x01';
   }
-  iVar2 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar2 == 1) {
-    iVar2 = get_isEnabled(param_1);
-    iVar6 = *(int *)(param_1 + 0x10);
-    if (iVar2 == 1) {
-      uVar1 = UnityEngine.Component::get_gameObject(param_1,0);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    bVar1 = get_isEnabled(__this,method_00);
+    __this_01 = __this->target;
+    if (bVar1) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar2 = UICamera::IsHighlighted(0,uVar1,0);
-      if (iVar6 == 0) goto LAB_0003724c;
-      puVar5 = (undefined4 *)(param_1 + 0x14);
-      if (iVar2 != 0) {
-        puVar5 = (undefined4 *)(param_1 + 0x18);
+      bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      if (__this_01 == (UISprite *)0x0) goto LAB_0003724c;
+      ppvVar4 = &__this->normalSprite;
+      if (bVar1) {
+        ppvVar4 = &__this->hoverSprite;
       }
-      uVar1 = *puVar5;
+      value = *ppvVar4;
     }
     else {
-      if (iVar6 == 0) goto LAB_0003724c;
-      uVar1 = *(undefined4 *)(param_1 + 0x20);
+      if (__this_01 == (UISprite *)0x0) goto LAB_0003724c;
+      value = __this->disabledSprite;
     }
-    UISprite::set_spriteName(iVar6,uVar1,0);
-    if (*(int *)(param_1 + 0x10) == 0) {
+    UISprite::set_spriteName(__this_01,value,(void *)0x0);
+    if (__this->target == (UISprite *)0x0) {
 LAB_0003724c:
-      iVar2 = func_0x00e899f0();
-      uVar1 = 0x37251;
+      __this_00 = (UnityEngine_Component *)func_0x00e899f0();
       if (cRam0141bef0 == '\0') {
-        uVar3 = func_0x00e8e864(0x80000079);
-        *(undefined4 *)PTR_DAT_0127c660 = uVar3;
+        uVar2 = func_0x00e8e864(0x80000079);
+        *(undefined4 *)PTR_DAT_0127c660 = uVar2;
         cRam0141bef0 = '\x01';
       }
-      iVar4 = UnityEngine.Object::op_Equality
-                        (0,*(undefined4 *)(iVar2 + 0x10),0,0,param_1,iVar6,iVar4,uVar1);
-      if (iVar4 == 1) {
-        uVar1 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                          (iVar2,*(undefined4 *)PTR_DAT_0127c660);
-        *(undefined4 *)(iVar2 + 0x10) = uVar1;
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        pUVar3 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                           (__this_00,*(void **)PTR_DAT_0127c660);
+        __this_00[1].klass = pUVar3;
         return;
       }
       return;
     }
     func_0x00e97d5c(&uStack_1c,0xb);
-    (*(code *)*uStack_18)(uStack_1c);
+    (*(code *)*puStack_18)(uStack_1c);
   }
   return;
 }
@@ -322,22 +353,28 @@ LAB_0003724c:
 // void UIImageButton__Awake (UIImageButton_o* __this, const MethodInfo* method);
 // RVA 0x33250
 
-void UIImageButton::Awake(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::Awake(UIImageButton *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  bool bVar1;
+  undefined4 uVar2;
+  UISprite *pUVar3;
   
   if (cRam0141bef0 == '\0') {
-    uVar1 = func_0x00e8e864(0x80000079);
-    *(undefined4 *)PTR_DAT_0127c660 = uVar1;
+    uVar2 = func_0x00e8e864(0x80000079);
+    *(undefined4 *)PTR_DAT_0127c660 = uVar2;
     cRam0141bef0 = '\x01';
   }
-  iVar2 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar2 == 1) {
-    uVar1 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                      (param_1,*(undefined4 *)PTR_DAT_0127c660);
-    *(undefined4 *)(param_1 + 0x10) = uVar1;
+  bVar1 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    pUVar3 = (UISprite *)
+             UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                       ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c660);
+    __this->target = pUVar3;
     return;
   }
   return;
@@ -348,68 +385,73 @@ void UIImageButton::Awake(int param_1)
 // void UIImageButton__OnEnable (UIImageButton_o* __this, const MethodInfo* method);
 // RVA 0x332ac
 
-void UIImageButton::OnEnable(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::OnEnable(UIImageButton *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  int iVar6;
+  bool bVar1;
+  undefined4 uVar2;
+  UnityEngine_GameObject *go;
+  UnityEngine_Component *__this_00;
+  UIOrthoCamera *pUVar3;
+  void *method_00;
+  void **ppvVar4;
+  System_String *value;
+  UISprite *__this_01;
   undefined4 uStack_1c;
-  undefined4 uStack_18;
+  undefined4 *puStack_18;
   
-  iVar4 = (int)register0x00000054 + -8;
   if (cRam0141bef4 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar1;
+    uVar2 = func_0x00e8e7f8(0x38);
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
     cRam0141bef4 = '\x01';
   }
-  iVar2 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar2 == 1) {
-    iVar2 = get_isEnabled(param_1);
-    iVar6 = *(int *)(param_1 + 0x10);
-    if (iVar2 == 1) {
-      uVar1 = UnityEngine.Component::get_gameObject(param_1,0);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    bVar1 = get_isEnabled(__this,method_00);
+    __this_01 = __this->target;
+    if (bVar1) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar2 = UICamera::IsHighlighted(0,uVar1,0);
-      if (iVar6 == 0) goto LAB_0003724c;
-      puVar5 = (undefined4 *)(param_1 + 0x14);
-      if (iVar2 != 0) {
-        puVar5 = (undefined4 *)(param_1 + 0x18);
+      bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      if (__this_01 == (UISprite *)0x0) goto LAB_0003724c;
+      ppvVar4 = &__this->normalSprite;
+      if (bVar1) {
+        ppvVar4 = &__this->hoverSprite;
       }
-      uVar1 = *puVar5;
+      value = *ppvVar4;
     }
     else {
-      if (iVar6 == 0) goto LAB_0003724c;
-      uVar1 = *(undefined4 *)(param_1 + 0x20);
+      if (__this_01 == (UISprite *)0x0) goto LAB_0003724c;
+      value = __this->disabledSprite;
     }
-    UISprite::set_spriteName(iVar6,uVar1,0);
-    if (*(int *)(param_1 + 0x10) == 0) {
+    UISprite::set_spriteName(__this_01,value,(void *)0x0);
+    if (__this->target == (UISprite *)0x0) {
 LAB_0003724c:
-      iVar2 = func_0x00e899f0();
-      uVar1 = 0x37251;
+      __this_00 = (UnityEngine_Component *)func_0x00e899f0();
       if (cRam0141bef0 == '\0') {
-        uVar3 = func_0x00e8e864(0x80000079);
-        *(undefined4 *)PTR_DAT_0127c660 = uVar3;
+        uVar2 = func_0x00e8e864(0x80000079);
+        *(undefined4 *)PTR_DAT_0127c660 = uVar2;
         cRam0141bef0 = '\x01';
       }
-      iVar4 = UnityEngine.Object::op_Equality
-                        (0,*(undefined4 *)(iVar2 + 0x10),0,0,param_1,iVar6,iVar4,uVar1);
-      if (iVar4 == 1) {
-        uVar1 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                          (iVar2,*(undefined4 *)PTR_DAT_0127c660);
-        *(undefined4 *)(iVar2 + 0x10) = uVar1;
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        pUVar3 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                           (__this_00,*(void **)PTR_DAT_0127c660);
+        __this_00[1].klass = pUVar3;
         return;
       }
       return;
     }
     func_0x00e97d5c(&uStack_1c,0xb);
-    (*(code *)*uStack_18)(uStack_1c);
+    (*(code *)*puStack_18)(uStack_1c);
   }
   return;
 }
@@ -419,58 +461,67 @@ LAB_0003724c:
 // void UIImageButton__OnHover (UIImageButton_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x332b0
 
-void UIImageButton::OnHover(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::OnHover(UIImageButton *__this,bool isOver,void *method)
 
 {
   int iVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar2;
+  UnityEngine_GameObject *go;
+  UnityEngine_Component *__this_00;
+  UIOrthoCamera *pUVar3;
+  UIImageButton *__this_01;
   undefined4 uVar4;
-  undefined4 *puVar5;
-  int iVar6;
+  void *method_00;
+  void **ppvVar5;
+  System_String *value;
+  uint uVar6;
+  UISprite *__this_02;
   undefined8 uVar7;
-  int *piVar8;
   int *piStack_34;
   undefined4 *puStack_30;
-  int iStack_2c;
+  UIImageButton *pUStack_2c;
   undefined4 *puStack_28;
   int iStack_20;
   undefined4 uStack_1c;
   undefined4 uStack_18;
   undefined4 uStack_14;
   
+  uVar6 = (uint)isOver;
   iVar1 = (int)register0x00000054 + -8;
-  iVar3 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if ((iVar3 != 1) ||
-     (iVar3 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0), iVar3 != 1))
-  {
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if ((!bVar2) ||
+     (bVar2 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                         (void *)0x0), !bVar2)) {
     return;
   }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    puVar5 = (undefined4 *)(param_1 + 0x14);
-    if (param_2 != 0) {
-      puVar5 = (undefined4 *)(param_1 + 0x18);
+  if (__this->target != (UISprite *)0x0) {
+    ppvVar5 = &__this->normalSprite;
+    if (uVar6 != 0) {
+      ppvVar5 = &__this->hoverSprite;
     }
-    UISprite::set_spriteName(*(int *)(param_1 + 0x10),*puVar5,0);
-    if (*(int *)(param_1 + 0x10) != 0) {
+    UISprite::set_spriteName(__this->target,*ppvVar5,(void *)0x0);
+    if (__this->target != (UISprite *)0x0) {
       func_0x00e97d5c(&uStack_18,0xb);
       (*(code *)*uStack_14)(uStack_18);
       return;
     }
   }
   uVar7 = func_0x00e899f0();
-  iVar3 = (int)uVar7;
+  __this_01 = (UIImageButton *)uVar7;
   uStack_1c = 0x37309;
   iStack_20 = iVar1;
   if ((int)((ulonglong)uVar7 >> 0x20) == 1) {
-    if (*(int *)(iVar3 + 0x10) == 0) {
+    if (__this_01->target == (UISprite *)0x0) {
       func_0x00e899f0();
     }
     else {
-      UISprite::set_spriteName(*(int *)(iVar3 + 0x10),*(undefined4 *)(iVar3 + 0x1c),0);
-      if (*(int *)(iVar3 + 0x10) != 0) {
-        func_0x00e97d5c(&iStack_2c,0xb);
-        (*(code *)*puStack_28)(iStack_2c);
+      UISprite::set_spriteName(__this_01->target,__this_01->pressedSprite,(void *)0x0);
+      if (__this_01->target != (UISprite *)0x0) {
+        func_0x00e97d5c(&pUStack_2c,0xb);
+        (*(code *)*puStack_28)(pUStack_2c);
         return;
       }
     }
@@ -486,52 +537,52 @@ void UIImageButton::OnHover(int param_1,int param_2)
     return;
   }
   uStack_1c = 0x37309;
-  piVar8 = &iStack_20;
-  iStack_2c = param_1;
-  puStack_28 = (undefined4 *)param_2;
+  pUStack_2c = __this;
+  puStack_28 = (undefined4 *)uVar6;
   if (cRam0141bef4 == '\0') {
     uVar4 = func_0x00e8e7f8(0x38);
     *(undefined4 *)PTR_DAT_0127c7fc = uVar4;
     cRam0141bef4 = '\x01';
   }
-  iVar1 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar3 + 0x10),0,0);
-  if (iVar1 == 1) {
-    iVar1 = get_isEnabled(iVar3);
-    iVar6 = *(int *)(iVar3 + 0x10);
-    if (iVar1 == 1) {
-      uVar4 = UnityEngine.Component::get_gameObject(iVar3,0);
+  bVar2 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this_01->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar2) {
+    bVar2 = get_isEnabled(__this_01,method_00);
+    __this_02 = __this_01->target;
+    if (bVar2) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_01,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar1 = UICamera::IsHighlighted(0,uVar4,0);
-      if (iVar6 == 0) goto LAB_0003724c;
-      puVar5 = (undefined4 *)(iVar3 + 0x14);
-      if (iVar1 != 0) {
-        puVar5 = (undefined4 *)(iVar3 + 0x18);
+      bVar2 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      if (__this_02 == (UISprite *)0x0) goto LAB_0003724c;
+      ppvVar5 = &__this_01->normalSprite;
+      if (bVar2) {
+        ppvVar5 = &__this_01->hoverSprite;
       }
-      uVar4 = *puVar5;
+      value = *ppvVar5;
     }
     else {
-      if (iVar6 == 0) goto LAB_0003724c;
-      uVar4 = *(undefined4 *)(iVar3 + 0x20);
+      if (__this_02 == (UISprite *)0x0) goto LAB_0003724c;
+      value = __this_01->disabledSprite;
     }
-    UISprite::set_spriteName(iVar6,uVar4,0);
-    if (*(int *)(iVar3 + 0x10) == 0) {
+    UISprite::set_spriteName(__this_02,value,(void *)0x0);
+    if (__this_01->target == (UISprite *)0x0) {
 LAB_0003724c:
-      iVar1 = func_0x00e899f0();
-      uVar4 = 0x37251;
+      __this_00 = (UnityEngine_Component *)func_0x00e899f0();
       if (cRam0141bef0 == '\0') {
-        uVar2 = func_0x00e8e864(0x80000079);
-        *(undefined4 *)PTR_DAT_0127c660 = uVar2;
+        uVar4 = func_0x00e8e864(0x80000079);
+        *(undefined4 *)PTR_DAT_0127c660 = uVar4;
         cRam0141bef0 = '\x01';
       }
-      iVar3 = UnityEngine.Object::op_Equality
-                        (0,*(undefined4 *)(iVar1 + 0x10),0,0,iVar3,iVar6,piVar8,uVar4);
-      if (iVar3 == 1) {
-        uVar4 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                          (iVar1,*(undefined4 *)PTR_DAT_0127c660);
-        *(undefined4 *)(iVar1 + 0x10) = uVar4;
+      bVar2 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar2) {
+        pUVar3 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                           (__this_00,*(void **)PTR_DAT_0127c660);
+        __this_00[1].klass = pUVar3;
         return;
       }
       return;
@@ -547,33 +598,38 @@ LAB_0003724c:
 // void UIImageButton__OnPress (UIImageButton_o* __this, bool pressed, const MethodInfo* method);
 // RVA 0x33308
 
-void UIImageButton::OnPress(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIImageButton::OnPress(UIImageButton *__this,bool pressed,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
-  int iVar6;
+  bool bVar1;
+  UnityEngine_GameObject *go;
+  UnityEngine_Component *__this_00;
+  UIOrthoCamera *pUVar2;
+  undefined4 uVar3;
+  void *method_00;
+  void **ppvVar4;
+  System_String *value;
+  UISprite *__this_01;
   int iStack_1c;
   undefined4 *puStack_18;
   undefined4 uStack_14;
   undefined4 *in_stack_fffffff0;
   
-  if (param_2 == 1) {
-    if (*(int *)(param_1 + 0x10) == 0) {
+  if (pressed) {
+    if (__this->target == (UISprite *)0x0) {
       func_0x00e899f0();
     }
     else {
-      UISprite::set_spriteName(*(int *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x1c),0);
-      if (*(int *)(param_1 + 0x10) != 0) {
+      UISprite::set_spriteName(__this->target,__this->pressedSprite,(void *)0x0);
+      if (__this->target != (UISprite *)0x0) {
         func_0x00e97d5c(&uStack_14,0xb);
         (*(code *)*in_stack_fffffff0)(uStack_14);
         return;
       }
     }
-    uVar4 = func_0x00e899f0();
+    uVar3 = func_0x00e899f0();
     puStack_18 = (undefined4 *)0x3734f;
     iStack_1c = (int)register0x00000054 + -8;
     if (pcRam014249f4 == (code *)0x0) {
@@ -581,53 +637,53 @@ void UIImageButton::OnPress(int param_1,int param_2)
     }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (*pcRam014249f4)(uVar4);
+    (*pcRam014249f4)(uVar3);
     return;
   }
-  iVar3 = (int)register0x00000054 + -8;
   if (cRam0141bef4 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar4;
+    uVar3 = func_0x00e8e7f8(0x38);
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
     cRam0141bef4 = '\x01';
   }
-  iVar1 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar1 == 1) {
-    iVar1 = get_isEnabled(param_1);
-    iVar6 = *(int *)(param_1 + 0x10);
-    if (iVar1 == 1) {
-      uVar4 = UnityEngine.Component::get_gameObject(param_1,0);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    bVar1 = get_isEnabled(__this,method_00);
+    __this_01 = __this->target;
+    if (bVar1) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar1 = UICamera::IsHighlighted(0,uVar4,0);
-      if (iVar6 == 0) goto LAB_0003724c;
-      puVar5 = (undefined4 *)(param_1 + 0x14);
-      if (iVar1 != 0) {
-        puVar5 = (undefined4 *)(param_1 + 0x18);
+      bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      if (__this_01 == (UISprite *)0x0) goto LAB_0003724c;
+      ppvVar4 = &__this->normalSprite;
+      if (bVar1) {
+        ppvVar4 = &__this->hoverSprite;
       }
-      uVar4 = *puVar5;
+      value = *ppvVar4;
     }
     else {
-      if (iVar6 == 0) goto LAB_0003724c;
-      uVar4 = *(undefined4 *)(param_1 + 0x20);
+      if (__this_01 == (UISprite *)0x0) goto LAB_0003724c;
+      value = __this->disabledSprite;
     }
-    UISprite::set_spriteName(iVar6,uVar4,0);
-    if (*(int *)(param_1 + 0x10) == 0) {
+    UISprite::set_spriteName(__this_01,value,(void *)0x0);
+    if (__this->target == (UISprite *)0x0) {
 LAB_0003724c:
-      iVar1 = func_0x00e899f0();
-      uVar4 = 0x37251;
+      __this_00 = (UnityEngine_Component *)func_0x00e899f0();
       if (cRam0141bef0 == '\0') {
-        uVar2 = func_0x00e8e864(0x80000079);
-        *(undefined4 *)PTR_DAT_0127c660 = uVar2;
+        uVar3 = func_0x00e8e864(0x80000079);
+        *(undefined4 *)PTR_DAT_0127c660 = uVar3;
         cRam0141bef0 = '\x01';
       }
-      iVar3 = UnityEngine.Object::op_Equality
-                        (0,*(undefined4 *)(iVar1 + 0x10),0,0,param_1,iVar6,iVar3,uVar4);
-      if (iVar3 == 1) {
-        uVar4 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                          (iVar1,*(undefined4 *)PTR_DAT_0127c660);
-        *(undefined4 *)(iVar1 + 0x10) = uVar4;
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        pUVar2 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                           (__this_00,*(void **)PTR_DAT_0127c660);
+        __this_00[1].klass = pUVar2;
         return;
       }
       return;

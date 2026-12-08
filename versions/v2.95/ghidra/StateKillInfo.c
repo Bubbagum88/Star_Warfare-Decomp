@@ -1,19 +1,21 @@
 // StateKillInfo - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void StateKillInfo___ctor (StateKillInfo_o* __this, const MethodInfo* method);
 // RVA 0x230198
 
-void StateKillInfo::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateKillInfo::_ctor(StateKillInfo *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x20) = 0x3e4ccccd;
+  __this->mFadeOutSpeed = 0.2;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -22,10 +24,12 @@ void StateKillInfo::_ctor(int param_1)
 // void StateKillInfo__Awake (StateKillInfo_o* __this, const MethodInfo* method);
 // RVA 0x2301a8
 
-void StateKillInfo::Awake(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateKillInfo::Awake(StateKillInfo *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x1c) = 0x3f800000;
+  __this->mAlpha = 1.0;
   return;
 }
 
@@ -34,28 +38,33 @@ void StateKillInfo::Awake(int param_1)
 // bool StateKillInfo__FadeOut (StateKillInfo_o* __this, const MethodInfo* method);
 // RVA 0x2301b0
 
-bool StateKillInfo::FadeOut(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool StateKillInfo::FadeOut(StateKillInfo *__this,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  StateKillInfo *__this_00;
+  undefined4 extraout_r0;
+  float in_s0;
+  float a;
+  float a_00;
+  float fVar1;
   undefined8 unaff_d8;
-  undefined4 uVar3;
+  float fVar2;
   undefined8 unaff_d9;
-  undefined8 uVar4;
+  undefined8 uVar3;
   
-  uVar1 = SetAlpha(param_1,*(undefined4 *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x1c));
-  SetAlpha(uVar1,*(undefined4 *)(param_1 + 0x14),*(undefined4 *)(param_1 + 0x1c));
-  SetAlpha(*(undefined4 *)(param_1 + 0x18),*(undefined4 *)(param_1 + 0x18),
-           *(undefined4 *)(param_1 + 0x1c));
-  uVar2 = *(undefined4 *)(param_1 + 0x1c);
-  uVar3 = *(undefined4 *)(param_1 + 0x20);
-  uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-  uVar4 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),uVar3),CONCAT44(uVar1,uVar1),2
-                          ,0x20);
-  uVar4 = FloatVectorSub(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar2),uVar4,2,0x20);
-  *(float *)(param_1 + 0x1c) = (float)uVar4;
-  return 0.0 < (float)uVar4;
+  SetAlpha(__this,__this->killer,in_s0,(void *)__this->mAlpha);
+  SetAlpha(__this_00,__this->action,a,(void *)__this->mAlpha);
+  SetAlpha((StateKillInfo *)__this->killed,__this->killed,a_00,(void *)__this->mAlpha);
+  fVar1 = __this->mAlpha;
+  fVar2 = __this->mFadeOutSpeed;
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  uVar3 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),fVar2),
+                          CONCAT44(extraout_r0,extraout_r0),2,0x20);
+  uVar3 = FloatVectorSub(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),fVar1),uVar3,2,0x20);
+  __this->mAlpha = (float)uVar3;
+  return 0.0 < (float)uVar3;
 }
 
 
@@ -63,176 +72,229 @@ bool StateKillInfo::FadeOut(int param_1)
 // void StateKillInfo__SetAlpha (StateKillInfo_o* __this, UISprite_o* sprite, float a, const MethodInfo* method);
 // RVA 0x230224
 
-undefined4 StateKillInfo::SetAlpha(undefined4 param_1,int param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateKillInfo::SetAlpha(StateKillInfo *__this,UISprite *sprite,float a,void *method)
 
 {
   uint uVar1;
-  int iVar2;
-  undefined **ppuVar3;
-  uint uVar4;
+  undefined *puVar2;
+  bool bVar3;
+  int iVar4;
+  StateKillInfo *__this_00;
+  undefined4 uVar5;
+  System_String *pSVar6;
+  StateKillInfo *__this_01;
+  StateKillInfo *__this_02;
+  UserStateUI *__this_03;
+  int iVar7;
+  void *pvVar8;
+  UISprite *id;
+  uint uVar9;
   int extraout_r1;
-  int *extraout_r2;
-  int *extraout_r3;
-  int iVar5;
-  undefined *puVar6;
-  int *piVar7;
-  undefined *puVar8;
-  int *piVar9;
-  undefined *puVar10;
-  int iVar11;
-  undefined4 uVar12;
-  undefined8 uVar13;
+  UIWidget *actionId;
+  UIWidget *extraout_r2;
+  void *method_00;
+  void *method_01;
+  UIWidget *id_00;
+  UISprite *pUVar10;
+  UISprite *__this_04;
+  undefined4 *puVar11;
+  UIWidget *pUVar12;
+  UISprite *pUVar13;
+  UIWidget *pUVar14;
+  float extraout_s0;
+  float extraout_s0_00;
+  UnityEngine_Color UVar15;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  undefined1 extraout_var_04 [12];
+  undefined1 extraout_var_05 [12];
+  undefined1 extraout_var_06 [12];
+  undefined1 extraout_var_07 [12];
+  undefined1 extraout_var_08 [12];
+  undefined1 extraout_var_09 [12];
+  undefined1 extraout_var_10 [12];
+  undefined1 extraout_var_11 [12];
+  undefined1 extraout_var_12 [12];
+  undefined1 extraout_var_13 [12];
+  undefined1 extraout_var_14 [12];
+  undefined1 extraout_var_15 [12];
+  undefined1 extraout_var_16 [12];
+  float r;
+  float g;
+  float b;
+  float a_00;
   int iStack_e8;
-  undefined *puStack_e4;
-  int *piStack_e0;
-  undefined *puStack_dc;
-  undefined4 **ppuStack_d8;
+  UISprite *pUStack_e4;
+  UIWidget *pUStack_e0;
+  UISprite *pUStack_dc;
+  UnityEngine_Transform **ppUStack_d8;
   undefined4 uStack_d4;
-  undefined *puStack_d0;
+  UISprite *pUStack_d0;
   undefined4 uStack_cc;
-  int *piStack_c8;
-  int aiStack_c4 [4];
-  int aiStack_b4 [4];
-  int iStack_a4;
-  int iStack_a0;
-  int iStack_9c;
-  undefined *puStack_98;
-  undefined4 uStack_94;
-  undefined4 *puStack_90;
-  undefined4 *puStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined1 auStack_54 [8];
-  undefined4 uStack_4c;
-  undefined1 auStack_44 [4];
-  undefined4 uStack_40;
-  undefined4 auStack_34 [4];
+  UIWidget *pUStack_c8;
+  undefined4 auStack_c4 [4];
+  undefined4 auStack_b4 [4];
+  UnityEngine_Material *apUStack_a4 [3];
+  UISprite *pUStack_98;
+  UnityEngine_Material *pUStack_94;
+  UIPanel *pUStack_90;
+  UnityEngine_Transform *pUStack_74;
+  UIPanel *pUStack_70;
+  UIGeometry *pUStack_6c;
+  UnityEngine_GameObject *pUStack_68;
+  void *pvStack_64;
+  float fStack_60;
+  float fStack_5c;
+  UIGeometry *pUStack_58;
+  undefined1 auStack_54 [16];
+  undefined1 auStack_44 [16];
+  undefined1 auStack_34 [16];
   
-  if (param_2 != 0) {
-    UIWidget::get_color(auStack_34,param_2,0);
-    UIWidget::get_color(auStack_44,param_2,0);
-    uVar12 = UIWidget::get_color(auStack_54,param_2,0);
-    uStack_60 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-    uStack_5c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-    uStack_58 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    uStack_68 = 0;
-    uStack_64 = 0;
-    uStack_6c = param_3;
-    UnityEngine.Color::_ctor(uVar12,&uStack_64,auStack_34[0],uStack_40,uStack_4c);
-    uStack_6c = uStack_58;
-    uStack_68 = 0;
-    uVar12 = UIWidget::set_color(param_2,uStack_64,uStack_60,uStack_5c);
-    return uVar12;
+  if (sprite != (UISprite *)0x0) {
+    UIWidget::get_color((UIWidget *)auStack_34,sprite);
+    UIWidget::get_color((UIWidget *)auStack_44,sprite);
+    UVar15 = UIWidget::get_color((UIWidget *)auStack_54,sprite);
+    fStack_60 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    fStack_5c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    pUStack_58 = *(UIGeometry **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    pUStack_68 = (UnityEngine_GameObject *)0x0;
+    pvStack_64 = (void *)0x0;
+    pUStack_6c = method;
+    UnityEngine.Color::_ctor(UVar15,r,g,b,a_00,&pvStack_64);
+    pUStack_6c = pUStack_58;
+    pUStack_68 = (UnityEngine_GameObject *)0x0;
+    UIWidget::set_color((UIWidget *)sprite,UVar15,pvStack_64);
+    return;
   }
-  uVar13 = func_0x00e899f0();
-  puVar10 = (undefined *)((ulonglong)uVar13 >> 0x20);
-  iVar2 = (int)uVar13;
-  uStack_70 = 0x2342a3;
-  puStack_74 = auStack_34 + 0xb;
-  if (cRam0141e93c == '\0') {
-    uVar12 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar12;
-    cRam0141e93c = '\x01';
+  iVar4 = func_0x00e899f0(a,__this);
+  UVar15.g = (float)extraout_var._0_4_;
+  UVar15.b = (float)extraout_var._4_4_;
+  UVar15.a = (float)extraout_var._8_4_;
+  UVar15.r = extraout_s0;
+  pUStack_70 = (UIPanel *)0x2342a3;
+  __this_00 = (StateKillInfo *)(uint)bRam0141e93c;
+  pUVar12 = actionId;
+  pUStack_74 = (UnityEngine_Transform *)(auStack_34 + 0x2c);
+  if (__this_00 == (StateKillInfo *)0x0) {
+    uVar5 = func_0x00e8e7f8(0x123);
+    UVar15.g = (float)extraout_var_00._0_4_;
+    UVar15.b = (float)extraout_var_00._4_4_;
+    UVar15.a = (float)extraout_var_00._8_4_;
+    UVar15.r = extraout_s0_00;
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar5;
+    __this_00 = (StateKillInfo *)0x1;
+    bRam0141e93c = 1;
+    pUVar12 = extraout_r2;
   }
-  iVar5 = *(int *)(iVar2 + 0x10);
-  uVar12 = GetSpriteName(cRam0141e93c,puVar10);
-  puVar6 = (undefined *)0x0;
-  piVar9 = extraout_r2;
-  if (iVar5 == 0) {
+  pUVar10 = *(UISprite **)(iVar4 + 0x10);
+  pSVar6 = GetSpriteName(__this_00,(int)id,pUVar12);
+  __this_04 = (UISprite *)0x0;
+  pUVar12 = actionId;
+  pUVar13 = id;
+  if (pUVar10 == (UISprite *)0x0) {
 LAB_0023474a:
     func_0x00e899f0();
   }
   else {
-    uVar12 = UISprite::set_spriteName(iVar5,uVar12,0);
-    iVar5 = *(int *)(iVar2 + 0x18);
-    uVar12 = GetSpriteName(uVar12,extraout_r3);
-    puVar6 = (undefined *)0x0;
-    if (iVar5 == 0) goto LAB_0023474a;
-    uVar12 = UISprite::set_spriteName(iVar5,uVar12,0);
-    puVar6 = *(undefined **)(iVar2 + 0x14);
-    uVar12 = GetActionSpriteName(uVar12,extraout_r2);
-    if (puVar6 == (undefined *)0x0) goto LAB_0023474a;
-    UISprite::set_spriteName(puVar6,uVar12,0);
-    iVar5 = UserStateUI::GetInstance(0,0);
-    if (iVar5 == 0) goto LAB_0023474a;
-    iVar5 = UserStateUI::IsTeamMode(iVar5,0);
-    puVar8 = PTR_DAT_0127ccd8;
-    if (iVar5 == 1) {
-      uVar4 = (int)puVar10 >> 0x1f;
-      uVar1 = (int)extraout_r3 >> 0x1f;
-      if (extraout_r2 == (int *)0x4) {
-        piVar9 = *(int **)(iVar2 + 0x10);
-        iVar5 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar5 = *(int *)puVar8;
+    UISprite::set_spriteName(pUVar10,pSVar6,(void *)0x0);
+    pUVar10 = *(UISprite **)(iVar4 + 0x18);
+    pSVar6 = GetSpriteName(__this_01,(int)id_00,method_00);
+    __this_04 = (UISprite *)0x0;
+    if (pUVar10 == (UISprite *)0x0) goto LAB_0023474a;
+    UISprite::set_spriteName(pUVar10,pSVar6,(void *)0x0);
+    __this_04 = *(UISprite **)(iVar4 + 0x14);
+    pSVar6 = GetActionSpriteName(__this_02,(int)actionId,method_01);
+    if (__this_04 == (UISprite *)0x0) goto LAB_0023474a;
+    UISprite::set_spriteName(__this_04,pSVar6,(void *)0x0);
+    __this_03 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_03 == (UserStateUI *)0x0) goto LAB_0023474a;
+    bVar3 = UserStateUI::IsTeamMode(__this_03,(void *)0x0);
+    puVar2 = PTR_DAT_0127ccd8;
+    if (bVar3) {
+      uVar9 = (int)id >> 0x1f;
+      uVar1 = (int)id_00 >> 0x1f;
+      if (actionId == (UIWidget *)0x4) {
+        pUVar12 = *(UIWidget **)(iVar4 + 0x10);
+        iVar7 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+          UVar15.r = (float)func_0x00e97f1c();
+          UVar15.g = (float)extraout_var_03._0_4_;
+          UVar15.b = (float)extraout_var_03._4_4_;
+          UVar15.a = (float)extraout_var_03._8_4_;
+          iVar7 = *(int *)puVar2;
         }
-        puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 600);
-        if (puVar6 != (undefined *)0x0) {
-          puVar10 = (undefined *)((int)(puVar10 + (uVar4 >> 0x1e)) >> 2);
-          if (*(undefined **)(puVar6 + 0xc) <= puVar10) {
+        __this_04 = *(UISprite **)(*(int *)(iVar7 + 0x50) + 600);
+        if (__this_04 != (UISprite *)0x0) {
+          pUVar13 = (UISprite *)((int)((int)&id->klass + (uVar9 >> 0x1e)) >> 2);
+          if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= pUVar13) {
             func_0x00e89b48();
-            func_0x00e89944();
+            UVar15.r = (float)func_0x00e89944();
+            UVar15.g = (float)extraout_var_04._0_4_;
+            UVar15.b = (float)extraout_var_04._4_4_;
+            UVar15.a = (float)extraout_var_04._8_4_;
           }
-          if (piVar9 != (int *)0x0) {
-            puStack_d0 = *(undefined **)(puVar6 + (int)puVar10 * 0x10 + 0x1c);
+          if (pUVar12 != (UIWidget *)0x0) {
+            pUStack_d0 = (UISprite *)(&__this_04->mColor)[(int)pUVar13].g;
             uStack_cc = 0;
-            UIWidget::set_color(piVar9,*(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x10),
-                                *(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x14),
-                                *(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x18));
-            piVar9 = *(int **)(*(int *)(*(int *)puVar8 + 0x50) + 0x25c);
-            if (piVar9 != (int *)0x0) {
-              puVar6 = *(undefined **)(iVar2 + 0x18);
-              puVar10 = (undefined *)((int)((int)extraout_r3 + (uVar1 >> 0x1e)) >> 2);
-              if ((undefined *)piVar9[3] <= puVar10) {
+            UIWidget::set_color(pUVar12,UVar15,(&__this_04->mMat)[(int)pUVar13 * 4]);
+            pUVar12 = *(UIWidget **)(*(int *)(*(int *)puVar2 + 0x50) + 0x25c);
+            if (pUVar12 != (UIWidget *)0x0) {
+              __this_04 = *(UISprite **)(iVar4 + 0x18);
+              pUVar13 = (UISprite *)((int)((int)&id_00->klass + (uVar1 >> 0x1e)) >> 2);
+              if ((pUVar12->m_UnityRuntimeReferenceData).cachedPtr <= pUVar13) {
                 func_0x00e89b48();
-                func_0x00e89944();
+                UVar15.r = (float)func_0x00e89944();
+                UVar15.g = (float)extraout_var_05._0_4_;
+                UVar15.b = (float)extraout_var_05._4_4_;
+                UVar15.a = (float)extraout_var_05._8_4_;
               }
-              if (puVar6 != (undefined *)0x0) {
+              if (__this_04 != (UISprite *)0x0) {
 LAB_002345f0:
-                iStack_a4 = piVar9[(int)puVar10 * 4 + 4];
-                iStack_a0 = piVar9[(int)puVar10 * 4 + 5];
-                iStack_9c = piVar9[(int)puVar10 * 4 + 6];
-                puStack_d0 = (undefined *)piVar9[(int)puVar10 * 4 + 7];
+                apUStack_a4[0] = (&pUVar12->mMat)[(int)pUVar13 * 4];
+                pUStack_d0 = (UISprite *)(&pUVar12->mColor)[(int)pUVar13].g;
 LAB_00234604:
-                puVar8 = puVar6;
+                pUVar10 = __this_04;
                 goto LAB_00234640;
               }
             }
           }
         }
       }
-      else if ((undefined *)((int)extraout_r2 + -6) < (undefined *)0x3) {
-        piVar9 = *(int **)(iVar2 + 0x10);
-        iVar5 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar5 = *(int *)puVar8;
+      else if ((undefined1 *)((int)&actionId[-1].mVisibleFlag + 2U) < (undefined1 *)0x3) {
+        pUVar12 = *(UIWidget **)(iVar4 + 0x10);
+        iVar7 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+          UVar15.r = (float)func_0x00e97f1c();
+          UVar15.g = (float)extraout_var_01._0_4_;
+          UVar15.b = (float)extraout_var_01._4_4_;
+          UVar15.a = (float)extraout_var_01._8_4_;
+          iVar7 = *(int *)puVar2;
         }
-        puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 0x25c);
-        if (puVar6 != (undefined *)0x0) {
-          puVar10 = (undefined *)((int)(puVar10 + (uVar4 >> 0x1e)) >> 2);
-          if (*(undefined **)(puVar6 + 0xc) <= puVar10) {
+        __this_04 = *(UISprite **)(*(int *)(iVar7 + 0x50) + 0x25c);
+        if (__this_04 != (UISprite *)0x0) {
+          pUVar13 = (UISprite *)((int)((int)&id->klass + (uVar9 >> 0x1e)) >> 2);
+          if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= pUVar13) {
             func_0x00e89b48();
-            func_0x00e89944();
+            UVar15.r = (float)func_0x00e89944();
+            UVar15.g = (float)extraout_var_02._0_4_;
+            UVar15.b = (float)extraout_var_02._4_4_;
+            UVar15.a = (float)extraout_var_02._8_4_;
           }
-          if (piVar9 != (int *)0x0) {
-            puStack_d0 = *(undefined **)(puVar6 + (int)puVar10 * 0x10 + 0x1c);
+          if (pUVar12 != (UIWidget *)0x0) {
+            pUStack_d0 = (UISprite *)(&__this_04->mColor)[(int)pUVar13].g;
             uStack_cc = 0;
-            UIWidget::set_color(piVar9,*(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x10),
-                                *(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x14),
-                                *(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x18));
-            if (*(int *)(iVar2 + 0x10) != 0) {
-              puVar6 = *(undefined **)(iVar2 + 0x18);
-              piVar9 = (int *)0x0;
-              UIWidget::get_color(&iStack_a4,*(int *)(iVar2 + 0x10),0);
-              if (puVar6 != (undefined *)0x0) {
-                puStack_d0 = puStack_98;
+            UIWidget::set_color(pUVar12,UVar15,(&__this_04->mMat)[(int)pUVar13 * 4]);
+            if (*(void **)(iVar4 + 0x10) != (void *)0x0) {
+              __this_04 = *(UISprite **)(iVar4 + 0x18);
+              pUVar12 = (UIWidget *)0x0;
+              UVar15 = UIWidget::get_color((UIWidget *)apUStack_a4,*(void **)(iVar4 + 0x10));
+              if (__this_04 != (UISprite *)0x0) {
+                pUStack_d0 = pUStack_98;
                 goto LAB_00234604;
               }
             }
@@ -240,83 +302,104 @@ LAB_00234604:
         }
       }
       else {
-        iVar11 = *(int *)(iVar2 + 0x10);
-        iVar5 = *(int *)PTR_DAT_0127ccd8;
-        if (extraout_r2 == (int *)0x5) {
-          if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar5 = *(int *)puVar8;
+        pUVar14 = *(UIWidget **)(iVar4 + 0x10);
+        pvVar8 = *(void **)PTR_DAT_0127ccd8;
+        if (actionId == (UIWidget *)0x5) {
+          if (((*(ushort *)((int)pvVar8 + 0xac) & 0x100) != 0) &&
+             (*(int *)((int)pvVar8 + 0x60) == 0)) {
+            UVar15.r = (float)func_0x00e97f1c();
+            UVar15.g = (float)extraout_var_09._0_4_;
+            UVar15.b = (float)extraout_var_09._4_4_;
+            UVar15.a = (float)extraout_var_09._8_4_;
+            pvVar8 = *(void **)puVar2;
           }
-          piStack_c8 = (int *)puVar8;
-          piVar9 = *(int **)(*(int *)(iVar5 + 0x50) + 0x25c);
-          puVar6 = puVar8;
-          if (piVar9 != (int *)0x0) {
-            puVar6 = (undefined *)((int)(puVar10 + (uVar4 >> 0x1e)) >> 2);
-            if ((undefined *)piVar9[3] <= puVar6) {
+          pUStack_c8 = (UIWidget *)puVar2;
+          pUVar12 = *(UIWidget **)(*(int *)((int)pvVar8 + 0x50) + 0x25c);
+          __this_04 = (UISprite *)puVar2;
+          if (pUVar12 != (UIWidget *)0x0) {
+            __this_04 = (UISprite *)((int)((int)&id->klass + (uVar9 >> 0x1e)) >> 2);
+            if ((pUVar12->m_UnityRuntimeReferenceData).cachedPtr <= __this_04) {
               func_0x00e89b48();
-              func_0x00e89944();
+              UVar15.r = (float)func_0x00e89944();
+              UVar15.g = (float)extraout_var_10._0_4_;
+              UVar15.b = (float)extraout_var_10._4_4_;
+              UVar15.a = (float)extraout_var_10._8_4_;
             }
-            if (iVar11 != 0) {
-              puStack_d0 = (undefined *)piVar9[(int)puVar6 * 4 + 7];
+            if (pUVar14 != (UIWidget *)0x0) {
+              pUStack_d0 = (UISprite *)(&pUVar12->mColor)[(int)__this_04].g;
               uStack_cc = 0;
-              UIWidget::set_color(iVar11,piVar9[(int)puVar6 * 4 + 4],piVar9[(int)puVar6 * 4 + 5],
-                                  piVar9[(int)puVar6 * 4 + 6]);
-              piVar9 = *(int **)(*(int *)(*piStack_c8 + 0x50) + 600);
-              if (piVar9 != (int *)0x0) {
-                puVar6 = *(undefined **)(iVar2 + 0x18);
-                puVar10 = (undefined *)((int)((int)extraout_r3 + (uVar1 >> 0x1e)) >> 2);
-                if ((undefined *)piVar9[3] <= puVar10) {
+              UIWidget::set_color(pUVar14,UVar15,(&pUVar12->mMat)[(int)__this_04 * 4]);
+              pUVar12 = *(UIWidget **)(*(int *)((int)pUStack_c8->klass + 0x50) + 600);
+              if (pUVar12 != (UIWidget *)0x0) {
+                __this_04 = *(UISprite **)(iVar4 + 0x18);
+                pUVar13 = (UISprite *)((int)((int)&id_00->klass + (uVar1 >> 0x1e)) >> 2);
+                if ((pUVar12->m_UnityRuntimeReferenceData).cachedPtr <= pUVar13) {
                   func_0x00e89b48();
-                  func_0x00e89944();
+                  UVar15.r = (float)func_0x00e89944();
+                  UVar15.g = (float)extraout_var_11._0_4_;
+                  UVar15.b = (float)extraout_var_11._4_4_;
+                  UVar15.a = (float)extraout_var_11._8_4_;
                 }
-                if (puVar6 == (undefined *)0x0) goto LAB_00234752;
+                if (__this_04 == (UISprite *)0x0) goto LAB_00234752;
                 goto LAB_002345f0;
               }
             }
           }
         }
         else {
-          piStack_c8 = (int *)PTR_DAT_0127ccd8;
-          if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar5 = *piStack_c8;
+          pUStack_c8 = (UIWidget *)PTR_DAT_0127ccd8;
+          if (((*(ushort *)((int)pvVar8 + 0xac) & 0x100) != 0) &&
+             (*(int *)((int)pvVar8 + 0x60) == 0)) {
+            UVar15.r = (float)func_0x00e97f1c();
+            UVar15.g = (float)extraout_var_13._0_4_;
+            UVar15.b = (float)extraout_var_13._4_4_;
+            UVar15.a = (float)extraout_var_13._8_4_;
+            pvVar8 = pUStack_c8->klass;
           }
-          puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 600);
-          if (puVar6 != (undefined *)0x0) {
-            puVar10 = (undefined *)((int)(puVar10 + (uVar4 >> 0x1e)) >> 2);
-            if (*(undefined **)(puVar6 + 0xc) <= puVar10) {
+          __this_04 = *(UISprite **)(*(int *)((int)pvVar8 + 0x50) + 600);
+          if (__this_04 != (UISprite *)0x0) {
+            pUVar13 = (UISprite *)((int)((int)&id->klass + (uVar9 >> 0x1e)) >> 2);
+            if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= pUVar13) {
               func_0x00e89b48();
-              func_0x00e89944();
+              UVar15.r = (float)func_0x00e89944();
+              UVar15.g = (float)extraout_var_14._0_4_;
+              UVar15.b = (float)extraout_var_14._4_4_;
+              UVar15.a = (float)extraout_var_14._8_4_;
             }
-            if (iVar11 != 0) {
-              puStack_d0 = *(undefined **)(puVar6 + (int)puVar10 * 0x10 + 0x1c);
+            if (pUVar14 != (UIWidget *)0x0) {
+              pUStack_d0 = (UISprite *)(&__this_04->mColor)[(int)pUVar13].g;
               uStack_cc = 0;
-              UIWidget::set_color(iVar11,*(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x10),
-                                  *(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x14),
-                                  *(undefined4 *)(puVar6 + (int)puVar10 * 0x10 + 0x18));
-              piVar7 = piStack_c8;
-              puVar10 = *(undefined **)(iVar2 + 0x18);
-              if (extraout_r2 == (int *)0x0) {
-                iVar5 = *piStack_c8;
-                if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-                  func_0x00e97f1c();
-                  iVar5 = *piVar7;
+              UIWidget::set_color(pUVar14,UVar15,(&__this_04->mMat)[(int)pUVar13 * 4]);
+              pUVar14 = pUStack_c8;
+              pUVar13 = *(UISprite **)(iVar4 + 0x18);
+              if (actionId == (UIWidget *)0x0) {
+                pvVar8 = pUStack_c8->klass;
+                if (((*(byte *)((int)pvVar8 + 0xad) & 1) != 0) &&
+                   (*(int *)((int)pvVar8 + 0x60) == 0)) {
+                  UVar15.r = (float)func_0x00e97f1c();
+                  UVar15.g = (float)extraout_var_15._0_4_;
+                  UVar15.b = (float)extraout_var_15._4_4_;
+                  UVar15.a = (float)extraout_var_15._8_4_;
+                  pvVar8 = pUVar14->klass;
                 }
-                puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 600);
-                if (puVar6 != (undefined *)0x0) {
-                  piVar9 = (int *)((int)((int)extraout_r3 + (uVar1 >> 0x1e)) >> 2);
-                  if (*(int **)(puVar6 + 0xc) <= piVar9) {
+                __this_04 = *(UISprite **)(*(int *)((int)pvVar8 + 0x50) + 600);
+                if (__this_04 != (UISprite *)0x0) {
+                  pUVar12 = (UIWidget *)((int)((int)&id_00->klass + (uVar1 >> 0x1e)) >> 2);
+                  if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= pUVar12) {
                     func_0x00e89b48();
-                    func_0x00e89944();
+                    UVar15.r = (float)func_0x00e89944();
+                    UVar15.g = (float)extraout_var_16._0_4_;
+                    UVar15.b = (float)extraout_var_16._4_4_;
+                    UVar15.a = (float)extraout_var_16._8_4_;
                   }
-                  if (puVar10 != (undefined *)0x0) goto LAB_0023462a;
+                  if (pUVar13 != (UISprite *)0x0) goto LAB_0023462a;
                 }
               }
-              else if (*(int *)(iVar2 + 0x10) != 0) {
-                piVar9 = (int *)0x0;
-                UIWidget::get_color(aiStack_b4,*(int *)(iVar2 + 0x10),0);
-                if (puVar10 != (undefined *)0x0) {
-                  piVar7 = aiStack_b4;
+              else if (*(void **)(iVar4 + 0x10) != (void *)0x0) {
+                pUVar12 = (UIWidget *)0x0;
+                UVar15 = UIWidget::get_color((UIWidget *)auStack_b4,*(void **)(iVar4 + 0x10));
+                if (pUVar13 != (UISprite *)0x0) {
+                  puVar11 = auStack_b4;
                   goto LAB_0023451e;
                 }
               }
@@ -326,82 +409,89 @@ LAB_00234604:
       }
       goto LAB_0023474a;
     }
-    puVar6 = *(undefined **)(iVar2 + 0x10);
-    iVar5 = *(int *)PTR_DAT_0127ccd8;
-    piStack_c8 = extraout_r3;
-    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-      func_0x00e97f1c();
-      iVar5 = *(int *)puVar8;
+    __this_04 = *(UISprite **)(iVar4 + 0x10);
+    iVar7 = *(int *)PTR_DAT_0127ccd8;
+    pUStack_c8 = id_00;
+    if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+      UVar15.r = (float)func_0x00e97f1c();
+      UVar15.g = (float)extraout_var_06._0_4_;
+      UVar15.b = (float)extraout_var_06._4_4_;
+      UVar15.a = (float)extraout_var_06._8_4_;
+      iVar7 = *(int *)puVar2;
     }
-    iVar5 = *(int *)(*(int *)(iVar5 + 0x50) + 0x254);
-    if (iVar5 == 0) goto LAB_0023474a;
-    if (*(undefined **)(iVar5 + 0xc) <= puVar10) {
+    iVar7 = *(int *)(*(int *)(iVar7 + 0x50) + 0x254);
+    if (iVar7 == 0) goto LAB_0023474a;
+    if (*(UISprite **)(iVar7 + 0xc) <= id) {
       func_0x00e89b48();
-      func_0x00e89944();
+      UVar15.r = (float)func_0x00e89944();
+      UVar15.g = (float)extraout_var_07._0_4_;
+      UVar15.b = (float)extraout_var_07._4_4_;
+      UVar15.a = (float)extraout_var_07._8_4_;
     }
-    if (puVar6 == (undefined *)0x0) goto LAB_0023474a;
-    iVar5 = iVar5 + (int)puVar10 * 0x10;
-    puStack_d0 = *(undefined **)(iVar5 + 0x1c);
+    if (__this_04 == (UISprite *)0x0) goto LAB_0023474a;
+    iVar7 = iVar7 + (int)id * 0x10;
+    pUStack_d0 = *(UISprite **)(iVar7 + 0x1c);
     uStack_cc = 0;
-    UIWidget::set_color(puVar6,*(undefined4 *)(iVar5 + 0x10),*(undefined4 *)(iVar5 + 0x14),
-                        *(undefined4 *)(iVar5 + 0x18));
-    piVar9 = piStack_c8;
-    puVar10 = *(undefined **)(iVar2 + 0x18);
-    if (extraout_r2 != (int *)0x0) {
-      piVar9 = extraout_r2;
-      if (*(int *)(iVar2 + 0x10) != 0) {
-        piVar9 = (int *)0x0;
-        UIWidget::get_color(aiStack_c4,*(int *)(iVar2 + 0x10),0);
-        if (puVar10 != (undefined *)0x0) {
-          piVar7 = aiStack_c4;
+    UIWidget::set_color((UIWidget *)__this_04,UVar15,*(void **)(iVar7 + 0x10));
+    pUVar12 = pUStack_c8;
+    pUVar13 = *(UISprite **)(iVar4 + 0x18);
+    if (actionId != (UIWidget *)0x0) {
+      pUVar12 = actionId;
+      if (*(void **)(iVar4 + 0x10) != (void *)0x0) {
+        pUVar12 = (UIWidget *)0x0;
+        UVar15 = UIWidget::get_color((UIWidget *)auStack_c4,*(void **)(iVar4 + 0x10));
+        if (pUVar13 != (UISprite *)0x0) {
+          puVar11 = auStack_c4;
 LAB_0023451e:
-          piVar9 = (int *)0x0;
-          iStack_a4 = *piVar7;
-          iStack_a0 = piVar7[1];
-          iStack_9c = piVar7[2];
-          puStack_d0 = (undefined *)piVar7[3];
-          puVar8 = puStack_d0;
-          puVar6 = puVar10;
+          pUVar12 = (UIWidget *)0x0;
+          apUStack_a4[0] = (UnityEngine_Material *)*puVar11;
+          pUStack_d0 = (UISprite *)puVar11[3];
+          pUVar10 = pUStack_d0;
+          __this_04 = pUVar13;
           goto LAB_0023463e;
         }
       }
       goto LAB_0023474a;
     }
-    iVar5 = *(int *)puVar8;
-    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-      func_0x00e97f1c();
-      iVar5 = *(int *)puVar8;
+    iVar7 = *(int *)puVar2;
+    if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+      UVar15.r = (float)func_0x00e97f1c();
+      UVar15.g = (float)extraout_var_08._0_4_;
+      UVar15.b = (float)extraout_var_08._4_4_;
+      UVar15.a = (float)extraout_var_08._8_4_;
+      iVar7 = *(int *)puVar2;
     }
-    puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 0x254);
-    if (puVar6 == (undefined *)0x0) goto LAB_0023474a;
-    if (*(int **)(puVar6 + 0xc) <= piVar9) {
+    __this_04 = *(UISprite **)(*(int *)(iVar7 + 0x50) + 0x254);
+    if (__this_04 == (UISprite *)0x0) goto LAB_0023474a;
+    if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= pUVar12) {
       func_0x00e89b48();
-      func_0x00e89944();
+      UVar15.r = (float)func_0x00e89944();
+      UVar15.g = (float)extraout_var_12._0_4_;
+      UVar15.b = (float)extraout_var_12._4_4_;
+      UVar15.a = (float)extraout_var_12._8_4_;
     }
-    if (puVar10 != (undefined *)0x0) {
+    if (pUVar13 != (UISprite *)0x0) {
 LAB_0023462a:
-      iStack_a4 = *(int *)(puVar6 + (int)piVar9 * 0x10 + 0x10);
-      iStack_a0 = *(int *)(puVar6 + (int)piVar9 * 0x10 + 0x14);
-      iStack_9c = *(int *)(puVar6 + (int)piVar9 * 0x10 + 0x18);
-      puStack_d0 = *(undefined **)(puVar6 + (int)piVar9 * 0x10 + 0x1c);
-      puVar8 = puVar6;
-      puVar6 = puVar10;
+      apUStack_a4[0] = (&__this_04->mMat)[(int)pUVar12 * 4];
+      pUStack_d0 = (UISprite *)(&__this_04->mColor)[(int)pUVar12].g;
+      pUVar10 = __this_04;
+      __this_04 = pUVar13;
 LAB_0023463e:
-      puVar10 = puVar6;
+      pUVar13 = __this_04;
 LAB_00234640:
       uStack_cc = 0;
-      UIWidget::set_color(puVar6,iStack_a4,iStack_a0,iStack_9c);
-      puVar6 = puVar8;
-      if (*(int *)(iVar2 + 0x10) != 0) {
-        func_0x00e97d5c(&uStack_94,0xb);
-        (*(code *)*puStack_90)(uStack_94);
-        if (*(int *)(iVar2 + 0x18) != 0) {
-          func_0x00e97d5c(&uStack_94,0xb);
-          (*(code *)*puStack_90)(uStack_94);
-          if (*(int *)(iVar2 + 0x14) != 0) {
-            func_0x00e97d5c(&uStack_94,0xb);
-            uVar12 = (*(code *)*puStack_90)(uStack_94);
-            return uVar12;
+      UIWidget::set_color((UIWidget *)__this_04,UVar15,apUStack_a4[0]);
+      __this_04 = pUVar10;
+      if (*(int *)(iVar4 + 0x10) != 0) {
+        func_0x00e97d5c(&pUStack_94,0xb);
+        (*pUStack_90->klass)(pUStack_94);
+        if (*(int *)(iVar4 + 0x18) != 0) {
+          func_0x00e97d5c(&pUStack_94,0xb);
+          (*pUStack_90->klass)(pUStack_94);
+          if (*(int *)(iVar4 + 0x14) != 0) {
+            func_0x00e97d5c(&pUStack_94,0xb);
+            (*pUStack_90->klass)(pUStack_94);
+            return;
           }
         }
       }
@@ -412,45 +502,35 @@ LAB_00234640:
 LAB_00234752:
   func_0x00e899f0();
   uStack_d4 = 0x234757;
-  puStack_e4 = puVar6;
-  piStack_e0 = piVar9;
-  puStack_dc = puVar10;
-  ppuStack_d8 = &puStack_74;
+  pUStack_e4 = __this_04;
+  pUStack_e0 = pUVar12;
+  pUStack_dc = pUVar13;
+  ppUStack_d8 = &pUStack_74;
   if (cRam0141e940 == '\0') {
-    uVar12 = func_0x00e8e7f8(0xd);
-    *(undefined4 *)PTR_DAT_0127c318 = uVar12;
-    uVar12 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar12;
-    uVar12 = func_0x00e8f1d0(0x51c);
-    *(undefined4 *)PTR_DAT_0127f248 = uVar12;
-    uVar12 = func_0x00e8f1d0(0x51d);
-    *(undefined4 *)PTR_DAT_0127f24c = uVar12;
-    uVar12 = func_0x00e8f1d0(0x51e);
-    *(undefined4 *)PTR_DAT_0127f250 = uVar12;
-    uVar12 = func_0x00e8f1d0(0x51f);
+    uVar5 = func_0x00e8e7f8(0xd);
+    *(undefined4 *)PTR_DAT_0127c318 = uVar5;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x51c);
+    *(undefined4 *)PTR_DAT_0127f248 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x51d);
+    *(undefined4 *)PTR_DAT_0127f24c = uVar5;
+    uVar5 = func_0x00e8f1d0(0x51e);
+    *(undefined4 *)PTR_DAT_0127f250 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x51f);
     cRam0141e940 = '\x01';
-    *(undefined4 *)PTR_DAT_0127f254 = uVar12;
+    *(undefined4 *)PTR_DAT_0127f254 = uVar5;
   }
-  if (extraout_r1 == 10) {
-    ppuVar3 = &PTR_DAT_0127f250;
-  }
-  else if (extraout_r1 == 9) {
-    ppuVar3 = &PTR_DAT_0127f24c;
-  }
-  else {
-    if (extraout_r1 != 8) {
-      iStack_e8 = extraout_r1 + 1;
-      uVar12 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_e8);
-      if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
-         (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      uVar12 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127f254,uVar12,0);
-      return uVar12;
+  if (((extraout_r1 != 10) && (extraout_r1 != 9)) && (extraout_r1 != 8)) {
+    iStack_e8 = extraout_r1 + 1;
+    pvVar8 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_e8);
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
     }
-    ppuVar3 = &PTR_DAT_0127f248;
+    System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127f254,pvVar8,(void *)0x0);
   }
-  return *(undefined4 *)*ppuVar3;
+  return;
 }
 
 
@@ -458,137 +538,182 @@ LAB_00234752:
 // void StateKillInfo__Set (StateKillInfo_o* __this, int32_t killerId, int32_t actionId, int32_t killedId, const MethodInfo* method);
 // RVA 0x2302a4
 
-undefined4 StateKillInfo::Set(int param_1,undefined *param_2,int *param_3,int *param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateKillInfo::Set(StateKillInfo *__this,int killerId,int actionId,int killedId,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  undefined **ppuVar3;
-  uint uVar4;
+  undefined *puVar2;
+  bool bVar3;
+  StateKillInfo *__this_00;
+  undefined4 uVar4;
+  System_String *pSVar5;
+  StateKillInfo *__this_01;
+  StateKillInfo *__this_02;
+  UserStateUI *__this_03;
+  int iVar6;
+  void *pvVar7;
+  uint uVar8;
   int extraout_r1;
-  int iVar5;
-  undefined *puVar6;
-  int *piVar7;
-  undefined *puVar8;
-  int *piVar9;
-  int iVar10;
+  void *extraout_r2;
+  void *method_00;
+  void *method_01;
+  UISprite *pUVar9;
+  UISprite *__this_04;
+  undefined4 *puVar10;
+  UISprite *__this_05;
+  float extraout_s0;
+  UnityEngine_Color in_q0;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  undefined1 extraout_var_04 [12];
+  undefined1 extraout_var_05 [12];
+  undefined1 extraout_var_06 [12];
+  undefined1 extraout_var_07 [12];
+  undefined1 extraout_var_08 [12];
+  undefined1 extraout_var_09 [12];
+  undefined1 extraout_var_10 [12];
+  undefined1 extraout_var_11 [12];
+  undefined1 extraout_var_12 [12];
+  undefined1 extraout_var_13 [12];
+  undefined1 extraout_var_14 [12];
+  undefined1 extraout_var_15 [12];
   int iStack_7c;
-  undefined *puStack_78;
-  int *piStack_74;
-  undefined *puStack_70;
-  int *piStack_6c;
+  UISprite *pUStack_78;
+  UISprite *pUStack_74;
+  UISprite *pUStack_70;
+  UnityEngine_Material **ppUStack_6c;
   undefined4 uStack_68;
-  undefined *puStack_64;
+  UISprite *pUStack_64;
   undefined4 uStack_60;
-  int *piStack_5c;
-  int aiStack_58 [4];
-  int aiStack_48 [4];
-  int iStack_38;
-  int iStack_34;
-  int iStack_30;
-  undefined *puStack_2c;
-  undefined4 uStack_28;
-  undefined4 *puStack_24;
+  UISprite *pUStack_5c;
+  undefined4 auStack_58 [4];
+  undefined4 auStack_48 [4];
+  UnityEngine_Material *apUStack_38 [3];
+  UISprite *pUStack_2c;
+  UnityEngine_Material *pUStack_28;
+  UIPanel *pUStack_24;
   
-  if (cRam0141e93c == '\0') {
-    uVar2 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar2;
-    cRam0141e93c = '\x01';
+  __this_00 = (StateKillInfo *)(uint)bRam0141e93c;
+  pvVar7 = (void *)actionId;
+  if (__this_00 == (StateKillInfo *)0x0) {
+    uVar4 = func_0x00e8e7f8(0x123);
+    in_q0.g = (float)extraout_var._0_4_;
+    in_q0.b = (float)extraout_var._4_4_;
+    in_q0.a = (float)extraout_var._8_4_;
+    in_q0.r = extraout_s0;
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar4;
+    __this_00 = (StateKillInfo *)0x1;
+    bRam0141e93c = 1;
+    pvVar7 = extraout_r2;
   }
-  iVar5 = *(int *)(param_1 + 0x10);
-  uVar2 = GetSpriteName(cRam0141e93c,param_2);
-  puVar6 = (undefined *)0x0;
-  piVar9 = param_3;
-  if (iVar5 == 0) {
+  pUVar9 = __this->killer;
+  pSVar5 = GetSpriteName(__this_00,killerId,pvVar7);
+  __this_04 = (UISprite *)0x0;
+  __this_05 = (UISprite *)actionId;
+  if (pUVar9 == (UISprite *)0x0) {
 LAB_0023474a:
     func_0x00e899f0();
   }
   else {
-    uVar2 = UISprite::set_spriteName(iVar5,uVar2,0);
-    iVar5 = *(int *)(param_1 + 0x18);
-    uVar2 = GetSpriteName(uVar2,param_4);
-    puVar6 = (undefined *)0x0;
-    if (iVar5 == 0) goto LAB_0023474a;
-    uVar2 = UISprite::set_spriteName(iVar5,uVar2,0);
-    puVar6 = *(undefined **)(param_1 + 0x14);
-    uVar2 = GetActionSpriteName(uVar2,param_3);
-    if (puVar6 == (undefined *)0x0) goto LAB_0023474a;
-    UISprite::set_spriteName(puVar6,uVar2,0);
-    iVar5 = UserStateUI::GetInstance(0,0);
-    if (iVar5 == 0) goto LAB_0023474a;
-    iVar5 = UserStateUI::IsTeamMode(iVar5,0);
-    puVar8 = PTR_DAT_0127ccd8;
-    if (iVar5 == 1) {
-      uVar4 = (int)param_2 >> 0x1f;
-      uVar1 = (int)param_4 >> 0x1f;
-      if (param_3 == (int *)0x4) {
-        piVar9 = *(int **)(param_1 + 0x10);
-        iVar5 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar5 = *(int *)puVar8;
+    UISprite::set_spriteName(pUVar9,pSVar5,(void *)0x0);
+    pUVar9 = __this->killed;
+    pSVar5 = GetSpriteName(__this_01,killedId,method_00);
+    __this_04 = (UISprite *)0x0;
+    if (pUVar9 == (UISprite *)0x0) goto LAB_0023474a;
+    UISprite::set_spriteName(pUVar9,pSVar5,(void *)0x0);
+    __this_04 = __this->action;
+    pSVar5 = GetActionSpriteName(__this_02,actionId,method_01);
+    if (__this_04 == (UISprite *)0x0) goto LAB_0023474a;
+    UISprite::set_spriteName(__this_04,pSVar5,(void *)0x0);
+    __this_03 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_03 == (UserStateUI *)0x0) goto LAB_0023474a;
+    bVar3 = UserStateUI::IsTeamMode(__this_03,(void *)0x0);
+    puVar2 = PTR_DAT_0127ccd8;
+    if (bVar3) {
+      uVar8 = killerId >> 0x1f;
+      uVar1 = killedId >> 0x1f;
+      if (actionId == 4) {
+        __this_05 = __this->killer;
+        iVar6 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
+          in_q0.r = (float)func_0x00e97f1c();
+          in_q0.g = (float)extraout_var_02._0_4_;
+          in_q0.b = (float)extraout_var_02._4_4_;
+          in_q0.a = (float)extraout_var_02._8_4_;
+          iVar6 = *(int *)puVar2;
         }
-        puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 600);
-        if (puVar6 != (undefined *)0x0) {
-          param_2 = (undefined *)((int)(param_2 + (uVar4 >> 0x1e)) >> 2);
-          if (*(undefined **)(puVar6 + 0xc) <= param_2) {
+        __this_04 = *(UISprite **)(*(int *)(iVar6 + 0x50) + 600);
+        if (__this_04 != (UISprite *)0x0) {
+          killerId = (int)(killerId + (uVar8 >> 0x1e)) >> 2;
+          if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= (uint)killerId) {
             func_0x00e89b48();
-            func_0x00e89944();
+            in_q0.r = (float)func_0x00e89944();
+            in_q0.g = (float)extraout_var_03._0_4_;
+            in_q0.b = (float)extraout_var_03._4_4_;
+            in_q0.a = (float)extraout_var_03._8_4_;
           }
-          if (piVar9 != (int *)0x0) {
-            puStack_64 = *(undefined **)(puVar6 + (int)param_2 * 0x10 + 0x1c);
+          if (__this_05 != (UISprite *)0x0) {
+            pUStack_64 = (UISprite *)(&__this_04->mColor)[killerId].g;
             uStack_60 = 0;
-            UIWidget::set_color(piVar9,*(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x10),
-                                *(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x14),
-                                *(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x18));
-            piVar9 = *(int **)(*(int *)(*(int *)puVar8 + 0x50) + 0x25c);
-            if (piVar9 != (int *)0x0) {
-              puVar6 = *(undefined **)(param_1 + 0x18);
-              param_2 = (undefined *)((int)((int)param_4 + (uVar1 >> 0x1e)) >> 2);
-              if ((undefined *)piVar9[3] <= param_2) {
+            UIWidget::set_color((UIWidget *)__this_05,in_q0,(&__this_04->mMat)[killerId * 4]);
+            __this_05 = *(UISprite **)(*(int *)(*(int *)puVar2 + 0x50) + 0x25c);
+            if (__this_05 != (UISprite *)0x0) {
+              __this_04 = __this->killed;
+              killerId = (int)(killedId + (uVar1 >> 0x1e)) >> 2;
+              if ((__this_05->m_UnityRuntimeReferenceData).cachedPtr <= (uint)killerId) {
                 func_0x00e89b48();
-                func_0x00e89944();
+                in_q0.r = (float)func_0x00e89944();
+                in_q0.g = (float)extraout_var_04._0_4_;
+                in_q0.b = (float)extraout_var_04._4_4_;
+                in_q0.a = (float)extraout_var_04._8_4_;
               }
-              if (puVar6 != (undefined *)0x0) {
+              if (__this_04 != (UISprite *)0x0) {
 LAB_002345f0:
-                iStack_38 = piVar9[(int)param_2 * 4 + 4];
-                iStack_34 = piVar9[(int)param_2 * 4 + 5];
-                iStack_30 = piVar9[(int)param_2 * 4 + 6];
-                puStack_64 = (undefined *)piVar9[(int)param_2 * 4 + 7];
+                apUStack_38[0] = (&__this_05->mMat)[killerId * 4];
+                pUStack_64 = (UISprite *)(&__this_05->mColor)[killerId].g;
 LAB_00234604:
-                puVar8 = puVar6;
+                pUVar9 = __this_04;
                 goto LAB_00234640;
               }
             }
           }
         }
       }
-      else if ((undefined *)((int)param_3 + -6) < (undefined *)0x3) {
-        piVar9 = *(int **)(param_1 + 0x10);
-        iVar5 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar5 = *(int *)puVar8;
+      else if (actionId - 6U < 3) {
+        __this_05 = __this->killer;
+        iVar6 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
+          in_q0.r = (float)func_0x00e97f1c();
+          in_q0.g = (float)extraout_var_00._0_4_;
+          in_q0.b = (float)extraout_var_00._4_4_;
+          in_q0.a = (float)extraout_var_00._8_4_;
+          iVar6 = *(int *)puVar2;
         }
-        puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 0x25c);
-        if (puVar6 != (undefined *)0x0) {
-          param_2 = (undefined *)((int)(param_2 + (uVar4 >> 0x1e)) >> 2);
-          if (*(undefined **)(puVar6 + 0xc) <= param_2) {
+        __this_04 = *(UISprite **)(*(int *)(iVar6 + 0x50) + 0x25c);
+        if (__this_04 != (UISprite *)0x0) {
+          killerId = (int)(killerId + (uVar8 >> 0x1e)) >> 2;
+          if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= (uint)killerId) {
             func_0x00e89b48();
-            func_0x00e89944();
+            in_q0.r = (float)func_0x00e89944();
+            in_q0.g = (float)extraout_var_01._0_4_;
+            in_q0.b = (float)extraout_var_01._4_4_;
+            in_q0.a = (float)extraout_var_01._8_4_;
           }
-          if (piVar9 != (int *)0x0) {
-            puStack_64 = *(undefined **)(puVar6 + (int)param_2 * 0x10 + 0x1c);
+          if (__this_05 != (UISprite *)0x0) {
+            pUStack_64 = (UISprite *)(&__this_04->mColor)[killerId].g;
             uStack_60 = 0;
-            UIWidget::set_color(piVar9,*(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x10),
-                                *(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x14),
-                                *(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x18));
-            if (*(int *)(param_1 + 0x10) != 0) {
-              puVar6 = *(undefined **)(param_1 + 0x18);
-              piVar9 = (int *)0x0;
-              UIWidget::get_color(&iStack_38,*(int *)(param_1 + 0x10),0);
-              if (puVar6 != (undefined *)0x0) {
-                puStack_64 = puStack_2c;
+            UIWidget::set_color((UIWidget *)__this_05,in_q0,(&__this_04->mMat)[killerId * 4]);
+            if (__this->killer != (UISprite *)0x0) {
+              __this_04 = __this->killed;
+              __this_05 = (UISprite *)0x0;
+              in_q0 = UIWidget::get_color((UIWidget *)apUStack_38,__this->killer);
+              if (__this_04 != (UISprite *)0x0) {
+                pUStack_64 = pUStack_2c;
                 goto LAB_00234604;
               }
             }
@@ -596,83 +721,104 @@ LAB_00234604:
         }
       }
       else {
-        iVar10 = *(int *)(param_1 + 0x10);
-        iVar5 = *(int *)PTR_DAT_0127ccd8;
-        if (param_3 == (int *)0x5) {
-          if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar5 = *(int *)puVar8;
+        pUVar9 = __this->killer;
+        pvVar7 = *(void **)PTR_DAT_0127ccd8;
+        if (actionId == 5) {
+          if (((*(ushort *)((int)pvVar7 + 0xac) & 0x100) != 0) &&
+             (*(int *)((int)pvVar7 + 0x60) == 0)) {
+            in_q0.r = (float)func_0x00e97f1c();
+            in_q0.g = (float)extraout_var_08._0_4_;
+            in_q0.b = (float)extraout_var_08._4_4_;
+            in_q0.a = (float)extraout_var_08._8_4_;
+            pvVar7 = *(void **)puVar2;
           }
-          piStack_5c = (int *)puVar8;
-          piVar9 = *(int **)(*(int *)(iVar5 + 0x50) + 0x25c);
-          puVar6 = puVar8;
-          if (piVar9 != (int *)0x0) {
-            puVar6 = (undefined *)((int)(param_2 + (uVar4 >> 0x1e)) >> 2);
-            if ((undefined *)piVar9[3] <= puVar6) {
+          pUStack_5c = (UISprite *)puVar2;
+          __this_05 = *(UISprite **)(*(int *)((int)pvVar7 + 0x50) + 0x25c);
+          __this_04 = (UISprite *)puVar2;
+          if (__this_05 != (UISprite *)0x0) {
+            __this_04 = (UISprite *)((int)(killerId + (uVar8 >> 0x1e)) >> 2);
+            if ((__this_05->m_UnityRuntimeReferenceData).cachedPtr <= __this_04) {
               func_0x00e89b48();
-              func_0x00e89944();
+              in_q0.r = (float)func_0x00e89944();
+              in_q0.g = (float)extraout_var_09._0_4_;
+              in_q0.b = (float)extraout_var_09._4_4_;
+              in_q0.a = (float)extraout_var_09._8_4_;
             }
-            if (iVar10 != 0) {
-              puStack_64 = (undefined *)piVar9[(int)puVar6 * 4 + 7];
+            if (pUVar9 != (UISprite *)0x0) {
+              pUStack_64 = (UISprite *)(&__this_05->mColor)[(int)__this_04].g;
               uStack_60 = 0;
-              UIWidget::set_color(iVar10,piVar9[(int)puVar6 * 4 + 4],piVar9[(int)puVar6 * 4 + 5],
-                                  piVar9[(int)puVar6 * 4 + 6]);
-              piVar9 = *(int **)(*(int *)(*piStack_5c + 0x50) + 600);
-              if (piVar9 != (int *)0x0) {
-                puVar6 = *(undefined **)(param_1 + 0x18);
-                param_2 = (undefined *)((int)((int)param_4 + (uVar1 >> 0x1e)) >> 2);
-                if ((undefined *)piVar9[3] <= param_2) {
+              UIWidget::set_color((UIWidget *)pUVar9,in_q0,(&__this_05->mMat)[(int)__this_04 * 4]);
+              __this_05 = *(UISprite **)(*(int *)((int)pUStack_5c->klass + 0x50) + 600);
+              if (__this_05 != (UISprite *)0x0) {
+                __this_04 = __this->killed;
+                killerId = (int)(killedId + (uVar1 >> 0x1e)) >> 2;
+                if ((__this_05->m_UnityRuntimeReferenceData).cachedPtr <= (uint)killerId) {
                   func_0x00e89b48();
-                  func_0x00e89944();
+                  in_q0.r = (float)func_0x00e89944();
+                  in_q0.g = (float)extraout_var_10._0_4_;
+                  in_q0.b = (float)extraout_var_10._4_4_;
+                  in_q0.a = (float)extraout_var_10._8_4_;
                 }
-                if (puVar6 == (undefined *)0x0) goto LAB_00234752;
+                if (__this_04 == (UISprite *)0x0) goto LAB_00234752;
                 goto LAB_002345f0;
               }
             }
           }
         }
         else {
-          piStack_5c = (int *)PTR_DAT_0127ccd8;
-          if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar5 = *piStack_5c;
+          pUStack_5c = (UISprite *)PTR_DAT_0127ccd8;
+          if (((*(ushort *)((int)pvVar7 + 0xac) & 0x100) != 0) &&
+             (*(int *)((int)pvVar7 + 0x60) == 0)) {
+            in_q0.r = (float)func_0x00e97f1c();
+            in_q0.g = (float)extraout_var_12._0_4_;
+            in_q0.b = (float)extraout_var_12._4_4_;
+            in_q0.a = (float)extraout_var_12._8_4_;
+            pvVar7 = pUStack_5c->klass;
           }
-          puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 600);
-          if (puVar6 != (undefined *)0x0) {
-            param_2 = (undefined *)((int)(param_2 + (uVar4 >> 0x1e)) >> 2);
-            if (*(undefined **)(puVar6 + 0xc) <= param_2) {
+          __this_04 = *(UISprite **)(*(int *)((int)pvVar7 + 0x50) + 600);
+          if (__this_04 != (UISprite *)0x0) {
+            killerId = (int)(killerId + (uVar8 >> 0x1e)) >> 2;
+            if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= (uint)killerId) {
               func_0x00e89b48();
-              func_0x00e89944();
+              in_q0.r = (float)func_0x00e89944();
+              in_q0.g = (float)extraout_var_13._0_4_;
+              in_q0.b = (float)extraout_var_13._4_4_;
+              in_q0.a = (float)extraout_var_13._8_4_;
             }
-            if (iVar10 != 0) {
-              puStack_64 = *(undefined **)(puVar6 + (int)param_2 * 0x10 + 0x1c);
+            if (pUVar9 != (UISprite *)0x0) {
+              pUStack_64 = (UISprite *)(&__this_04->mColor)[killerId].g;
               uStack_60 = 0;
-              UIWidget::set_color(iVar10,*(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x10),
-                                  *(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x14),
-                                  *(undefined4 *)(puVar6 + (int)param_2 * 0x10 + 0x18));
-              piVar7 = piStack_5c;
-              param_2 = *(undefined **)(param_1 + 0x18);
-              if (param_3 == (int *)0x0) {
-                iVar5 = *piStack_5c;
-                if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-                  func_0x00e97f1c();
-                  iVar5 = *piVar7;
+              UIWidget::set_color((UIWidget *)pUVar9,in_q0,(&__this_04->mMat)[killerId * 4]);
+              pUVar9 = pUStack_5c;
+              killerId = (int)__this->killed;
+              if (actionId == 0) {
+                pvVar7 = pUStack_5c->klass;
+                if (((*(byte *)((int)pvVar7 + 0xad) & 1) != 0) &&
+                   (*(int *)((int)pvVar7 + 0x60) == 0)) {
+                  in_q0.r = (float)func_0x00e97f1c();
+                  in_q0.g = (float)extraout_var_14._0_4_;
+                  in_q0.b = (float)extraout_var_14._4_4_;
+                  in_q0.a = (float)extraout_var_14._8_4_;
+                  pvVar7 = pUVar9->klass;
                 }
-                puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 600);
-                if (puVar6 != (undefined *)0x0) {
-                  piVar9 = (int *)((int)((int)param_4 + (uVar1 >> 0x1e)) >> 2);
-                  if (*(int **)(puVar6 + 0xc) <= piVar9) {
+                __this_04 = *(UISprite **)(*(int *)((int)pvVar7 + 0x50) + 600);
+                if (__this_04 != (UISprite *)0x0) {
+                  __this_05 = (UISprite *)((int)(killedId + (uVar1 >> 0x1e)) >> 2);
+                  if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= __this_05) {
                     func_0x00e89b48();
-                    func_0x00e89944();
+                    in_q0.r = (float)func_0x00e89944();
+                    in_q0.g = (float)extraout_var_15._0_4_;
+                    in_q0.b = (float)extraout_var_15._4_4_;
+                    in_q0.a = (float)extraout_var_15._8_4_;
                   }
-                  if (param_2 != (undefined *)0x0) goto LAB_0023462a;
+                  if ((UISprite *)killerId != (UISprite *)0x0) goto LAB_0023462a;
                 }
               }
-              else if (*(int *)(param_1 + 0x10) != 0) {
-                UIWidget::get_color(aiStack_48,*(int *)(param_1 + 0x10),0);
-                piVar9 = (int *)0x0;
-                if (param_2 != (undefined *)0x0) {
-                  piVar7 = aiStack_48;
+              else if (__this->killer != (UISprite *)0x0) {
+                in_q0 = UIWidget::get_color((UIWidget *)auStack_48,__this->killer);
+                __this_05 = (UISprite *)0x0;
+                if ((UISprite *)killerId != (UISprite *)0x0) {
+                  puVar10 = auStack_48;
                   goto LAB_0023451e;
                 }
               }
@@ -682,82 +828,89 @@ LAB_00234604:
       }
       goto LAB_0023474a;
     }
-    puVar6 = *(undefined **)(param_1 + 0x10);
-    iVar5 = *(int *)PTR_DAT_0127ccd8;
-    piStack_5c = param_4;
-    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-      func_0x00e97f1c();
-      iVar5 = *(int *)puVar8;
+    __this_04 = __this->killer;
+    iVar6 = *(int *)PTR_DAT_0127ccd8;
+    pUStack_5c = (UISprite *)killedId;
+    if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
+      in_q0.r = (float)func_0x00e97f1c();
+      in_q0.g = (float)extraout_var_05._0_4_;
+      in_q0.b = (float)extraout_var_05._4_4_;
+      in_q0.a = (float)extraout_var_05._8_4_;
+      iVar6 = *(int *)puVar2;
     }
-    iVar5 = *(int *)(*(int *)(iVar5 + 0x50) + 0x254);
-    if (iVar5 == 0) goto LAB_0023474a;
-    if (*(undefined **)(iVar5 + 0xc) <= param_2) {
+    iVar6 = *(int *)(*(int *)(iVar6 + 0x50) + 0x254);
+    if (iVar6 == 0) goto LAB_0023474a;
+    if (*(uint *)(iVar6 + 0xc) <= (uint)killerId) {
       func_0x00e89b48();
-      func_0x00e89944();
+      in_q0.r = (float)func_0x00e89944();
+      in_q0.g = (float)extraout_var_06._0_4_;
+      in_q0.b = (float)extraout_var_06._4_4_;
+      in_q0.a = (float)extraout_var_06._8_4_;
     }
-    if (puVar6 == (undefined *)0x0) goto LAB_0023474a;
-    iVar5 = iVar5 + (int)param_2 * 0x10;
-    puStack_64 = *(undefined **)(iVar5 + 0x1c);
+    if (__this_04 == (UISprite *)0x0) goto LAB_0023474a;
+    iVar6 = iVar6 + killerId * 0x10;
+    pUStack_64 = *(UISprite **)(iVar6 + 0x1c);
     uStack_60 = 0;
-    UIWidget::set_color(puVar6,*(undefined4 *)(iVar5 + 0x10),*(undefined4 *)(iVar5 + 0x14),
-                        *(undefined4 *)(iVar5 + 0x18));
-    piVar9 = piStack_5c;
-    param_2 = *(undefined **)(param_1 + 0x18);
-    if (param_3 != (int *)0x0) {
-      piVar9 = param_3;
-      if (*(int *)(param_1 + 0x10) != 0) {
-        piVar9 = (int *)0x0;
-        UIWidget::get_color(aiStack_58,*(int *)(param_1 + 0x10),0);
-        if (param_2 != (undefined *)0x0) {
-          piVar7 = aiStack_58;
+    UIWidget::set_color((UIWidget *)__this_04,in_q0,*(void **)(iVar6 + 0x10));
+    __this_05 = pUStack_5c;
+    killerId = (int)__this->killed;
+    if (actionId != 0) {
+      __this_05 = (UISprite *)actionId;
+      if (__this->killer != (UISprite *)0x0) {
+        __this_05 = (UISprite *)0x0;
+        in_q0 = UIWidget::get_color((UIWidget *)auStack_58,__this->killer);
+        if ((UISprite *)killerId != (UISprite *)0x0) {
+          puVar10 = auStack_58;
 LAB_0023451e:
-          piVar9 = (int *)0x0;
-          iStack_38 = *piVar7;
-          iStack_34 = piVar7[1];
-          iStack_30 = piVar7[2];
-          puStack_64 = (undefined *)piVar7[3];
-          puVar8 = puStack_64;
-          puVar6 = param_2;
+          __this_05 = (UISprite *)0x0;
+          apUStack_38[0] = (UnityEngine_Material *)*puVar10;
+          pUStack_64 = (UISprite *)puVar10[3];
+          pUVar9 = pUStack_64;
+          __this_04 = (UISprite *)killerId;
           goto LAB_0023463e;
         }
       }
       goto LAB_0023474a;
     }
-    iVar5 = *(int *)puVar8;
-    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-      func_0x00e97f1c();
-      iVar5 = *(int *)puVar8;
+    iVar6 = *(int *)puVar2;
+    if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
+      in_q0.r = (float)func_0x00e97f1c();
+      in_q0.g = (float)extraout_var_07._0_4_;
+      in_q0.b = (float)extraout_var_07._4_4_;
+      in_q0.a = (float)extraout_var_07._8_4_;
+      iVar6 = *(int *)puVar2;
     }
-    puVar6 = *(undefined **)(*(int *)(iVar5 + 0x50) + 0x254);
-    if (puVar6 == (undefined *)0x0) goto LAB_0023474a;
-    if (*(int **)(puVar6 + 0xc) <= piVar9) {
+    __this_04 = *(UISprite **)(*(int *)(iVar6 + 0x50) + 0x254);
+    if (__this_04 == (UISprite *)0x0) goto LAB_0023474a;
+    if ((__this_04->m_UnityRuntimeReferenceData).cachedPtr <= __this_05) {
       func_0x00e89b48();
-      func_0x00e89944();
+      in_q0.r = (float)func_0x00e89944();
+      in_q0.g = (float)extraout_var_11._0_4_;
+      in_q0.b = (float)extraout_var_11._4_4_;
+      in_q0.a = (float)extraout_var_11._8_4_;
     }
-    if (param_2 != (undefined *)0x0) {
+    if ((UISprite *)killerId != (UISprite *)0x0) {
 LAB_0023462a:
-      iStack_38 = *(int *)(puVar6 + (int)piVar9 * 0x10 + 0x10);
-      iStack_34 = *(int *)(puVar6 + (int)piVar9 * 0x10 + 0x14);
-      iStack_30 = *(int *)(puVar6 + (int)piVar9 * 0x10 + 0x18);
-      puStack_64 = *(undefined **)(puVar6 + (int)piVar9 * 0x10 + 0x1c);
-      puVar8 = puVar6;
-      puVar6 = param_2;
+      apUStack_38[0] = (&__this_04->mMat)[(int)__this_05 * 4];
+      pUStack_64 = (UISprite *)(&__this_04->mColor)[(int)__this_05].g;
+      pUVar9 = __this_04;
+      __this_04 = (UISprite *)killerId;
 LAB_0023463e:
-      param_2 = puVar6;
+      killerId = (int)__this_04;
 LAB_00234640:
       uStack_60 = 0;
-      UIWidget::set_color(puVar6,iStack_38,iStack_34,iStack_30);
-      puVar6 = puVar8;
-      if (*(int *)(param_1 + 0x10) != 0) {
-        func_0x00e97d5c(&uStack_28,0xb);
-        (*(code *)*puStack_24)(uStack_28);
-        if (*(int *)(param_1 + 0x18) != 0) {
-          func_0x00e97d5c(&uStack_28,0xb);
-          (*(code *)*puStack_24)(uStack_28);
-          if (*(int *)(param_1 + 0x14) != 0) {
-            func_0x00e97d5c(&uStack_28,0xb);
-            uVar2 = (*(code *)*puStack_24)(uStack_28);
-            return uVar2;
+      UIWidget::set_color((UIWidget *)__this_04,in_q0,apUStack_38[0]);
+      __this_04 = pUVar9;
+      if (__this->killer != (UISprite *)0x0) {
+        func_0x00e97d5c(&pUStack_28,0xb);
+        (*pUStack_24->klass)(pUStack_28);
+        if (__this->killed != (UISprite *)0x0) {
+          func_0x00e97d5c(&pUStack_28,0xb);
+          (*pUStack_24->klass)(pUStack_28);
+          if (__this->action != (UISprite *)0x0) {
+            func_0x00e97d5c(&pUStack_28,0xb);
+            (*pUStack_24->klass)(pUStack_28);
+            return;
           }
         }
       }
@@ -768,45 +921,35 @@ LAB_00234640:
 LAB_00234752:
   func_0x00e899f0();
   uStack_68 = 0x234757;
-  puStack_78 = puVar6;
-  piStack_74 = piVar9;
-  puStack_70 = param_2;
-  piStack_6c = aiStack_48 + 0x10;
+  pUStack_78 = __this_04;
+  pUStack_74 = __this_05;
+  pUStack_70 = (UISprite *)killerId;
+  ppUStack_6c = apUStack_38 + 0xc;
   if (cRam0141e940 == '\0') {
-    uVar2 = func_0x00e8e7f8(0xd);
-    *(undefined4 *)PTR_DAT_0127c318 = uVar2;
-    uVar2 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-    uVar2 = func_0x00e8f1d0(0x51c);
-    *(undefined4 *)PTR_DAT_0127f248 = uVar2;
-    uVar2 = func_0x00e8f1d0(0x51d);
-    *(undefined4 *)PTR_DAT_0127f24c = uVar2;
-    uVar2 = func_0x00e8f1d0(0x51e);
-    *(undefined4 *)PTR_DAT_0127f250 = uVar2;
-    uVar2 = func_0x00e8f1d0(0x51f);
+    uVar4 = func_0x00e8e7f8(0xd);
+    *(undefined4 *)PTR_DAT_0127c318 = uVar4;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x51c);
+    *(undefined4 *)PTR_DAT_0127f248 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x51d);
+    *(undefined4 *)PTR_DAT_0127f24c = uVar4;
+    uVar4 = func_0x00e8f1d0(0x51e);
+    *(undefined4 *)PTR_DAT_0127f250 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x51f);
     cRam0141e940 = '\x01';
-    *(undefined4 *)PTR_DAT_0127f254 = uVar2;
+    *(undefined4 *)PTR_DAT_0127f254 = uVar4;
   }
-  if (extraout_r1 == 10) {
-    ppuVar3 = &PTR_DAT_0127f250;
-  }
-  else if (extraout_r1 == 9) {
-    ppuVar3 = &PTR_DAT_0127f24c;
-  }
-  else {
-    if (extraout_r1 != 8) {
-      iStack_7c = extraout_r1 + 1;
-      uVar2 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_7c);
-      if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
-         (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      uVar2 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127f254,uVar2,0);
-      return uVar2;
+  if (((extraout_r1 != 10) && (extraout_r1 != 9)) && (extraout_r1 != 8)) {
+    iStack_7c = extraout_r1 + 1;
+    pvVar7 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_7c);
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
     }
-    ppuVar3 = &PTR_DAT_0127f248;
+    System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127f254,pvVar7,(void *)0x0);
   }
-  return *(undefined4 *)*ppuVar3;
+  return;
 }
 
 
@@ -814,11 +957,15 @@ LAB_00234752:
 // System_String_o* StateKillInfo__GetSpriteName (StateKillInfo_o* __this, int32_t id, const MethodInfo* method);
 // RVA 0x230758
 
-undefined4 StateKillInfo::GetSpriteName(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * StateKillInfo::GetSpriteName(StateKillInfo *__this,int id,void *method)
 
 {
   undefined4 uVar1;
   undefined **ppuVar2;
+  void *arg1;
+  System_String *pSVar3;
   int iStack_18;
   
   if (cRam0141e940 == '\0') {
@@ -836,26 +983,26 @@ undefined4 StateKillInfo::GetSpriteName(undefined4 param_1,int param_2)
     cRam0141e940 = '\x01';
     *(undefined4 *)PTR_DAT_0127f254 = uVar1;
   }
-  if (param_2 == 10) {
+  if (id == 10) {
     ppuVar2 = &PTR_DAT_0127f250;
   }
-  else if (param_2 == 9) {
+  else if (id == 9) {
     ppuVar2 = &PTR_DAT_0127f24c;
   }
   else {
-    if (param_2 != 8) {
-      iStack_18 = param_2 + 1;
-      uVar1 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_18);
+    if (id != 8) {
+      iStack_18 = id + 1;
+      arg1 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_18);
       if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar1 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127f254,uVar1,0);
-      return uVar1;
+      pSVar3 = System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127f254,arg1,(void *)0x0);
+      return pSVar3;
     }
     ppuVar2 = &PTR_DAT_0127f248;
   }
-  return *(undefined4 *)*ppuVar2;
+  return *(System_String **)*ppuVar2;
 }
 
 
@@ -863,7 +1010,9 @@ undefined4 StateKillInfo::GetSpriteName(undefined4 param_1,int param_2)
 // System_String_o* StateKillInfo__GetActionSpriteName (StateKillInfo_o* __this, int32_t actionId, const MethodInfo* method);
 // RVA 0x230880
 
-undefined4 StateKillInfo::GetActionSpriteName(undefined4 param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * StateKillInfo::GetActionSpriteName(StateKillInfo *__this,int actionId,void *method)
 
 {
   undefined *puVar1;
@@ -887,8 +1036,8 @@ undefined4 StateKillInfo::GetActionSpriteName(undefined4 param_1,uint param_2)
     *(undefined4 *)PTR_DAT_0127f268 = uVar2;
   }
   puVar1 = PTR_DAT_0127c380;
-  if (param_2 < 9) {
-    puVar3 = *(undefined4 **)(&UNK_01289370 + param_2 * 4);
+  if ((uint)actionId < 9) {
+    puVar3 = *(undefined4 **)(&UNK_01289370 + actionId * 4);
   }
   else {
     iVar4 = *(int *)PTR_DAT_0127c380;
@@ -898,7 +1047,7 @@ undefined4 StateKillInfo::GetActionSpriteName(undefined4 param_1,uint param_2)
     }
     puVar3 = *(undefined4 **)(iVar4 + 0x50);
   }
-  return *puVar3;
+  return (System_String *)*puVar3;
 }
 
 

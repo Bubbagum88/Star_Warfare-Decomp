@@ -1,14 +1,16 @@
 // HpItem - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void HpItem___ctor (HpItem_o* __this, int32_t itemID, const MethodInfo* method);
 // RVA 0x189f14
 
-void HpItem::_ctor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void HpItem::_ctor(HpItem *__this,int itemID,void *method)
 
 {
-  Item::_ctor();
-  *(undefined4 *)(param_1 + 0x20) = param_2;
+  Item::_ctor((Item *)__this,(void *)itemID);
+  __this-><ItemID>k__BackingField = itemID;
   return;
 }
 
@@ -17,18 +19,32 @@ void HpItem::_ctor(int param_1,undefined4 param_2)
 // bool HpItem__Use (HpItem_o* __this, Player_o* player, uint8_t bagIndex, const MethodInfo* method);
 // RVA 0x189f24
 
-int HpItem::Use(int param_1,int param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool HpItem::Use(HpItem *__this,Player *player,byte bagIndex,void *method)
 
 {
-  undefined1 uVar1;
-  undefined *puVar2;
+  undefined *puVar1;
+  bool bVar2;
   undefined4 uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  undefined4 extraout_r2;
+  PlayerSkill *__this_00;
+  undefined4 extraout_r0;
+  GameApp *pGVar4;
+  GameMode *pGVar5;
+  PlayerUseItemRequest *__this_01;
+  NetworkManager *__this_02;
+  ItemEffect *__this_03;
+  undefined4 extraout_r0_00;
   int iVar6;
+  int max;
+  Player *__this_04;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *method_00;
+  bool bVar7;
   undefined4 extraout_s1;
-  undefined8 uVar7;
+  undefined8 uVar8;
+  undefined8 uVar9;
   undefined4 uStack_30;
   undefined4 *puStack_2c;
   
@@ -39,84 +55,92 @@ int HpItem::Use(int param_1,int param_2,undefined4 param_3)
     *(undefined4 *)PTR_DAT_0127e340 = uVar3;
     cRam0141dac0 = '\x01';
   }
-  if ((param_2 == 0) || (iVar4 = Player::GetSkills(param_2,0), iVar4 == 0)) {
+  if ((player == (Player *)0x0) ||
+     (__this_00 = Player::GetSkills(player,(void *)0x0), __this_00 == (PlayerSkill *)0x0)) {
 LAB_0018e07c:
-    uVar7 = func_0x00e899f0();
-    iVar4 = (int)((ulonglong)uVar7 >> 0x20);
+    uVar8 = func_0x00e899f0();
+    __this_04 = (Player *)((ulonglong)uVar8 >> 0x20);
+    method_00 = extraout_r2;
     if (cRam0141dac4 == '\0') {
       uVar3 = func_0x00e8e7f8(0xcd);
       *(undefined4 *)PTR_DAT_0127cb14 = uVar3;
       uVar3 = func_0x00e8e7f8(0xdd);
       *(undefined4 *)PTR_DAT_0127cd10 = uVar3;
       cRam0141dac4 = '\x01';
+      method_00 = extraout_r2_00;
     }
-    iVar6 = *(int *)((int)uVar7 + 8);
-    if (iVar6 != 0) {
-      uVar3 = ItemEffect::GetEffect(iVar6,0);
-      uVar7 = FloatVectorAdd(CONCAT44(extraout_r2,extraout_r2),0x3f8000003f800000,2);
+    __this_03 = *(ItemEffect **)((int)uVar8 + 8);
+    if (__this_03 != (ItemEffect *)0x0) {
+      ItemEffect::GetEffect(__this_03,0,method_00);
+      uVar9 = FloatVectorAdd(CONCAT44(extraout_r2,extraout_r2),0x3f8000003f800000,2);
       if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar6 = GameApp::GetInstance(0,0);
-      if ((iVar6 != 0) && (iVar6 = GameApp::GetGameMode(iVar6,0), iVar6 != 0)) {
-        uVar7 = FloatVectorMult(uVar7,CONCAT44(uVar3,uVar3),2,0x20);
-        iVar6 = GameMode::IsVSMode(iVar6,0);
-        if (iVar6 == 1) {
+      pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar4 != (GameApp *)0x0) &&
+         (pGVar5 = GameApp::GetGameMode(pGVar4,(void *)0x0), pGVar5 != (GameMode *)0x0)) {
+        uVar9 = FloatVectorMult(uVar9,CONCAT44(extraout_r0_00,extraout_r0_00),2,0x20);
+        bVar2 = GameMode::IsVSMode(pGVar5,(void *)0x0);
+        if (bVar2) {
           if (((*(byte *)(*(int *)PTR_DAT_0127cd10 + 0xad) & 1) != 0) &&
              (*(int *)(*(int *)PTR_DAT_0127cd10 + 0x60) == 0)) {
             func_0x00e97f1c();
           }
-          uVar7 = CONCAT44((int)((ulonglong)uVar7 >> 0x20),(float)uVar7 / 12.0);
+          uVar9 = CONCAT44((int)((ulonglong)uVar9 >> 0x20),(float)uVar9 / 12.0);
         }
-        if (iVar4 != 0) {
-          iVar6 = Player::get_Hp(iVar4,0);
-          uVar7 = FPToFixed(uVar7,0,0,3,0x20);
-          Player::set_Hp(iVar4,(int)uVar7 + iVar6,0);
-          uVar3 = Player::get_Hp(iVar4,0);
-          uVar5 = Player::get_MaxHp(iVar4,0);
-          uVar3 = UnityEngine.Mathf::Clamp(0,uVar3,0,uVar5,0);
-          *(undefined4 *)(iVar4 + 0x124) = uVar3;
-          return iVar4;
+        if (__this_04 != (Player *)0x0) {
+          iVar6 = Player::get_Hp(__this_04,(void *)0x0);
+          uVar9 = FPToFixed(uVar9,0,0,3,0x20);
+          Player::set_Hp(__this_04,(int)uVar9 + iVar6,(void *)0x0);
+          iVar6 = Player::get_Hp(__this_04,(void *)0x0);
+          max = Player::get_MaxHp(__this_04,(void *)0x0);
+          iVar6 = UnityEngine.Mathf::Clamp((void *)0x0,iVar6,0,max,(void *)0x0);
+          __this_04-><Hp>k__BackingField = iVar6;
+          return SUB81((ulonglong)uVar8 >> 0x20,0);
         }
       }
     }
-    iVar4 = func_0x00e899f0();
-    return *(int *)(iVar4 + 0x14);
+    iVar6 = func_0x00e899f0();
+    return SUB41(*(undefined4 *)(iVar6 + 0x14),0);
   }
-  iVar6 = 0;
-  uVar3 = PlayerSkill::GetSkill(iVar4,6,0);
-  uVar7 = FloatVectorMult(CONCAT44(uVar3,uVar3),CONCAT44(extraout_s1,uRam0018e080),2,0x20);
-  iVar4 = Player::InPlayingState(param_2,0);
-  puVar2 = PTR_DAT_0127cb14;
-  if (iVar4 == 1) {
+  bVar7 = false;
+  PlayerSkill::GetSkill(__this_00,6,(void *)0x0);
+  uVar8 = FloatVectorMult(CONCAT44(extraout_r0,extraout_r0),CONCAT44(extraout_s1,0x42c80000),2,0x20)
+  ;
+  bVar2 = Player::InPlayingState(player,(void *)0x0);
+  puVar1 = PTR_DAT_0127cb14;
+  if (bVar2) {
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar4 = GameApp::GetInstance(0,0);
-    if ((iVar4 == 0) || (iVar4 = GameApp::GetGameMode(iVar4,0), iVar4 == 0)) goto LAB_0018e07c;
-    iVar4 = GameMode::IsSingle(iVar4,0);
-    if (iVar4 == 1) {
-      func_0x00e97d5c(&uStack_30,5,param_1);
-      (*(code *)*puStack_2c)(uStack_30,param_2,uVar3);
+    pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar4 == (GameApp *)0x0) ||
+       (pGVar5 = GameApp::GetGameMode(pGVar4,(void *)0x0), pGVar5 == (GameMode *)0x0))
+    goto LAB_0018e07c;
+    bVar2 = GameMode::IsSingle(pGVar5,(void *)0x0);
+    if (bVar2) {
+      func_0x00e97d5c(&uStack_30,5,__this);
+      (*(code *)*puStack_2c)(uStack_30,player,extraout_r0);
     }
     else {
-      uVar7 = FPToFixed(uVar7,0,0,3,0x20);
-      uVar1 = *(undefined1 *)(param_1 + 0x20);
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e340);
-      PlayerUseItemRequest::_ctor(uVar3,param_3,uVar1,(int)uVar7,0);
-      if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+      uVar8 = FPToFixed(uVar8,0,0,3,0x20);
+      iVar6 = __this-><ItemID>k__BackingField;
+      __this_01 = (PlayerUseItemRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e340);
+      PlayerUseItemRequest::_ctor(__this_01,bagIndex,(byte)iVar6,(byte)uVar8,(void *)0x0);
+      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance(0,0);
-      if ((iVar4 == 0) || (iVar4 = GameApp::GetNetworkManager(iVar4,0), iVar4 == 0))
-      goto LAB_0018e07c;
-      NetworkManager::SendRequest(iVar4,uVar3,0);
+      pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar4 == (GameApp *)0x0) ||
+         (__this_02 = GameApp::GetNetworkManager(pGVar4,(void *)0x0),
+         __this_02 == (NetworkManager *)0x0)) goto LAB_0018e07c;
+      NetworkManager::SendRequest(__this_02,__this_01,(void *)0x0);
     }
-    iVar6 = 1;
+    bVar7 = true;
   }
-  return iVar6;
+  return bVar7;
 }
 
 
@@ -124,53 +148,64 @@ LAB_0018e07c:
 // void HpItem__TakeEffect (HpItem_o* __this, Player_o* player, float hpRate, const MethodInfo* method);
 // RVA 0x18a084
 
-int HpItem::TakeEffect(int param_1,int param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void HpItem::TakeEffect(HpItem *__this,Player *player,float hpRate,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  undefined4 uVar2;
+  undefined4 extraout_r0;
+  GameApp *__this_00;
+  GameMode *__this_01;
+  int iVar3;
+  int max;
+  void *extraout_r2;
+  void *method_00;
   undefined8 uVar4;
   
+  method_00 = method;
   if (cRam0141dac4 == '\0') {
-    uVar1 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar1;
-    uVar1 = func_0x00e8e7f8(0xdd);
-    *(undefined4 *)PTR_DAT_0127cd10 = uVar1;
+    uVar2 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar2;
+    uVar2 = func_0x00e8e7f8(0xdd);
+    *(undefined4 *)PTR_DAT_0127cd10 = uVar2;
     cRam0141dac4 = '\x01';
+    method_00 = extraout_r2;
   }
-  if (*(int *)(param_1 + 8) != 0) {
-    uVar1 = ItemEffect::GetEffect(*(int *)(param_1 + 8),0);
-    uVar4 = FloatVectorAdd(CONCAT44(param_3,param_3),0x3f8000003f800000,2);
+  if (__this->itemEffect != (ItemEffect *)0x0) {
+    ItemEffect::GetEffect(__this->itemEffect,0,method_00);
+    uVar4 = FloatVectorAdd(CONCAT44(method,method),0x3f8000003f800000,2);
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar2 = GameApp::GetInstance(0,0);
-    if ((iVar2 != 0) && (iVar2 = GameApp::GetGameMode(iVar2,0), iVar2 != 0)) {
-      uVar4 = FloatVectorMult(uVar4,CONCAT44(uVar1,uVar1),2,0x20);
-      iVar2 = GameMode::IsVSMode(iVar2,0);
-      if (iVar2 == 1) {
+    __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((__this_00 != (GameApp *)0x0) &&
+       (__this_01 = GameApp::GetGameMode(__this_00,(void *)0x0), __this_01 != (GameMode *)0x0)) {
+      uVar4 = FloatVectorMult(uVar4,CONCAT44(extraout_r0,extraout_r0),2,0x20);
+      bVar1 = GameMode::IsVSMode(__this_01,(void *)0x0);
+      if (bVar1) {
         if (((*(byte *)(*(int *)PTR_DAT_0127cd10 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127cd10 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
         uVar4 = CONCAT44((int)((ulonglong)uVar4 >> 0x20),(float)uVar4 / 12.0);
       }
-      if (param_2 != 0) {
-        iVar2 = Player::get_Hp(param_2,0);
+      if (player != (Player *)0x0) {
+        iVar3 = Player::get_Hp(player,(void *)0x0);
         uVar4 = FPToFixed(uVar4,0,0,3,0x20);
-        Player::set_Hp(param_2,(int)uVar4 + iVar2,0);
-        uVar1 = Player::get_Hp(param_2,0);
-        uVar3 = Player::get_MaxHp(param_2,0);
-        uVar1 = UnityEngine.Mathf::Clamp(0,uVar1,0,uVar3,0);
-        *(undefined4 *)(param_2 + 0x124) = uVar1;
-        return param_2;
+        Player::set_Hp(player,(int)uVar4 + iVar3,(void *)0x0);
+        iVar3 = Player::get_Hp(player,(void *)0x0);
+        max = Player::get_MaxHp(player,(void *)0x0);
+        iVar3 = UnityEngine.Mathf::Clamp((void *)0x0,iVar3,0,max,(void *)0x0);
+        player-><Hp>k__BackingField = iVar3;
+        return;
       }
     }
   }
-  iVar2 = func_0x00e899f0();
-  return *(int *)(iVar2 + 0x14);
+  func_0x00e899f0();
+  return;
 }
 
 

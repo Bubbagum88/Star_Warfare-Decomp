@@ -1,13 +1,16 @@
 // Armor - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void Armor___ctor (Armor_o* __this, int32_t type, int32_t id, const MethodInfo* method);
 // RVA 0xa9410
 
-void Armor::_ctor(int param_1,undefined4 param_2,undefined1 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Armor::_ctor(Armor *__this,int type,int id,void *method)
 
 {
   undefined4 uVar1;
+  void *__this_00;
   
   if (cRam0141c8f8 == '\0') {
     uVar1 = func_0x00e8e7f8(0x133);
@@ -16,12 +19,12 @@ void Armor::_ctor(int param_1,undefined4 param_2,undefined1 param_3)
     *(undefined4 *)PTR_DAT_0127cbb4 = uVar1;
     cRam0141c8f8 = '\x01';
   }
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cbd8);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar1,*(undefined4 *)PTR_DAT_0127cbb4);
-  *(undefined4 *)(param_1 + 0x24) = uVar1;
-  System.Object::_ctor(param_1,0);
-  *(undefined1 *)(param_1 + 0xc) = param_3;
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this_00 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cbd8);
+  System.Collections.Generic.List<Cookie>::_ctor(__this_00,*(void **)PTR_DAT_0127cbb4);
+  __this->skills = __this_00;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->armorID = (byte)id;
+  __this->armorType = type;
   return;
 }
 
@@ -30,10 +33,12 @@ void Armor::_ctor(int param_1,undefined4 param_2,undefined1 param_3)
 // uint8_t Armor__GetArmorGroupID (Armor_o* __this, const MethodInfo* method);
 // RVA 0xa94a0
 
-undefined1 Armor::GetArmorGroupID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Armor::GetArmorGroupID(Armor *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x28);
+  return __this->armorGroupID;
 }
 
 
@@ -41,40 +46,53 @@ undefined1 Armor::GetArmorGroupID(int param_1)
 // float Armor__GetSkill (Armor_o* __this, int32_t sType, const MethodInfo* method);
 // RVA 0xa94a8
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Type propagation algorithm not settling */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * Armor::GetSkill(int param_1,int param_2)
+float Armor::GetSkill(Armor *__this,int sType,void *method)
 
 {
   undefined4 *******pppppppuVar1;
-  ulonglong uVar2;
-  float fVar3;
-  undefined *puVar4;
-  char cVar5;
-  undefined1 uVar6;
-  byte bVar7;
-  undefined4 uVar8;
-  int iVar9;
-  int iVar10;
-  int iVar11;
-  int *piVar12;
+  undefined *puVar2;
+  bool bVar3;
+  undefined4 uVar4;
+  UnityEngine_GUILayoutEntry *pUVar5;
+  int iVar6;
+  int iVar7;
+  void *arg0;
+  System_String *pSVar8;
+  UnityEngine_Object *pUVar9;
+  UnityEngine_Object *pUVar10;
+  Armor *__this_00;
+  Res2DManager *pRVar11;
+  UnitDataTable *pUVar12;
   int iVar13;
-  int *piVar14;
-  int iVar15;
+  UnitDataTable *__this_01;
+  Skill *__this_02;
+  int extraout_r1;
   int extraout_r2;
-  int extraout_r2_00;
-  float extraout_r2_01;
-  int extraout_r2_02;
-  ulonglong *puVar16;
-  int iVar17;
-  undefined1 *puVar18;
-  uint uVar19;
-  undefined4 *******pppppppuVar20;
+  UnitDataTable *iRow;
+  float extraout_r2_00;
+  int extraout_r2_01;
+  ulonglong *puVar14;
+  UnitDataTable *pUVar15;
+  UnitDataTable *__this_03;
+  undefined1 *puVar16;
+  uint uVar17;
+  UnitDataTable *__this_04;
+  undefined4 *******pppppppuVar18;
   int unaff_r8;
   int unaff_r10;
   int unaff_r11;
-  float fVar21;
-  undefined8 uVar22;
+  int *piVar19;
+  float fVar20;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float extraout_s0_02;
+  float extraout_s0_03;
+  float extraout_s0_04;
+  undefined8 uVar21;
   ulonglong unaff_d8;
   ulonglong unaff_d9;
   ulonglong unaff_d10;
@@ -87,7 +105,7 @@ int * Armor::GetSkill(int param_1,int param_2)
   undefined4 *******pppppppuStack_d8;
   undefined4 uStack_d4;
   undefined1 auStack_d0 [8];
-  int iStack_c8;
+  float fStack_c8;
   undefined4 *puStack_c4;
   undefined4 *puStack_c0;
   undefined8 uStack_bc;
@@ -99,624 +117,781 @@ int * Armor::GetSkill(int param_1,int param_2)
   undefined1 auStack_94 [4];
   uint uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined4 *******pppppppuStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined4 ******appppppuStack_68 [2];
   
   pppppppuVar1 = appppppuStack_68 + 0x18;
   puStack_6c = auStack_d0;
-  puVar18 = (undefined1 *)0x141c8fc;
-  iStack_78 = iRam000ad6f0 + 0xad4e2;
-  uVar19 = (uint)bRam0141c8fc;
+  puVar16 = (undefined1 *)0x141c8fc;
+  uVar17 = (uint)bRam0141c8fc;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam000ad6f4 | 1) + 0xad4fa;
-  iStack_c8 = param_2;
+  puStack_78 = &UNK_01258814;
+  puStack_70 = &UNK_000ad60f;
+  fStack_c8 = (float)sType;
   pppppppuStack_74 = pppppppuVar1;
   __Unwind_SjLj_Register(auStack_94);
-  if (uVar19 == 0) {
-    uVar19 = 0xffffffff;
+  if (uVar17 == 0) {
+    uVar17 = 0xffffffff;
     uStack_90 = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0xed);
-    *(undefined4 *)PTR_DAT_0127caf8 = uVar8;
+    uVar4 = func_0x00e8e7f8(0xed);
+    *(undefined4 *)PTR_DAT_0127caf8 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(7);
-    *(undefined4 *)PTR_DAT_0127c314 = uVar8;
+    uVar4 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar8 = func_0x00e8e864(0x80000112);
-    *(undefined4 *)PTR_DAT_0127cb78 = uVar8;
+    uVar4 = func_0x00e8e864(0x80000112);
+    *(undefined4 *)PTR_DAT_0127cb78 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar8 = func_0x00e8e864(0x80000113);
-    *(undefined4 *)PTR_DAT_0127cae4 = uVar8;
+    uVar4 = func_0x00e8e864(0x80000113);
+    *(undefined4 *)PTR_DAT_0127cae4 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar8 = func_0x00e8e864(0x80000114);
-    *(undefined4 *)PTR_DAT_0127cad0 = uVar8;
+    uVar4 = func_0x00e8e864(0x80000114);
+    *(undefined4 *)PTR_DAT_0127cad0 = uVar4;
     bRam0141c8fc = 1;
   }
   uStack_ac = 0;
   uStack_a4 = 0;
-  if (*(int *)(param_1 + 0x24) == 0) {
+  if (__this->skills == (void *)0x0) {
     uStack_90 = 0xffffffff;
     func_0x00e899f0();
   }
   else {
     uStack_90 = 0xffffffff;
-    System.Collections.Generic.List<Cookie>::GetEnumerator
-              (&uStack_ac,*(int *)(param_1 + 0x24),*(undefined4 *)PTR_DAT_0127cb78);
+    System.Collections.Generic.List<Cookie>::GetEnumerator(&uStack_ac,__this->skills);
     unaff_d8 = 0;
     puStack_c0 = (undefined4 *)PTR_DAT_0127cad0;
     puStack_c4 = (undefined4 *)PTR_DAT_0127cae4;
     do {
       uStack_90 = 2;
-      iVar9 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                        (&uStack_ac,*puStack_c0);
-      if (iVar9 != 1) {
-        puVar18 = (undefined1 *)0x4e;
+      bVar3 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                        (&uStack_ac,(void *)*puStack_c0);
+      if (!bVar3) {
+        puVar16 = (undefined1 *)0x4e;
         goto LAB_000ad64e;
       }
       uStack_90 = 3;
-      iVar9 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                        (&uStack_ac,*puStack_c4);
-      if (iVar9 == 0) {
+      pUVar5 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                         (&uStack_ac,(void *)*puStack_c4);
+      if (pUVar5 == (UnityEngine_GUILayoutEntry *)0x0) {
         uStack_90 = 1;
-        iVar9 = func_0x00e899f0();
+        pUVar5 = (UnityEngine_GUILayoutEntry *)func_0x00e899f0();
       }
-    } while (*(int *)(iVar9 + 8) != iStack_c8);
-    unaff_d8 = (ulonglong)*(uint *)(iVar9 + 0xc);
-    puVar18 = (undefined1 *)0x54;
+    } while (pUVar5->minWidth != fStack_c8);
+    unaff_d8 = (ulonglong)(uint)pUVar5->maxWidth;
+    puVar16 = (undefined1 *)0x54;
 LAB_000ad64e:
-    param_1 = 0;
-    uVar19 = 0xffffffff;
+    __this = (Armor *)0x0;
+    uVar17 = 0xffffffff;
     uStack_bc = uStack_ac;
     uStack_b4 = uStack_a4;
     uStack_90 = 0xffffffff;
-    iVar9 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127caf8);
-    if (iVar9 != 0) {
+    iVar6 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127caf8);
+    if (iVar6 != 0) {
       uStack_90 = 0xffffffff;
       func_0x00e97d9c(&uStack_9c,0,*(undefined4 *)PTR_DAT_0127c314);
       uStack_90 = 0xffffffff;
       (*(code *)*puStack_98)(uStack_9c);
-      if ((puVar18 == (undefined1 *)0x4e) || (puVar18 != (undefined1 *)0x54)) {
-        unaff_d8 = 0;
-      }
-      __Unwind_SjLj_Unregister(auStack_94);
-      return (int *)unaff_d8;
+      fVar20 = (float)__Unwind_SjLj_Unregister(auStack_94);
+      return fVar20;
     }
   }
-  uStack_90 = uVar19;
+  uStack_90 = uVar17;
   func_0x00e899f0();
   uStack_90 = 0xffffffff;
   __Unwind_SjLj_Resume();
   uStack_90 = 0xffffffff;
-  iVar10 = func_0x00085808(param_1);
-  iVar9 = iVar10;
-  pppppppuVar20 = pppppppuVar1;
-  piVar14 = (int *)auStack_d0;
+  iVar7 = func_0x00085808(__this);
+  iVar6 = iVar7;
+  pppppppuVar18 = pppppppuVar1;
+  piVar19 = (int *)auStack_d0;
   if (extraout_r2 != 0) {
     uStack_d4 = 0xad6ef;
-    pppppppuVar20 = &pppppppuStack_d8;
-    piVar14 = (int *)auStack_ec;
-    puVar18 = (undefined1 *)0x141c900;
+    pppppppuVar18 = &pppppppuStack_d8;
+    piVar19 = (int *)auStack_ec;
+    puVar16 = (undefined1 *)0x141c900;
     pppppppuStack_d8 = pppppppuVar1;
     if (cRam0141c900 != '\0') goto LAB_000ad77e;
-    uVar8 = func_0x00e8e7f8(0xd);
-    uVar19 = 1;
-    *(undefined4 *)PTR_DAT_0127c318 = uVar8;
-    uVar8 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-    iVar9 = 0x123;
-    unaff_r8 = iVar10;
-    piVar14 = (int *)auStack_ec;
+    uVar4 = func_0x00e8e7f8(0xd);
+    uVar17 = 1;
+    *(undefined4 *)PTR_DAT_0127c318 = uVar4;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    iVar6 = 0x123;
+    unaff_r8 = iVar7;
+    piVar19 = (int *)auStack_ec;
   }
-  iVar10 = unaff_r8;
-  uVar8 = func_0x00e8e7f8(iVar9);
-  *(undefined4 *)PTR_DAT_0127ccd8 = uVar8;
-  uVar8 = func_0x00e8e7f8(0x5a);
-  *(undefined4 *)PTR_DAT_0127c750 = uVar8;
-  uVar8 = func_0x00e8f1d0(0x60d);
-  *puVar18 = (char)uVar19;
-  *(undefined4 *)PTR_DAT_0127d488 = uVar8;
+  iVar7 = unaff_r8;
+  uVar4 = func_0x00e8e7f8(iVar6);
+  *(undefined4 *)PTR_DAT_0127ccd8 = uVar4;
+  uVar4 = func_0x00e8e7f8(0x5a);
+  *(undefined4 *)PTR_DAT_0127c750 = uVar4;
+  uVar4 = func_0x00e8f1d0(0x60d);
+  *puVar16 = (char)uVar17;
+  *(undefined4 *)PTR_DAT_0127d488 = uVar4;
 LAB_000ad77e:
-  *piVar14 = *(byte *)(iVar10 + 0xc) + 1;
-  uVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,piVar14);
+  *piVar19 = *(byte *)(iVar7 + 0xc) + 1;
+  arg0 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,piVar19);
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar9 = System.String::Format(0,*(undefined4 *)PTR_DAT_0127d488,uVar8,0);
-  puVar4 = PTR_DAT_0127ccd8;
-  iVar11 = *(int *)PTR_DAT_0127ccd8;
-  if (((*(byte *)(iVar11 + 0xad) & 1) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
+  pSVar8 = System.String::Format((void *)0x0,*(System_String **)PTR_DAT_0127d488,arg0,(void *)0x0);
+  puVar2 = PTR_DAT_0127ccd8;
+  iVar6 = *(int *)PTR_DAT_0127ccd8;
+  if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar11 = *(int *)puVar4;
+    iVar6 = *(int *)puVar2;
   }
-  iVar11 = *(int *)(*(int *)(iVar11 + 0x50) + 0x68);
-  if (iVar11 != 0) {
-    uVar19 = *(uint *)(iVar10 + 8);
-    if (*(uint *)(iVar11 + 0xc) <= uVar19) {
+  iVar6 = *(int *)(*(int *)(iVar6 + 0x50) + 0x68);
+  if (iVar6 != 0) {
+    uVar17 = *(uint *)(iVar7 + 8);
+    if (*(uint *)(iVar6 + 0xc) <= uVar17) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar8 = System.String::Concat(0,iVar9,*(undefined4 *)(iVar11 + uVar19 * 4 + 0x10),0);
-    uVar8 = UnityEngine.Resources::Load(0,uVar8,0);
-    piVar12 = (int *)UnityEngine.Object::Instantiate(0,uVar8,0);
-    piVar14 = (int *)0x0;
-    if ((piVar12 != (int *)0x0) && (*piVar12 == *(int *)PTR_DAT_0127c750)) {
-      piVar14 = piVar12;
+    pSVar8 = System.String::Concat
+                       ((void *)0x0,pSVar8,*(System_String **)(iVar6 + uVar17 * 4 + 0x10),
+                        (void *)0x0);
+    pUVar9 = UnityEngine.Resources::Load((void *)0x0,pSVar8,(void *)0x0);
+    pUVar10 = UnityEngine.Object::Instantiate((void *)0x0,pUVar9,(void *)0x0);
+    pUVar9 = (UnityEngine_Object *)0x0;
+    if ((pUVar10 != (UnityEngine_Object *)0x0) && (pUVar10->klass == *(void **)PTR_DAT_0127c750)) {
+      pUVar9 = pUVar10;
     }
-    *(int **)(iVar10 + 0x10) = piVar14;
-    return piVar12;
+    *(UnityEngine_Object **)(iVar7 + 0x10) = pUVar9;
+    return extraout_s0;
   }
-  iVar11 = func_0x00e899f0();
-  piVar14[-1] = 0xad861;
-  piVar14[-2] = (int)pppppppuVar20;
-  piVar14[-3] = 0;
-  piVar14[-4] = iVar9;
-  piVar14[-5] = (int)puVar4;
-  piVar14[-6] = unaff_r11;
-  piVar14[-7] = unaff_r10;
-  piVar14[-8] = iVar10;
-  puVar16 = (ulonglong *)((uint)(piVar14 + -0x18) & 0xfffffff0);
-  *puVar16 = unaff_d8;
-  puVar16[1] = unaff_d9;
-  puVar16[2] = unaff_d10;
-  puVar16[3] = unaff_d11;
-  puVar16[4] = unaff_d12;
-  puVar16[5] = unaff_d13;
-  puVar16[6] = unaff_d14;
-  puVar16[7] = unaff_d15;
-  iVar9 = 0x141c904;
-  iVar10 = 0;
+  __this_00 = (Armor *)func_0x00e899f0();
+  piVar19[-1] = 0xad861;
+  piVar19[-2] = (int)pppppppuVar18;
+  piVar19[-3] = 0;
+  piVar19[-4] = (int)pSVar8;
+  piVar19[-5] = (int)puVar2;
+  piVar19[-6] = unaff_r11;
+  piVar19[-7] = unaff_r10;
+  piVar19[-8] = iVar7;
+  puVar14 = (ulonglong *)((uint)(piVar19 + -0x18) & 0xfffffff0);
+  *puVar14 = unaff_d8;
+  puVar14[1] = unaff_d9;
+  puVar14[2] = unaff_d10;
+  puVar14[3] = unaff_d11;
+  puVar14[4] = unaff_d12;
+  puVar14[5] = unaff_d13;
+  puVar14[6] = unaff_d14;
+  puVar14[7] = unaff_d15;
+  pUVar15 = (UnitDataTable *)0x141c904;
+  __this_04 = (UnitDataTable *)0x0;
   if (cRam0141c904 == '\0') {
-    uVar8 = func_0x00e8e7f8(1);
+    uVar4 = func_0x00e8e7f8(1);
     cRam0141c904 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-    iVar10 = extraout_r2_00;
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    __this_04 = iRow;
   }
-  iVar13 = Res2DManager::GetInstance(0,0);
-  if (iVar13 != 0) {
-    iVar9 = *(int *)(iVar13 + 0x24);
+  pRVar11 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar11 != (Res2DManager *)0x0) {
+    pUVar15 = pRVar11->vDataTable;
   }
-  if (iVar13 != 0 && iVar9 != 0) {
-    piVar12 = *(int **)(iVar9 + 0xc);
-    if (piVar12 < (int *)0xf) {
+  if (pRVar11 != (Res2DManager *)0x0 && pUVar15 != (UnitDataTable *)0x0) {
+    fVar20 = extraout_s0_00;
+    if (pUVar15->strLabel < (void *)0xf) {
       func_0x00e89b48();
-      piVar12 = (int *)func_0x00e89944();
+      fVar20 = (float)func_0x00e89944();
     }
-    puVar4 = PTR_DAT_0127c380;
-    iVar10 = *(int *)(iVar9 + 0x48);
-    if (iVar10 == 0) {
-      return piVar12;
+    puVar2 = PTR_DAT_0127c380;
+    __this_04 = pUVar15[2].nFormat;
+    if (__this_04 == (UnitDataTable *)0x0) {
+      return fVar20;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar13 = *(int *)puVar4;
-    iVar9 = 0;
-    *(int *)(puVar16 + -1) = iVar10;
-    uVar8 = **(undefined4 **)(iVar13 + 0x50);
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar8 = UnitDataTable::GetData(iVar10,extraout_r2_00,0,uVar8);
-    *(undefined4 *)(iVar11 + 0x14) = uVar8;
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar8 = UnitDataTable::GetData(iVar10,extraout_r2_00,2,0);
-    uVar22 = FixedToFP(CONCAT44(uVar8,uVar8),0,0,0,0x20);
-    AddSkill(iVar11,0,(int)uVar22);
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    cVar5 = UnitDataTable::GetData(iVar10,extraout_r2_00,3,0);
-    fVar3 = _UNK_000ada60;
-    unaff_d8 = CONCAT44((int)(unaff_d8 >> 0x20),_UNK_000ada60);
-    uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-    AddSkill(iVar11,1,(float)uVar22 / _UNK_000ada60);
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    cVar5 = UnitDataTable::GetData(iVar10,extraout_r2_00,4,0);
-    uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-    AddSkill(iVar11,2,(float)uVar22 / 10.0);
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    cVar5 = UnitDataTable::GetData(iVar10,extraout_r2_00,5,0);
-    uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-    AddSkill(iVar11,3,(float)uVar22 / fVar3);
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    cVar5 = UnitDataTable::GetData(iVar10,extraout_r2_00,6,0);
-    uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-    AddSkill(iVar11,4,(float)uVar22 / fVar3);
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar6 = UnitDataTable::GetData(iVar10,extraout_r2_00,10,0);
-    *(undefined1 *)(iVar11 + 0x28) = uVar6;
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar6 = UnitDataTable::GetData(iVar10,extraout_r2_00,0xc,0);
-    *(undefined1 *)(iVar11 + 0x29) = uVar6;
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar6 = UnitDataTable::GetData(iVar10,extraout_r2_00,0xd,0);
-    *(undefined1 *)(iVar11 + 0x34) = uVar6;
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar8 = UnitDataTable::GetData(iVar10,extraout_r2_00,0xe,0);
-    *(undefined4 *)(iVar11 + 0x2c) = uVar8;
-    *(undefined4 *)(puVar16 + -4) = 0;
-    *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-    uVar8 = UnitDataTable::GetData(iVar10,extraout_r2_00,0xf,0);
-    *(undefined4 *)(iVar11 + 0x30) = uVar8;
-    iVar13 = Res2DManager::GetInstance(0,0);
-    if (iVar13 != 0) {
-      iVar9 = *(int *)(iVar13 + 0x24);
+    iVar6 = *(int *)puVar2;
+    pUVar15 = (UnitDataTable *)0x0;
+    *(UnitDataTable **)(puVar14 + -1) = __this_04;
+    pSVar8 = (System_String *)**(undefined4 **)(iVar6 + 0x50);
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    pSVar8 = UnitDataTable::GetData
+                       (__this_04,(int)iRow,0,pSVar8,SUB81(puVar14[-4],0),
+                        *(void **)((int)puVar14 - 0x1c));
+    __this_00->name = pSVar8;
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,2,0,SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c))
+    ;
+    uVar21 = FixedToFP(CONCAT44(iVar6,iVar6),0,0,0,0x20);
+    AddSkill(__this_00,0,(float)uVar21,(void *)(float)uVar21);
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,3,0,SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c))
+    ;
+    unaff_d8 = CONCAT44((int)(unaff_d8 >> 0x20),0x42c80000);
+    uVar21 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+    fVar20 = (float)uVar21 / 100.0;
+    AddSkill(__this_00,1,fVar20,(void *)fVar20);
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,4,0,SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c))
+    ;
+    uVar21 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+    fVar20 = (float)uVar21 / 10.0;
+    AddSkill(__this_00,2,fVar20,(void *)fVar20);
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,5,0,SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c))
+    ;
+    uVar21 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+    fVar20 = (float)uVar21 / 100.0;
+    AddSkill(__this_00,3,fVar20,(void *)fVar20);
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,6,0,SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c))
+    ;
+    uVar21 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+    fVar20 = (float)uVar21 / 100.0;
+    AddSkill(__this_00,4,fVar20,(void *)fVar20);
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,10,0,SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c)
+                      );
+    __this_00->armorGroupID = (byte)iVar6;
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,0xc,0,SUB81(puVar14[-4],0),
+                       *(void **)((int)puVar14 - 0x1c));
+    __this_00->unlockLevel = (byte)iVar6;
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,0xd,0,SUB81(puVar14[-4],0),
+                       *(void **)((int)puVar14 - 0x1c));
+    __this_00->bagNum = (byte)iVar6;
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,0xe,0,SUB81(puVar14[-4],0),
+                       *(void **)((int)puVar14 - 0x1c));
+    __this_00->price = iVar6;
+    *(undefined4 *)(puVar14 + -4) = 0;
+    *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+    iVar6 = UnitDataTable::GetData
+                      (__this_04,(int)iRow,0xf,0,SUB81(puVar14[-4],0),
+                       *(void **)((int)puVar14 - 0x1c));
+    __this_00->mithril = iVar6;
+    pRVar11 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar11 != (Res2DManager *)0x0) {
+      pUVar15 = pRVar11->vDataTable;
     }
-    if (iVar13 != 0 && iVar9 != 0) {
-      if (*(uint *)(iVar9 + 0xc) < 0x4a) {
+    if (pRVar11 != (Res2DManager *)0x0 && pUVar15 != (UnitDataTable *)0x0) {
+      if (pUVar15->strLabel < (void *)0x4a) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iVar17 = *(int *)(iVar9 + 0x134);
-      iVar13 = Res2DManager::GetInstance(0,0);
-      if (iVar13 != 0) {
-        iVar10 = *(int *)(iVar13 + 0x24);
+      __this_03 = pUVar15[0xb].klass;
+      pRVar11 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar11 != (Res2DManager *)0x0) {
+        __this_04 = pRVar11->vDataTable;
       }
-      iVar9 = iVar17;
-      if (iVar13 != 0 && iVar10 != 0) {
-        if (*(uint *)(iVar10 + 0xc) < 0x4b) {
+      pUVar15 = __this_03;
+      if (pRVar11 != (Res2DManager *)0x0 && __this_04 != (UnitDataTable *)0x0) {
+        if (__this_04->strLabel < (void *)0x4b) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined4 *)(puVar16 + -2) = *(undefined4 *)(iVar10 + 0x138);
-        iVar13 = Res2DManager::GetInstance(0,0);
-        if (iVar13 != 0) {
-          iVar10 = *(int *)(iVar13 + 0x24);
+        *(void **)(puVar14 + -2) = __this_04[0xb].monitor;
+        pRVar11 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+        if (pRVar11 != (Res2DManager *)0x0) {
+          __this_04 = pRVar11->vDataTable;
         }
-        if (iVar13 != 0 && iVar10 != 0) {
-          if (*(uint *)(iVar10 + 0xc) < 0x4c) {
+        if (pRVar11 != (Res2DManager *)0x0 && __this_04 != (UnitDataTable *)0x0) {
+          if (__this_04->strLabel < (void *)0x4c) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          *(undefined4 *)((int)puVar16 - 0x14) = *(undefined4 *)(iVar10 + 0x13c);
-          iVar10 = 0;
-          *(int *)((int)puVar16 - 0xc) = extraout_r2_00;
+          *(undefined4 *)((int)puVar14 - 0x14) = *(undefined4 *)&__this_04[0xb].sCols;
+          __this_04 = (UnitDataTable *)0x0;
+          *(UnitDataTable **)((int)puVar14 - 0xc) = iRow;
           do {
-            uVar2 = puVar16[-1];
-            uVar8 = *(undefined4 *)((int)puVar16 - 0xc);
-            *(undefined4 *)(puVar16 + -4) = 0;
-            *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-            piVar12 = (int *)UnitDataTable::GetData((int)uVar2,uVar8,iVar10 + 7,0);
-            if (0 < (int)piVar12) {
-              iVar9 = iVar17;
-              if (iVar17 == 0) break;
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,0,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,5,(float)uVar22 / fVar3);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,1,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,7,(int)uVar22);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,2,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,9,(int)uVar22);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,3,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,6,(float)uVar22 / fVar3);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              iVar13 = UnitDataTable::GetData(iVar17,piVar12,4,0);
-              if (0 < iVar13) {
-                iVar15 = (int)puVar16[-2];
-                *(int *)((int)puVar16 - 4) = iVar10;
-                if (iVar15 == 0) break;
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,0,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0xd,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,1,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0xe,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,2,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0xf,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,3,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x10,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,4,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x11,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,5,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x12,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,6,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x13,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,7,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x14,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,8,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x15,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,9,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x16,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,10,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x17,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,0xb,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x1d,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,0xc,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x20,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,0xd,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x31,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar13,0xe,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x32,(float)uVar22 / fVar3);
-                iVar10 = *(int *)((int)puVar16 - 4);
+            pUVar15 = *(UnitDataTable **)(puVar14 + -1);
+            iVar6 = *(int *)((int)puVar14 - 0xc);
+            *(undefined4 *)(puVar14 + -4) = 0;
+            *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+            iVar6 = UnitDataTable::GetData
+                              (pUVar15,iVar6,(int)((int)&__this_04->monitor + 3),0,
+                               SUB81(puVar14[-4],0),*(void **)((int)puVar14 - 0x1c));
+            fVar20 = extraout_s0_01;
+            if (0 < iVar6) {
+              pUVar15 = __this_03;
+              if (__this_03 == (UnitDataTable *)0x0) break;
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,0,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,5,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,1,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              AddSkill(__this_00,7,(float)uVar21,(void *)(float)uVar21);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,2,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              AddSkill(__this_00,9,(float)uVar21,(void *)(float)uVar21);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,3,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,6,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,4,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              if (0 < iVar7) {
+                pUVar12 = *(UnitDataTable **)(puVar14 + -2);
+                *(UnitDataTable **)((int)puVar14 - 4) = __this_04;
+                if (pUVar12 == (UnitDataTable *)0x0) break;
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,0,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0xd,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,1,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0xe,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,2,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0xf,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,3,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x10,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,4,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x11,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,5,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x12,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,6,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x13,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,7,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x14,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,8,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x15,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,9,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x16,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,10,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x17,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,0xb,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x1d,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,0xc,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x20,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar13 = UnitDataTable::GetData
+                                   (pUVar12,iVar7,0xd,0,SUB81(puVar14[-4],0),
+                                    *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar13,(int)(char)iVar13),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x31,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,iVar7,0xe,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x32,fVar20,(void *)fVar20);
+                __this_04 = *(UnitDataTable **)((int)puVar14 - 4);
               }
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,5,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,10,(float)uVar22 / fVar3);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,6,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,8,(float)uVar22 / fVar3);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,7,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,0xb,(int)uVar22);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,8,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,0xc,(float)uVar22 / fVar3);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              bVar7 = UnitDataTable::GetData(iVar17,piVar12,9,0);
-              uVar22 = FixedToFP((ulonglong)CONCAT14(bVar7,(uint)bVar7),0,0,0,0x20);
-              fVar21 = (float)uVar22;
-              if (fVar21 == 1.0) {
-                uVar8 = 0x18;
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,5,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,10,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,6,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,8,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,7,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              AddSkill(__this_00,0xb,(float)uVar21,(void *)(float)uVar21);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,8,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,0xc,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,9,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44(iVar7,iVar7) & 0xff000000ff,0,0,0,0x20);
+              fVar20 = (float)uVar21;
+              if (fVar20 == 1.0) {
+                iVar7 = 0x18;
 LAB_000ae040:
-                AddSkill(iVar11,uVar8,fVar21);
+                AddSkill(__this_00,iVar7,fVar20,(void *)fVar20);
               }
               else {
-                if (fVar21 == 0.0) {
-                  uVar8 = 0x19;
+                if (fVar20 == 0.0) {
+                  iVar7 = 0x19;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 3.0) {
-                  uVar8 = 0x1e;
+                if (fVar20 == 3.0) {
+                  iVar7 = 0x1e;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 4.0) {
-                  uVar8 = 0x1f;
+                if (fVar20 == 4.0) {
+                  iVar7 = 0x1f;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 5.0) {
-                  uVar8 = 0x2f;
+                if (fVar20 == 5.0) {
+                  iVar7 = 0x2f;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 6.0) {
-                  uVar8 = 0x30;
+                if (fVar20 == 6.0) {
+                  iVar7 = 0x30;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 7.0) {
-                  uVar8 = 0x36;
+                if (fVar20 == 7.0) {
+                  iVar7 = 0x36;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 8.0) {
-                  uVar8 = 0x37;
+                if (fVar20 == 8.0) {
+                  iVar7 = 0x37;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 9.0) {
-                  uVar8 = 0x38;
+                if (fVar20 == 9.0) {
+                  iVar7 = 0x38;
                   goto LAB_000ae040;
                 }
-                if (fVar21 == 10.0) {
-                  uVar8 = 0x39;
+                if (fVar20 == 10.0) {
+                  iVar7 = 0x39;
                   goto LAB_000ae040;
                 }
               }
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              bVar7 = UnitDataTable::GetData(iVar17,piVar12,10,0);
-              uVar22 = FixedToFP((ulonglong)CONCAT14(bVar7,(uint)bVar7),0,0,0,0x20);
-              AddSkill(iVar11,0x1a,(int)uVar22);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              bVar7 = UnitDataTable::GetData(iVar17,piVar12,0xb,0);
-              uVar22 = FixedToFP((ulonglong)CONCAT14(bVar7,(uint)bVar7),0,0,0,0x20);
-              AddSkill(iVar11,0x1b,(int)uVar22);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,0xc,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,0x1c,(float)uVar22 / fVar3);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              iVar13 = UnitDataTable::GetData(iVar17,piVar12,0xd,0);
-              if (0xffffff < iVar13 * 0x1000000) {
-                iVar15 = *(int *)((int)puVar16 - 0x14);
-                *(int *)((int)puVar16 - 4) = iVar10;
-                if (iVar15 == 0) break;
-                iVar10 = (int)(char)iVar13;
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,0,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x21,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,1,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x22,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,2,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x23,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,3,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x24,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,4,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x25,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,5,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x26,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,6,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x27,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,7,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x28,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,8,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x29,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,9,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x2a,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,10,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x2b,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar15,iVar10,0xb,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x2c,(float)uVar22 / fVar3);
-                iVar13 = (int)puVar16[-2];
-                iVar9 = iVar15;
-                if (iVar13 == 0) break;
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar13,iVar10,0xc,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x2d,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar13,iVar10,0xd,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x33,(float)uVar22 / fVar3);
-                *(undefined4 *)(puVar16 + -4) = 0;
-                *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-                cVar5 = UnitDataTable::GetData(iVar13,iVar10,0xe,0);
-                uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-                AddSkill(iVar11,0x34,(float)uVar22 / fVar3);
-                iVar10 = *(int *)((int)puVar16 - 4);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,10,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44(iVar7,iVar7) & 0xff000000ff,0,0,0,0x20);
+              AddSkill(__this_00,0x1a,(float)uVar21,(void *)(float)uVar21);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,0xb,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44(iVar7,iVar7) & 0xff000000ff,0,0,0,0x20);
+              AddSkill(__this_00,0x1b,(float)uVar21,(void *)(float)uVar21);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,0xc,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,0x1c,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,0xd,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              if (0xffffff < iVar7 * 0x1000000) {
+                pUVar12 = *(UnitDataTable **)((int)puVar14 - 0x14);
+                *(UnitDataTable **)((int)puVar14 - 4) = __this_04;
+                if (pUVar12 == (UnitDataTable *)0x0) break;
+                __this_04 = (UnitDataTable *)(int)(char)iVar7;
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,0,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x21,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,1,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x22,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,2,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x23,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,3,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x24,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,4,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x25,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,5,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x26,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,6,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x27,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,7,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x28,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,8,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x29,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,9,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x2a,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,10,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x2b,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (pUVar12,(int)__this_04,0xb,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x2c,fVar20,(void *)fVar20);
+                __this_01 = *(UnitDataTable **)(puVar14 + -2);
+                pUVar15 = pUVar12;
+                if (__this_01 == (UnitDataTable *)0x0) break;
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (__this_01,(int)__this_04,0xc,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x2d,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (__this_01,(int)__this_04,0xd,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x33,fVar20,(void *)fVar20);
+                *(undefined4 *)(puVar14 + -4) = 0;
+                *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+                iVar7 = UnitDataTable::GetData
+                                  (__this_01,(int)__this_04,0xe,0,SUB81(puVar14[-4],0),
+                                   *(void **)((int)puVar14 - 0x1c));
+                uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar20 = (float)uVar21 / 100.0;
+                AddSkill(__this_00,0x34,fVar20,(void *)fVar20);
+                __this_04 = *(UnitDataTable **)((int)puVar14 - 4);
               }
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,0xe,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              AddSkill(iVar11,0x2e,(float)uVar22 / 10.0);
-              *(undefined4 *)(puVar16 + -4) = 0;
-              *(undefined4 *)((int)puVar16 - 0x1c) = 0;
-              cVar5 = UnitDataTable::GetData(iVar17,piVar12,0xf,0);
-              uVar22 = FixedToFP(CONCAT44((int)cVar5,(int)cVar5),0,0,0,0x20);
-              piVar12 = (int *)AddSkill(iVar11,0x35,(float)uVar22 / fVar3);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar7 = UnitDataTable::GetData
+                                (__this_03,iVar6,0xe,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 10.0;
+              AddSkill(__this_00,0x2e,fVar20,(void *)fVar20);
+              *(undefined4 *)(puVar14 + -4) = 0;
+              *(undefined4 *)((int)puVar14 - 0x1c) = 0;
+              iVar6 = UnitDataTable::GetData
+                                (__this_03,iVar6,0xf,0,SUB81(puVar14[-4],0),
+                                 *(void **)((int)puVar14 - 0x1c));
+              uVar21 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar20 = (float)uVar21 / 100.0;
+              AddSkill(__this_00,0x35,fVar20,(void *)fVar20);
+              fVar20 = extraout_s0_02;
             }
-            iVar10 = iVar10 + 1;
-            if (2 < iVar10) {
-              return piVar12;
+            __this_04 = (UnitDataTable *)((int)&__this_04->klass + 1);
+            if (2 < (int)__this_04) {
+              return fVar20;
             }
           } while( true );
         }
       }
     }
   }
-  uVar22 = func_0x00e899f0();
-  *(undefined4 *)((int)puVar16 - 0x24) = 0xae435;
-  *(int **)(puVar16 + -5) = piVar14 + -2;
-  *(int *)((int)puVar16 - 0x2c) = iVar10;
-  *(int *)(puVar16 + -6) = iVar11;
-  *(int *)((int)puVar16 - 0x34) = iVar9;
-  *(ulonglong *)((int)puVar16 - 0x3c) = unaff_d8;
-  piVar14 = (int *)(uint)bRam0141c908;
-  if (piVar14 == (int *)0x0) {
-    uVar8 = func_0x00e8e7f8(0xe7);
-    *(undefined4 *)PTR_DAT_0127cc98 = uVar8;
-    piVar14 = (int *)0x1;
-    bRam0141c908 = 1;
+  iVar6 = func_0x00e899f0();
+  *(undefined4 *)((int)puVar14 - 0x24) = 0xae435;
+  *(int **)(puVar14 + -5) = piVar19 + -2;
+  *(UnitDataTable **)((int)puVar14 - 0x2c) = __this_04;
+  *(Armor **)(puVar14 + -6) = __this_00;
+  *(UnitDataTable **)((int)puVar14 - 0x34) = pUVar15;
+  *(ulonglong *)((int)puVar14 - 0x3c) = unaff_d8;
+  fVar20 = extraout_s0_03;
+  if (cRam0141c908 == '\0') {
+    uVar4 = func_0x00e8e7f8(0xe7);
+    *(undefined4 *)PTR_DAT_0127cc98 = uVar4;
+    cRam0141c908 = '\x01';
+    fVar20 = extraout_s0_04;
   }
-  if (extraout_r2_01 != 0.0) {
-    iVar10 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
-    uVar8 = Skill::_ctor(iVar10,0);
-    iVar9 = extraout_r2_02;
-    if (iVar10 != 0) {
-      *(int *)(iVar10 + 8) = (int)((ulonglong)uVar22 >> 0x20);
-      *(float *)(iVar10 + 0xc) = extraout_r2_01;
-      iVar9 = *(int *)((int)uVar22 + 0x24);
+  if (extraout_r2_00 != 0.0) {
+    __this_02 = (Skill *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
+    Skill::_ctor(__this_02,(void *)0x0);
+    iVar7 = extraout_r2_01;
+    if (__this_02 != (Skill *)0x0) {
+      __this_02->skillType = extraout_r1;
+      __this_02->data = extraout_r2_00;
+      iVar7 = *(int *)(iVar6 + 0x24);
     }
-    if (iVar10 == 0 || iVar9 == 0) {
-      iVar9 = func_0x00e899f0();
-      return (int *)(uint)*(byte *)(iVar9 + 0xc);
+    if (__this_02 == (Skill *)0x0 || iVar7 == 0) {
+      fVar20 = (float)func_0x00e899f0();
+      return fVar20;
     }
-    func_0x00e97d5c(uVar8,(int)puVar16 - 0x44,0x16);
-    piVar14 = (int *)(*(code *)**(undefined4 **)(puVar16 + -8))
-                               (*(undefined4 *)((int)puVar16 - 0x44),iVar10);
+    func_0x00e97d5c((int)puVar14 - 0x44,0x16);
+    fVar20 = (float)(*(code *)**(undefined4 **)(puVar14 + -8))
+                              (*(undefined4 *)((int)puVar14 - 0x44),__this_02);
   }
-  return piVar14;
+  return fVar20;
 }
 
 
@@ -724,999 +899,428 @@ LAB_000ae040:
 // void Armor__CreateArmor (Armor_o* __this, const MethodInfo* method);
 // RVA 0xa96f8
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * Armor::CreateArmor(int param_1)
+void Armor::CreateArmor(Armor *__this,void *method)
 
 {
-  float fVar1;
-  undefined *puVar2;
-  char cVar3;
-  undefined1 uVar4;
-  byte bVar5;
-  undefined4 uVar6;
+  undefined *puVar1;
+  undefined4 uVar2;
+  void *arg0;
+  System_String *pSVar3;
+  int iVar4;
+  UnityEngine_Object *pUVar5;
+  Armor *__this_00;
+  Res2DManager *pRVar6;
+  UnitDataTable *__this_01;
+  UnitDataTable *__this_02;
   int iVar7;
-  int *piVar8;
-  int iVar9;
-  int iVar10;
-  int *piVar11;
-  int iVar12;
-  int extraout_r2;
-  float extraout_r2_00;
-  int extraout_r2_01;
-  uint uVar13;
-  int iVar14;
-  int iVar15;
-  float fVar16;
-  undefined8 uVar17;
+  int iVar8;
+  Skill *__this_03;
+  UnitDataTable *iRow;
+  float extraout_r2;
+  int extraout_r2_00;
+  uint uVar9;
+  UnitDataTable *pUVar10;
+  UnitDataTable *__this_04;
+  UnityEngine_GameObject *pUVar11;
+  UnitDataTable *__this_05;
+  UnitDataTable *iRow_00;
+  UnitDataTable *pUVar12;
+  float fVar13;
+  undefined8 uVar14;
   undefined8 unaff_d8;
-  undefined4 uStack_c4;
-  undefined4 *puStack_c0;
-  undefined8 uStack_bc;
-  int iStack_b4;
-  int iStack_b0;
-  int iStack_ac;
-  int **ppiStack_a8;
-  undefined4 uStack_a4;
-  undefined4 uStack_a0;
-  undefined4 uStack_9c;
-  int iStack_94;
-  int iStack_90;
-  int iStack_8c;
-  int iStack_88;
-  int iStack_84;
+  undefined4 uStackY_c4;
+  undefined4 *puStackY_c0;
+  undefined8 uStackY_bc;
+  UnitDataTable *pUStackY_b4;
+  Armor *pAStackY_b0;
+  UnitDataTable *pUStackY_ac;
+  int **ppiStackY_a8;
+  undefined4 uStackY_a4;
   int *piStack_24;
   undefined4 uStack_20;
   int iStack_1c;
   
   if (cRam0141c900 == '\0') {
-    uVar6 = func_0x00e8e7f8(0xd);
-    *(undefined4 *)PTR_DAT_0127c318 = uVar6;
-    uVar6 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x5a);
-    *(undefined4 *)PTR_DAT_0127c750 = uVar6;
-    uVar6 = func_0x00e8f1d0(0x60d);
+    uVar2 = func_0x00e8e7f8(0xd);
+    *(undefined4 *)PTR_DAT_0127c318 = uVar2;
+    uVar2 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
+    uVar2 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar2;
+    uVar2 = func_0x00e8e7f8(0x5a);
+    *(undefined4 *)PTR_DAT_0127c750 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x60d);
     cRam0141c900 = '\x01';
-    *(undefined4 *)PTR_DAT_0127d488 = uVar6;
+    *(undefined4 *)PTR_DAT_0127d488 = uVar2;
   }
-  iStack_1c = *(byte *)(param_1 + 0xc) + 1;
-  uVar6 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_1c);
+  iStack_1c = __this->armorID + 1;
+  arg0 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_1c);
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar6 = System.String::Format(0,*(undefined4 *)PTR_DAT_0127d488,uVar6,0);
-  puVar2 = PTR_DAT_0127ccd8;
-  iVar7 = *(int *)PTR_DAT_0127ccd8;
-  if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+  pSVar3 = System.String::Format((void *)0x0,*(System_String **)PTR_DAT_0127d488,arg0,(void *)0x0);
+  puVar1 = PTR_DAT_0127ccd8;
+  iVar4 = *(int *)PTR_DAT_0127ccd8;
+  if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar7 = *(int *)puVar2;
+    iVar4 = *(int *)puVar1;
   }
-  iVar7 = *(int *)(*(int *)(iVar7 + 0x50) + 0x68);
-  if (iVar7 != 0) {
-    uVar13 = *(uint *)(param_1 + 8);
-    if (*(uint *)(iVar7 + 0xc) <= uVar13) {
+  iVar4 = *(int *)(*(int *)(iVar4 + 0x50) + 0x68);
+  if (iVar4 != 0) {
+    uVar9 = __this->armorType;
+    if (*(uint *)(iVar4 + 0xc) <= uVar9) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar6 = System.String::Concat(0,uVar6,*(undefined4 *)(iVar7 + uVar13 * 4 + 0x10),0);
-    uVar6 = UnityEngine.Resources::Load(0,uVar6,0);
-    piVar8 = (int *)UnityEngine.Object::Instantiate(0,uVar6,0);
-    piVar11 = (int *)0x0;
-    if ((piVar8 != (int *)0x0) && (*piVar8 == *(int *)PTR_DAT_0127c750)) {
-      piVar11 = piVar8;
+    pSVar3 = System.String::Concat
+                       ((void *)0x0,pSVar3,*(System_String **)(iVar4 + uVar9 * 4 + 0x10),(void *)0x0
+                       );
+    pUVar5 = UnityEngine.Resources::Load((void *)0x0,pSVar3,(void *)0x0);
+    pUVar5 = UnityEngine.Object::Instantiate((void *)0x0,pUVar5,(void *)0x0);
+    pUVar11 = (UnityEngine_GameObject *)0x0;
+    if ((pUVar5 != (UnityEngine_Object *)0x0) && (pUVar5->klass == *(void **)PTR_DAT_0127c750)) {
+      pUVar11 = (UnityEngine_GameObject *)pUVar5;
     }
-    *(int **)(param_1 + 0x10) = piVar11;
-    return piVar8;
+    __this->equipment = pUVar11;
+    return;
   }
-  iVar9 = func_0x00e899f0();
+  __this_00 = (Armor *)func_0x00e899f0();
   uStack_20 = 0xad861;
-  iVar7 = 0x141c904;
-  iVar15 = 0;
+  pUVar10 = (UnitDataTable *)0x141c904;
+  iRow_00 = (UnitDataTable *)0x0;
   piStack_24 = (int *)((int)register0x00000054 + -8);
   if (cRam0141c904 == '\0') {
-    uVar6 = func_0x00e8e7f8(1);
+    uVar2 = func_0x00e8e7f8(1);
     cRam0141c904 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c380 = uVar6;
-    iVar15 = extraout_r2;
+    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
+    iRow_00 = iRow;
   }
-  iVar10 = Res2DManager::GetInstance(0,0);
-  if (iVar10 != 0) {
-    iVar7 = *(int *)(iVar10 + 0x24);
+  pRVar6 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar6 != (Res2DManager *)0x0) {
+    pUVar10 = pRVar6->vDataTable;
   }
-  if (iVar10 != 0 && iVar7 != 0) {
-    piVar11 = *(int **)(iVar7 + 0xc);
-    if (piVar11 < (int *)0xf) {
+  if (pRVar6 != (Res2DManager *)0x0 && pUVar10 != (UnitDataTable *)0x0) {
+    if (pUVar10->strLabel < (void *)0xf) {
       func_0x00e89b48();
-      piVar11 = (int *)func_0x00e89944();
+      func_0x00e89944();
     }
-    puVar2 = PTR_DAT_0127c380;
-    iVar15 = *(int *)(iVar7 + 0x48);
-    if (iVar15 == 0) {
-      return piVar11;
+    puVar1 = PTR_DAT_0127c380;
+    __this_05 = pUVar10[2].nFormat;
+    if (__this_05 == (UnitDataTable *)0x0) {
+      return;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar7 = 0;
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    iStack_88 = iVar15;
-    uVar6 = UnitDataTable::GetData(iVar15,extraout_r2,0,**(undefined4 **)(*(int *)puVar2 + 0x50));
-    *(undefined4 *)(iVar9 + 0x14) = uVar6;
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    uVar6 = UnitDataTable::GetData(iVar15,extraout_r2,2,0);
-    uVar17 = FixedToFP(CONCAT44(uVar6,uVar6),0,0,0,0x20);
-    AddSkill(iVar9,0,(int)uVar17);
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    cVar3 = UnitDataTable::GetData(iVar15,extraout_r2,3,0);
-    fVar1 = _UNK_000ada60;
-    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),_UNK_000ada60);
-    uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(iVar9,1,(float)uVar17 / _UNK_000ada60);
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    cVar3 = UnitDataTable::GetData(iVar15,extraout_r2,4,0);
-    uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(iVar9,2,(float)uVar17 / 10.0);
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    cVar3 = UnitDataTable::GetData(iVar15,extraout_r2,5,0);
-    uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(iVar9,3,(float)uVar17 / fVar1);
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    cVar3 = UnitDataTable::GetData(iVar15,extraout_r2,6,0);
-    uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(iVar9,4,(float)uVar17 / fVar1);
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    uVar4 = UnitDataTable::GetData(iVar15,extraout_r2,10,0);
-    *(undefined1 *)(iVar9 + 0x28) = uVar4;
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    uVar4 = UnitDataTable::GetData(iVar15,extraout_r2,0xc,0);
-    *(undefined1 *)(iVar9 + 0x29) = uVar4;
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    uVar4 = UnitDataTable::GetData(iVar15,extraout_r2,0xd,0);
-    *(undefined1 *)(iVar9 + 0x34) = uVar4;
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    uVar6 = UnitDataTable::GetData(iVar15,extraout_r2,0xe,0);
-    *(undefined4 *)(iVar9 + 0x2c) = uVar6;
-    uStack_a0 = 0;
-    uStack_9c = 0;
-    uVar6 = UnitDataTable::GetData(iVar15,extraout_r2,0xf,0);
-    *(undefined4 *)(iVar9 + 0x30) = uVar6;
-    iVar10 = Res2DManager::GetInstance(0,0);
-    if (iVar10 != 0) {
-      iVar7 = *(int *)(iVar10 + 0x24);
+    pUVar10 = (UnitDataTable *)0x0;
+    pSVar3 = UnitDataTable::GetData
+                       (__this_05,(int)iRow,0,
+                        (System_String *)**(undefined4 **)(*(int *)puVar1 + 0x50),false,(void *)0x0)
+    ;
+    __this_00->name = pSVar3;
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,2,0,false,(void *)0x0);
+    uVar14 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
+    AddSkill(__this_00,0,(float)uVar14,(void *)(float)uVar14);
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,3,0,false,(void *)0x0);
+    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),0x42c80000);
+    uVar14 = FixedToFP(CONCAT44((int)(char)iVar4,(int)(char)iVar4),0,0,0,0x20);
+    fVar13 = (float)uVar14 / 100.0;
+    AddSkill(__this_00,1,fVar13,(void *)fVar13);
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,4,0,false,(void *)0x0);
+    uVar14 = FixedToFP(CONCAT44((int)(char)iVar4,(int)(char)iVar4),0,0,0,0x20);
+    fVar13 = (float)uVar14 / 10.0;
+    AddSkill(__this_00,2,fVar13,(void *)fVar13);
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,5,0,false,(void *)0x0);
+    uVar14 = FixedToFP(CONCAT44((int)(char)iVar4,(int)(char)iVar4),0,0,0,0x20);
+    fVar13 = (float)uVar14 / 100.0;
+    AddSkill(__this_00,3,fVar13,(void *)fVar13);
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,6,0,false,(void *)0x0);
+    uVar14 = FixedToFP(CONCAT44((int)(char)iVar4,(int)(char)iVar4),0,0,0,0x20);
+    fVar13 = (float)uVar14 / 100.0;
+    AddSkill(__this_00,4,fVar13,(void *)fVar13);
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,10,0,false,(void *)0x0);
+    __this_00->armorGroupID = (byte)iVar4;
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,0xc,0,false,(void *)0x0);
+    __this_00->unlockLevel = (byte)iVar4;
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,0xd,0,false,(void *)0x0);
+    __this_00->bagNum = (byte)iVar4;
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,0xe,0,false,(void *)0x0);
+    __this_00->price = iVar4;
+    iVar4 = UnitDataTable::GetData(__this_05,(int)iRow,0xf,0,false,(void *)0x0);
+    __this_00->mithril = iVar4;
+    pRVar6 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar6 != (Res2DManager *)0x0) {
+      pUVar10 = pRVar6->vDataTable;
     }
-    if (iVar10 != 0 && iVar7 != 0) {
-      if (*(uint *)(iVar7 + 0xc) < 0x4a) {
+    iRow_00 = __this_05;
+    if (pRVar6 != (Res2DManager *)0x0 && pUVar10 != (UnitDataTable *)0x0) {
+      if (pUVar10->strLabel < (void *)0x4a) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iVar14 = *(int *)(iVar7 + 0x134);
-      iVar10 = Res2DManager::GetInstance(0,0);
-      if (iVar10 != 0) {
-        iVar15 = *(int *)(iVar10 + 0x24);
+      __this_04 = pUVar10[0xb].klass;
+      pRVar6 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar6 != (Res2DManager *)0x0) {
+        iRow_00 = pRVar6->vDataTable;
       }
-      iVar7 = iVar14;
-      if (iVar10 != 0 && iVar15 != 0) {
-        if (*(uint *)(iVar15 + 0xc) < 0x4b) {
+      pUVar10 = __this_04;
+      if (pRVar6 != (Res2DManager *)0x0 && iRow_00 != (UnitDataTable *)0x0) {
+        if (iRow_00->strLabel < (void *)0x4b) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        iStack_90 = *(int *)(iVar15 + 0x138);
-        iVar10 = Res2DManager::GetInstance(0,0);
-        if (iVar10 != 0) {
-          iVar15 = *(int *)(iVar10 + 0x24);
+        __this_01 = iRow_00[0xb].monitor;
+        pRVar6 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+        if (pRVar6 != (Res2DManager *)0x0) {
+          iRow_00 = pRVar6->vDataTable;
         }
-        if (iVar10 != 0 && iVar15 != 0) {
-          if (*(uint *)(iVar15 + 0xc) < 0x4c) {
+        if (pRVar6 != (Res2DManager *)0x0 && iRow_00 != (UnitDataTable *)0x0) {
+          if (iRow_00->strLabel < (void *)0x4c) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          iStack_94 = *(int *)(iVar15 + 0x13c);
-          iVar15 = 0;
-          iStack_8c = extraout_r2;
+          __this_02 = *(UnitDataTable **)&iRow_00[0xb].sCols;
+          pUVar12 = (UnitDataTable *)0x0;
           do {
-            uStack_a0 = 0;
-            uStack_9c = 0;
-            piVar11 = (int *)UnitDataTable::GetData(iStack_88,iStack_8c,iVar15 + 7,0);
-            if (0 < (int)piVar11) {
-              iVar7 = iVar14;
-              if (iVar14 == 0) break;
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,0,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,5,(float)uVar17 / fVar1);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,1,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,7,(int)uVar17);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,2,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,9,(int)uVar17);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,3,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,6,(float)uVar17 / fVar1);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              iVar12 = UnitDataTable::GetData(iVar14,piVar11,4,0);
-              iVar10 = iStack_90;
-              if (0 < iVar12) {
-                iStack_84 = iVar15;
-                if (iStack_90 == 0) break;
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iStack_90,iVar12,0,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0xd,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,1,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0xe,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,2,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0xf,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,3,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x10,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,4,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x11,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,5,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x12,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,6,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x13,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,7,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x14,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,8,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x15,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,9,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x16,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,10,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x17,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,0xb,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x1d,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,0xc,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x20,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,0xd,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x31,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar12,0xe,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x32,(float)uVar17 / fVar1);
-                iVar15 = iStack_84;
+            iVar4 = UnitDataTable::GetData
+                              (__this_05,(int)iRow,(int)((int)&pUVar12->monitor + 3),0,false,
+                               (void *)0x0);
+            if (0 < iVar4) {
+              pUVar10 = __this_04;
+              iRow_00 = pUVar12;
+              if (__this_04 == (UnitDataTable *)0x0) break;
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,0,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,5,fVar13,(void *)fVar13);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,1,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              AddSkill(__this_00,7,(float)uVar14,(void *)(float)uVar14);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,2,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              AddSkill(__this_00,9,(float)uVar14,(void *)(float)uVar14);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,3,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,6,fVar13,(void *)fVar13);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,4,0,false,(void *)0x0);
+              if (0 < iVar7) {
+                if (__this_01 == (UnitDataTable *)0x0) break;
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,0,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0xd,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,1,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0xe,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,2,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0xf,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,3,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x10,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,4,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x11,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,5,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x12,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,6,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x13,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,7,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x14,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,8,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x15,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,9,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x16,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,10,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x17,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,0xb,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x1d,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,0xc,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x20,fVar13,(void *)fVar13);
+                iVar8 = UnitDataTable::GetData(__this_01,iVar7,0xd,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar8,(int)(char)iVar8),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x31,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_01,iVar7,0xe,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x32,fVar13,(void *)fVar13);
               }
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,5,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,10,(float)uVar17 / fVar1);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,6,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,8,(float)uVar17 / fVar1);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,7,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,0xb,(int)uVar17);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,8,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,0xc,(float)uVar17 / fVar1);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              bVar5 = UnitDataTable::GetData(iVar14,piVar11,9,0);
-              uVar17 = FixedToFP((ulonglong)CONCAT14(bVar5,(uint)bVar5),0,0,0,0x20);
-              fVar16 = (float)uVar17;
-              if (fVar16 == 1.0) {
-                uVar6 = 0x18;
-LAB_000ae040:
-                AddSkill(iVar9,uVar6,fVar16);
-              }
-              else {
-                if (fVar16 == 0.0) {
-                  uVar6 = 0x19;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 3.0) {
-                  uVar6 = 0x1e;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 4.0) {
-                  uVar6 = 0x1f;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 5.0) {
-                  uVar6 = 0x2f;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 6.0) {
-                  uVar6 = 0x30;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 7.0) {
-                  uVar6 = 0x36;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 8.0) {
-                  uVar6 = 0x37;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 9.0) {
-                  uVar6 = 0x38;
-                  goto LAB_000ae040;
-                }
-                if (fVar16 == 10.0) {
-                  uVar6 = 0x39;
-                  goto LAB_000ae040;
-                }
-              }
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              bVar5 = UnitDataTable::GetData(iVar14,piVar11,10,0);
-              uVar17 = FixedToFP((ulonglong)CONCAT14(bVar5,(uint)bVar5),0,0,0,0x20);
-              AddSkill(iVar9,0x1a,(int)uVar17);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              bVar5 = UnitDataTable::GetData(iVar14,piVar11,0xb,0);
-              uVar17 = FixedToFP((ulonglong)CONCAT14(bVar5,(uint)bVar5),0,0,0,0x20);
-              AddSkill(iVar9,0x1b,(int)uVar17);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,0xc,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,0x1c,(float)uVar17 / fVar1);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              iVar12 = UnitDataTable::GetData(iVar14,piVar11,0xd,0);
-              iVar10 = iStack_94;
-              if (0xffffff < iVar12 * 0x1000000) {
-                iStack_84 = iVar15;
-                if (iStack_94 == 0) break;
-                iVar15 = (int)(char)iVar12;
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iStack_94,iVar15,0,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x21,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,1,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x22,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,2,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x23,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,3,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x24,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,4,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x25,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,5,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x26,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,6,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x27,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,7,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x28,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,8,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x29,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,9,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x2a,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,10,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x2b,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar10,iVar15,0xb,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x2c,(float)uVar17 / fVar1);
-                iVar12 = iStack_90;
-                iVar7 = iVar10;
-                if (iStack_90 == 0) break;
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iStack_90,iVar15,0xc,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x2d,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar12,iVar15,0xd,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x33,(float)uVar17 / fVar1);
-                uStack_a0 = 0;
-                uStack_9c = 0;
-                cVar3 = UnitDataTable::GetData(iVar12,iVar15,0xe,0);
-                uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(iVar9,0x34,(float)uVar17 / fVar1);
-                iVar15 = iStack_84;
-              }
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,0xe,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(iVar9,0x2e,(float)uVar17 / 10.0);
-              uStack_a0 = 0;
-              uStack_9c = 0;
-              cVar3 = UnitDataTable::GetData(iVar14,piVar11,0xf,0);
-              uVar17 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              piVar11 = (int *)AddSkill(iVar9,0x35,(float)uVar17 / fVar1);
-            }
-            iVar15 = iVar15 + 1;
-            if (2 < iVar15) {
-              return piVar11;
-            }
-          } while( true );
-        }
-      }
-    }
-  }
-  uVar17 = func_0x00e899f0();
-  uStack_a4 = 0xae435;
-  piVar11 = (int *)(uint)bRam0141c908;
-  uStack_bc = unaff_d8;
-  iStack_b4 = iVar7;
-  iStack_b0 = iVar9;
-  iStack_ac = iVar15;
-  ppiStack_a8 = &piStack_24;
-  if (piVar11 == (int *)0x0) {
-    uVar6 = func_0x00e8e7f8(0xe7);
-    *(undefined4 *)PTR_DAT_0127cc98 = uVar6;
-    piVar11 = (int *)0x1;
-    bRam0141c908 = 1;
-  }
-  if (extraout_r2_00 != 0.0) {
-    iVar15 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
-    uVar6 = Skill::_ctor(iVar15,0);
-    iVar7 = extraout_r2_01;
-    if (iVar15 != 0) {
-      *(int *)(iVar15 + 8) = (int)((ulonglong)uVar17 >> 0x20);
-      *(float *)(iVar15 + 0xc) = extraout_r2_00;
-      iVar7 = *(int *)((int)uVar17 + 0x24);
-    }
-    if (iVar15 == 0 || iVar7 == 0) {
-      iVar7 = func_0x00e899f0();
-      return (int *)(uint)*(byte *)(iVar7 + 0xc);
-    }
-    func_0x00e97d5c(uVar6,&uStack_c4,0x16);
-    piVar11 = (int *)(*(code *)*puStack_c0)(uStack_c4,iVar15);
-  }
-  return piVar11;
-}
-
-
-
-// void Armor__LoadConfig (Armor_o* __this, uint8_t ownedState, int32_t resID, const MethodInfo* method);
-// RVA 0xa9860
-
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
-
-uint Armor::LoadConfig(int param_1,undefined4 param_2,int param_3)
-
-{
-  float fVar1;
-  undefined *puVar2;
-  char cVar3;
-  undefined1 uVar4;
-  byte bVar5;
-  undefined4 uVar6;
-  int iVar7;
-  uint uVar8;
-  int iVar9;
-  float extraout_r2;
-  int extraout_r2_00;
-  int iVar10;
-  int iVar11;
-  int unaff_r6;
-  int iVar12;
-  float fVar13;
-  undefined8 uVar14;
-  undefined8 unaff_d8;
-  undefined4 uStack_a4;
-  undefined4 *puStack_a0;
-  undefined8 uStack_9c;
-  int iStack_94;
-  int iStack_90;
-  int iStack_8c;
-  int iStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  int iStack_74;
-  int iStack_70;
-  int iStack_6c;
-  int iStack_68;
-  undefined4 uStack_64;
-  
-  iVar10 = 0x141c904;
-  if (cRam0141c904 == '\0') {
-    uVar6 = func_0x00e8e7f8(1);
-    cRam0141c904 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c380 = uVar6;
-    unaff_r6 = param_3;
-  }
-  iVar7 = Res2DManager::GetInstance(0,0);
-  if (iVar7 != 0) {
-    iVar10 = *(int *)(iVar7 + 0x24);
-  }
-  if (iVar7 != 0 && iVar10 != 0) {
-    uVar8 = *(uint *)(iVar10 + 0xc);
-    if (uVar8 < 0xf) {
-      func_0x00e89b48();
-      uVar8 = func_0x00e89944();
-    }
-    puVar2 = PTR_DAT_0127c380;
-    unaff_r6 = *(int *)(iVar10 + 0x48);
-    if (unaff_r6 == 0) {
-      return uVar8;
-    }
-    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
-       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    iVar10 = 0;
-    uStack_80 = 0;
-    uStack_7c = 0;
-    iStack_68 = unaff_r6;
-    uVar6 = UnitDataTable::GetData(unaff_r6,param_3,0,**(undefined4 **)(*(int *)puVar2 + 0x50));
-    *(undefined4 *)(param_1 + 0x14) = uVar6;
-    uStack_80 = 0;
-    uStack_7c = 0;
-    uVar6 = UnitDataTable::GetData(unaff_r6,param_3,2,0);
-    uVar14 = FixedToFP(CONCAT44(uVar6,uVar6),0,0,0,0x20);
-    AddSkill(param_1,0,(int)uVar14);
-    uStack_80 = 0;
-    uStack_7c = 0;
-    cVar3 = UnitDataTable::GetData(unaff_r6,param_3,3,0);
-    fVar1 = _UNK_000ada60;
-    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),_UNK_000ada60);
-    uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(param_1,1,(float)uVar14 / _UNK_000ada60);
-    uStack_80 = 0;
-    uStack_7c = 0;
-    cVar3 = UnitDataTable::GetData(unaff_r6,param_3,4,0);
-    uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(param_1,2,(float)uVar14 / 10.0);
-    uStack_80 = 0;
-    uStack_7c = 0;
-    cVar3 = UnitDataTable::GetData(unaff_r6,param_3,5,0);
-    uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(param_1,3,(float)uVar14 / fVar1);
-    uStack_80 = 0;
-    uStack_7c = 0;
-    cVar3 = UnitDataTable::GetData(unaff_r6,param_3,6,0);
-    uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-    AddSkill(param_1,4,(float)uVar14 / fVar1);
-    uStack_80 = 0;
-    uStack_7c = 0;
-    uVar4 = UnitDataTable::GetData(unaff_r6,param_3,10,0);
-    *(undefined1 *)(param_1 + 0x28) = uVar4;
-    uStack_80 = 0;
-    uStack_7c = 0;
-    uVar4 = UnitDataTable::GetData(unaff_r6,param_3,0xc,0);
-    *(undefined1 *)(param_1 + 0x29) = uVar4;
-    uStack_80 = 0;
-    uStack_7c = 0;
-    uVar4 = UnitDataTable::GetData(unaff_r6,param_3,0xd,0);
-    *(undefined1 *)(param_1 + 0x34) = uVar4;
-    uStack_80 = 0;
-    uStack_7c = 0;
-    uVar6 = UnitDataTable::GetData(unaff_r6,param_3,0xe,0);
-    *(undefined4 *)(param_1 + 0x2c) = uVar6;
-    uStack_80 = 0;
-    uStack_7c = 0;
-    uVar6 = UnitDataTable::GetData(unaff_r6,param_3,0xf,0);
-    *(undefined4 *)(param_1 + 0x30) = uVar6;
-    iVar7 = Res2DManager::GetInstance(0,0);
-    if (iVar7 != 0) {
-      iVar10 = *(int *)(iVar7 + 0x24);
-    }
-    if (iVar7 != 0 && iVar10 != 0) {
-      if (*(uint *)(iVar10 + 0xc) < 0x4a) {
-        func_0x00e89b48();
-        func_0x00e89944();
-      }
-      iVar11 = *(int *)(iVar10 + 0x134);
-      iVar7 = Res2DManager::GetInstance(0,0);
-      if (iVar7 != 0) {
-        unaff_r6 = *(int *)(iVar7 + 0x24);
-      }
-      iVar10 = iVar11;
-      if (iVar7 != 0 && unaff_r6 != 0) {
-        if (*(uint *)(unaff_r6 + 0xc) < 0x4b) {
-          func_0x00e89b48();
-          func_0x00e89944();
-        }
-        iStack_70 = *(int *)(unaff_r6 + 0x138);
-        iVar7 = Res2DManager::GetInstance(0,0);
-        if (iVar7 != 0) {
-          unaff_r6 = *(int *)(iVar7 + 0x24);
-        }
-        if (iVar7 != 0 && unaff_r6 != 0) {
-          if (*(uint *)(unaff_r6 + 0xc) < 0x4c) {
-            func_0x00e89b48();
-            func_0x00e89944();
-          }
-          iStack_74 = *(int *)(unaff_r6 + 0x13c);
-          unaff_r6 = 0;
-          iStack_6c = param_3;
-          do {
-            uStack_80 = 0;
-            uStack_7c = 0;
-            uVar8 = UnitDataTable::GetData(iStack_68,iStack_6c,unaff_r6 + 7,0);
-            if (0 < (int)uVar8) {
-              iVar10 = iVar11;
-              if (iVar11 == 0) break;
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,0,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,5,(float)uVar14 / fVar1);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,1,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,7,(int)uVar14);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,2,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,9,(int)uVar14);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,3,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,6,(float)uVar14 / fVar1);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              iVar9 = UnitDataTable::GetData(iVar11,uVar8,4,0);
-              iVar7 = iStack_70;
-              iVar12 = unaff_r6;
-              if (0 < iVar9) {
-                uStack_64 = unaff_r6;
-                if (iStack_70 == 0) break;
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iStack_70,iVar9,0,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0xd,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,1,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0xe,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,2,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0xf,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,3,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x10,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,4,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x11,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,5,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x12,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,6,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x13,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,7,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x14,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,8,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x15,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,9,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x16,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,10,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x17,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,0xb,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x1d,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,0xc,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x20,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,0xd,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x31,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,iVar9,0xe,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x32,(float)uVar14 / fVar1);
-                iVar12 = uStack_64;
-              }
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,5,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,10,(float)uVar14 / fVar1);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,6,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,8,(float)uVar14 / fVar1);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,7,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,0xb,(int)uVar14);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,8,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,0xc,(float)uVar14 / fVar1);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              bVar5 = UnitDataTable::GetData(iVar11,uVar8,9,0);
-              uVar14 = FixedToFP((ulonglong)CONCAT14(bVar5,(uint)bVar5),0,0,0,0x20);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,5,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,10,fVar13,(void *)fVar13);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,6,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,8,fVar13,(void *)fVar13);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,7,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              AddSkill(__this_00,0xb,(float)uVar14,(void *)(float)uVar14);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,8,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,0xc,fVar13,(void *)fVar13);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,9,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44(iVar7,iVar7) & 0xff000000ff,0,0,0,0x20);
               fVar13 = (float)uVar14;
               if (fVar13 == 1.0) {
-                uVar6 = 0x18;
+                iVar7 = 0x18;
 LAB_000ae040:
-                AddSkill(param_1,uVar6,fVar13);
+                AddSkill(__this_00,iVar7,fVar13,(void *)fVar13);
               }
               else {
                 if (fVar13 == 0.0) {
-                  uVar6 = 0x19;
+                  iVar7 = 0x19;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 3.0) {
-                  uVar6 = 0x1e;
+                  iVar7 = 0x1e;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 4.0) {
-                  uVar6 = 0x1f;
+                  iVar7 = 0x1f;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 5.0) {
-                  uVar6 = 0x2f;
+                  iVar7 = 0x2f;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 6.0) {
-                  uVar6 = 0x30;
+                  iVar7 = 0x30;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 7.0) {
-                  uVar6 = 0x36;
+                  iVar7 = 0x36;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 8.0) {
-                  uVar6 = 0x37;
+                  iVar7 = 0x37;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 9.0) {
-                  uVar6 = 0x38;
+                  iVar7 = 0x38;
                   goto LAB_000ae040;
                 }
                 if (fVar13 == 10.0) {
-                  uVar6 = 0x39;
+                  iVar7 = 0x39;
                   goto LAB_000ae040;
                 }
               }
-              uStack_80 = 0;
-              uStack_7c = 0;
-              bVar5 = UnitDataTable::GetData(iVar11,uVar8,10,0);
-              uVar14 = FixedToFP((ulonglong)CONCAT14(bVar5,(uint)bVar5),0,0,0,0x20);
-              AddSkill(param_1,0x1a,(int)uVar14);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              bVar5 = UnitDataTable::GetData(iVar11,uVar8,0xb,0);
-              uVar14 = FixedToFP((ulonglong)CONCAT14(bVar5,(uint)bVar5),0,0,0,0x20);
-              AddSkill(param_1,0x1b,(int)uVar14);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,0xc,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,0x1c,(float)uVar14 / fVar1);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              iVar9 = UnitDataTable::GetData(iVar11,uVar8,0xd,0);
-              iVar7 = iStack_74;
-              unaff_r6 = iVar12;
-              if (0xffffff < iVar9 * 0x1000000) {
-                uStack_64 = iVar12;
-                if (iStack_74 == 0) break;
-                unaff_r6 = (int)(char)iVar9;
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iStack_74,unaff_r6,0,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x21,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,1,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x22,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,2,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x23,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,3,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x24,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,4,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x25,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,5,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x26,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,6,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x27,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,7,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x28,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,8,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x29,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,9,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x2a,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,10,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x2b,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar7,unaff_r6,0xb,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x2c,(float)uVar14 / fVar1);
-                iVar12 = iStack_70;
-                iVar10 = iVar7;
-                if (iStack_70 == 0) break;
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iStack_70,unaff_r6,0xc,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x2d,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar12,unaff_r6,0xd,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x33,(float)uVar14 / fVar1);
-                uStack_80 = 0;
-                uStack_7c = 0;
-                cVar3 = UnitDataTable::GetData(iVar12,unaff_r6,0xe,0);
-                uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-                AddSkill(param_1,0x34,(float)uVar14 / fVar1);
-                unaff_r6 = uStack_64;
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,10,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44(iVar7,iVar7) & 0xff000000ff,0,0,0,0x20);
+              AddSkill(__this_00,0x1a,(float)uVar14,(void *)(float)uVar14);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,0xb,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44(iVar7,iVar7) & 0xff000000ff,0,0,0,0x20);
+              AddSkill(__this_00,0x1b,(float)uVar14,(void *)(float)uVar14);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,0xc,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,0x1c,fVar13,(void *)fVar13);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,0xd,0,false,(void *)0x0);
+              if (0xffffff < iVar7 * 0x1000000) {
+                if (__this_02 == (UnitDataTable *)0x0) break;
+                iRow_00 = (UnitDataTable *)(int)(char)iVar7;
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,0,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x21,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,1,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x22,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,2,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x23,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,3,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x24,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,4,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x25,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,5,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x26,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,6,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x27,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,7,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x28,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,8,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x29,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,9,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x2a,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,10,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x2b,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_02,(int)iRow_00,0xb,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x2c,fVar13,(void *)fVar13);
+                pUVar10 = __this_02;
+                if (__this_01 == (UnitDataTable *)0x0) break;
+                iVar7 = UnitDataTable::GetData(__this_01,(int)iRow_00,0xc,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x2d,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_01,(int)iRow_00,0xd,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x33,fVar13,(void *)fVar13);
+                iVar7 = UnitDataTable::GetData(__this_01,(int)iRow_00,0xe,0,false,(void *)0x0);
+                uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar13 = (float)uVar14 / 100.0;
+                AddSkill(__this_00,0x34,fVar13,(void *)fVar13);
               }
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,0xe,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              AddSkill(param_1,0x2e,(float)uVar14 / 10.0);
-              uStack_80 = 0;
-              uStack_7c = 0;
-              cVar3 = UnitDataTable::GetData(iVar11,uVar8,0xf,0);
-              uVar14 = FixedToFP(CONCAT44((int)cVar3,(int)cVar3),0,0,0,0x20);
-              uVar8 = AddSkill(param_1,0x35,(float)uVar14 / fVar1);
+              iVar7 = UnitDataTable::GetData(__this_04,iVar4,0xe,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 10.0;
+              AddSkill(__this_00,0x2e,fVar13,(void *)fVar13);
+              iVar4 = UnitDataTable::GetData(__this_04,iVar4,0xf,0,false,(void *)0x0);
+              uVar14 = FixedToFP(CONCAT44((int)(char)iVar4,(int)(char)iVar4),0,0,0,0x20);
+              fVar13 = (float)uVar14 / 100.0;
+              AddSkill(__this_00,0x35,fVar13,(void *)fVar13);
             }
-            unaff_r6 = unaff_r6 + 1;
-            if (2 < unaff_r6) {
-              return uVar8;
+            pUVar12 = (UnitDataTable *)((int)&pUVar12->klass + 1);
+            if (2 < (int)pUVar12) {
+              return;
             }
           } while( true );
         }
@@ -1724,36 +1328,439 @@ LAB_000ae040:
     }
   }
   uVar14 = func_0x00e899f0();
-  uStack_84 = 0xae435;
-  uVar8 = (uint)bRam0141c908;
-  uStack_9c = unaff_d8;
-  iStack_94 = iVar10;
-  iStack_90 = param_1;
-  iStack_8c = unaff_r6;
-  iStack_88 = (int)register0x00000054 + -8;
-  if (uVar8 == 0) {
-    uVar6 = func_0x00e8e7f8(0xe7);
-    *(undefined4 *)PTR_DAT_0127cc98 = uVar6;
-    uVar8 = 1;
-    bRam0141c908 = 1;
+  uStackY_a4 = 0xae435;
+  uStackY_bc = unaff_d8;
+  pUStackY_b4 = pUVar10;
+  pAStackY_b0 = __this_00;
+  pUStackY_ac = iRow_00;
+  ppiStackY_a8 = &piStack_24;
+  if (cRam0141c908 == '\0') {
+    uVar2 = func_0x00e8e7f8(0xe7);
+    *(undefined4 *)PTR_DAT_0127cc98 = uVar2;
+    cRam0141c908 = '\x01';
   }
   if (extraout_r2 != 0.0) {
-    iVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
-    uVar6 = Skill::_ctor(iVar7,0);
-    iVar10 = extraout_r2_00;
-    if (iVar7 != 0) {
-      *(int *)(iVar7 + 8) = (int)((ulonglong)uVar14 >> 0x20);
-      *(float *)(iVar7 + 0xc) = extraout_r2;
-      iVar10 = *(int *)((int)uVar14 + 0x24);
+    __this_03 = (Skill *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
+    Skill::_ctor(__this_03,(void *)0x0);
+    iVar4 = extraout_r2_00;
+    if (__this_03 != (Skill *)0x0) {
+      __this_03->skillType = (int)((ulonglong)uVar14 >> 0x20);
+      __this_03->data = extraout_r2;
+      iVar4 = *(int *)((int)uVar14 + 0x24);
     }
-    if (iVar7 == 0 || iVar10 == 0) {
-      iVar10 = func_0x00e899f0();
-      return (uint)*(byte *)(iVar10 + 0xc);
+    if (__this_03 == (Skill *)0x0 || iVar4 == 0) {
+      func_0x00e899f0();
+      return;
     }
-    func_0x00e97d5c(uVar6,&uStack_a4,0x16);
-    uVar8 = (*(code *)*puStack_a0)(uStack_a4,iVar7);
+    func_0x00e97d5c(&uStackY_c4,0x16);
+    (*(code *)*puStackY_c0)(uStackY_c4,__this_03);
   }
-  return uVar8;
+  return;
+}
+
+
+
+// void Armor__LoadConfig (Armor_o* __this, uint8_t ownedState, int32_t resID, const MethodInfo* method);
+// RVA 0xa9860
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Armor::LoadConfig(Armor *__this,byte ownedState,int resID,void *method)
+
+{
+  undefined *puVar1;
+  undefined4 uVar2;
+  Res2DManager *pRVar3;
+  System_String *pSVar4;
+  int iVar5;
+  UnitDataTable *__this_00;
+  UnitDataTable *__this_01;
+  int iVar6;
+  int iVar7;
+  Skill *__this_02;
+  float extraout_r2;
+  int extraout_r2_00;
+  UnitDataTable *pUVar8;
+  UnitDataTable *__this_03;
+  UnitDataTable *unaff_r6;
+  UnitDataTable *__this_04;
+  UnitDataTable *pUVar9;
+  float fVar10;
+  undefined8 uVar11;
+  undefined8 unaff_d8;
+  undefined4 uStackY_a4;
+  undefined4 *puStackY_a0;
+  undefined8 uStackY_9c;
+  UnitDataTable *pUStackY_94;
+  Armor *pAStackY_90;
+  UnitDataTable *pUStackY_8c;
+  int iStackY_88;
+  undefined4 uStackY_84;
+  
+  pUVar8 = (UnitDataTable *)0x141c904;
+  if (cRam0141c904 == '\0') {
+    uVar2 = func_0x00e8e7f8(1,ownedState);
+    cRam0141c904 = '\x01';
+    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
+    unaff_r6 = (UnitDataTable *)resID;
+  }
+  pRVar3 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar3 != (Res2DManager *)0x0) {
+    pUVar8 = pRVar3->vDataTable;
+  }
+  if (pRVar3 != (Res2DManager *)0x0 && pUVar8 != (UnitDataTable *)0x0) {
+    if (pUVar8->strLabel < (void *)0xf) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    puVar1 = PTR_DAT_0127c380;
+    __this_04 = pUVar8[2].nFormat;
+    if (__this_04 == (UnitDataTable *)0x0) {
+      return;
+    }
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pUVar8 = (UnitDataTable *)0x0;
+    pSVar4 = UnitDataTable::GetData
+                       (__this_04,resID,0,(System_String *)**(undefined4 **)(*(int *)puVar1 + 0x50),
+                        false,(void *)0x0);
+    __this->name = pSVar4;
+    iVar5 = UnitDataTable::GetData(__this_04,resID,2,0,false,(void *)0x0);
+    uVar11 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
+    AddSkill(__this,0,(float)uVar11,(void *)(float)uVar11);
+    iVar5 = UnitDataTable::GetData(__this_04,resID,3,0,false,(void *)0x0);
+    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),0x42c80000);
+    uVar11 = FixedToFP(CONCAT44((int)(char)iVar5,(int)(char)iVar5),0,0,0,0x20);
+    fVar10 = (float)uVar11 / 100.0;
+    AddSkill(__this,1,fVar10,(void *)fVar10);
+    iVar5 = UnitDataTable::GetData(__this_04,resID,4,0,false,(void *)0x0);
+    uVar11 = FixedToFP(CONCAT44((int)(char)iVar5,(int)(char)iVar5),0,0,0,0x20);
+    fVar10 = (float)uVar11 / 10.0;
+    AddSkill(__this,2,fVar10,(void *)fVar10);
+    iVar5 = UnitDataTable::GetData(__this_04,resID,5,0,false,(void *)0x0);
+    uVar11 = FixedToFP(CONCAT44((int)(char)iVar5,(int)(char)iVar5),0,0,0,0x20);
+    fVar10 = (float)uVar11 / 100.0;
+    AddSkill(__this,3,fVar10,(void *)fVar10);
+    iVar5 = UnitDataTable::GetData(__this_04,resID,6,0,false,(void *)0x0);
+    uVar11 = FixedToFP(CONCAT44((int)(char)iVar5,(int)(char)iVar5),0,0,0,0x20);
+    fVar10 = (float)uVar11 / 100.0;
+    AddSkill(__this,4,fVar10,(void *)fVar10);
+    iVar5 = UnitDataTable::GetData(__this_04,resID,10,0,false,(void *)0x0);
+    __this->armorGroupID = (byte)iVar5;
+    iVar5 = UnitDataTable::GetData(__this_04,resID,0xc,0,false,(void *)0x0);
+    __this->unlockLevel = (byte)iVar5;
+    iVar5 = UnitDataTable::GetData(__this_04,resID,0xd,0,false,(void *)0x0);
+    __this->bagNum = (byte)iVar5;
+    iVar5 = UnitDataTable::GetData(__this_04,resID,0xe,0,false,(void *)0x0);
+    __this->price = iVar5;
+    iVar5 = UnitDataTable::GetData(__this_04,resID,0xf,0,false,(void *)0x0);
+    __this->mithril = iVar5;
+    pRVar3 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar3 != (Res2DManager *)0x0) {
+      pUVar8 = pRVar3->vDataTable;
+    }
+    unaff_r6 = __this_04;
+    if (pRVar3 != (Res2DManager *)0x0 && pUVar8 != (UnitDataTable *)0x0) {
+      if (pUVar8->strLabel < (void *)0x4a) {
+        func_0x00e89b48();
+        func_0x00e89944();
+      }
+      __this_03 = pUVar8[0xb].klass;
+      pRVar3 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar3 != (Res2DManager *)0x0) {
+        unaff_r6 = pRVar3->vDataTable;
+      }
+      pUVar8 = __this_03;
+      if (pRVar3 != (Res2DManager *)0x0 && unaff_r6 != (UnitDataTable *)0x0) {
+        if (unaff_r6->strLabel < (void *)0x4b) {
+          func_0x00e89b48();
+          func_0x00e89944();
+        }
+        __this_00 = unaff_r6[0xb].monitor;
+        pRVar3 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+        if (pRVar3 != (Res2DManager *)0x0) {
+          unaff_r6 = pRVar3->vDataTable;
+        }
+        if (pRVar3 != (Res2DManager *)0x0 && unaff_r6 != (UnitDataTable *)0x0) {
+          if (unaff_r6->strLabel < (void *)0x4c) {
+            func_0x00e89b48();
+            func_0x00e89944();
+          }
+          __this_01 = *(UnitDataTable **)&unaff_r6[0xb].sCols;
+          pUVar9 = (UnitDataTable *)0x0;
+          do {
+            iVar5 = UnitDataTable::GetData
+                              (__this_04,resID,(int)((int)&pUVar9->monitor + 3),0,false,(void *)0x0)
+            ;
+            if (0 < iVar5) {
+              pUVar8 = __this_03;
+              unaff_r6 = pUVar9;
+              if (__this_03 == (UnitDataTable *)0x0) break;
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,0,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,5,fVar10,(void *)fVar10);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,1,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              AddSkill(__this,7,(float)uVar11,(void *)(float)uVar11);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,2,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              AddSkill(__this,9,(float)uVar11,(void *)(float)uVar11);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,3,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,6,fVar10,(void *)fVar10);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,4,0,false,(void *)0x0);
+              if (0 < iVar6) {
+                if (__this_00 == (UnitDataTable *)0x0) break;
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,0,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0xd,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,1,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0xe,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,2,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0xf,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,3,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x10,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,4,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x11,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,5,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x12,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,6,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x13,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,7,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x14,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,8,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x15,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,9,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x16,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,10,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x17,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,0xb,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x1d,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,0xc,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x20,fVar10,(void *)fVar10);
+                iVar7 = UnitDataTable::GetData(__this_00,iVar6,0xd,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar7,(int)(char)iVar7),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x31,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_00,iVar6,0xe,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x32,fVar10,(void *)fVar10);
+              }
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,5,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,10,fVar10,(void *)fVar10);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,6,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,8,fVar10,(void *)fVar10);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,7,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              AddSkill(__this,0xb,(float)uVar11,(void *)(float)uVar11);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,8,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,0xc,fVar10,(void *)fVar10);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,9,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44(iVar6,iVar6) & 0xff000000ff,0,0,0,0x20);
+              fVar10 = (float)uVar11;
+              if (fVar10 == 1.0) {
+                iVar6 = 0x18;
+LAB_000ae040:
+                AddSkill(__this,iVar6,fVar10,(void *)fVar10);
+              }
+              else {
+                if (fVar10 == 0.0) {
+                  iVar6 = 0x19;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 3.0) {
+                  iVar6 = 0x1e;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 4.0) {
+                  iVar6 = 0x1f;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 5.0) {
+                  iVar6 = 0x2f;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 6.0) {
+                  iVar6 = 0x30;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 7.0) {
+                  iVar6 = 0x36;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 8.0) {
+                  iVar6 = 0x37;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 9.0) {
+                  iVar6 = 0x38;
+                  goto LAB_000ae040;
+                }
+                if (fVar10 == 10.0) {
+                  iVar6 = 0x39;
+                  goto LAB_000ae040;
+                }
+              }
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,10,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44(iVar6,iVar6) & 0xff000000ff,0,0,0,0x20);
+              AddSkill(__this,0x1a,(float)uVar11,(void *)(float)uVar11);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,0xb,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44(iVar6,iVar6) & 0xff000000ff,0,0,0,0x20);
+              AddSkill(__this,0x1b,(float)uVar11,(void *)(float)uVar11);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,0xc,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,0x1c,fVar10,(void *)fVar10);
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,0xd,0,false,(void *)0x0);
+              if (0xffffff < iVar6 * 0x1000000) {
+                if (__this_01 == (UnitDataTable *)0x0) break;
+                unaff_r6 = (UnitDataTable *)(int)(char)iVar6;
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,0,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x21,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,1,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x22,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,2,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x23,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,3,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x24,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,4,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x25,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,5,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x26,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,6,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x27,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,7,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x28,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,8,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x29,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,9,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x2a,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,10,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x2b,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_01,(int)unaff_r6,0xb,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x2c,fVar10,(void *)fVar10);
+                pUVar8 = __this_01;
+                if (__this_00 == (UnitDataTable *)0x0) break;
+                iVar6 = UnitDataTable::GetData(__this_00,(int)unaff_r6,0xc,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x2d,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_00,(int)unaff_r6,0xd,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x33,fVar10,(void *)fVar10);
+                iVar6 = UnitDataTable::GetData(__this_00,(int)unaff_r6,0xe,0,false,(void *)0x0);
+                uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+                fVar10 = (float)uVar11 / 100.0;
+                AddSkill(__this,0x34,fVar10,(void *)fVar10);
+              }
+              iVar6 = UnitDataTable::GetData(__this_03,iVar5,0xe,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar6,(int)(char)iVar6),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 10.0;
+              AddSkill(__this,0x2e,fVar10,(void *)fVar10);
+              iVar5 = UnitDataTable::GetData(__this_03,iVar5,0xf,0,false,(void *)0x0);
+              uVar11 = FixedToFP(CONCAT44((int)(char)iVar5,(int)(char)iVar5),0,0,0,0x20);
+              fVar10 = (float)uVar11 / 100.0;
+              AddSkill(__this,0x35,fVar10,(void *)fVar10);
+            }
+            pUVar9 = (UnitDataTable *)((int)&pUVar9->klass + 1);
+            if (2 < (int)pUVar9) {
+              return;
+            }
+          } while( true );
+        }
+      }
+    }
+  }
+  uVar11 = func_0x00e899f0();
+  uStackY_84 = 0xae435;
+  uStackY_9c = unaff_d8;
+  pUStackY_94 = pUVar8;
+  pAStackY_90 = __this;
+  pUStackY_8c = unaff_r6;
+  iStackY_88 = (int)register0x00000054 + -8;
+  if (cRam0141c908 == '\0') {
+    uVar2 = func_0x00e8e7f8(0xe7);
+    *(undefined4 *)PTR_DAT_0127cc98 = uVar2;
+    cRam0141c908 = '\x01';
+  }
+  if (extraout_r2 != 0.0) {
+    __this_02 = (Skill *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
+    Skill::_ctor(__this_02,(void *)0x0);
+    iVar5 = extraout_r2_00;
+    if (__this_02 != (Skill *)0x0) {
+      __this_02->skillType = (int)((ulonglong)uVar11 >> 0x20);
+      __this_02->data = extraout_r2;
+      iVar5 = *(int *)((int)uVar11 + 0x24);
+    }
+    if (__this_02 == (Skill *)0x0 || iVar5 == 0) {
+      func_0x00e899f0();
+      return;
+    }
+    func_0x00e97d5c(&uStackY_a4,0x16);
+    (*(code *)*puStackY_a0)(uStackY_a4,__this_02);
+  }
+  return;
 }
 
 
@@ -1761,41 +1768,42 @@ LAB_000ae040:
 // void Armor__AddSkill (Armor_o* __this, int32_t type, float val, const MethodInfo* method);
 // RVA 0xaa434
 
-uint Armor::AddSkill(int param_1,undefined4 param_2,float param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Armor::AddSkill(Armor *__this,int type,float val,void *method)
 
 {
-  uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int extraout_r2;
-  int iVar4;
+  undefined4 uVar1;
+  Skill *__this_00;
+  void *extraout_r2;
+  void *pvVar2;
+  float extraout_s0;
   undefined4 uStack_24;
   undefined4 *puStack_20;
   
-  uVar1 = (uint)bRam0141c908;
-  if (uVar1 == 0) {
-    uVar2 = func_0x00e8e7f8(0xe7);
-    *(undefined4 *)PTR_DAT_0127cc98 = uVar2;
-    uVar1 = 1;
-    bRam0141c908 = 1;
+  if (cRam0141c908 == '\0') {
+    uVar1 = func_0x00e8e7f8(0xe7);
+    *(undefined4 *)PTR_DAT_0127cc98 = uVar1;
+    cRam0141c908 = '\x01';
+    val = extraout_s0;
   }
-  if (param_3 != 0.0) {
-    iVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc98);
-    uVar2 = Skill::_ctor(iVar3,0);
-    iVar4 = extraout_r2;
-    if (iVar3 != 0) {
-      *(undefined4 *)(iVar3 + 8) = param_2;
-      *(float *)(iVar3 + 0xc) = param_3;
-      iVar4 = *(int *)(param_1 + 0x24);
+  if ((float)method != 0.0) {
+    __this_00 = (Skill *)func_0x00e919f4(val,*(undefined4 *)PTR_DAT_0127cc98);
+    Skill::_ctor(__this_00,(void *)0x0);
+    pvVar2 = extraout_r2;
+    if (__this_00 != (Skill *)0x0) {
+      __this_00->skillType = type;
+      __this_00->data = (float)method;
+      pvVar2 = __this->skills;
     }
-    if (iVar3 == 0 || iVar4 == 0) {
-      iVar4 = func_0x00e899f0();
-      return (uint)*(byte *)(iVar4 + 0xc);
+    if (__this_00 == (Skill *)0x0 || pvVar2 == (void *)0x0) {
+      func_0x00e899f0();
+      return;
     }
-    func_0x00e97d5c(uVar2,&uStack_24,0x16);
-    uVar1 = (*(code *)*puStack_20)(uStack_24,iVar3);
+    func_0x00e97d5c(&uStack_24,0x16);
+    (*(code *)*puStack_20)(uStack_24,__this_00);
   }
-  return uVar1;
+  return;
 }
 
 
@@ -1803,10 +1811,12 @@ uint Armor::AddSkill(int param_1,undefined4 param_2,float param_3)
 // uint8_t Armor__GetArmorID (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4c4
 
-undefined1 Armor::GetArmorID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Armor::GetArmorID(Armor *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xc);
+  return __this->armorID;
 }
 
 
@@ -1814,10 +1824,12 @@ undefined1 Armor::GetArmorID(int param_1)
 // int32_t Armor__GetArmorType (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4c8
 
-undefined4 Armor::GetArmorType(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int Armor::GetArmorType(Armor *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this->armorType;
 }
 
 
@@ -1825,10 +1837,12 @@ undefined4 Armor::GetArmorType(int param_1)
 // uint8_t Armor__get_Level (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4cc
 
-undefined1 Armor::get_Level(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Armor::get_Level(Armor *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xd);
+  return __this->level;
 }
 
 
@@ -1836,10 +1850,12 @@ undefined1 Armor::get_Level(int param_1)
 // void Armor__set_Level (Armor_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0xaa4d0
 
-void Armor::set_Level(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Armor::set_Level(Armor *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0xd) = param_2;
+  __this->level = value;
   return;
 }
 
@@ -1848,10 +1864,12 @@ void Armor::set_Level(int param_1,undefined1 param_2)
 // UnityEngine_GameObject_o* Armor__get_Equipment (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4d4
 
-undefined4 Armor::get_Equipment(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_GameObject * Armor::get_Equipment(Armor *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this->equipment;
 }
 
 
@@ -1859,10 +1877,12 @@ undefined4 Armor::get_Equipment(int param_1)
 // void Armor__set_Equipment (Armor_o* __this, UnityEngine_GameObject_o* value, const MethodInfo* method);
 // RVA 0xaa4d8
 
-void Armor::set_Equipment(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Armor::set_Equipment(Armor *__this,UnityEngine_GameObject *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this->equipment = value;
   return;
 }
 
@@ -1871,15 +1891,19 @@ void Armor::set_Equipment(int param_1,undefined4 param_2)
 // UnityEngine_Vector3_o Armor__get_Center (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4dc
 
-void Armor::get_Center(undefined8 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector3 Armor::get_Center(Armor *__this,void *method)
 
 {
+  UnityEngine_Vector3 in_q0;
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)(param_2 + 0x18);
-  *(undefined4 *)(param_1 + 1) = *(undefined4 *)(param_2 + 0x20);
-  *param_1 = uVar1;
-  return;
+  uVar1 = *(undefined8 *)((int)method + 0x18);
+  __this->armorType = *(int *)((int)method + 0x20);
+  __this->klass = (void *)(int)uVar1;
+  __this->monitor = (void *)(int)((ulonglong)uVar1 >> 0x20);
+  return in_q0;
 }
 
 
@@ -1887,12 +1911,17 @@ void Armor::get_Center(undefined8 *param_1,int param_2)
 // void Armor__set_Center (Armor_o* __this, UnityEngine_Vector3_o value, const MethodInfo* method);
 // RVA 0xaa4ec
 
-void Armor::set_Center(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Armor::set_Center(Armor *__this,UnityEngine_Vector3 value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
-  *(undefined4 *)(param_1 + 0x1c) = param_3;
-  *(undefined4 *)(param_1 + 0x20) = param_4;
+  float in_r2;
+  float in_r3;
+  
+  (__this->center).x = (float)method;
+  (__this->center).y = in_r2;
+  (__this->center).z = in_r3;
   return;
 }
 
@@ -1901,10 +1930,12 @@ void Armor::set_Center(int param_1,undefined4 param_2,undefined4 param_3,undefin
 // System_Collections_Generic_List_Skill__o* Armor__GetSkills (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4f8
 
-undefined4 Armor::GetSkills(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * Armor::GetSkills(Armor *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x24);
+  return __this->skills;
 }
 
 
@@ -1912,10 +1943,12 @@ undefined4 Armor::GetSkills(int param_1)
 // uint8_t Armor__get_UnlockLevel (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa4fc
 
-undefined1 Armor::get_UnlockLevel(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Armor::get_UnlockLevel(Armor *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x29);
+  return __this->unlockLevel;
 }
 
 
@@ -1923,10 +1956,12 @@ undefined1 Armor::get_UnlockLevel(int param_1)
 // int32_t Armor__get_Price (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa504
 
-undefined4 Armor::get_Price(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int Armor::get_Price(Armor *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x2c);
+  return __this->price;
 }
 
 
@@ -1934,10 +1969,12 @@ undefined4 Armor::get_Price(int param_1)
 // int32_t Armor__get_Mithril (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa508
 
-undefined4 Armor::get_Mithril(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int Armor::get_Mithril(Armor *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x30);
+  return __this->mithril;
 }
 
 
@@ -1945,10 +1982,12 @@ undefined4 Armor::get_Mithril(int param_1)
 // System_String_o* Armor__get_Name (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa50c
 
-undefined4 Armor::get_Name(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * Armor::get_Name(Armor *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this->name;
 }
 
 
@@ -1956,10 +1995,12 @@ undefined4 Armor::get_Name(int param_1)
 // uint8_t Armor__get_BagNum (Armor_o* __this, const MethodInfo* method);
 // RVA 0xaa510
 
-undefined1 Armor::get_BagNum(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Armor::get_BagNum(Armor *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x34);
+  return __this->bagNum;
 }
 
 

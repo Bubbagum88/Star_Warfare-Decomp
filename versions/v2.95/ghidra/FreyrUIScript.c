@@ -1,13 +1,16 @@
 // FreyrUIScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FreyrUIScript___ctor (FreyrUIScript_o* __this, const MethodInfo* method);
 // RVA 0x215b2c
 
-void FreyrUIScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::_ctor(FreyrUIScript *__this,void *method)
 
 {
   undefined4 uVar1;
+  Timer *__this_00;
   
   if (cRam0141e680 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127ccb4;
@@ -15,20 +18,21 @@ void FreyrUIScript::_ctor(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0xda);
     *(undefined4 *)PTR_DAT_0127ccb4 = uVar1;
+    method = (void *)0x1;
     cRam0141e680 = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  Timer::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x38) = uVar1;
-  *(undefined4 *)(param_1 + 0x10) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x14) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x18) = 0xffffffff;
+  __this_00 = (Timer *)func_0x00e919f4(uVar1,method);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->fadeTimer = __this_00;
+  __this->nPhasePrevious = -1;
+  __this->nPhaseCurrent = -1;
+  __this->nPhaseNext = -1;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -37,7 +41,9 @@ void FreyrUIScript::_ctor(int param_1)
 // void FreyrUIScript__Awake (FreyrUIScript_o* __this, const MethodInfo* method);
 // RVA 0x215b84
 
-void FreyrUIScript::Awake(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::Awake(FreyrUIScript *__this,void *method)
 
 {
   return;
@@ -48,12 +54,17 @@ void FreyrUIScript::Awake(void)
 // void FreyrUIScript__Start (FreyrUIScript_o* __this, const MethodInfo* method);
 // RVA 0x215b88
 
-void FreyrUIScript::Start(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::Start(FreyrUIScript *__this,void *method)
 
 {
-  UnityEngine.Time::set_timeScale(0,0x3f800000,0);
-  InitUIManager(param_1);
-  UIStateManager::FrGoToPhase(param_1,0,0,1,1,0);
+  void *method_00;
+  float in_s0;
+  
+  UnityEngine.Time::set_timeScale((void *)0x0,in_s0,(void *)0x3f800000);
+  InitUIManager(__this,method_00);
+  UIStateManager::FrGoToPhase((UIStateManager *)__this,0,false,true,true,(void *)0x0);
   return;
 }
 
@@ -65,55 +76,73 @@ void FreyrUIScript::Start(undefined4 param_1)
 /* WARNING: Removing unreachable block (ram,0x001993d4) */
 /* WARNING: Removing unreachable block (ram,0x001993d6) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-float FreyrUIScript::InitUIManager(int *param_1)
+void FreyrUIScript::InitUIManager(FreyrUIScript *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  undefined4 uVar3;
+  bool bVar3;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
   undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
-  float fVar7;
-  int iVar8;
-  int iVar9;
-  uint uVar10;
-  char *pcVar11;
+  Res2DManager *pRVar5;
+  UnityEngine_GameObject *pUVar6;
+  UIManager *pUVar7;
+  UnityEngine_Object *pUVar8;
+  UnityEngine_Transform *__this_00;
+  UIImage *pUVar9;
+  FadeAnimationScript *pFVar10;
+  int iVar11;
+  uint uVar12;
+  int iVar13;
+  int iVar14;
+  UIManager *pUVar15;
+  UnitUI *ui;
   undefined *unaff_r8;
-  int *unaff_r10;
+  UnityEngine_Object *unaff_r10;
   undefined4 extraout_s0;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
+  float fVar16;
+  UnityEngine_Vector3 UVar17;
+  undefined1 extraout_var [12];
+  undefined1 auVar18 [16];
+  undefined1 extraout_var_00 [12];
+  undefined1 auVar19 [16];
+  undefined1 in_q0 [16];
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Quaternion UVar20;
+  float d;
+  UnityEngine_Rect value;
+  float y;
+  undefined4 extraout_s4;
+  float z;
+  undefined4 extraout_s5;
+  undefined4 extraout_s6;
   undefined8 in_d16;
-  undefined8 uVar12;
-  undefined4 uStack_a4;
-  undefined4 uStack_a0;
-  undefined4 uStack_9c;
-  undefined4 uStack_94;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
-  undefined4 uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_7c;
+  undefined8 uVar21;
+  UnityEngine_Quaternion rotation;
+  void *pvStack_a4;
+  void **ppvStack_a0;
+  code *pcStack_9c;
+  void *pvStack_94;
+  float fStack_90;
+  undefined1 *puStack_8c;
+  float afStack_88 [2];
+  undefined1 auStack_80 [4];
+  float fStack_7c;
   undefined4 *puStack_78;
-  int **ppiStack_74;
-  int *piStack_70;
-  int *piStack_5c;
+  undefined1 **ppuStack_74;
+  UnityEngine_Object *pUStack_70;
+  undefined1 *puStack_5c;
   undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  char *pcStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  char *pcStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
+  undefined1 auStack_3c [8];
+  UIManager *pUStack_34;
+  void *pvStack_2c;
   undefined4 uStack_28;
-  int iStack_24;
+  undefined4 uStack_24;
   
   if (cRam0141e684 == '\0') {
     uVar4 = func_0x00e8e7f8(0x3cb);
@@ -125,70 +154,78 @@ float FreyrUIScript::InitUIManager(int *param_1)
     uVar4 = func_0x00e8f1d0(0x128);
     *(undefined4 *)PTR_DAT_0127cf60 = uVar4;
     uVar4 = func_0x00e8f1d0(0x502);
+    in_q0._4_12_ = extraout_var_01;
+    in_q0._0_4_ = extraout_s0;
     *(undefined4 *)PTR_DAT_0127f1e0 = uVar4;
     cRam0141e684 = '\x01';
   }
-  iVar5 = Res2DManager::GetInstance(0,0);
-  pcVar11 = &cRam0141e684;
-  if (iVar5 == 0) {
+  pRVar5 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  pUVar15 = (UIManager *)&cRam0141e684;
+  if (pRVar5 == (Res2DManager *)0x0) {
 LAB_00219dde:
     func_0x00e899f0();
   }
   else {
-    Res2DManager::Init(iVar5,2,0);
-    iVar5 = UnityEngine.Component::get_gameObject(param_1,0);
-    if (iVar5 == 0) goto LAB_00219dde;
-    pcVar11 = (char *)0x0;
-    piVar6 = (int *)UnityEngine.GameObject::AddComponent(iVar5,*(undefined4 *)PTR_DAT_0127f1dc,0);
-    if (piVar6 != (int *)0x0) {
-      uVar10 = (uint)*(byte *)(*(int *)PTR_DAT_0127efa0 + 0xa8);
-      if ((uVar10 <= *(byte *)(*piVar6 + 0xa8)) &&
-         (*(int *)(*(int *)(*piVar6 + 0x58) + uVar10 * 4 + -4) == *(int *)PTR_DAT_0127efa0)) {
-        param_1[9] = (int)piVar6;
-        if (piVar6 == (int *)0x0) goto LAB_00219de4;
-        uStack_54 = 0;
-        UIManager::SetParameter(piVar6,0x18,1,0);
-        if (param_1[9] != 0) {
-          UIManager::SetUIHandler(param_1[9],param_1,0);
-          iVar5 = UIStateManager::GetPopup(param_1,0);
-          param_1[10] = iVar5;
-          pcVar11 = (char *)0x0;
-          if (iVar5 != 0) {
-            uStack_54 = 0;
-            UIManager::SetParameter(iVar5,0x18,3,0);
+    Res2DManager::Init(pRVar5,2,(void *)0x0);
+    pUVar6 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+    if (pUVar6 == (UnityEngine_GameObject *)0x0) goto LAB_00219dde;
+    pUVar15 = (UIManager *)0x0;
+    pUVar7 = (UIManager *)
+             UnityEngine.GameObject::AddComponent
+                       (pUVar6,*(System_String **)PTR_DAT_0127f1dc,(void *)0x0);
+    if (pUVar7 != (UIManager *)0x0) {
+      uVar12 = (uint)*(byte *)(*(int *)PTR_DAT_0127efa0 + 0xa8);
+      if ((uVar12 <= *(byte *)((int)pUVar7->klass + 0xa8)) &&
+         (*(int *)(*(int *)((int)pUVar7->klass + 0x58) + uVar12 * 4 + -4) ==
+          *(int *)PTR_DAT_0127efa0)) {
+        __this->m_UIManager = pUVar7;
+        if (pUVar7 == (UIManager *)0x0) goto LAB_00219de4;
+        UIManager::SetParameter(pUVar7,0x18,1,false,(void *)0x0);
+        if (__this->m_UIManager != (UIManager *)0x0) {
+          UIManager::SetUIHandler(__this->m_UIManager,__this,(void *)0x0);
+          pUVar7 = UIStateManager::GetPopup((UIStateManager *)__this,(void *)0x0);
+          __this->m_UIPopupManager = pUVar7;
+          pUVar15 = (UIManager *)0x0;
+          if (pUVar7 != (UIManager *)0x0) {
+            UIManager::SetParameter(pUVar7,0x18,3,false,(void *)0x0);
             unaff_r8 = PTR_DAT_0127cf60;
-            uVar4 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127cf60,0);
-            fVar7 = (float)UnityEngine.Object::op_Equality(0,uVar4,0,0);
-            if (fVar7 != 1.4013e-45) {
-              return fVar7;
+            pUVar6 = UnityEngine.GameObject::Find
+                               ((void *)0x0,*(System_String **)PTR_DAT_0127cf60,(void *)0x0);
+            bVar3 = UnityEngine.Object::op_Equality
+                              ((void *)0x0,(UnityEngine_Object *)pUVar6,(UnityEngine_Object *)0x0,
+                               (void *)0x0);
+            if (!bVar3) {
+              return;
             }
-            piVar6 = (int *)UnityEngine.Resources::Load(0,*(undefined4 *)PTR_DAT_0127f1e0,0);
-            unaff_r10 = (int *)0x0;
-            if (piVar6 != (int *)0x0) {
-              if (*piVar6 != *(int *)PTR_DAT_0127c750) {
-                piVar6 = (int *)0x0;
+            pUVar8 = UnityEngine.Resources::Load
+                               ((void *)0x0,*(System_String **)PTR_DAT_0127f1e0,(void *)0x0);
+            unaff_r10 = (UnityEngine_Object *)0x0;
+            if (pUVar8 != (UnityEngine_Object *)0x0) {
+              if (pUVar8->klass != *(void **)PTR_DAT_0127c750) {
+                pUVar8 = (UnityEngine_Object *)0x0;
               }
-              unaff_r10 = piVar6;
+              unaff_r10 = pUVar8;
             }
             uStack_28 = 0;
-            uStack_2c = 0;
-            iStack_24 = 0;
-            uStack_54 = 0;
-            UnityEngine.Vector3::_ctor(&uStack_2c,0xbf000000,0x3f800000,0);
-            UnityEngine.Quaternion::get_identity(&uStack_3c,0,0);
-            uStack_54 = iStack_24;
-            uStack_50 = uStack_3c;
-            uStack_4c = uStack_38;
-            pcStack_48 = pcStack_34;
-            uStack_44 = uStack_30;
-            uStack_40 = 0;
-            param_1 = (int *)UnityEngine.Object::Instantiate(0,unaff_r10,uStack_2c,uStack_28);
-            pcVar11 = pcStack_34;
-            if (((param_1 != (int *)0x0) && (*param_1 == *(int *)PTR_DAT_0127c750)) &&
-               (param_1 != (int *)0x0)) {
-              UnityEngine.Object::set_name(param_1,*(undefined4 *)unaff_r8,0);
-              fVar7 = (float)UnityEngine.Object::DontDestroyOnLoad(0,param_1,0);
-              return fVar7;
+            pvStack_2c = (void *)0x0;
+            uStack_24 = 0;
+            UnityEngine.Vector3::_ctor(in_q0._0_12_,in_q0._12_4_,y,z,&pvStack_2c);
+            UVar20 = UnityEngine.Quaternion::get_identity(auStack_3c,(void *)0x0);
+            rotation.x = UVar20.w;
+            rotation.y = (float)extraout_s4;
+            rotation.w = (float)extraout_s6;
+            rotation.z = (float)extraout_s5;
+            __this = (FreyrUIScript *)
+                     UnityEngine.Object::Instantiate
+                               ((void *)0x0,unaff_r10,UVar20._0_12_,rotation,pvStack_2c);
+            pUVar15 = pUStack_34;
+            if (((__this != (FreyrUIScript *)0x0) && (__this->klass == *(void **)PTR_DAT_0127c750))
+               && (__this != (FreyrUIScript *)0x0)) {
+              UnityEngine.Object::set_name
+                        ((UnityEngine_Object *)__this,*(System_String **)unaff_r8,(void *)0x0);
+              UnityEngine.Object::DontDestroyOnLoad
+                        ((void *)0x0,(UnityEngine_Object *)__this,(void *)0x0);
+              return;
             }
           }
         }
@@ -196,66 +233,66 @@ LAB_00219dde:
       }
     }
   }
-  param_1[9] = (int)pcVar11;
+  __this->m_UIManager = pUVar15;
 LAB_00219de4:
-  uVar12 = func_0x00e899f0();
-  iVar8 = (int)((ulonglong)uVar12 >> 0x20);
-  iVar5 = (int)uVar12;
+  uVar21 = func_0x00e899f0();
+  iVar14 = (int)((ulonglong)uVar21 >> 0x20);
+  iVar11 = (int)uVar21;
   uStack_58 = 0x219de9;
-  fVar7 = (float)(uint)bRam0141e688;
-  ppiStack_74 = (int **)unaff_r8;
-  piStack_70 = unaff_r10;
-  piStack_5c = (int *)((int)register0x00000054 + -8);
-  if (fVar7 == 0.0) {
+  ppuStack_74 = (undefined1 **)unaff_r8;
+  pUStack_70 = unaff_r10;
+  puStack_5c = auStack_3c + 0x34;
+  if (cRam0141e688 == '\0') {
     uVar4 = func_0x00e8e7f8(0x147);
     *(undefined4 *)PTR_DAT_0127d3a0 = uVar4;
     uVar4 = func_0x00e8f1d0(0x503);
     *(undefined4 *)PTR_DAT_0127f1e4 = uVar4;
-    fVar7 = 1.4013e-45;
-    bRam0141e688 = 1;
+    cRam0141e688 = '\x01';
   }
-  if (iVar8 == 0) {
-    if (*(int *)(iVar5 + 0x24) != 0) {
-      UIManager::RemoveAll(*(int *)(iVar5 + 0x24),0);
-      if (*(int *)(iVar5 + 0x24) != 0) {
-        iVar8 = UnityEngine.Component::get_transform(*(int *)(iVar5 + 0x24),0);
-        UnityEngine.Vector3::get_up(&uStack_88,0,0);
-        UnityEngine.Vector3::op_Multiply(&uStack_94,0,uStack_88,uStack_84);
-        if (iVar8 != 0) {
-          UnityEngine.Transform::set_position(iVar8,uStack_94,uStack_90,uStack_8c);
-          iVar9 = Res2DManager::GetInstance(0,0);
-          if (iVar9 != 0) {
-            iVar8 = *(int *)(iVar9 + 0x1c);
+  if (iVar14 == 0) {
+    if (*(UIManager **)(iVar11 + 0x24) != (UIManager *)0x0) {
+      UIManager::RemoveAll(*(UIManager **)(iVar11 + 0x24),(void *)0x0);
+      if (*(UnityEngine_Component **)(iVar11 + 0x24) != (UnityEngine_Component *)0x0) {
+        __this_00 = UnityEngine.Component::get_transform
+                              (*(UnityEngine_Component **)(iVar11 + 0x24),(void *)0x0);
+        UVar17 = UnityEngine.Vector3::get_up(afStack_88,(void *)0x0);
+        UVar17 = UnityEngine.Vector3::op_Multiply(&pvStack_94,UVar17,d,(void *)0x0);
+        if (__this_00 != (UnityEngine_Transform *)0x0) {
+          UnityEngine.Transform::set_position(__this_00,UVar17,pvStack_94);
+          pRVar5 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+          if (pRVar5 != (Res2DManager *)0x0) {
+            __this_00 = pRVar5->vUI;
           }
-          if (iVar9 != 0 && iVar8 != 0) {
-            if (*(uint *)(iVar8 + 0xc) < 3) {
+          if (pRVar5 != (Res2DManager *)0x0 && __this_00 != (UnityEngine_Transform *)0x0) {
+            if ((__this_00->m_UnityRuntimeReferenceData).cachedPtr < (void *)0x3) {
               func_0x00e89b48();
               func_0x00e89944();
             }
-            uVar4 = *(undefined4 *)(iVar8 + 0x18);
-            iVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-            UIImage::_ctor(iVar8,0);
-            *(int *)(iVar5 + 0x30) = iVar8;
-            if (iVar8 != 0) {
-              UIImage::AddObject(iVar8,uVar4,0,0);
-              iVar8 = *(int *)(iVar5 + 0x30);
-              if (iVar8 != 0) {
-                UIImage::GetObjectRect(&uStack_a4,iVar8,0);
-                UIImage::set_Rect(iVar8,uStack_a4,uStack_a0,uStack_9c);
-                if ((*(int *)(iVar5 + 0x30) != 0) &&
-                   (UIControl::set_Enable(*(int *)(iVar5 + 0x30),1,0), *(int *)(iVar5 + 0x24) != 0))
-                {
-                  uVar4 = *(undefined4 *)(iVar5 + 0x30);
-                  func_0x00e97d5c(&uStack_7c,6);
-                  (*(code *)*puStack_78)(uStack_7c,uVar4);
-                  iVar8 = FadeAnimationScript::GetInstance(0,0);
-                  if (iVar8 != 0) {
-                    FadeAnimationScript::FadeOutBlack(iVar8,0);
-                    if (*(int *)(iVar5 + 0x38) != 0) {
-                      Timer::set_Name(*(int *)(iVar5 + 0x38),*(undefined4 *)PTR_DAT_0127f1e4,0);
-                      if (*(int *)(iVar5 + 0x38) != 0) {
-                        fVar7 = (float)Timer::SetTimer(*(int *)(iVar5 + 0x38),0x3f000000,0,0);
-                        return fVar7;
+            ui = (UnitUI *)__this_00[1].m_UnityRuntimeReferenceData.instanceID;
+            pUVar9 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+            UIImage::_ctor(pUVar9,(void *)0x0);
+            *(UIImage **)(iVar11 + 0x30) = pUVar9;
+            if (pUVar9 != (UIImage *)0x0) {
+              UIImage::AddObject(pUVar9,ui,0,0,(void *)0x0);
+              pUVar9 = *(UIImage **)(iVar11 + 0x30);
+              if (pUVar9 != (UIImage *)0x0) {
+                value = UIImage::GetObjectRect((UIImage *)&pvStack_a4,pUVar9);
+                UIImage::set_Rect(pUVar9,value,pvStack_a4);
+                if ((*(UIControl **)(iVar11 + 0x30) != (UIControl *)0x0) &&
+                   (UIControl::set_Enable(*(UIControl **)(iVar11 + 0x30),true,(void *)0x0),
+                   *(int *)(iVar11 + 0x24) != 0)) {
+                  uVar4 = *(undefined4 *)(iVar11 + 0x30);
+                  func_0x00e97d5c(&fStack_7c,6);
+                  fVar16 = (float)(*(code *)*puStack_78)(fStack_7c,uVar4);
+                  pFVar10 = FadeAnimationScript::GetInstance((void *)0x0,(void *)0x0);
+                  if (pFVar10 != (FadeAnimationScript *)0x0) {
+                    FadeAnimationScript::FadeOutBlack(pFVar10,(void *)0x0);
+                    if (*(Timer **)(iVar11 + 0x38) != (Timer *)0x0) {
+                      Timer::set_Name(*(Timer **)(iVar11 + 0x38),*(System_String **)PTR_DAT_0127f1e4
+                                      ,(void *)0x0);
+                      if (*(Timer **)(iVar11 + 0x38) != (Timer *)0x0) {
+                        Timer::SetTimer(*(Timer **)(iVar11 + 0x38),fVar16,false,(void *)0x0);
+                        return;
                       }
                     }
                   }
@@ -268,66 +305,69 @@ LAB_00219de4:
     }
   }
   else {
-    if (iVar8 != 0x13) {
-      return fVar7;
+    if (iVar14 != 0x13) {
+      return;
     }
-    iVar8 = FadeAnimationScript::GetInstance(0,0);
-    if (iVar8 != 0) {
-      FadeAnimationScript::FadeInBlack(iVar8,0);
-      if (*(int *)(iVar5 + 0x38) != 0) {
-        Timer::set_Name(*(int *)(iVar5 + 0x38),*(undefined4 *)PTR_DAT_0127f1e4,0);
-        iVar5 = *(int *)(iVar5 + 0x38);
-        if (iVar5 != 0) {
-          iVar9 = *(int *)(iVar5 + 8);
-          uVar4 = UnityEngine.Time::get_time(0,0,0,0);
-          iVar8 = 0;
-          if (iVar9 != 0) {
-            *(undefined4 *)(iVar9 + 8) = uVar4;
-            iVar8 = *(int *)(iVar5 + 8);
+    pFVar10 = FadeAnimationScript::GetInstance((void *)0x0,(void *)0x0);
+    if (pFVar10 != (FadeAnimationScript *)0x0) {
+      FadeAnimationScript::FadeInBlack(pFVar10,(void *)0x0);
+      if (*(Timer **)(iVar11 + 0x38) != (Timer *)0x0) {
+        Timer::set_Name(*(Timer **)(iVar11 + 0x38),*(System_String **)PTR_DAT_0127f1e4,(void *)0x0);
+        iVar11 = *(int *)(iVar11 + 0x38);
+        if (iVar11 != 0) {
+          iVar13 = *(int *)(iVar11 + 8);
+          UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+          iVar14 = 0;
+          if (iVar13 != 0) {
+            *(undefined4 *)(iVar13 + 8) = extraout_r0;
+            iVar14 = *(int *)(iVar11 + 8);
           }
-          if (iVar9 != 0 && iVar8 != 0) {
-            *(undefined4 *)(iVar8 + 0xc) = 0x3f000000;
-            *(undefined1 *)(iVar5 + 0xc) = 1;
-            return 1.4013e-45;
+          if (iVar13 != 0 && iVar14 != 0) {
+            *(undefined4 *)(iVar14 + 0xc) = 0x3f000000;
+            *(undefined1 *)(iVar11 + 0xc) = 1;
+            return;
           }
-          iVar5 = func_0x00e899f0();
-          piStack_70 = (int *)0x199417;
-          iVar5 = *(int *)(iVar5 + 8);
-          ppiStack_74 = &piStack_5c;
-          fVar7 = (float)UnityEngine.Time::get_time(0,0);
-          if (iVar5 != 0) {
-            *(float *)(iVar5 + 8) = fVar7;
-            return fVar7;
+          iVar11 = func_0x00e899f0();
+          pUStack_70 = (void *)0x199417;
+          iVar11 = *(int *)(iVar11 + 8);
+          ppuStack_74 = &puStack_5c;
+          UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+          if (iVar11 != 0) {
+            *(undefined4 *)(iVar11 + 8) = extraout_r0_00;
+            return;
           }
-          iVar5 = func_0x00e899f0();
-          if (*(char *)(iVar5 + 0xc) != '\0') {
-            uVar4 = UnityEngine.Time::get_time(0,0);
-            iVar5 = *(int *)(iVar5 + 8);
-            if (iVar5 == 0) {
-              iVar5 = func_0x00e899f0();
-              if (*(int *)(iVar5 + 8) != 0) {
-                return *(float *)(*(int *)(iVar5 + 8) + 0xc);
+          iVar11 = func_0x00e899f0();
+          afStack_88[1] = 0.0;
+          if (*(char *)(iVar11 + 0xc) != '\0') {
+            UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+            iVar11 = *(int *)(iVar11 + 8);
+            if (iVar11 == 0) {
+              iVar11 = func_0x00e899f0();
+              afStack_88[0] = 2.34915e-39;
+              if (*(int *)(iVar11 + 8) != 0) {
+                return;
               }
-              iVar5 = func_0x00e899f0(0);
-              if (*(char *)(iVar5 + 0xc) == '\0') {
-                return 0.0;
+              puStack_8c = auStack_80;
+              iVar11 = func_0x00e899f0(0);
+              fStack_90 = 2.349175e-39;
+              if (*(char *)(iVar11 + 0xc) == '\0') {
+                return;
               }
-              uVar3 = UnityEngine.Time::get_time(0,0);
-              iVar5 = *(int *)(iVar5 + 8);
-              uVar4 = extraout_s0;
-              if (iVar5 != 0) {
-                in_d16 = CONCAT44(uVar3,uVar3);
-                uVar4 = *(undefined4 *)(iVar5 + 8);
+              fVar16 = UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+              iVar11 = *(int *)(iVar11 + 8);
+              if (iVar11 != 0) {
+                in_d16 = CONCAT44(extraout_r0_02,extraout_r0_02);
+                fVar16 = *(float *)(iVar11 + 8);
               }
-              uVar12 = FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,uVar4),2,0x20);
-              if (iVar5 != 0) {
-                fVar7 = *(float *)(iVar5 + 0xc);
-                if ((float)uVar12 < *(float *)(iVar5 + 0xc)) {
-                  fVar7 = (float)uVar12;
-                }
-                return fVar7;
+              auVar19._4_12_ = extraout_var_00;
+              auVar19._0_4_ = fVar16;
+              FloatVectorSub(in_d16,auVar19._0_8_,2,0x20);
+              if (iVar11 != 0) {
+                return;
               }
-              iVar5 = func_0x00e899f0(uVar3);
+              iVar11 = func_0x00e899f0();
+              pcStack_9c = TwoUVAnimationScript::_ctor + 1;
+              ppvStack_a0 = &pvStack_94;
               if (cRam0141dc80 == '\0') {
                 uVar4 = func_0x00e8f1d0(0x3d9);
                 *(undefined4 *)PTR_DAT_0127e770 = uVar4;
@@ -336,36 +376,37 @@ LAB_00219de4:
                 cRam0141dc80 = '\x01';
               }
               puVar2 = PTR_DAT_0127e770;
-              *(undefined1 *)(iVar5 + 0x10) = 1;
-              *(undefined1 *)(iVar5 + 0x11) = 1;
-              *(undefined4 *)(iVar5 + 0x14) = 0x3f800000;
-              *(undefined1 *)(iVar5 + 0x18) = 1;
-              *(undefined1 *)(iVar5 + 0x19) = 1;
-              *(undefined4 *)(iVar5 + 0x1c) = 0x3f800000;
+              *(undefined1 *)(iVar11 + 0x10) = 1;
+              *(undefined1 *)(iVar11 + 0x11) = 1;
+              *(undefined4 *)(iVar11 + 0x14) = 0x3f800000;
+              *(undefined1 *)(iVar11 + 0x18) = 1;
+              *(undefined1 *)(iVar11 + 0x19) = 1;
+              *(undefined4 *)(iVar11 + 0x1c) = 0x3f800000;
               puVar1 = PTR_DAT_0127cf80;
-              *(undefined4 *)(iVar5 + 0x28) = *(undefined4 *)puVar2;
-              *(undefined4 *)(iVar5 + 0x2c) = *(undefined4 *)puVar1;
+              *(undefined4 *)(iVar11 + 0x28) = *(undefined4 *)puVar2;
+              *(undefined4 *)(iVar11 + 0x2c) = *(undefined4 *)puVar1;
               if (pcRam014249f4 == (code *)0x0) {
                 pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
               }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-              fVar7 = (float)(*pcRam014249f4)(iVar5);
-              return fVar7;
+              (*pcRam014249f4)(iVar11);
+              return;
             }
-            uVar12 = FloatVectorSub(CONCAT44(uVar4,uVar4),
-                                    CONCAT44(extraout_s1,*(undefined4 *)(iVar5 + 8)),2,0x20);
-            if (*(float *)(iVar5 + 0xc) < (float)uVar12) {
-              return 1.4013e-45;
+            auVar18._0_4_ = *(undefined4 *)(iVar11 + 8);
+            auVar18._4_12_ = extraout_var;
+            uVar21 = FloatVectorSub(CONCAT44(extraout_r0_01,extraout_r0_01),auVar18._0_8_,2,0x20);
+            if (*(float *)(iVar11 + 0xc) < (float)uVar21) {
+              return;
             }
           }
-          return 0.0;
+          return;
         }
       }
     }
   }
-  fVar7 = (float)func_0x00e899f0();
-  return fVar7;
+  func_0x00e899f0();
+  return;
 }
 
 
@@ -376,85 +417,99 @@ LAB_00219de4:
 /* WARNING: Removing unreachable block (ram,0x001993d4) */
 /* WARNING: Removing unreachable block (ram,0x001993d6) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-float FreyrUIScript::FrInit(int param_1,int param_2)
+void FreyrUIScript::FrInit(FreyrUIScript *__this,int phase,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  undefined4 uVar3;
-  float fVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  undefined4 extraout_s0;
-  undefined4 extraout_s1;
-  undefined8 uVar9;
-  undefined4 extraout_s1_00;
+  float extraout_r0;
+  int iVar3;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  undefined4 uVar4;
+  UnityEngine_Transform *__this_00;
+  Res2DManager *pRVar5;
+  UIImage *pUVar6;
+  FadeAnimationScript *pFVar7;
+  Timer *pTVar8;
+  TimerInfo *pTVar9;
+  TimerInfo *pTVar10;
+  UnitUI *ui;
+  float fVar11;
+  undefined8 uVar12;
+  UnityEngine_Vector3 UVar13;
+  undefined1 extraout_var [12];
+  undefined1 auVar14 [16];
+  undefined1 extraout_var_00 [12];
+  undefined1 auVar15 [16];
+  float d;
+  UnityEngine_Rect value;
   undefined8 in_d16;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_28;
+  void *pvStack_50;
+  void **ppvStack_4c;
+  code *pcStack_48;
+  void *pvStack_40;
+  float fStack_3c;
+  undefined1 *puStack_38;
+  float afStack_34 [2];
+  undefined1 auStack_2c [4];
+  float fStack_28;
   undefined4 *puStack_24;
   
-  fVar4 = (float)(uint)bRam0141e688;
-  if (fVar4 == 0.0) {
-    uVar5 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar5;
-    uVar5 = func_0x00e8f1d0(0x503);
-    *(undefined4 *)PTR_DAT_0127f1e4 = uVar5;
-    fVar4 = 1.4013e-45;
-    bRam0141e688 = 1;
+  if (cRam0141e688 == '\0') {
+    uVar4 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x503);
+    *(undefined4 *)PTR_DAT_0127f1e4 = uVar4;
+    cRam0141e688 = '\x01';
   }
-  if (param_2 == 0) {
-    if (*(int *)(param_1 + 0x24) != 0) {
-      UIManager::RemoveAll(*(int *)(param_1 + 0x24),0);
-      if (*(int *)(param_1 + 0x24) != 0) {
-        iVar6 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x24),0);
-        UnityEngine.Vector3::get_up(&uStack_34,0,0);
-        UnityEngine.Vector3::op_Multiply(&uStack_40,0,uStack_34,uStack_30);
-        if (iVar6 != 0) {
-          UnityEngine.Transform::set_position(iVar6,uStack_40,uStack_3c,uStack_38);
-          iVar7 = Res2DManager::GetInstance(0,0);
-          if (iVar7 != 0) {
-            iVar6 = *(int *)(iVar7 + 0x1c);
+  if (phase == 0) {
+    if (__this->m_UIManager != (UIManager *)0x0) {
+      UIManager::RemoveAll(__this->m_UIManager,(void *)0x0);
+      if (__this->m_UIManager != (UIManager *)0x0) {
+        __this_00 = UnityEngine.Component::get_transform
+                              ((UnityEngine_Component *)__this->m_UIManager,(void *)0x0);
+        UVar13 = UnityEngine.Vector3::get_up(afStack_34,(void *)0x0);
+        UVar13 = UnityEngine.Vector3::op_Multiply(&pvStack_40,UVar13,d,(void *)0x0);
+        if (__this_00 != (UnityEngine_Transform *)0x0) {
+          UnityEngine.Transform::set_position(__this_00,UVar13,pvStack_40);
+          pRVar5 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+          if (pRVar5 != (Res2DManager *)0x0) {
+            __this_00 = pRVar5->vUI;
           }
-          if (iVar7 != 0 && iVar6 != 0) {
-            if (*(uint *)(iVar6 + 0xc) < 3) {
+          if (pRVar5 != (Res2DManager *)0x0 && __this_00 != (UnityEngine_Transform *)0x0) {
+            if ((__this_00->m_UnityRuntimeReferenceData).cachedPtr < (void *)0x3) {
               func_0x00e89b48();
               func_0x00e89944();
             }
-            uVar5 = *(undefined4 *)(iVar6 + 0x18);
-            iVar6 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-            UIImage::_ctor(iVar6,0);
-            *(int *)(param_1 + 0x30) = iVar6;
-            if (iVar6 != 0) {
-              UIImage::AddObject(iVar6,uVar5,0,0);
-              iVar6 = *(int *)(param_1 + 0x30);
-              if (iVar6 != 0) {
-                UIImage::GetObjectRect(&uStack_50,iVar6,0);
-                UIImage::set_Rect(iVar6,uStack_50,uStack_4c,uStack_48);
-                if ((*(int *)(param_1 + 0x30) != 0) &&
-                   (UIControl::set_Enable(*(int *)(param_1 + 0x30),1,0),
-                   *(int *)(param_1 + 0x24) != 0)) {
-                  uVar5 = *(undefined4 *)(param_1 + 0x30);
-                  func_0x00e97d5c(&uStack_28,6);
-                  (*(code *)*puStack_24)(uStack_28,uVar5);
-                  iVar6 = FadeAnimationScript::GetInstance(0,0);
-                  if (iVar6 != 0) {
-                    FadeAnimationScript::FadeOutBlack(iVar6,0);
-                    if (*(int *)(param_1 + 0x38) != 0) {
-                      Timer::set_Name(*(int *)(param_1 + 0x38),*(undefined4 *)PTR_DAT_0127f1e4,0);
-                      if (*(int *)(param_1 + 0x38) != 0) {
-                        fVar4 = (float)Timer::SetTimer(*(int *)(param_1 + 0x38),0x3f000000,0,0);
-                        return fVar4;
+            ui = (UnitUI *)__this_00[1].m_UnityRuntimeReferenceData.instanceID;
+            pUVar6 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+            UIImage::_ctor(pUVar6,(void *)0x0);
+            __this->splashImg = pUVar6;
+            if (pUVar6 != (UIImage *)0x0) {
+              UIImage::AddObject(pUVar6,ui,0,0,(void *)0x0);
+              pUVar6 = __this->splashImg;
+              if (pUVar6 != (UIImage *)0x0) {
+                value = UIImage::GetObjectRect((UIImage *)&pvStack_50,pUVar6);
+                UIImage::set_Rect(pUVar6,value,pvStack_50);
+                if ((__this->splashImg != (UIImage *)0x0) &&
+                   (UIControl::set_Enable((UIControl *)__this->splashImg,true,(void *)0x0),
+                   __this->m_UIManager != (UIManager *)0x0)) {
+                  pUVar6 = __this->splashImg;
+                  func_0x00e97d5c(&fStack_28,6);
+                  fVar11 = (float)(*(code *)*puStack_24)(fStack_28,pUVar6);
+                  pFVar7 = FadeAnimationScript::GetInstance((void *)0x0,(void *)0x0);
+                  if (pFVar7 != (FadeAnimationScript *)0x0) {
+                    FadeAnimationScript::FadeOutBlack(pFVar7,(void *)0x0);
+                    if (__this->fadeTimer != (Timer *)0x0) {
+                      Timer::set_Name(__this->fadeTimer,*(System_String **)PTR_DAT_0127f1e4,
+                                      (void *)0x0);
+                      if (__this->fadeTimer != (Timer *)0x0) {
+                        Timer::SetTimer(__this->fadeTimer,fVar11,false,(void *)0x0);
+                        return;
                       }
                     }
                   }
@@ -467,102 +522,106 @@ float FreyrUIScript::FrInit(int param_1,int param_2)
     }
   }
   else {
-    if (param_2 != 0x13) {
-      return fVar4;
+    if (phase != 0x13) {
+      return;
     }
-    iVar6 = FadeAnimationScript::GetInstance(0,0);
-    if (iVar6 != 0) {
-      FadeAnimationScript::FadeInBlack(iVar6,0);
-      if (*(int *)(param_1 + 0x38) != 0) {
-        Timer::set_Name(*(int *)(param_1 + 0x38),*(undefined4 *)PTR_DAT_0127f1e4,0);
-        iVar6 = *(int *)(param_1 + 0x38);
-        if (iVar6 != 0) {
-          iVar8 = *(int *)(iVar6 + 8);
-          uVar5 = UnityEngine.Time::get_time(0,0,0,0);
-          iVar7 = 0;
-          if (iVar8 != 0) {
-            *(undefined4 *)(iVar8 + 8) = uVar5;
-            iVar7 = *(int *)(iVar6 + 8);
+    pFVar7 = FadeAnimationScript::GetInstance((void *)0x0,(void *)0x0);
+    if (pFVar7 != (FadeAnimationScript *)0x0) {
+      FadeAnimationScript::FadeInBlack(pFVar7,(void *)0x0);
+      if (__this->fadeTimer != (Timer *)0x0) {
+        Timer::set_Name(__this->fadeTimer,*(System_String **)PTR_DAT_0127f1e4,(void *)0x0);
+        pTVar8 = __this->fadeTimer;
+        if (pTVar8 != (Timer *)0x0) {
+          pTVar9 = pTVar8->info;
+          UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+          pTVar10 = (TimerInfo *)0x0;
+          if (pTVar9 != (TimerInfo *)0x0) {
+            pTVar9->lastDoTime = extraout_r0;
+            pTVar10 = pTVar8->info;
           }
-          if (iVar8 != 0 && iVar7 != 0) {
-            *(undefined4 *)(iVar7 + 0xc) = 0x3f000000;
-            *(undefined1 *)(iVar6 + 0xc) = 1;
-            return 1.4013e-45;
+          if (pTVar9 != (TimerInfo *)0x0 && pTVar10 != (TimerInfo *)0x0) {
+            pTVar10->interval = 0.5;
+            pTVar8->start = true;
+            return;
           }
-          iVar6 = func_0x00e899f0();
-          iVar6 = *(int *)(iVar6 + 8);
-          fVar4 = (float)UnityEngine.Time::get_time(0,0);
-          if (iVar6 != 0) {
-            *(float *)(iVar6 + 8) = fVar4;
-            return fVar4;
+          iVar3 = func_0x00e899f0();
+          iVar3 = *(int *)(iVar3 + 8);
+          UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+          if (iVar3 != 0) {
+            *(undefined4 *)(iVar3 + 8) = extraout_r0_00;
+            return;
           }
-          iVar6 = func_0x00e899f0();
-          if (*(char *)(iVar6 + 0xc) != '\0') {
-            uVar5 = UnityEngine.Time::get_time(0,0);
-            iVar6 = *(int *)(iVar6 + 8);
-            if (iVar6 == 0) {
-              iVar6 = func_0x00e899f0();
-              if (*(int *)(iVar6 + 8) != 0) {
-                return *(float *)(*(int *)(iVar6 + 8) + 0xc);
+          iVar3 = func_0x00e899f0();
+          afStack_34[1] = 0.0;
+          if (*(char *)(iVar3 + 0xc) != '\0') {
+            UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+            iVar3 = *(int *)(iVar3 + 8);
+            if (iVar3 == 0) {
+              iVar3 = func_0x00e899f0();
+              afStack_34[0] = 2.34915e-39;
+              if (*(int *)(iVar3 + 8) != 0) {
+                return;
               }
-              iVar6 = func_0x00e899f0(0);
-              if (*(char *)(iVar6 + 0xc) == '\0') {
-                return 0.0;
+              puStack_38 = auStack_2c;
+              iVar3 = func_0x00e899f0(0);
+              fStack_3c = 2.349175e-39;
+              if (*(char *)(iVar3 + 0xc) == '\0') {
+                return;
               }
-              uVar3 = UnityEngine.Time::get_time(0,0);
-              iVar6 = *(int *)(iVar6 + 8);
-              uVar5 = extraout_s0;
-              if (iVar6 != 0) {
-                in_d16 = CONCAT44(uVar3,uVar3);
-                uVar5 = *(undefined4 *)(iVar6 + 8);
+              fVar11 = UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+              iVar3 = *(int *)(iVar3 + 8);
+              if (iVar3 != 0) {
+                in_d16 = CONCAT44(extraout_r0_02,extraout_r0_02);
+                fVar11 = *(float *)(iVar3 + 8);
               }
-              uVar9 = FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,uVar5),2,0x20);
-              if (iVar6 != 0) {
-                fVar4 = *(float *)(iVar6 + 0xc);
-                if ((float)uVar9 < *(float *)(iVar6 + 0xc)) {
-                  fVar4 = (float)uVar9;
-                }
-                return fVar4;
+              auVar15._4_12_ = extraout_var_00;
+              auVar15._0_4_ = fVar11;
+              FloatVectorSub(in_d16,auVar15._0_8_,2,0x20);
+              if (iVar3 != 0) {
+                return;
               }
-              iVar6 = func_0x00e899f0(uVar3);
+              iVar3 = func_0x00e899f0();
+              pcStack_48 = TwoUVAnimationScript::_ctor + 1;
+              ppvStack_4c = &pvStack_40;
               if (cRam0141dc80 == '\0') {
-                uVar5 = func_0x00e8f1d0(0x3d9);
-                *(undefined4 *)PTR_DAT_0127e770 = uVar5;
-                uVar5 = func_0x00e8f1d0(0x130);
-                *(undefined4 *)PTR_DAT_0127cf80 = uVar5;
+                uVar4 = func_0x00e8f1d0(0x3d9);
+                *(undefined4 *)PTR_DAT_0127e770 = uVar4;
+                uVar4 = func_0x00e8f1d0(0x130);
+                *(undefined4 *)PTR_DAT_0127cf80 = uVar4;
                 cRam0141dc80 = '\x01';
               }
               puVar2 = PTR_DAT_0127e770;
-              *(undefined1 *)(iVar6 + 0x10) = 1;
-              *(undefined1 *)(iVar6 + 0x11) = 1;
-              *(undefined4 *)(iVar6 + 0x14) = 0x3f800000;
-              *(undefined1 *)(iVar6 + 0x18) = 1;
-              *(undefined1 *)(iVar6 + 0x19) = 1;
-              *(undefined4 *)(iVar6 + 0x1c) = 0x3f800000;
+              *(undefined1 *)(iVar3 + 0x10) = 1;
+              *(undefined1 *)(iVar3 + 0x11) = 1;
+              *(undefined4 *)(iVar3 + 0x14) = 0x3f800000;
+              *(undefined1 *)(iVar3 + 0x18) = 1;
+              *(undefined1 *)(iVar3 + 0x19) = 1;
+              *(undefined4 *)(iVar3 + 0x1c) = 0x3f800000;
               puVar1 = PTR_DAT_0127cf80;
-              *(undefined4 *)(iVar6 + 0x28) = *(undefined4 *)puVar2;
-              *(undefined4 *)(iVar6 + 0x2c) = *(undefined4 *)puVar1;
+              *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)puVar2;
+              *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)puVar1;
               if (pcRam014249f4 == (code *)0x0) {
                 pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
               }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-              fVar4 = (float)(*pcRam014249f4)(iVar6);
-              return fVar4;
+              (*pcRam014249f4)(iVar3);
+              return;
             }
-            uVar9 = FloatVectorSub(CONCAT44(uVar5,uVar5),
-                                   CONCAT44(extraout_s1,*(undefined4 *)(iVar6 + 8)),2,0x20);
-            if (*(float *)(iVar6 + 0xc) < (float)uVar9) {
-              return 1.4013e-45;
+            auVar14._0_4_ = *(undefined4 *)(iVar3 + 8);
+            auVar14._4_12_ = extraout_var;
+            uVar12 = FloatVectorSub(CONCAT44(extraout_r0_01,extraout_r0_01),auVar14._0_8_,2,0x20);
+            if (*(float *)(iVar3 + 0xc) < (float)uVar12) {
+              return;
             }
           }
-          return 0.0;
+          return;
         }
       }
     }
   }
-  fVar4 = (float)func_0x00e899f0();
-  return fVar4;
+  func_0x00e899f0();
+  return;
 }
 
 
@@ -570,7 +629,9 @@ float FreyrUIScript::FrInit(int param_1,int param_2)
 // void FreyrUIScript__FrClose (FreyrUIScript_o* __this, int32_t phase, const MethodInfo* method);
 // RVA 0x215fd0
 
-void FreyrUIScript::FrClose(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::FrClose(FreyrUIScript *__this,int phase,void *method)
 
 {
   return;
@@ -581,103 +642,105 @@ void FreyrUIScript::FrClose(void)
 // void FreyrUIScript__FrUpdate (FreyrUIScript_o* __this, int32_t phase, const MethodInfo* method);
 // RVA 0x215fd4
 
-void FreyrUIScript::FrUpdate(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::FrUpdate(FreyrUIScript *__this,int phase,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 uVar6;
+  UITouchInner touch;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [12];
+  bool bVar3;
+  undefined4 uVar4;
+  FadeAnimationScript *pFVar5;
+  void *pvVar6;
+  Res2DManager *__this_00;
+  int phase_00;
   int extraout_r2;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  uint uVar10;
-  undefined4 uVar11;
-  undefined4 *puVar12;
-  undefined8 uVar13;
+  uint uVar7;
+  undefined4 *puVar8;
+  undefined8 uVar9;
   undefined4 uStack_28;
-  undefined4 uStack_24;
+  undefined4 *puStack_24;
   
   if (cRam0141e68c == '\0') {
-    uVar1 = func_0x00e8e7f8(0x182);
-    *(undefined4 *)PTR_DAT_0127db40 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x3bd);
-    *(undefined4 *)PTR_DAT_0127e700 = uVar1;
+    uVar4 = func_0x00e8e7f8(0x182);
+    *(undefined4 *)PTR_DAT_0127db40 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x3bd);
+    *(undefined4 *)PTR_DAT_0127e700 = uVar4;
     cRam0141e68c = '\x01';
   }
-  if (param_2 < 0x12) {
-    if (param_2 == 0) {
-      uVar1 = 0x12;
-      uVar6 = 0;
+  if (phase < 0x12) {
+    if (phase == 0) {
+      phase_00 = 0x12;
+      bVar3 = false;
     }
     else {
-      if (param_2 != 1) {
+      if (phase != 1) {
         return;
       }
-      iVar5 = Res2DManager::GetInstance(0,0);
-      if (iVar5 == 0) goto LAB_0021a182;
-      iVar5 = Res2DManager::LoadResPro(iVar5,0);
-      if (iVar5 != 1) {
+      __this_00 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (__this_00 == (Res2DManager *)0x0) goto LAB_0021a182;
+      bVar3 = Res2DManager::LoadResPro(__this_00,(void *)0x0);
+      if (!bVar3) {
         return;
       }
-      uVar1 = UIStateManager::FrGetPreviousPhase(param_1,0);
-      uVar6 = 1;
+      phase_00 = UIStateManager::FrGetPreviousPhase((UIStateManager *)__this,(void *)0x0);
+      bVar3 = true;
     }
-    UIStateManager::FrGoToPhase(param_1,uVar1,uVar6,0,0,0);
+    UIStateManager::FrGoToPhase((UIStateManager *)__this,phase_00,bVar3,false,false,(void *)0x0);
   }
-  else if (param_2 == 0x12) {
-    iVar5 = FadeAnimationScript::GetInstance(0,0);
-    if (iVar5 == 0) {
+  else if (phase == 0x12) {
+    pFVar5 = FadeAnimationScript::GetInstance((void *)0x0,(void *)0x0);
+    if (pFVar5 == (FadeAnimationScript *)0x0) {
 LAB_0021a182:
-      uVar13 = func_0x00e899f0();
-      if ((int)((ulonglong)uVar13 >> 0x20) == *(int *)((int)uVar13 + 0x30) && extraout_r2 == 0) {
-        UIStateManager::FrGoToPhase((int)uVar13,0x13,0,0,0,0,(int)register0x00000054 + -8,0x21a187);
+      uVar9 = func_0x00e899f0();
+      if ((void *)((ulonglong)uVar9 >> 0x20) == ((UIStateManager *)uVar9)[1].klass &&
+          extraout_r2 == 0) {
+        UIStateManager::FrGoToPhase((UIStateManager *)uVar9,0x13,false,false,false,(void *)0x0);
       }
       return;
     }
-    iVar5 = FadeAnimationScript::FadeOutComplete(iVar5,0);
-    if (iVar5 == 1) {
+    bVar3 = FadeAnimationScript::FadeOutComplete(pFVar5,(void *)0x0);
+    if (bVar3) {
       if (((*(byte *)(*(int *)PTR_DAT_0127db40 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127db40 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar5 = iPhoneInputMgr::MockTouches(0,0);
-      if (iVar5 == 0) goto LAB_0021a182;
-      puVar12 = (undefined4 *)(iVar5 + 0x2c);
-      for (uVar10 = 0; (int)uVar10 < (int)*(uint *)(iVar5 + 0xc); uVar10 = uVar10 + 1) {
-        if (*(uint *)(iVar5 + 0xc) <= uVar10) {
+      pvVar6 = iPhoneInputMgr::MockTouches((void *)0x0,(void *)0x0);
+      if (pvVar6 == (void *)0x0) goto LAB_0021a182;
+      puVar8 = (undefined4 *)((int)pvVar6 + 0x2c);
+      for (uVar7 = 0; (int)uVar7 < (int)*(uint *)((int)pvVar6 + 0xc); uVar7 = uVar7 + 1) {
+        if (*(uint *)((int)pvVar6 + 0xc) <= uVar7) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        uVar1 = puVar12[-7];
-        uVar6 = puVar12[-6];
-        uVar2 = puVar12[-5];
-        uVar11 = puVar12[-4];
-        uVar9 = puVar12[-1];
-        uVar8 = puVar12[-2];
-        uVar7 = puVar12[-3];
-        uVar3 = *puVar12;
-        iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x24),0,0);
-        if (iVar4 == 1) {
-          if (*(int *)(param_1 + 0x24) == 0) goto LAB_0021a182;
-          UIManager::HandleInput
-                    (*(int *)(param_1 + 0x24),uVar1,uVar6,uVar2,uVar11,uVar7,uVar8,uVar9,uVar3,0);
+        auVar2 = *(undefined1 (*) [12])(puVar8 + -7);
+        auVar1 = *(undefined1 (*) [16])(puVar8 + -4);
+        uVar4 = *puVar8;
+        bVar3 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this->m_UIManager,
+                           (UnityEngine_Object *)0x0,(void *)0x0);
+        if (bVar3) {
+          if (__this->m_UIManager == (UIManager *)0x0) goto LAB_0021a182;
+          touch.phase = uVar4;
+          touch._12_16_ = auVar1;
+          touch._0_12_ = auVar2;
+          UIManager::HandleInput(__this->m_UIManager,touch,(void *)0x0);
         }
-        puVar12 = puVar12 + 8;
+        puVar8 = puVar8 + 8;
       }
     }
   }
-  else if (param_2 == 0x13) {
-    iVar5 = FadeAnimationScript::GetInstance(0,0);
-    if (iVar5 == 0) goto LAB_0021a182;
-    iVar5 = FadeAnimationScript::FadeInComplete(iVar5,0);
-    if (iVar5 == 1) {
-      func_0x00e97d5c(&uStack_28,7,param_1);
-      (*(code *)*uStack_24)(uStack_28);
-      UnityEngine.Application::LoadLevel(0,*(undefined4 *)PTR_DAT_0127e700,0);
+  else if (phase == 0x13) {
+    pFVar5 = FadeAnimationScript::GetInstance((void *)0x0,(void *)0x0);
+    if (pFVar5 == (FadeAnimationScript *)0x0) goto LAB_0021a182;
+    bVar3 = FadeAnimationScript::FadeInComplete(pFVar5,(void *)0x0);
+    if (bVar3) {
+      func_0x00e97d5c(&uStack_28,7,__this);
+      (*(code *)*puStack_24)(uStack_28);
+      UnityEngine.Application::LoadLevel
+                ((void *)0x0,*(System_String **)PTR_DAT_0127e700,(void *)0x0);
     }
   }
   return;
@@ -688,11 +751,15 @@ LAB_0021a182:
 // void FreyrUIScript__HandleEvent (FreyrUIScript_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x216188
 
-void FreyrUIScript::HandleEvent(int param_1,int param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::HandleEvent
+               (FreyrUIScript *__this,UIControl *control,int command,float wparam,float lparam,
+               void *method)
 
 {
-  if (param_2 == *(int *)(param_1 + 0x30) && param_3 == 0) {
-    UIStateManager::FrGoToPhase(param_1,0x13,0,0,0,0);
+  if ((UIImage *)control == __this->splashImg && command == 0) {
+    UIStateManager::FrGoToPhase((UIStateManager *)__this,0x13,false,false,false,(void *)0x0);
   }
   return;
 }
@@ -702,80 +769,79 @@ void FreyrUIScript::HandleEvent(int param_1,int param_2,int param_3)
 // void FreyrUIScript__StartLoading (FreyrUIScript_o* __this, uint8_t mode, int32_t nMax, const MethodInfo* method);
 // RVA 0x2161ac
 
-void FreyrUIScript::StartLoading(undefined4 param_1,undefined4 param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::StartLoading(FreyrUIScript *__this,byte mode,int nMax,void *method)
 
 {
-  undefined *puVar1;
+  Res2DManager *pRVar1;
   int iVar2;
-  int iVar3;
-  undefined4 uVar4;
-  int iVar5;
-  undefined4 uStack_6c;
+  undefined4 uVar3;
+  UIImage *__this_00;
+  void *pvVar4;
+  UnitUI *ui;
+  UnityEngine_Rect value;
+  UnityEngine_Color color;
+  undefined1 extraout_var [12];
+  void *pvStack_6c;
   undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
+  void *apvStack_64 [4];
+  void *apvStack_54 [4];
+  float fStack_44;
   undefined4 *puStack_40;
   
-  iVar2 = Res2DManager::GetInstance(0,0);
-  if (iVar2 != 0) {
-    Res2DManager::LoadResInit(iVar2,param_2,param_3,0);
-    UIStateManager::FrGoToPhase(param_1,1,0,1);
+  pRVar1 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar1 != (Res2DManager *)0x0) {
+    Res2DManager::LoadResInit(pRVar1,mode,nMax,(void *)0x0);
+    UIStateManager::FrGoToPhase((UIStateManager *)__this,1,false,true,false,(void *)0x0);
     return;
   }
-  iVar3 = func_0x00e899f0();
-  iVar2 = 0x141e690;
+  iVar2 = func_0x00e899f0();
+  pvVar4 = (void *)0x141e690;
   if (cRam0141e690 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar4;
-    uVar4 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar4;
+    uVar3 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar3;
     cRam0141e690 = '\x01';
   }
-  iVar5 = Res2DManager::GetInstance(0,0);
-  if (iVar5 != 0) {
-    Res2DManager::FreeUI(iVar5,2,1,0);
-    if (*(int *)(iVar3 + 0x24) != 0) {
-      UIManager::RemoveAll(*(int *)(iVar3 + 0x24),0);
-      iVar5 = Res2DManager::GetInstance(0,0);
-      if (iVar5 != 0) {
-        iVar2 = *(int *)(iVar5 + 0x1c);
+  pRVar1 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar1 != (Res2DManager *)0x0) {
+    Res2DManager::FreeUI(pRVar1,2,true,(void *)0x0);
+    if (*(UIManager **)(iVar2 + 0x24) != (UIManager *)0x0) {
+      UIManager::RemoveAll(*(UIManager **)(iVar2 + 0x24),(void *)0x0);
+      pRVar1 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar1 != (Res2DManager *)0x0) {
+        pvVar4 = pRVar1->vUI;
       }
-      if (iVar5 != 0 && iVar2 != 0) {
-        if (*(uint *)(iVar2 + 0xc) < 0x17) {
+      if (pRVar1 != (Res2DManager *)0x0 && pvVar4 != (void *)0x0) {
+        if (*(uint *)((int)pvVar4 + 0xc) < 0x17) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        uVar4 = *(undefined4 *)(iVar2 + 0x68);
-        iVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-        UIImage::_ctor(iVar2,0);
-        if (iVar2 != 0) {
-          UIImage::AddObject(iVar2,uVar4,0,0,0);
-          UIImage::GetObjectRect(&uStack_54,iVar2,0);
-          UIImage::set_Rect(iVar2,uStack_54,uStack_50,uStack_4c,uStack_48,0);
-          UnityEngine.Color::get_black(&uStack_64,0,0);
-          UIImage::SetColor(iVar2,uStack_64,uStack_60,uStack_5c,uStack_58,0);
-          puVar1 = PTR_DAT_0127ccd8;
-          iVar5 = *(int *)PTR_DAT_0127ccd8;
-          if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar5 = *(int *)puVar1;
+        ui = *(UnitUI **)((int)pvVar4 + 0x68);
+        __this_00 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+        UIImage::_ctor(__this_00,(void *)0x0);
+        if (__this_00 != (UIImage *)0x0) {
+          UIImage::AddObject(__this_00,ui,0,0,(void *)0x0);
+          value = UIImage::GetObjectRect((UIImage *)apvStack_54,__this_00);
+          UIImage::set_Rect(__this_00,value,apvStack_54[0]);
+          color = UnityEngine.Color::get_black(apvStack_64,(void *)0x0);
+          UIImage::SetColor(__this_00,color,apvStack_64[0]);
+          if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
+             (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
+            color.r = (float)func_0x00e97f1c();
+            color.g = (float)extraout_var._0_4_;
+            color.b = (float)extraout_var._4_4_;
+            color.a = (float)extraout_var._8_4_;
           }
           uStack_68 = 0;
-          uStack_6c = 0;
-          UnityEngine.Vector2::_ctor
-                    (&uStack_6c,*(undefined4 *)(*(int *)(iVar5 + 0x50) + 8),
-                     *(undefined4 *)(*(int *)(iVar5 + 0x50) + 0xc),0);
-          UIImage::SetSize(iVar2,uStack_6c,uStack_68,0);
-          if (*(int *)(iVar3 + 0x24) != 0) {
-            func_0x00e97d5c(&uStack_44,6);
-            (*(code *)*puStack_40)(uStack_44,iVar2);
+          pvStack_6c = (void *)0x0;
+          UnityEngine.Vector2::_ctor(color._0_8_,color.b,color.a,&pvStack_6c);
+          UIImage::SetSize(__this_00,color._0_8_,pvStack_6c);
+          if (*(int *)(iVar2 + 0x24) != 0) {
+            func_0x00e97d5c(&fStack_44,6);
+            (*(code *)*puStack_40)(fStack_44,__this_00);
             return;
           }
         }
@@ -791,72 +857,71 @@ void FreyrUIScript::StartLoading(undefined4 param_1,undefined4 param_2,undefined
 // void FreyrUIScript__FrFree (FreyrUIScript_o* __this, const MethodInfo* method);
 // RVA 0x2161f4
 
-void FreyrUIScript::FrFree(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FreyrUIScript::FrFree(FreyrUIScript *__this,void *method)
 
 {
-  undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uStack_4c;
+  undefined4 uVar1;
+  Res2DManager *pRVar2;
+  UIImage *__this_00;
+  void *pvVar3;
+  UnitUI *ui;
+  UnityEngine_Rect value;
+  UnityEngine_Color color;
+  undefined1 extraout_var [12];
+  void *pvStack_4c;
   undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
+  void *apvStack_44 [4];
+  void *apvStack_34 [4];
+  float fStack_24;
   undefined4 *puStack_20;
   
-  iVar4 = 0x141e690;
+  pvVar3 = (void *)0x141e690;
   if (cRam0141e690 == '\0') {
-    uVar2 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar2;
+    uVar1 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar1;
+    uVar1 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar1;
     cRam0141e690 = '\x01';
   }
-  iVar3 = Res2DManager::GetInstance(0,0);
-  if (iVar3 != 0) {
-    Res2DManager::FreeUI(iVar3,2,1,0);
-    if (*(int *)(param_1 + 0x24) != 0) {
-      UIManager::RemoveAll(*(int *)(param_1 + 0x24),0);
-      iVar3 = Res2DManager::GetInstance(0,0);
-      if (iVar3 != 0) {
-        iVar4 = *(int *)(iVar3 + 0x1c);
+  pRVar2 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar2 != (Res2DManager *)0x0) {
+    Res2DManager::FreeUI(pRVar2,2,true,(void *)0x0);
+    if (__this->m_UIManager != (UIManager *)0x0) {
+      UIManager::RemoveAll(__this->m_UIManager,(void *)0x0);
+      pRVar2 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar2 != (Res2DManager *)0x0) {
+        pvVar3 = pRVar2->vUI;
       }
-      if (iVar3 != 0 && iVar4 != 0) {
-        if (*(uint *)(iVar4 + 0xc) < 0x17) {
+      if (pRVar2 != (Res2DManager *)0x0 && pvVar3 != (void *)0x0) {
+        if (*(uint *)((int)pvVar3 + 0xc) < 0x17) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        uVar2 = *(undefined4 *)(iVar4 + 0x68);
-        iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-        UIImage::_ctor(iVar4,0);
-        if (iVar4 != 0) {
-          UIImage::AddObject(iVar4,uVar2,0,0,0);
-          UIImage::GetObjectRect(&uStack_34,iVar4,0);
-          UIImage::set_Rect(iVar4,uStack_34,uStack_30,uStack_2c,uStack_28,0);
-          UnityEngine.Color::get_black(&uStack_44,0,0);
-          UIImage::SetColor(iVar4,uStack_44,uStack_40,uStack_3c,uStack_38,0);
-          puVar1 = PTR_DAT_0127ccd8;
-          iVar3 = *(int *)PTR_DAT_0127ccd8;
-          if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar3 = *(int *)puVar1;
+        ui = *(UnitUI **)((int)pvVar3 + 0x68);
+        __this_00 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+        UIImage::_ctor(__this_00,(void *)0x0);
+        if (__this_00 != (UIImage *)0x0) {
+          UIImage::AddObject(__this_00,ui,0,0,(void *)0x0);
+          value = UIImage::GetObjectRect((UIImage *)apvStack_34,__this_00);
+          UIImage::set_Rect(__this_00,value,apvStack_34[0]);
+          color = UnityEngine.Color::get_black(apvStack_44,(void *)0x0);
+          UIImage::SetColor(__this_00,color,apvStack_44[0]);
+          if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
+             (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
+            color.r = (float)func_0x00e97f1c();
+            color.g = (float)extraout_var._0_4_;
+            color.b = (float)extraout_var._4_4_;
+            color.a = (float)extraout_var._8_4_;
           }
           uStack_48 = 0;
-          uStack_4c = 0;
-          UnityEngine.Vector2::_ctor
-                    (&uStack_4c,*(undefined4 *)(*(int *)(iVar3 + 0x50) + 8),
-                     *(undefined4 *)(*(int *)(iVar3 + 0x50) + 0xc),0);
-          UIImage::SetSize(iVar4,uStack_4c,uStack_48,0);
-          if (*(int *)(param_1 + 0x24) != 0) {
-            func_0x00e97d5c(&uStack_24,6);
-            (*(code *)*puStack_20)(uStack_24,iVar4);
+          pvStack_4c = (void *)0x0;
+          UnityEngine.Vector2::_ctor(color._0_8_,color.b,color.a,&pvStack_4c);
+          UIImage::SetSize(__this_00,color._0_8_,pvStack_4c);
+          if (__this->m_UIManager != (UIManager *)0x0) {
+            func_0x00e97d5c(&fStack_24,6);
+            (*(code *)*puStack_20)(fStack_24,__this_00);
             return;
           }
         }

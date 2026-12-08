@@ -1,88 +1,96 @@
 // EnemyOnHitRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void EnemyOnHitRequest___ctor (EnemyOnHitRequest_o* __this, int16_t enemyID, int16_t damage, uint8_t weaponType, bool criticalAttack, int32_t weaponid, const MethodInfo* method);
 // RVA 0x1ab60c
 
-undefined4
-EnemyOnHitRequest::_ctor
-          (int param_1,undefined2 param_2,undefined4 param_3,int param_4,undefined1 param_5,
-          int param_6)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemyOnHitRequest::_ctor
+               (EnemyOnHitRequest *__this,short enemyID,short damage,byte weaponType,
+               bool criticalAttack,int weaponid,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  bool bVar1;
+  undefined4 uVar2;
+  GameApp *__this_00;
+  GameWorld *__this_01;
+  LocalPlayer *__this_02;
   int iVar3;
+  BytesBuffer *__this_03;
+  uint uVar4;
   undefined4 extraout_s1;
-  undefined8 uVar4;
+  undefined8 uVar5;
   undefined4 uStack_30;
-  int iStack_2c;
+  EnemyOnHitRequest *pEStack_2c;
   int iStack_28;
   undefined4 uStack_24;
   
+  uVar4 = (uint)weaponType;
   if (cRam0141df5c == '\0') {
-    uVar1 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar1;
+    uVar2 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar2;
     cRam0141df5c = '\x01';
   }
-  Request::_ctor(param_1,0);
+  Request::_ctor((Request *)__this,(void *)0x0);
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar2 = GameApp::GetInstance(0,0);
-  if (((iVar2 == 0) || (iVar2 = GameApp::GetGameWorld(iVar2,0), iVar2 == 0)) ||
-     (iVar2 = GameWorld::GetPlayer(iVar2,0), iVar2 == 0)) {
-    iVar2 = func_0x00e899f0();
-    *(undefined4 *)(param_4 + 100) = 0x141df5c;
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (((__this_00 == (GameApp *)0x0) ||
+      (__this_01 = GameApp::GetGameWorld(__this_00,(void *)0x0), __this_01 == (GameWorld *)0x0)) ||
+     (__this_02 = GameWorld::GetPlayer(__this_01,(void *)0x0), __this_02 == (LocalPlayer *)0x0)) {
+    iVar3 = func_0x00e899f0();
+    *(undefined4 *)(uVar4 + 100) = 0x141df5c;
     iStack_28 = (int)&uStack_30 + 2;
     uStack_24 = 0x1af6dd;
-    uStack_30 = param_4;
-    iStack_2c = param_1;
+    uStack_30 = uVar4;
+    pEStack_2c = __this;
     if (cRam0141df60 == '\x01') {
-      uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
+      uVar2 = *(undefined4 *)PTR_DAT_0127e77c;
     }
     else {
-      uVar1 = func_0x00e8e7f8(0x2de);
-      *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+      uVar2 = func_0x00e8e7f8(0x2de);
+      *(undefined4 *)PTR_DAT_0127e77c = uVar2;
       cRam0141df60 = '\x01';
     }
-    iVar3 = func_0x00e919f4(uVar1);
-    BytesBuffer::_ctor(iVar3,9,0);
-    if (iVar3 == 0) {
+    __this_03 = (BytesBuffer *)func_0x00e919f4(uVar2);
+    BytesBuffer::_ctor(__this_03,9,(void *)0x0);
+    if (__this_03 == (BytesBuffer *)0x0) {
       func_0x00e899f0();
     }
-    BytesBuffer::AddByte(iVar3,0x6c,0);
-    BytesBuffer::AddByte(iVar3,7,0);
-    BytesBuffer::AddShort(iVar3,(int)*(short *)(iVar2 + 8),0);
-    BytesBuffer::AddShort(iVar3,(int)*(short *)(iVar2 + 10),0);
-    BytesBuffer::AddByte(iVar3,*(undefined1 *)(iVar2 + 0xc),0);
-    BytesBuffer::AddBool(iVar3,*(undefined1 *)(iVar2 + 0xd),0);
-    BytesBuffer::AddBool(iVar3,*(undefined1 *)(iVar2 + 0xe),0);
-    return *(undefined4 *)(iVar3 + 8);
+    BytesBuffer::AddByte(__this_03,0x6c,(void *)0x0);
+    BytesBuffer::AddByte(__this_03,7,(void *)0x0);
+    BytesBuffer::AddShort(__this_03,*(short *)(iVar3 + 8),(void *)0x0);
+    BytesBuffer::AddShort(__this_03,*(short *)(iVar3 + 10),(void *)0x0);
+    BytesBuffer::AddByte(__this_03,*(byte *)(iVar3 + 0xc),(void *)0x0);
+    BytesBuffer::AddBool(__this_03,*(bool *)(iVar3 + 0xd),(void *)0x0);
+    BytesBuffer::AddBool(__this_03,*(bool *)(iVar3 + 0xe),(void *)0x0);
+    return;
   }
-  iVar2 = Player::IsPowerUp(iVar2,4,0);
-  if (iVar2 == 1) {
-    uVar4 = FixedToFP(CONCAT44(param_3,param_3),0,0,0,0x20);
-    uVar4 = FloatVectorMult(uVar4,CONCAT44(extraout_s1,uRam001af6dc),2,0x20);
-    uVar4 = FPToFixed(uVar4,0,0,3,0x20);
-    param_3 = (undefined4)uVar4;
+  bVar1 = Player::IsPowerUp((Player *)__this_02,4,(void *)0x0);
+  if (bVar1) {
+    uVar5 = FixedToFP(CONCAT44((int)damage,(int)damage),0,0,0,0x20);
+    uVar5 = FloatVectorMult(uVar5,CONCAT44(extraout_s1,0x3f266666),2,0x20);
+    uVar5 = FPToFixed(uVar5,0,0,3,0x20);
+    damage = (short)uVar5;
   }
-  else if (param_4 != 0x16) {
-    uVar1 = 0;
+  else if (uVar4 != 0x16) {
+    bVar1 = false;
     goto LAB_001af6bc;
   }
-  uVar1 = 1;
+  bVar1 = true;
 LAB_001af6bc:
-  *(char *)(param_1 + 0xe) = (char)uVar1;
-  *(undefined2 *)(param_1 + 8) = param_2;
-  *(short *)(param_1 + 10) = (short)param_3;
-  if (param_6 == 0x26) {
-    param_4 = 0x26;
+  __this->stealHealth = bVar1;
+  __this->enemyID = enemyID;
+  __this->damage = damage;
+  if (weaponid == 0x26) {
+    weaponType = 0x26;
   }
-  *(char *)(param_1 + 0xc) = (char)param_4;
-  *(undefined1 *)(param_1 + 0xd) = param_5;
-  return uVar1;
+  __this->weaponType = weaponType;
+  __this->criticalAttack = criticalAttack;
+  return;
 }
 
 
@@ -90,11 +98,13 @@ LAB_001af6bc:
 // System_Byte_array* EnemyOnHitRequest__GetBytes (EnemyOnHitRequest_o* __this, const MethodInfo* method);
 // RVA 0x1ab6e0
 
-undefined4 EnemyOnHitRequest::GetBytes(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * EnemyOnHitRequest::GetBytes(EnemyOnHitRequest *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  BytesBuffer *__this_00;
   
   if (cRam0141df60 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
@@ -102,21 +112,22 @@ undefined4 EnemyOnHitRequest::GetBytes(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x2de);
     *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+    method = (void *)0x1;
     cRam0141df60 = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  BytesBuffer::_ctor(iVar2,9,0);
-  if (iVar2 == 0) {
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar1,method);
+  BytesBuffer::_ctor(__this_00,9,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddByte(iVar2,0x6c,0);
-  BytesBuffer::AddByte(iVar2,7,0);
-  BytesBuffer::AddShort(iVar2,(int)*(short *)(param_1 + 8),0);
-  BytesBuffer::AddShort(iVar2,(int)*(short *)(param_1 + 10),0);
-  BytesBuffer::AddByte(iVar2,*(undefined1 *)(param_1 + 0xc),0);
-  BytesBuffer::AddBool(iVar2,*(undefined1 *)(param_1 + 0xd),0);
-  BytesBuffer::AddBool(iVar2,*(undefined1 *)(param_1 + 0xe),0);
-  return *(undefined4 *)(iVar2 + 8);
+  BytesBuffer::AddByte(__this_00,0x6c,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,7,(void *)0x0);
+  BytesBuffer::AddShort(__this_00,__this->enemyID,(void *)0x0);
+  BytesBuffer::AddShort(__this_00,__this->damage,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,__this->weaponType,(void *)0x0);
+  BytesBuffer::AddBool(__this_00,__this->criticalAttack,(void *)0x0);
+  BytesBuffer::AddBool(__this_00,__this->stealHealth,(void *)0x0);
+  return __this_00->bytes;
 }
 
 

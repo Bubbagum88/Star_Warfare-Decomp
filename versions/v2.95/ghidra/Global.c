@@ -1,10 +1,12 @@
 // Global - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void Global___ctor (Global_o* __this, const MethodInfo* method);
 // RVA 0x15ecb0
 
-void Global::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Global::_ctor(Global *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void Global::_ctor(void)
 // void Global___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x15ecb8
 
-void Global::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Global::_cctor(void *__this,void *method)
 
 {
   undefined1 auVar1 [16];
@@ -26,6 +30,7 @@ void Global::_cctor(void)
   int iVar6;
   undefined1 *puVar7;
   uint uVar8;
+  System_Array *array;
   
   if (cRam0141d840 == '\0') {
     uVar5 = func_0x00e8e7f8(0xd6);
@@ -74,10 +79,10 @@ void Global::_cctor(void)
     *(int *)(*(int *)(*(int *)puVar4 + 0x50) + 0x20) = iVar6;
     uVar5 = *(undefined4 *)puVar2;
     func_0x00e87108(uVar5);
-    uVar5 = func_0x00e860a0(uVar5,6);
+    array = (System_Array *)func_0x00e860a0(uVar5,6);
     System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
-              (0,uVar5,*(undefined4 *)PTR_DAT_0127df84,0);
-    *(undefined4 *)(*(int *)(*(int *)puVar4 + 0x50) + 0x24) = uVar5;
+              ((void *)0x0,array,(System_RuntimeFieldHandle)*(void **)PTR_DAT_0127df84,(void *)0x0);
+    *(System_Array **)(*(int *)(*(int *)puVar4 + 0x50) + 0x24) = array;
     uVar5 = *(undefined4 *)puVar2;
     func_0x00e87108(uVar5);
     iVar6 = func_0x00e860a0(uVar5,2);

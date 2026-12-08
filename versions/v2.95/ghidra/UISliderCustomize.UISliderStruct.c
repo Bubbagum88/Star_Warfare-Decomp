@@ -1,21 +1,23 @@
 // UISliderCustomize.UISliderStruct - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UISliderCustomize_UISliderStruct___ctor (UISliderCustomize_UISliderStruct_o* __this, int32_t BGFrame, int32_t BGModule, int32_t FGFrame, int32_t FGModule, int32_t sliderFrame, int32_t sliderModule, const MethodInfo* method);
 // RVA 0x8b34c
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UISliderCustomize.UISliderStruct::_ctor
-               (int param_1,undefined1 param_2,undefined1 param_3,undefined1 param_4,
-               undefined1 param_5,undefined1 param_6,undefined1 param_7)
+               (UISliderCustomize_UISliderStruct *__this,int BGFrame,int BGModule,int FGFrame,
+               int FGModule,int sliderFrame,int sliderModule,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined1 *)(param_1 + 8) = param_2;
-  *(undefined1 *)(param_1 + 9) = param_3;
-  *(undefined1 *)(param_1 + 10) = param_4;
-  *(undefined1 *)(param_1 + 0xb) = param_5;
-  *(undefined1 *)(param_1 + 0xc) = param_6;
-  *(undefined1 *)(param_1 + 0xd) = param_7;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->m_bgFrame = (byte)BGFrame;
+  __this->m_bgModule = (byte)BGModule;
+  __this->m_fgFrame = (byte)FGFrame;
+  __this->m_fgModule = (byte)FGModule;
+  __this->m_sliderFrame = (byte)sliderFrame;
+  __this->m_sliderModule = (byte)sliderModule;
   return;
 }
 
@@ -24,10 +26,13 @@ void UISliderCustomize.UISliderStruct::_ctor
 // uint8_t UISliderCustomize_UISliderStruct__get_BGFrame (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x8b37c
 
-undefined1 UISliderCustomize.UISliderStruct::get_BGFrame(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_BGFrame
+               (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 8);
+  return __this->m_bgFrame;
 }
 
 
@@ -35,10 +40,13 @@ undefined1 UISliderCustomize.UISliderStruct::get_BGFrame(int param_1)
 // uint8_t UISliderCustomize_UISliderStruct__get_BGModule (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x8b380
 
-undefined1 UISliderCustomize.UISliderStruct::get_BGModule(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_BGModule
+               (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 9);
+  return __this->m_bgModule;
 }
 
 
@@ -46,10 +54,13 @@ undefined1 UISliderCustomize.UISliderStruct::get_BGModule(int param_1)
 // uint8_t UISliderCustomize_UISliderStruct__get_FGFrame (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x8b384
 
-undefined1 UISliderCustomize.UISliderStruct::get_FGFrame(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_FGFrame
+               (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 10);
+  return __this->m_fgFrame;
 }
 
 
@@ -57,10 +68,13 @@ undefined1 UISliderCustomize.UISliderStruct::get_FGFrame(int param_1)
 // uint8_t UISliderCustomize_UISliderStruct__get_FGModule (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x8b388
 
-undefined1 UISliderCustomize.UISliderStruct::get_FGModule(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_FGModule
+               (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xb);
+  return __this->m_fgModule;
 }
 
 
@@ -68,10 +82,13 @@ undefined1 UISliderCustomize.UISliderStruct::get_FGModule(int param_1)
 // uint8_t UISliderCustomize_UISliderStruct__get_SliderFrame (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x8b38c
 
-undefined1 UISliderCustomize.UISliderStruct::get_SliderFrame(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_SliderFrame
+               (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xc);
+  return __this->m_sliderFrame;
 }
 
 
@@ -79,10 +96,13 @@ undefined1 UISliderCustomize.UISliderStruct::get_SliderFrame(int param_1)
 // uint8_t UISliderCustomize_UISliderStruct__get_SliderModule (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x8b390
 
-undefined1 UISliderCustomize.UISliderStruct::get_SliderModule(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_SliderModule
+               (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xd);
+  return __this->m_sliderModule;
 }
 
 

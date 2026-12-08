@@ -1,23 +1,28 @@
 // UIMove - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIMove___ctor (UIMove_o* __this, const MethodInfo* method);
 // RVA 0xfb7b8
 
-void UIMove::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIMove::_ctor(UIMove *__this,void *method)
 
 {
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  UnityEngine_Vector2 __this_00;
+  float x;
+  float y;
+  float fStack_18;
+  float fStack_14;
   
-  UIControl::_ctor();
-  *(undefined4 *)(param_1 + 0x34) = 0xffffffff;
-  uStack_14 = 0;
-  uStack_18 = 0;
-  UnityEngine.Vector2::_ctor(&uStack_18,0,0,0);
-  *(undefined4 *)(param_1 + 0x38) = uStack_18;
-  *(undefined4 *)(param_1 + 0x3c) = uStack_14;
-  *(undefined1 *)(param_1 + 0x40) = 0;
+  UIControl::_ctor((UIControl *)__this,method);
+  __this->m_FingerId = -1;
+  fStack_14 = 0.0;
+  fStack_18 = 0.0;
+  UnityEngine.Vector2::_ctor(__this_00,x,y,&fStack_18);
+  (__this->m_TouchPosition).x = fStack_18;
+  (__this->m_TouchPosition).y = fStack_14;
+  __this->m_Move = false;
   return;
 }
 
@@ -26,10 +31,14 @@ void UIMove::_ctor(int param_1)
 // float UIMove__get_MinX (UIMove_o* __this, const MethodInfo* method);
 // RVA 0xfb7ec
 
-undefined4 UIMove::get_MinX(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIMove::get_MinX(UIMove *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x44);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -37,10 +46,12 @@ undefined4 UIMove::get_MinX(int param_1)
 // void UIMove__set_MinX (UIMove_o* __this, float value, const MethodInfo* method);
 // RVA 0xfb7f0
 
-void UIMove::set_MinX(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIMove::set_MinX(UIMove *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x44) = param_2;
+  __this->m_MinX = (float)method;
   return;
 }
 
@@ -49,10 +60,14 @@ void UIMove::set_MinX(int param_1,undefined4 param_2)
 // float UIMove__get_MinY (UIMove_o* __this, const MethodInfo* method);
 // RVA 0xfb7f4
 
-undefined4 UIMove::get_MinY(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIMove::get_MinY(UIMove *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x48);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -60,10 +75,12 @@ undefined4 UIMove::get_MinY(int param_1)
 // void UIMove__set_MinY (UIMove_o* __this, float value, const MethodInfo* method);
 // RVA 0xfb7f8
 
-void UIMove::set_MinY(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIMove::set_MinY(UIMove *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x48) = param_2;
+  __this->m_MinY = (float)method;
   return;
 }
 
@@ -72,35 +89,112 @@ void UIMove::set_MinY(int param_1,undefined4 param_2)
 // bool UIMove__HandleInput (UIMove_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0xfb7fc
 
-/* WARNING: Type propagation algorithm not settling */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 UIMove::HandleInput(int param_1,undefined *param_2,undefined4 param_3,undefined4 param_4)
+bool UIMove::HandleInput(UIMove *__this,UITouchInner touch,void *method)
 
 {
-  char cVar1;
-  undefined *puVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
+  undefined4 uVar1;
+  int iVar2;
+  UIControl *pUVar3;
+  void *pvVar4;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined *puVar5;
   undefined4 extraout_r2;
   undefined4 extraout_r3;
-  code *pcVar6;
-  uint uVar7;
+  undefined4 uVar6;
+  int iVar7;
   int iVar8;
-  int iVar9;
+  code *pcVar9;
   uint uVar10;
-  undefined4 uVar11;
-  undefined8 in_d0;
-  undefined4 extraout_s1;
+  int iVar11;
+  void *pvVar12;
+  uint uVar13;
+  bool bVar14;
+  float extraout_s0;
+  float extraout_s0_00;
+  UnityEngine_Vector2 in_d0;
+  float extraout_s1;
+  UnityEngine_Vector2 __this_00;
+  UnityEngine_Vector2 extraout_d0;
+  float extraout_s1_00;
+  UnityEngine_Vector2 v;
+  float extraout_s1_01;
+  UnityEngine_Vector2 extraout_d0_00;
+  float extraout_s1_02;
+  UnityEngine_Vector2 v_00;
+  float extraout_s1_03;
+  UnityEngine_Vector2 __this_01;
+  UnityEngine_Vector2 extraout_d0_01;
+  float extraout_s1_04;
+  UnityEngine_Vector2 v_01;
+  undefined4 uVar15;
+  float extraout_s0_01;
+  float extraout_s1_05;
+  UnityEngine_Vector2 a;
+  float extraout_s0_02;
+  float extraout_s1_06;
+  float extraout_s1_07;
+  float extraout_s1_08;
+  UnityEngine_Vector2 a_00;
+  float extraout_s1_09;
+  float extraout_s1_10;
+  float extraout_s1_11;
+  float extraout_s1_12;
+  float extraout_s1_13;
+  float extraout_s1_14;
+  float extraout_s1_15;
+  float extraout_s1_16;
+  float extraout_s1_17;
+  float extraout_s1_18;
+  UnityEngine_Vector2 UVar16;
+  UnityEngine_Vector2 __this_02;
+  undefined4 extraout_s2;
+  float x;
+  float x_00;
+  float extraout_s2_00;
+  float extraout_s2_01;
+  float extraout_s2_02;
+  float extraout_s2_03;
+  float extraout_s2_04;
+  float extraout_s2_05;
+  float extraout_s2_06;
+  float extraout_s2_07;
+  float extraout_s2_08;
+  float extraout_s2_09;
+  float extraout_s2_10;
+  float extraout_s2_11;
+  float extraout_s2_12;
+  float extraout_s2_13;
   undefined8 in_d1;
   undefined4 extraout_s3;
-  undefined8 uVar12;
-  undefined4 uVar13;
+  float y;
+  undefined8 extraout_d1;
+  float y_00;
+  float y_01;
+  undefined8 uVar17;
+  float extraout_s3_00;
+  UnityEngine_Vector2 b;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  UnityEngine_Vector2 b_00;
+  float extraout_s3_04;
+  float extraout_s3_05;
+  float extraout_s3_06;
+  float extraout_s3_07;
+  float extraout_s3_08;
+  float extraout_s3_09;
+  float extraout_s3_10;
+  float extraout_s3_11;
+  float extraout_s3_12;
+  float extraout_s3_13;
+  undefined8 extraout_d1_00;
   undefined8 unaff_d8;
-  undefined8 uVar14;
-  int in_stack_00000010;
-  code *pcStack_118;
-  undefined4 uStack_114;
+  undefined8 uVar18;
+  void *pvStack_118;
+  int iStack_114;
   int iStack_110;
   uint uStack_10c;
   int **ppiStack_108;
@@ -134,8 +228,8 @@ undefined4 UIMove::HandleInput(int param_1,undefined *param_2,undefined4 param_3
   undefined4 uStack_6c;
   undefined4 uStack_68;
   undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
+  float fStack_60;
+  float fStack_5c;
   undefined4 uStack_58;
   undefined4 uStack_54;
   undefined4 uStack_50;
@@ -147,454 +241,508 @@ undefined4 UIMove::HandleInput(int param_1,undefined *param_2,undefined4 param_3
   undefined4 uStack_38;
   undefined4 uStack_34;
   
-  uVar11 = (undefined4)((ulonglong)in_d1 >> 0x20);
-  uVar3 = (undefined4)((ulonglong)in_d0 >> 0x20);
+  iVar7 = touch.phase;
   if (cRam0141ce4c == '\0') {
-    uVar3 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar3;
-    uVar3 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar3;
+    uVar1 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar1;
+    uVar1 = func_0x00e8e7f8(0x150);
+    in_d1 = CONCAT44(extraout_s3,extraout_s2);
+    in_d0.y = extraout_s1;
+    in_d0.x = extraout_s0;
+    *(undefined4 *)PTR_DAT_0127d394 = uVar1;
     cRam0141ce4c = '\x01';
-    uVar3 = extraout_s1;
-    uVar11 = extraout_s3;
   }
-  if (in_stack_00000010 == 0) {
-    func_0x00e97d5c(&uStack_38,4,param_1);
-    iVar4 = (*(code *)*uStack_34)(uStack_38,param_3,param_4);
-    pcVar6 = (code *)0x0;
-    if (iVar4 != 1) {
-      return 0;
-    }
-    *(undefined **)(param_1 + 0x34) = param_2;
-    *(undefined4 *)(param_1 + 0x38) = param_3;
-    *(undefined4 *)(param_1 + 0x3c) = param_4;
-    *(undefined1 *)(param_1 + 0x40) = 0;
+  if (iVar7 == 0) {
+    func_0x00e97d5c(&uStack_38,4,__this);
+    iVar2 = (*(code *)*uStack_34)(uStack_38);
+    UVar16.y = extraout_s1_01;
+    UVar16.x = extraout_s0_00;
+    pcVar9 = (code *)0x0;
+    if (iVar2 != 1) goto LAB_000ffb30;
+    __this->m_FingerId = touch.fingerId;
+    (__this->m_TouchPosition).x = touch.position.x;
+    (__this->m_TouchPosition).y = touch.position.y;
+    __this->m_Move = false;
     uStack_3c = 0;
     uStack_40 = 0;
-    UnityEngine.Vector2::_ctor(&uStack_40,param_3,param_4,0);
+    UnityEngine.Vector2::_ctor(UVar16,x,y_00,&uStack_40);
+    v_00 = extraout_d0_00;
     if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
-      func_0x00e97f1c();
+      v_00.x = (float)func_0x00e97f1c();
+      v_00.y = extraout_s1_02;
     }
     uStack_80 = 0;
-    UIConstant::GetReversePosForScreenAdaptived(&uStack_48,0,uStack_40,uStack_3c);
-    if (*(int *)(param_1 + 8) != 0) {
-      uVar3 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
+    UIConstant::GetReversePosForScreenAdaptived(&uStack_48,v_00,(void *)0x0);
+    if (__this->m_Parent != (void *)0x0) {
+      uVar1 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
+      pcVar9 = (code *)0x0;
       puStack_7c = uStack_34;
       uStack_80 = uStack_44;
-      (*(code *)*uStack_34)(uVar3,uStack_38,param_1,0,uStack_48);
-      return 0;
+      (*(code *)*uStack_34)(uVar1,uStack_38,__this,0,uStack_48);
+      goto LAB_000ffb30;
     }
+    goto LAB_000ffb44;
   }
-  else {
-    if (param_2 != *(undefined **)(param_1 + 0x34)) {
-      return 0;
-    }
-    pcVar6 = (code *)0x0;
-    if (in_stack_00000010 == 3) {
-      cVar1 = *(char *)(param_1 + 0x40);
-      *(undefined4 *)(param_1 + 0x34) = 0xffffffff;
-      uStack_5c = 0;
-      uStack_60 = 0;
-      UnityEngine.Vector2::_ctor(&uStack_60,0,0,0);
-      *(undefined4 *)(param_1 + 0x38) = uStack_60;
-      *(undefined4 *)(param_1 + 0x3c) = uStack_5c;
-      *(undefined1 *)(param_1 + 0x40) = 0;
-      if (cVar1 == '\0') {
-        return 0;
-      }
-      in_stack_00000010 = 0;
-      uStack_64 = 0;
-      uStack_68 = 0;
-      UnityEngine.Vector2::_ctor(&uStack_68,param_3,param_4,0);
-      if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
-         (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      uStack_80 = 0;
-      UIConstant::GetReversePosForScreenAdaptived(&uStack_70,0,uStack_68,uStack_64);
-      if (*(int *)(param_1 + 8) != 0) {
-        uVar3 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
-        puStack_7c = uStack_34;
-        uStack_80 = uStack_6c;
-        (*(code *)*uStack_34)(uVar3,uStack_38,param_1,2,uStack_70);
-        return 0;
-      }
-    }
-    else {
-      if (in_stack_00000010 != 1) {
-        return 0;
-      }
-      uVar14 = FloatVectorSub(CONCAT44(param_3,param_3),
-                              CONCAT44(uVar3,*(undefined4 *)(param_1 + 0x38)),2,0x20);
-      unaff_d8 = FloatVectorSub(CONCAT44(param_4,param_4),
-                                CONCAT44(uVar11,*(undefined4 *)(param_1 + 0x3c)),2,0x20);
-      uVar3 = (undefined4)uVar14;
-      if (*(char *)(param_1 + 0x40) == '\0') {
-        uVar14 = FloatVectorNeg(uVar14,2,2);
-        uVar12 = FloatVectorNeg(unaff_d8,2,2);
-        if (((float)uVar14 <= *(float *)(param_1 + 0x44)) &&
-           ((float)uVar12 <= *(float *)(param_1 + 0x48))) goto LAB_000ffb26;
-        *(undefined4 *)(param_1 + 0x38) = param_3;
-        *(undefined4 *)(param_1 + 0x3c) = param_4;
-        *(undefined1 *)(param_1 + 0x40) = 1;
-        if (*(int *)(param_1 + 8) != 0) {
-          uVar13 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
-          uVar11 = 1;
-          pcVar6 = (code *)*uStack_34;
+  if (touch.fingerId == __this->m_FingerId) {
+    pcVar9 = (code *)0x0;
+    y = (float)((ulonglong)in_d1 >> 0x20);
+    if (iVar7 != 3) {
+      if (iVar7 != 1) goto LAB_000ffb30;
+      uVar18 = FloatVectorSub(CONCAT44(touch.position.x,touch.position.x),
+                              CONCAT44(in_d0.y,(__this->m_TouchPosition).x),2,0x20);
+      unaff_d8 = FloatVectorSub(CONCAT44(touch.position.y,touch.position.y),
+                                CONCAT44(y,(__this->m_TouchPosition).y),2,0x20);
+      uVar1 = (undefined4)uVar18;
+      if (__this->m_Move == false) {
+        uVar18 = FloatVectorNeg(uVar18,2,2);
+        uVar17 = FloatVectorNeg(unaff_d8,2,2);
+        if (((float)uVar18 <= __this->m_MinX) && ((float)uVar17 <= __this->m_MinY)) {
+LAB_000ffb26:
+          pcVar9 = (code *)0x0;
+          if (__this->m_Move != false) {
+            pcVar9 = (code *)0x1;
+          }
+          goto LAB_000ffb30;
+        }
+        (__this->m_TouchPosition).x = touch.position.x;
+        (__this->m_TouchPosition).y = touch.position.y;
+        __this->m_Move = true;
+        if (__this->m_Parent != (void *)0x0) {
+          uVar15 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
+          uVar6 = 1;
+          pcVar9 = (code *)*uStack_34;
           puStack_7c = uStack_34;
           uStack_80 = (int)unaff_d8;
           goto LAB_000ffb24;
         }
       }
       else {
-        *(undefined4 *)(param_1 + 0x38) = param_3;
-        *(undefined4 *)(param_1 + 0x3c) = param_4;
-        puVar2 = PTR_DAT_0127d394;
-        if (*(int *)(param_1 + 8) != 0) {
-          uVar11 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
-          pcVar6 = (code *)*uStack_34;
+        (__this->m_TouchPosition).x = touch.position.x;
+        (__this->m_TouchPosition).y = touch.position.y;
+        puVar5 = PTR_DAT_0127d394;
+        if (__this->m_Parent != (void *)0x0) {
+          uVar6 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
+          pcVar9 = (code *)*uStack_34;
           puStack_7c = uStack_34;
           uStack_80 = (int)unaff_d8;
-          (*pcVar6)(uVar11,uStack_38,param_1,1,uVar3);
-          in_stack_00000010 = 0;
+          __this_01.x = (float)(*pcVar9)(uVar6,uStack_38,__this,1,uVar1);
+          __this_01.y = extraout_s1_03;
+          iVar7 = 0;
           uStack_4c = 0;
           uStack_50 = 0;
-          UnityEngine.Vector2::_ctor(&uStack_50,param_3,param_4,0);
+          UnityEngine.Vector2::_ctor(__this_01,x_00,y_01,&uStack_50);
+          v_01 = extraout_d0_01;
           if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
              (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
-            func_0x00e97f1c();
+            v_01.x = (float)func_0x00e97f1c();
+            v_01.y = extraout_s1_04;
           }
           uStack_80 = 0;
-          UIConstant::GetReversePosForScreenAdaptived(&uStack_58,0,uStack_50,uStack_4c);
-          param_2 = puVar2;
-          if (*(int *)(param_1 + 8) != 0) {
-            uVar13 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)puVar2);
-            uVar11 = 3;
-            pcVar6 = (code *)*uStack_34;
+          UIConstant::GetReversePosForScreenAdaptived(&uStack_58,v_01,(void *)0x0);
+          touch.fingerId = (int)puVar5;
+          if (__this->m_Parent != (void *)0x0) {
+            uVar15 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)puVar5);
+            uVar6 = 3;
+            pcVar9 = (code *)*uStack_34;
             puStack_7c = uStack_34;
             uStack_80 = uStack_54;
-            uVar3 = uStack_58;
+            uVar1 = uStack_58;
 LAB_000ffb24:
-            (*pcVar6)(uVar13,uStack_38,param_1,uVar11,uVar3);
-LAB_000ffb26:
-            if (*(char *)(param_1 + 0x40) == '\0') {
-              return 0;
-            }
-            return 1;
+            (*pcVar9)(uVar15,uStack_38,__this,uVar6,uVar1);
+            goto LAB_000ffb26;
           }
         }
       }
-    }
-  }
-  iVar4 = func_0x00e899f0();
-  iStack_84 = 0xffb49;
-  iStack_94 = in_stack_00000010;
-  pcStack_90 = pcVar6;
-  puStack_8c = param_2;
-  iStack_88 = (int)register0x00000054 + -8;
-  if (cRam0141ce50 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x16f);
-    *(undefined4 *)PTR_DAT_0127d878 = uVar3;
-    cRam0141ce50 = '\x01';
-  }
-  UIControl::_ctor(iVar4);
-  uVar3 = *(undefined4 *)PTR_DAT_0127d878;
-  func_0x00e87108(uVar3);
-  iVar5 = func_0x00e860a0(uVar3,2);
-  *(int *)(iVar4 + 0x34) = iVar5;
-  if (iVar5 != 0) {
-    iVar9 = iVar5;
-    if (*(int *)(iVar5 + 0xc) == 0) {
-      func_0x00e89b48();
-      func_0x00e89944();
-      iVar9 = *(int *)(iVar4 + 0x34);
-    }
-    *(undefined4 *)(iVar5 + 0x10) = 0xffffffff;
-    if (iVar9 != 0) {
-      if (*(uint *)(iVar9 + 0xc) < 2) {
-        func_0x00e89b48();
-        func_0x00e89944();
+LAB_000ffb44:
+      uVar18 = func_0x00e899f0();
+      puVar5 = (undefined *)((ulonglong)uVar18 >> 0x20);
+      pUVar3 = (UIControl *)uVar18;
+      iStack_84 = 0xffb49;
+      iStack_94 = iVar7;
+      pcStack_90 = pcVar9;
+      puStack_8c = (undefined *)touch.fingerId;
+      iStack_88 = (int)register0x00000054 + -8;
+      if (cRam0141ce50 == '\0') {
+        uVar1 = func_0x00e8e7f8(0x16f);
+        puVar5 = PTR_DAT_0127d878;
+        *(undefined4 *)PTR_DAT_0127d878 = uVar1;
+        cRam0141ce50 = '\x01';
       }
-      *(undefined4 *)(iVar9 + 0x1c) = 0xffffffff;
-      *(undefined4 *)(iVar4 + 0x38) = 0;
-      *(undefined4 *)(iVar4 + 0x3c) = 0;
-      *(undefined1 *)(iVar4 + 0x40) = 0;
-      return 0;
-    }
-  }
-  uVar14 = func_0x00e899f0();
-  iVar4 = iStack_84;
-  iStack_f0 = (int)((ulonglong)uVar14 >> 0x20);
-  iVar5 = (int)uVar14;
-  uStack_98 = 0xffbdf;
-  uStack_c4 = unaff_d8;
-  piStack_9c = &iStack_88;
-  if (cRam0141ce54 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar3;
-    cRam0141ce54 = '\x01';
-  }
-  uStack_d0 = 0;
-  uStack_d8 = 0;
-  uStack_d4 = 0;
-  uStack_dc = 0;
-  iVar9 = iVar5;
-  if (iVar4 == 0) {
-    func_0x00e97d5c(&uStack_cc,4,iVar5);
-    iVar4 = (*(code *)*puStack_c8)(uStack_cc,extraout_r2,extraout_r3);
-    if (iVar4 != 1) {
-      return 0;
-    }
-    iVar4 = *(int *)(iVar5 + 0x34);
-    uVar7 = 0;
-    if (iVar4 != 0) {
-      uVar7 = *(uint *)(iVar5 + 0x38);
-      if (uVar7 < *(uint *)(iVar4 + 0xc)) {
-        *(int *)(iVar4 + uVar7 * 0xc + 0x10) = iStack_f0;
-      }
-      else {
-        func_0x00e89b48();
-        func_0x00e89944();
-        iVar8 = iVar4 + uVar7 * 0xc;
-        iVar4 = *(int *)(iVar5 + 0x34);
-        uVar7 = *(uint *)(iVar5 + 0x38);
-        *(int *)(iVar8 + 0x10) = iStack_f0;
-        if (iVar4 == 0) goto LAB_000fffc4;
-      }
-      if (*(uint *)(iVar4 + 0xc) <= uVar7) {
-        func_0x00e89b48();
-        func_0x00e89944();
-      }
-      iVar4 = iVar4 + uVar7 * 0xc;
-      *(undefined4 *)(iVar4 + 0x14) = extraout_r2;
-      *(undefined4 *)(iVar4 + 0x18) = extraout_r3;
-      *(uint *)(iVar5 + 0x38) = (uint)(*(int *)(iVar5 + 0x38) == 0);
-      iVar4 = *(int *)(iVar5 + 0x34);
-      uVar7 = 0;
-      if (iVar4 != 0) {
-        if (*(int *)(iVar4 + 0xc) == 0) {
+      UIControl::_ctor(pUVar3,puVar5);
+      uVar1 = *(undefined4 *)PTR_DAT_0127d878;
+      func_0x00e87108(uVar1);
+      pvVar4 = (void *)func_0x00e860a0(uVar1,2);
+      pUVar3[1].klass = pvVar4;
+      if (pvVar4 != (void *)0x0) {
+        pvVar12 = pvVar4;
+        if (*(int *)((int)pvVar4 + 0xc) == 0) {
           func_0x00e89b48();
           func_0x00e89944();
+          pvVar12 = pUVar3[1].klass;
         }
-        if (*(int *)(iVar4 + 0x10) == -1) {
-          return 0;
-        }
-        iVar4 = *(int *)(iVar5 + 0x34);
-        uVar7 = 0;
-        if (iVar4 != 0) {
-          if (*(uint *)(iVar4 + 0xc) < 2) {
+        *(undefined4 *)((int)pvVar4 + 0x10) = 0xffffffff;
+        if (pvVar12 != (void *)0x0) {
+          if (*(uint *)((int)pvVar12 + 0xc) < 2) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          if (*(int *)(iVar4 + 0x1c) == -1) {
-            return 0;
+          *(undefined4 *)((int)pvVar12 + 0x1c) = 0xffffffff;
+          pUVar3[1].monitor = (void *)0x0;
+          pUVar3[1].m_Parent = (void *)0x0;
+          *(undefined1 *)&pUVar3[1].m_Id = 0;
+          return false;
+        }
+      }
+      uVar18 = func_0x00e899f0();
+      iVar7 = iStack_84;
+      iStack_f0 = (int)((ulonglong)uVar18 >> 0x20);
+      iVar2 = (int)uVar18;
+      uStack_98 = 0xffbdf;
+      uStack_c4 = unaff_d8;
+      piStack_9c = &iStack_88;
+      if (cRam0141ce54 == '\0') {
+        uVar1 = func_0x00e8e7f8(0x150);
+        *(undefined4 *)PTR_DAT_0127d394 = uVar1;
+        cRam0141ce54 = '\x01';
+      }
+      uStack_d0 = 0;
+      uStack_d8 = 0;
+      uStack_d4 = 0;
+      uStack_dc = 0;
+      iVar8 = iVar2;
+      if (iVar7 == 0) {
+        func_0x00e97d5c(&uStack_cc,4,iVar2);
+        iVar7 = (*(code *)*puStack_c8)(uStack_cc,extraout_r2,extraout_r3);
+        b_00.y = extraout_s3_03;
+        b_00.x = extraout_s2_03;
+        a_00.y = extraout_s1_08;
+        a_00.x = extraout_s0_02;
+        if (iVar7 != 1) {
+          return false;
+        }
+        iVar7 = *(int *)(iVar2 + 0x34);
+        uVar10 = 0;
+        if (iVar7 != 0) {
+          uVar10 = *(uint *)(iVar2 + 0x38);
+          if (uVar10 < *(uint *)(iVar7 + 0xc)) {
+            *(int *)(iVar7 + uVar10 * 0xc + 0x10) = iStack_f0;
           }
-          uVar7 = *(uint *)(iVar5 + 0x34);
-          if (uVar7 != 0) {
-            uVar10 = uVar7;
-            if (*(int *)(uVar7 + 0xc) == 0) {
+          else {
+            func_0x00e89b48();
+            a_00.x = (float)func_0x00e89944();
+            b_00.y = extraout_s3_04;
+            b_00.x = extraout_s2_04;
+            a_00.y = extraout_s1_09;
+            iVar11 = iVar7 + uVar10 * 0xc;
+            iVar7 = *(int *)(iVar2 + 0x34);
+            uVar10 = *(uint *)(iVar2 + 0x38);
+            *(int *)(iVar11 + 0x10) = iStack_f0;
+            if (iVar7 == 0) goto LAB_000fffc4;
+          }
+          if (*(uint *)(iVar7 + 0xc) <= uVar10) {
+            func_0x00e89b48();
+            a_00.x = (float)func_0x00e89944();
+            b_00.y = extraout_s3_05;
+            b_00.x = extraout_s2_05;
+            a_00.y = extraout_s1_10;
+          }
+          iVar7 = iVar7 + uVar10 * 0xc;
+          *(undefined4 *)(iVar7 + 0x14) = extraout_r2;
+          *(undefined4 *)(iVar7 + 0x18) = extraout_r3;
+          *(uint *)(iVar2 + 0x38) = (uint)(*(int *)(iVar2 + 0x38) == 0);
+          iVar7 = *(int *)(iVar2 + 0x34);
+          uVar10 = 0;
+          if (iVar7 != 0) {
+            if (*(int *)(iVar7 + 0xc) == 0) {
               func_0x00e89b48();
-              func_0x00e89944();
-              uVar10 = *(uint *)(iVar5 + 0x34);
-              if (uVar10 == 0) goto LAB_000fffc4;
+              a_00.x = (float)func_0x00e89944();
+              b_00.y = extraout_s3_06;
+              b_00.x = extraout_s2_06;
+              a_00.y = extraout_s1_11;
             }
-            uVar3 = *(undefined4 *)(uVar7 + 0x14);
-            uVar7 = *(uint *)(uVar7 + 0x18);
+            if (*(int *)(iVar7 + 0x10) == -1) {
+              return false;
+            }
+            iVar7 = *(int *)(iVar2 + 0x34);
+            uVar10 = 0;
+            if (iVar7 != 0) {
+              if (*(uint *)(iVar7 + 0xc) < 2) {
+                func_0x00e89b48();
+                a_00.x = (float)func_0x00e89944();
+                b_00.y = extraout_s3_07;
+                b_00.x = extraout_s2_07;
+                a_00.y = extraout_s1_12;
+              }
+              if (*(int *)(iVar7 + 0x1c) == -1) {
+                return false;
+              }
+              uVar10 = *(uint *)(iVar2 + 0x34);
+              if (uVar10 != 0) {
+                uVar13 = uVar10;
+                if (*(int *)(uVar10 + 0xc) == 0) {
+                  func_0x00e89b48();
+                  a_00.x = (float)func_0x00e89944();
+                  b_00.y = extraout_s3_08;
+                  b_00.x = extraout_s2_08;
+                  a_00.y = extraout_s1_13;
+                  uVar13 = *(uint *)(iVar2 + 0x34);
+                  if (uVar13 == 0) goto LAB_000fffc4;
+                }
+                uVar10 = *(uint *)(uVar10 + 0x18);
+                if (*(uint *)(uVar13 + 0xc) < 2) {
+                  func_0x00e89b48();
+                  a_00.x = (float)func_0x00e89944();
+                  b_00.y = extraout_s3_09;
+                  b_00.x = extraout_s2_09;
+                  a_00.y = extraout_s1_14;
+                }
+                uStack_100 = *(undefined4 *)(uVar13 + 0x20);
+                puStack_fc = *(undefined4 **)(uVar13 + 0x24);
+                bVar14 = false;
+                uStack_f8 = 0;
+                UVar16 = UnityEngine.Vector2::op_Subtraction(&uStack_e4,a_00,b_00,(void *)0x0);
+                uStack_d0 = uStack_e0;
+                uStack_d4 = uStack_e4;
+                UnityEngine.Vector2::get_magnitude(UVar16,&uStack_d4);
+                *(undefined4 *)(iVar2 + 0x3c) = extraout_r0;
+                *(undefined1 *)(iVar2 + 0x40) = 1;
+                if (*(int *)(iVar2 + 8) != 0) {
+                  func_0x00e97d9c(&uStack_cc,1,*(undefined4 *)PTR_DAT_0127d394);
+                  uVar1 = 0;
+                  uVar6 = 0;
+                  pcVar9 = (code *)*puStack_c8;
+                  puStack_fc = puStack_c8;
+LAB_000fffa8:
+                  uStack_100 = 0;
+                  (*pcVar9)(uStack_cc,iVar2,uVar1,uVar6);
+                  return bVar14;
+                }
+              }
+            }
+          }
+        }
+      }
+      else if (iVar7 == 1) {
+        iVar7 = *(int *)(iVar2 + 0x34);
+        uVar10 = 0;
+        iVar8 = 0x141ce54;
+        if (iVar7 != 0) {
+          if (*(int *)(iVar7 + 0xc) == 0) {
+            func_0x00e89b48();
+            func_0x00e89944();
+          }
+          if (*(int *)(iVar7 + 0x10) == -1) {
+            return false;
+          }
+          uVar10 = *(uint *)(iVar2 + 0x34);
+          if (uVar10 != 0) {
             if (*(uint *)(uVar10 + 0xc) < 2) {
               func_0x00e89b48();
               func_0x00e89944();
             }
-            uStack_100 = *(undefined4 *)(uVar10 + 0x20);
-            puStack_fc = *(undefined4 **)(uVar10 + 0x24);
-            uVar11 = 0;
-            uStack_f8 = 0;
-            UnityEngine.Vector2::op_Subtraction(&uStack_e4,0,uVar3,uVar7);
-            uStack_d0 = uStack_e0;
-            uStack_d4 = uStack_e4;
-            uVar3 = UnityEngine.Vector2::get_magnitude(&uStack_d4,0);
-            *(undefined4 *)(iVar5 + 0x3c) = uVar3;
-            *(undefined1 *)(iVar5 + 0x40) = 1;
-            if (*(int *)(iVar5 + 8) != 0) {
-              func_0x00e97d9c(&uStack_cc,1,*(undefined4 *)PTR_DAT_0127d394);
-              uVar3 = 0;
-              uVar13 = 0;
-              pcVar6 = (code *)*puStack_c8;
-              puStack_fc = puStack_c8;
-LAB_000fffa8:
+            if (*(int *)(uVar10 + 0x1c) != -1) {
+              func_0x00e97d5c(&uStack_cc,4,iVar2);
+              iVar7 = (*(code *)*puStack_c8)(uStack_cc,extraout_r2,extraout_r3);
+              b.y = extraout_s3_00;
+              b.x = extraout_s2_00;
+              a.y = extraout_s1_05;
+              a.x = extraout_s0_01;
+              if (iVar7 == 1) {
+                iVar7 = *(int *)(iVar2 + 0x34);
+                iVar8 = iVar2;
+                if (iVar7 != 0) {
+                  iVar11 = iVar7;
+                  if (*(int *)(iVar7 + 0xc) == 0) {
+                    func_0x00e89b48();
+                    a.x = (float)func_0x00e89944();
+                    b.y = extraout_s3_01;
+                    b.x = extraout_s2_01;
+                    a.y = extraout_s1_06;
+                    iVar11 = *(int *)(iVar2 + 0x34);
+                    uVar10 = 0;
+                    if (iVar11 == 0) goto LAB_000fffc4;
+                  }
+                  if (*(int *)(iVar7 + 0x10) == iStack_f0) {
+                    if (*(uint *)(iVar11 + 0xc) == 0) {
+                      func_0x00e89b48();
+                      a.x = (float)func_0x00e89944();
+                      b.y = extraout_s3_02;
+                      b.x = extraout_s2_02;
+                      a.y = extraout_s1_07;
+                    }
+                    *(undefined4 *)(iVar11 + 0x14) = extraout_r2;
+                    *(undefined4 *)(iVar11 + 0x18) = extraout_r3;
+                  }
+                  else {
+                    if (*(uint *)(iVar11 + 0xc) < 2) {
+                      func_0x00e89b48();
+                      a.x = (float)func_0x00e89944();
+                      b.y = extraout_s3_10;
+                      b.x = extraout_s2_10;
+                      a.y = extraout_s1_15;
+                    }
+                    if (*(int *)(iVar11 + 0x1c) != iStack_f0) {
+                      return false;
+                    }
+                    iVar7 = *(int *)(iVar2 + 0x34);
+                    uVar10 = 0;
+                    if (iVar7 == 0) goto LAB_000fffc4;
+                    if (*(uint *)(iVar7 + 0xc) < 2) {
+                      func_0x00e89b48();
+                      a.x = (float)func_0x00e89944();
+                      b.y = extraout_s3_11;
+                      b.x = extraout_s2_11;
+                      a.y = extraout_s1_16;
+                    }
+                    *(undefined4 *)(iVar7 + 0x20) = extraout_r2;
+                    *(undefined4 *)(iVar7 + 0x24) = extraout_r3;
+                  }
+                  uVar10 = *(uint *)(iVar2 + 0x34);
+                  if (uVar10 != 0) {
+                    uVar13 = uVar10;
+                    if (*(int *)(uVar10 + 0xc) == 0) {
+                      func_0x00e89b48();
+                      a.x = (float)func_0x00e89944();
+                      b.y = extraout_s3_12;
+                      b.x = extraout_s2_12;
+                      a.y = extraout_s1_17;
+                      uVar13 = *(uint *)(iVar2 + 0x34);
+                      if (uVar13 == 0) goto LAB_000fffc4;
+                    }
+                    uVar10 = *(uint *)(uVar10 + 0x18);
+                    if (*(uint *)(uVar13 + 0xc) < 2) {
+                      func_0x00e89b48();
+                      a.x = (float)func_0x00e89944();
+                      b.y = extraout_s3_13;
+                      b.x = extraout_s2_13;
+                      a.y = extraout_s1_18;
+                    }
+                    uStack_100 = *(undefined4 *)(uVar13 + 0x20);
+                    puStack_fc = *(undefined4 **)(uVar13 + 0x24);
+                    uStack_f8 = 0;
+                    UVar16 = UnityEngine.Vector2::op_Subtraction(&uStack_ec,a,b,(void *)0x0);
+                    uStack_d8 = uStack_e8;
+                    uStack_dc = uStack_ec;
+                    UnityEngine.Vector2::get_magnitude(UVar16,&uStack_dc);
+                    uVar1 = *(undefined4 *)(iVar2 + 0x3c);
+                    *(undefined4 *)(iVar2 + 0x3c) = extraout_r0_00;
+                    if (*(int *)(iVar2 + 8) != 0) {
+                      bVar14 = true;
+                      func_0x00e97d9c(&uStack_cc,1,*(undefined4 *)PTR_DAT_0127d394);
+                      uVar18 = FloatVectorSub(CONCAT44(extraout_r0_00,extraout_r0_00),
+                                              CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar1),2,
+                                              0x20);
+                      uVar1 = 1;
+                      pcVar9 = (code *)*puStack_c8;
+                      puStack_fc = puStack_c8;
+                      uVar6 = (undefined4)uVar18;
+                      goto LAB_000fffa8;
+                    }
+                  }
+                }
+                goto LAB_000fffc4;
+              }
+            }
+            return false;
+          }
+        }
+      }
+      else {
+        if (iVar7 != 3) {
+          return false;
+        }
+        uVar10 = 0x10;
+        bVar14 = false;
+        uVar13 = 0;
+        puStack_f4 = (undefined4 *)PTR_DAT_0127d394;
+        while( true ) {
+          iVar7 = *(int *)(iVar2 + 0x34);
+          iVar8 = 0;
+          if (iVar7 == 0) break;
+          if (*(uint *)(iVar7 + 0xc) <= uVar13) {
+            func_0x00e89b48();
+            func_0x00e89944();
+          }
+          if (*(int *)(iVar7 + uVar10) == iStack_f0) {
+            iVar7 = *(int *)(iVar2 + 0x34);
+            iVar8 = iVar2;
+            if (iVar7 == 0) break;
+            if (*(uint *)(iVar7 + 0xc) <= uVar13) {
+              func_0x00e89b48();
+              func_0x00e89944();
+            }
+            *(undefined4 *)(iVar7 + uVar10) = 0xffffffff;
+            *(uint *)(iVar2 + 0x38) = uVar13;
+            if (*(char *)(iVar2 + 0x40) != '\0') {
+              *(undefined1 *)(iVar2 + 0x40) = 0;
+              if (*(int *)(iVar2 + 8) == 0) break;
+              bVar14 = true;
+              func_0x00e97d9c(&uStack_cc,1,*puStack_f4);
               uStack_100 = 0;
-              (*pcVar6)(uStack_cc,iVar5,uVar3,uVar13);
-              return uVar11;
+              puStack_fc = puStack_c8;
+              (*(code *)*puStack_c8)(uStack_cc,iVar2,2,0);
             }
+          }
+          uVar13 = uVar13 + 1;
+          uVar10 = uVar10 + 0xc;
+          if (1 < (int)uVar13) {
+            return bVar14;
           }
         }
       }
-    }
-  }
-  else if (iVar4 == 1) {
-    iVar4 = *(int *)(iVar5 + 0x34);
-    uVar7 = 0;
-    iVar9 = 0x141ce54;
-    if (iVar4 != 0) {
-      if (*(int *)(iVar4 + 0xc) == 0) {
-        func_0x00e89b48();
-        func_0x00e89944();
-      }
-      if (*(int *)(iVar4 + 0x10) == -1) {
-        return 0;
-      }
-      uVar7 = *(uint *)(iVar5 + 0x34);
-      if (uVar7 != 0) {
-        if (*(uint *)(uVar7 + 0xc) < 2) {
-          func_0x00e89b48();
-          func_0x00e89944();
-        }
-        if (*(int *)(uVar7 + 0x1c) != -1) {
-          func_0x00e97d5c(&uStack_cc,4,iVar5);
-          iVar4 = (*(code *)*puStack_c8)(uStack_cc,extraout_r2,extraout_r3);
-          if (iVar4 == 1) {
-            iVar4 = *(int *)(iVar5 + 0x34);
-            iVar9 = iVar5;
-            if (iVar4 != 0) {
-              iVar8 = iVar4;
-              if (*(int *)(iVar4 + 0xc) == 0) {
-                func_0x00e89b48();
-                func_0x00e89944();
-                iVar8 = *(int *)(iVar5 + 0x34);
-                uVar7 = 0;
-                if (iVar8 == 0) goto LAB_000fffc4;
-              }
-              if (*(int *)(iVar4 + 0x10) == iStack_f0) {
-                if (*(uint *)(iVar8 + 0xc) == 0) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                *(undefined4 *)(iVar8 + 0x14) = extraout_r2;
-                *(undefined4 *)(iVar8 + 0x18) = extraout_r3;
-              }
-              else {
-                if (*(uint *)(iVar8 + 0xc) < 2) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                if (*(int *)(iVar8 + 0x1c) != iStack_f0) {
-                  return 0;
-                }
-                iVar4 = *(int *)(iVar5 + 0x34);
-                uVar7 = 0;
-                if (iVar4 == 0) goto LAB_000fffc4;
-                if (*(uint *)(iVar4 + 0xc) < 2) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                *(undefined4 *)(iVar4 + 0x20) = extraout_r2;
-                *(undefined4 *)(iVar4 + 0x24) = extraout_r3;
-              }
-              uVar7 = *(uint *)(iVar5 + 0x34);
-              if (uVar7 != 0) {
-                uVar10 = uVar7;
-                if (*(int *)(uVar7 + 0xc) == 0) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                  uVar10 = *(uint *)(iVar5 + 0x34);
-                  if (uVar10 == 0) goto LAB_000fffc4;
-                }
-                uVar3 = *(undefined4 *)(uVar7 + 0x14);
-                uVar7 = *(uint *)(uVar7 + 0x18);
-                if (*(uint *)(uVar10 + 0xc) < 2) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                uStack_100 = *(undefined4 *)(uVar10 + 0x20);
-                puStack_fc = *(undefined4 **)(uVar10 + 0x24);
-                uStack_f8 = 0;
-                UnityEngine.Vector2::op_Subtraction(&uStack_ec,0,uVar3,uVar7);
-                uStack_d8 = uStack_e8;
-                uStack_dc = uStack_ec;
-                uVar3 = UnityEngine.Vector2::get_magnitude(&uStack_dc,0);
-                uVar13 = *(undefined4 *)(iVar5 + 0x3c);
-                *(undefined4 *)(iVar5 + 0x3c) = uVar3;
-                if (*(int *)(iVar5 + 8) != 0) {
-                  uVar11 = 1;
-                  func_0x00e97d9c(&uStack_cc,1,*(undefined4 *)PTR_DAT_0127d394);
-                  uVar14 = FloatVectorSub(CONCAT44(uVar3,uVar3),
-                                          CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar13),2,0x20
-                                         );
-                  uVar3 = 1;
-                  pcVar6 = (code *)*puStack_c8;
-                  puStack_fc = puStack_c8;
-                  uVar13 = (undefined4)uVar14;
-                  goto LAB_000fffa8;
-                }
-              }
-            }
-            goto LAB_000fffc4;
-          }
-        }
-        return 0;
-      }
-    }
-  }
-  else {
-    if (iVar4 != 3) {
-      return 0;
-    }
-    uVar7 = 0x10;
-    uVar3 = 0;
-    uVar10 = 0;
-    puStack_f4 = (undefined4 *)PTR_DAT_0127d394;
-    while( true ) {
-      iVar4 = *(int *)(iVar5 + 0x34);
-      iVar9 = 0;
-      if (iVar4 == 0) break;
-      if (*(uint *)(iVar4 + 0xc) <= uVar10) {
-        func_0x00e89b48();
-        func_0x00e89944();
-      }
-      if (*(int *)(iVar4 + uVar7) == iStack_f0) {
-        iVar4 = *(int *)(iVar5 + 0x34);
-        iVar9 = iVar5;
-        if (iVar4 == 0) break;
-        if (*(uint *)(iVar4 + 0xc) <= uVar10) {
-          func_0x00e89b48();
-          func_0x00e89944();
-        }
-        *(undefined4 *)(iVar4 + uVar7) = 0xffffffff;
-        *(uint *)(iVar5 + 0x38) = uVar10;
-        if (*(char *)(iVar5 + 0x40) != '\0') {
-          *(undefined1 *)(iVar5 + 0x40) = 0;
-          if (*(int *)(iVar5 + 8) == 0) break;
-          uVar3 = 1;
-          func_0x00e97d9c(&uStack_cc,1,*puStack_f4);
-          uStack_100 = 0;
-          puStack_fc = puStack_c8;
-          (*(code *)*puStack_c8)(uStack_cc,iVar5,2,0);
-        }
-      }
-      uVar10 = uVar10 + 1;
-      uVar7 = uVar7 + 0xc;
-      if (1 < (int)uVar10) {
-        return uVar3;
-      }
-    }
-  }
 LAB_000fffc4:
-  iVar4 = func_0x00e899f0();
-  uStack_104 = 0xfffc9;
-  iStack_110 = iVar9;
-  uStack_10c = uVar7;
-  ppiStack_108 = &piStack_9c;
-  UIControl::_ctor();
-  *(undefined4 *)(iVar4 + 0x34) = 0xffffffff;
-  *(undefined4 *)(iVar4 + 0x38) = 0;
-  uStack_114 = 0;
-  pcStack_118 = (code *)0x0;
-  UnityEngine.Vector2::_ctor(&pcStack_118,0,0,0);
-  *(undefined4 *)(iVar4 + 0x40) = uStack_114;
-  *(code **)(iVar4 + 0x3c) = pcStack_118;
-  *(undefined1 *)(iVar4 + 0x44) = 0;
-  *(undefined4 *)(iVar4 + 0x48) = 0;
-  return pcStack_118;
+      uVar18 = func_0x00e899f0();
+      pUVar3 = (UIControl *)uVar18;
+      uStack_104 = 0xfffc9;
+      iStack_110 = iVar8;
+      uStack_10c = uVar10;
+      ppiStack_108 = &piStack_9c;
+      UIControl::_ctor(pUVar3,(void *)((ulonglong)uVar18 >> 0x20));
+      pUVar3[1].klass = (void *)0xffffffff;
+      pUVar3[1].monitor = (void *)0x0;
+      iStack_114 = 0;
+      pvStack_118 = (void *)0x0;
+      UnityEngine.Vector2::_ctor
+                (__this_02,(float)extraout_d1_00,(float)((ulonglong)extraout_d1_00 >> 0x20),
+                 &pvStack_118);
+      pUVar3[1].m_Id = iStack_114;
+      pUVar3[1].m_Parent = pvStack_118;
+      *(undefined1 *)&pUVar3[1].m_Rect.m_XMin = 0;
+      pUVar3[1].m_Rect.m_YMin = 0.0;
+      return SUB41(pvStack_118,0);
+    }
+    bVar14 = __this->m_Move;
+    __this->m_FingerId = -1;
+    fStack_5c = 0.0;
+    fStack_60 = 0.0;
+    UnityEngine.Vector2::_ctor(in_d0,(float)in_d1,y,&fStack_60);
+    (__this->m_TouchPosition).x = fStack_60;
+    (__this->m_TouchPosition).y = fStack_5c;
+    __this->m_Move = false;
+    if (bVar14 == false) goto LAB_000ffb30;
+    iVar7 = 0;
+    uStack_64 = 0;
+    uStack_68 = 0;
+    UnityEngine.Vector2::_ctor
+              (__this_00,(float)extraout_d1,(float)((ulonglong)extraout_d1 >> 0x20),&uStack_68);
+    v = extraout_d0;
+    if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
+      v.x = (float)func_0x00e97f1c();
+      v.y = extraout_s1_00;
+    }
+    uStack_80 = 0;
+    UIConstant::GetReversePosForScreenAdaptived(&uStack_70,v,(void *)0x0);
+    if (__this->m_Parent == (void *)0x0) goto LAB_000ffb44;
+    uVar1 = func_0x00e97d9c(&uStack_38,1,*(undefined4 *)PTR_DAT_0127d394);
+    puStack_7c = uStack_34;
+    uStack_80 = uStack_6c;
+    (*(code *)*uStack_34)(uVar1,uStack_38,__this,2,uStack_70);
+  }
+  pcVar9 = (code *)0x0;
+LAB_000ffb30:
+  return SUB41(pcVar9,0);
 }
 
 

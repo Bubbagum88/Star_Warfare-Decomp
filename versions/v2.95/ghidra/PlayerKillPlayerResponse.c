@@ -1,10 +1,12 @@
 // PlayerKillPlayerResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PlayerKillPlayerResponse___ctor (PlayerKillPlayerResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b79fc
 
-void PlayerKillPlayerResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerKillPlayerResponse::_ctor(PlayerKillPlayerResponse *__this,void *method)
 
 {
   return;
@@ -15,91 +17,105 @@ void PlayerKillPlayerResponse::_ctor(void)
 // void PlayerKillPlayerResponse__ReadData (PlayerKillPlayerResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1b7a04
 
-void PlayerKillPlayerResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerKillPlayerResponse::ReadData(PlayerKillPlayerResponse *__this,void *data,void *method)
 
 {
-  bool bVar1;
+  undefined *puVar1;
   undefined *puVar2;
-  undefined *puVar3;
-  undefined4 uVar4;
-  int iVar5;
+  byte bVar3;
+  bool bVar4;
+  undefined4 uVar5;
+  BytesBuffer *__this_00;
   int iVar6;
-  int iVar7;
-  int iVar8;
+  void *pvVar7;
+  GameApp *pGVar8;
+  GameWorld *__this_01;
+  LocalPlayer *__this_02;
+  Lobby *__this_03;
   int iVar9;
   int iVar10;
-  undefined4 uVar11;
-  uint uVar12;
-  int iStack_60;
+  System_String *pSVar11;
+  PlayerVSStatistics *pPVar12;
+  GameMode *pGVar13;
+  System_String *pSVar14;
+  GameWorld *pGVar15;
+  RemotePlayer *pRVar16;
+  VSBattleInformation *pVVar17;
+  UnityEngine_GameObject *x;
+  InGameUIScript *__this_04;
+  uint uVar18;
+  uint uStack_60;
   int iStack_4c;
   int iStack_48;
   int iStack_44;
   int iStack_40;
-  int iStack_3c;
-  int iStack_38;
+  BytesBuffer *pBStack_3c;
+  PlayerKillPlayerResponse *pPStack_38;
   
   if (cRam0141e140 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar4;
-    uVar4 = func_0x00e8e7f8(0x83);
-    *(undefined4 *)PTR_DAT_0127c75c = uVar4;
+    uVar5 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar5;
+    uVar5 = func_0x00e8e7f8(0x83);
+    *(undefined4 *)PTR_DAT_0127c75c = uVar5;
     cRam0141e140 = '\x01';
   }
-  iVar5 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e77c);
-  BytesBuffer::_ctor(iVar5,param_2,0);
-  if (iVar5 != 0) {
-    uVar4 = BytesBuffer::ReadInt(iVar5,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar4;
-    uVar4 = BytesBuffer::ReadInt(iVar5,0);
-    *(undefined4 *)(param_1 + 0x10) = uVar4;
-    uVar4 = BytesBuffer::ReadInt(iVar5,0);
-    *(undefined4 *)(param_1 + 0x14) = uVar4;
-    iVar6 = BytesBuffer::ReadByte(iVar5,0);
-    *(char *)(param_1 + 0x18) = (char)iVar6;
-    if (iVar6 == 0) {
+  __this_00 = (BytesBuffer *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e77c);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    iVar6 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->killerID = iVar6;
+    iVar6 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->assistID = iVar6;
+    iVar6 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->killedID = iVar6;
+    bVar3 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->assisterCount = bVar3;
+    if (bVar3 == 0) {
       return;
     }
-    uVar4 = *(undefined4 *)PTR_DAT_0127c75c;
-    func_0x00e87108(uVar4);
-    iVar6 = func_0x00e860a0(uVar4,iVar6);
-    *(int *)(param_1 + 0x1c) = iVar6;
-    if (*(char *)(param_1 + 0x18) == '\0') {
+    uVar5 = *(undefined4 *)PTR_DAT_0127c75c;
+    func_0x00e87108(uVar5);
+    pvVar7 = (void *)func_0x00e860a0(uVar5,bVar3);
+    __this->assisterList = pvVar7;
+    if (__this->assisterCount == 0) {
       return;
     }
-    uVar12 = 0;
-    while (uVar4 = BytesBuffer::ReadInt(iVar5,0), iVar6 != 0) {
-      if (*(uint *)(iVar6 + 0xc) <= uVar12) {
+    uVar18 = 0;
+    while (iVar6 = BytesBuffer::ReadInt(__this_00,(void *)0x0), pvVar7 != (void *)0x0) {
+      if (*(uint *)((int)pvVar7 + 0xc) <= uVar18) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iVar7 = uVar12 * 4;
-      uVar12 = uVar12 + 1;
-      *(undefined4 *)(iVar6 + iVar7 + 0x10) = uVar4;
-      if ((int)(uint)*(byte *)(param_1 + 0x18) <= (int)uVar12) {
+      iVar9 = uVar18 * 4;
+      uVar18 = uVar18 + 1;
+      *(int *)((int)pvVar7 + iVar9 + 0x10) = iVar6;
+      if ((int)(uint)__this->assisterCount <= (int)uVar18) {
         return;
       }
-      iVar6 = *(int *)(param_1 + 0x1c);
+      pvVar7 = __this->assisterList;
     }
   }
   iVar6 = func_0x00e899f0();
-  iStack_3c = iVar5;
-  iStack_38 = param_1;
+  pBStack_3c = __this_00;
+  pPStack_38 = __this;
   if (cRam0141e144 == '\0') {
-    uVar4 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
-    uVar4 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar4;
-    uVar4 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
-    uVar4 = func_0x00e8e864(0x80000116);
-    *(undefined4 *)PTR_DAT_0127cb30 = uVar4;
-    uVar4 = func_0x00e8f1d0(0x474);
-    *(undefined4 *)PTR_DAT_0127ec98 = uVar4;
-    uVar4 = func_0x00e8f1d0(0x144);
+    uVar5 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar5;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
+    uVar5 = func_0x00e8e864(0x80000116);
+    *(undefined4 *)PTR_DAT_0127cb30 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x474);
+    *(undefined4 *)PTR_DAT_0127ec98 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x144);
     cRam0141e144 = '\x01';
-    *(undefined4 *)PTR_DAT_0127cfd0 = uVar4;
+    *(undefined4 *)PTR_DAT_0127cfd0 = uVar5;
   }
-  puVar3 = PTR_DAT_0127cb14;
+  puVar2 = PTR_DAT_0127cb14;
   iStack_40 = 0;
   iStack_44 = 0;
   iStack_48 = 0;
@@ -108,220 +124,244 @@ void PlayerKillPlayerResponse::ReadData(int param_1,undefined4 param_2)
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar5 = GameApp::GetInstance(0,0);
-  if (iVar5 == 0) goto LAB_001bc174;
-  iVar5 = GameApp::GetGameWorld(iVar5,0);
-  if (iVar5 == 0) {
+  pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar8 == (GameApp *)0x0) goto LAB_001bc174;
+  __this_01 = GameApp::GetGameWorld(pGVar8,(void *)0x0);
+  if (__this_01 == (GameWorld *)0x0) {
     return;
   }
-  iVar7 = GameWorld::GetPlayer(iVar5,0);
-  if (iVar7 == 0) {
+  __this_02 = GameWorld::GetPlayer(__this_01,(void *)0x0);
+  if (__this_02 == (LocalPlayer *)0x0) {
     return;
   }
   if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar8 = Lobby::GetInstance(0,0);
-  if (iVar8 == 0) goto LAB_001bc174;
-  iVar8 = Lobby::GetChannelID(iVar8,0);
-  puVar2 = PTR_DAT_0127c380;
-  iVar9 = *(int *)PTR_DAT_0127c380;
-  if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+  __this_03 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_03 == (Lobby *)0x0) goto LAB_001bc174;
+  iVar9 = Lobby::GetChannelID(__this_03,(void *)0x0);
+  puVar1 = PTR_DAT_0127c380;
+  iVar10 = *(int *)PTR_DAT_0127c380;
+  if (((*(byte *)(iVar10 + 0xad) & 1) != 0) && (*(int *)(iVar10 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar9 = *(int *)puVar2;
+    iVar10 = *(int *)puVar1;
   }
-  if (*(int *)(iVar6 + 0xc) == iVar8) {
-    iStack_60 = Player::GetSeatID(iVar7,0);
-    iStack_40 = iStack_60 + 1;
-    uVar4 = System.Int32::ToString(&iStack_40,0);
+  if (*(int *)(iVar6 + 0xc) == iVar9) {
+    bVar3 = Player::GetSeatID((Player *)__this_02,(void *)0x0);
+    uStack_60 = (uint)bVar3;
+    iStack_40 = uStack_60 + 1;
+    pSVar11 = System.Int32::ToString((int)&iStack_40,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pSVar11 = System.String::Concat
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar11,(void *)0x0);
+    pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+    if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    iVar10 = PlayerVSStatistics::get_Kills(pPVar12,(void *)0x0);
+    PlayerVSStatistics::set_Kills(pPVar12,iVar10 + 1,(void *)0x0);
+    pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+    if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    PlayerVSStatistics::MakeCombo(pPVar12,(void *)0x0);
+    pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+    if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    PlayerVSStatistics::AddKillScore(pPVar12,(void *)0x0);
+    Player::RecoveryWhenMakeKills((Player *)__this_02,(void *)0x0);
     if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar4 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar4,0);
-    iVar9 = Player::get_VSStatistics(iVar7,0);
-    if (iVar9 == 0) goto LAB_001bc174;
-    iVar10 = PlayerVSStatistics::get_Kills(iVar9,0);
-    PlayerVSStatistics::set_Kills(iVar9,iVar10 + 1,0);
-    iVar9 = Player::get_VSStatistics(iVar7,0);
-    if (iVar9 == 0) goto LAB_001bc174;
-    PlayerVSStatistics::MakeCombo(iVar9,0);
-    iVar9 = Player::get_VSStatistics(iVar7,0);
-    if (iVar9 == 0) goto LAB_001bc174;
-    PlayerVSStatistics::AddKillScore(iVar9,0);
-    Player::RecoveryWhenMakeKills(iVar7,0);
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    iVar9 = GameApp::GetInstance(0,0);
-    if ((iVar9 == 0) || (iVar9 = GameApp::GetGameMode(iVar9,0), iVar9 == 0)) goto LAB_001bc174;
-    iVar9 = GameMode::get_ModePlay(iVar9,0);
-    if ((iVar9 == 8) &&
-       (iVar9 = GameWorld::get_VIPInPlayerID(iVar5,0), iVar9 == *(int *)(iVar6 + 0x14))) {
-      iVar9 = Player::get_VSStatistics(iVar7,0);
-      if (iVar9 == 0) goto LAB_001bc174;
-      iVar10 = PlayerVSStatistics::get_VIPAssist(iVar9,0);
-      PlayerVSStatistics::set_VIPAssist(iVar9,iVar10 + 1,0);
-      iVar9 = Player::get_VSStatistics(iVar7,0);
-      if (iVar9 == 0) goto LAB_001bc174;
-      PlayerVSStatistics::AddKillVIPScore(iVar9,0);
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar8 == (GameApp *)0x0) ||
+       (pGVar13 = GameApp::GetGameMode(pGVar8,(void *)0x0), pGVar13 == (GameMode *)0x0))
+    goto LAB_001bc174;
+    iVar10 = GameMode::get_ModePlay(pGVar13,(void *)0x0);
+    if ((iVar10 == 8) &&
+       (iVar10 = GameWorld::get_VIPInPlayerID(__this_01,(void *)0x0),
+       iVar10 == *(int *)(iVar6 + 0x14))) {
+      pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+      if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      iVar10 = PlayerVSStatistics::get_VIPAssist(pPVar12,(void *)0x0);
+      PlayerVSStatistics::set_VIPAssist(pPVar12,iVar10 + 1,(void *)0x0);
+      pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+      if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      PlayerVSStatistics::AddKillVIPScore(pPVar12,(void *)0x0);
     }
 LAB_001bbe1c:
-    bVar1 = true;
+    bVar4 = true;
   }
   else {
-    uVar4 = **(undefined4 **)(iVar9 + 0x50);
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
+    pSVar11 = (System_String *)**(undefined4 **)(iVar10 + 0x50);
+    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar9 = GameApp::GetInstance(0,0);
-    if ((iVar9 == 0) || (iVar9 = GameApp::GetGameWorld(iVar9,0), iVar9 == 0)) goto LAB_001bc174;
-    iVar9 = GameWorld::GetRemotePlayerByUserID(iVar9,*(undefined4 *)(iVar6 + 0xc),0);
-    if (iVar9 != 0) {
-      iStack_60 = Player::GetSeatID(iVar9,0);
-      iStack_44 = iStack_60 + 1;
-      uVar4 = System.Int32::ToString(&iStack_44,0);
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar8 == (GameApp *)0x0) ||
+       (pGVar15 = GameApp::GetGameWorld(pGVar8,(void *)0x0), pGVar15 == (GameWorld *)0x0))
+    goto LAB_001bc174;
+    pRVar16 = GameWorld::GetRemotePlayerByUserID(pGVar15,*(int *)(iVar6 + 0xc),(void *)0x0);
+    if (pRVar16 != (RemotePlayer *)0x0) {
+      bVar3 = Player::GetSeatID((Player *)pRVar16,(void *)0x0);
+      uStack_60 = (uint)bVar3;
+      iStack_44 = uStack_60 + 1;
+      pSVar11 = System.Int32::ToString((int)&iStack_44,(void *)0x0);
+      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pSVar11 = System.String::Concat
+                          ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar11,(void *)0x0);
+      goto LAB_001bbe1c;
+    }
+    uStack_60 = 0;
+    bVar4 = false;
+  }
+  if (*(int *)(iVar6 + 0x10) != 0) {
+    if (*(int *)(iVar6 + 0x10) == iVar9) {
+      pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+      if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      iVar10 = PlayerVSStatistics::get_Assist(pPVar12,(void *)0x0);
+      PlayerVSStatistics::set_Assist(pPVar12,iVar10 + 1,(void *)0x0);
+      pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+      if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      iVar10 = PlayerVSStatistics::get_PlayerHit(pPVar12,(void *)0x0);
+      PlayerVSStatistics::set_PlayerHit(pPVar12,iVar10 + 1,(void *)0x0);
+    }
+    else {
       if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar4 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar4,0);
-      goto LAB_001bbe1c;
-    }
-    iStack_60 = 0;
-    bVar1 = false;
-  }
-  if (*(int *)(iVar6 + 0x10) != 0) {
-    if (*(int *)(iVar6 + 0x10) == iVar8) {
-      iVar9 = Player::get_VSStatistics(iVar7,0);
-      if (iVar9 == 0) goto LAB_001bc174;
-      iVar10 = PlayerVSStatistics::get_Assist(iVar9,0);
-      PlayerVSStatistics::set_Assist(iVar9,iVar10 + 1,0);
-      iVar9 = Player::get_VSStatistics(iVar7,0);
-      if (iVar9 == 0) goto LAB_001bc174;
-      iVar10 = PlayerVSStatistics::get_PlayerHit(iVar9,0);
-      PlayerVSStatistics::set_PlayerHit(iVar9,iVar10 + 1,0);
-    }
-    else {
-      if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      iVar9 = GameApp::GetInstance(0,0);
-      if ((iVar9 == 0) || (iVar9 = GameApp::GetGameWorld(iVar9,0), iVar9 == 0)) goto LAB_001bc174;
-      iVar9 = GameWorld::GetRemotePlayerByUserID(iVar9,*(undefined4 *)(iVar6 + 0x10),0);
-      if (iVar9 == 0) {
+      pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar8 == (GameApp *)0x0) ||
+         (pGVar15 = GameApp::GetGameWorld(pGVar8,(void *)0x0), pGVar15 == (GameWorld *)0x0))
+      goto LAB_001bc174;
+      pRVar16 = GameWorld::GetRemotePlayerByUserID(pGVar15,*(int *)(iVar6 + 0x10),(void *)0x0);
+      if (pRVar16 == (RemotePlayer *)0x0) {
         *(undefined4 *)(iVar6 + 0x10) = 0;
       }
     }
   }
   if (*(char *)(iVar6 + 0x18) != '\0') {
-    uVar12 = 0;
+    uVar18 = 0;
     do {
-      iVar9 = *(int *)(iVar6 + 0x1c);
-      if (iVar9 == 0) goto LAB_001bc174;
-      if (*(uint *)(iVar9 + 0xc) <= uVar12) {
+      iVar10 = *(int *)(iVar6 + 0x1c);
+      if (iVar10 == 0) goto LAB_001bc174;
+      if (*(uint *)(iVar10 + 0xc) <= uVar18) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      if (*(int *)(iVar9 + uVar12 * 4 + 0x10) == iVar8) {
-        iVar9 = Player::get_VSStatistics(iVar7,0);
-        if (iVar9 == 0) goto LAB_001bc174;
-        iVar10 = PlayerVSStatistics::get_PlayerHit(iVar9,0);
-        PlayerVSStatistics::set_PlayerHit(iVar9,iVar10 + 1,0);
+      if (*(int *)(iVar10 + uVar18 * 4 + 0x10) == iVar9) {
+        pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+        if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+        iVar10 = PlayerVSStatistics::get_PlayerHit(pPVar12,(void *)0x0);
+        PlayerVSStatistics::set_PlayerHit(pPVar12,iVar10 + 1,(void *)0x0);
       }
-      uVar12 = uVar12 + 1;
-    } while ((int)uVar12 < (int)(uint)*(byte *)(iVar6 + 0x18));
+      uVar18 = uVar18 + 1;
+    } while ((int)uVar18 < (int)(uint)*(byte *)(iVar6 + 0x18));
   }
-  iVar9 = Player::get_VSStatistics(iVar7,0);
-  if (iVar9 == 0) {
+  pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  if (pPVar12 == (PlayerVSStatistics *)0x0) {
 LAB_001bc174:
     func_0x00e899f0();
     return;
   }
-  PlayerVSStatistics::UpdateCashReward(iVar9,0);
-  if (*(int *)(iVar6 + 0x14) == iVar8) {
-    iVar8 = Player::GetSeatID(iVar7,0);
-    iStack_48 = iVar8 + 1;
-    uVar11 = System.Int32::ToString(&iStack_48,0);
+  PlayerVSStatistics::UpdateCashReward(pPVar12,(void *)0x0);
+  if (*(int *)(iVar6 + 0x14) == iVar9) {
+    bVar3 = Player::GetSeatID((Player *)__this_02,(void *)0x0);
+    uVar18 = (uint)bVar3;
+    iStack_48 = uVar18 + 1;
+    pSVar14 = System.Int32::ToString((int)&iStack_48,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pSVar14 = System.String::Concat
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar14,(void *)0x0);
+    pPVar12 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+    if (pPVar12 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    iVar9 = PlayerVSStatistics::get_Death(pPVar12,(void *)0x0);
+    PlayerVSStatistics::set_Death(pPVar12,iVar9 + 1,(void *)0x0);
+  }
+  else {
     if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar11 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar11,0);
-    iVar7 = Player::get_VSStatistics(iVar7,0);
-    if (iVar7 == 0) goto LAB_001bc174;
-    iVar9 = PlayerVSStatistics::get_Death(iVar7,0);
-    PlayerVSStatistics::set_Death(iVar7,iVar9 + 1,0);
-  }
-  else {
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    iVar7 = GameApp::GetInstance(0,0);
-    if ((iVar7 == 0) || (iVar7 = GameApp::GetGameWorld(iVar7,0), iVar7 == 0)) goto LAB_001bc174;
-    iVar7 = GameWorld::GetRemotePlayerByUserID(iVar7,*(undefined4 *)(iVar6 + 0x14),0);
-    if (iVar7 == 0) {
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar8 == (GameApp *)0x0) ||
+       (pGVar15 = GameApp::GetGameWorld(pGVar8,(void *)0x0), pGVar15 == (GameWorld *)0x0))
+    goto LAB_001bc174;
+    pRVar16 = GameWorld::GetRemotePlayerByUserID(pGVar15,*(int *)(iVar6 + 0x14),(void *)0x0);
+    if (pRVar16 == (RemotePlayer *)0x0) {
       return;
     }
-    iVar8 = Player::GetSeatID(iVar7,0);
-    iStack_4c = iVar8 + 1;
-    uVar11 = System.Int32::ToString(&iStack_4c,0);
-    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    bVar3 = Player::GetSeatID((Player *)pRVar16,(void *)0x0);
+    uVar18 = (uint)bVar3;
+    iStack_4c = uVar18 + 1;
+    pSVar14 = System.Int32::ToString((int)&iStack_4c,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar11 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar11,0);
+    pSVar14 = System.String::Concat
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar14,(void *)0x0);
   }
-  if (!bVar1) {
+  if (!bVar4) {
     return;
   }
-  iVar7 = GameWorld::get_BattleInfo(iVar5,0);
-  if (iVar7 == 0) {
+  pVVar17 = GameWorld::get_BattleInfo(__this_01,(void *)0x0);
+  if (pVVar17 == (VSBattleInformation *)0x0) {
     return;
   }
-  iVar7 = GameWorld::get_BattleInfo(iVar5,0);
-  if (iVar7 == 0) goto LAB_001bc174;
-  VSBattleInformation::AddWhoKillsWho(iVar7,uVar4,uVar11,0);
-  iVar7 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127cfd0,0);
-  iVar9 = UnityEngine.Object::op_Inequality(0,iVar7,0,0);
-  if (iVar9 != 1) {
+  pVVar17 = GameWorld::get_BattleInfo(__this_01,(void *)0x0);
+  if (pVVar17 == (VSBattleInformation *)0x0) goto LAB_001bc174;
+  VSBattleInformation::AddWhoKillsWho(pVVar17,pSVar11,pSVar14,(void *)0x0);
+  x = UnityEngine.GameObject::Find((void *)0x0,*(System_String **)PTR_DAT_0127cfd0,(void *)0x0);
+  bVar4 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar4) {
     return;
   }
-  if (iVar7 == 0) goto LAB_001bc174;
-  iVar7 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                    (iVar7,*(undefined4 *)PTR_DAT_0127cb30);
-  iVar9 = UnityEngine.Object::op_Inequality(0,iVar7,0,0);
-  if (iVar9 != 1) {
+  if (x == (UnityEngine_GameObject *)0x0) goto LAB_001bc174;
+  __this_04 = (InGameUIScript *)
+              UnityEngine.GameObject::GetComponent<SpriteRenderer>(x,*(void **)PTR_DAT_0127cb30);
+  bVar4 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this_04,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (!bVar4) {
     return;
   }
-  if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
+  if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar9 = GameApp::GetInstance(0,0);
-  if ((iVar9 == 0) || (iVar9 = GameApp::GetGameMode(iVar9,0), iVar9 == 0)) goto LAB_001bc174;
-  iVar9 = GameMode::get_ModePlay(iVar9,0);
+  pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar8 == (GameApp *)0x0) ||
+     (pGVar13 = GameApp::GetGameMode(pGVar8,(void *)0x0), pGVar13 == (GameMode *)0x0))
+  goto LAB_001bc174;
+  iVar9 = GameMode::get_ModePlay(pGVar13,(void *)0x0);
   if (iVar9 == 8) {
-    iVar9 = GameWorld::get_VIPInPlayerID(iVar5,0);
+    iVar9 = GameWorld::get_VIPInPlayerID(__this_01,(void *)0x0);
     if (iVar9 == *(int *)(iVar6 + 0x14)) {
-      if (iVar7 == 0) goto LAB_001bc174;
-      uVar4 = 4;
+      if (__this_04 == (InGameUIScript *)0x0) goto LAB_001bc174;
+      iVar6 = 4;
       goto LAB_001bc166;
     }
-    iVar5 = GameWorld::get_VIPInPlayerID(iVar5,0);
-    if (iVar7 == 0) goto LAB_001bc174;
-    if (iVar5 == *(int *)(iVar6 + 0xc)) {
-      uVar4 = 5;
+    iVar9 = GameWorld::get_VIPInPlayerID(__this_01,(void *)0x0);
+    if (__this_04 == (InGameUIScript *)0x0) goto LAB_001bc174;
+    if (iVar9 == *(int *)(iVar6 + 0xc)) {
+      iVar6 = 5;
       goto LAB_001bc166;
     }
   }
   else {
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
+    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar5 = GameApp::GetInstance(0,0);
-    if (((iVar5 == 0) || (iVar5 = GameApp::GetGameMode(iVar5,0), iVar5 == 0)) ||
-       (GameMode::get_ModePlay(iVar5,0), iVar7 == 0)) goto LAB_001bc174;
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (((pGVar8 == (GameApp *)0x0) ||
+        (pGVar13 = GameApp::GetGameMode(pGVar8,(void *)0x0), pGVar13 == (GameMode *)0x0)) ||
+       (GameMode::get_ModePlay(pGVar13,(void *)0x0), __this_04 == (InGameUIScript *)0x0))
+    goto LAB_001bc174;
   }
-  uVar4 = 0;
+  iVar6 = 0;
 LAB_001bc166:
-  InGameUIScript::AddWhoKillsWho(iVar7,iStack_60,uVar4,iVar8,0);
+  InGameUIScript::AddWhoKillsWho(__this_04,uStack_60,iVar6,uVar18,(void *)0x0);
   return;
 }
 
@@ -330,42 +370,55 @@ LAB_001bc166:
 // void PlayerKillPlayerResponse__ProcessLogic (PlayerKillPlayerResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b7b0c
 
-void PlayerKillPlayerResponse::ProcessLogic(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerKillPlayerResponse::ProcessLogic(PlayerKillPlayerResponse *__this,void *method)
 
 {
-  bool bVar1;
+  undefined *puVar1;
   undefined *puVar2;
-  undefined *puVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int iVar6;
+  byte bVar3;
+  bool bVar4;
+  undefined4 uVar5;
+  GameApp *pGVar6;
+  GameWorld *__this_00;
+  LocalPlayer *__this_01;
+  Lobby *__this_02;
   int iVar7;
   int iVar8;
-  int iVar9;
-  undefined4 uVar10;
-  uint uVar11;
-  int iStack_44;
+  System_String *pSVar9;
+  PlayerVSStatistics *pPVar10;
+  GameMode *pGVar11;
+  System_String *pSVar12;
+  GameWorld *pGVar13;
+  RemotePlayer *pRVar14;
+  VSBattleInformation *pVVar15;
+  UnityEngine_GameObject *x;
+  InGameUIScript *__this_03;
+  uint uVar16;
+  void *pvVar17;
+  uint uStack_44;
   int iStack_30;
   int iStack_2c;
   int iStack_28;
   int iStack_24;
   
   if (cRam0141e144 == '\0') {
-    uVar4 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
-    uVar4 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar4;
-    uVar4 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
-    uVar4 = func_0x00e8e864(0x80000116);
-    *(undefined4 *)PTR_DAT_0127cb30 = uVar4;
-    uVar4 = func_0x00e8f1d0(0x474);
-    *(undefined4 *)PTR_DAT_0127ec98 = uVar4;
-    uVar4 = func_0x00e8f1d0(0x144);
+    uVar5 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar5;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
+    uVar5 = func_0x00e8e864(0x80000116);
+    *(undefined4 *)PTR_DAT_0127cb30 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x474);
+    *(undefined4 *)PTR_DAT_0127ec98 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x144);
     cRam0141e144 = '\x01';
-    *(undefined4 *)PTR_DAT_0127cfd0 = uVar4;
+    *(undefined4 *)PTR_DAT_0127cfd0 = uVar5;
   }
-  puVar3 = PTR_DAT_0127cb14;
+  puVar2 = PTR_DAT_0127cb14;
   iStack_24 = 0;
   iStack_28 = 0;
   iStack_2c = 0;
@@ -374,220 +427,243 @@ void PlayerKillPlayerResponse::ProcessLogic(int param_1)
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar5 = GameApp::GetInstance(0,0);
-  if (iVar5 == 0) goto LAB_001bc174;
-  iVar5 = GameApp::GetGameWorld(iVar5,0);
-  if (iVar5 == 0) {
+  pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar6 == (GameApp *)0x0) goto LAB_001bc174;
+  __this_00 = GameApp::GetGameWorld(pGVar6,(void *)0x0);
+  if (__this_00 == (GameWorld *)0x0) {
     return;
   }
-  iVar6 = GameWorld::GetPlayer(iVar5,0);
-  if (iVar6 == 0) {
+  __this_01 = GameWorld::GetPlayer(__this_00,(void *)0x0);
+  if (__this_01 == (LocalPlayer *)0x0) {
     return;
   }
   if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar7 = Lobby::GetInstance(0,0);
-  if (iVar7 == 0) goto LAB_001bc174;
-  iVar7 = Lobby::GetChannelID(iVar7,0);
-  puVar2 = PTR_DAT_0127c380;
+  __this_02 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_02 == (Lobby *)0x0) goto LAB_001bc174;
+  iVar7 = Lobby::GetChannelID(__this_02,(void *)0x0);
+  puVar1 = PTR_DAT_0127c380;
   iVar8 = *(int *)PTR_DAT_0127c380;
   if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar8 = *(int *)puVar2;
+    iVar8 = *(int *)puVar1;
   }
-  if (*(int *)(param_1 + 0xc) == iVar7) {
-    iStack_44 = Player::GetSeatID(iVar6,0);
-    iStack_24 = iStack_44 + 1;
-    uVar4 = System.Int32::ToString(&iStack_24,0);
+  if (__this->killerID == iVar7) {
+    bVar3 = Player::GetSeatID((Player *)__this_01,(void *)0x0);
+    uStack_44 = (uint)bVar3;
+    iStack_24 = uStack_44 + 1;
+    pSVar9 = System.Int32::ToString((int)&iStack_24,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pSVar9 = System.String::Concat
+                       ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar9,(void *)0x0);
+    pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+    if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    iVar8 = PlayerVSStatistics::get_Kills(pPVar10,(void *)0x0);
+    PlayerVSStatistics::set_Kills(pPVar10,iVar8 + 1,(void *)0x0);
+    pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+    if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    PlayerVSStatistics::MakeCombo(pPVar10,(void *)0x0);
+    pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+    if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    PlayerVSStatistics::AddKillScore(pPVar10,(void *)0x0);
+    Player::RecoveryWhenMakeKills((Player *)__this_01,(void *)0x0);
     if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar4 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar4,0);
-    iVar8 = Player::get_VSStatistics(iVar6,0);
-    if (iVar8 == 0) goto LAB_001bc174;
-    iVar9 = PlayerVSStatistics::get_Kills(iVar8,0);
-    PlayerVSStatistics::set_Kills(iVar8,iVar9 + 1,0);
-    iVar8 = Player::get_VSStatistics(iVar6,0);
-    if (iVar8 == 0) goto LAB_001bc174;
-    PlayerVSStatistics::MakeCombo(iVar8,0);
-    iVar8 = Player::get_VSStatistics(iVar6,0);
-    if (iVar8 == 0) goto LAB_001bc174;
-    PlayerVSStatistics::AddKillScore(iVar8,0);
-    Player::RecoveryWhenMakeKills(iVar6,0);
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    iVar8 = GameApp::GetInstance(0,0);
-    if ((iVar8 == 0) || (iVar8 = GameApp::GetGameMode(iVar8,0), iVar8 == 0)) goto LAB_001bc174;
-    iVar8 = GameMode::get_ModePlay(iVar8,0);
+    pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar6 == (GameApp *)0x0) ||
+       (pGVar11 = GameApp::GetGameMode(pGVar6,(void *)0x0), pGVar11 == (GameMode *)0x0))
+    goto LAB_001bc174;
+    iVar8 = GameMode::get_ModePlay(pGVar11,(void *)0x0);
     if ((iVar8 == 8) &&
-       (iVar8 = GameWorld::get_VIPInPlayerID(iVar5,0), iVar8 == *(int *)(param_1 + 0x14))) {
-      iVar8 = Player::get_VSStatistics(iVar6,0);
-      if (iVar8 == 0) goto LAB_001bc174;
-      iVar9 = PlayerVSStatistics::get_VIPAssist(iVar8,0);
-      PlayerVSStatistics::set_VIPAssist(iVar8,iVar9 + 1,0);
-      iVar8 = Player::get_VSStatistics(iVar6,0);
-      if (iVar8 == 0) goto LAB_001bc174;
-      PlayerVSStatistics::AddKillVIPScore(iVar8,0);
+       (iVar8 = GameWorld::get_VIPInPlayerID(__this_00,(void *)0x0), iVar8 == __this->killedID)) {
+      pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+      if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      iVar8 = PlayerVSStatistics::get_VIPAssist(pPVar10,(void *)0x0);
+      PlayerVSStatistics::set_VIPAssist(pPVar10,iVar8 + 1,(void *)0x0);
+      pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+      if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      PlayerVSStatistics::AddKillVIPScore(pPVar10,(void *)0x0);
     }
 LAB_001bbe1c:
-    bVar1 = true;
+    bVar4 = true;
   }
   else {
-    uVar4 = **(undefined4 **)(iVar8 + 0x50);
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
+    pSVar9 = (System_String *)**(undefined4 **)(iVar8 + 0x50);
+    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar8 = GameApp::GetInstance(0,0);
-    if ((iVar8 == 0) || (iVar8 = GameApp::GetGameWorld(iVar8,0), iVar8 == 0)) goto LAB_001bc174;
-    iVar8 = GameWorld::GetRemotePlayerByUserID(iVar8,*(undefined4 *)(param_1 + 0xc),0);
-    if (iVar8 != 0) {
-      iStack_44 = Player::GetSeatID(iVar8,0);
-      iStack_28 = iStack_44 + 1;
-      uVar4 = System.Int32::ToString(&iStack_28,0);
+    pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar6 == (GameApp *)0x0) ||
+       (pGVar13 = GameApp::GetGameWorld(pGVar6,(void *)0x0), pGVar13 == (GameWorld *)0x0))
+    goto LAB_001bc174;
+    pRVar14 = GameWorld::GetRemotePlayerByUserID(pGVar13,__this->killerID,(void *)0x0);
+    if (pRVar14 != (RemotePlayer *)0x0) {
+      bVar3 = Player::GetSeatID((Player *)pRVar14,(void *)0x0);
+      uStack_44 = (uint)bVar3;
+      iStack_28 = uStack_44 + 1;
+      pSVar9 = System.Int32::ToString((int)&iStack_28,(void *)0x0);
+      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pSVar9 = System.String::Concat
+                         ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar9,(void *)0x0);
+      goto LAB_001bbe1c;
+    }
+    uStack_44 = 0;
+    bVar4 = false;
+  }
+  if (__this->assistID != 0) {
+    if (__this->assistID == iVar7) {
+      pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+      if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      iVar8 = PlayerVSStatistics::get_Assist(pPVar10,(void *)0x0);
+      PlayerVSStatistics::set_Assist(pPVar10,iVar8 + 1,(void *)0x0);
+      pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+      if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+      iVar8 = PlayerVSStatistics::get_PlayerHit(pPVar10,(void *)0x0);
+      PlayerVSStatistics::set_PlayerHit(pPVar10,iVar8 + 1,(void *)0x0);
+    }
+    else {
       if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar4 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar4,0);
-      goto LAB_001bbe1c;
-    }
-    iStack_44 = 0;
-    bVar1 = false;
-  }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    if (*(int *)(param_1 + 0x10) == iVar7) {
-      iVar8 = Player::get_VSStatistics(iVar6,0);
-      if (iVar8 == 0) goto LAB_001bc174;
-      iVar9 = PlayerVSStatistics::get_Assist(iVar8,0);
-      PlayerVSStatistics::set_Assist(iVar8,iVar9 + 1,0);
-      iVar8 = Player::get_VSStatistics(iVar6,0);
-      if (iVar8 == 0) goto LAB_001bc174;
-      iVar9 = PlayerVSStatistics::get_PlayerHit(iVar8,0);
-      PlayerVSStatistics::set_PlayerHit(iVar8,iVar9 + 1,0);
-    }
-    else {
-      if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      iVar8 = GameApp::GetInstance(0,0);
-      if ((iVar8 == 0) || (iVar8 = GameApp::GetGameWorld(iVar8,0), iVar8 == 0)) goto LAB_001bc174;
-      iVar8 = GameWorld::GetRemotePlayerByUserID(iVar8,*(undefined4 *)(param_1 + 0x10),0);
-      if (iVar8 == 0) {
-        *(undefined4 *)(param_1 + 0x10) = 0;
+      pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar6 == (GameApp *)0x0) ||
+         (pGVar13 = GameApp::GetGameWorld(pGVar6,(void *)0x0), pGVar13 == (GameWorld *)0x0))
+      goto LAB_001bc174;
+      pRVar14 = GameWorld::GetRemotePlayerByUserID(pGVar13,__this->assistID,(void *)0x0);
+      if (pRVar14 == (RemotePlayer *)0x0) {
+        __this->assistID = 0;
       }
     }
   }
-  if (*(char *)(param_1 + 0x18) != '\0') {
-    uVar11 = 0;
+  if (__this->assisterCount != 0) {
+    uVar16 = 0;
     do {
-      iVar8 = *(int *)(param_1 + 0x1c);
-      if (iVar8 == 0) goto LAB_001bc174;
-      if (*(uint *)(iVar8 + 0xc) <= uVar11) {
+      pvVar17 = __this->assisterList;
+      if (pvVar17 == (void *)0x0) goto LAB_001bc174;
+      if (*(uint *)((int)pvVar17 + 0xc) <= uVar16) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      if (*(int *)(iVar8 + uVar11 * 4 + 0x10) == iVar7) {
-        iVar8 = Player::get_VSStatistics(iVar6,0);
-        if (iVar8 == 0) goto LAB_001bc174;
-        iVar9 = PlayerVSStatistics::get_PlayerHit(iVar8,0);
-        PlayerVSStatistics::set_PlayerHit(iVar8,iVar9 + 1,0);
+      if (*(int *)((int)pvVar17 + uVar16 * 4 + 0x10) == iVar7) {
+        pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+        if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+        iVar8 = PlayerVSStatistics::get_PlayerHit(pPVar10,(void *)0x0);
+        PlayerVSStatistics::set_PlayerHit(pPVar10,iVar8 + 1,(void *)0x0);
       }
-      uVar11 = uVar11 + 1;
-    } while ((int)uVar11 < (int)(uint)*(byte *)(param_1 + 0x18));
+      uVar16 = uVar16 + 1;
+    } while ((int)uVar16 < (int)(uint)__this->assisterCount);
   }
-  iVar8 = Player::get_VSStatistics(iVar6,0);
-  if (iVar8 == 0) {
+  pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+  if (pPVar10 == (PlayerVSStatistics *)0x0) {
 LAB_001bc174:
     func_0x00e899f0();
     return;
   }
-  PlayerVSStatistics::UpdateCashReward(iVar8,0);
-  if (*(int *)(param_1 + 0x14) == iVar7) {
-    iVar7 = Player::GetSeatID(iVar6,0);
-    iStack_2c = iVar7 + 1;
-    uVar10 = System.Int32::ToString(&iStack_2c,0);
+  PlayerVSStatistics::UpdateCashReward(pPVar10,(void *)0x0);
+  if (__this->killedID == iVar7) {
+    bVar3 = Player::GetSeatID((Player *)__this_01,(void *)0x0);
+    uVar16 = (uint)bVar3;
+    iStack_2c = uVar16 + 1;
+    pSVar12 = System.Int32::ToString((int)&iStack_2c,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pSVar12 = System.String::Concat
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar12,(void *)0x0);
+    pPVar10 = Player::get_VSStatistics((Player *)__this_01,(void *)0x0);
+    if (pPVar10 == (PlayerVSStatistics *)0x0) goto LAB_001bc174;
+    iVar7 = PlayerVSStatistics::get_Death(pPVar10,(void *)0x0);
+    PlayerVSStatistics::set_Death(pPVar10,iVar7 + 1,(void *)0x0);
+  }
+  else {
     if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar10 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar10,0);
-    iVar6 = Player::get_VSStatistics(iVar6,0);
-    if (iVar6 == 0) goto LAB_001bc174;
-    iVar8 = PlayerVSStatistics::get_Death(iVar6,0);
-    PlayerVSStatistics::set_Death(iVar6,iVar8 + 1,0);
-  }
-  else {
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    iVar6 = GameApp::GetInstance(0,0);
-    if ((iVar6 == 0) || (iVar6 = GameApp::GetGameWorld(iVar6,0), iVar6 == 0)) goto LAB_001bc174;
-    iVar6 = GameWorld::GetRemotePlayerByUserID(iVar6,*(undefined4 *)(param_1 + 0x14),0);
-    if (iVar6 == 0) {
+    pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar6 == (GameApp *)0x0) ||
+       (pGVar13 = GameApp::GetGameWorld(pGVar6,(void *)0x0), pGVar13 == (GameWorld *)0x0))
+    goto LAB_001bc174;
+    pRVar14 = GameWorld::GetRemotePlayerByUserID(pGVar13,__this->killedID,(void *)0x0);
+    if (pRVar14 == (RemotePlayer *)0x0) {
       return;
     }
-    iVar7 = Player::GetSeatID(iVar6,0);
-    iStack_30 = iVar7 + 1;
-    uVar10 = System.Int32::ToString(&iStack_30,0);
-    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    bVar3 = Player::GetSeatID((Player *)pRVar14,(void *)0x0);
+    uVar16 = (uint)bVar3;
+    iStack_30 = uVar16 + 1;
+    pSVar12 = System.Int32::ToString((int)&iStack_30,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar10 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ec98,uVar10,0);
+    pSVar12 = System.String::Concat
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ec98,pSVar12,(void *)0x0);
   }
-  if (!bVar1) {
+  if (!bVar4) {
     return;
   }
-  iVar6 = GameWorld::get_BattleInfo(iVar5,0);
-  if (iVar6 == 0) {
+  pVVar15 = GameWorld::get_BattleInfo(__this_00,(void *)0x0);
+  if (pVVar15 == (VSBattleInformation *)0x0) {
     return;
   }
-  iVar6 = GameWorld::get_BattleInfo(iVar5,0);
-  if (iVar6 == 0) goto LAB_001bc174;
-  VSBattleInformation::AddWhoKillsWho(iVar6,uVar4,uVar10,0);
-  iVar6 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127cfd0,0);
-  iVar8 = UnityEngine.Object::op_Inequality(0,iVar6,0,0);
-  if (iVar8 != 1) {
+  pVVar15 = GameWorld::get_BattleInfo(__this_00,(void *)0x0);
+  if (pVVar15 == (VSBattleInformation *)0x0) goto LAB_001bc174;
+  VSBattleInformation::AddWhoKillsWho(pVVar15,pSVar9,pSVar12,(void *)0x0);
+  x = UnityEngine.GameObject::Find((void *)0x0,*(System_String **)PTR_DAT_0127cfd0,(void *)0x0);
+  bVar4 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar4) {
     return;
   }
-  if (iVar6 == 0) goto LAB_001bc174;
-  iVar6 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                    (iVar6,*(undefined4 *)PTR_DAT_0127cb30);
-  iVar8 = UnityEngine.Object::op_Inequality(0,iVar6,0,0);
-  if (iVar8 != 1) {
+  if (x == (UnityEngine_GameObject *)0x0) goto LAB_001bc174;
+  __this_03 = (InGameUIScript *)
+              UnityEngine.GameObject::GetComponent<SpriteRenderer>(x,*(void **)PTR_DAT_0127cb30);
+  bVar4 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this_03,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (!bVar4) {
     return;
   }
-  if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
+  if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar8 = GameApp::GetInstance(0,0);
-  if ((iVar8 == 0) || (iVar8 = GameApp::GetGameMode(iVar8,0), iVar8 == 0)) goto LAB_001bc174;
-  iVar8 = GameMode::get_ModePlay(iVar8,0);
-  if (iVar8 == 8) {
-    iVar8 = GameWorld::get_VIPInPlayerID(iVar5,0);
-    if (iVar8 == *(int *)(param_1 + 0x14)) {
-      if (iVar6 == 0) goto LAB_001bc174;
-      uVar4 = 4;
+  pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar6 == (GameApp *)0x0) ||
+     (pGVar11 = GameApp::GetGameMode(pGVar6,(void *)0x0), pGVar11 == (GameMode *)0x0))
+  goto LAB_001bc174;
+  iVar7 = GameMode::get_ModePlay(pGVar11,(void *)0x0);
+  if (iVar7 == 8) {
+    iVar7 = GameWorld::get_VIPInPlayerID(__this_00,(void *)0x0);
+    if (iVar7 == __this->killedID) {
+      if (__this_03 == (InGameUIScript *)0x0) goto LAB_001bc174;
+      iVar7 = 4;
       goto LAB_001bc166;
     }
-    iVar5 = GameWorld::get_VIPInPlayerID(iVar5,0);
-    if (iVar6 == 0) goto LAB_001bc174;
-    if (iVar5 == *(int *)(param_1 + 0xc)) {
-      uVar4 = 5;
+    iVar7 = GameWorld::get_VIPInPlayerID(__this_00,(void *)0x0);
+    if (__this_03 == (InGameUIScript *)0x0) goto LAB_001bc174;
+    if (iVar7 == __this->killerID) {
+      iVar7 = 5;
       goto LAB_001bc166;
     }
   }
   else {
-    if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
+    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar5 = GameApp::GetInstance(0,0);
-    if (((iVar5 == 0) || (iVar5 = GameApp::GetGameMode(iVar5,0), iVar5 == 0)) ||
-       (GameMode::get_ModePlay(iVar5,0), iVar6 == 0)) goto LAB_001bc174;
+    pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (((pGVar6 == (GameApp *)0x0) ||
+        (pGVar11 = GameApp::GetGameMode(pGVar6,(void *)0x0), pGVar11 == (GameMode *)0x0)) ||
+       (GameMode::get_ModePlay(pGVar11,(void *)0x0), __this_03 == (InGameUIScript *)0x0))
+    goto LAB_001bc174;
   }
-  uVar4 = 0;
+  iVar7 = 0;
 LAB_001bc166:
-  InGameUIScript::AddWhoKillsWho(iVar6,iStack_44,uVar4,iVar7,0);
+  InGameUIScript::AddWhoKillsWho(__this_03,uStack_44,iVar7,uVar16,(void *)0x0);
   return;
 }
 

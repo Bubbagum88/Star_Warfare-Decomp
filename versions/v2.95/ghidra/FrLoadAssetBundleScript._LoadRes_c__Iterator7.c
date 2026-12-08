@@ -1,10 +1,12 @@
 // FrLoadAssetBundleScript.<LoadRes>c__Iterator7 - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FrLoadAssetBundleScript__LoadRes_c__Iterator7___ctor (FrLoadAssetBundleScript__LoadRes_c__Iterator7_o* __this, const MethodInfo* method);
 // RVA 0x14ba00
 
-void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::_ctor(void *__this,void *method)
 
 {
   return;
@@ -15,12 +17,13 @@ void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::_ctor(void)
 // Il2CppObject* FrLoadAssetBundleScript__LoadRes_c__Iterator7__System_Collections_Generic_IEnumerator_object__get_Current (FrLoadAssetBundleScript__LoadRes_c__Iterator7_o* __this, const MethodInfo* method);
 // RVA 0x14ba08
 
-undefined4
-FrLoadAssetBundleScript.<LoadRes>c__Iterator7::
-System_Collections_Generic_IEnumerator<object>_get_Current(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * FrLoadAssetBundleScript.<LoadRes>c__Iterator7::
+       System_Collections_Generic_IEnumerator<object>_get_Current(void *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x98);
+  return *(void **)((int)__this + 0x98);
 }
 
 
@@ -28,12 +31,13 @@ System_Collections_Generic_IEnumerator<object>_get_Current(int param_1)
 // Il2CppObject* FrLoadAssetBundleScript__LoadRes_c__Iterator7__System_Collections_IEnumerator_get_Current (FrLoadAssetBundleScript__LoadRes_c__Iterator7_o* __this, const MethodInfo* method);
 // RVA 0x14ba10
 
-undefined4
-FrLoadAssetBundleScript.<LoadRes>c__Iterator7::System_Collections_IEnumerator_get_Current
-          (int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * FrLoadAssetBundleScript.<LoadRes>c__Iterator7::System_Collections_IEnumerator_get_Current
+                 (void *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x98);
+  return *(void **)((int)__this + 0x98);
 }
 
 
@@ -42,87 +46,104 @@ FrLoadAssetBundleScript.<LoadRes>c__Iterator7::System_Collections_IEnumerator_ge
 // RVA 0x14ba18
 
 /* WARNING: Removing unreachable block (ram,0x00150f0c) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Removing unreachable block (ram,0x0015077e) */
+/* WARNING: Removing unreachable block (ram,0x00150846) */
+/* WARNING: Removing unreachable block (ram,0x0015084e) */
+/* WARNING: Removing unreachable block (ram,0x00150770) */
+/* WARNING: Removing unreachable block (ram,0x00150778) */
+/* WARNING: Removing unreachable block (ram,0x00150834) */
+/* WARNING: Removing unreachable block (ram,0x001508fa) */
+/* WARNING: Removing unreachable block (ram,0x0015083a) */
+/* WARNING: Removing unreachable block (ram,0x001506a6) */
+/* WARNING: Removing unreachable block (ram,0x00150696) */
+/* WARNING: Removing unreachable block (ram,0x00150786) */
+/* WARNING: Removing unreachable block (ram,0x0015069e) */
+/* WARNING: Removing unreachable block (ram,0x001507ea) */
+/* WARNING: Removing unreachable block (ram,0x001507f4) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 FrLoadAssetBundleScript.<LoadRes>c__Iterator7::MoveNext(int param_1)
+bool FrLoadAssetBundleScript.<LoadRes>c__Iterator7::MoveNext(void *__this,void *method)
 
 {
   undefined *puVar1;
-  char cVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  int *piVar6;
-  int extraout_r1;
-  int extraout_r1_00;
-  int extraout_r1_01;
-  int extraout_r1_02;
-  int extraout_r1_03;
-  int extraout_r1_04;
-  int extraout_r1_05;
-  int *extraout_r1_06;
-  undefined4 *extraout_r1_07;
-  int *extraout_r1_08;
-  int extraout_r1_09;
-  int extraout_r3;
-  int extraout_r3_00;
-  int extraout_r3_01;
-  int extraout_r3_02;
-  int extraout_r3_03;
-  int extraout_r3_04;
-  int extraout_r3_05;
+  undefined *puVar2;
+  undefined *puVar3;
+  char cVar4;
+  bool bVar5;
+  undefined1 uVar6;
   undefined4 uVar7;
-  uint uVar8;
-  undefined8 uVar9;
-  longlong lVar10;
-  int iStack_2c0;
-  int iStack_2bc;
-  undefined8 uStack_2b8;
-  undefined8 uStack_2b0;
-  undefined4 uStack_2a8;
-  undefined8 uStack_2a4;
-  undefined8 uStack_29c;
-  undefined4 uStack_294;
-  undefined8 uStack_290;
-  undefined8 uStack_288;
-  undefined4 uStack_280;
-  undefined8 uStack_27c;
-  undefined8 uStack_274;
-  undefined4 uStack_26c;
-  undefined4 *puStack_268;
-  undefined4 uStack_264;
-  undefined4 *puStack_260;
-  undefined4 uStack_25c;
-  undefined4 *puStack_258;
-  undefined4 uStack_254;
-  undefined4 *puStack_250;
-  int iStack_24c;
-  int iStack_248;
-  undefined1 auStack_244 [4];
-  undefined4 uStack_240;
-  undefined *puStack_22c;
-  int iStack_228;
-  undefined1 **ppuStack_224;
-  int iStack_220;
-  undefined1 *puStack_21c;
-  undefined1 *puStack_1b8;
-  undefined4 uStack_1b4;
-  int aiStack_1b0 [4];
+  int iVar8;
+  UnityEngine_AssetBundle *pUVar9;
+  FrAssetBundleManager *pFVar10;
+  UnityEngine_GUILayoutEntry *pUVar11;
+  System_String *pSVar12;
+  UnityEngine_WWW *pUVar13;
+  void *pvVar14;
+  void *pvVar15;
+  undefined4 *puVar16;
+  Mono_Xml_DTDNode *pMVar17;
+  Mono_Xml_DTDObjectModel *pMVar18;
+  int *piVar19;
+  int iVar20;
+  System_NotSupportedException *__this_00;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  int extraout_r1_01;
+  System_String *str3;
+  undefined4 extraout_r1_02;
+  undefined4 extraout_r1_03;
+  void *extraout_r1_04;
+  undefined4 extraout_r1_05;
+  int *extraout_r1_06;
+  System_String *extraout_r1_07;
+  undefined4 *extraout_r1_08;
+  int extraout_r1_09;
+  undefined4 extraout_r3;
+  undefined4 extraout_r3_00;
+  undefined4 extraout_r3_01;
+  undefined4 extraout_r3_02;
+  undefined4 uVar21;
+  undefined8 uVar22;
+  ulonglong uVar23;
+  longlong lVar24;
+  int iStackY_2c0;
+  int iStackY_2bc;
+  undefined8 uStackY_2b8;
+  undefined8 uStackY_2b0;
+  undefined4 uStackY_2a8;
+  undefined8 uStackY_2a4;
+  undefined8 uStackY_29c;
+  undefined4 uStackY_294;
+  undefined8 uStackY_290;
+  undefined8 uStackY_288;
+  undefined4 uStackY_280;
+  undefined8 uStackY_27c;
+  undefined8 uStackY_274;
+  undefined4 uStackY_26c;
+  undefined4 *puStackY_268;
+  undefined4 uStackY_264;
+  undefined4 *puStackY_260;
+  undefined4 uStackY_25c;
+  undefined4 *puStackY_258;
+  undefined4 uStackY_254;
+  undefined4 *puStackY_250;
+  int iStackY_24c;
+  int iStackY_248;
+  undefined1 auStackY_244 [4];
+  undefined4 uStackY_240;
+  undefined *puStackY_22c;
+  undefined *puStackY_228;
+  undefined1 **ppuStackY_224;
+  undefined *puStackY_220;
+  undefined1 *puStackY_21c;
+  undefined1 *puStackY_1b8;
+  undefined4 uStackY_1b4;
   uint uStack_1a0;
   int *piStack_19c;
-  undefined4 *puStack_198;
   int *piStack_194;
-  undefined4 *puStack_190;
-  int *piStack_18c;
-  int *piStack_188;
-  undefined8 uStack_184;
-  undefined8 uStack_17c;
-  undefined4 uStack_174;
-  undefined8 uStack_170;
-  undefined8 uStack_168;
-  undefined4 uStack_160;
-  int iStack_15c;
-  int iStack_158;
+  undefined4 uStack_188;
+  undefined4 uStack_15c;
+  undefined4 uStack_158;
   undefined8 uStack_154;
   undefined8 uStack_14c;
   undefined4 uStack_144;
@@ -151,1000 +172,923 @@ undefined4 FrLoadAssetBundleScript.<LoadRes>c__Iterator7::MoveNext(int param_1)
   undefined4 *puStack_c0;
   undefined4 uStack_bc;
   undefined4 *puStack_b8;
-  int iStack_b4;
-  int iStack_b0;
-  int iStack_ac;
-  int iStack_a8;
-  int iStack_a4;
-  int iStack_a0;
-  int iStack_9c;
-  int iStack_98;
+  void *pvStack_b4;
+  undefined4 uStack_b0;
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined4 uStack_a4;
+  undefined4 uStack_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
-  int *piStack_6c;
+  undefined *puStack_70;
+  int iStack_6c;
   undefined1 auStack_68 [8];
   
-  piStack_6c = aiStack_1b0;
-  uVar7 = 0x141d6f4;
-  uVar8 = (uint)bRam0141d6f4;
-  iStack_78 = _DAT_0015085c + 0x14fa54;
+  iStack_6c = (int)register0x00000054 + -0x1b0;
+  uVar21 = 0x141d6f4;
+  uStack_1a0 = (uint)bRam0141d6f4;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (_DAT_00150860 | 1) + 0x14fa68;
-  iStack_b4 = param_1;
+  puStack_78 = &UNK_0125a004;
+  puStack_70 = &UNK_001502af;
+  pvStack_b4 = __this;
   puStack_74 = auStack_68 + 0x60;
   __Unwind_SjLj_Register(auStack_94);
-  if (uVar8 == 0) {
-    uVar8 = 0xffffffff;
+  if (uStack_1a0 == 0) {
+    uStack_1a0 = 0xffffffff;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x238);
-    *(undefined4 *)PTR_DAT_0127de94 = uVar3;
+    uVar7 = func_0x00e8e7f8(0x238);
+    *(undefined4 *)PTR_DAT_0127de94 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+    uVar7 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x78);
-    *(undefined4 *)PTR_DAT_0127c8a0 = uVar3;
+    uVar7 = func_0x00e8e7f8(0x78);
+    *(undefined4 *)PTR_DAT_0127c8a0 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x242);
-    *(undefined4 *)PTR_DAT_0127de84 = uVar3;
+    uVar7 = func_0x00e8e7f8(0x242);
+    *(undefined4 *)PTR_DAT_0127de84 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(7);
-    *(undefined4 *)PTR_DAT_0127c314 = uVar3;
+    uVar7 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x243);
-    *(undefined4 *)PTR_DAT_0127de80 = uVar3;
+    uVar7 = func_0x00e8e7f8(0x243);
+    *(undefined4 *)PTR_DAT_0127de80 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x34);
-    *(undefined4 *)PTR_DAT_0127c37c = uVar3;
+    uVar7 = func_0x00e8e7f8(0x34);
+    *(undefined4 *)PTR_DAT_0127c37c = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x244);
-    *(undefined4 *)PTR_DAT_0127de88 = uVar3;
+    uVar7 = func_0x00e8e7f8(0x244);
+    *(undefined4 *)PTR_DAT_0127de88 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x24a);
-    *(undefined4 *)PTR_DAT_0127de7c = uVar3;
+    uVar7 = func_0x00e8e7f8(0x24a);
+    *(undefined4 *)PTR_DAT_0127de7c = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000016b);
-    *(undefined4 *)PTR_DAT_0127de18 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000016b);
+    *(undefined4 *)PTR_DAT_0127de18 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000016c);
-    *(undefined4 *)PTR_DAT_0127de70 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000016c);
+    *(undefined4 *)PTR_DAT_0127de70 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000016d);
-    *(undefined4 *)PTR_DAT_0127dee4 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000016d);
+    *(undefined4 *)PTR_DAT_0127dee4 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x80000157);
-    *(undefined4 *)PTR_DAT_0127de0c = uVar3;
+    uVar7 = func_0x00e8e864(0x80000157);
+    *(undefined4 *)PTR_DAT_0127de0c = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x80000158);
-    *(undefined4 *)PTR_DAT_0127de5c = uVar3;
+    uVar7 = func_0x00e8e864(0x80000158);
+    *(undefined4 *)PTR_DAT_0127de5c = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x80000159);
-    *(undefined4 *)PTR_DAT_0127ded8 = uVar3;
+    uVar7 = func_0x00e8e864(0x80000159);
+    *(undefined4 *)PTR_DAT_0127ded8 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000015a);
-    *(undefined4 *)PTR_DAT_0127dee8 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000015a);
+    *(undefined4 *)PTR_DAT_0127dee8 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000015b);
-    *(undefined4 *)PTR_DAT_0127de60 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000015b);
+    *(undefined4 *)PTR_DAT_0127de60 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000015c);
-    *(undefined4 *)PTR_DAT_0127de44 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000015c);
+    *(undefined4 *)PTR_DAT_0127de44 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000015d);
-    *(undefined4 *)PTR_DAT_0127de48 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000015d);
+    *(undefined4 *)PTR_DAT_0127de48 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000015e);
-    *(undefined4 *)PTR_DAT_0127de10 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000015e);
+    *(undefined4 *)PTR_DAT_0127de10 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000015f);
-    *(undefined4 *)PTR_DAT_0127de64 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000015f);
+    *(undefined4 *)PTR_DAT_0127de64 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x80000160);
-    *(undefined4 *)PTR_DAT_0127dedc = uVar3;
+    uVar7 = func_0x00e8e864(0x80000160);
+    *(undefined4 *)PTR_DAT_0127dedc = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x80000161);
-    *(undefined4 *)PTR_DAT_0127de4c = uVar3;
+    uVar7 = func_0x00e8e864(0x80000161);
+    *(undefined4 *)PTR_DAT_0127de4c = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e864(0x8000016e);
-    *(undefined4 *)PTR_DAT_0127de58 = uVar3;
+    uVar7 = func_0x00e8e864(0x8000016e);
+    *(undefined4 *)PTR_DAT_0127de58 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x289);
-    *(undefined4 *)PTR_DAT_0127dff8 = uVar3;
+    uVar7 = func_0x00e8f1d0(0x289);
+    *(undefined4 *)PTR_DAT_0127dff8 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x28a);
-    *(undefined4 *)PTR_DAT_0127dffc = uVar3;
+    uVar7 = func_0x00e8f1d0(0x28a);
+    *(undefined4 *)PTR_DAT_0127dffc = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x28b);
-    *(undefined4 *)PTR_DAT_0127e000 = uVar3;
+    uVar7 = func_0x00e8f1d0(0x28b);
+    *(undefined4 *)PTR_DAT_0127e000 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x28c);
-    *(undefined4 *)PTR_DAT_0127e004 = uVar3;
+    uVar7 = func_0x00e8f1d0(0x28c);
+    *(undefined4 *)PTR_DAT_0127e004 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x28d);
-    *(undefined4 *)PTR_DAT_0127e008 = uVar3;
+    uVar7 = func_0x00e8f1d0(0x28d);
+    *(undefined4 *)PTR_DAT_0127e008 = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x28e);
-    *(undefined4 *)PTR_DAT_0127e00c = uVar3;
+    uVar7 = func_0x00e8f1d0(0x28e);
+    *(undefined4 *)PTR_DAT_0127e00c = uVar7;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8f1d0(0x28f);
+    uVar7 = func_0x00e8f1d0(0x28f);
     bRam0141d6f4 = 1;
-    *(undefined4 *)PTR_DAT_0127e010 = uVar3;
+    *(undefined4 *)PTR_DAT_0127e010 = uVar7;
   }
-  iVar4 = *(int *)(iStack_b4 + 0x94);
-  *(undefined4 *)(iStack_b4 + 0x94) = 0xffffffff;
-  if (iVar4 != 0) {
-    if (iVar4 - 1U < 2) {
-      if (iVar4 == 1) {
-        piStack_194 = (int *)(iStack_b4 + 0x60);
-        uVar9 = CONCAT44(*piStack_194,*(int *)(iStack_b4 + 0x68));
-        if (*(int *)(iStack_b4 + 0x68) == 0) {
-          iStack_9c = 0;
-          uStack_90 = 0x19;
-          uVar9 = func_0x00e899f0();
-        }
-        piStack_188 = (int *)((ulonglong)uVar9 >> 0x20);
-        iStack_9c = 0;
-        uStack_90 = 0x1a;
-        uVar7 = UnityEngine.WWW::get_assetBundle((int)uVar9,0);
-        uVar9 = CONCAT44(piStack_188,uVar7);
-        if (piStack_188 == (int *)0x0) {
-          iStack_9c = 0;
-          uStack_90 = 0x1b;
-          uVar9 = func_0x00e899f0();
-        }
-        *(int *)((int)((ulonglong)uVar9 >> 0x20) + 0x10) = (int)uVar9;
-        iVar4 = *piStack_194;
-        if (iVar4 == 0) {
-          iStack_9c = 0;
-          uStack_90 = 0x1c;
-          iVar4 = func_0x00e899f0();
-        }
-        *(undefined1 *)(iVar4 + 0x14) = 1;
-        if (*(int *)(iStack_b4 + 0x68) == 0) {
-          uStack_1a0 = 0;
-        }
-        else {
-          iStack_9c = 0;
-          uStack_1a0 = 0;
-          uStack_90 = 0x1d;
-          UnityEngine.WWW::Dispose(*(int *)(iStack_b4 + 0x68),0);
-        }
-        piStack_188 = (int *)0x0;
-        goto LAB_001500fe;
+  iVar8 = *(int *)((int)pvStack_b4 + 0x94);
+  *(undefined4 *)((int)pvStack_b4 + 0x94) = 0xffffffff;
+  if (iVar8 != 0) {
+    if (1 < iVar8 - 1U) {
+LAB_00150814:
+      bVar5 = false;
+LAB_00150816:
+      __Unwind_SjLj_Unregister(auStack_94);
+      return bVar5;
+    }
+    if (iVar8 == 1) {
+      piStack_194 = (int *)((int)pvStack_b4 + 0x60);
+      uVar22 = CONCAT44(*piStack_194,*(int *)((int)pvStack_b4 + 0x68));
+      if (*(int *)((int)pvStack_b4 + 0x68) == 0) {
+        uStack_9c = 0;
+        uStack_90 = 0x19;
+        uVar22 = func_0x00e899f0();
       }
-      if (iVar4 == 2) {
-        piStack_19c = (int *)(iStack_b4 + 0x88);
-        iVar4 = *piStack_19c;
-        if (iVar4 == 0) {
-          iStack_98 = 0;
-          uStack_90 = 0x5c;
-          iVar4 = func_0x00e899f0();
-        }
-        uVar9 = CONCAT44(*(undefined4 *)(iVar4 + 8),*(int *)(iStack_b4 + 0x90));
-        if (*(int *)(iStack_b4 + 0x90) == 0) {
-          iStack_98 = 0;
-          uStack_90 = 0x5d;
-          uVar9 = func_0x00e899f0();
-        }
-        piStack_188 = (int *)((ulonglong)uVar9 >> 0x20);
-        iStack_98 = 0;
-        uStack_90 = 0x5e;
-        uVar7 = UnityEngine.WWW::get_assetBundle((int)uVar9,0);
-        uVar9 = CONCAT44(piStack_188,uVar7);
-        if (piStack_188 == (int *)0x0) {
-          iStack_98 = 0;
-          uStack_90 = 0x5f;
-          uVar9 = func_0x00e899f0();
-        }
-        *(int *)((int)((ulonglong)uVar9 >> 0x20) + 0x10) = (int)uVar9;
-        iVar4 = *piStack_19c;
-        if (iVar4 == 0) {
-          iStack_98 = 0;
-          uStack_90 = 0x60;
-          iVar4 = func_0x00e899f0();
-        }
-        iVar4 = *(int *)(iVar4 + 8);
-        if (iVar4 == 0) {
-          iStack_98 = 0;
-          uStack_90 = 0x61;
-          iVar4 = func_0x00e899f0();
-        }
-        *(undefined1 *)(iVar4 + 0x14) = 1;
-        if (*(int *)(iStack_b4 + 0x90) == 0) {
-          uStack_1a0 = 0;
-        }
-        else {
-          iStack_98 = 0;
-          uStack_1a0 = 0;
-          uStack_90 = 0x62;
-          UnityEngine.WWW::Dispose(*(int *)(iStack_b4 + 0x90),0);
-        }
-        piStack_188 = (int *)0x0;
-        goto LAB_001505de;
+      iVar8 = (int)((ulonglong)uVar22 >> 0x20);
+      uStack_9c = 0;
+      uStack_90 = 0x1a;
+      pUVar9 = UnityEngine.WWW::get_assetBundle((UnityEngine_WWW *)uVar22,(void *)0x0);
+      uVar22 = CONCAT44(iVar8,pUVar9);
+      if (iVar8 == 0) {
+        uStack_9c = 0;
+        uStack_90 = 0x1b;
+        uVar22 = func_0x00e899f0();
       }
+      *(int *)((int)((ulonglong)uVar22 >> 0x20) + 0x10) = (int)uVar22;
+      iVar8 = *piStack_194;
+      if (iVar8 == 0) {
+        uStack_9c = 0;
+        uStack_90 = 0x1c;
+        iVar8 = func_0x00e899f0();
+      }
+      *(undefined1 *)(iVar8 + 0x14) = 1;
+      if (*(UnityEngine_WWW **)((int)pvStack_b4 + 0x68) != (UnityEngine_WWW *)0x0) {
+        uStack_9c = 0;
+        uStack_90 = 0x1d;
+        UnityEngine.WWW::Dispose(*(UnityEngine_WWW **)((int)pvStack_b4 + 0x68),(void *)0x0);
+      }
+      uVar21 = 0;
+      goto LAB_001500fe;
+    }
+    if (iVar8 == 2) {
+      piStack_19c = (int *)((int)pvStack_b4 + 0x88);
+      iVar8 = *piStack_19c;
+      if (iVar8 == 0) {
+        uStack_98 = 0;
+        uStack_90 = 0x5c;
+        iVar8 = func_0x00e899f0();
+      }
+      uVar22 = CONCAT44(*(undefined4 *)(iVar8 + 8),*(int *)((int)pvStack_b4 + 0x90));
+      if (*(int *)((int)pvStack_b4 + 0x90) == 0) {
+        uStack_98 = 0;
+        uStack_90 = 0x5d;
+        uVar22 = func_0x00e899f0();
+      }
+      iVar8 = (int)((ulonglong)uVar22 >> 0x20);
+      uStack_98 = 0;
+      uStack_90 = 0x5e;
+      pUVar9 = UnityEngine.WWW::get_assetBundle((UnityEngine_WWW *)uVar22,(void *)0x0);
+      uVar22 = CONCAT44(iVar8,pUVar9);
+      if (iVar8 == 0) {
+        uStack_98 = 0;
+        uStack_90 = 0x5f;
+        uVar22 = func_0x00e899f0();
+      }
+      *(int *)((int)((ulonglong)uVar22 >> 0x20) + 0x10) = (int)uVar22;
+      iVar8 = *piStack_19c;
+      if (iVar8 == 0) {
+        uStack_98 = 0;
+        uStack_90 = 0x60;
+        iVar8 = func_0x00e899f0();
+      }
+      iVar8 = *(int *)(iVar8 + 8);
+      if (iVar8 == 0) {
+        uStack_98 = 0;
+        uStack_90 = 0x61;
+        iVar8 = func_0x00e899f0();
+      }
+      *(undefined1 *)(iVar8 + 0x14) = 1;
+      if (*(UnityEngine_WWW **)((int)pvStack_b4 + 0x90) != (UnityEngine_WWW *)0x0) {
+        uStack_98 = 0;
+        uStack_90 = 0x62;
+        UnityEngine.WWW::Dispose(*(UnityEngine_WWW **)((int)pvStack_b4 + 0x90),(void *)0x0);
+      }
+      uVar21 = 0;
+      goto LAB_001505de;
+    }
 LAB_0014ff42:
-      piVar6 = (int *)0x0;
-      uStack_1a0 = 0;
-LAB_0014ff48:
+    uVar21 = 0;
+    do {
       do {
-        piStack_188 = (int *)(iStack_b4 + 0xc);
-        puStack_190 = (undefined4 *)(iStack_b4 + 0x20);
-        puStack_198 = (undefined4 *)PTR_DAT_0127de58;
-        piStack_18c = (int *)PTR_DAT_0127de70;
-        piStack_194 = (int *)PTR_DAT_0127dee4;
-        iStack_a8 = (int)piVar6;
+        pvVar14 = pvStack_b4;
+        puVar3 = PTR_DAT_0127dee4;
+        puVar2 = PTR_DAT_0127de58;
+        pvVar15 = (void *)((int)pvStack_b4 + 0xc);
+        puVar16 = (undefined4 *)((int)pvStack_b4 + 0x20);
+        uStack_a8 = uVar21;
         do {
           uStack_90 = 0x6c;
-          iVar4 = System.Collections.Generic.Dictionary.Enumerator<string,_string>::MoveNext
-                            (piStack_188,*puStack_198);
-          if (iVar4 != 1) {
-            iVar4 = 0x44d;
-            goto LAB_0015078a;
+          bVar5 = System.Collections.Generic.Dictionary.Enumerator<string,_string>::MoveNext
+                            (pvVar15,*(void **)puVar2);
+          if (!bVar5) {
+            uStack_1a0 = 0;
+            uVar21 = 0xffffffff;
+            uStack_90 = 0xffffffff;
+            iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de7c);
+            if (iVar8 == 0) goto LAB_00150bf0;
+            uStack_90 = 0xffffffff;
+            func_0x00e97d9c(&uStack_bc,0,*(undefined4 *)PTR_DAT_0127c314);
+            uStack_90 = 0xffffffff;
+            (*(code *)*puStack_b8)(uStack_bc);
+            if (*(int *)((int)pvStack_b4 + 0x9c) == 0) goto LAB_00150be6;
+            *(undefined1 *)(*(int *)((int)pvStack_b4 + 0x9c) + 0x10) = 1;
+            *(undefined4 *)((int)pvStack_b4 + 0x94) = 0xffffffff;
+            goto LAB_00150814;
           }
           uStack_90 = 0x6d;
           System.Collections.Generic.Dictionary.Enumerator<string,_string>::get_Current
-                    (&uStack_f0,piStack_188,*piStack_18c);
-          *puStack_190 = uStack_f0;
-          puStack_190[1] = uStack_ec;
+                    (&uStack_f0,pvVar15);
+          *puVar16 = uStack_f0;
+          *(undefined4 *)((int)pvVar14 + 0x24) = uStack_ec;
           uStack_90 = 1;
-          iVar4 = System.Collections.Generic.KeyValuePair<string,_DTDNode>::get_Value
-                            (puStack_190,*piStack_194);
-          *(int *)(iStack_b4 + 0x28) = iVar4;
-          if (iVar4 == 0) {
-            iStack_a4 = iStack_a8;
+          pMVar17 = System.Collections.Generic.KeyValuePair<string,_DTDNode>::get_Value
+                              (puVar16,*(void **)puVar3);
+          *(Mono_Xml_DTDNode **)((int)pvStack_b4 + 0x28) = pMVar17;
+          if (pMVar17 == (Mono_Xml_DTDNode *)0x0) {
+            uStack_a4 = uStack_a8;
             uStack_90 = 2;
-            iVar4 = func_0x00e899f0();
+            pMVar17 = (Mono_Xml_DTDNode *)func_0x00e899f0();
           }
-        } while (*(char *)(iVar4 + 0x10) == '\0');
-        iStack_a4 = iStack_a8;
+        } while (*(char *)&pMVar17->baseURI == '\0');
+        uStack_a4 = uStack_a8;
         uStack_90 = 3;
-        FrAssetBundleConfig::UnloadRes();
-        *(undefined1 *)(iStack_b4 + 0x2c) = 1;
-        *(undefined1 *)(iStack_b4 + 0x2d) = 1;
-        iVar4 = *(int *)(iStack_b4 + 0x28);
-        if (iVar4 == 0) {
-          iStack_a4 = iStack_a8;
+        FrAssetBundleConfig::UnloadRes((FrAssetBundleConfig *)pMVar17,(void *)0x3);
+        *(undefined1 *)((int)pvStack_b4 + 0x2c) = 1;
+        *(undefined1 *)((int)pvStack_b4 + 0x2d) = 1;
+        iVar8 = *(int *)((int)pvStack_b4 + 0x28);
+        if (iVar8 == 0) {
+          uStack_a4 = uStack_a8;
           uStack_90 = 4;
-          iVar4 = func_0x00e899f0();
+          iVar8 = func_0x00e899f0();
         }
-        iVar4 = *(int *)(iVar4 + 8);
-        *(int *)(iStack_b4 + 0x30) = iVar4;
-        if (iVar4 == 0) {
-          iStack_a4 = iStack_a8;
+        iVar8 = *(int *)(iVar8 + 8);
+        *(int *)((int)pvStack_b4 + 0x30) = iVar8;
+        if (iVar8 == 0) {
+          uStack_a4 = uStack_a8;
           uStack_90 = 5;
-          iVar4 = func_0x00e899f0();
+          iVar8 = func_0x00e899f0();
         }
-        iVar4 = *(int *)(iVar4 + 0xc);
-        if (iVar4 == 0) {
-          iStack_a4 = iStack_a8;
+        pvVar14 = *(void **)(iVar8 + 0xc);
+        if (pvVar14 == (void *)0x0) {
+          uStack_a4 = uStack_a8;
           uStack_90 = 6;
           func_0x00e899f0();
-          iVar4 = extraout_r1;
+          pvVar14 = extraout_r1;
         }
-        iStack_a4 = iStack_a8;
+        uStack_a4 = uStack_a8;
         uStack_90 = 7;
         System.Collections.Generic.Dictionary<PrefabDependencyType,_object>::GetEnumerator
-                  (&uStack_104,iVar4,*(undefined4 *)PTR_DAT_0127de0c);
-        *(undefined4 *)(iStack_b4 + 0x44) = uStack_f4;
-        *(undefined8 *)(iStack_b4 + 0x34) = uStack_104;
-        *(undefined8 *)(iStack_b4 + 0x3c) = uStack_fc;
-        piStack_188 = (int *)iStack_a8;
+                  (&uStack_104,pvVar14);
+        *(undefined4 *)((int)pvStack_b4 + 0x44) = uStack_f4;
+        *(undefined8 *)((int)pvStack_b4 + 0x34) = uStack_104;
+        *(undefined8 *)((int)pvStack_b4 + 0x3c) = uStack_fc;
+        uVar21 = uStack_a8;
         while( true ) {
           uStack_90 = 0x25;
-          piStack_18c = (int *)(iStack_b4 + 0x34);
-          iStack_a0 = (int)piStack_188;
-          iVar4 = System.Collections.Generic.Dictionary.Enumerator<PrefabDependencyType,_object>::
-                  MoveNext(piStack_18c,*(undefined4 *)PTR_DAT_0127de48);
-          if (iVar4 != 1) break;
+          pvVar14 = (void *)((int)pvStack_b4 + 0x34);
+          uStack_a0 = uVar21;
+          bVar5 = System.Collections.Generic.Dictionary.Enumerator<PrefabDependencyType,_object>::
+                  MoveNext(pvVar14,*(void **)PTR_DAT_0127de48);
+          if (!bVar5) break;
           uStack_90 = 0x26;
-          iStack_a0 = (int)piStack_188;
+          uStack_a0 = uVar21;
           System.Collections.Generic.Dictionary.Enumerator<PrefabDependencyType,_object>::
-          get_Current(&uStack_10c,piStack_18c,*(undefined4 *)PTR_DAT_0127de5c);
-          puVar1 = PTR_DAT_0127ded8;
-          *(undefined4 *)(iStack_b4 + 0x48) = uStack_10c;
-          *(undefined4 *)(iStack_b4 + 0x4c) = uStack_108;
-          iStack_a0 = (int)piStack_188;
+          get_Current(&uStack_10c,pvVar14);
+          puVar2 = PTR_DAT_0127ded8;
+          *(undefined4 *)((int)pvStack_b4 + 0x48) = uStack_10c;
+          *(undefined4 *)((int)pvStack_b4 + 0x4c) = uStack_108;
           uStack_90 = 8;
-          iVar4 = System.Collections.Generic.KeyValuePair<PrefabDependencyType,_object>::get_Value
-                            (iStack_b4 + 0x48,*(undefined4 *)puVar1);
-          iStack_a0 = (int)piStack_188;
-          if (iVar4 == 0) {
+          uStack_a0 = uVar21;
+          pvVar14 = System.Collections.Generic.KeyValuePair<PrefabDependencyType,_object>::get_Value
+                              ((int)pvStack_b4 + 0x48,*(void **)puVar2);
+          uStack_a0 = uVar21;
+          if (pvVar14 == (void *)0x0) {
             uStack_90 = 9;
             func_0x00e899f0();
-            iVar4 = extraout_r1_00;
-            iStack_a0 = extraout_r3;
+            pvVar14 = extraout_r1_00;
+            uStack_a0 = extraout_r3;
           }
           uStack_90 = 10;
-          System.Collections.Generic.List<Cookie>::GetEnumerator
-                    (&uStack_11c,iVar4,*(undefined4 *)PTR_DAT_0127dee8);
-          *(undefined8 *)(iStack_b4 + 0x50) = uStack_11c;
-          *(undefined8 *)(iStack_b4 + 0x58) = uStack_114;
-          piStack_194 = (int *)(iStack_b4 + 0x60);
+          System.Collections.Generic.List<Cookie>::GetEnumerator(&uStack_11c,pvVar14);
+          *(undefined8 *)((int)pvStack_b4 + 0x50) = uStack_11c;
+          *(undefined8 *)((int)pvStack_b4 + 0x58) = uStack_114;
+          piStack_194 = (int *)((int)pvStack_b4 + 0x60);
 LAB_001500fe:
-          piStack_18c = (int *)PTR_DAT_0127de44;
-          puStack_190 = (undefined4 *)PTR_DAT_0127de60;
-          piVar6 = (int *)(iStack_b4 + 0x50);
-          iStack_b0 = (int)piStack_188;
+          puVar3 = PTR_DAT_0127de60;
+          puVar2 = PTR_DAT_0127de44;
+          iVar8 = (int)pvStack_b4 + 0x50;
+          uStack_b0 = uVar21;
           while( true ) {
-            piStack_188 = piVar6;
             uStack_90 = 0x1e;
-            iVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                              (piStack_188,*piStack_18c);
-            if (iVar4 != 1) break;
+            bVar5 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                              (iVar8,*(void **)puVar2);
+            if (!bVar5) break;
             uStack_90 = 0x1f;
-            iVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                              (piStack_188,*puStack_190);
-            *piStack_194 = iVar4;
-            if (iVar4 == 0) {
-              iStack_9c = iStack_b0;
+            pUVar11 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                                (iVar8,*(void **)puVar3);
+            *piStack_194 = (int)pUVar11;
+            if (pUVar11 == (UnityEngine_GUILayoutEntry *)0x0) {
+              uStack_9c = uStack_b0;
               uStack_90 = 0xb;
-              iVar4 = func_0x00e899f0();
+              pUVar11 = (UnityEngine_GUILayoutEntry *)func_0x00e899f0();
             }
-            piVar6 = piStack_188;
-            if ((0 < *(int *)(iVar4 + 0xc)) && (*(char *)(iVar4 + 0x14) == '\0')) {
-              *(undefined1 *)(iStack_b4 + 0x2c) = 0;
-              iStack_9c = iStack_b0;
+            if ((0 < (int)pUVar11->maxWidth) && (*(char *)&pUVar11->maxHeight == '\0')) {
+              *(undefined1 *)((int)pvStack_b4 + 0x2c) = 0;
+              uStack_9c = uStack_b0;
               uStack_90 = 0xe;
-              piStack_188 = (int *)UnityEngine.Application::get_dataPath(0,0);
-              iVar4 = *piStack_194;
-              if (iVar4 == 0) {
-                iStack_9c = iStack_b0;
+              pSVar12 = UnityEngine.Application::get_dataPath((void *)0x0,(void *)0x0);
+              iVar8 = *piStack_194;
+              if (iVar8 == 0) {
+                uStack_9c = uStack_b0;
                 uStack_90 = 0xf;
                 func_0x00e899f0();
-                iVar4 = extraout_r1_01;
+                iVar8 = extraout_r1_01;
               }
-              piStack_18c = *(int **)(iVar4 + 8);
+              str3 = *(System_String **)(iVar8 + 8);
               if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
                  (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-                iStack_9c = iStack_b0;
+                uStack_9c = uStack_b0;
                 uStack_90 = 0x10;
                 func_0x00e97f1c();
               }
-              iStack_9c = iStack_b0;
+              uStack_9c = uStack_b0;
               uStack_90 = 0x11;
-              aiStack_1b0[0] = (int)piStack_18c;
-              aiStack_1b0[1] = 0;
-              uVar7 = System.String::Concat
-                                (0,*(undefined4 *)PTR_DAT_0127dff8,piStack_188,
-                                 *(undefined4 *)PTR_DAT_0127dffc);
-              puVar1 = PTR_DAT_0127e000;
-              *(undefined4 *)(iStack_b4 + 100) = uVar7;
-              iStack_9c = iStack_b0;
+              pSVar12 = System.String::Concat
+                                  ((void *)0x0,*(System_String **)PTR_DAT_0127dff8,pSVar12,
+                                   *(System_String **)PTR_DAT_0127dffc,str3,(void *)0x0);
+              puVar2 = PTR_DAT_0127e000;
+              *(System_String **)((int)pvStack_b4 + 100) = pSVar12;
+              uStack_9c = uStack_b0;
               uStack_90 = 0x12;
-              uVar7 = System.String::Concat(0,*(undefined4 *)puVar1,uVar7,0);
-              iStack_9c = iStack_b0;
+              pSVar12 = System.String::Concat
+                                  ((void *)0x0,*(System_String **)puVar2,pSVar12,(void *)0x0);
+              uStack_9c = uStack_b0;
               uStack_90 = 0x13;
-              UnityEngine.Debug::Log(0,uVar7,0);
-              piStack_18c = *(int **)(iStack_b4 + 100);
-              iStack_9c = iStack_b0;
+              UnityEngine.Debug::Log((void *)0x0,pSVar12,(void *)0x0);
+              pSVar12 = *(System_String **)((int)pvStack_b4 + 100);
+              uStack_9c = uStack_b0;
               uStack_90 = 0x14;
-              piStack_188 = (int *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c8a0);
-              iStack_9c = iStack_b0;
+              pUVar13 = (UnityEngine_WWW *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c8a0);
+              uStack_9c = uStack_b0;
               uStack_90 = 0x15;
-              UnityEngine.WWW::_ctor(piStack_188,piStack_18c,0);
-              *(int **)(iStack_b4 + 0x68) = piStack_188;
-              uVar9 = CONCAT44(*(int *)(iStack_b4 + 0x30),piStack_188);
-              if (*(int *)(iStack_b4 + 0x30) == 0) {
-                iStack_9c = iStack_b0;
+              UnityEngine.WWW::_ctor(pUVar13,pSVar12,(void *)0x0);
+              *(UnityEngine_WWW **)((int)pvStack_b4 + 0x68) = pUVar13;
+              uVar22 = CONCAT44(*(int *)((int)pvStack_b4 + 0x30),pUVar13);
+              if (*(int *)((int)pvStack_b4 + 0x30) == 0) {
+                uStack_9c = uStack_b0;
                 uStack_90 = 0x16;
-                uVar9 = func_0x00e899f0();
+                uVar22 = func_0x00e899f0();
               }
-              if ((int)uVar9 == 0) {
-                iStack_9c = iStack_b0;
+              if ((int)uVar22 == 0) {
+                uStack_9c = uStack_b0;
                 uStack_90 = 0x17;
-                uVar9 = func_0x00e899f0();
+                uVar22 = func_0x00e899f0();
               }
-              iStack_9c = iStack_b0;
+              uStack_9c = uStack_b0;
               uStack_90 = 0x18;
               UnityEngine.WWW::set_threadPriority
-                        ((int)uVar9,*(undefined4 *)((int)((ulonglong)uVar9 >> 0x20) + 8),0);
-              uVar7 = 1;
-              *(undefined4 *)(iStack_b4 + 0x98) = *(undefined4 *)(iStack_b4 + 0x68);
-              *(undefined4 *)(iStack_b4 + 0x94) = 1;
+                        ((UnityEngine_WWW *)uVar22,*(int *)((int)((ulonglong)uVar22 >> 0x20) + 8),
+                         (void *)0x0);
+              bVar5 = true;
+              *(undefined4 *)((int)pvStack_b4 + 0x98) = *(undefined4 *)((int)pvStack_b4 + 0x68);
+              *(undefined4 *)((int)pvStack_b4 + 0x94) = 1;
               goto LAB_00150816;
             }
           }
-          piStack_188 = (int *)0x243;
-          uStack_12c = *(undefined8 *)(iStack_b4 + 0x50);
-          uStack_124 = *(undefined8 *)(iStack_b4 + 0x58);
-          iStack_a0 = 0x243;
+          uStack_188 = 0x243;
+          uStack_12c = *(undefined8 *)((int)pvStack_b4 + 0x50);
+          uStack_124 = *(undefined8 *)((int)pvStack_b4 + 0x58);
+          uStack_a0 = 0x243;
           uStack_90 = 0x20;
-          iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de84);
-          iStack_a0 = (int)piStack_188;
-          if (iVar4 == 0) {
+          iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de84);
+          if (iVar8 == 0) {
+            uStack_a0 = 0x243;
             uStack_90 = 0x21;
             func_0x00e899f0();
-            iStack_a0 = extraout_r1_02;
+            uStack_188 = extraout_r1_02;
           }
           uStack_90 = 0x22;
+          uStack_a0 = uStack_188;
           func_0x00e97d9c(&uStack_d4,0,*(undefined4 *)PTR_DAT_0127c314);
-          iStack_a0 = (int)piStack_188;
+          uStack_a0 = 0x243;
           uStack_90 = 0x23;
           (*(code *)*puStack_d0)(uStack_d4);
-          if (piStack_188 == (int *)0x243) {
-            piStack_188 = (int *)0;
-          }
-          else {
-            if (piStack_188 == (int *)0x462) {
-              piStack_188 = (int *)0x462;
-              goto LAB_00150506;
-            }
-            if (uStack_1a0 == 0) {
-              uStack_1a0 = 0;
-            }
-            else {
-              iStack_a0 = (int)piStack_188;
-              uStack_90 = 0x24;
-              func_0x0014db34();
-              piStack_188 = (int *)extraout_r3_04;
-            }
-          }
+          uVar21 = 0;
         }
-        piStack_188 = (int *)0x26d;
-LAB_00150506:
-        uStack_140 = *(undefined8 *)(iStack_b4 + 0x34);
-        uStack_138 = *(undefined8 *)(iStack_b4 + 0x3c);
-        uStack_130 = *(undefined4 *)(iStack_b4 + 0x44);
+        uVar21 = 0x26d;
+        uStack_140 = *(undefined8 *)((int)pvStack_b4 + 0x34);
+        uStack_138 = *(undefined8 *)((int)pvStack_b4 + 0x3c);
+        uStack_130 = *(undefined4 *)((int)pvStack_b4 + 0x44);
         uStack_90 = 0x27;
-        iStack_a4 = (int)piStack_188;
-        iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de80);
-        iStack_a4 = (int)piStack_188;
-        if (iVar4 == 0) {
+        uStack_a4 = uVar21;
+        iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de80);
+        uStack_a4 = uVar21;
+        if (iVar8 == 0) {
           uStack_90 = 0x28;
           func_0x00e899f0();
-          iStack_a4 = extraout_r1_03;
+          uStack_a4 = extraout_r1_03;
         }
         uStack_90 = 0x29;
         func_0x00e97d9c(&uStack_cc,0,*(undefined4 *)PTR_DAT_0127c314);
-        iStack_a4 = (int)piStack_188;
         uStack_90 = 0x2a;
+        uStack_a4 = uVar21;
         (*(code *)*puStack_c8)(uStack_cc);
-        if (piStack_188 == (int *)0x26d) {
-          piVar6 = (int *)0;
-        }
-        else {
-          if (piStack_188 == (int *)0x462) goto LAB_00150786;
-          piVar6 = piStack_188;
-          if (uStack_1a0 != 0) {
-            iStack_a4 = (int)piStack_188;
-            uStack_90 = 0x2b;
-            func_0x0014db34();
-            piVar6 = (int *)extraout_r3_02;
-          }
-        }
-      } while (*(char *)(iStack_b4 + 0x2c) == '\0');
-      iVar4 = *(int *)(iStack_b4 + 0x28);
-      if (iVar4 == 0) {
+        uVar21 = 0;
+      } while (*(char *)((int)pvStack_b4 + 0x2c) == '\0');
+      iVar8 = *(int *)((int)pvStack_b4 + 0x28);
+      if (iVar8 == 0) {
         uStack_90 = 0x2c;
-        iStack_a4 = (int)piVar6;
-        iVar4 = func_0x00e899f0();
-        piVar6 = (int *)extraout_r3_00;
+        uStack_a4 = uVar21;
+        iVar8 = func_0x00e899f0();
+        uVar21 = extraout_r3_00;
       }
-      iVar4 = *(int *)(iVar4 + 0xc);
-      if (iVar4 == 0) {
+      pvVar14 = *(void **)(iVar8 + 0xc);
+      if (pvVar14 == (void *)0x0) {
         uStack_90 = 0x2d;
-        iStack_a4 = (int)piVar6;
+        uStack_a4 = uVar21;
         func_0x00e899f0();
-        iVar4 = extraout_r1_04;
-        piVar6 = (int *)extraout_r3_01;
+        pvVar14 = extraout_r1_04;
+        uVar21 = extraout_r3_01;
       }
       uStack_90 = 0x2e;
-      piStack_188 = piVar6;
-      iStack_a4 = (int)piVar6;
-      System.Collections.Generic.Dictionary<string,_string>::GetEnumerator
-                (&uStack_154,iVar4,*(undefined4 *)PTR_DAT_0127de10);
-      *(undefined4 *)(iStack_b4 + 0x7c) = uStack_144;
-      *(undefined8 *)(iStack_b4 + 0x6c) = uStack_154;
-      *(undefined8 *)(iStack_b4 + 0x74) = uStack_14c;
-      piStack_19c = (int *)(iStack_b4 + 0x88);
+      uStack_a4 = uVar21;
+      System.Collections.Generic.Dictionary<string,_string>::GetEnumerator(&uStack_154,pvVar14);
+      *(undefined4 *)((int)pvStack_b4 + 0x7c) = uStack_144;
+      *(undefined8 *)((int)pvStack_b4 + 0x6c) = uStack_154;
+      *(undefined8 *)((int)pvStack_b4 + 0x74) = uStack_14c;
+      piStack_19c = (int *)((int)pvStack_b4 + 0x88);
 LAB_001505de:
-      piStack_194 = (int *)(iStack_b4 + 0x80);
-      piStack_18c = (int *)PTR_DAT_0127de4c;
-      puStack_190 = (undefined4 *)PTR_DAT_0127de64;
-      puStack_198 = (undefined4 *)PTR_DAT_0127dedc;
-      piVar6 = (int *)(iStack_b4 + 0x6c);
-      iStack_ac = (int)piStack_188;
+      pvVar14 = pvStack_b4;
+      puVar3 = PTR_DAT_0127dedc;
+      puVar2 = PTR_DAT_0127de4c;
+      pvVar15 = (void *)((int)pvStack_b4 + 0x6c);
+      puVar16 = (undefined4 *)((int)pvStack_b4 + 0x80);
+      uStack_ac = uVar21;
       while( true ) {
-        piStack_188 = piVar6;
         uStack_90 = 99;
-        iVar4 = System.Collections.Generic.Dictionary.Enumerator<string,_string>::MoveNext
-                          (piStack_188,*piStack_18c);
-        if (iVar4 != 1) break;
+        bVar5 = System.Collections.Generic.Dictionary.Enumerator<string,_string>::MoveNext
+                          (pvVar15,*(void **)puVar2);
+        if (!bVar5) break;
         uStack_90 = 100;
         System.Collections.Generic.Dictionary.Enumerator<string,_string>::get_Current
-                  (&iStack_15c,piStack_188,*puStack_190);
-        *piStack_194 = iStack_15c;
-        piStack_194[1] = iStack_158;
+                  (&uStack_15c,pvVar15);
+        *puVar16 = uStack_15c;
+        *(undefined4 *)((int)pvVar14 + 0x84) = uStack_158;
         uStack_90 = 0x2f;
-        iVar4 = System.Collections.Generic.KeyValuePair<string,_DTDNode>::get_Value
-                          (piStack_194,*puStack_198);
-        *piStack_19c = iVar4;
-        if (iVar4 == 0) {
-          iStack_98 = iStack_ac;
+        pMVar17 = System.Collections.Generic.KeyValuePair<string,_DTDNode>::get_Value
+                            (puVar16,*(void **)puVar3);
+        *piStack_19c = (int)pMVar17;
+        if (pMVar17 == (Mono_Xml_DTDNode *)0x0) {
+          uStack_98 = uStack_ac;
           uStack_90 = 0x30;
-          iVar4 = func_0x00e899f0();
+          pMVar17 = (Mono_Xml_DTDNode *)func_0x00e899f0();
         }
-        iVar4 = *(int *)(iVar4 + 8);
-        if (iVar4 == 0) {
-          iStack_98 = iStack_ac;
+        pMVar18 = pMVar17->root;
+        if (pMVar18 == (Mono_Xml_DTDObjectModel *)0x0) {
+          uStack_98 = uStack_ac;
           uStack_90 = 0x31;
-          iVar4 = func_0x00e899f0();
+          pMVar18 = (Mono_Xml_DTDObjectModel *)func_0x00e899f0();
         }
-        piVar6 = piStack_188;
-        if (0 < *(int *)(iVar4 + 0xc)) {
+        if (0 < (int)pMVar18->rootAutomata) {
           uStack_90 = 0x33;
-          iVar4 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar4 + 0x10),0,0);
+          bVar5 = UnityEngine.Object::op_Equality
+                            ((void *)0x0,(UnityEngine_Object *)pMVar18->emptyAutomata,
+                             (UnityEngine_Object *)0x0,(void *)0x0);
           puVar1 = PTR_DAT_0127c37c;
-          piVar6 = piStack_188;
-          if (iVar4 == 1) {
-            *(undefined1 *)(iStack_b4 + 0x2d) = 0;
-            piStack_188 = *(int **)puVar1;
-            iStack_98 = iStack_ac;
+          if (bVar5) {
+            *(undefined1 *)((int)pvStack_b4 + 0x2d) = 0;
+            uVar21 = *(undefined4 *)puVar1;
+            uStack_98 = uStack_ac;
             uStack_90 = 0x34;
             func_0x00e87108();
-            iStack_98 = iStack_ac;
+            uStack_98 = uStack_ac;
             uStack_90 = 0x35;
-            piVar6 = (int *)func_0x00e860a0(piStack_188,5);
-            if (piVar6 == (int *)0x0) {
-              iStack_98 = iStack_ac;
+            piVar19 = (int *)func_0x00e860a0(uVar21,5);
+            if (piVar19 == (int *)0x0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x36;
               func_0x00e899f0();
-              piVar6 = extraout_r1_06;
+              piVar19 = extraout_r1_06;
             }
-            piStack_188 = piVar6;
-            if (piVar6[3] == 0) {
-              iStack_98 = iStack_ac;
+            if (piVar19[3] == 0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x37;
               func_0x00e89b48();
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x38;
               func_0x00e89944();
             }
+            puVar2 = PTR_DAT_0127dff8;
             if (*(undefined4 **)PTR_DAT_0127dff8 == (undefined4 *)0x0) {
-              lVar10 = ZEXT48(piStack_188) << 0x20;
+              lVar24 = ZEXT48(piVar19) << 0x20;
             }
             else {
-              piStack_18c = (int *)PTR_DAT_0127dff8;
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x39;
-              iVar4 = func_0x00e87760(*(undefined4 *)(*piStack_188 + 0x18),
+              iVar8 = func_0x00e87760(*(undefined4 *)(*piVar19 + 0x18),
                                       **(undefined4 **)PTR_DAT_0127dff8);
-              if (iVar4 == 1) {
-                lVar10 = CONCAT44(piStack_188,*piStack_18c);
+              if (iVar8 == 1) {
+                lVar24 = CONCAT44(piVar19,*(undefined4 *)puVar2);
               }
               else {
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x3a;
                 func_0x00e89c8c();
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x3b;
-                lVar10 = func_0x0014db34();
+                lVar24 = func_0x0014db34();
               }
             }
-            piStack_188 = (int *)((ulonglong)lVar10 >> 0x20);
-            piStack_188[4] = (int)lVar10;
-            iStack_98 = iStack_ac;
+            piVar19 = (int *)((ulonglong)lVar24 >> 0x20);
+            piVar19[4] = (int)lVar24;
+            uStack_98 = uStack_ac;
             uStack_90 = 0x3c;
-            piStack_18c = (int *)UnityEngine.Application::get_dataPath(0,0);
-            if ((uint)piStack_188[3] < 2) {
-              iStack_98 = iStack_ac;
+            pSVar12 = UnityEngine.Application::get_dataPath((void *)0x0,(void *)0x0);
+            if ((uint)piVar19[3] < 2) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x3d;
               func_0x00e89b48();
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x3e;
               func_0x00e89944();
             }
-            piVar6 = piStack_18c;
-            if (piStack_18c != (undefined4 *)0x0) {
-              iStack_98 = iStack_ac;
+            if (pSVar12 != (System_String *)0x0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x3f;
-              iVar4 = func_0x00e87760(*(undefined4 *)(*piStack_188 + 0x18),*piStack_18c);
-              piVar6 = piStack_18c;
-              if (iVar4 == 0) {
-                iStack_98 = iStack_ac;
+              iVar8 = func_0x00e87760(*(undefined4 *)(*piVar19 + 0x18),pSVar12->klass);
+              if (iVar8 == 0) {
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x40;
                 func_0x00e89c8c();
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x41;
                 func_0x0014db34();
-                piVar6 = extraout_r1_07;
+                pSVar12 = extraout_r1_07;
               }
             }
-            piStack_188[5] = (int)piVar6;
-            if ((uint)piStack_188[3] < 3) {
-              iStack_98 = iStack_ac;
+            piVar19[5] = (int)pSVar12;
+            if ((uint)piVar19[3] < 3) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x42;
               func_0x00e89b48();
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x43;
               func_0x00e89944();
             }
+            puVar2 = PTR_DAT_0127e004;
             if (*(undefined4 **)PTR_DAT_0127e004 == (undefined4 *)0x0) {
-              lVar10 = ZEXT48(piStack_188) << 0x20;
+              lVar24 = ZEXT48(piVar19) << 0x20;
             }
             else {
-              piStack_18c = (int *)PTR_DAT_0127e004;
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x44;
-              iVar4 = func_0x00e87760(*(undefined4 *)(*piStack_188 + 0x18),
+              iVar8 = func_0x00e87760(*(undefined4 *)(*piVar19 + 0x18),
                                       **(undefined4 **)PTR_DAT_0127e004);
-              if (iVar4 == 1) {
-                lVar10 = CONCAT44(piStack_188,*piStack_18c);
+              if (iVar8 == 1) {
+                lVar24 = CONCAT44(piVar19,*(undefined4 *)puVar2);
               }
               else {
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x45;
                 func_0x00e89c8c();
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x46;
-                lVar10 = func_0x0014db34();
+                lVar24 = func_0x0014db34();
               }
             }
-            iVar4 = (int)((ulonglong)lVar10 >> 0x20);
-            *(int *)(iVar4 + 0x18) = (int)lVar10;
-            uVar9 = CONCAT44(iVar4,*piStack_19c);
+            iVar8 = (int)((ulonglong)lVar24 >> 0x20);
+            *(int *)(iVar8 + 0x18) = (int)lVar24;
+            uVar22 = CONCAT44(iVar8,*piStack_19c);
             if (*piStack_19c == 0) {
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x47;
-              uVar9 = func_0x00e899f0();
+              uVar22 = func_0x00e899f0();
             }
-            iVar4 = *(int *)((int)uVar9 + 8);
-            uVar9 = CONCAT44((int)((ulonglong)uVar9 >> 0x20),iVar4);
-            if (iVar4 == 0) {
-              iStack_98 = iStack_ac;
+            iVar8 = *(int *)((int)uVar22 + 8);
+            uVar22 = CONCAT44((int)((ulonglong)uVar22 >> 0x20),iVar8);
+            if (iVar8 == 0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x48;
-              uVar9 = func_0x00e899f0();
+              uVar22 = func_0x00e899f0();
             }
-            piStack_18c = *(int **)((int)uVar9 + 8);
-            if (*(uint *)((int)((ulonglong)uVar9 >> 0x20) + 0xc) < 4) {
-              iStack_98 = iStack_ac;
+            puVar16 = *(undefined4 **)((int)uVar22 + 8);
+            if (*(uint *)((int)((ulonglong)uVar22 >> 0x20) + 0xc) < 4) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x49;
               func_0x00e89b48();
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x4a;
               func_0x00e89944();
             }
-            piVar6 = piStack_18c;
-            if (piStack_18c != (int *)0x0) {
-              iStack_98 = iStack_ac;
+            if (puVar16 != (undefined4 *)0x0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x4b;
-              iVar4 = func_0x00e87760(*(undefined4 *)(*piStack_188 + 0x18),*piStack_18c);
-              piVar6 = piStack_18c;
-              if (iVar4 == 0) {
-                iStack_98 = iStack_ac;
+              iVar8 = func_0x00e87760(*(undefined4 *)(*piVar19 + 0x18),*puVar16);
+              if (iVar8 == 0) {
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x4c;
                 func_0x00e89c8c();
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x4d;
                 func_0x0014db34();
-                piVar6 = extraout_r1_08;
+                puVar16 = extraout_r1_08;
               }
             }
-            piStack_188[7] = (int)piVar6;
-            if ((uint)piStack_188[3] < 5) {
-              iStack_98 = iStack_ac;
+            piVar19[7] = (int)puVar16;
+            if ((uint)piVar19[3] < 5) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x4e;
               func_0x00e89b48();
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x4f;
               func_0x00e89944();
             }
+            puVar2 = PTR_DAT_0127e008;
             if (*(undefined4 **)PTR_DAT_0127e008 == (undefined4 *)0x0) {
-              iVar4 = 0;
+              iVar8 = 0;
             }
             else {
-              piStack_18c = (int *)PTR_DAT_0127e008;
-              iStack_98 = iStack_ac;
+              uStack_98 = uStack_ac;
               uStack_90 = 0x50;
-              iVar4 = func_0x00e87760(*(undefined4 *)(*piStack_188 + 0x18),
+              iVar8 = func_0x00e87760(*(undefined4 *)(*piVar19 + 0x18),
                                       **(undefined4 **)PTR_DAT_0127e008);
-              if (iVar4 == 1) {
-                iVar4 = *piStack_18c;
+              if (iVar8 == 1) {
+                iVar8 = *(int *)puVar2;
               }
               else {
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x51;
                 func_0x00e89c8c();
-                iStack_98 = iStack_ac;
+                uStack_98 = uStack_ac;
                 uStack_90 = 0x52;
-                iVar4 = func_0x0014db34();
+                iVar8 = func_0x0014db34();
               }
             }
-            puVar1 = PTR_DAT_0127c380;
-            piStack_188[8] = iVar4;
-            if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) &&
-               (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
-              iStack_98 = iStack_ac;
+            puVar2 = PTR_DAT_0127c380;
+            piVar19[8] = iVar8;
+            if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) &&
+               (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x53;
               func_0x00e97f1c();
             }
-            iStack_98 = iStack_ac;
+            uStack_98 = uStack_ac;
             uStack_90 = 0x54;
-            uVar7 = System.String::Concat(0,piStack_188,0);
-            puVar1 = PTR_DAT_0127e00c;
-            *(undefined4 *)(iStack_b4 + 0x8c) = uVar7;
-            iStack_98 = iStack_ac;
+            pSVar12 = System.String::Concat((void *)0x0,piVar19,(void *)0x0);
+            puVar2 = PTR_DAT_0127e00c;
+            *(System_String **)((int)pvStack_b4 + 0x8c) = pSVar12;
+            uStack_98 = uStack_ac;
             uStack_90 = 0x55;
-            uVar7 = System.String::Concat(0,*(undefined4 *)puVar1,uVar7,0);
-            iStack_98 = iStack_ac;
+            pSVar12 = System.String::Concat
+                                ((void *)0x0,*(System_String **)puVar2,pSVar12,(void *)0x0);
+            uStack_98 = uStack_ac;
             uStack_90 = 0x56;
-            UnityEngine.Debug::Log(0,uVar7,0);
-            piStack_18c = *(int **)(iStack_b4 + 0x8c);
-            iStack_98 = iStack_ac;
+            UnityEngine.Debug::Log((void *)0x0,pSVar12,(void *)0x0);
+            pSVar12 = *(System_String **)((int)pvStack_b4 + 0x8c);
+            uStack_98 = uStack_ac;
             uStack_90 = 0x57;
-            piStack_188 = (int *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c8a0);
-            iStack_98 = iStack_ac;
+            pUVar13 = (UnityEngine_WWW *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c8a0);
+            uStack_98 = uStack_ac;
             uStack_90 = 0x58;
-            UnityEngine.WWW::_ctor(piStack_188,piStack_18c,0);
-            *(int **)(iStack_b4 + 0x90) = piStack_188;
-            uVar9 = CONCAT44(*(int *)(iStack_b4 + 0x30),piStack_188);
-            if (*(int *)(iStack_b4 + 0x30) == 0) {
-              iStack_98 = iStack_ac;
+            UnityEngine.WWW::_ctor(pUVar13,pSVar12,(void *)0x0);
+            *(UnityEngine_WWW **)((int)pvStack_b4 + 0x90) = pUVar13;
+            uVar22 = CONCAT44(*(int *)((int)pvStack_b4 + 0x30),pUVar13);
+            if (*(int *)((int)pvStack_b4 + 0x30) == 0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x59;
-              uVar9 = func_0x00e899f0();
+              uVar22 = func_0x00e899f0();
             }
-            if ((int)uVar9 == 0) {
-              iStack_98 = iStack_ac;
+            if ((int)uVar22 == 0) {
+              uStack_98 = uStack_ac;
               uStack_90 = 0x5a;
-              uVar9 = func_0x00e899f0();
+              uVar22 = func_0x00e899f0();
             }
-            iStack_98 = iStack_ac;
+            uStack_98 = uStack_ac;
             uStack_90 = 0x5b;
             UnityEngine.WWW::set_threadPriority
-                      ((int)uVar9,*(undefined4 *)((int)((ulonglong)uVar9 >> 0x20) + 8),0);
-            *(undefined4 *)(iStack_b4 + 0x98) = *(undefined4 *)(iStack_b4 + 0x90);
-            *(undefined4 *)(iStack_b4 + 0x94) = 2;
-            goto LAB_00150bc8;
+                      ((UnityEngine_WWW *)uVar22,*(int *)((int)((ulonglong)uVar22 >> 0x20) + 8),
+                       (void *)0x0);
+            *(undefined4 *)((int)pvStack_b4 + 0x98) = *(undefined4 *)((int)pvStack_b4 + 0x90);
+            *(undefined4 *)((int)pvStack_b4 + 0x94) = 2;
+            bVar5 = true;
+            goto LAB_00150816;
           }
         }
       }
-      piStack_188 = (int *)0x402;
-      uStack_170 = *(undefined8 *)(iStack_b4 + 0x6c);
-      uStack_168 = *(undefined8 *)(iStack_b4 + 0x74);
-      uStack_160 = *(undefined4 *)(iStack_b4 + 0x7c);
-      iStack_a4 = 0x402;
+      uStack_188 = 0x402;
+      uStack_a4 = 0x402;
       uStack_90 = 0x65;
-      iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de88);
-      iStack_a4 = (int)piStack_188;
-      if (iVar4 == 0) {
+      iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de88);
+      if (iVar8 == 0) {
+        uStack_a4 = 0x402;
         uStack_90 = 0x66;
         func_0x00e899f0();
-        iStack_a4 = extraout_r1_05;
+        uStack_188 = extraout_r1_05;
       }
       uStack_90 = 0x67;
+      uStack_a4 = uStack_188;
       func_0x00e97d9c(&uStack_c4,0,*(undefined4 *)PTR_DAT_0127c314);
-      iStack_a4 = (int)piStack_188;
+      uStack_a4 = 0x402;
       uStack_90 = 0x68;
       (*(code *)*puStack_c0)(uStack_c4);
-      if (piStack_188 == (int *)0x402) {
-        piVar6 = (int *)0;
-      }
-      else {
-        if (piStack_188 == (int *)0x462) goto LAB_00150786;
-        piVar6 = piStack_188;
-        if (uStack_1a0 != 0) {
-          iStack_a4 = (int)piStack_188;
-          uStack_90 = 0x69;
-          func_0x0014db34();
-          piVar6 = (int *)extraout_r3_05;
-        }
-      }
-      if (*(char *)(iStack_b4 + 0x2d) != '\0') {
-        iVar4 = *(int *)(iStack_b4 + 0x28);
-        if (iVar4 == 0) {
+      uVar21 = 0;
+      if (*(char *)((int)pvStack_b4 + 0x2d) != '\0') {
+        iVar8 = *(int *)((int)pvStack_b4 + 0x28);
+        if (iVar8 == 0) {
           uStack_90 = 0x6a;
-          iStack_a4 = (int)piVar6;
-          iVar4 = func_0x00e899f0();
-          piVar6 = (int *)extraout_r3_03;
+          uStack_a4 = uVar21;
+          iVar8 = func_0x00e899f0();
+          uVar21 = extraout_r3_02;
         }
-        *(undefined1 *)(iVar4 + 0x10) = 0;
+        *(undefined1 *)(iVar8 + 0x10) = 0;
         uStack_90 = 0x6b;
-        piStack_188 = piVar6;
-        iStack_a4 = (int)piVar6;
-        UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e010,0);
-        piVar6 = piStack_188;
+        uStack_a4 = uVar21;
+        UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e010,(void *)0x0);
       }
-      goto LAB_0014ff48;
-    }
-LAB_00150814:
-    uVar7 = 0;
-LAB_00150816:
-    __Unwind_SjLj_Unregister(auStack_94);
-    return uVar7;
+    } while( true );
   }
-  if (*(int *)(iStack_b4 + 0x9c) != 0) {
-    *(undefined1 *)(*(int *)(iStack_b4 + 0x9c) + 0x10) = 0;
-    if (((*(byte *)(*(int *)PTR_DAT_0127de94 + 0xad) & 1) != 0) &&
-       (*(int *)(*(int *)PTR_DAT_0127de94 + 0x60) == 0)) {
-      uStack_90 = 0xffffffff;
-      func_0x00e97f1c();
-    }
-    uVar7 = 0xffffffff;
-    uStack_90 = 0xffffffff;
-    iVar4 = FrAssetBundleManager::GetInstance();
-    *(int *)(iStack_b4 + 8) = iVar4;
-    if (iVar4 == 0) goto LAB_00150bf0;
-    if (*(int *)(iVar4 + 8) != 0) {
-      uStack_90 = 0xffffffff;
-      System.Collections.Generic.Dictionary<string,_string>::GetEnumerator
-                (&uStack_e8,*(int *)(iVar4 + 8),*(undefined4 *)PTR_DAT_0127de18);
-      *(undefined4 *)(iStack_b4 + 0x1c) = uStack_d8;
-      *(undefined8 *)(iStack_b4 + 0xc) = uStack_e8;
-      *(undefined8 *)(iStack_b4 + 0x14) = uStack_e0;
-      goto LAB_0014ff42;
-    }
-  }
+  if (*(int *)((int)pvStack_b4 + 0x9c) == 0) {
 LAB_00150be6:
-  uStack_90 = 0xffffffff;
-  func_0x00e899f0();
+    uStack_90 = 0xffffffff;
+    func_0x00e899f0();
+  }
+  else {
+    *(undefined1 *)(*(int *)((int)pvStack_b4 + 0x9c) + 0x10) = 0;
+    iVar8 = *(int *)PTR_DAT_0127de94;
+    uVar23 = (ulonglong)CONCAT14(*(byte *)(iVar8 + 0xad),iVar8);
+    if (((*(byte *)(iVar8 + 0xad) & 1) != 0) &&
+       (uVar23 = CONCAT44(*(int *)(iVar8 + 0x60),iVar8), *(int *)(iVar8 + 0x60) == 0)) {
+      uStack_90 = 0xffffffff;
+      uVar23 = func_0x00e97f1c();
+    }
+    uVar21 = 0xffffffff;
+    uStack_90 = 0xffffffff;
+    pFVar10 = FrAssetBundleManager::GetInstance((void *)uVar23,(void *)(uVar23 >> 0x20));
+    *(FrAssetBundleManager **)((int)pvStack_b4 + 8) = pFVar10;
+    if (pFVar10 != (FrAssetBundleManager *)0x0) {
+      if (pFVar10->AssetbundleConfigs != (void *)0x0) {
+        uStack_90 = 0xffffffff;
+        System.Collections.Generic.Dictionary<string,_string>::GetEnumerator
+                  (&uStack_e8,pFVar10->AssetbundleConfigs);
+        *(undefined4 *)((int)pvStack_b4 + 0x1c) = uStack_d8;
+        *(undefined8 *)((int)pvStack_b4 + 0xc) = uStack_e8;
+        *(undefined8 *)((int)pvStack_b4 + 0x14) = uStack_e0;
+        goto LAB_0014ff42;
+      }
+      goto LAB_00150be6;
+    }
+  }
 LAB_00150bf0:
-  uStack_90 = uVar7;
+  uStack_90 = uVar21;
   func_0x00e899f0();
   uStack_90 = 0xffffffff;
   __Unwind_SjLj_Resume();
-  goto LAB_00150c00;
-LAB_00150786:
-  iVar4 = 0x462;
-LAB_0015078a:
-  uVar8 = uStack_1a0;
-  uVar7 = 0xffffffff;
-  uStack_184 = *(undefined8 *)(iStack_b4 + 0xc);
-  uStack_17c = *(undefined8 *)(iStack_b4 + 0x14);
-  uStack_174 = *(undefined4 *)(iStack_b4 + 0x1c);
   uStack_90 = 0xffffffff;
-  iVar5 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de7c);
-  if (iVar5 == 0) goto LAB_00150bf0;
-  uStack_90 = 0xffffffff;
-  func_0x00e97d9c(&uStack_bc,0,*(undefined4 *)PTR_DAT_0127c314);
-  uStack_90 = 0xffffffff;
-  (*(code *)*puStack_b8)(uStack_bc);
-  if (iVar4 == 0x44d) {
-LAB_001507fa:
-    if (*(int *)(iStack_b4 + 0x9c) != 0) {
-      *(undefined1 *)(*(int *)(iStack_b4 + 0x9c) + 0x10) = 1;
-      *(undefined4 *)(iStack_b4 + 0x94) = 0xffffffff;
-      goto LAB_00150814;
-    }
-    goto LAB_00150be6;
-  }
-  if (iVar4 == 0x462) {
-LAB_00150bc8:
-    uVar7 = 1;
-    goto LAB_00150816;
-  }
-  if (uVar8 == 0) goto LAB_001507fa;
-LAB_00150c00:
-  uStack_90 = 0xffffffff;
-  iStack_24c = func_0x0014db34(uVar8);
-  cVar2 = cRam0141d6f8;
-  uStack_1b4 = 0x150c0d;
-  ppuStack_224 = &puStack_1b8;
-  puStack_21c = (undefined1 *)&iStack_2c0;
-  iStack_228 = iRam00150f48 + 0x150c46;
-  puStack_22c = PTR____gxx_personality_sj0_0127c070;
-  iStack_220 = (uRam00150f4c | 1) + 0x150c58;
-  puStack_1b8 = auStack_68 + 0x60;
-  __Unwind_SjLj_Register(auStack_244);
-  if (cVar2 == '\0') {
-    uStack_240 = 0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x242);
-    *(undefined4 *)PTR_DAT_0127de84 = uVar7;
-    uStack_240 = 0xffffffff;
-    uVar7 = func_0x00e8e7f8(7);
-    *(undefined4 *)PTR_DAT_0127c314 = uVar7;
-    uStack_240 = 0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x243);
-    *(undefined4 *)PTR_DAT_0127de80 = uVar7;
-    uStack_240 = 0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x244);
-    *(undefined4 *)PTR_DAT_0127de88 = uVar7;
-    uStack_240 = 0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x24a);
-    *(undefined4 *)PTR_DAT_0127de7c = uVar7;
+  iStackY_24c = func_0x0014db34(uStack_1a0);
+  cVar4 = cRam0141d6f8;
+  uStackY_1b4 = 0x150c0d;
+  ppuStackY_224 = &puStackY_1b8;
+  puStackY_21c = (undefined1 *)&iStackY_2c0;
+  puStackY_22c = PTR____gxx_personality_sj0_0127c070;
+  puStackY_228 = &UNK_0125a0ec;
+  puStackY_220 = &UNK_00150e27;
+  puStackY_1b8 = auStack_68 + 0x60;
+  __Unwind_SjLj_Register(auStackY_244);
+  if (cVar4 == '\0') {
+    uStackY_240 = 0xffffffff;
+    uVar21 = func_0x00e8e7f8(0x242);
+    *(undefined4 *)PTR_DAT_0127de84 = uVar21;
+    uStackY_240 = 0xffffffff;
+    uVar21 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar21;
+    uStackY_240 = 0xffffffff;
+    uVar21 = func_0x00e8e7f8(0x243);
+    *(undefined4 *)PTR_DAT_0127de80 = uVar21;
+    uStackY_240 = 0xffffffff;
+    uVar21 = func_0x00e8e7f8(0x244);
+    *(undefined4 *)PTR_DAT_0127de88 = uVar21;
+    uStackY_240 = 0xffffffff;
+    uVar21 = func_0x00e8e7f8(0x24a);
+    *(undefined4 *)PTR_DAT_0127de7c = uVar21;
     cRam0141d6f8 = '\x01';
   }
-  iVar4 = *(int *)(iStack_24c + 0x94);
-  *(undefined4 *)(iStack_24c + 0x94) = 0xffffffff;
-  if ((iVar4 == 0) || (1 < iVar4 - 1U)) goto LAB_00150f10;
-  if (iVar4 == 2) {
+  iVar8 = *(int *)(iStackY_24c + 0x94);
+  *(undefined4 *)(iStackY_24c + 0x94) = 0xffffffff;
+  if ((iVar8 == 0) || (1 < iVar8 - 1U)) goto LAB_00150f10;
+  if (iVar8 == 2) {
 LAB_00150de6:
-    uStack_2a4 = *(undefined8 *)(iStack_24c + 0x6c);
-    uStack_29c = *(undefined8 *)(iStack_24c + 0x74);
-    uStack_294 = *(undefined4 *)(iStack_24c + 0x7c);
-    iStack_248 = 0x81;
-    uStack_240 = 0xb;
-    iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de88);
-    if (iVar4 == 0) {
-      iStack_248 = 0x81;
-      uStack_240 = 0xc;
+    uStackY_2a4 = *(undefined8 *)(iStackY_24c + 0x6c);
+    uStackY_29c = *(undefined8 *)(iStackY_24c + 0x74);
+    uStackY_294 = *(undefined4 *)(iStackY_24c + 0x7c);
+    iStackY_248 = 0x81;
+    uStackY_240 = 0xb;
+    iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de88);
+    if (iVar8 == 0) {
+      iStackY_248 = 0x81;
+      uStackY_240 = 0xc;
       func_0x00e899f0();
     }
-    iStack_248 = 0x81;
-    uStack_240 = 0xd;
-    func_0x00e97d9c(&uStack_25c,0,*(undefined4 *)PTR_DAT_0127c314);
-    iStack_248 = 0x81;
-    uStack_240 = 0xe;
-    (*(code *)*puStack_258)(uStack_25c);
+    iStackY_248 = 0x81;
+    uStackY_240 = 0xd;
+    func_0x00e97d9c(&uStackY_25c,0,*(undefined4 *)PTR_DAT_0127c314);
+    iStackY_248 = 0x81;
+    uStackY_240 = 0xe;
+    (*(code *)*puStackY_258)(uStackY_25c);
 LAB_00150e8c:
-    iVar4 = 0;
+    iVar8 = 0;
   }
   else {
-    if (iVar4 != 1) goto LAB_00150e8c;
-    uStack_27c = *(undefined8 *)(iStack_24c + 0x50);
-    uStack_274 = *(undefined8 *)(iStack_24c + 0x58);
-    uStack_240 = 1;
-    iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de84);
-    if (iVar4 == 0) {
-      uStack_240 = 2;
+    if (iVar8 != 1) goto LAB_00150e8c;
+    uStackY_27c = *(undefined8 *)(iStackY_24c + 0x50);
+    uStackY_274 = *(undefined8 *)(iStackY_24c + 0x58);
+    uStackY_240 = 1;
+    iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de84);
+    if (iVar8 == 0) {
+      uStackY_240 = 2;
       func_0x00e899f0();
     }
-    uStack_240 = 3;
-    func_0x00e97d9c(&uStack_26c,0,*(undefined4 *)PTR_DAT_0127c314);
-    uStack_240 = 4;
-    (*(code *)*puStack_268)(uStack_26c);
-    iStack_2c0 = 0;
-    iStack_2bc = 0x66;
-    uStack_290 = *(undefined8 *)(iStack_24c + 0x34);
-    uStack_288 = *(undefined8 *)(iStack_24c + 0x3c);
-    uStack_280 = *(undefined4 *)(iStack_24c + 0x44);
-    iStack_248 = 0x66;
-    uStack_240 = 6;
-    iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de80);
-    iStack_248 = iStack_2bc;
-    if (iVar4 == 0) {
-      uStack_240 = 7;
+    uStackY_240 = 3;
+    func_0x00e97d9c(&uStackY_26c,0,*(undefined4 *)PTR_DAT_0127c314);
+    uStackY_240 = 4;
+    (*(code *)*puStackY_268)(uStackY_26c);
+    iStackY_2c0 = 0;
+    iStackY_2bc = 0x66;
+    uStackY_290 = *(undefined8 *)(iStackY_24c + 0x34);
+    uStackY_288 = *(undefined8 *)(iStackY_24c + 0x3c);
+    uStackY_280 = *(undefined4 *)(iStackY_24c + 0x44);
+    iStackY_248 = 0x66;
+    uStackY_240 = 6;
+    iVar8 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de80);
+    iStackY_248 = iStackY_2bc;
+    if (iVar8 == 0) {
+      uStackY_240 = 7;
       func_0x00e899f0();
-      iStack_248 = extraout_r1_09;
+      iStackY_248 = extraout_r1_09;
     }
-    uStack_240 = 8;
-    func_0x00e97d9c(&uStack_264,0,*(undefined4 *)PTR_DAT_0127c314);
-    iStack_248 = iStack_2bc;
-    uStack_240 = 9;
-    (*(code *)*puStack_260)(uStack_264);
-    iVar4 = iStack_2c0;
-    if ((iStack_2bc != 0x66) && (iStack_2c0 != 0)) {
-      iStack_248 = iStack_2bc;
-      uStack_240 = 10;
-      func_0x0014db34(iStack_2c0);
+    uStackY_240 = 8;
+    func_0x00e97d9c(&uStackY_264,0,*(undefined4 *)PTR_DAT_0127c314);
+    iStackY_248 = iStackY_2bc;
+    uStackY_240 = 9;
+    (*(code *)*puStackY_260)(uStackY_264);
+    iVar8 = iStackY_2c0;
+    if ((iStackY_2bc != 0x66) && (iStackY_2c0 != 0)) {
+      iStackY_248 = iStackY_2bc;
+      uStackY_240 = 10;
+      func_0x0014db34(iStackY_2c0);
       goto LAB_00150de6;
     }
   }
-  uStack_2b8 = *(undefined8 *)(iStack_24c + 0xc);
-  uStack_2b0 = *(undefined8 *)(iStack_24c + 0x14);
-  uStack_2a8 = *(undefined4 *)(iStack_24c + 0x1c);
-  uStack_240 = 0xffffffff;
-  iVar5 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de7c);
-  if (iVar5 == 0) {
-    uStack_240 = 0xffffffff;
+  uStackY_2b8 = *(undefined8 *)(iStackY_24c + 0xc);
+  uStackY_2b0 = *(undefined8 *)(iStackY_24c + 0x14);
+  uStackY_2a8 = *(undefined4 *)(iStackY_24c + 0x1c);
+  uStackY_240 = 0xffffffff;
+  iVar20 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de7c);
+  if (iVar20 == 0) {
+    uStackY_240 = 0xffffffff;
     func_0x00e899f0();
-    uStack_240 = 0xffffffff;
-    func_0x0014db34(iVar4);
-    uStack_240 = 0xffffffff;
+    uStackY_240 = 0xffffffff;
+    func_0x0014db34(iVar8);
+    uStackY_240 = 0xffffffff;
     __Unwind_SjLj_Resume();
     if (cRam0141d6fc == '\x01') {
-      uVar7 = *(undefined4 *)PTR_DAT_0127c7d8;
+      uVar21 = *(undefined4 *)PTR_DAT_0127c7d8;
     }
     else {
-      uVar7 = func_0x00e8e7f8(0x89);
-      *(undefined4 *)PTR_DAT_0127c7d8 = uVar7;
+      uVar21 = func_0x00e8e7f8(0x89);
+      *(undefined4 *)PTR_DAT_0127c7d8 = uVar21;
       cRam0141d6fc = '\x01';
     }
-    uVar7 = func_0x00e919f4(uVar7);
-    System.NotSupportedException::_ctor(uVar7,0);
-    uVar7 = func_0x0014db34(uVar7);
-    return uVar7;
+    __this_00 = (System_NotSupportedException *)func_0x00e919f4(uVar21);
+    System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+    uVar6 = func_0x0014db34(__this_00);
+    return (bool)uVar6;
   }
-  uStack_240 = 0xffffffff;
-  func_0x00e97d9c(&uStack_254,0,*(undefined4 *)PTR_DAT_0127c314);
-  uStack_240 = 0xffffffff;
-  (*(code *)*puStack_250)(uStack_254);
+  uStackY_240 = 0xffffffff;
+  func_0x00e97d9c(&uStackY_254,0,*(undefined4 *)PTR_DAT_0127c314);
+  uStackY_240 = 0xffffffff;
+  (*(code *)*puStackY_250)(uStackY_254);
 LAB_00150f10:
-  uVar7 = __Unwind_SjLj_Unregister(auStack_244);
-  return uVar7;
+  uVar6 = __Unwind_SjLj_Unregister(auStackY_244);
+  return (bool)uVar6;
 }
 
 
@@ -1153,15 +1097,18 @@ LAB_00150f10:
 // RVA 0x14cc0c
 
 /* WARNING: Removing unreachable block (ram,0x00150f0c) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Dispose(int param_1)
+void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Dispose(void *__this,void *method)
 
 {
   char cVar1;
   undefined4 uVar2;
   int iVar3;
   int iVar4;
+  System_NotSupportedException *__this_00;
   int extraout_r1;
+  undefined4 uStack00000188;
   int iStack_110;
   int iStack_10c;
   undefined8 uStack_108;
@@ -1183,24 +1130,24 @@ void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Dispose(int param_1)
   undefined4 *puStack_a8;
   undefined4 uStack_a4;
   undefined4 *puStack_a0;
-  int iStack_9c;
+  void *pvStack_9c;
   int iStack_98;
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   cVar1 = cRam0141d6f8;
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = (undefined1 *)&iStack_110;
-  iStack_78 = iRam00150f48 + 0x150c46;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam00150f4c | 1) + 0x150c58;
-  iStack_9c = param_1;
+  puStack_78 = &UNK_0125a0ec;
+  puStack_70 = &UNK_00150e27;
+  pvStack_9c = __this;
   __Unwind_SjLj_Register(auStack_94);
   if (cVar1 == '\0') {
     uStack_90 = 0xffffffff;
@@ -1220,14 +1167,14 @@ void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Dispose(int param_1)
     *(undefined4 *)PTR_DAT_0127de7c = uVar2;
     cRam0141d6f8 = '\x01';
   }
-  iVar3 = *(int *)(iStack_9c + 0x94);
-  *(undefined4 *)(iStack_9c + 0x94) = 0xffffffff;
+  iVar3 = *(int *)((int)pvStack_9c + 0x94);
+  *(undefined4 *)((int)pvStack_9c + 0x94) = 0xffffffff;
   if ((iVar3 == 0) || (1 < iVar3 - 1U)) goto LAB_00150f10;
   if (iVar3 == 2) {
 LAB_00150de6:
-    uStack_f4 = *(undefined8 *)(iStack_9c + 0x6c);
-    uStack_ec = *(undefined8 *)(iStack_9c + 0x74);
-    uStack_e4 = *(undefined4 *)(iStack_9c + 0x7c);
+    uStack_f4 = *(undefined8 *)((int)pvStack_9c + 0x6c);
+    uStack_ec = *(undefined8 *)((int)pvStack_9c + 0x74);
+    uStack_e4 = *(undefined4 *)((int)pvStack_9c + 0x7c);
     iStack_98 = 0x81;
     uStack_90 = 0xb;
     iVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de88);
@@ -1247,8 +1194,8 @@ LAB_00150e8c:
   }
   else {
     if (iVar3 != 1) goto LAB_00150e8c;
-    uStack_cc = *(undefined8 *)(iStack_9c + 0x50);
-    uStack_c4 = *(undefined8 *)(iStack_9c + 0x58);
+    uStack_cc = *(undefined8 *)((int)pvStack_9c + 0x50);
+    uStack_c4 = *(undefined8 *)((int)pvStack_9c + 0x58);
     uStack_90 = 1;
     iVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de84);
     if (iVar3 == 0) {
@@ -1261,9 +1208,9 @@ LAB_00150e8c:
     (*(code *)*puStack_b8)(uStack_bc);
     iStack_110 = 0;
     iStack_10c = 0x66;
-    uStack_e0 = *(undefined8 *)(iStack_9c + 0x34);
-    uStack_d8 = *(undefined8 *)(iStack_9c + 0x3c);
-    uStack_d0 = *(undefined4 *)(iStack_9c + 0x44);
+    uStack_e0 = *(undefined8 *)((int)pvStack_9c + 0x34);
+    uStack_d8 = *(undefined8 *)((int)pvStack_9c + 0x3c);
+    uStack_d0 = *(undefined4 *)((int)pvStack_9c + 0x44);
     iStack_98 = 0x66;
     uStack_90 = 6;
     iVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de80);
@@ -1286,9 +1233,9 @@ LAB_00150e8c:
       goto LAB_00150de6;
     }
   }
-  uStack_108 = *(undefined8 *)(iStack_9c + 0xc);
-  uStack_100 = *(undefined8 *)(iStack_9c + 0x14);
-  uStack_f8 = *(undefined4 *)(iStack_9c + 0x1c);
+  uStack_108 = *(undefined8 *)((int)pvStack_9c + 0xc);
+  uStack_100 = *(undefined8 *)((int)pvStack_9c + 0x14);
+  uStack_f8 = *(undefined4 *)((int)pvStack_9c + 0x1c);
   uStack_90 = 0xffffffff;
   iVar4 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127de7c);
   if (iVar4 == 0) {
@@ -1298,6 +1245,7 @@ LAB_00150e8c:
     func_0x0014db34(iVar3);
     uStack_90 = 0xffffffff;
     __Unwind_SjLj_Resume();
+    uStack00000188 = 0xffffffff;
     if (cRam0141d6fc == '\x01') {
       uVar2 = *(undefined4 *)PTR_DAT_0127c7d8;
     }
@@ -1306,9 +1254,9 @@ LAB_00150e8c:
       *(undefined4 *)PTR_DAT_0127c7d8 = uVar2;
       cRam0141d6fc = '\x01';
     }
-    uVar2 = func_0x00e919f4(uVar2);
-    System.NotSupportedException::_ctor(uVar2,0);
-    func_0x0014db34(uVar2);
+    __this_00 = (System_NotSupportedException *)func_0x00e919f4(uVar2);
+    System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+    func_0x0014db34(__this_00);
     return;
   }
   uStack_90 = 0xffffffff;
@@ -1325,10 +1273,13 @@ LAB_00150f10:
 // void FrLoadAssetBundleScript__LoadRes_c__Iterator7__Reset (FrLoadAssetBundleScript__LoadRes_c__Iterator7_o* __this, const MethodInfo* method);
 // RVA 0x14cf50
 
-void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Reset(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Reset(void *__this,void *method)
 
 {
   undefined4 uVar1;
+  System_NotSupportedException *__this_00;
   
   if (cRam0141d6fc == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127c7d8;
@@ -1336,11 +1287,12 @@ void FrLoadAssetBundleScript.<LoadRes>c__Iterator7::Reset(void)
   else {
     uVar1 = func_0x00e8e7f8(0x89);
     *(undefined4 *)PTR_DAT_0127c7d8 = uVar1;
+    method = (void *)0x1;
     cRam0141d6fc = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  System.NotSupportedException::_ctor(uVar1,0);
-  func_0x0014db34(uVar1);
+  __this_00 = (System_NotSupportedException *)func_0x00e919f4(uVar1,method);
+  System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+  func_0x0014db34(__this_00);
   return;
 }
 

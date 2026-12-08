@@ -1,46 +1,55 @@
 // UISliderProps.UIPropsBoxIcon - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UISliderProps_UIPropsBoxIcon___ctor (UISliderProps_UIPropsBoxIcon_o* __this, UISliderProps_o* props, const MethodInfo* method);
 // RVA 0x91cb4
 
-void UISliderProps.UIPropsBoxIcon::_ctor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderProps.UIPropsBoxIcon::_ctor
+               (UISliderProps_UIPropsBoxIcon *__this,UISliderProps *props,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
+  UIImage *pUVar3;
+  FrUIText *__this_00;
+  UISliderProps *method_00;
+  undefined8 uVar4;
   
+  method_00 = props;
   if (cRam0141c768 == '\0') {
     uVar2 = func_0x00e8e7f8(0x147);
     *(undefined4 *)PTR_DAT_0127d3a0 = uVar2;
     uVar2 = func_0x00e8e7f8(0x3c7);
     *(undefined4 *)PTR_DAT_0127d3a8 = uVar2;
     uVar2 = func_0x00e8e7f8(0x148);
+    method_00 = (UISliderProps *)PTR_DAT_0127d224;
     *(undefined4 *)PTR_DAT_0127d224 = uVar2;
     cRam0141c768 = '\x01';
   }
-  *(undefined4 *)(param_1 + 100) = 0xffffffff;
-  UIPanelX::_ctor(param_1);
-  *(undefined4 *)(param_1 + 0x3c) = param_2;
+  __this->m_TouchFingerId = -1;
+  UIPanelX::_ctor((UIPanelX *)__this,method_00);
+  __this->m_props = props;
   puVar1 = PTR_DAT_0127d3a0;
-  uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-  UIImage::_ctor(uVar2,0);
-  *(undefined4 *)(param_1 + 0x40) = uVar2;
-  uVar2 = func_0x00e919f4(*(undefined4 *)puVar1);
-  UIImage::_ctor(uVar2,0);
-  *(undefined4 *)(param_1 + 0x48) = uVar2;
-  uVar2 = func_0x00e919f4(*(undefined4 *)puVar1);
-  UIImage::_ctor(uVar2,0);
-  *(undefined4 *)(param_1 + 0x4c) = uVar2;
-  uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
-  UINumericButton::_ctor();
-  *(undefined4 *)(param_1 + 0x44) = uVar2;
-  uVar2 = func_0x00e919f4(*(undefined4 *)puVar1);
-  UIImage::_ctor(uVar2,0);
-  *(undefined4 *)(param_1 + 0x50) = uVar2;
-  uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d224);
-  FrUIText::_ctor(uVar2,0);
-  *(undefined4 *)(param_1 + 0x54) = uVar2;
+  pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+  UIImage::_ctor(pUVar3,(void *)0x0);
+  __this->m_background = pUVar3;
+  pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar1);
+  UIImage::_ctor(pUVar3,(void *)0x0);
+  __this->m_plateImg = pUVar3;
+  pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar1);
+  UIImage::_ctor(pUVar3,(void *)0x0);
+  __this->m_propsImg = pUVar3;
+  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
+  UINumericButton::_ctor((UINumericButton *)uVar4,(void *)((ulonglong)uVar4 >> 0x20));
+  __this->m_buyBtn = (UINumericButton *)uVar4;
+  pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar1);
+  UIImage::_ctor(pUVar3,(void *)0x0);
+  __this->m_nameImg = pUVar3;
+  __this_00 = (FrUIText *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d224);
+  FrUIText::_ctor(__this_00,(void *)0x0);
+  __this->m_description = __this_00;
   return;
 }
 
@@ -49,38 +58,42 @@ void UISliderProps.UIPropsBoxIcon::_ctor(int param_1,undefined4 param_2)
 // bool UISliderProps_UIPropsBoxIcon__HandleInput (UISliderProps_UIPropsBoxIcon_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x91da4
 
-void UISliderProps.UIPropsBoxIcon::HandleInput
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UISliderProps.UIPropsBoxIcon::HandleInput
+               (UISliderProps_UIPropsBoxIcon *__this,UITouchInner touch,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  undefined1 uVar1;
+  undefined1 extraout_r0;
+  int iVar2;
+  void *parent;
   undefined8 uVar3;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
-  if (*(int *)(param_1 + 0x44) != 0) {
+  if (__this->m_buyBtn != (UINumericButton *)0x0) {
     func_0x00e97d5c(&uStack_28,8);
-    (*(code *)*puStack_24)(uStack_28,param_2,param_3,param_4);
-    return;
+    uVar1 = (*(code *)*puStack_24)(uStack_28);
+    return (bool)uVar1;
   }
   uVar3 = func_0x00e899f0();
-  uVar2 = (undefined4)((ulonglong)uVar3 >> 0x20);
-  iVar1 = (int)uVar3;
-  if (*(int *)(iVar1 + 0x40) != 0) {
-    UIControl::SetParent(*(int *)(iVar1 + 0x40),uVar2,0);
-    if (*(int *)(iVar1 + 0x44) != 0) {
-      UIControl::SetParent(*(int *)(iVar1 + 0x44),uVar2,0);
-      if (*(int *)(iVar1 + 0x48) != 0) {
-        UIControl::SetParent(*(int *)(iVar1 + 0x48),uVar2,0);
-        if (*(int *)(iVar1 + 0x4c) != 0) {
-          UIControl::SetParent(*(int *)(iVar1 + 0x4c),uVar2,0);
-          if (*(int *)(iVar1 + 0x54) != 0) {
-            UIControl::SetParent(*(int *)(iVar1 + 0x54),uVar2,0);
-            if (*(int *)(iVar1 + 0x50) != 0) {
-              UIControl::SetParent(*(int *)(iVar1 + 0x50),uVar2,0);
-              *(undefined4 *)(iVar1 + 8) = uVar2;
-              return;
+  parent = (void *)((ulonglong)uVar3 >> 0x20);
+  iVar2 = (int)uVar3;
+  if (*(UIControl **)(iVar2 + 0x40) != (UIControl *)0x0) {
+    UIControl::SetParent(*(UIControl **)(iVar2 + 0x40),parent,(void *)0x0);
+    if (*(UIControl **)(iVar2 + 0x44) != (UIControl *)0x0) {
+      UIControl::SetParent(*(UIControl **)(iVar2 + 0x44),parent,(void *)0x0);
+      if (*(UIControl **)(iVar2 + 0x48) != (UIControl *)0x0) {
+        UIControl::SetParent(*(UIControl **)(iVar2 + 0x48),parent,(void *)0x0);
+        if (*(UIControl **)(iVar2 + 0x4c) != (UIControl *)0x0) {
+          UIControl::SetParent(*(UIControl **)(iVar2 + 0x4c),parent,(void *)0x0);
+          if (*(UIControl **)(iVar2 + 0x54) != (UIControl *)0x0) {
+            UIControl::SetParent(*(UIControl **)(iVar2 + 0x54),parent,(void *)0x0);
+            if (*(UIControl **)(iVar2 + 0x50) != (UIControl *)0x0) {
+              UIControl::SetParent(*(UIControl **)(iVar2 + 0x50),parent,(void *)0x0);
+              *(void **)(iVar2 + 8) = parent;
+              return SUB81(uVar3,0);
             }
           }
         }
@@ -88,8 +101,8 @@ void UISliderProps.UIPropsBoxIcon::HandleInput
     }
   }
   uVar3 = func_0x00e899f0();
-  UIControl::get_Rect((int)uVar3,(int)((ulonglong)uVar3 >> 0x20),0);
-  return;
+  UIControl::get_Rect((UIControl *)uVar3,(void *)((ulonglong)uVar3 >> 0x20));
+  return (bool)extraout_r0;
 }
 
 
@@ -97,26 +110,27 @@ void UISliderProps.UIPropsBoxIcon::HandleInput
 // void UISliderProps_UIPropsBoxIcon__SetParentEx (UISliderProps_UIPropsBoxIcon_o* __this, UIContainer_o* parent, const MethodInfo* method);
 // RVA 0x91df8
 
-void UISliderProps.UIPropsBoxIcon::SetParentEx(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderProps.UIPropsBoxIcon::SetParentEx
+               (UISliderProps_UIPropsBoxIcon *__this,void *parent,void *method)
 
 {
-  undefined4 extraout_r3;
   undefined8 uVar1;
-  undefined1 auStackY_98 [128];
   
-  if (*(int *)(param_1 + 0x40) != 0) {
-    UIControl::SetParent(*(int *)(param_1 + 0x40),param_2,0);
-    if (*(int *)(param_1 + 0x44) != 0) {
-      UIControl::SetParent(*(int *)(param_1 + 0x44),param_2,0);
-      if (*(int *)(param_1 + 0x48) != 0) {
-        UIControl::SetParent(*(int *)(param_1 + 0x48),param_2,0);
-        if (*(int *)(param_1 + 0x4c) != 0) {
-          UIControl::SetParent(*(int *)(param_1 + 0x4c),param_2,0);
-          if (*(int *)(param_1 + 0x54) != 0) {
-            UIControl::SetParent(*(int *)(param_1 + 0x54),param_2,0);
-            if (*(int *)(param_1 + 0x50) != 0) {
-              UIControl::SetParent(*(int *)(param_1 + 0x50),param_2,0);
-              *(undefined4 *)(param_1 + 8) = param_2;
+  if (__this->m_background != (UIImage *)0x0) {
+    UIControl::SetParent((UIControl *)__this->m_background,parent,(void *)0x0);
+    if (__this->m_buyBtn != (UINumericButton *)0x0) {
+      UIControl::SetParent((UIControl *)__this->m_buyBtn,parent,(void *)0x0);
+      if (__this->m_plateImg != (UIImage *)0x0) {
+        UIControl::SetParent((UIControl *)__this->m_plateImg,parent,(void *)0x0);
+        if (__this->m_propsImg != (UIImage *)0x0) {
+          UIControl::SetParent((UIControl *)__this->m_propsImg,parent,(void *)0x0);
+          if (__this->m_description != (FrUIText *)0x0) {
+            UIControl::SetParent((UIControl *)__this->m_description,parent,(void *)0x0);
+            if (__this->m_nameImg != (UIImage *)0x0) {
+              UIControl::SetParent((UIControl *)__this->m_nameImg,parent,(void *)0x0);
+              __this->m_Parent = parent;
               return;
             }
           }
@@ -125,8 +139,7 @@ void UISliderProps.UIPropsBoxIcon::SetParentEx(int param_1,undefined4 param_2)
     }
   }
   uVar1 = func_0x00e899f0();
-  UIControl::get_Rect((int)uVar1,(int)((ulonglong)uVar1 >> 0x20),0,extraout_r3,auStackY_98 + 0x90,
-                      0x95e5b);
+  UIControl::get_Rect((UIControl *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
   return;
 }
 
@@ -135,11 +148,16 @@ void UISliderProps.UIPropsBoxIcon::SetParentEx(int param_1,undefined4 param_2)
 // UnityEngine_Rect_o UISliderProps_UIPropsBoxIcon__get_Rect (UISliderProps_UIPropsBoxIcon_o* __this, const MethodInfo* method);
 // RVA 0x91e5c
 
-void UISliderProps.UIPropsBoxIcon::get_Rect(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect
+UISliderProps.UIPropsBoxIcon::get_Rect(UISliderProps_UIPropsBoxIcon *__this,void *method)
 
 {
-  UIControl::get_Rect(param_1,param_2,0);
-  return;
+  UnityEngine_Rect UVar1;
+  
+  UVar1 = UIControl::get_Rect((UIControl *)__this,method);
+  return UVar1;
 }
 
 
@@ -147,699 +165,1185 @@ void UISliderProps.UIPropsBoxIcon::get_Rect(undefined4 param_1,undefined4 param_
 // void UISliderProps_UIPropsBoxIcon__set_Rect (UISliderProps_UIPropsBoxIcon_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0x91e68
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UISliderProps.UIPropsBoxIcon::set_Rect
-               (longlong *param_1,longlong *param_2,undefined4 param_3,longlong *param_4,
-               longlong *param_5)
+               (UISliderProps_UIPropsBoxIcon *__this,UnityEngine_Rect value,void *method)
 
 {
-  longlong lVar1;
-  undefined4 uVar2;
-  longlong *plVar3;
-  undefined4 uVar4;
+  undefined4 uVar1;
+  undefined4 extraout_r0;
+  FrUIText *extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  undefined4 extraout_r0_03;
+  UIImage *extraout_r0_04;
+  UISliderProps *pUVar2;
+  FrUIText *extraout_r0_05;
+  undefined4 extraout_r0_06;
+  undefined4 extraout_r0_07;
+  undefined4 extraout_r0_08;
+  undefined4 extraout_r0_09;
+  undefined4 extraout_r0_10;
+  undefined4 extraout_r0_11;
+  UIImage *extraout_r0_12;
+  UISliderProps_UIPropsBoxIcon *extraout_r0_13;
+  undefined4 extraout_r0_14;
+  UIImage *extraout_r0_15;
+  FrUIText *extraout_r0_16;
+  undefined4 extraout_r0_17;
+  undefined4 extraout_r0_18;
+  undefined4 extraout_r0_19;
+  undefined4 extraout_r0_20;
+  undefined4 extraout_r0_21;
+  undefined4 extraout_r0_22;
+  undefined4 extraout_r0_23;
+  UISliderProps_UIPropsBoxIcon *extraout_r0_24;
+  undefined4 extraout_r0_25;
+  UIImage *extraout_r0_26;
+  FrUIText *extraout_r0_27;
+  undefined4 extraout_r0_28;
+  undefined4 extraout_r0_29;
+  undefined4 extraout_r0_30;
+  undefined4 extraout_r0_31;
+  undefined4 extraout_r0_32;
+  undefined4 extraout_r0_33;
+  undefined4 extraout_r0_34;
+  UISliderProps_UIPropsBoxIcon *extraout_r0_35;
+  FrUIText *extraout_r0_36;
+  undefined4 extraout_r0_37;
+  undefined4 extraout_r0_38;
+  undefined4 extraout_r0_39;
+  UIImage *extraout_r0_40;
+  undefined4 extraout_r0_41;
+  undefined4 extraout_r0_42;
+  UIImage *extraout_r0_43;
+  FrUIText *extraout_r0_44;
+  undefined4 extraout_r0_45;
+  undefined4 extraout_r0_46;
+  undefined4 extraout_r0_47;
+  undefined4 extraout_r0_48;
+  undefined4 extraout_r0_49;
+  undefined4 extraout_r0_50;
+  undefined4 extraout_r0_51;
+  UISliderProps_UIPropsBoxIcon *extraout_r0_52;
+  UIPanelX *__this_00;
+  UINumericButton *extraout_r1;
+  UINumericButton *pUVar3;
+  UIImage *extraout_r1_00;
+  UIImage *pUVar4;
+  UIImage *extraout_r1_01;
+  UIImage *extraout_r1_02;
+  void *method_00;
+  undefined4 in_r2;
+  UISliderProps_UIPropsBoxIcon *in_r3;
+  FrUIText *__this_01;
   undefined4 uVar5;
-  int iVar6;
-  int iVar7;
-  undefined4 extraout_r2;
-  undefined4 extraout_r3;
-  longlong *plVar8;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 extraout_s1_01;
-  undefined4 extraout_s1_02;
-  undefined4 extraout_s1_03;
-  undefined4 extraout_s1_04;
-  undefined4 extraout_s3;
-  undefined4 extraout_s3_00;
-  undefined4 extraout_s3_01;
-  undefined4 extraout_s3_02;
-  undefined4 extraout_s3_03;
-  undefined4 extraout_s3_04;
+  float extraout_s0;
+  UnityEngine_Rect UVar6;
+  undefined1 extraout_var [12];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_02 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_05 [12];
+  UnityEngine_Rect __this_09;
+  undefined1 extraout_var_06 [12];
+  UnityEngine_Rect __this_10;
+  undefined1 extraout_var_07 [12];
+  UnityEngine_Rect __this_11;
+  undefined1 extraout_var_08 [12];
+  UnityEngine_Rect __this_12;
+  undefined1 extraout_var_09 [12];
+  UnityEngine_Rect __this_13;
+  undefined1 extraout_var_10 [12];
+  UnityEngine_Rect __this_14;
+  undefined1 extraout_var_11 [12];
+  UnityEngine_Rect __this_15;
+  undefined1 extraout_var_12 [12];
+  UnityEngine_Rect __this_16;
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  UnityEngine_Rect __this_17;
+  undefined1 extraout_var_13 [12];
+  UnityEngine_Rect __this_18;
+  undefined1 extraout_var_14 [12];
+  UnityEngine_Rect __this_19;
+  undefined1 extraout_var_15 [12];
+  UnityEngine_Rect __this_20;
+  undefined1 extraout_var_16 [12];
+  UnityEngine_Rect __this_21;
+  undefined1 extraout_var_17 [12];
+  UnityEngine_Rect __this_22;
+  undefined1 extraout_var_18 [12];
+  UnityEngine_Rect __this_23;
+  undefined1 extraout_var_19 [12];
+  UnityEngine_Rect __this_24;
+  undefined1 extraout_var_20 [12];
+  UnityEngine_Rect __this_25;
+  undefined1 extraout_var_21 [12];
+  UnityEngine_Rect __this_26;
+  undefined1 auVar17 [16];
+  undefined1 auVar18 [16];
+  undefined1 auVar19 [16];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  UnityEngine_Rect __this_27;
+  undefined1 extraout_var_22 [12];
+  UnityEngine_Rect __this_28;
+  undefined1 extraout_var_23 [12];
+  UnityEngine_Rect __this_29;
+  undefined1 extraout_var_24 [12];
+  UnityEngine_Rect __this_30;
+  undefined1 extraout_var_25 [12];
+  UnityEngine_Rect __this_31;
+  undefined1 extraout_var_26 [12];
+  UnityEngine_Rect __this_32;
+  undefined1 extraout_var_27 [12];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  undefined1 auVar24 [16];
+  UnityEngine_Rect __this_33;
+  undefined1 extraout_var_28 [12];
+  UnityEngine_Rect __this_34;
+  undefined1 extraout_var_29 [12];
+  UnityEngine_Rect __this_35;
+  undefined1 extraout_var_30 [12];
+  UnityEngine_Rect __this_36;
+  undefined1 auVar25 [16];
+  undefined1 auVar26 [16];
+  undefined1 auVar27 [16];
+  undefined1 auVar28 [16];
+  undefined1 auVar29 [16];
+  UnityEngine_Rect __this_37;
+  undefined1 extraout_var_31 [12];
+  UnityEngine_Rect __this_38;
+  undefined1 extraout_var_32 [12];
+  UnityEngine_Rect __this_39;
+  undefined1 extraout_var_33 [12];
+  UnityEngine_Rect __this_40;
+  undefined1 extraout_var_34 [12];
+  UnityEngine_Rect __this_41;
+  undefined1 extraout_var_35 [12];
+  UnityEngine_Rect __this_42;
+  undefined1 auVar30 [16];
+  undefined1 auVar31 [16];
+  undefined1 auVar32 [16];
+  undefined1 auVar33 [16];
+  undefined1 auVar34 [16];
+  UnityEngine_Rect __this_43;
+  undefined1 extraout_var_36 [12];
+  UnityEngine_Rect __this_44;
+  undefined1 extraout_var_37 [12];
+  UnityEngine_Rect __this_45;
+  undefined1 extraout_var_38 [12];
+  UnityEngine_Rect __this_46;
+  undefined1 extraout_var_39 [12];
+  UnityEngine_Rect __this_47;
+  undefined1 extraout_var_40 [12];
+  UnityEngine_Rect clip_rect;
+  undefined8 extraout_d2;
+  undefined8 extraout_d2_00;
+  undefined8 extraout_d2_01;
+  undefined8 extraout_d2_02;
+  undefined8 extraout_d2_03;
+  undefined8 extraout_d2_04;
   undefined4 extraout_s5;
-  undefined8 uVar9;
-  undefined8 uVar10;
+  undefined8 extraout_d2_05;
+  undefined8 extraout_d2_06;
+  undefined8 extraout_d3;
+  undefined8 extraout_d3_00;
+  undefined8 extraout_d3_01;
+  undefined8 extraout_d3_02;
+  undefined8 extraout_d3_03;
+  undefined8 extraout_d3_04;
   undefined4 extraout_s7;
-  undefined4 uVar11;
-  uint uVar12;
-  undefined4 uVar13;
-  longlong *plVar14;
+  undefined8 extraout_d3_05;
+  undefined8 extraout_d3_06;
+  void *pvVar35;
+  void *pvVar36;
+  void *pvVar37;
+  UISliderProps_UIPropsBoxIcon *pUVar38;
   undefined8 unaff_d10;
-  undefined4 uVar15;
-  undefined4 uVar16;
-  undefined4 uVar17;
-  undefined4 uVar18;
-  undefined8 uVar19;
-  undefined8 uVar20;
-  undefined8 uVar21;
-  undefined8 uVar22;
-  undefined8 uVar23;
+  undefined4 uVar39;
+  float fVar40;
+  int iVar41;
+  undefined4 uVar42;
+  float fVar43;
+  int iVar44;
+  undefined8 uVar45;
+  undefined8 uVar46;
+  undefined8 uVar47;
+  undefined8 uVar48;
+  undefined8 uVar49;
+  UISliderProps_UIPropsBoxIcon *in_stack_00000000;
   undefined4 uStack_320;
   undefined4 *puStack_31c;
   int iStack_318;
-  undefined1 ***pppuStack_314;
+  void ****ppppvStack_314;
   undefined4 uStack_310;
   undefined4 uStack_30c;
   undefined4 *puStack_308;
   int iStack_304;
-  undefined1 **ppuStack_300;
+  void ***pppvStack_300;
   undefined4 uStack_2fc;
-  longlong *plStack_2f8;
+  UISliderProps_UIPropsBoxIcon *pUStack_2f8;
   undefined4 uStack_2f4;
-  longlong *plStack_2f0;
-  longlong *plStack_2ec;
+  UISliderProps_UIPropsBoxIcon *pUStack_2f0;
+  UISliderProps_UIPropsBoxIcon *pUStack_2ec;
   undefined4 uStack_2e8;
-  longlong *plStack_2e4;
+  FrUIText *pFStack_2e4;
   undefined4 uStack_2e0;
-  longlong *plStack_2dc;
-  undefined1 *puStack_2d8;
+  UIImage *pUStack_2dc;
+  void **ppvStack_2d8;
   undefined4 uStack_2d4;
-  longlong *plStack_2d0;
+  UISliderProps_UIPropsBoxIcon *pUStack_2d0;
   undefined4 uStack_2cc;
-  undefined4 uStack_2c0;
-  uint uStack_2bc;
-  undefined4 uStack_2b8;
-  longlong *plStack_2b4;
-  longlong lStack_2b0;
-  undefined8 uStack_2a8;
-  longlong lStack_2a0;
-  undefined8 uStack_298;
-  undefined4 uStack_290;
-  uint uStack_28c;
-  undefined4 uStack_288;
-  longlong *plStack_284;
-  undefined4 uStack_280;
-  uint uStack_27c;
-  undefined4 uStack_278;
-  longlong *plStack_274;
-  longlong lStack_270;
-  undefined8 uStack_268;
-  longlong lStack_260;
-  undefined8 uStack_258;
-  undefined4 uStack_250;
-  uint uStack_24c;
-  undefined4 uStack_248;
-  longlong *plStack_244;
-  longlong lStack_240;
-  undefined8 uStack_238;
-  longlong lStack_230;
-  undefined8 uStack_228;
-  undefined4 uStack_220;
-  uint uStack_21c;
-  undefined4 uStack_218;
-  longlong *plStack_214;
-  longlong lStack_210;
-  undefined8 uStack_208;
-  longlong lStack_200;
-  undefined8 uStack_1f8;
-  longlong lStack_1f0;
-  undefined8 uStack_1e8;
-  longlong lStack_1e0;
-  undefined8 uStack_1d8;
-  longlong lStack_1d0;
-  undefined8 uStack_1c8;
-  longlong lStack_1c0;
-  undefined8 uStack_1b8;
+  void *pvStack_2c0;
+  void *pvStack_2bc;
+  void *pvStack_2b8;
+  UISliderProps_UIPropsBoxIcon *pUStack_2b4;
+  undefined1 auStack_2b0 [16];
+  undefined1 auStack_2a0 [32];
+  void *pvStack_280;
+  void *pvStack_27c;
+  void *pvStack_278;
+  UISliderProps_UIPropsBoxIcon *pUStack_274;
+  undefined1 auStack_270 [32];
+  void *pvStack_250;
+  void *pvStack_24c;
+  void *pvStack_248;
+  UISliderProps_UIPropsBoxIcon *pUStack_244;
+  undefined1 auStack_240 [32];
+  void *pvStack_220;
+  void *pvStack_21c;
+  void *pvStack_218;
+  UISliderProps_UIPropsBoxIcon *pUStack_214;
+  undefined1 auStack_210 [32];
+  undefined1 auStack_1f0 [32];
+  UnityEngine_Vector2 UStack_1d0;
+  float fStack_1c8;
+  float fStack_1c4;
+  UnityEngine_Vector2 UStack_1c0;
+  void *pvStack_1b8;
+  int iStack_1b4;
   longlong lStack_1b0;
-  undefined8 uStack_1a8;
-  longlong lStack_1a0;
-  undefined8 uStack_198;
+  UnityEngine_Color UStack_1a8;
+  void *pvStack_198;
+  UISliderProps_UIPropsBoxIcon *pUStack_194;
   longlong lStack_190;
-  undefined8 uStack_188;
+  void *pvStack_188;
+  UISliderProps_UIPropsBoxIcon *pUStack_184;
   longlong lStack_180;
-  undefined8 uStack_178;
+  void *pvStack_178;
+  UISliderProps_UIPropsBoxIcon *pUStack_174;
   longlong lStack_170;
-  undefined8 uStack_168;
+  void *pvStack_168;
+  UISliderProps_UIPropsBoxIcon *pUStack_164;
   longlong lStack_160;
-  undefined8 uStack_158;
+  void *pvStack_158;
+  UISliderProps_UIPropsBoxIcon *pUStack_154;
   longlong lStack_150;
-  undefined8 uStack_148;
+  void *pvStack_148;
+  UISliderProps_UIPropsBoxIcon *pUStack_144;
   longlong lStack_140;
-  undefined8 uStack_138;
+  void *pvStack_138;
+  UISliderProps_UIPropsBoxIcon *pUStack_134;
   longlong lStack_130;
-  undefined8 uStack_128;
+  void *pvStack_128;
+  UISliderProps_UIPropsBoxIcon *pUStack_124;
   longlong lStack_120;
-  undefined8 uStack_118;
-  longlong lStack_110;
-  undefined8 uStack_108;
-  longlong lStack_100;
-  undefined8 uStack_f8;
+  void *pvStack_118;
+  UISliderProps_UIPropsBoxIcon *pUStack_114;
+  UnityEngine_Vector2 UStack_110;
+  void *pvStack_108;
+  UISliderProps_UIPropsBoxIcon *pUStack_104;
+  UnityEngine_Vector2 UStack_100;
+  void *pvStack_f8;
+  UISliderProps_UIPropsBoxIcon *pUStack_f4;
   undefined4 uStack_f0;
   undefined4 uStack_ec;
   undefined4 uStack_e8;
-  uint uStack_e4;
-  undefined4 uStack_e0;
-  longlong *plStack_dc;
+  void *pvStack_e4;
+  void *pvStack_e0;
+  UISliderProps_UIPropsBoxIcon *pUStack_dc;
   undefined4 uStack_d8;
-  undefined4 uStack_d4;
+  float fStack_d4;
   undefined4 uStack_d0;
-  uint uStack_cc;
-  undefined4 uStack_c8;
-  longlong *plStack_c4;
+  void *pvStack_cc;
+  void *pvStack_c8;
+  UISliderProps_UIPropsBoxIcon *pUStack_c4;
   undefined4 uStack_c0;
   undefined4 uStack_bc;
   undefined4 uStack_b8;
-  uint uStack_b4;
-  undefined4 uStack_b0;
-  longlong *plStack_ac;
+  void *pvStack_b4;
+  void *pvStack_b0;
+  UISliderProps_UIPropsBoxIcon *pUStack_ac;
   undefined4 uStack_a8;
   undefined4 uStack_a4;
   undefined4 uStack_a0;
-  uint uStack_9c;
-  undefined4 uStack_98;
-  longlong *plStack_94;
+  void *pvStack_9c;
+  void *pvStack_98;
+  UISliderProps_UIPropsBoxIcon *pUStack_94;
   undefined4 uStack_90;
   undefined4 uStack_8c;
   undefined4 uStack_88;
-  uint uStack_84;
-  undefined4 uStack_80;
-  longlong *plStack_7c;
+  void *pvStack_84;
+  void *pvStack_80;
+  UISliderProps_UIPropsBoxIcon *pUStack_7c;
   undefined4 uStack_78;
   undefined4 uStack_74;
-  longlong *plStack_70;
-  undefined4 uStack_6c;
-  longlong *plStack_68;
-  longlong *plStack_64;
-  undefined1 auStack_60 [16];
+  void *apvStack_70 [8];
   
-  uVar11 = 0;
-  uVar12 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uVar13 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  plVar14 = *(longlong **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  pvVar35 = (void *)0x0;
+  pvVar36 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  pvVar37 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  pUVar38 = *(UISliderProps_UIPropsBoxIcon **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  uVar5 = 0;
   uStack_88 = 0;
   uStack_a0 = 0;
   uStack_b8 = 0;
   uStack_d0 = 0;
   uStack_e8 = 0;
-  lStack_100 = (ulonglong)uVar12 << 0x20;
-  uStack_f8 = CONCAT44(plVar14,uVar13);
-  lStack_110 = (ulonglong)uVar12 << 0x20;
-  uStack_108 = CONCAT44(plVar14,uVar13);
-  lStack_120 = (ulonglong)uVar12 << 0x20;
-  uStack_118 = CONCAT44(plVar14,uVar13);
-  lStack_130 = (ulonglong)uVar12 << 0x20;
-  uStack_128 = CONCAT44(plVar14,uVar13);
-  lStack_140 = (ulonglong)uVar12 << 0x20;
-  uStack_138 = CONCAT44(plVar14,uVar13);
-  lStack_150 = (ulonglong)uVar12 << 0x20;
-  uStack_148 = CONCAT44(plVar14,uVar13);
-  lStack_160 = (ulonglong)uVar12 << 0x20;
-  uStack_158 = CONCAT44(plVar14,uVar13);
-  lStack_170 = (ulonglong)uVar12 << 0x20;
-  uStack_168 = CONCAT44(plVar14,uVar13);
-  lStack_180 = (ulonglong)uVar12 << 0x20;
-  uStack_178 = CONCAT44(plVar14,uVar13);
-  lStack_190 = (ulonglong)uVar12 << 0x20;
-  uStack_188 = CONCAT44(plVar14,uVar13);
-  lStack_1a0 = (ulonglong)uVar12 << 0x20;
-  uStack_198 = CONCAT44(plVar14,uVar13);
+  UStack_100 = (UnityEngine_Vector2)(ZEXT48(pvVar36) << 0x20);
+  pUStack_f4 = pUVar38;
+  pvStack_f8 = pvVar37;
+  UStack_110 = (UnityEngine_Vector2)(ZEXT48(pvVar36) << 0x20);
+  pUStack_104 = pUVar38;
+  pvStack_108 = pvVar37;
+  lStack_120 = ZEXT48(pvVar36) << 0x20;
+  pUStack_114 = pUVar38;
+  pvStack_118 = pvVar37;
+  lStack_130 = ZEXT48(pvVar36) << 0x20;
+  pUStack_124 = pUVar38;
+  pvStack_128 = pvVar37;
+  lStack_140 = ZEXT48(pvVar36) << 0x20;
+  pUStack_134 = pUVar38;
+  pvStack_138 = pvVar37;
+  lStack_150 = ZEXT48(pvVar36) << 0x20;
+  pUStack_144 = pUVar38;
+  pvStack_148 = pvVar37;
+  lStack_160 = ZEXT48(pvVar36) << 0x20;
+  pUStack_154 = pUVar38;
+  pvStack_158 = pvVar37;
+  lStack_170 = ZEXT48(pvVar36) << 0x20;
+  pUStack_164 = pUVar38;
+  pvStack_168 = pvVar37;
+  lStack_180 = ZEXT48(pvVar36) << 0x20;
+  pUStack_174 = pUVar38;
+  pvStack_178 = pvVar37;
+  lStack_190 = ZEXT48(pvVar36) << 0x20;
+  pUStack_184 = pUVar38;
+  pvStack_188 = pvVar37;
+  UStack_1a8._8_8_ = ZEXT48(pvVar36) << 0x20;
+  pUStack_194 = pUVar38;
+  pvStack_198 = pvVar37;
   uStack_74 = 0;
   uStack_8c = 0;
   uStack_a4 = 0;
   uStack_bc = 0;
-  uStack_d4 = 0;
+  fStack_d4 = 0.0;
   uStack_ec = 0;
-  lStack_1b0 = (ulonglong)uVar12 << 0x20;
-  uStack_1a8 = CONCAT44(plVar14,uVar13);
-  plStack_64 = param_5;
+  lStack_1b0 = ZEXT48(pvVar36) << 0x20;
+  UStack_1a8.g = (float)pUVar38;
+  UStack_1a8.r = (float)pvVar37;
   uStack_78 = 0;
   uStack_90 = 0;
   uStack_a8 = 0;
   uStack_c0 = 0;
   uStack_d8 = 0;
   uStack_f0 = 0;
-  plStack_2d0 = param_5;
+  pUStack_2d0 = in_stack_00000000;
   uStack_2cc = 0;
-  uStack_e4 = uVar12;
-  uStack_e0 = uVar13;
-  plStack_dc = plVar14;
-  uStack_cc = uVar12;
-  uStack_c8 = uVar13;
-  plStack_c4 = plVar14;
-  uStack_b4 = uVar12;
-  uStack_b0 = uVar13;
-  plStack_ac = plVar14;
-  uStack_9c = uVar12;
-  uStack_98 = uVar13;
-  plStack_94 = plVar14;
-  uStack_84 = uVar12;
-  uStack_80 = uVar13;
-  plStack_7c = plVar14;
-  plStack_70 = param_2;
-  uStack_6c = param_3;
-  plStack_68 = param_4;
-  UIControl::set_Rect(param_1,param_2);
-  plVar3 = param_1;
-  uVar5 = 0;
-  if ((int)param_1[8] != 0) {
-    plStack_2d0 = param_5;
+  pvStack_e4 = pvVar36;
+  pvStack_e0 = pvVar37;
+  pUStack_dc = pUVar38;
+  pvStack_cc = pvVar36;
+  pvStack_c8 = pvVar37;
+  pUStack_c4 = pUVar38;
+  pvStack_b4 = pvVar36;
+  pvStack_b0 = pvVar37;
+  pUStack_ac = pUVar38;
+  pvStack_9c = pvVar36;
+  pvStack_98 = pvVar37;
+  pUStack_94 = pUVar38;
+  pvStack_84 = pvVar36;
+  pvStack_80 = pvVar37;
+  pUStack_7c = pUVar38;
+  apvStack_70[0] = method;
+  UIControl::set_Rect((UIControl *)__this,value,method);
+  __this_01 = (FrUIText *)__this;
+  if (__this->m_background != (UIImage *)0x0) {
+    pUStack_2d0 = in_stack_00000000;
     uStack_2cc = 0;
-    UIImage::set_Rect((int)param_1[8],param_2,param_3,param_4);
-    param_5 = param_1;
-    if ((int)param_1[8] != 0) {
-      uVar15 = (undefined4)((ulonglong)unaff_d10 >> 0x20);
-      uVar21 = CONCAT44(uVar15,(int)param_1[0xc]);
-      UIImage::get_Rect(&lStack_1c0,(int)param_1[8],0);
-      lStack_100 = lStack_1c0;
-      uStack_f8 = uStack_1b8;
-      uVar2 = UnityEngine.Rect::get_x(&lStack_100,0);
-      uVar5 = uVar2;
-      param_2 = &lStack_1c0;
-      if ((int)param_1[8] != 0) {
-        UIImage::get_Rect(&lStack_1d0,(int)param_1[8],0);
-        lStack_110 = lStack_1d0;
-        uStack_108 = uStack_1c8;
-        plVar3 = (longlong *)UnityEngine.Rect::get_width(&lStack_110,0);
-        param_2 = &lStack_1d0;
-        if ((int)param_1[8] != 0) {
-          UIImage::get_Rect(&lStack_1e0,(int)param_1[8],0);
-          lStack_120 = lStack_1e0;
-          uStack_118 = uStack_1d8;
-          uVar4 = UnityEngine.Rect::get_y(&lStack_120,0);
-          param_2 = &lStack_1e0;
-          if ((int)param_1[8] != 0) {
-            uVar19 = CONCAT44(plVar3,plVar3);
-            plVar3 = &lStack_1f0;
-            UIImage::get_Rect(plVar3,(int)param_1[8],0);
-            lStack_130 = lStack_1f0;
-            uStack_128 = uStack_1e8;
-            uVar5 = UnityEngine.Rect::get_height(&lStack_130,0);
-            uVar19 = FloatVectorMult(uVar19,0x3f0000003f000000,2,0x20);
-            uVar20 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-            uVar19 = FloatVectorAdd(CONCAT44(uVar2,uVar2),uVar19,2);
-            uVar20 = FloatVectorAdd(CONCAT44(uVar4,uVar4),uVar20,2);
-            UnityEngine.Vector2::_ctor(&uStack_78,(int)uVar19,(int)uVar20,0);
-            uVar5 = UnityEngine.Rect::get_x(&plStack_70,0);
-            if (*(int *)((int)param_1 + 0x3c) != 0) {
-              uVar16 = *(undefined4 *)(*(int *)((int)param_1 + 0x3c) + 0x78);
-              uVar19 = UnityEngine.Rect::get_y(&plStack_70,0);
-              iVar7 = (int)((ulonglong)uVar19 >> 0x20);
-              param_2 = (longlong *)uVar19;
-              iVar6 = *(int *)((int)param_1 + 0x3c);
-              if (iVar6 != 0) {
-                iVar7 = *(int *)((int)param_1 + 0x44);
+    UIImage::set_Rect(__this->m_background,value,method);
+    in_stack_00000000 = __this;
+    if (__this->m_background != (UIImage *)0x0) {
+      method = &UStack_1c0;
+      uVar39 = (undefined4)((ulonglong)unaff_d10 >> 0x20);
+      uVar47 = CONCAT44(uVar39,__this->m_size);
+      UVar6 = UIImage::get_Rect(method,__this->m_background);
+      UStack_100 = UStack_1c0;
+      pvStack_f8 = pvStack_1b8;
+      pUStack_f4 = (UISliderProps_UIPropsBoxIcon *)iStack_1b4;
+      UnityEngine.Rect::get_x(UVar6,&UStack_100);
+      uVar5 = extraout_r0;
+      if (__this->m_background != (UIImage *)0x0) {
+        method = &UStack_1d0;
+        UVar6 = UIImage::get_Rect(method,__this->m_background);
+        UStack_110 = UStack_1d0;
+        pvStack_108 = (void *)fStack_1c8;
+        pUStack_104 = (UISliderProps_UIPropsBoxIcon *)fStack_1c4;
+        UnityEngine.Rect::get_width(UVar6,&UStack_110);
+        __this_01 = extraout_r0_00;
+        if (__this->m_background != (UIImage *)0x0) {
+          method = auStack_1f0 + 0x10;
+          UVar6 = UIImage::get_Rect(method,__this->m_background);
+          lStack_120 = auStack_1f0._16_8_;
+          pvStack_118 = (void *)auStack_1f0._24_4_;
+          pUStack_114 = (UISliderProps_UIPropsBoxIcon *)auStack_1f0._28_4_;
+          UnityEngine.Rect::get_y(UVar6,&lStack_120);
+          if (__this->m_background != (UIImage *)0x0) {
+            __this_01 = (FrUIText *)auStack_1f0;
+            UVar6 = UIImage::get_Rect((UIImage *)__this_01,__this->m_background);
+            lStack_130 = auStack_1f0._0_8_;
+            pvStack_128 = (void *)auStack_1f0._8_4_;
+            pUStack_124 = (UISliderProps_UIPropsBoxIcon *)auStack_1f0._12_4_;
+            UnityEngine.Rect::get_height(UVar6,&lStack_130);
+            uVar48 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,
+                                     0x20);
+            uVar45 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,
+                                     0x20);
+            UVar6._0_8_ = (UnityEngine_Vector2)
+                          FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar48,2);
+            UVar6._8_8_ = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar45,2);
+            UnityEngine.Vector2::_ctor
+                      (UVar6._0_8_,(float)UVar6._8_8_,(float)((ulonglong)UVar6._8_8_ >> 0x20),
+                       &uStack_78);
+            __this_02.m_XMin = UnityEngine.Rect::get_x(UVar6,apvStack_70);
+            __this_02.m_YMin = (float)extraout_var._0_4_;
+            __this_02.m_Width = (float)extraout_var._4_4_;
+            __this_02.m_Height = (float)extraout_var._8_4_;
+            uVar5 = extraout_r0_03;
+            if (__this->m_props != (UISliderProps *)0x0) {
+              fVar40 = (__this->m_props->m_buyIconOffset).x;
+              UnityEngine.Rect::get_y(__this_02,apvStack_70);
+              pUVar2 = __this->m_props;
+              pUVar3 = extraout_r1;
+              if (pUVar2 != (UISliderProps *)0x0) {
+                pUVar3 = __this->m_buyBtn;
               }
-              if (iVar6 != 0 && iVar7 != 0) {
-                uVar17 = *(undefined4 *)(iVar6 + 0x7c);
-                param_3 = 0;
-                UIClickButton::get_Rect(&lStack_200,iVar7,0);
-                lStack_140 = lStack_200;
-                uStack_138 = uStack_1f8;
-                plVar3 = (longlong *)UnityEngine.Rect::get_width(&lStack_140,0);
-                if (*(int *)((int)param_1 + 0x44) != 0) {
-                  UIClickButton::get_Rect(&lStack_210,*(int *)((int)param_1 + 0x44),0);
-                  uVar20 = FloatVectorAdd(CONCAT44(param_2,param_2),CONCAT44(uVar2,uVar17),2);
-                  uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),CONCAT44(uVar4,uVar16),2);
-                  lStack_150 = lStack_210;
-                  uStack_148 = uStack_208;
-                  plStack_2d0 = (longlong *)UnityEngine.Rect::get_height(&lStack_150,0);
+              method = extraout_r0_04;
+              if (pUVar2 != (UISliderProps *)0x0 && pUVar3 != (UINumericButton *)0x0) {
+                fVar43 = (pUVar2->m_buyIconOffset).y;
+                in_r2 = 0;
+                UVar6 = UIClickButton::get_Rect((UIClickButton *)(auStack_210 + 0x10),pUVar3);
+                lStack_140 = auStack_210._16_8_;
+                pvStack_138 = (void *)auStack_210._24_4_;
+                pUStack_134 = (UISliderProps_UIPropsBoxIcon *)auStack_210._28_4_;
+                UnityEngine.Rect::get_width(UVar6,&lStack_140);
+                __this_01 = extraout_r0_05;
+                if (__this->m_buyBtn != (UINumericButton *)0x0) {
+                  UVar6 = UIClickButton::get_Rect((UIClickButton *)auStack_210,__this->m_buyBtn);
+                  FloatVectorAdd(CONCAT44(extraout_r0_04,extraout_r0_04),
+                                 CONCAT44(extraout_r0,fVar43),2);
+                  FloatVectorAdd(CONCAT44(extraout_r0_03,extraout_r0_03),
+                                 CONCAT44(extraout_r0_01,fVar40),2);
+                  lStack_150 = auStack_210._0_8_;
+                  pvStack_148 = (void *)auStack_210._8_4_;
+                  pUStack_144 = (UISliderProps_UIPropsBoxIcon *)auStack_210._12_4_;
+                  __this_03.m_XMin = UnityEngine.Rect::get_height(UVar6,&lStack_150);
+                  __this_03.m_YMin = (float)extraout_var_00._0_4_;
+                  __this_03.m_Width = (float)extraout_var_00._4_4_;
+                  __this_03.m_Height = (float)extraout_var_00._8_4_;
                   uStack_2cc = 0;
-                  UnityEngine.Rect::_ctor(&uStack_88,(int)uVar19,(int)uVar20,plVar3);
-                  uVar5 = UnityEngine.Rect::get_x(&uStack_88,0);
-                  uVar2 = UnityEngine.Rect::get_width(&uStack_88,0);
-                  uVar4 = UnityEngine.Rect::get_y(&uStack_88,0);
-                  uVar16 = UnityEngine.Rect::get_height(&uStack_88,0);
-                  uVar19 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,2,0x20);
-                  uVar20 = FloatVectorMult(CONCAT44(uVar16,uVar16),0x3f0000003f000000,2,0x20);
-                  uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),uVar19,2);
-                  uVar20 = FloatVectorAdd(CONCAT44(uVar4,uVar4),uVar20,2);
-                  UnityEngine.Vector2::_ctor(&uStack_90,(int)uVar19,(int)uVar20,0);
-                  uVar19 = FloatVectorSub(CONCAT44(extraout_s3,uStack_90),
-                                          CONCAT44(extraout_s1,uStack_78),2,0x20);
-                  uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                  uVar20 = FloatVectorAdd(CONCAT44(extraout_s1,uStack_78),uVar19,2);
-                  uStack_90 = (undefined4)uVar20;
-                  uVar19 = FloatVectorSub(CONCAT44(extraout_s3,uStack_8c),
-                                          CONCAT44(extraout_s1,uStack_74),2,0x20);
-                  uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                  uVar19 = FloatVectorAdd(CONCAT44(extraout_s1,uStack_74),uVar19,2);
-                  uStack_8c = (undefined4)uVar19;
-                  iVar7 = *(int *)((int)param_1 + 0x44);
-                  uVar5 = UnityEngine.Rect::get_width(uStack_8c,&uStack_88,0);
-                  uVar19 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-                  uVar9 = CONCAT44(param_2,uStack_8c);
-                  uVar19 = FloatVectorSub(uVar20,uVar19,2,0x20);
-                  uVar5 = UnityEngine.Rect::get_height(&uStack_88,0);
-                  uVar20 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-                  plVar3 = (longlong *)uVar19;
-                  uVar19 = FloatVectorSub(uVar9,uVar20,2,0x20);
-                  param_2 = (longlong *)UnityEngine.Rect::get_width(&uStack_88,0);
-                  param_4 = (longlong *)UnityEngine.Rect::get_height(&uStack_88,0);
+                  UnityEngine.Rect::_ctor
+                            (__this_03,(float)extraout_d2,(float)((ulonglong)extraout_d2 >> 0x20),
+                             (float)extraout_d3,(float)((ulonglong)extraout_d3 >> 0x20),&uStack_88);
+                  __this_04.m_XMin = UnityEngine.Rect::get_x(__this_03,&uStack_88);
+                  __this_04.m_YMin = (float)extraout_var_01._0_4_;
+                  __this_04.m_Width = (float)extraout_var_01._4_4_;
+                  __this_04.m_Height = (float)extraout_var_01._8_4_;
+                  __this_05.m_XMin = UnityEngine.Rect::get_width(__this_04,&uStack_88);
+                  __this_05.m_YMin = (float)extraout_var_02._0_4_;
+                  __this_05.m_Width = (float)extraout_var_02._4_4_;
+                  __this_05.m_Height = (float)extraout_var_02._8_4_;
+                  __this_06.m_XMin = UnityEngine.Rect::get_y(__this_05,&uStack_88);
+                  __this_06.m_YMin = (float)extraout_var_03._0_4_;
+                  __this_06.m_Width = (float)extraout_var_03._4_4_;
+                  __this_06.m_Height = (float)extraout_var_03._8_4_;
+                  UnityEngine.Rect::get_height(__this_06,&uStack_88);
+                  uVar48 = FloatVectorMult(CONCAT44(extraout_r0_07,extraout_r0_07),
+                                           0x3f0000003f000000,2,0x20);
+                  uVar45 = FloatVectorMult(CONCAT44(extraout_r0_09,extraout_r0_09),
+                                           0x3f0000003f000000,2,0x20);
+                  auVar7._0_8_ = (UnityEngine_Vector2)
+                                 FloatVectorAdd(CONCAT44(extraout_r0_06,extraout_r0_06),uVar48,2);
+                  auVar7._8_8_ = FloatVectorAdd(CONCAT44(extraout_r0_08,extraout_r0_08),uVar45,2);
+                  UnityEngine.Vector2::_ctor
+                            (auVar7._0_8_,(float)auVar7._8_8_,
+                             (float)((ulonglong)auVar7._8_8_ >> 0x20),&uStack_90);
+                  auVar8._4_12_ = auVar7._4_12_;
+                  auVar8._0_4_ = uStack_78;
+                  auVar9._12_4_ = auVar7._12_4_;
+                  auVar9._0_8_ = auVar8._0_8_;
+                  auVar9._8_4_ = uStack_90;
+                  uVar45 = FloatVectorSub(auVar9._8_8_,auVar9._0_8_,2,0x20);
+                  uVar45 = FloatVectorMult(uVar47,uVar45,2,0x20);
+                  uVar45 = FloatVectorAdd(auVar9._0_8_,uVar45,2);
+                  auVar10._4_12_ = auVar9._4_12_;
+                  auVar10._0_4_ = uStack_74;
+                  uStack_90 = (undefined4)uVar45;
+                  auVar11._0_8_ = auVar10._0_8_;
+                  auVar11._8_4_ = uStack_8c;
+                  auVar11._12_4_ = auVar9._12_4_;
+                  __this_07._8_8_ = auVar11._8_8_;
+                  uVar48 = FloatVectorSub(__this_07._8_8_,auVar11._0_8_,2,0x20);
+                  uVar48 = FloatVectorMult(uVar47,uVar48,2,0x20);
+                  __this_07._0_8_ = FloatVectorAdd(auVar11._0_8_,uVar48,2);
+                  uStack_8c = (undefined4)__this_07._0_8_;
+                  pUVar3 = __this->m_buyBtn;
+                  __this_08.m_XMin = UnityEngine.Rect::get_width(__this_07,&uStack_88);
+                  __this_08.m_YMin = (float)extraout_var_04._0_4_;
+                  __this_08.m_Width = (float)extraout_var_04._4_4_;
+                  __this_08.m_Height = (float)extraout_var_04._8_4_;
+                  uVar46 = FloatVectorMult(CONCAT44(extraout_r0_10,extraout_r0_10),
+                                           0x3f0000003f000000,2,0x20);
+                  uVar48 = CONCAT44(extraout_r0_04,uStack_8c);
+                  uVar45 = FloatVectorSub(uVar45,uVar46,2,0x20);
+                  __this_09.m_XMin = UnityEngine.Rect::get_height(__this_08,&uStack_88);
+                  __this_09.m_YMin = (float)extraout_var_05._0_4_;
+                  __this_09.m_Width = (float)extraout_var_05._4_4_;
+                  __this_09.m_Height = (float)extraout_var_05._8_4_;
+                  uVar46 = FloatVectorMult(CONCAT44(extraout_r0_11,extraout_r0_11),
+                                           0x3f0000003f000000,2,0x20);
+                  __this_01 = (FrUIText *)uVar45;
+                  uVar45 = FloatVectorSub(uVar48,uVar46,2,0x20);
+                  __this_10.m_XMin = UnityEngine.Rect::get_width(__this_09,&uStack_88);
+                  __this_10.m_YMin = (float)extraout_var_06._0_4_;
+                  __this_10.m_Width = (float)extraout_var_06._4_4_;
+                  __this_10.m_Height = (float)extraout_var_06._8_4_;
+                  __this_11.m_XMin = UnityEngine.Rect::get_height(__this_10,&uStack_88);
+                  __this_11.m_YMin = (float)extraout_var_07._0_4_;
+                  __this_11.m_Width = (float)extraout_var_07._4_4_;
+                  __this_11.m_Height = (float)extraout_var_07._8_4_;
                   uStack_2cc = 0;
-                  plStack_2d0 = param_4;
-                  uStack_220 = uVar11;
-                  uStack_21c = uVar12;
-                  uStack_218 = uVar13;
-                  plStack_214 = plVar14;
-                  UnityEngine.Rect::_ctor(&uStack_220,plVar3,(int)uVar19,param_2);
+                  pUStack_2d0 = extraout_r0_13;
+                  pvStack_220 = pvVar35;
+                  pvStack_21c = pvVar36;
+                  pvStack_218 = pvVar37;
+                  pUStack_214 = pUVar38;
+                  UnityEngine.Rect::_ctor
+                            (__this_11,(float)extraout_d2_00,
+                             (float)((ulonglong)extraout_d2_00 >> 0x20),(float)extraout_d3_00,
+                             (float)((ulonglong)extraout_d3_00 >> 0x20),&pvStack_220);
                   uVar5 = 0;
-                  if (iVar7 != 0) {
-                    plStack_2d0 = plStack_214;
-                    UINumericButton::set_Rect(iVar7,uStack_220,uStack_21c,uStack_218);
-                    uVar5 = UnityEngine.Rect::get_x(&plStack_70,0);
-                    if (*(int *)((int)param_1 + 0x3c) != 0) {
-                      uVar2 = *(undefined4 *)(*(int *)((int)param_1 + 0x3c) + 0x70);
-                      uVar20 = UnityEngine.Rect::get_y(&plStack_70,0);
-                      iVar7 = (int)((ulonglong)uVar20 >> 0x20);
-                      param_2 = (longlong *)uVar20;
-                      iVar6 = *(int *)((int)param_1 + 0x3c);
-                      if (iVar6 != 0) {
-                        iVar7 = (int)param_1[9];
+                  method = extraout_r0_12;
+                  in_r3 = extraout_r0_13;
+                  if (pUVar3 != (UINumericButton *)0x0) {
+                    pUStack_2d0 = pUStack_214;
+                    UINumericButton::set_Rect(pUVar3,__this_11,pvStack_220);
+                    __this_12.m_XMin = UnityEngine.Rect::get_x(__this_11,apvStack_70);
+                    __this_12.m_YMin = (float)extraout_var_08._0_4_;
+                    __this_12.m_Width = (float)extraout_var_08._4_4_;
+                    __this_12.m_Height = (float)extraout_var_08._8_4_;
+                    uVar5 = extraout_r0_14;
+                    in_r3 = extraout_r0_13;
+                    if (__this->m_props != (UISliderProps *)0x0) {
+                      fVar40 = (__this->m_props->m_propsIconOffset).x;
+                      UnityEngine.Rect::get_y(__this_12,apvStack_70);
+                      pUVar2 = __this->m_props;
+                      pUVar4 = extraout_r1_00;
+                      if (pUVar2 != (UISliderProps *)0x0) {
+                        pUVar4 = __this->m_plateImg;
                       }
-                      if (iVar6 != 0 && iVar7 != 0) {
-                        uVar4 = *(undefined4 *)(iVar6 + 0x74);
-                        param_3 = 0;
-                        UIImage::get_Rect(&lStack_230,iVar7,0);
-                        lStack_160 = lStack_230;
-                        uStack_158 = uStack_228;
-                        plVar3 = (longlong *)UnityEngine.Rect::get_width(&lStack_160,0);
-                        if ((int)param_1[9] != 0) {
-                          UIImage::get_Rect(&lStack_240,(int)param_1[9],0);
-                          uVar20 = FloatVectorAdd(CONCAT44(param_2,param_2),
-                                                  CONCAT44(0x3f000000,uVar4),2);
-                          uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),
-                                                  CONCAT44((int)((ulonglong)uVar19 >> 0x20),uVar2),2
-                                                 );
-                          lStack_170 = lStack_240;
-                          uStack_168 = uStack_238;
-                          plStack_2d0 = (longlong *)UnityEngine.Rect::get_height(&lStack_170,0);
+                      method = extraout_r0_15;
+                      in_r3 = extraout_r0_13;
+                      if (pUVar2 != (UISliderProps *)0x0 && pUVar4 != (UIImage *)0x0) {
+                        fVar43 = (pUVar2->m_propsIconOffset).y;
+                        in_r2 = 0;
+                        UVar6 = UIImage::get_Rect((UIImage *)(auStack_240 + 0x10),pUVar4);
+                        lStack_160 = auStack_240._16_8_;
+                        pvStack_158 = (void *)auStack_240._24_4_;
+                        pUStack_154 = (UISliderProps_UIPropsBoxIcon *)auStack_240._28_4_;
+                        UnityEngine.Rect::get_width(UVar6,&lStack_160);
+                        __this_01 = extraout_r0_16;
+                        in_r3 = extraout_r0_13;
+                        if (__this->m_plateImg != (UIImage *)0x0) {
+                          UVar6 = UIImage::get_Rect((UIImage *)auStack_240,__this->m_plateImg);
+                          FloatVectorAdd(CONCAT44(extraout_r0_15,extraout_r0_15),
+                                         CONCAT44(0x3f000000,fVar43),2);
+                          FloatVectorAdd(CONCAT44(extraout_r0_14,extraout_r0_14),
+                                         CONCAT44((int)((ulonglong)uVar45 >> 0x20),fVar40),2);
+                          lStack_170 = auStack_240._0_8_;
+                          pvStack_168 = (void *)auStack_240._8_4_;
+                          pUStack_164 = (UISliderProps_UIPropsBoxIcon *)auStack_240._12_4_;
+                          __this_13.m_XMin = UnityEngine.Rect::get_height(UVar6,&lStack_170);
+                          __this_13.m_YMin = (float)extraout_var_09._0_4_;
+                          __this_13.m_Width = (float)extraout_var_09._4_4_;
+                          __this_13.m_Height = (float)extraout_var_09._8_4_;
                           uStack_2cc = 0;
-                          UnityEngine.Rect::_ctor(&uStack_a0,(int)uVar19,(int)uVar20,plVar3);
-                          uVar5 = UnityEngine.Rect::get_x(&uStack_a0,0);
-                          uVar2 = UnityEngine.Rect::get_width(&uStack_a0,0);
-                          uVar4 = UnityEngine.Rect::get_y(&uStack_a0,0);
-                          uVar16 = UnityEngine.Rect::get_height(&uStack_a0,0);
-                          uVar19 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,2,0x20);
-                          uVar20 = FloatVectorMult(CONCAT44(uVar16,uVar16),0x3f0000003f000000,2,0x20
-                                                  );
-                          uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),uVar19,2);
-                          uVar20 = FloatVectorAdd(CONCAT44(uVar4,uVar4),uVar20,2);
-                          UnityEngine.Vector2::_ctor(&uStack_a8,(int)uVar19,(int)uVar20,0);
-                          uVar19 = FloatVectorSub(CONCAT44(extraout_s3_00,uStack_a8),
-                                                  CONCAT44(extraout_s1_00,uStack_78),2,0x20);
-                          uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                          uVar20 = FloatVectorAdd(CONCAT44(extraout_s1_00,uStack_78),uVar19,2);
-                          uStack_a8 = (undefined4)uVar20;
-                          uVar19 = FloatVectorSub(CONCAT44(extraout_s3_00,uStack_a4),
-                                                  CONCAT44(extraout_s1_00,uStack_74),2,0x20);
-                          uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                          uVar19 = FloatVectorAdd(CONCAT44(extraout_s1_00,uStack_74),uVar19,2);
-                          uStack_a4 = (undefined4)uVar19;
-                          plVar8 = *(longlong **)(param_1 + 9);
-                          uVar5 = UnityEngine.Rect::get_width(uStack_a4,&uStack_a0,0);
-                          uVar19 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-                          uVar9 = CONCAT44(param_2,uStack_a4);
-                          uVar19 = FloatVectorSub(uVar20,uVar19,2,0x20);
-                          uVar5 = UnityEngine.Rect::get_height(&uStack_a0,0);
-                          uVar20 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-                          plVar3 = (longlong *)uVar19;
-                          uVar19 = FloatVectorSub(uVar9,uVar20,2,0x20);
-                          uVar5 = UnityEngine.Rect::get_width(&uStack_a0,0);
-                          param_4 = (longlong *)UnityEngine.Rect::get_height(&uStack_a0,0);
+                          UnityEngine.Rect::_ctor
+                                    (__this_13,(float)extraout_d2_01,
+                                     (float)((ulonglong)extraout_d2_01 >> 0x20),
+                                     (float)extraout_d3_01,
+                                     (float)((ulonglong)extraout_d3_01 >> 0x20),&uStack_a0);
+                          __this_14.m_XMin = UnityEngine.Rect::get_x(__this_13,&uStack_a0);
+                          __this_14.m_YMin = (float)extraout_var_10._0_4_;
+                          __this_14.m_Width = (float)extraout_var_10._4_4_;
+                          __this_14.m_Height = (float)extraout_var_10._8_4_;
+                          __this_15.m_XMin = UnityEngine.Rect::get_width(__this_14,&uStack_a0);
+                          __this_15.m_YMin = (float)extraout_var_11._0_4_;
+                          __this_15.m_Width = (float)extraout_var_11._4_4_;
+                          __this_15.m_Height = (float)extraout_var_11._8_4_;
+                          __this_16.m_XMin = UnityEngine.Rect::get_y(__this_15,&uStack_a0);
+                          __this_16.m_YMin = (float)extraout_var_12._0_4_;
+                          __this_16.m_Width = (float)extraout_var_12._4_4_;
+                          __this_16.m_Height = (float)extraout_var_12._8_4_;
+                          UnityEngine.Rect::get_height(__this_16,&uStack_a0);
+                          uVar48 = FloatVectorMult(CONCAT44(extraout_r0_18,extraout_r0_18),
+                                                   0x3f0000003f000000,2,0x20);
+                          uVar45 = FloatVectorMult(CONCAT44(extraout_r0_20,extraout_r0_20),
+                                                   0x3f0000003f000000,2,0x20);
+                          auVar12._0_8_ =
+                               (UnityEngine_Vector2)
+                               FloatVectorAdd(CONCAT44(extraout_r0_17,extraout_r0_17),uVar48,2);
+                          auVar12._8_8_ =
+                               FloatVectorAdd(CONCAT44(extraout_r0_19,extraout_r0_19),uVar45,2);
+                          UnityEngine.Vector2::_ctor
+                                    (auVar12._0_8_,(float)auVar12._8_8_,
+                                     (float)((ulonglong)auVar12._8_8_ >> 0x20),&uStack_a8);
+                          auVar13._4_12_ = auVar12._4_12_;
+                          auVar13._0_4_ = uStack_78;
+                          auVar14._12_4_ = auVar12._12_4_;
+                          auVar14._0_8_ = auVar13._0_8_;
+                          auVar14._8_4_ = uStack_a8;
+                          uVar45 = FloatVectorSub(auVar14._8_8_,auVar14._0_8_,2,0x20);
+                          uVar45 = FloatVectorMult(uVar47,uVar45,2,0x20);
+                          uVar45 = FloatVectorAdd(auVar14._0_8_,uVar45,2);
+                          auVar15._4_12_ = auVar14._4_12_;
+                          auVar15._0_4_ = uStack_74;
+                          uStack_a8 = (undefined4)uVar45;
+                          auVar16._0_8_ = auVar15._0_8_;
+                          auVar16._8_4_ = uStack_a4;
+                          auVar16._12_4_ = auVar14._12_4_;
+                          __this_17._8_8_ = auVar16._8_8_;
+                          uVar48 = FloatVectorSub(__this_17._8_8_,auVar16._0_8_,2,0x20);
+                          uVar48 = FloatVectorMult(uVar47,uVar48,2,0x20);
+                          __this_17._0_8_ = FloatVectorAdd(auVar16._0_8_,uVar48,2);
+                          uStack_a4 = (undefined4)__this_17._0_8_;
+                          method = __this->m_plateImg;
+                          __this_18.m_XMin = UnityEngine.Rect::get_width(__this_17,&uStack_a0);
+                          __this_18.m_YMin = (float)extraout_var_13._0_4_;
+                          __this_18.m_Width = (float)extraout_var_13._4_4_;
+                          __this_18.m_Height = (float)extraout_var_13._8_4_;
+                          uVar46 = FloatVectorMult(CONCAT44(extraout_r0_21,extraout_r0_21),
+                                                   0x3f0000003f000000,2,0x20);
+                          uVar48 = CONCAT44(extraout_r0_15,uStack_a4);
+                          uVar45 = FloatVectorSub(uVar45,uVar46,2,0x20);
+                          __this_19.m_XMin = UnityEngine.Rect::get_height(__this_18,&uStack_a0);
+                          __this_19.m_YMin = (float)extraout_var_14._0_4_;
+                          __this_19.m_Width = (float)extraout_var_14._4_4_;
+                          __this_19.m_Height = (float)extraout_var_14._8_4_;
+                          uVar46 = FloatVectorMult(CONCAT44(extraout_r0_22,extraout_r0_22),
+                                                   0x3f0000003f000000,2,0x20);
+                          __this_01 = (FrUIText *)uVar45;
+                          uVar45 = FloatVectorSub(uVar48,uVar46,2,0x20);
+                          __this_20.m_XMin = UnityEngine.Rect::get_width(__this_19,&uStack_a0);
+                          __this_20.m_YMin = (float)extraout_var_15._0_4_;
+                          __this_20.m_Width = (float)extraout_var_15._4_4_;
+                          __this_20.m_Height = (float)extraout_var_15._8_4_;
+                          __this_21.m_XMin = UnityEngine.Rect::get_height(__this_20,&uStack_a0);
+                          __this_21.m_YMin = (float)extraout_var_16._0_4_;
+                          __this_21.m_Width = (float)extraout_var_16._4_4_;
+                          __this_21.m_Height = (float)extraout_var_16._8_4_;
                           uStack_2cc = 0;
-                          plStack_2d0 = param_4;
-                          uStack_250 = uVar11;
-                          uStack_24c = uVar12;
-                          uStack_248 = uVar13;
-                          plStack_244 = plVar14;
-                          UnityEngine.Rect::_ctor(&uStack_250,plVar3,(int)uVar19,uVar5);
-                          param_2 = plVar8;
-                          if (plVar8 != (longlong *)0x0) {
-                            plStack_2d0 = plStack_244;
+                          pUStack_2d0 = extraout_r0_24;
+                          pvStack_250 = pvVar35;
+                          pvStack_24c = pvVar36;
+                          pvStack_248 = pvVar37;
+                          pUStack_244 = pUVar38;
+                          UnityEngine.Rect::_ctor
+                                    (__this_21,(float)extraout_d2_02,
+                                     (float)((ulonglong)extraout_d2_02 >> 0x20),
+                                     (float)extraout_d3_02,
+                                     (float)((ulonglong)extraout_d3_02 >> 0x20),&pvStack_250);
+                          uVar5 = extraout_r0_23;
+                          in_r3 = extraout_r0_24;
+                          if (method != (UIImage *)0x0) {
+                            pUStack_2d0 = pUStack_244;
                             uStack_2cc = 0;
-                            UIImage::set_Rect(plVar8,uStack_250,uStack_24c,uStack_248);
-                            uVar5 = UnityEngine.Rect::get_x(&plStack_70,0);
-                            if (*(int *)((int)param_1 + 0x3c) != 0) {
-                              uVar2 = *(undefined4 *)(*(int *)((int)param_1 + 0x3c) + 0x70);
-                              uVar20 = UnityEngine.Rect::get_y(&plStack_70,0);
-                              iVar7 = (int)((ulonglong)uVar20 >> 0x20);
-                              plVar8 = (longlong *)uVar20;
-                              iVar6 = *(int *)((int)param_1 + 0x3c);
-                              if (iVar6 != 0) {
-                                iVar7 = *(int *)((int)param_1 + 0x4c);
+                            UIImage::set_Rect(method,__this_21,pvStack_250);
+                            __this_22.m_XMin = UnityEngine.Rect::get_x(__this_21,apvStack_70);
+                            __this_22.m_YMin = (float)extraout_var_17._0_4_;
+                            __this_22.m_Width = (float)extraout_var_17._4_4_;
+                            __this_22.m_Height = (float)extraout_var_17._8_4_;
+                            uVar5 = extraout_r0_25;
+                            in_r3 = extraout_r0_24;
+                            if (__this->m_props != (UISliderProps *)0x0) {
+                              fVar40 = (__this->m_props->m_propsIconOffset).x;
+                              UnityEngine.Rect::get_y(__this_22,apvStack_70);
+                              pUVar2 = __this->m_props;
+                              pUVar4 = extraout_r1_01;
+                              if (pUVar2 != (UISliderProps *)0x0) {
+                                pUVar4 = __this->m_propsImg;
                               }
-                              param_2 = plVar8;
-                              if (iVar6 != 0 && iVar7 != 0) {
-                                uVar4 = *(undefined4 *)(iVar6 + 0x74);
-                                param_3 = 0;
-                                UIImage::get_Rect(&lStack_260,iVar7,0);
-                                lStack_180 = lStack_260;
-                                uStack_178 = uStack_258;
-                                plVar3 = (longlong *)UnityEngine.Rect::get_width(&lStack_180,0);
-                                if (*(int *)((int)param_1 + 0x4c) != 0) {
-                                  UIImage::get_Rect(&lStack_270,*(int *)((int)param_1 + 0x4c),0);
-                                  uVar20 = FloatVectorAdd(CONCAT44(plVar8,plVar8),
-                                                          CONCAT44(0x3f000000,uVar4),2);
-                                  uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),
-                                                          CONCAT44((int)((ulonglong)uVar19 >> 0x20),
-                                                                   uVar2),2);
-                                  lStack_190 = lStack_270;
-                                  uStack_188 = uStack_268;
-                                  plStack_2d0 = (longlong *)
-                                                UnityEngine.Rect::get_height(&lStack_190,0);
-                                  uStack_2cc = 0;
-                                  UnityEngine.Rect::_ctor(&uStack_b8,(int)uVar19,(int)uVar20,plVar3)
+                              method = extraout_r0_26;
+                              in_r3 = extraout_r0_24;
+                              if (pUVar2 != (UISliderProps *)0x0 && pUVar4 != (UIImage *)0x0) {
+                                fVar43 = (pUVar2->m_propsIconOffset).y;
+                                in_r2 = 0;
+                                UVar6 = UIImage::get_Rect((UIImage *)(auStack_270 + 0x10),pUVar4);
+                                lStack_180 = auStack_270._16_8_;
+                                pvStack_178 = (void *)auStack_270._24_4_;
+                                pUStack_174 = (UISliderProps_UIPropsBoxIcon *)auStack_270._28_4_;
+                                UnityEngine.Rect::get_width(UVar6,&lStack_180);
+                                __this_01 = extraout_r0_27;
+                                in_r3 = extraout_r0_24;
+                                if (__this->m_propsImg != (UIImage *)0x0) {
+                                  UVar6 = UIImage::get_Rect((UIImage *)auStack_270,
+                                                            __this->m_propsImg);
+                                  FloatVectorAdd(CONCAT44(extraout_r0_26,extraout_r0_26),
+                                                 CONCAT44(0x3f000000,fVar43),2);
+                                  FloatVectorAdd(CONCAT44(extraout_r0_25,extraout_r0_25),
+                                                 CONCAT44((int)((ulonglong)uVar45 >> 0x20),fVar40),2
+                                                );
+                                  lStack_190 = auStack_270._0_8_;
+                                  pvStack_188 = (void *)auStack_270._8_4_;
+                                  pUStack_184 = (UISliderProps_UIPropsBoxIcon *)auStack_270._12_4_;
+                                  __this_23.m_XMin = UnityEngine.Rect::get_height(UVar6,&lStack_190)
                                   ;
-                                  uVar5 = UnityEngine.Rect::get_x(&uStack_b8,0);
-                                  uVar2 = UnityEngine.Rect::get_width(&uStack_b8,0);
-                                  uVar4 = UnityEngine.Rect::get_y(&uStack_b8,0);
-                                  uVar16 = UnityEngine.Rect::get_height(&uStack_b8,0);
-                                  uVar19 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,
-                                                           2,0x20);
-                                  uVar20 = FloatVectorMult(CONCAT44(uVar16,uVar16),
+                                  __this_23.m_YMin = (float)extraout_var_18._0_4_;
+                                  __this_23.m_Width = (float)extraout_var_18._4_4_;
+                                  __this_23.m_Height = (float)extraout_var_18._8_4_;
+                                  uStack_2cc = 0;
+                                  UnityEngine.Rect::_ctor
+                                            (__this_23,(float)extraout_d2_03,
+                                             (float)((ulonglong)extraout_d2_03 >> 0x20),
+                                             (float)extraout_d3_03,
+                                             (float)((ulonglong)extraout_d3_03 >> 0x20),&uStack_b8);
+                                  __this_24.m_XMin = UnityEngine.Rect::get_x(__this_23,&uStack_b8);
+                                  __this_24.m_YMin = (float)extraout_var_19._0_4_;
+                                  __this_24.m_Width = (float)extraout_var_19._4_4_;
+                                  __this_24.m_Height = (float)extraout_var_19._8_4_;
+                                  __this_25.m_XMin =
+                                       UnityEngine.Rect::get_width(__this_24,&uStack_b8);
+                                  __this_25.m_YMin = (float)extraout_var_20._0_4_;
+                                  __this_25.m_Width = (float)extraout_var_20._4_4_;
+                                  __this_25.m_Height = (float)extraout_var_20._8_4_;
+                                  __this_26.m_XMin = UnityEngine.Rect::get_y(__this_25,&uStack_b8);
+                                  __this_26.m_YMin = (float)extraout_var_21._0_4_;
+                                  __this_26.m_Width = (float)extraout_var_21._4_4_;
+                                  __this_26.m_Height = (float)extraout_var_21._8_4_;
+                                  UnityEngine.Rect::get_height(__this_26,&uStack_b8);
+                                  uVar48 = FloatVectorMult(CONCAT44(extraout_r0_29,extraout_r0_29),
                                                            0x3f0000003f000000,2,0x20);
-                                  uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),uVar19,2);
-                                  uVar20 = FloatVectorAdd(CONCAT44(uVar4,uVar4),uVar20,2);
-                                  UnityEngine.Vector2::_ctor(&uStack_c0,(int)uVar19,(int)uVar20,0);
-                                  uVar19 = FloatVectorSub(CONCAT44(extraout_s3_01,uStack_c0),
-                                                          CONCAT44(extraout_s1_01,uStack_78),2,0x20)
-                                  ;
-                                  uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                                  uVar20 = FloatVectorAdd(CONCAT44(extraout_s1_01,uStack_78),uVar19,
-                                                          2);
-                                  uStack_c0 = (undefined4)uVar20;
-                                  uVar19 = FloatVectorSub(CONCAT44(extraout_s3_01,uStack_bc),
-                                                          CONCAT44(extraout_s1_01,uStack_74),2,0x20)
-                                  ;
-                                  uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                                  uVar19 = FloatVectorAdd(CONCAT44(extraout_s1_01,uStack_74),uVar19,
-                                                          2);
-                                  uStack_bc = (undefined4)uVar19;
-                                  param_2 = *(longlong **)((int)param_1 + 0x4c);
-                                  uVar5 = UnityEngine.Rect::get_width(uStack_bc,&uStack_b8,0);
-                                  uVar19 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,
-                                                           2,0x20);
-                                  uVar9 = CONCAT44(plVar8,uStack_bc);
-                                  uVar19 = FloatVectorSub(uVar20,uVar19,2,0x20);
-                                  uVar5 = UnityEngine.Rect::get_height(&uStack_b8,0);
-                                  uVar20 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,
-                                                           2,0x20);
-                                  plVar3 = (longlong *)uVar19;
-                                  uVar19 = FloatVectorSub(uVar9,uVar20,2,0x20);
-                                  uVar5 = UnityEngine.Rect::get_width(&uStack_b8,0);
-                                  param_4 = (longlong *)UnityEngine.Rect::get_height(&uStack_b8,0);
+                                  uVar45 = FloatVectorMult(CONCAT44(extraout_r0_31,extraout_r0_31),
+                                                           0x3f0000003f000000,2,0x20);
+                                  auVar17._0_8_ =
+                                       (UnityEngine_Vector2)
+                                       FloatVectorAdd(CONCAT44(extraout_r0_28,extraout_r0_28),uVar48
+                                                      ,2);
+                                  auVar17._8_8_ =
+                                       FloatVectorAdd(CONCAT44(extraout_r0_30,extraout_r0_30),uVar45
+                                                      ,2);
+                                  UnityEngine.Vector2::_ctor
+                                            (auVar17._0_8_,(float)auVar17._8_8_,
+                                             (float)((ulonglong)auVar17._8_8_ >> 0x20),&uStack_c0);
+                                  auVar18._4_12_ = auVar17._4_12_;
+                                  auVar18._0_4_ = uStack_78;
+                                  auVar19._12_4_ = auVar17._12_4_;
+                                  auVar19._0_8_ = auVar18._0_8_;
+                                  auVar19._8_4_ = uStack_c0;
+                                  uVar45 = FloatVectorSub(auVar19._8_8_,auVar19._0_8_,2,0x20);
+                                  uVar45 = FloatVectorMult(uVar47,uVar45,2,0x20);
+                                  uVar45 = FloatVectorAdd(auVar19._0_8_,uVar45,2);
+                                  auVar20._4_12_ = auVar19._4_12_;
+                                  auVar20._0_4_ = uStack_74;
+                                  uStack_c0 = (undefined4)uVar45;
+                                  auVar21._0_8_ = auVar20._0_8_;
+                                  auVar21._8_4_ = uStack_bc;
+                                  auVar21._12_4_ = auVar19._12_4_;
+                                  __this_27._8_8_ = auVar21._8_8_;
+                                  uVar48 = FloatVectorSub(__this_27._8_8_,auVar21._0_8_,2,0x20);
+                                  uVar48 = FloatVectorMult(uVar47,uVar48,2,0x20);
+                                  __this_27._0_8_ = FloatVectorAdd(auVar21._0_8_,uVar48,2);
+                                  uStack_bc = (undefined4)__this_27._0_8_;
+                                  method = __this->m_propsImg;
+                                  __this_28.m_XMin =
+                                       UnityEngine.Rect::get_width(__this_27,&uStack_b8);
+                                  __this_28.m_YMin = (float)extraout_var_22._0_4_;
+                                  __this_28.m_Width = (float)extraout_var_22._4_4_;
+                                  __this_28.m_Height = (float)extraout_var_22._8_4_;
+                                  uVar46 = FloatVectorMult(CONCAT44(extraout_r0_32,extraout_r0_32),
+                                                           0x3f0000003f000000,2,0x20);
+                                  uVar48 = CONCAT44(extraout_r0_26,uStack_bc);
+                                  uVar45 = FloatVectorSub(uVar45,uVar46,2,0x20);
+                                  __this_29.m_XMin =
+                                       UnityEngine.Rect::get_height(__this_28,&uStack_b8);
+                                  __this_29.m_YMin = (float)extraout_var_23._0_4_;
+                                  __this_29.m_Width = (float)extraout_var_23._4_4_;
+                                  __this_29.m_Height = (float)extraout_var_23._8_4_;
+                                  uVar46 = FloatVectorMult(CONCAT44(extraout_r0_33,extraout_r0_33),
+                                                           0x3f0000003f000000,2,0x20);
+                                  __this_01 = (FrUIText *)uVar45;
+                                  uVar45 = FloatVectorSub(uVar48,uVar46,2,0x20);
+                                  __this_30.m_XMin =
+                                       UnityEngine.Rect::get_width(__this_29,&uStack_b8);
+                                  __this_30.m_YMin = (float)extraout_var_24._0_4_;
+                                  __this_30.m_Width = (float)extraout_var_24._4_4_;
+                                  __this_30.m_Height = (float)extraout_var_24._8_4_;
+                                  __this_31.m_XMin =
+                                       UnityEngine.Rect::get_height(__this_30,&uStack_b8);
+                                  __this_31.m_YMin = (float)extraout_var_25._0_4_;
+                                  __this_31.m_Width = (float)extraout_var_25._4_4_;
+                                  __this_31.m_Height = (float)extraout_var_25._8_4_;
                                   uStack_2cc = 0;
-                                  plStack_2d0 = param_4;
-                                  uStack_280 = uVar11;
-                                  uStack_27c = uVar12;
-                                  uStack_278 = uVar13;
-                                  plStack_274 = plVar14;
-                                  UnityEngine.Rect::_ctor(&uStack_280,plVar3,(int)uVar19,uVar5);
-                                  if (param_2 != (longlong *)0x0) {
-                                    plStack_2d0 = plStack_274;
+                                  pUStack_2d0 = extraout_r0_35;
+                                  pvStack_280 = pvVar35;
+                                  pvStack_27c = pvVar36;
+                                  pvStack_278 = pvVar37;
+                                  pUStack_274 = pUVar38;
+                                  UnityEngine.Rect::_ctor
+                                            (__this_31,(float)extraout_d2_04,
+                                             (float)((ulonglong)extraout_d2_04 >> 0x20),
+                                             (float)extraout_d3_04,
+                                             (float)((ulonglong)extraout_d3_04 >> 0x20),&pvStack_280
+                                            );
+                                  uVar5 = extraout_r0_34;
+                                  in_r3 = extraout_r0_35;
+                                  if (method != (UIImage *)0x0) {
+                                    pUStack_2d0 = pUStack_274;
                                     uStack_2cc = 0;
-                                    UIImage::set_Rect(param_2,uStack_280,uStack_27c,uStack_278);
-                                    plVar3 = (longlong *)UnityEngine.Rect::get_x(&plStack_70,0);
-                                    if (*(int *)((int)param_1 + 0x3c) != 0) {
-                                      uVar16 = (undefined4)((ulonglong)uVar19 >> 0x20);
-                                      uVar4 = *(undefined4 *)(*(int *)((int)param_1 + 0x3c) + 0x80);
+                                    UIImage::set_Rect(method,__this_31,pvStack_280);
+                                    __this_32.m_XMin =
+                                         UnityEngine.Rect::get_x(__this_31,apvStack_70);
+                                    __this_32.m_YMin = (float)extraout_var_26._0_4_;
+                                    __this_32.m_Width = (float)extraout_var_26._4_4_;
+                                    __this_32.m_Height = (float)extraout_var_26._8_4_;
+                                    __this_01 = extraout_r0_36;
+                                    in_r3 = extraout_r0_35;
+                                    if (__this->m_props != (UISliderProps *)0x0) {
+                                      uVar42 = (undefined4)((ulonglong)uVar45 >> 0x20);
+                                      fVar40 = (__this->m_props->m_descriptionOffset).x;
                                       uVar5 = 0;
-                                      uVar2 = UnityEngine.Rect::get_y(&plStack_70,0);
-                                      iVar7 = *(int *)((int)param_1 + 0x3c);
-                                      if (iVar7 != 0) {
-                                        uVar20 = FixedToFP(CONCAT44(extraout_s3_02,
-                                                                    *(undefined4 *)(iVar7 + 0x68)),0
-                                                           ,0,0,0x20);
-                                        uVar10 = FloatVectorAdd(CONCAT44(plVar3,plVar3),
-                                                                CONCAT44(uVar16,uVar4),2);
-                                        uVar9 = FloatVectorAdd(CONCAT44(uVar2,uVar2),
-                                                               CONCAT44(extraout_s5,
-                                                                        *(undefined4 *)
-                                                                         (iVar7 + 0x84)),2);
+                                      UnityEngine.Rect::get_y(__this_32,apvStack_70);
+                                      auVar22._0_8_ = extraout_var_27._0_8_ << 0x20;
+                                      pUVar2 = __this->m_props;
+                                      in_r3 = extraout_r0_35;
+                                      if (pUVar2 != (UISliderProps *)0x0) {
+                                        auVar22._12_4_ = extraout_var_27._8_4_;
+                                        auVar22._8_4_ = pUVar2->m_propsDescriptionWidth;
+                                        auVar23._8_8_ = FixedToFP(auVar22._8_8_,0,0,0,0x20);
+                                        auVar23._0_8_ = auVar22._0_8_;
+                                        auVar24._4_12_ = auVar23._4_12_;
+                                        auVar24._0_4_ = pUVar2->m_propsDescriptionHeight;
+                                        uVar48 = FloatVectorAdd(CONCAT44(extraout_r0_36,
+                                                                         extraout_r0_36),
+                                                                CONCAT44(uVar42,fVar40),2);
+                                        uVar45 = FloatVectorAdd(CONCAT44(extraout_r0_37,
+                                                                         extraout_r0_37),
+                                                                CONCAT44(extraout_s5,
+                                                                         (pUVar2->
+                                                  m_descriptionOffset).y),2);
                                         uStack_2cc = 0;
-                                        uVar19 = FixedToFP(CONCAT44(extraout_s1_02,
-                                                                    *(undefined4 *)(iVar7 + 0x6c)),0
-                                                           ,0,0,0x20);
-                                        plStack_2d0 = (longlong *)uVar19;
+                                        __this_33._0_8_ = FixedToFP(auVar24._0_8_,0,0,0,0x20);
+                                        pUStack_2d0 = (UISliderProps_UIPropsBoxIcon *)
+                                                      __this_33._0_8_;
+                                        __this_33.m_Width = (float)(int)auVar23._8_8_;
+                                        __this_33.m_Height =
+                                             (float)(int)((ulonglong)auVar23._8_8_ >> 0x20);
                                         UnityEngine.Rect::_ctor
-                                                  (plStack_2d0,&uStack_d0,(int)uVar10,(int)uVar9,
-                                                   (int)uVar20);
-                                        iVar7 = *(int *)((int)param_1 + 0x3c);
-                                        if (iVar7 != 0) {
-                                          uVar18 = *(undefined4 *)(iVar7 + 0x68);
-                                          uVar17 = *(undefined4 *)(iVar7 + 0x6c);
-                                          param_3 = 0;
-                                          uVar5 = UnityEngine.Rect::get_x(&uStack_d0,0);
-                                          uVar2 = UnityEngine.Rect::get_width(&uStack_d0,0);
-                                          param_2 = (longlong *)
-                                                    UnityEngine.Rect::get_y(&uStack_d0,0);
-                                          uVar4 = UnityEngine.Rect::get_height(&uStack_d0,0);
-                                          uVar19 = FloatVectorMult(CONCAT44(uVar2,uVar2),
+                                                  (__this_33,(float)uVar45,
+                                                   (float)((ulonglong)uVar45 >> 0x20),(float)uVar48,
+                                                   (float)((ulonglong)uVar48 >> 0x20),&uStack_d0);
+                                        pUVar2 = __this->m_props;
+                                        in_r3 = extraout_r0_35;
+                                        if (pUVar2 != (UISliderProps *)0x0) {
+                                          iVar44 = pUVar2->m_propsDescriptionWidth;
+                                          iVar41 = pUVar2->m_propsDescriptionHeight;
+                                          in_r2 = 0;
+                                          __this_34.m_XMin =
+                                               UnityEngine.Rect::get_x(__this_33,&uStack_d0);
+                                          __this_34.m_YMin = (float)extraout_var_28._0_4_;
+                                          __this_34.m_Width = (float)extraout_var_28._4_4_;
+                                          __this_34.m_Height = (float)extraout_var_28._8_4_;
+                                          __this_35.m_XMin =
+                                               UnityEngine.Rect::get_width(__this_34,&uStack_d0);
+                                          __this_35.m_YMin = (float)extraout_var_29._0_4_;
+                                          __this_35.m_Width = (float)extraout_var_29._4_4_;
+                                          __this_35.m_Height = (float)extraout_var_29._8_4_;
+                                          __this_36.m_XMin =
+                                               UnityEngine.Rect::get_y(__this_35,&uStack_d0);
+                                          __this_36.m_YMin = (float)extraout_var_30._0_4_;
+                                          __this_36.m_Width = (float)extraout_var_30._4_4_;
+                                          __this_36.m_Height = (float)extraout_var_30._8_4_;
+                                          UnityEngine.Rect::get_height(__this_36,&uStack_d0);
+                                          uVar48 = FloatVectorMult(CONCAT44(extraout_r0_39,
+                                                                            extraout_r0_39),
                                                                    0x3f0000003f000000,2,0x20);
-                                          uVar20 = FloatVectorMult(CONCAT44(uVar4,uVar4),
+                                          uVar45 = FloatVectorMult(CONCAT44(extraout_r0_41,
+                                                                            extraout_r0_41),
                                                                    0x3f0000003f000000,2,0x20);
-                                          uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),uVar19,2);
-                                          uVar20 = FloatVectorAdd(CONCAT44(param_2,param_2),uVar20,2
-                                                                 );
+                                          auVar25._0_8_ =
+                                               (UnityEngine_Vector2)
+                                               FloatVectorAdd(CONCAT44(extraout_r0_38,extraout_r0_38
+                                                                      ),uVar48,2);
+                                          auVar25._8_8_ =
+                                               FloatVectorAdd(CONCAT44(extraout_r0_40,extraout_r0_40
+                                                                      ),uVar45,2);
                                           UnityEngine.Vector2::_ctor
-                                                    (&uStack_d8,(int)uVar19,(int)uVar20,0);
-                                          uVar9 = FixedToFP(CONCAT44(uVar16,uVar17),0,0,0,0x20);
-                                          uVar19 = FixedToFP(CONCAT44(plVar8,uVar18),0,0,0,0x20);
-                                          uVar20 = FloatVectorSub(CONCAT44(extraout_s3_03,uStack_d8)
-                                                                  ,CONCAT44(extraout_s1_03,uStack_78
-                                                                           ),2,0x20);
-                                          uVar9 = FloatVectorMult(uVar21,uVar9,2,0x20);
-                                          uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                                          uVar20 = FloatVectorMult(uVar21,uVar20,2,0x20);
-                                          uVar19 = FPToFixed(uVar19,0,0,3,0x20);
-                                          uVar20 = FloatVectorAdd(CONCAT44(extraout_s1_03,uStack_78)
-                                                                  ,uVar20,2);
-                                          uVar10 = FPToFixed(uVar9,0,0,3,0x20);
-                                          uVar9 = FixedToFP(uVar19,0,0,0,0x20);
-                                          uStack_d8 = (undefined4)uVar20;
-                                          uVar23 = FloatVectorSub(CONCAT44(extraout_s1_03,uStack_d4)
-                                                                  ,CONCAT44(extraout_s7,uStack_74),2
-                                                                  ,0x20);
-                                          uVar19 = FixedToFP(uVar10,0,0,0,0x20);
-                                          uVar22 = FloatVectorMult(uVar9,0x3f0000003f000000,2,0x20);
-                                          uVar10 = FloatVectorMult(uVar21,uVar23,2,0x20);
-                                          uVar23 = FloatVectorMult(uVar19,0x3f0000003f000000,2,0x20)
+                                                    (auVar25._0_8_,(float)auVar25._8_8_,
+                                                     (float)((ulonglong)auVar25._8_8_ >> 0x20),
+                                                     &uStack_d8);
+                                          auVar26._4_12_ = auVar25._4_12_;
+                                          auVar26._0_4_ = uStack_78;
+                                          uVar46 = FixedToFP(CONCAT44(uVar42,iVar41),0,0,0,0x20);
+                                          auVar27._12_4_ = auVar25._12_4_;
+                                          auVar27._0_8_ = auVar26._0_8_;
+                                          auVar27._8_4_ = uStack_d8;
+                                          uVar45 = FixedToFP(CONCAT44(extraout_r0_26,iVar44),0,0,0,
+                                                             0x20);
+                                          uVar48 = FloatVectorSub(auVar27._8_8_,auVar27._0_8_,2,0x20
+                                                                 );
+                                          uVar46 = FloatVectorMult(uVar47,uVar46,2,0x20);
+                                          uVar45 = FloatVectorMult(uVar47,uVar45,2,0x20);
+                                          uVar48 = FloatVectorMult(uVar47,uVar48,2,0x20);
+                                          uVar45 = FPToFixed(uVar45,0,0,3,0x20);
+                                          auVar28._8_8_ = FloatVectorAdd(auVar27._0_8_,uVar48,2);
+                                          auVar28._0_8_ = auVar27._0_8_;
+                                          uVar48 = FPToFixed(uVar46,0,0,3,0x20);
+                                          uVar45 = FixedToFP(uVar45,0,0,0,0x20);
+                                          uStack_d8 = (undefined4)auVar28._8_8_;
+                                          auVar29._4_12_ = auVar28._4_12_;
+                                          auVar29._0_4_ = fStack_d4;
+                                          uVar49 = FloatVectorSub(auVar29._0_8_,
+                                                                  CONCAT44(extraout_s7,uStack_74),2,
+                                                                  0x20);
+                                          __this_37._0_8_ = FixedToFP(uVar48,0,0,0,0x20);
+                                          uVar46 = FloatVectorMult(uVar45,0x3f0000003f000000,2,0x20)
                                           ;
-                                          uVar20 = FloatVectorSub(uVar20,uVar22,2,0x20);
-                                          uVar10 = FloatVectorAdd(CONCAT44(extraout_s7,uStack_74),
-                                                                  uVar10,2);
-                                          uVar22 = FloatVectorSub(uVar10,uVar23,2,0x20);
-                                          uStack_d4 = (undefined4)uVar10;
-                                          plVar3 = *(longlong **)((int)param_1 + 0x54);
+                                          uVar48 = FloatVectorMult(uVar47,uVar49,2,0x20);
+                                          uVar49 = FloatVectorMult(__this_37._0_8_,
+                                                                   0x3f0000003f000000,2,0x20);
+                                          __this_37._8_8_ =
+                                               FloatVectorSub(auVar28._8_8_,uVar46,2,0x20);
+                                          uVar48 = FloatVectorAdd(CONCAT44(extraout_s7,uStack_74),
+                                                                  uVar48,2);
+                                          FloatVectorSub(uVar48,uVar49,2,0x20);
+                                          fStack_d4 = (float)uVar48;
+                                          __this_01 = __this->m_description;
                                           uStack_2cc = 0;
-                                          plStack_2d0 = (longlong *)uVar19;
-                                          uStack_290 = uVar11;
-                                          uStack_28c = uVar12;
-                                          uStack_288 = uVar13;
-                                          plStack_284 = plVar14;
+                                          pUStack_2d0 = (UISliderProps_UIPropsBoxIcon *)
+                                                        __this_37._0_8_;
+                                          auStack_2a0._16_4_ = pvVar35;
+                                          auStack_2a0._20_4_ = pvVar36;
+                                          auStack_2a0._24_4_ = pvVar37;
+                                          auStack_2a0._28_4_ = pUVar38;
                                           UnityEngine.Rect::_ctor
-                                                    (plStack_2d0,&uStack_290,(int)uVar20,(int)uVar22
-                                                     ,(int)uVar9);
-                                          plVar8 = plStack_284;
-                                          if (plVar3 != (longlong *)0x0) {
-                                            plStack_2d0 = plStack_284;
+                                                    (__this_37,(float)uVar45,
+                                                     (float)((ulonglong)uVar45 >> 0x20),fStack_d4,
+                                                     (float)((ulonglong)uVar48 >> 0x20),
+                                                     auStack_2a0 + 0x10);
+                                          uVar1 = auStack_2a0._28_4_;
+                                          uVar5 = extraout_r0_38;
+                                          method = extraout_r0_40;
+                                          in_r3 = extraout_r0_35;
+                                          if (__this_01 != (FrUIText *)0x0) {
+                                            pUStack_2d0 = (UISliderProps_UIPropsBoxIcon *)
+                                                          auStack_2a0._28_4_;
                                             uStack_2cc = 0;
-                                            FrUIText::set_Rect(plVar3,uStack_290,uStack_28c,
-                                                               uStack_288);
-                                            uVar5 = UnityEngine.Rect::get_x(&plStack_70,0);
-                                            param_4 = plVar8;
-                                            if (*(int *)((int)param_1 + 0x3c) != 0) {
-                                              uVar2 = *(undefined4 *)
-                                                       (*(int *)((int)param_1 + 0x3c) + 0x88);
-                                              uVar19 = UnityEngine.Rect::get_y(&plStack_70,0);
-                                              iVar7 = (int)((ulonglong)uVar19 >> 0x20);
-                                              param_2 = (longlong *)uVar19;
-                                              iVar6 = *(int *)((int)param_1 + 0x3c);
-                                              if (iVar6 != 0) {
-                                                iVar7 = (int)param_1[10];
+                                            FrUIText::set_Rect(__this_01,__this_37,
+                                                               (void *)auStack_2a0._16_4_);
+                                            __this_38.m_XMin =
+                                                 UnityEngine.Rect::get_x(__this_37,apvStack_70);
+                                            __this_38.m_YMin = (float)extraout_var_31._0_4_;
+                                            __this_38.m_Width = (float)extraout_var_31._4_4_;
+                                            __this_38.m_Height = (float)extraout_var_31._8_4_;
+                                            uVar5 = extraout_r0_42;
+                                            in_r3 = (UISliderProps_UIPropsBoxIcon *)uVar1;
+                                            if (__this->m_props != (UISliderProps *)0x0) {
+                                              fVar40 = (__this->m_props->m_nameOffset).x;
+                                              UnityEngine.Rect::get_y(__this_38,apvStack_70);
+                                              pUVar2 = __this->m_props;
+                                              pUVar4 = extraout_r1_02;
+                                              if (pUVar2 != (UISliderProps *)0x0) {
+                                                pUVar4 = __this->m_nameImg;
                                               }
-                                              if (iVar6 != 0 && iVar7 != 0) {
-                                                uVar4 = *(undefined4 *)(iVar6 + 0x8c);
-                                                param_3 = 0;
-                                                UIImage::get_Rect(&lStack_2a0,iVar7,0);
-                                                lStack_1a0 = lStack_2a0;
-                                                uStack_198 = uStack_298;
-                                                plVar3 = (longlong *)
-                                                         UnityEngine.Rect::get_width(&lStack_1a0,0);
-                                                if ((int)param_1[10] != 0) {
-                                                  UIImage::get_Rect(&lStack_2b0,(int)param_1[10],0);
-                                                  uVar20 = FloatVectorAdd(CONCAT44(param_2,param_2),
-                                                                          CONCAT44(0x3f000000,uVar4)
-                                                                          ,2);
-                                                  uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),
-                                                                          CONCAT44(uVar16,uVar2),2);
-                                                  lStack_1b0 = lStack_2b0;
-                                                  uStack_1a8 = uStack_2a8;
-                                                  plStack_2d0 = (longlong *)
-                                                                UnityEngine.Rect::get_height
-                                                                          (&lStack_1b0,0);
+                                              method = extraout_r0_43;
+                                              if (pUVar2 != (UISliderProps *)0x0 &&
+                                                  pUVar4 != (UIImage *)0x0) {
+                                                fVar43 = (pUVar2->m_nameOffset).y;
+                                                in_r2 = 0;
+                                                UVar6 = UIImage::get_Rect((UIImage *)auStack_2a0,
+                                                                          pUVar4);
+                                                UStack_1a8.b = (float)auStack_2a0._0_4_;
+                                                UStack_1a8.a = (float)auStack_2a0._4_4_;
+                                                pvStack_198 = (void *)auStack_2a0._8_4_;
+                                                pUStack_194 = (UISliderProps_UIPropsBoxIcon *)
+                                                              auStack_2a0._12_4_;
+                                                UnityEngine.Rect::get_width(UVar6,&UStack_1a8.b);
+                                                __this_01 = extraout_r0_44;
+                                                if (__this->m_nameImg != (UIImage *)0x0) {
+                                                  UVar6 = UIImage::get_Rect((UIImage *)auStack_2b0,
+                                                                            __this->m_nameImg);
+                                                  FloatVectorAdd(CONCAT44(extraout_r0_43,
+                                                                          extraout_r0_43),
+                                                                 CONCAT44(0x3f000000,fVar43),2);
+                                                  FloatVectorAdd(CONCAT44(extraout_r0_42,
+                                                                          extraout_r0_42),
+                                                                 CONCAT44(uVar42,fVar40),2);
+                                                  lStack_1b0 = auStack_2b0._0_8_;
+                                                  UStack_1a8.r = (float)auStack_2b0._8_4_;
+                                                  UStack_1a8.g = (float)auStack_2b0._12_4_;
+                                                  __this_39.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (UVar6,&lStack_1b0);
+                                                  __this_39.m_YMin = (float)extraout_var_32._0_4_;
+                                                  __this_39.m_Width = (float)extraout_var_32._4_4_;
+                                                  __this_39.m_Height = (float)extraout_var_32._8_4_;
                                                   uStack_2cc = 0;
                                                   UnityEngine.Rect::_ctor
-                                                            (&uStack_e8,(int)uVar19,(int)uVar20,
-                                                             plVar3);
-                                                  uVar5 = UnityEngine.Rect::get_x(&uStack_e8,0);
-                                                  uVar2 = UnityEngine.Rect::get_width(&uStack_e8,0);
-                                                  uVar4 = UnityEngine.Rect::get_y(&uStack_e8,0);
-                                                  uVar16 = UnityEngine.Rect::get_height
-                                                                     (&uStack_e8,0);
-                                                  uVar19 = FloatVectorMult(CONCAT44(uVar2,uVar2),
-                                                                           0x3f0000003f000000,2,0x20
-                                                                          );
-                                                  uVar20 = FloatVectorMult(CONCAT44(uVar16,uVar16),
-                                                                           0x3f0000003f000000,2,0x20
-                                                                          );
-                                                  uVar19 = FloatVectorAdd(CONCAT44(uVar5,uVar5),
-                                                                          uVar19,2);
-                                                  uVar20 = FloatVectorAdd(CONCAT44(uVar4,uVar4),
-                                                                          uVar20,2);
-                                                  UnityEngine.Vector2::_ctor
-                                                            (&uStack_f0,(int)uVar19,(int)uVar20,0);
-                                                  uVar19 = FloatVectorSub(CONCAT44(extraout_s3_04,
-                                                                                   uStack_f0),
-                                                                          CONCAT44(extraout_s1_04,
-                                                                                   uStack_78),2,0x20
-                                                                         );
-                                                  uVar19 = FloatVectorMult(uVar21,uVar19,2,0x20);
-                                                  uVar19 = FloatVectorAdd(CONCAT44(extraout_s1_04,
-                                                                                   uStack_78),uVar19
-                                                                          ,2);
-                                                  uStack_f0 = (undefined4)uVar19;
-                                                  uVar20 = FloatVectorSub(CONCAT44(extraout_s3_04,
-                                                                                   uStack_ec),
-                                                                          CONCAT44(extraout_s1_04,
-                                                                                   uStack_74),2,0x20
-                                                                         );
-                                                  uVar21 = FloatVectorMult(uVar21,uVar20,2,0x20);
-                                                  uVar21 = FloatVectorAdd(CONCAT44(extraout_s1_04,
-                                                                                   uStack_74),uVar21
-                                                                          ,2);
-                                                  uStack_ec = (undefined4)uVar21;
-                                                  lVar1 = param_1[10];
-                                                  uVar5 = UnityEngine.Rect::get_width
-                                                                    (uStack_ec,&uStack_e8,0);
-                                                  uVar20 = FloatVectorMult(CONCAT44(uVar5,uVar5),
-                                                                           0x3f0000003f000000,2,0x20
-                                                                          );
-                                                  uVar21 = CONCAT44(uVar15,uStack_ec);
-                                                  uVar19 = FloatVectorSub(uVar19,uVar20,2,0x20);
-                                                  uVar5 = UnityEngine.Rect::get_height(&uStack_e8,0)
+                                                            (__this_39,(float)extraout_d2_05,
+                                                             (float)((ulonglong)extraout_d2_05 >>
+                                                                    0x20),(float)extraout_d3_05,
+                                                             (float)((ulonglong)extraout_d3_05 >>
+                                                                    0x20),&uStack_e8);
+                                                  __this_40.m_XMin =
+                                                       UnityEngine.Rect::get_x(__this_39,&uStack_e8)
                                                   ;
-                                                  uVar20 = FloatVectorMult(CONCAT44(uVar5,uVar5),
+                                                  __this_40.m_YMin = (float)extraout_var_33._0_4_;
+                                                  __this_40.m_Width = (float)extraout_var_33._4_4_;
+                                                  __this_40.m_Height = (float)extraout_var_33._8_4_;
+                                                  __this_41.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_40,&uStack_e8);
+                                                  __this_41.m_YMin = (float)extraout_var_34._0_4_;
+                                                  __this_41.m_Width = (float)extraout_var_34._4_4_;
+                                                  __this_41.m_Height = (float)extraout_var_34._8_4_;
+                                                  __this_42.m_XMin =
+                                                       UnityEngine.Rect::get_y(__this_41,&uStack_e8)
+                                                  ;
+                                                  __this_42.m_YMin = (float)extraout_var_35._0_4_;
+                                                  __this_42.m_Width = (float)extraout_var_35._4_4_;
+                                                  __this_42.m_Height = (float)extraout_var_35._8_4_;
+                                                  UnityEngine.Rect::get_height(__this_42,&uStack_e8)
+                                                  ;
+                                                  uVar48 = FloatVectorMult(CONCAT44(extraout_r0_46,
+                                                                                    extraout_r0_46),
                                                                            0x3f0000003f000000,2,0x20
                                                                           );
-                                                  param_2 = (longlong *)uVar19;
-                                                  uVar21 = FloatVectorSub(uVar21,uVar20,2,0x20);
-                                                  uVar5 = UnityEngine.Rect::get_width(&uStack_e8,0);
-                                                  param_4 = (longlong *)
-                                                            UnityEngine.Rect::get_height
-                                                                      (&uStack_e8,0);
+                                                  uVar45 = FloatVectorMult(CONCAT44(extraout_r0_48,
+                                                                                    extraout_r0_48),
+                                                                           0x3f0000003f000000,2,0x20
+                                                                          );
+                                                  auVar30._0_8_ =
+                                                       (UnityEngine_Vector2)
+                                                       FloatVectorAdd(CONCAT44(extraout_r0_45,
+                                                                               extraout_r0_45),
+                                                                      uVar48,2);
+                                                  auVar30._8_8_ =
+                                                       FloatVectorAdd(CONCAT44(extraout_r0_47,
+                                                                               extraout_r0_47),
+                                                                      uVar45,2);
+                                                  UnityEngine.Vector2::_ctor
+                                                            (auVar30._0_8_,(float)auVar30._8_8_,
+                                                             (float)((ulonglong)auVar30._8_8_ >>
+                                                                    0x20),&uStack_f0);
+                                                  auVar31._4_12_ = auVar30._4_12_;
+                                                  auVar31._0_4_ = uStack_78;
+                                                  auVar32._12_4_ = auVar30._12_4_;
+                                                  auVar32._0_8_ = auVar31._0_8_;
+                                                  auVar32._8_4_ = uStack_f0;
+                                                  uVar45 = FloatVectorSub(auVar32._8_8_,
+                                                                          auVar32._0_8_,2,0x20);
+                                                  uVar45 = FloatVectorMult(uVar47,uVar45,2,0x20);
+                                                  uVar45 = FloatVectorAdd(auVar32._0_8_,uVar45,2);
+                                                  auVar33._4_12_ = auVar32._4_12_;
+                                                  auVar33._0_4_ = uStack_74;
+                                                  uStack_f0 = (undefined4)uVar45;
+                                                  auVar34._0_8_ = auVar33._0_8_;
+                                                  auVar34._8_4_ = uStack_ec;
+                                                  auVar34._12_4_ = auVar32._12_4_;
+                                                  __this_43._8_8_ = auVar34._8_8_;
+                                                  uVar48 = FloatVectorSub(__this_43._8_8_,
+                                                                          auVar34._0_8_,2,0x20);
+                                                  uVar47 = FloatVectorMult(uVar47,uVar48,2,0x20);
+                                                  __this_43._0_8_ =
+                                                       FloatVectorAdd(auVar34._0_8_,uVar47,2);
+                                                  uStack_ec = (undefined4)__this_43._0_8_;
+                                                  pUVar4 = __this->m_nameImg;
+                                                  __this_44.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_43,&uStack_e8);
+                                                  __this_44.m_YMin = (float)extraout_var_36._0_4_;
+                                                  __this_44.m_Width = (float)extraout_var_36._4_4_;
+                                                  __this_44.m_Height = (float)extraout_var_36._8_4_;
+                                                  uVar48 = FloatVectorMult(CONCAT44(extraout_r0_49,
+                                                                                    extraout_r0_49),
+                                                                           0x3f0000003f000000,2,0x20
+                                                                          );
+                                                  uVar47 = CONCAT44(uVar39,uStack_ec);
+                                                  uVar45 = FloatVectorSub(uVar45,uVar48,2,0x20);
+                                                  __this_45.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (__this_44,&uStack_e8);
+                                                  __this_45.m_YMin = (float)extraout_var_37._0_4_;
+                                                  __this_45.m_Width = (float)extraout_var_37._4_4_;
+                                                  __this_45.m_Height = (float)extraout_var_37._8_4_;
+                                                  uVar48 = FloatVectorMult(CONCAT44(extraout_r0_50,
+                                                                                    extraout_r0_50),
+                                                                           0x3f0000003f000000,2,0x20
+                                                                          );
+                                                  method = (void *)uVar45;
+                                                  FloatVectorSub(uVar47,uVar48,2,0x20);
+                                                  __this_46.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_45,&uStack_e8);
+                                                  __this_46.m_YMin = (float)extraout_var_38._0_4_;
+                                                  __this_46.m_Width = (float)extraout_var_38._4_4_;
+                                                  __this_46.m_Height = (float)extraout_var_38._8_4_;
+                                                  __this_47.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (__this_46,&uStack_e8);
+                                                  __this_47.m_YMin = (float)extraout_var_39._0_4_;
+                                                  __this_47.m_Width = (float)extraout_var_39._4_4_;
+                                                  __this_47.m_Height = (float)extraout_var_39._8_4_;
                                                   uStack_2cc = 0;
-                                                  plStack_2d0 = param_4;
-                                                  uStack_2c0 = uVar11;
-                                                  uStack_2bc = uVar12;
-                                                  uStack_2b8 = uVar13;
-                                                  plStack_2b4 = plVar14;
+                                                  pUStack_2d0 = extraout_r0_52;
+                                                  pvStack_2c0 = pvVar35;
+                                                  pvStack_2bc = pvVar36;
+                                                  pvStack_2b8 = pvVar37;
+                                                  pUStack_2b4 = pUVar38;
                                                   UnityEngine.Rect::_ctor
-                                                            (&uStack_2c0,param_2,(int)uVar21,uVar5);
-                                                  plVar3 = (longlong *)0x0;
-                                                  if ((int)lVar1 != 0) {
-                                                    plStack_2d0 = plStack_2b4;
+                                                            (__this_47,(float)extraout_d2_06,
+                                                             (float)((ulonglong)extraout_d2_06 >>
+                                                                    0x20),(float)extraout_d3_06,
+                                                             (float)((ulonglong)extraout_d3_06 >>
+                                                                    0x20),&pvStack_2c0);
+                                                  __this_01 = (FrUIText *)0x0;
+                                                  uVar5 = extraout_r0_51;
+                                                  in_r3 = extraout_r0_52;
+                                                  if (pUVar4 != (UIImage *)0x0) {
+                                                    pUStack_2d0 = pUStack_2b4;
                                                     uStack_2cc = 0;
-                                                    UIImage::set_Rect((int)lVar1,uStack_2c0,
-                                                                      uStack_2bc,uStack_2b8);
+                                                    UIImage::set_Rect(pUVar4,__this_47,pvStack_2c0);
                                                     return;
                                                   }
                                                 }
@@ -866,41 +1370,43 @@ void UISliderProps.UIPropsBoxIcon::set_Rect
       }
     }
   }
-  uVar21 = func_0x00e899f0();
-  plVar14 = plStack_2d0;
-  uVar11 = (undefined4)((ulonglong)uVar21 >> 0x20);
-  iVar7 = (int)uVar21;
+  iVar41 = func_0x00e899f0();
+  pUVar38 = pUStack_2d0;
+  clip_rect.m_YMin = (float)extraout_var_40._0_4_;
+  clip_rect.m_Width = (float)extraout_var_40._4_4_;
+  clip_rect.m_Height = (float)extraout_var_40._8_4_;
+  clip_rect.m_XMin = extraout_s0;
   uStack_2d4 = 0x9684f;
-  plStack_2f0 = param_5;
-  plStack_2ec = param_4;
-  uStack_2e8 = param_3;
-  plStack_2e4 = plVar3;
+  pUStack_2f0 = in_stack_00000000;
+  pUStack_2ec = in_r3;
+  uStack_2e8 = in_r2;
+  pFStack_2e4 = __this_01;
   uStack_2e0 = uVar5;
-  plStack_2dc = param_2;
-  puStack_2d8 = auStack_60 + 0x58;
-  if (*(int *)(iVar7 + 0x40) != 0) {
-    plStack_2f8 = plStack_2d0;
+  pUStack_2dc = method;
+  ppvStack_2d8 = apvStack_70 + 0x1a;
+  if (*(UIControlVisible **)(iVar41 + 0x40) != (UIControlVisible *)0x0) {
+    pUStack_2f8 = pUStack_2d0;
     uStack_2f4 = 0;
-    UIControlVisible::SetClip(*(int *)(iVar7 + 0x40),uVar11,extraout_r2,extraout_r3);
-    if (*(int *)(iVar7 + 0x44) != 0) {
-      plStack_2f8 = plVar14;
-      UINumericButton::SetClip(*(int *)(iVar7 + 0x44),uVar11,extraout_r2,extraout_r3);
-      if (*(int *)(iVar7 + 0x48) != 0) {
-        plStack_2f8 = plVar14;
+    UIControlVisible::SetClip(*(UIControlVisible **)(iVar41 + 0x40),clip_rect,method_00);
+    if (*(UINumericButton **)(iVar41 + 0x44) != (UINumericButton *)0x0) {
+      pUStack_2f8 = pUVar38;
+      UINumericButton::SetClip(*(UINumericButton **)(iVar41 + 0x44),clip_rect,method_00);
+      if (*(UIControlVisible **)(iVar41 + 0x48) != (UIControlVisible *)0x0) {
+        pUStack_2f8 = pUVar38;
         uStack_2f4 = 0;
-        UIControlVisible::SetClip(*(int *)(iVar7 + 0x48),uVar11,extraout_r2,extraout_r3);
-        if (*(int *)(iVar7 + 0x4c) != 0) {
-          plStack_2f8 = plVar14;
+        UIControlVisible::SetClip(*(UIControlVisible **)(iVar41 + 0x48),clip_rect,method_00);
+        if (*(UIControlVisible **)(iVar41 + 0x4c) != (UIControlVisible *)0x0) {
+          pUStack_2f8 = pUVar38;
           uStack_2f4 = 0;
-          UIControlVisible::SetClip(*(int *)(iVar7 + 0x4c),uVar11,extraout_r2,extraout_r3);
-          if (*(int *)(iVar7 + 0x54) != 0) {
-            plStack_2f8 = plVar14;
+          UIControlVisible::SetClip(*(UIControlVisible **)(iVar41 + 0x4c),clip_rect,method_00);
+          if (*(UIControlVisible **)(iVar41 + 0x54) != (UIControlVisible *)0x0) {
+            pUStack_2f8 = pUVar38;
             uStack_2f4 = 0;
-            UIControlVisible::SetClip(*(int *)(iVar7 + 0x54),uVar11,extraout_r2,extraout_r3);
-            if (*(int *)(iVar7 + 0x50) != 0) {
-              plStack_2f8 = plVar14;
+            UIControlVisible::SetClip(*(UIControlVisible **)(iVar41 + 0x54),clip_rect,method_00);
+            if (*(UIControlVisible **)(iVar41 + 0x50) != (UIControlVisible *)0x0) {
+              pUStack_2f8 = pUVar38;
               uStack_2f4 = 0;
-              UIControlVisible::SetClip(*(int *)(iVar7 + 0x50),uVar11,extraout_r2,extraout_r3);
+              UIControlVisible::SetClip(*(UIControlVisible **)(iVar41 + 0x50),clip_rect,method_00);
               return;
             }
           }
@@ -908,26 +1414,26 @@ void UISliderProps.UIPropsBoxIcon::set_Rect
       }
     }
   }
-  iVar6 = func_0x00e899f0();
+  iVar44 = func_0x00e899f0();
   uStack_2fc = 0x968ed;
-  iStack_304 = iVar7;
-  ppuStack_300 = &puStack_2d8;
-  if (*(int *)(iVar6 + 0x40) != 0) {
+  iStack_304 = iVar41;
+  pppvStack_300 = &ppvStack_2d8;
+  if (*(int *)(iVar44 + 0x40) != 0) {
     func_0x00e97d5c(&uStack_30c,5);
     (*(code *)*puStack_308)(uStack_30c);
-    if (*(int *)(iVar6 + 0x44) != 0) {
+    if (*(int *)(iVar44 + 0x44) != 0) {
       func_0x00e97d5c(&uStack_30c,5);
       (*(code *)*puStack_308)(uStack_30c);
-      if (*(int *)(iVar6 + 0x48) != 0) {
+      if (*(int *)(iVar44 + 0x48) != 0) {
         func_0x00e97d5c(&uStack_30c,5);
         (*(code *)*puStack_308)(uStack_30c);
-        if (*(int *)(iVar6 + 0x4c) != 0) {
+        if (*(int *)(iVar44 + 0x4c) != 0) {
           func_0x00e97d5c(&uStack_30c,5);
           (*(code *)*puStack_308)(uStack_30c);
-          if (*(int *)(iVar6 + 0x54) != 0) {
+          if (*(int *)(iVar44 + 0x54) != 0) {
             func_0x00e97d5c(&uStack_30c,5);
             (*(code *)*puStack_308)(uStack_30c);
-            if (*(int *)(iVar6 + 0x50) != 0) {
+            if (*(int *)(iVar44 + 0x50) != 0) {
               func_0x00e97d5c(&uStack_30c,5);
               (*(code *)*puStack_308)(uStack_30c);
               return;
@@ -937,32 +1443,33 @@ void UISliderProps.UIPropsBoxIcon::set_Rect
       }
     }
   }
-  iVar7 = func_0x00e899f0();
+  uVar47 = func_0x00e899f0();
+  __this_00 = (UIPanelX *)uVar47;
   uStack_310 = 0x96977;
-  iStack_318 = iVar6;
-  pppuStack_314 = &ppuStack_300;
-  UIPanelX::Destory();
-  if (*(int *)(iVar7 + 0x40) != 0) {
+  iStack_318 = iVar44;
+  ppppvStack_314 = &pppvStack_300;
+  UIPanelX::Destory(__this_00,(void *)((ulonglong)uVar47 >> 0x20));
+  if (__this_00[1].monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_320,7);
     (*(code *)*puStack_31c)(uStack_320);
   }
-  if (*(int *)(iVar7 + 0x44) != 0) {
+  if (__this_00[1].m_Parent != (void *)0x0) {
     func_0x00e97d5c(&uStack_320,7);
     (*(code *)*puStack_31c)(uStack_320);
   }
-  if (*(int *)(iVar7 + 0x48) != 0) {
+  if (__this_00[1].m_Id != 0) {
     func_0x00e97d5c(&uStack_320,7);
     (*(code *)*puStack_31c)(uStack_320);
   }
-  if (*(int *)(iVar7 + 0x4c) != 0) {
+  if (__this_00[1].m_Rect.m_XMin != 0.0) {
     func_0x00e97d5c(&uStack_320,7);
     (*(code *)*puStack_31c)(uStack_320);
   }
-  if (*(int *)(iVar7 + 0x54) != 0) {
+  if (__this_00[1].m_Rect.m_Width != 0.0) {
     func_0x00e97d5c(&uStack_320,7);
     (*(code *)*puStack_31c)(uStack_320);
   }
-  if (*(int *)(iVar7 + 0x50) != 0) {
+  if (__this_00[1].m_Rect.m_YMin != 0.0) {
     func_0x00e97d5c(&uStack_320,7);
     (*(code *)*puStack_31c)(uStack_320);
   }
@@ -974,13 +1481,15 @@ void UISliderProps.UIPropsBoxIcon::set_Rect
 // void UISliderProps_UIPropsBoxIcon__SetClip (UISliderProps_UIPropsBoxIcon_o* __this, UnityEngine_Rect_o clip_rect, const MethodInfo* method);
 // RVA 0x92850
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UISliderProps.UIPropsBoxIcon::SetClip
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5)
+               (UISliderProps_UIPropsBoxIcon *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
   int iVar1;
-  int iVar2;
+  UIPanelX *__this_00;
+  undefined8 uVar2;
   undefined4 uStack_50;
   undefined4 *puStack_4c;
   int iStack_48;
@@ -988,35 +1497,28 @@ void UISliderProps.UIPropsBoxIcon::SetClip
   undefined4 uStack_40;
   undefined4 uStack_3c;
   undefined4 *puStack_38;
-  int iStack_34;
+  UISliderProps_UIPropsBoxIcon *pUStack_34;
   int *piStack_30;
   undefined4 uStack_2c;
-  undefined4 uStack_28;
   int iStack_24;
   
-  if (*(int *)(param_1 + 0x40) != 0) {
-    uStack_28 = param_5;
+  if (__this->m_background != (UIImage *)0x0) {
     iStack_24 = 0;
-    UIControlVisible::SetClip(*(int *)(param_1 + 0x40),param_2,param_3,param_4);
-    if (*(int *)(param_1 + 0x44) != 0) {
-      uStack_28 = param_5;
-      UINumericButton::SetClip(*(int *)(param_1 + 0x44),param_2,param_3,param_4);
-      if (*(int *)(param_1 + 0x48) != 0) {
-        uStack_28 = param_5;
+    UIControlVisible::SetClip((UIControlVisible *)__this->m_background,clip_rect,method);
+    if (__this->m_buyBtn != (UINumericButton *)0x0) {
+      UINumericButton::SetClip(__this->m_buyBtn,clip_rect,method);
+      if (__this->m_plateImg != (UIImage *)0x0) {
         iStack_24 = 0;
-        UIControlVisible::SetClip(*(int *)(param_1 + 0x48),param_2,param_3,param_4);
-        if (*(int *)(param_1 + 0x4c) != 0) {
-          uStack_28 = param_5;
+        UIControlVisible::SetClip((UIControlVisible *)__this->m_plateImg,clip_rect,method);
+        if (__this->m_propsImg != (UIImage *)0x0) {
           iStack_24 = 0;
-          UIControlVisible::SetClip(*(int *)(param_1 + 0x4c),param_2,param_3,param_4);
-          if (*(int *)(param_1 + 0x54) != 0) {
-            uStack_28 = param_5;
+          UIControlVisible::SetClip((UIControlVisible *)__this->m_propsImg,clip_rect,method);
+          if (__this->m_description != (FrUIText *)0x0) {
             iStack_24 = 0;
-            UIControlVisible::SetClip(*(int *)(param_1 + 0x54),param_2,param_3,param_4);
-            if (*(int *)(param_1 + 0x50) != 0) {
-              uStack_28 = param_5;
+            UIControlVisible::SetClip((UIControlVisible *)__this->m_description,clip_rect,method);
+            if (__this->m_nameImg != (UIImage *)0x0) {
               iStack_24 = 0;
-              UIControlVisible::SetClip(*(int *)(param_1 + 0x50),param_2,param_3,param_4);
+              UIControlVisible::SetClip((UIControlVisible *)__this->m_nameImg,clip_rect,method);
               return;
             }
           }
@@ -1026,7 +1528,7 @@ void UISliderProps.UIPropsBoxIcon::SetClip
   }
   iVar1 = func_0x00e899f0();
   uStack_2c = 0x968ed;
-  iStack_34 = param_1;
+  pUStack_34 = __this;
   piStack_30 = (int *)((int)register0x00000054 + -8);
   if (*(int *)(iVar1 + 0x40) != 0) {
     func_0x00e97d5c(&uStack_3c,5);
@@ -1053,32 +1555,33 @@ void UISliderProps.UIPropsBoxIcon::SetClip
       }
     }
   }
-  iVar2 = func_0x00e899f0();
+  uVar2 = func_0x00e899f0();
+  __this_00 = (UIPanelX *)uVar2;
   uStack_40 = 0x96977;
   iStack_48 = iVar1;
   ppiStack_44 = &piStack_30;
-  UIPanelX::Destory();
-  if (*(int *)(iVar2 + 0x40) != 0) {
+  UIPanelX::Destory(__this_00,(void *)((ulonglong)uVar2 >> 0x20));
+  if (__this_00[1].monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_50,7);
     (*(code *)*puStack_4c)(uStack_50);
   }
-  if (*(int *)(iVar2 + 0x44) != 0) {
+  if (__this_00[1].m_Parent != (void *)0x0) {
     func_0x00e97d5c(&uStack_50,7);
     (*(code *)*puStack_4c)(uStack_50);
   }
-  if (*(int *)(iVar2 + 0x48) != 0) {
+  if (__this_00[1].m_Id != 0) {
     func_0x00e97d5c(&uStack_50,7);
     (*(code *)*puStack_4c)(uStack_50);
   }
-  if (*(int *)(iVar2 + 0x4c) != 0) {
+  if (__this_00[1].m_Rect.m_XMin != 0.0) {
     func_0x00e97d5c(&uStack_50,7);
     (*(code *)*puStack_4c)(uStack_50);
   }
-  if (*(int *)(iVar2 + 0x54) != 0) {
+  if (__this_00[1].m_Rect.m_Width != 0.0) {
     func_0x00e97d5c(&uStack_50,7);
     (*(code *)*puStack_4c)(uStack_50);
   }
-  if (*(int *)(iVar2 + 0x50) != 0) {
+  if (__this_00[1].m_Rect.m_YMin != 0.0) {
     func_0x00e97d5c(&uStack_50,7);
     (*(code *)*puStack_4c)(uStack_50);
   }
@@ -1090,34 +1593,38 @@ void UISliderProps.UIPropsBoxIcon::SetClip
 // void UISliderProps_UIPropsBoxIcon__Draw (UISliderProps_UIPropsBoxIcon_o* __this, const MethodInfo* method);
 // RVA 0x928ec
 
-void UISliderProps.UIPropsBoxIcon::Draw(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderProps.UIPropsBoxIcon::Draw(UISliderProps_UIPropsBoxIcon *__this,void *method)
 
 {
-  int iVar1;
+  UIPanelX *__this_00;
+  undefined8 uVar1;
   undefined4 uStack_28;
   undefined4 *puStack_24;
-  int iStack_20;
+  UISliderProps_UIPropsBoxIcon *pUStack_20;
   int iStack_1c;
   undefined4 uStack_18;
   undefined4 uStack_14;
   undefined4 uStack_10;
   
-  if (*(int *)(param_1 + 0x40) != 0) {
+  uVar1 = CONCAT44(method,__this);
+  if (__this->m_background != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,5);
-    (*(code *)*uStack_10)(uStack_14);
-    if (*(int *)(param_1 + 0x44) != 0) {
+    uVar1 = (*(code *)*uStack_10)(uStack_14);
+    if (__this->m_buyBtn != (UINumericButton *)0x0) {
       func_0x00e97d5c(&uStack_14,5);
-      (*(code *)*uStack_10)(uStack_14);
-      if (*(int *)(param_1 + 0x48) != 0) {
+      uVar1 = (*(code *)*uStack_10)(uStack_14);
+      if (__this->m_plateImg != (UIImage *)0x0) {
         func_0x00e97d5c(&uStack_14,5);
-        (*(code *)*uStack_10)(uStack_14);
-        if (*(int *)(param_1 + 0x4c) != 0) {
+        uVar1 = (*(code *)*uStack_10)(uStack_14);
+        if (__this->m_propsImg != (UIImage *)0x0) {
           func_0x00e97d5c(&uStack_14,5);
-          (*(code *)*uStack_10)(uStack_14);
-          if (*(int *)(param_1 + 0x54) != 0) {
+          uVar1 = (*(code *)*uStack_10)(uStack_14);
+          if (__this->m_description != (FrUIText *)0x0) {
             func_0x00e97d5c(&uStack_14,5);
-            (*(code *)*uStack_10)(uStack_14);
-            if (*(int *)(param_1 + 0x50) != 0) {
+            uVar1 = (*(code *)*uStack_10)(uStack_14);
+            if (__this->m_nameImg != (UIImage *)0x0) {
               func_0x00e97d5c(&uStack_14,5);
               (*(code *)*uStack_10)(uStack_14);
               return;
@@ -1127,32 +1634,33 @@ void UISliderProps.UIPropsBoxIcon::Draw(int param_1)
       }
     }
   }
-  iVar1 = func_0x00e899f0();
+  uVar1 = func_0x00e899f0((int)uVar1,(int)((ulonglong)uVar1 >> 0x20));
+  __this_00 = (UIPanelX *)uVar1;
   uStack_18 = 0x96977;
-  iStack_20 = param_1;
+  pUStack_20 = __this;
   iStack_1c = (int)register0x00000054 + -8;
-  UIPanelX::Destory();
-  if (*(int *)(iVar1 + 0x40) != 0) {
+  UIPanelX::Destory(__this_00,(void *)((ulonglong)uVar1 >> 0x20));
+  if (__this_00[1].monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_28,7);
     (*(code *)*puStack_24)(uStack_28);
   }
-  if (*(int *)(iVar1 + 0x44) != 0) {
+  if (__this_00[1].m_Parent != (void *)0x0) {
     func_0x00e97d5c(&uStack_28,7);
     (*(code *)*puStack_24)(uStack_28);
   }
-  if (*(int *)(iVar1 + 0x48) != 0) {
+  if (__this_00[1].m_Id != 0) {
     func_0x00e97d5c(&uStack_28,7);
     (*(code *)*puStack_24)(uStack_28);
   }
-  if (*(int *)(iVar1 + 0x4c) != 0) {
+  if (__this_00[1].m_Rect.m_XMin != 0.0) {
     func_0x00e97d5c(&uStack_28,7);
     (*(code *)*puStack_24)(uStack_28);
   }
-  if (*(int *)(iVar1 + 0x54) != 0) {
+  if (__this_00[1].m_Rect.m_Width != 0.0) {
     func_0x00e97d5c(&uStack_28,7);
     (*(code *)*puStack_24)(uStack_28);
   }
-  if (*(int *)(iVar1 + 0x50) != 0) {
+  if (__this_00[1].m_Rect.m_YMin != 0.0) {
     func_0x00e97d5c(&uStack_28,7);
     (*(code *)*puStack_24)(uStack_28);
   }
@@ -1164,34 +1672,36 @@ void UISliderProps.UIPropsBoxIcon::Draw(int param_1)
 // void UISliderProps_UIPropsBoxIcon__Destory (UISliderProps_UIPropsBoxIcon_o* __this, const MethodInfo* method);
 // RVA 0x92978
 
-void UISliderProps.UIPropsBoxIcon::Destory(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderProps.UIPropsBoxIcon::Destory(UISliderProps_UIPropsBoxIcon *__this,void *method)
 
 {
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  UIPanelX::Destory();
-  if (*(int *)(param_1 + 0x40) != 0) {
+  UIPanelX::Destory((UIPanelX *)__this,method);
+  if (__this->m_background != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x44) != 0) {
+  if (__this->m_buyBtn != (UINumericButton *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x48) != 0) {
+  if (__this->m_plateImg != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x4c) != 0) {
+  if (__this->m_propsImg != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x54) != 0) {
+  if (__this->m_description != (FrUIText *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x50) != 0) {
+  if (__this->m_nameImg != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
@@ -1203,116 +1713,133 @@ void UISliderProps.UIPropsBoxIcon::Destory(int param_1)
 // void UISliderProps_UIPropsBoxIcon__SetSize (UISliderProps_UIPropsBoxIcon_o* __this, float factor, const MethodInfo* method);
 // RVA 0x92a00
 
-void UISliderProps.UIPropsBoxIcon::SetSize(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderProps.UIPropsBoxIcon::SetSize
+               (UISliderProps_UIPropsBoxIcon *__this,float factor,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  int iVar3;
+  System_Collections_ArrayList *__this_00;
+  UISliderProps *pUVar3;
+  FrUIText *extraout_r0;
+  FrUIText *__this_01;
+  UIControl *__this_02;
   undefined4 uVar4;
-  int iVar5;
-  undefined8 in_d0;
+  void *pvVar5;
+  UIImage *pUVar6;
+  UINumericButton *__this_03;
+  float zoom;
+  undefined4 in_s1;
+  UnityEngine_Vector2 UVar7;
+  UnityEngine_Vector2 size;
   undefined4 extraout_s1;
+  UnityEngine_Vector2 size_00;
   undefined4 extraout_s1_00;
+  UnityEngine_Vector2 size_01;
   undefined4 extraout_s1_01;
+  UnityEngine_Vector2 size_02;
   undefined4 extraout_s1_02;
   undefined4 extraout_s1_03;
+  UnityEngine_Vector2 size_03;
+  float zoom_00;
   undefined8 in_d1;
   undefined4 extraout_s3;
   undefined4 extraout_s3_00;
   undefined4 extraout_s3_01;
   undefined4 extraout_s3_02;
-  undefined8 uVar6;
-  undefined8 uVar7;
   undefined8 uVar8;
-  undefined4 uStack_48;
+  undefined8 uVar9;
+  undefined8 uVar10;
+  void *pvStack_48;
   undefined4 uStack_44;
-  undefined4 uStack_40;
+  void *pvStack_40;
   undefined4 uStack_3c;
-  undefined4 uStack_38;
+  void *pvStack_38;
   undefined4 uStack_34;
-  undefined4 uStack_30;
+  void *pvStack_30;
   undefined4 uStack_2c;
-  undefined4 uStack_28;
+  void *pvStack_28;
   undefined4 uStack_24;
   
-  iVar3 = *(int *)(param_1 + 0x3c);
-  if (iVar3 != 0) {
-    uVar6 = CONCAT44(param_2,param_2);
-    uVar7 = FixedToFP(CONCAT44((int)((ulonglong)in_d0 >> 0x20),*(undefined4 *)(iVar3 + 0x58)),0,0,0,
-                      0x20);
-    iVar5 = *(int *)(param_1 + 0x40);
-    uVar8 = FixedToFP(CONCAT44((int)((ulonglong)in_d1 >> 0x20),*(undefined4 *)(iVar3 + 0x5c)),0,0,0,
-                      0x20);
+  pUVar3 = __this->m_props;
+  if (pUVar3 != (UISliderProps *)0x0) {
+    uVar8 = CONCAT44(method,method);
+    uVar9 = FixedToFP(CONCAT44(in_s1,pUVar3->m_IconWidth),0,0,0,0x20);
+    pUVar6 = __this->m_background;
+    uVar10 = FixedToFP(CONCAT44((int)((ulonglong)in_d1 >> 0x20),pUVar3->m_IconHeight),0,0,0,0x20);
     uStack_24 = 0;
-    uStack_28 = 0;
-    uVar7 = FloatVectorMult(uVar7,uVar6,2,0x20);
-    uVar8 = FloatVectorMult(uVar8,uVar6,2,0x20);
-    UnityEngine.Vector2::_ctor(&uStack_28,(int)uVar7,(int)uVar8,0);
-    if (iVar5 != 0) {
-      UIImage::SetSize(iVar5,uStack_28,uStack_24,0);
-      iVar3 = *(int *)(param_1 + 0x3c);
-      if (iVar3 != 0) {
-        uVar7 = FixedToFP(CONCAT44(extraout_s1,*(undefined4 *)(iVar3 + 0x90)),0,0,0,0x20);
-        iVar5 = *(int *)(param_1 + 0x44);
-        uVar8 = FixedToFP(CONCAT44(extraout_s3,*(undefined4 *)(iVar3 + 0x94)),0,0,0,0x20);
+    pvStack_28 = (void *)0x0;
+    UVar7 = (UnityEngine_Vector2)FloatVectorMult(uVar9,uVar8,2,0x20);
+    uVar9 = FloatVectorMult(uVar10,uVar8,2,0x20);
+    UnityEngine.Vector2::_ctor(UVar7,(float)uVar9,(float)((ulonglong)uVar9 >> 0x20),&pvStack_28);
+    if (pUVar6 != (UIImage *)0x0) {
+      UIImage::SetSize(pUVar6,size,pvStack_28);
+      pUVar3 = __this->m_props;
+      if (pUVar3 != (UISliderProps *)0x0) {
+        uVar9 = FixedToFP(CONCAT44(extraout_s1,pUVar3->m_buyIconWidth),0,0,0,0x20);
+        __this_03 = __this->m_buyBtn;
+        uVar10 = FixedToFP(CONCAT44(extraout_s3,pUVar3->m_buyIconHeight),0,0,0,0x20);
         uStack_2c = 0;
-        uStack_30 = 0;
-        uVar7 = FloatVectorMult(uVar7,uVar6,2,0x20);
-        uVar8 = FloatVectorMult(uVar8,uVar6,2,0x20);
-        UnityEngine.Vector2::_ctor(&uStack_30,(int)uVar7,(int)uVar8,0);
-        if (iVar5 != 0) {
-          UINumericButton::SetAllSize(iVar5,uStack_30,uStack_2c,param_2);
-          iVar3 = *(int *)(param_1 + 0x3c);
-          if (iVar3 != 0) {
-            uVar7 = FixedToFP(CONCAT44(extraout_s1_00,*(undefined4 *)(iVar3 + 0x60)),0,0,0,0x20);
-            iVar5 = *(int *)(param_1 + 0x48);
-            uVar8 = FixedToFP(CONCAT44(extraout_s3_00,*(undefined4 *)(iVar3 + 100)),0,0,0,0x20);
+        pvStack_30 = (void *)0x0;
+        UVar7 = (UnityEngine_Vector2)FloatVectorMult(uVar9,uVar8,2,0x20);
+        uVar9 = FloatVectorMult(uVar10,uVar8,2,0x20);
+        UnityEngine.Vector2::_ctor(UVar7,(float)uVar9,(float)((ulonglong)uVar9 >> 0x20),&pvStack_30)
+        ;
+        if (__this_03 != (UINumericButton *)0x0) {
+          UINumericButton::SetAllSize(__this_03,size_00,zoom_00,pvStack_30);
+          pUVar3 = __this->m_props;
+          if (pUVar3 != (UISliderProps *)0x0) {
+            uVar9 = FixedToFP(CONCAT44(extraout_s1_00,pUVar3->m_propsIconWidth),0,0,0,0x20);
+            pUVar6 = __this->m_plateImg;
+            uVar10 = FixedToFP(CONCAT44(extraout_s3_00,pUVar3->m_propsIconHeight),0,0,0,0x20);
             uStack_34 = 0;
-            uStack_38 = 0;
-            uVar7 = FloatVectorMult(uVar7,uVar6,2,0x20);
-            uVar8 = FloatVectorMult(uVar8,uVar6,2,0x20);
-            UnityEngine.Vector2::_ctor(&uStack_38,(int)uVar7,(int)uVar8,0);
-            if (iVar5 != 0) {
-              UIImage::SetSize(iVar5,uStack_38,uStack_34,0);
-              iVar3 = *(int *)(param_1 + 0x3c);
-              if (iVar3 != 0) {
-                uVar7 = FixedToFP(CONCAT44(extraout_s1_01,*(undefined4 *)(iVar3 + 0x60)),0,0,0,0x20)
-                ;
-                iVar5 = *(int *)(param_1 + 0x4c);
-                uVar8 = FixedToFP(CONCAT44(extraout_s3_01,*(undefined4 *)(iVar3 + 100)),0,0,0,0x20);
+            pvStack_38 = (void *)0x0;
+            UVar7 = (UnityEngine_Vector2)FloatVectorMult(uVar9,uVar8,2,0x20);
+            uVar9 = FloatVectorMult(uVar10,uVar8,2,0x20);
+            UnityEngine.Vector2::_ctor
+                      (UVar7,(float)uVar9,(float)((ulonglong)uVar9 >> 0x20),&pvStack_38);
+            if (pUVar6 != (UIImage *)0x0) {
+              UIImage::SetSize(pUVar6,size_01,pvStack_38);
+              pUVar3 = __this->m_props;
+              if (pUVar3 != (UISliderProps *)0x0) {
+                uVar9 = FixedToFP(CONCAT44(extraout_s1_01,pUVar3->m_propsIconWidth),0,0,0,0x20);
+                pUVar6 = __this->m_propsImg;
+                uVar10 = FixedToFP(CONCAT44(extraout_s3_01,pUVar3->m_propsIconHeight),0,0,0,0x20);
                 uStack_3c = 0;
-                uStack_40 = 0;
-                uVar7 = FloatVectorMult(uVar7,uVar6,2,0x20);
-                uVar8 = FloatVectorMult(uVar8,uVar6,2,0x20);
-                UnityEngine.Vector2::_ctor(&uStack_40,(int)uVar7,(int)uVar8,0);
-                if (iVar5 != 0) {
-                  iVar3 = UIImage::SetSize(iVar5,uStack_40,uStack_3c,0);
-                  iVar5 = *(int *)(param_1 + 0x3c);
-                  if (iVar5 != 0) {
-                    iVar3 = *(int *)(param_1 + 0x54);
+                pvStack_40 = (void *)0x0;
+                UVar7 = (UnityEngine_Vector2)FloatVectorMult(uVar9,uVar8,2,0x20);
+                uVar9 = FloatVectorMult(uVar10,uVar8,2,0x20);
+                UnityEngine.Vector2::_ctor
+                          (UVar7,(float)uVar9,(float)((ulonglong)uVar9 >> 0x20),&pvStack_40);
+                if (pUVar6 != (UIImage *)0x0) {
+                  UIImage::SetSize(pUVar6,size_02,pvStack_40);
+                  pUVar3 = __this->m_props;
+                  __this_01 = extraout_r0;
+                  if (pUVar3 != (UISliderProps *)0x0) {
+                    __this_01 = __this->m_description;
                   }
-                  if (iVar5 != 0 && iVar3 != 0) {
-                    uVar7 = FixedToFP(CONCAT44(extraout_s1_02,*(undefined4 *)(iVar5 + 0x68)),0,0,0,
-                                      0x20);
-                    uVar7 = FloatVectorMult(uVar7,uVar6,2,0x20);
-                    uVar7 = FPToFixed(uVar7,0,0,3,0x20);
-                    uVar7 = FixedToFP(uVar7,0,0,0,0x20);
-                    FrUIText::SetWidth(iVar3,(int)uVar7,0);
-                    if (*(int *)(param_1 + 0x54) != 0) {
-                      FrUIText::SetSize(*(int *)(param_1 + 0x54),param_2,0,0);
-                      uVar7 = FixedToFP(CONCAT44(extraout_s1_03,*(undefined4 *)(param_1 + 0x58)),0,0
-                                        ,0,0x20);
-                      iVar3 = *(int *)(param_1 + 0x50);
-                      uVar8 = FixedToFP(CONCAT44(extraout_s3_02,*(undefined4 *)(param_1 + 0x5c)),0,0
-                                        ,0,0x20);
+                  if (pUVar3 != (UISliderProps *)0x0 && __this_01 != (FrUIText *)0x0) {
+                    uVar9 = FixedToFP(CONCAT44(extraout_s1_02,pUVar3->m_propsDescriptionWidth),0,0,0
+                                      ,0x20);
+                    uVar9 = FloatVectorMult(uVar9,uVar8,2,0x20);
+                    uVar9 = FPToFixed(uVar9,0,0,3,0x20);
+                    uVar9 = FixedToFP(uVar9,0,0,0,0x20);
+                    FrUIText::SetWidth(__this_01,(float)uVar9,(void *)(float)uVar9);
+                    if (__this->m_description != (FrUIText *)0x0) {
+                      FrUIText::SetSize(__this->m_description,zoom,SUB41(method,0),(void *)0x0);
+                      uVar9 = FixedToFP(CONCAT44(extraout_s1_03,__this->m_nameWidth),0,0,0,0x20);
+                      pUVar6 = __this->m_nameImg;
+                      uVar10 = FixedToFP(CONCAT44(extraout_s3_02,__this->m_nameHeight),0,0,0,0x20);
                       uStack_44 = 0;
-                      uStack_48 = 0;
-                      uVar7 = FloatVectorMult(uVar7,uVar6,2,0x20);
-                      uVar8 = FloatVectorMult(uVar8,uVar6,2,0x20);
-                      UnityEngine.Vector2::_ctor(&uStack_48,(int)uVar7,(int)uVar8,0);
-                      if (iVar3 != 0) {
-                        UIImage::SetSize(iVar3,uStack_48,uStack_44,0);
+                      pvStack_48 = (void *)0x0;
+                      UVar7 = (UnityEngine_Vector2)FloatVectorMult(uVar9,uVar8,2,0x20);
+                      uVar9 = FloatVectorMult(uVar10,uVar8,2,0x20);
+                      UnityEngine.Vector2::_ctor
+                                (UVar7,(float)uVar9,(float)((ulonglong)uVar9 >> 0x20),&pvStack_48);
+                      if (pUVar6 != (UIImage *)0x0) {
+                        UIImage::SetSize(pUVar6,size_03,pvStack_48);
                         return;
                       }
                     }
@@ -1325,7 +1852,7 @@ void UISliderProps.UIPropsBoxIcon::SetSize(int param_1,undefined4 param_2)
       }
     }
   }
-  iVar3 = func_0x00e899f0();
+  __this_02 = (UIControl *)func_0x00e899f0();
   if (cRam0141c76c == '\0') {
     uVar4 = func_0x00e8e7f8(0x47e);
     *(undefined4 *)PTR_DAT_0127d348 = uVar4;
@@ -1336,16 +1863,16 @@ void UISliderProps.UIPropsBoxIcon::SetSize(int param_1,undefined4 param_2)
     cRam0141c76c = '\x01';
   }
   puVar2 = PTR_DAT_0127d348;
-  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d348);
+  pvVar5 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d348);
   puVar1 = PTR_DAT_0127d308;
-  System.Collections.Generic.List<Cookie>::_ctor(uVar4,*(undefined4 *)PTR_DAT_0127d308);
-  *(undefined4 *)(iVar3 + 0x3c) = uVar4;
-  uVar4 = func_0x00e919f4(*(undefined4 *)puVar2);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar4,*(undefined4 *)puVar1);
-  *(undefined4 *)(iVar3 + 0x40) = uVar4;
-  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3b0);
-  UIScroller::_ctor();
-  *(undefined4 *)(iVar3 + 0x44) = uVar4;
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar5,*(void **)PTR_DAT_0127d308);
+  __this_02[1].m_Parent = pvVar5;
+  pvVar5 = (void *)func_0x00e919f4(*(undefined4 *)puVar2);
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar5,*(void **)puVar1);
+  __this_02[1].m_Id = (int)pvVar5;
+  uVar9 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3b0);
+  UIScroller::_ctor((UIScroller *)uVar9,(void *)((ulonglong)uVar9 >> 0x20));
+  __this_02[1].m_Rect.m_XMin = (float)(UIScroller *)uVar9;
   if (cRam0141c68c == '\x01') {
     uVar4 = *(undefined4 *)PTR_DAT_0127c98c;
   }
@@ -1354,12 +1881,12 @@ void UISliderProps.UIPropsBoxIcon::SetSize(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127c98c = uVar4;
     cRam0141c68c = '\x01';
   }
-  uVar4 = func_0x00e919f4(uVar4);
-  System.Collections.ArrayList::_ctor(uVar4,0);
-  *(undefined4 *)(iVar3 + 0x34) = uVar4;
-  UIControl::_ctor(iVar3,0);
-  UIControl::set_Visible(iVar3,0,0);
-  *(undefined1 *)(iVar3 + 0x21) = 0;
+  __this_00 = (System_Collections_ArrayList *)func_0x00e919f4(uVar4);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this_02[1].klass = __this_00;
+  UIControl::_ctor(__this_02,(void *)0x0);
+  UIControl::set_Visible(__this_02,false,(void *)0x0);
+  __this_02->m_Enable = false;
   return;
 }
 

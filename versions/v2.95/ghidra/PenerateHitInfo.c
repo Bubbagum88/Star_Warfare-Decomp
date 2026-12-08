@@ -1,15 +1,17 @@
 // PenerateHitInfo - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PenerateHitInfo___ctor (PenerateHitInfo_o* __this, int32_t id, float time, const MethodInfo* method);
 // RVA 0xb57ac
 
-void PenerateHitInfo::_ctor(int param_1,undefined4 param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PenerateHitInfo::_ctor(PenerateHitInfo *__this,int id,float time,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = param_2;
-  *(undefined4 *)(param_1 + 0xc) = param_3;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->enemyID = id;
+  __this->lastHitTime = (float)method;
   return;
 }
 
@@ -18,25 +20,24 @@ void PenerateHitInfo::_ctor(int param_1,undefined4 param_2,undefined4 param_3)
 // bool PenerateHitInfo__CouldHit (PenerateHitInfo_o* __this, const MethodInfo* method);
 // RVA 0xb57cc
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-bool PenerateHitInfo::CouldHit(int param_1)
+bool PenerateHitInfo::CouldHit(PenerateHitInfo *__this,void *method)
 
 {
-  float fVar1;
-  undefined4 uVar2;
+  undefined4 extraout_r0;
+  float extraout_r0_00;
   undefined4 extraout_s3;
-  undefined8 uVar3;
+  undefined8 uVar1;
   
-  uVar2 = UnityEngine.Time::get_time(0,0);
-  fVar1 = _UNK_000b9808;
-  uVar3 = FloatVectorSub(CONCAT44(uVar2,uVar2),CONCAT44(extraout_s3,*(undefined4 *)(param_1 + 0xc)),
-                         2,0x20);
-  if (_UNK_000b9808 < (float)uVar3) {
-    uVar2 = UnityEngine.Time::get_time(0,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar2;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  uVar1 = FloatVectorSub(CONCAT44(extraout_r0,extraout_r0),CONCAT44(extraout_s3,__this->lastHitTime)
+                         ,2,0x20);
+  if (0.3 < (float)uVar1) {
+    UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+    __this->lastHitTime = extraout_r0_00;
   }
-  return fVar1 < (float)uVar3;
+  return 0.3 < (float)uVar1;
 }
 
 

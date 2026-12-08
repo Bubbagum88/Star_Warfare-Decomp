@@ -1,10 +1,12 @@
 // AnimationID - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void AnimationID___ctor (AnimationID_o* __this, const MethodInfo* method);
 // RVA 0x15efa4
 
-void AnimationID::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AnimationID::_ctor(AnimationID *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void AnimationID::_ctor(void)
 // void AnimationID___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x15efac
 
-void AnimationID::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AnimationID::_cctor(void *__this,void *method)
 
 {
   int iVar1;

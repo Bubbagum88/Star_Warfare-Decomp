@@ -1,16 +1,19 @@
 // AimArm - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void AimArm___ctor (AimArm_o* __this, UnityEngine_Transform_o* shoulder, UnityEngine_Transform_o* elbow, UnityEngine_Transform_o* hand, const MethodInfo* method);
 // RVA 0x70fb4
 
-void AimArm::_ctor(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AimArm::_ctor(AimArm *__this,UnityEngine_Transform *shoulder,UnityEngine_Transform *elbow,
+                  UnityEngine_Transform *hand,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = param_2;
-  *(undefined4 *)(param_1 + 0xc) = param_3;
-  *(undefined4 *)(param_1 + 0x10) = param_4;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->mShoulder = shoulder;
+  __this->mElbow = elbow;
+  __this->mHand = hand;
   return;
 }
 

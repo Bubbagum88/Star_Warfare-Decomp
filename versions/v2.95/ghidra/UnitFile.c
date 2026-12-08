@@ -1,10 +1,12 @@
 // UnitFile - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UnitFile___ctor (UnitFile_o* __this, const MethodInfo* method);
 // RVA 0xf1450
 
-void UnitFile::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UnitFile::_ctor(UnitFile *__this,void *method)
 
 {
   return;
@@ -15,20 +17,26 @@ void UnitFile::_ctor(void)
 // bool UnitFile__Load (UnitFile_o* __this, System_IO_BinaryReader_o* br, const MethodInfo* method);
 // RVA 0xf1458
 
-undefined4 UnitFile::Load(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UnitFile::Load(UnitFile *__this,System_IO_BinaryReader *br,void *method)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
+  undefined4 uVar2;
+  void *in_stack_ffffffe8;
   
-  if (cRam0141cef0 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar1;
-    cRam0141cef0 = '\x01';
+  pvVar1 = (void *)(uint)bRam0141cef0;
+  if (pvVar1 == (void *)0x0) {
+    uVar2 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar2;
+    pvVar1 = (void *)0x1;
+    bRam0141cef0 = 1;
   }
-  uVar1 = Res2DManager::LoadData(cRam0141cef0,param_2,0,3);
-  uVar1 = func_0x000f3138(uVar1,*(undefined4 *)PTR_DAT_0127ca38);
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  return 1;
+  pvVar1 = Res2DManager::LoadData(pvVar1,br,0,3,in_stack_ffffffe8);
+  pvVar1 = (void *)func_0x000f3138(pvVar1,*(undefined4 *)PTR_DAT_0127ca38);
+  __this->byData = pvVar1;
+  return true;
 }
 
 
@@ -36,10 +44,12 @@ undefined4 UnitFile::Load(int param_1,undefined4 param_2)
 // void UnitFile__Free (UnitFile_o* __this, const MethodInfo* method);
 // RVA 0xf15bc
 
-void UnitFile::Free(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UnitFile::Free(UnitFile *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = 0;
+  __this->byData = (void *)0x0;
   return;
 }
 

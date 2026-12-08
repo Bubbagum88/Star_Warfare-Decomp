@@ -1,10 +1,12 @@
 // PlayerUploadStatisticsResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PlayerUploadStatisticsResponse___ctor (PlayerUploadStatisticsResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b9838
 
-void PlayerUploadStatisticsResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerUploadStatisticsResponse::_ctor(PlayerUploadStatisticsResponse *__this,void *method)
 
 {
   return;
@@ -15,18 +17,20 @@ void PlayerUploadStatisticsResponse::_ctor(void)
 // void PlayerUploadStatisticsResponse__ReadData (PlayerUploadStatisticsResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1b9840
 
-void PlayerUploadStatisticsResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerUploadStatisticsResponse::ReadData
+               (PlayerUploadStatisticsResponse *__this,void *data,void *method)
 
 {
   undefined4 uVar1;
+  BytesBuffer *__this_00;
   int iVar2;
   int iVar3;
-  int iVar4;
-  undefined4 extraout_r3;
-  undefined1 auStackY_a4 [128];
-  undefined1 *puVar5;
+  GameApp *__this_01;
+  GameWorld *__this_02;
+  RemotePlayer *__this_03;
   
-  puVar5 = auStackY_a4 + 0x9c;
   if (cRam0141e180 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
   }
@@ -35,58 +39,56 @@ void PlayerUploadStatisticsResponse::ReadData(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127e77c = uVar1;
     cRam0141e180 = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  BytesBuffer::_ctor(iVar2,param_2,0);
-  if (iVar2 != 0) {
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0x10) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0x14) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0x18) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0x1c) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0x20) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0x24) = uVar1;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar1);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_playerID = iVar2;
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_killCash = iVar2;
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_pickupCash = iVar2;
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_pickupEnegy = iVar2;
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_comboCash = iVar2;
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_bossCash = iVar2;
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_bossMithril = iVar2;
     return;
   }
-  iVar3 = func_0x00e899f0();
-  uVar1 = 0x1bd8df;
+  iVar2 = func_0x00e899f0();
   if (cRam0141e184 == '\x01') {
-    iVar4 = *(int *)PTR_DAT_0127cb14;
+    iVar3 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar4 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar4;
+    iVar3 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar3;
     cRam0141e184 = '\x01';
   }
-  if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar4 = GameApp::GetInstance(0,0);
-  if (iVar4 == 0) {
+  __this_01 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_01 == (GameApp *)0x0) {
     func_0x00e899f0();
     return;
   }
-  iVar4 = GameApp::GetGameWorld(iVar4,0);
-  if (iVar4 == 0) {
+  __this_02 = GameApp::GetGameWorld(__this_01,(void *)0x0);
+  if (__this_02 == (GameWorld *)0x0) {
     return;
   }
-  iVar2 = GameWorld::GetRemotePlayerByUserID
-                    (iVar4,*(undefined4 *)(iVar3 + 0xc),0,extraout_r3,param_1,iVar2,puVar5,uVar1);
-  if (iVar2 == 0) {
+  __this_03 = GameWorld::GetRemotePlayerByUserID(__this_02,*(int *)(iVar2 + 0xc),(void *)0x0);
+  if (__this_03 == (RemotePlayer *)0x0) {
     return;
   }
-  Player::SetMonsterCash(iVar2,*(undefined4 *)(iVar3 + 0x10),0);
-  Player::SetPickupCash(iVar2,*(undefined4 *)(iVar3 + 0x14),0);
-  Player::SetPickupEnegy(iVar2,*(undefined4 *)(iVar3 + 0x18),0);
-  Player::SetBounsCash(iVar2,*(undefined4 *)(iVar3 + 0x1c),0);
-  Player::SetBossCash(iVar2,*(undefined4 *)(iVar3 + 0x20),0);
-  *(undefined4 *)(iVar2 + 0x84) = *(undefined4 *)(iVar3 + 0x24);
+  Player::SetMonsterCash((Player *)__this_03,*(int *)(iVar2 + 0x10),(void *)0x0);
+  Player::SetPickupCash((Player *)__this_03,*(int *)(iVar2 + 0x14),(void *)0x0);
+  Player::SetPickupEnegy((Player *)__this_03,*(int *)(iVar2 + 0x18),(void *)0x0);
+  Player::SetBounsCash((Player *)__this_03,*(int *)(iVar2 + 0x1c),(void *)0x0);
+  Player::SetBossCash((Player *)__this_03,*(int *)(iVar2 + 0x20),(void *)0x0);
+  __this_03->bossMithril = *(int *)(iVar2 + 0x24);
   return;
 }
 
@@ -95,10 +97,16 @@ void PlayerUploadStatisticsResponse::ReadData(int param_1,undefined4 param_2)
 // void PlayerUploadStatisticsResponse__ProcessLogic (PlayerUploadStatisticsResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b98e0
 
-void PlayerUploadStatisticsResponse::ProcessLogic(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerUploadStatisticsResponse::ProcessLogic
+               (PlayerUploadStatisticsResponse *__this,void *method)
 
 {
   int iVar1;
+  GameApp *__this_00;
+  GameWorld *__this_01;
+  RemotePlayer *__this_02;
   
   if (cRam0141e184 == '\x01') {
     iVar1 = *(int *)PTR_DAT_0127cb14;
@@ -111,25 +119,25 @@ void PlayerUploadStatisticsResponse::ProcessLogic(int param_1)
   if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar1 = GameApp::GetInstance(0,0);
-  if (iVar1 == 0) {
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (GameApp *)0x0) {
     func_0x00e899f0();
     return;
   }
-  iVar1 = GameApp::GetGameWorld(iVar1,0);
-  if (iVar1 == 0) {
+  __this_01 = GameApp::GetGameWorld(__this_00,(void *)0x0);
+  if (__this_01 == (GameWorld *)0x0) {
     return;
   }
-  iVar1 = GameWorld::GetRemotePlayerByUserID(iVar1,*(undefined4 *)(param_1 + 0xc),0);
-  if (iVar1 == 0) {
+  __this_02 = GameWorld::GetRemotePlayerByUserID(__this_01,__this->m_playerID,(void *)0x0);
+  if (__this_02 == (RemotePlayer *)0x0) {
     return;
   }
-  Player::SetMonsterCash(iVar1,*(undefined4 *)(param_1 + 0x10),0);
-  Player::SetPickupCash(iVar1,*(undefined4 *)(param_1 + 0x14),0);
-  Player::SetPickupEnegy(iVar1,*(undefined4 *)(param_1 + 0x18),0);
-  Player::SetBounsCash(iVar1,*(undefined4 *)(param_1 + 0x1c),0);
-  Player::SetBossCash(iVar1,*(undefined4 *)(param_1 + 0x20),0);
-  *(undefined4 *)(iVar1 + 0x84) = *(undefined4 *)(param_1 + 0x24);
+  Player::SetMonsterCash((Player *)__this_02,__this->m_killCash,(void *)0x0);
+  Player::SetPickupCash((Player *)__this_02,__this->m_pickupCash,(void *)0x0);
+  Player::SetPickupEnegy((Player *)__this_02,__this->m_pickupEnegy,(void *)0x0);
+  Player::SetBounsCash((Player *)__this_02,__this->m_comboCash,(void *)0x0);
+  Player::SetBossCash((Player *)__this_02,__this->m_bossCash,(void *)0x0);
+  __this_02->bossMithril = __this->m_bossMithril;
   return;
 }
 

@@ -1,10 +1,12 @@
 // RobotState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void RobotState___ctor (RobotState_o* __this, const MethodInfo* method);
 // RVA 0x25bfb8
 
-void RobotState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void RobotState::_ctor(RobotState *__this,void *method)
 
 {
   return;
@@ -15,17 +17,19 @@ void RobotState::_ctor(void)
 // float RobotState__GetInStateTime (RobotState_o* __this, const MethodInfo* method);
 // RVA 0x25c180
 
-undefined4 RobotState::GetInStateTime(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float RobotState::GetInStateTime(RobotState *__this,void *method)
 
 {
-  undefined4 uVar1;
+  undefined4 extraout_r0;
   undefined4 extraout_s1;
-  undefined8 uVar2;
+  undefined8 uVar1;
   
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  uVar2 = FloatVectorSub(CONCAT44(uVar1,uVar1),CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 8)),2,
-                         0x20);
-  return (int)uVar2;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  uVar1 = FloatVectorSub(CONCAT44(extraout_r0,extraout_r0),
+                         CONCAT44(extraout_s1,__this->EnterStateTime),2,0x20);
+  return (float)uVar1;
 }
 
 

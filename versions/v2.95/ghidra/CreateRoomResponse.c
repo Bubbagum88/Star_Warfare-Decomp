@@ -1,10 +1,12 @@
 // CreateRoomResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void CreateRoomResponse___ctor (CreateRoomResponse_o* __this, const MethodInfo* method);
 // RVA 0x1a7a78
 
-void CreateRoomResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void CreateRoomResponse::_ctor(CreateRoomResponse *__this,void *method)
 
 {
   return;
@@ -15,45 +17,168 @@ void CreateRoomResponse::_ctor(void)
 // void CreateRoomResponse__ReadData (CreateRoomResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1a7a80
 
-void CreateRoomResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void CreateRoomResponse::ReadData(CreateRoomResponse *__this,void *data,void *method)
 
 {
-  undefined1 uVar1;
-  undefined2 uVar2;
-  undefined4 uVar3;
-  int iVar4;
+  byte bVar1;
+  bool bVar2;
+  short sVar3;
+  undefined4 uVar4;
+  BytesBuffer *__this_00;
   int iVar5;
-  undefined4 uVar6;
-  undefined8 uVar7;
-  undefined4 uStack_2c;
-  undefined4 *puStack_28;
-  int iStack_24;
-  int iStack_20;
-  int iStack_1c;
-  undefined4 uStack_18;
+  Lobby *pLVar6;
+  GameApp *__this_01;
+  GameMode *__this_02;
+  UnityEngine_GameObject *x;
+  UIStateManager *__this_03;
+  MultiPlayerUI *__this_04;
+  undefined4 uStackY_2c;
+  undefined4 *in_stack_ffffffd8;
   
   if (cRam0141decc == '\x01') {
-    uVar3 = *(undefined4 *)PTR_DAT_0127e77c;
+    uVar4 = *(undefined4 *)PTR_DAT_0127e77c;
   }
   else {
-    uVar3 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar3;
+    uVar4 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar4;
     cRam0141decc = '\x01';
   }
-  iVar4 = func_0x00e919f4(uVar3);
-  BytesBuffer::_ctor(iVar4,param_2,0);
-  if (iVar4 != 0) {
-    uVar2 = BytesBuffer::ReadShort(iVar4,0);
-    *(undefined2 *)(param_1 + 10) = uVar2;
-    uVar1 = BytesBuffer::ReadByte(iVar4,0);
-    *(undefined1 *)(param_1 + 0xc) = uVar1;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar4);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->roomID = sVar3;
+    bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->gameMode = bVar1;
     return;
   }
-  iVar4 = func_0x00e899f0();
-  uStack_18 = 0x1abaed;
-  iStack_24 = param_1;
-  iStack_20 = param_2;
-  iStack_1c = (int)register0x00000054 + -8;
+  iVar5 = func_0x00e899f0();
+  if (cRam0141ded0 == '\0') {
+    uVar4 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
+    uVar4 = func_0x00e8e864(0x800001c0);
+    *(undefined4 *)PTR_DAT_0127e7b4 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x428);
+    *(undefined4 *)PTR_DAT_0127ea10 = uVar4;
+    uVar4 = func_0x00e8f1d0(0x445);
+    *(undefined4 *)PTR_DAT_0127ea84 = uVar4;
+    cRam0141ded0 = '\x01';
+  }
+  if (*(short *)(iVar5 + 10) == -1) {
+    return;
+  }
+  if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
+     (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  pLVar6 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (pLVar6 != (Lobby *)0x0) {
+    Lobby::SetCurrentRoomID(pLVar6,*(short *)(iVar5 + 10),(void *)0x0);
+    pLVar6 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar6 != (Lobby *)0x0) {
+      Lobby::set_IsMasterPlayer(pLVar6,true,(void *)0x0);
+      pLVar6 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+      if (pLVar6 != (Lobby *)0x0) {
+        bVar1 = Lobby::get_CurrentRoomMaxPlayer(pLVar6,(void *)0x0);
+        if (bVar1 == 1) {
+          iVar5 = *(int *)PTR_DAT_0127ea84;
+          if (cRam01424638 == '\0') {
+            uVar4 = func_0x00e8f1d0(0x7c5,iVar5,0);
+            *(undefined4 *)PTR_DAT_01283fd8 = uVar4;
+            cRam01424638 = '\x01';
+          }
+          if (iVar5 == 0) {
+            uVar4 = *(undefined4 *)PTR_DAT_01283fd8;
+          }
+          else {
+            func_0x00e97d5c(&uStackY_2c,3,iVar5);
+            uVar4 = (*(code *)*in_stack_ffffffd8)(uStackY_2c);
+          }
+          if (pcRam014249d8 == (code *)0x0) {
+            pcRam014249d8 =
+                 (code *)func_0x00e8c184(
+                                        "UnityEngine.Debug::Internal_Log(System.Int32,System.String,UnityEngine.Object)"
+                                        );
+          }
+          (*pcRam014249d8)(0,uVar4,0);
+          return;
+        }
+        if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
+           (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
+          func_0x00e97f1c();
+        }
+        __this_01 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((__this_01 != (GameApp *)0x0) &&
+           (__this_02 = GameApp::GetGameMode(__this_01,(void *)0x0), __this_02 != (GameMode *)0x0))
+        {
+          bVar2 = GameMode::IsCoopMode(__this_02,(uint)*(byte *)(iVar5 + 0xc),(void *)0x0);
+          if (!bVar2) {
+            return;
+          }
+          x = UnityEngine.GameObject::Find
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ea10,(void *)0x0);
+          bVar2 = UnityEngine.Object::op_Inequality
+                            ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,
+                             (void *)0x0);
+          if (!bVar2) {
+            return;
+          }
+          if (x != (UnityEngine_GameObject *)0x0) {
+            __this_03 = (UIStateManager *)
+                        UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                                  (x,*(void **)PTR_DAT_0127e7b4);
+            bVar2 = UnityEngine.Object::op_Inequality
+                              ((void *)0x0,(UnityEngine_Object *)__this_03,(UnityEngine_Object *)0x0
+                               ,(void *)0x0);
+            if (!bVar2) {
+              return;
+            }
+            if (__this_03 != (UIStateManager *)0x0) {
+              __this_04 = (MultiPlayerUI *)__this_03[1].m_UnityRuntimeReferenceData.instanceID;
+              if (__this_04 != (MultiPlayerUI *)0x0) {
+                MultiPlayerUI::HideNetLoading(__this_04,(void *)0x0);
+              }
+              UIStateManager::FrGoToPhase(__this_03,0xc,false,false,false,(void *)0x0);
+              return;
+            }
+          }
+        }
+      }
+    }
+  }
+  func_0x00e899f0();
+  return;
+}
+
+
+
+// void CreateRoomResponse__ProcessLogic (CreateRoomResponse_o* __this, const MethodInfo* method);
+// RVA 0x1a7aec
+
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void CreateRoomResponse::ProcessLogic(CreateRoomResponse *__this,void *method)
+
+{
+  byte bVar1;
+  bool bVar2;
+  undefined4 uVar3;
+  Lobby *pLVar4;
+  GameApp *__this_00;
+  GameMode *__this_01;
+  UnityEngine_GameObject *x;
+  UIStateManager *__this_02;
+  MultiPlayerUI *__this_03;
+  int iVar5;
+  undefined4 uStackY_18;
+  undefined4 *in_stack_ffffffec;
+  
   if (cRam0141ded0 == '\0') {
     uVar3 = func_0x00e8e7f8(0xdc);
     *(undefined4 *)PTR_DAT_0127cbe4 = uVar3;
@@ -67,41 +192,35 @@ void CreateRoomResponse::ReadData(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127ea84 = uVar3;
     cRam0141ded0 = '\x01';
   }
-  if (*(short *)(iVar4 + 10) == -1) {
+  if (__this->roomID == -1) {
     return;
   }
   if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar7 = Lobby::GetInstance(0,0);
-  uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-  uVar3 = 0;
-  if ((int)uVar7 != 0) {
-    Lobby::SetCurrentRoomID((int)uVar7,(int)*(short *)(iVar4 + 10),0);
-    uVar7 = Lobby::GetInstance(0,0);
-    uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-    uVar3 = 0;
-    if ((int)uVar7 != 0) {
-      Lobby::set_IsMasterPlayer((int)uVar7,1,0);
-      uVar7 = Lobby::GetInstance(0,0);
-      uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-      uVar3 = 0;
-      if ((int)uVar7 != 0) {
-        iVar5 = Lobby::get_CurrentRoomMaxPlayer((int)uVar7,0);
-        if (iVar5 == 1) {
-          iVar4 = *(int *)PTR_DAT_0127ea84;
+  pLVar4 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (pLVar4 != (Lobby *)0x0) {
+    Lobby::SetCurrentRoomID(pLVar4,__this->roomID,(void *)0x0);
+    pLVar4 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar4 != (Lobby *)0x0) {
+      Lobby::set_IsMasterPlayer(pLVar4,true,(void *)0x0);
+      pLVar4 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+      if (pLVar4 != (Lobby *)0x0) {
+        bVar1 = Lobby::get_CurrentRoomMaxPlayer(pLVar4,(void *)0x0);
+        if (bVar1 == 1) {
+          iVar5 = *(int *)PTR_DAT_0127ea84;
           if (cRam01424638 == '\0') {
-            uVar3 = func_0x00e8f1d0(0x7c5,iVar4,0);
+            uVar3 = func_0x00e8f1d0(0x7c5,iVar5,0);
             *(undefined4 *)PTR_DAT_01283fd8 = uVar3;
             cRam01424638 = '\x01';
           }
-          if (iVar4 == 0) {
+          if (iVar5 == 0) {
             uVar3 = *(undefined4 *)PTR_DAT_01283fd8;
           }
           else {
-            func_0x00e97d5c(&uStack_2c,3,iVar4);
-            uVar3 = (*(code *)*puStack_28)(uStack_2c);
+            func_0x00e97d5c(&uStackY_18,3,iVar5);
+            uVar3 = (*(code *)*in_stack_ffffffec)(uStackY_18);
           }
           if (pcRam014249d8 == (code *)0x0) {
             pcRam014249d8 =
@@ -116,172 +235,46 @@ void CreateRoomResponse::ReadData(int param_1,undefined4 param_2)
            (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar7 = GameApp::GetInstance(0,0);
-        uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-        uVar3 = 0;
-        if ((int)uVar7 != 0) {
-          uVar7 = GameApp::GetGameMode((int)uVar7,0);
-          uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-          uVar3 = 0;
-          if ((int)uVar7 != 0) {
-            iVar4 = GameMode::IsCoopMode((int)uVar7,*(undefined1 *)(iVar4 + 0xc),0);
-            if (iVar4 != 1) {
+        __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((__this_00 != (GameApp *)0x0) &&
+           (__this_01 = GameApp::GetGameMode(__this_00,(void *)0x0), __this_01 != (GameMode *)0x0))
+        {
+          bVar2 = GameMode::IsCoopMode(__this_01,(uint)__this->gameMode,(void *)0x0);
+          if (!bVar2) {
+            return;
+          }
+          x = UnityEngine.GameObject::Find
+                        ((void *)0x0,*(System_String **)PTR_DAT_0127ea10,(void *)0x0);
+          bVar2 = UnityEngine.Object::op_Inequality
+                            ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,
+                             (void *)0x0);
+          if (!bVar2) {
+            return;
+          }
+          if (x != (UnityEngine_GameObject *)0x0) {
+            __this_02 = (UIStateManager *)
+                        UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                                  (x,*(void **)PTR_DAT_0127e7b4);
+            bVar2 = UnityEngine.Object::op_Inequality
+                              ((void *)0x0,(UnityEngine_Object *)__this_02,(UnityEngine_Object *)0x0
+                               ,(void *)0x0);
+            if (!bVar2) {
               return;
             }
-            iVar4 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127ea10,0);
-            uVar7 = UnityEngine.Object::op_Inequality(0,iVar4,0,0);
-            uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-            if ((int)uVar7 != 1) {
+            if (__this_02 != (UIStateManager *)0x0) {
+              __this_03 = (MultiPlayerUI *)__this_02[1].m_UnityRuntimeReferenceData.instanceID;
+              if (__this_03 != (MultiPlayerUI *)0x0) {
+                MultiPlayerUI::HideNetLoading(__this_03,(void *)0x0);
+              }
+              UIStateManager::FrGoToPhase(__this_02,0xc,false,false,false,(void *)0x0);
               return;
-            }
-            uVar3 = 1;
-            if (iVar4 != 0) {
-              iVar4 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                                (iVar4,*(undefined4 *)PTR_DAT_0127e7b4);
-              uVar7 = UnityEngine.Object::op_Inequality(0,iVar4,0,0);
-              uVar6 = (undefined4)((ulonglong)uVar7 >> 0x20);
-              if ((int)uVar7 != 1) {
-                return;
-              }
-              uVar3 = 1;
-              if (iVar4 != 0) {
-                iStack_20 = iStack_24;
-                if (*(int *)(iVar4 + 0x38) != 0) {
-                  MultiPlayerUI::HideNetLoading();
-                }
-                iStack_24 = 0;
-                UIStateManager::FrGoToPhase(iVar4,0xc,0,0);
-                return;
-              }
             }
           }
         }
       }
     }
   }
-  func_0x00e899f0(uVar3,uVar6);
-  return;
-}
-
-
-
-// void CreateRoomResponse__ProcessLogic (CreateRoomResponse_o* __this, const MethodInfo* method);
-// RVA 0x1a7aec
-
-void CreateRoomResponse::ProcessLogic(int param_1)
-
-{
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined8 uVar4;
-  undefined4 uStack_18;
-  undefined4 *puStack_14;
-  
-  if (cRam0141ded0 == '\0') {
-    uVar1 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar1;
-    uVar1 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar1;
-    uVar1 = func_0x00e8e864(0x800001c0);
-    *(undefined4 *)PTR_DAT_0127e7b4 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x428);
-    *(undefined4 *)PTR_DAT_0127ea10 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x445);
-    *(undefined4 *)PTR_DAT_0127ea84 = uVar1;
-    cRam0141ded0 = '\x01';
-  }
-  if (*(short *)(param_1 + 10) == -1) {
-    return;
-  }
-  if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
-     (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
-    func_0x00e97f1c();
-  }
-  uVar4 = Lobby::GetInstance(0,0);
-  uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-  uVar1 = 0;
-  if ((int)uVar4 != 0) {
-    Lobby::SetCurrentRoomID((int)uVar4,(int)*(short *)(param_1 + 10),0);
-    uVar4 = Lobby::GetInstance(0,0);
-    uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-    uVar1 = 0;
-    if ((int)uVar4 != 0) {
-      Lobby::set_IsMasterPlayer((int)uVar4,1,0);
-      uVar4 = Lobby::GetInstance(0,0);
-      uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-      uVar1 = 0;
-      if ((int)uVar4 != 0) {
-        iVar2 = Lobby::get_CurrentRoomMaxPlayer((int)uVar4,0);
-        if (iVar2 == 1) {
-          iVar2 = *(int *)PTR_DAT_0127ea84;
-          if (cRam01424638 == '\0') {
-            uVar1 = func_0x00e8f1d0(0x7c5,iVar2,0);
-            *(undefined4 *)PTR_DAT_01283fd8 = uVar1;
-            cRam01424638 = '\x01';
-          }
-          if (iVar2 == 0) {
-            uVar1 = *(undefined4 *)PTR_DAT_01283fd8;
-          }
-          else {
-            func_0x00e97d5c(&uStack_18,3,iVar2);
-            uVar1 = (*(code *)*puStack_14)(uStack_18);
-          }
-          if (pcRam014249d8 == (code *)0x0) {
-            pcRam014249d8 =
-                 (code *)func_0x00e8c184(
-                                        "UnityEngine.Debug::Internal_Log(System.Int32,System.String,UnityEngine.Object)"
-                                        );
-          }
-          (*pcRam014249d8)(0,uVar1,0);
-          return;
-        }
-        if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-           (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-          func_0x00e97f1c();
-        }
-        uVar4 = GameApp::GetInstance(0,0);
-        uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-        uVar1 = 0;
-        if ((int)uVar4 != 0) {
-          uVar4 = GameApp::GetGameMode((int)uVar4,0);
-          uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-          uVar1 = 0;
-          if ((int)uVar4 != 0) {
-            iVar2 = GameMode::IsCoopMode((int)uVar4,*(undefined1 *)(param_1 + 0xc),0);
-            if (iVar2 != 1) {
-              return;
-            }
-            iVar2 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127ea10,0);
-            uVar4 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-            uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-            if ((int)uVar4 != 1) {
-              return;
-            }
-            uVar1 = 1;
-            if (iVar2 != 0) {
-              iVar2 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                                (iVar2,*(undefined4 *)PTR_DAT_0127e7b4);
-              uVar4 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-              uVar3 = (undefined4)((ulonglong)uVar4 >> 0x20);
-              if ((int)uVar4 != 1) {
-                return;
-              }
-              uVar1 = 1;
-              if (iVar2 != 0) {
-                if (*(int *)(iVar2 + 0x38) != 0) {
-                  MultiPlayerUI::HideNetLoading();
-                }
-                UIStateManager::FrGoToPhase(iVar2,0xc,0,0);
-                return;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  func_0x00e899f0(uVar1,uVar3);
+  func_0x00e899f0();
   return;
 }
 
@@ -290,13 +283,19 @@ void CreateRoomResponse::ProcessLogic(int param_1)
 // void CreateRoomResponse__ProcessRobotLogic (CreateRoomResponse_o* __this, Robot_o* robot, const MethodInfo* method);
 // RVA 0x1a7ca8
 
-void CreateRoomResponse::ProcessRobotLogic(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void CreateRoomResponse::ProcessRobotLogic(CreateRoomResponse *__this,Robot *robot,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  undefined2 auStack_1c [2];
+  Lobby *__this_00;
+  void *arg1;
+  System_String *message;
+  RobotRoom *__this_01;
+  RobotUIScript *extraout_r0;
+  RobotUIScript *__this_02;
+  short asStack_1c [2];
   
   if (cRam0141ded4 == '\0') {
     uVar1 = func_0x00e8e7f8(300);
@@ -309,36 +308,37 @@ void CreateRoomResponse::ProcessRobotLogic(int param_1,int param_2)
     cRam0141ded4 = '\x01';
     *(undefined4 *)PTR_DAT_0127ea88 = uVar1;
   }
-  iVar2 = 0xffff;
-  if (*(short *)(param_1 + 10) == -1) {
+  __this_00 = (Lobby *)&UNK_0000ffff;
+  if (__this->roomID == -1) {
     return;
   }
-  if (param_2 != 0) {
-    iVar2 = *(int *)(param_2 + 0x1c);
+  if (robot != (Robot *)0x0) {
+    __this_00 = robot->lobby;
   }
-  if (param_2 != 0 && iVar2 != 0) {
-    Lobby::SetCurrentRoomID(iVar2,(int)*(short *)(param_1 + 10),0);
-    if (*(int *)(param_2 + 0x1c) != 0) {
-      Lobby::set_IsMasterPlayer(*(int *)(param_2 + 0x1c),1,0);
-      *(undefined1 *)(param_2 + 0x59) = 0;
-      Robot::SetState(param_2,*(undefined4 *)(param_2 + 0x48),0);
-      auStack_1c[0] = *(undefined2 *)(param_1 + 10);
-      uVar1 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127cb64,auStack_1c);
+  if (robot != (Robot *)0x0 && __this_00 != (Lobby *)0x0) {
+    Lobby::SetCurrentRoomID(__this_00,__this->roomID,(void *)0x0);
+    if (robot->lobby != (Lobby *)0x0) {
+      Lobby::set_IsMasterPlayer(robot->lobby,true,(void *)0x0);
+      robot->sendingCreatingRoomRequest = false;
+      Robot::SetState(robot,robot->MasterInRoomState,(void *)0x0);
+      asStack_1c[0] = __this->roomID;
+      arg1 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127cb64,asStack_1c);
       if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar1 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ea88,uVar1,0);
-      UnityEngine.Debug::Log(0,uVar1,0);
-      iVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e838);
-      iVar2 = RobotRoom::_ctor(iVar3,0);
-      if (iVar3 != 0) {
-        *(undefined2 *)(iVar3 + 8) = *(undefined2 *)(param_1 + 10);
-        *(undefined4 *)(iVar3 + 0xc) = 0;
-        iVar2 = *(int *)(param_2 + 0x20);
+      message = System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127ea88,arg1,(void *)0x0);
+      UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+      __this_01 = (RobotRoom *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e838);
+      RobotRoom::_ctor(__this_01,(void *)0x0);
+      __this_02 = extraout_r0;
+      if (__this_01 != (RobotRoom *)0x0) {
+        __this_01->roomID = __this->roomID;
+        __this_01->rrState = 0;
+        __this_02 = robot->uiScript;
       }
-      if (iVar3 != 0 && iVar2 != 0) {
-        RobotUIScript::AddRoom(iVar2,iVar3,0);
+      if (__this_01 != (RobotRoom *)0x0 && __this_02 != (RobotUIScript *)0x0) {
+        RobotUIScript::AddRoom(__this_02,__this_01,(void *)0x0);
         return;
       }
     }

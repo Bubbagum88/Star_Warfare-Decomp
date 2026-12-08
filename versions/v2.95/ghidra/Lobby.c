@@ -1,15 +1,17 @@
 // Lobby - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // Lobby_o* Lobby__GetInstance (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1888ac
 
-int Lobby::GetInstance(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+Lobby * Lobby::GetInstance(void *__this,void *method)
 
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  undefined8 uVar3;
   
   if (cRam0141dae8 == '\x01') {
     iVar2 = *(int *)PTR_DAT_0127cbe4;
@@ -25,18 +27,18 @@ int Lobby::GetInstance(void)
   }
   if (**(int **)(iVar2 + 0x50) == 0) {
     uVar3 = func_0x00e919f4();
-    _ctor();
+    _ctor((Lobby *)uVar3,(void *)((ulonglong)uVar3 >> 0x20));
     puVar1 = PTR_DAT_0127cbe4;
     iVar2 = *(int *)PTR_DAT_0127cbe4;
     if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
       func_0x00e97f1c();
       iVar2 = *(int *)puVar1;
     }
-    **(undefined4 **)(iVar2 + 0x50) = uVar3;
+    **(undefined4 **)(iVar2 + 0x50) = (Lobby *)uVar3;
     iVar2 = *(int *)puVar1;
     if (**(int **)(iVar2 + 0x50) == 0) {
       iVar2 = func_0x00e899f0();
-      return (int)*(short *)(iVar2 + 0x28);
+      return (Lobby *)(int)*(short *)(iVar2 + 0x28);
     }
     *(undefined1 *)(**(int **)(iVar2 + 0x50) + 0x24) = 0;
   }
@@ -44,7 +46,7 @@ int Lobby::GetInstance(void)
     func_0x00e97f1c();
     iVar2 = *(int *)PTR_DAT_0127cbe4;
   }
-  return **(int **)(iVar2 + 0x50);
+  return (Lobby *)**(undefined4 **)(iVar2 + 0x50);
 }
 
 
@@ -52,10 +54,12 @@ int Lobby::GetInstance(void)
 // int16_t Lobby__get_WinValue (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x188978
 
-int Lobby::get_WinValue(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+short Lobby::get_WinValue(Lobby *__this,void *method)
 
 {
-  return (int)*(short *)(param_1 + 0x28);
+  return __this-><WinValue>k__BackingField;
 }
 
 
@@ -63,10 +67,14 @@ int Lobby::get_WinValue(int param_1)
 // void Lobby___ctor (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a670
 
-int Lobby::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::_ctor(Lobby *__this,void *method)
 
 {
   undefined4 uVar1;
+  void *__this_00;
+  VSClock *__this_01;
   
   if (cRam0141dae4 == '\0') {
     uVar1 = func_0x00e8e7f8(0x2c3);
@@ -74,17 +82,18 @@ int Lobby::_ctor(int param_1)
     uVar1 = func_0x00e8e7f8(0x275);
     *(undefined4 *)PTR_DAT_0127df9c = uVar1;
     uVar1 = func_0x00e8e864(0x80000189);
+    method = PTR_DAT_0127e2ec;
     *(undefined4 *)PTR_DAT_0127e2ec = uVar1;
     cRam0141dae4 = '\x01';
   }
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e31c);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar1,*(undefined4 *)PTR_DAT_0127e2ec);
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  *(undefined2 *)(param_1 + 0xc) = 0xffff;
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df9c);
-  VSClock::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x20) = uVar1;
-  return param_1;
+  __this_00 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e31c,method);
+  System.Collections.Generic.List<Cookie>::_ctor(__this_00,*(void **)PTR_DAT_0127e2ec);
+  __this->roomList = __this_00;
+  __this->currentRoomID = -1;
+  __this_01 = (VSClock *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df9c);
+  VSClock::_ctor(__this_01,(void *)0x0);
+  __this->vsClock = __this_01;
+  return;
 }
 
 
@@ -92,7 +101,9 @@ int Lobby::_ctor(int param_1)
 // void Lobby___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x18a728
 
-void Lobby::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::_cctor(void *__this,void *method)
 
 {
   return;
@@ -103,10 +114,12 @@ void Lobby::_cctor(void)
 // bool Lobby__get_IsMasterPlayer (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a72c
 
-undefined1 Lobby::get_IsMasterPlayer(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool Lobby::get_IsMasterPlayer(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x24);
+  return __this-><IsMasterPlayer>k__BackingField;
 }
 
 
@@ -114,10 +127,12 @@ undefined1 Lobby::get_IsMasterPlayer(int param_1)
 // void Lobby__set_IsMasterPlayer (Lobby_o* __this, bool value, const MethodInfo* method);
 // RVA 0x18a734
 
-void Lobby::set_IsMasterPlayer(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_IsMasterPlayer(Lobby *__this,bool value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x24) = param_2;
+  __this-><IsMasterPlayer>k__BackingField = value;
   return;
 }
 
@@ -126,10 +141,12 @@ void Lobby::set_IsMasterPlayer(int param_1,undefined1 param_2)
 // uint8_t Lobby__get_CurrentRoomMaxPlayer (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a73c
 
-undefined1 Lobby::get_CurrentRoomMaxPlayer(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Lobby::get_CurrentRoomMaxPlayer(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x25);
+  return __this-><CurrentRoomMaxPlayer>k__BackingField;
 }
 
 
@@ -137,10 +154,12 @@ undefined1 Lobby::get_CurrentRoomMaxPlayer(int param_1)
 // void Lobby__set_CurrentRoomMaxPlayer (Lobby_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x18a744
 
-void Lobby::set_CurrentRoomMaxPlayer(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_CurrentRoomMaxPlayer(Lobby *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x25) = param_2;
+  __this-><CurrentRoomMaxPlayer>k__BackingField = value;
   return;
 }
 
@@ -149,10 +168,12 @@ void Lobby::set_CurrentRoomMaxPlayer(int param_1,undefined1 param_2)
 // bool Lobby__get_IsGuest (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a74c
 
-undefined1 Lobby::get_IsGuest(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool Lobby::get_IsGuest(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x26);
+  return __this-><IsGuest>k__BackingField;
 }
 
 
@@ -160,10 +181,12 @@ undefined1 Lobby::get_IsGuest(int param_1)
 // void Lobby__set_IsGuest (Lobby_o* __this, bool value, const MethodInfo* method);
 // RVA 0x18a754
 
-void Lobby::set_IsGuest(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_IsGuest(Lobby *__this,bool value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x26) = param_2;
+  __this-><IsGuest>k__BackingField = value;
   return;
 }
 
@@ -172,10 +195,12 @@ void Lobby::set_IsGuest(int param_1,undefined1 param_2)
 // uint8_t Lobby__get_WinCondition (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a75c
 
-undefined1 Lobby::get_WinCondition(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Lobby::get_WinCondition(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x27);
+  return __this-><WinCondition>k__BackingField;
 }
 
 
@@ -183,10 +208,12 @@ undefined1 Lobby::get_WinCondition(int param_1)
 // void Lobby__set_WinCondition (Lobby_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x18a764
 
-void Lobby::set_WinCondition(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_WinCondition(Lobby *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x27) = param_2;
+  __this-><WinCondition>k__BackingField = value;
   return;
 }
 
@@ -195,10 +222,12 @@ void Lobby::set_WinCondition(int param_1,undefined1 param_2)
 // void Lobby__set_WinValue (Lobby_o* __this, int16_t value, const MethodInfo* method);
 // RVA 0x18a76c
 
-void Lobby::set_WinValue(int param_1,undefined2 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_WinValue(Lobby *__this,short value,void *method)
 
 {
-  *(undefined2 *)(param_1 + 0x28) = param_2;
+  __this-><WinValue>k__BackingField = value;
   return;
 }
 
@@ -207,10 +236,12 @@ void Lobby::set_WinValue(int param_1,undefined2 param_2)
 // uint8_t Lobby__get_AutoBalance (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a770
 
-undefined1 Lobby::get_AutoBalance(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Lobby::get_AutoBalance(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x2a);
+  return __this-><AutoBalance>k__BackingField;
 }
 
 
@@ -218,10 +249,12 @@ undefined1 Lobby::get_AutoBalance(int param_1)
 // void Lobby__set_AutoBalance (Lobby_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x18a778
 
-void Lobby::set_AutoBalance(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_AutoBalance(Lobby *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x2a) = param_2;
+  __this-><AutoBalance>k__BackingField = value;
   return;
 }
 
@@ -230,10 +263,12 @@ void Lobby::set_AutoBalance(int param_1,undefined1 param_2)
 // uint8_t Lobby__get_CurrentSeatID (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a780
 
-undefined1 Lobby::get_CurrentSeatID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Lobby::get_CurrentSeatID(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x2b);
+  return __this-><CurrentSeatID>k__BackingField;
 }
 
 
@@ -241,10 +276,12 @@ undefined1 Lobby::get_CurrentSeatID(int param_1)
 // void Lobby__set_CurrentSeatID (Lobby_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x18a788
 
-void Lobby::set_CurrentSeatID(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_CurrentSeatID(Lobby *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x2b) = param_2;
+  __this-><CurrentSeatID>k__BackingField = value;
   return;
 }
 
@@ -253,10 +290,12 @@ void Lobby::set_CurrentSeatID(int param_1,undefined1 param_2)
 // bool Lobby__get_IsPostingScoreToSocialNetwork (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a790
 
-undefined1 Lobby::get_IsPostingScoreToSocialNetwork(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool Lobby::get_IsPostingScoreToSocialNetwork(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x2c);
+  return __this-><IsPostingScoreToSocialNetwork>k__BackingField;
 }
 
 
@@ -264,10 +303,12 @@ undefined1 Lobby::get_IsPostingScoreToSocialNetwork(int param_1)
 // void Lobby__set_IsPostingScoreToSocialNetwork (Lobby_o* __this, bool value, const MethodInfo* method);
 // RVA 0x18a798
 
-void Lobby::set_IsPostingScoreToSocialNetwork(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::set_IsPostingScoreToSocialNetwork(Lobby *__this,bool value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x2c) = param_2;
+  __this-><IsPostingScoreToSocialNetwork>k__BackingField = value;
   return;
 }
 
@@ -276,10 +317,12 @@ void Lobby::set_IsPostingScoreToSocialNetwork(int param_1,undefined1 param_2)
 // VSClock_o* Lobby__GetVSClock (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a7a0
 
-undefined4 Lobby::GetVSClock(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+VSClock * Lobby::GetVSClock(Lobby *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x20);
+  return __this->vsClock;
 }
 
 
@@ -287,10 +330,12 @@ undefined4 Lobby::GetVSClock(int param_1)
 // Room_o* Lobby__GetCurrentRoom (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a7a4
 
-undefined4 Lobby::GetCurrentRoom(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+Room * Lobby::GetCurrentRoom(Lobby *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x18);
+  return __this->currentRoom;
 }
 
 
@@ -298,10 +343,12 @@ undefined4 Lobby::GetCurrentRoom(int param_1)
 // void Lobby__SetCurrentRoom (Lobby_o* __this, Room_o* room, const MethodInfo* method);
 // RVA 0x18a7a8
 
-void Lobby::SetCurrentRoom(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::SetCurrentRoom(Lobby *__this,Room *room,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
+  __this->currentRoom = room;
   return;
 }
 
@@ -310,10 +357,12 @@ void Lobby::SetCurrentRoom(int param_1,undefined4 param_2)
 // uint8_t Lobby__GetCurrentRoomMapID (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a7ac
 
-undefined1 Lobby::GetCurrentRoomMapID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Lobby::GetCurrentRoomMapID(Lobby *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x1c);
+  return __this->currentRoomMapID;
 }
 
 
@@ -321,10 +370,12 @@ undefined1 Lobby::GetCurrentRoomMapID(int param_1)
 // void Lobby__SetCurrentRoomMapID (Lobby_o* __this, uint8_t mapID, const MethodInfo* method);
 // RVA 0x18a7b0
 
-void Lobby::SetCurrentRoomMapID(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::SetCurrentRoomMapID(Lobby *__this,byte mapID,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1c) = param_2;
+  __this->currentRoomMapID = mapID;
   return;
 }
 
@@ -333,10 +384,12 @@ void Lobby::SetCurrentRoomMapID(int param_1,undefined1 param_2)
 // void Lobby__SetChannelID (Lobby_o* __this, int32_t channelID, const MethodInfo* method);
 // RVA 0x18a7b4
 
-void Lobby::SetChannelID(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::SetChannelID(Lobby *__this,int channelID,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this->channelID = channelID;
   return;
 }
 
@@ -345,10 +398,12 @@ void Lobby::SetChannelID(int param_1,undefined4 param_2)
 // int32_t Lobby__GetChannelID (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a7b8
 
-undefined4 Lobby::GetChannelID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int Lobby::GetChannelID(Lobby *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this->channelID;
 }
 
 
@@ -356,10 +411,12 @@ undefined4 Lobby::GetChannelID(int param_1)
 // void Lobby__SetCurrentRoomID (Lobby_o* __this, int16_t roomID, const MethodInfo* method);
 // RVA 0x18a7bc
 
-void Lobby::SetCurrentRoomID(int param_1,undefined2 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::SetCurrentRoomID(Lobby *__this,short roomID,void *method)
 
 {
-  *(undefined2 *)(param_1 + 0xc) = param_2;
+  __this->currentRoomID = roomID;
   return;
 }
 
@@ -368,10 +425,12 @@ void Lobby::SetCurrentRoomID(int param_1,undefined2 param_2)
 // int16_t Lobby__GetCurrentRoomID (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a7c0
 
-int Lobby::GetCurrentRoomID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+short Lobby::GetCurrentRoomID(Lobby *__this,void *method)
 
 {
-  return (int)*(short *)(param_1 + 0xc);
+  return __this->currentRoomID;
 }
 
 
@@ -379,10 +438,12 @@ int Lobby::GetCurrentRoomID(int param_1)
 // System_String_o* Lobby__GetUserName (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a7c8
 
-undefined4 Lobby::GetUserName(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * Lobby::GetUserName(Lobby *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this->userName;
 }
 
 
@@ -390,10 +451,12 @@ undefined4 Lobby::GetUserName(int param_1)
 // void Lobby__SetUserName (Lobby_o* __this, System_String_o* name, const MethodInfo* method);
 // RVA 0x18a7cc
 
-void Lobby::SetUserName(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::SetUserName(Lobby *__this,System_String *name,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this->userName = name;
   return;
 }
 
@@ -402,39 +465,42 @@ void Lobby::SetUserName(int param_1,undefined4 param_2)
 // Room_o* Lobby__GetRoom (Lobby_o* __this, int16_t roomID, const MethodInfo* method);
 // RVA 0x18a7d0
 
-int Lobby::GetRoom(int param_1,short param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+Room * Lobby::GetRoom(Lobby *__this,short roomID,void *method)
 
 {
   int iVar1;
-  int iVar2;
+  Room *pRVar2;
+  int iVar3;
   undefined4 uStack_20;
   undefined4 *puStack_1c;
   
-  if (*(int *)(param_1 + 8) != 0) {
-    iVar2 = 0;
+  if (__this->roomList != (void *)0x0) {
+    iVar3 = 0;
     do {
       func_0x00e97d5c(&uStack_20,0x14);
       iVar1 = (*(code *)*puStack_1c)(uStack_20);
-      if (iVar1 <= iVar2) {
-        return 0;
+      if (iVar1 <= iVar3) {
+        return (Room *)0x0;
       }
-      if (*(int *)(param_1 + 8) == 0) break;
+      if (__this->roomList == (void *)0x0) break;
       func_0x00e97d5c(&uStack_20,0x1f);
-      iVar1 = (*(code *)*puStack_1c)(uStack_20,iVar2);
+      iVar1 = (*(code *)*puStack_1c)(uStack_20,iVar3);
       if (iVar1 == 0) break;
-      if (*(short *)(iVar1 + 8) == param_2) {
-        if (*(int *)(param_1 + 8) != 0) {
+      if (*(short *)(iVar1 + 8) == roomID) {
+        if (__this->roomList != (void *)0x0) {
           func_0x00e97d5c(&uStack_20,0x1f);
-          iVar2 = (*(code *)*puStack_1c)(uStack_20,iVar2);
-          return iVar2;
+          pRVar2 = (Room *)(*(code *)*puStack_1c)(uStack_20,iVar3);
+          return pRVar2;
         }
         break;
       }
-      iVar2 = iVar2 + 1;
-    } while (*(int *)(param_1 + 8) != 0);
+      iVar3 = iVar3 + 1;
+    } while (__this->roomList != (void *)0x0);
   }
-  iVar2 = func_0x00e899f0();
-  return (int)*(short *)(iVar2 + 8);
+  iVar3 = func_0x00e899f0();
+  return (Room *)(int)*(short *)(iVar3 + 8);
 }
 
 
@@ -442,10 +508,12 @@ int Lobby::GetRoom(int param_1,short param_2)
 // System_Collections_Generic_List_Room__o* Lobby__GetRoomList (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x18a850
 
-undefined4 Lobby::GetRoomList(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * Lobby::GetRoomList(Lobby *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this->roomList;
 }
 
 
@@ -453,10 +521,12 @@ undefined4 Lobby::GetRoomList(int param_1)
 // void Lobby__SetupRoomList (Lobby_o* __this, System_Collections_Generic_List_Room__o* list, const MethodInfo* method);
 // RVA 0x18a854
 
-void Lobby::SetupRoomList(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Lobby::SetupRoomList(Lobby *__this,void *list,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this->roomList = list;
   return;
 }
 

@@ -1,13 +1,15 @@
 // IKSolver - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void IKSolver___ctor (IKSolver_o* __this, const MethodInfo* method);
 // RVA 0x7d9d0
 
-void IKSolver::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IKSolver::_ctor(IKSolver *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = 0x3a83126f;
+  __this->positionAccuracy = 0.001;
   return;
 }
 

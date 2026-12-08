@@ -1,10 +1,12 @@
 // FFAState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FFAState___ctor (FFAState_o* __this, const MethodInfo* method);
 // RVA 0x150cb0
 
-void FFAState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::_ctor(FFAState *__this,void *method)
 
 {
   return;
@@ -15,14 +17,16 @@ void FFAState::_ctor(void)
 // void FFAState__Init (FFAState_o* __this, const MethodInfo* method);
 // RVA 0x15108c
 
-void FFAState::Init(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::Init(FFAState *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 8) = 0;
-  *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)(param_1 + 0x14) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  __this->score = 0;
+  __this->maxKills = 0;
+  __this->maxTotalKills = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  __this->wins = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  __this->loses = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
   return;
 }
 
@@ -31,97 +35,100 @@ void FFAState::Init(int param_1)
 // void FFAState__Save (FFAState_o* __this, System_IO_BinaryWriter_o* bw, const MethodInfo* method);
 // RVA 0x15109c
 
-void FFAState::Save(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::Save(FFAState *__this,System_IO_BinaryWriter *bw,void *method)
 
 {
-  int iVar1;
+  undefined4 uVar1;
+  BytesBuffer *__this_00;
+  System_Array *array;
   int iVar2;
-  int iVar3;
+  BytesBuffer *method_00;
   int extraout_r1;
-  undefined4 extraout_r1_00;
   undefined4 unaff_r6;
-  undefined4 uVar4;
-  int **ppiVar5;
+  int iVar3;
+  int **ppiVar4;
   undefined4 unaff_r8;
+  void *pvVar5;
   undefined4 unaff_r11;
-  undefined4 uVar6;
-  undefined4 *puVar7;
-  undefined8 uVar8;
+  undefined4 *puVar6;
+  undefined8 uVar7;
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 *puStack_30;
-  int iStack_2c;
-  int iStack_28;
+  System_IO_BinaryWriter *pSStack_2c;
+  FFAState *pFStack_28;
   int *piStack_24;
   undefined4 uStack_20;
   int iStack_1c;
   undefined4 *puStack_18;
   
-  if (param_2 != 0) {
-    uVar4 = *(undefined4 *)(param_1 + 8);
-    func_0x00e97d5c(&iStack_1c,0xd,param_2);
-    (*(code *)*puStack_18)(iStack_1c,uVar4);
-    uVar4 = *(undefined4 *)(param_1 + 0xc);
-    func_0x00e97d5c(&iStack_1c,0xd,param_2);
-    (*(code *)*puStack_18)(iStack_1c,uVar4);
-    uVar4 = *(undefined4 *)(param_1 + 0x10);
-    func_0x00e97d5c(&iStack_1c,0xd,param_2);
-    (*(code *)*puStack_18)(iStack_1c,uVar4);
-    uVar4 = *(undefined4 *)(param_1 + 0x14);
-    func_0x00e97d5c(&iStack_1c,0xd,param_2);
-    (*(code *)*puStack_18)(iStack_1c,uVar4);
-    uVar4 = *(undefined4 *)(param_1 + 0x18);
-    func_0x00e97d5c(&iStack_1c,0xd,param_2);
-    (*(code *)*puStack_18)(iStack_1c,uVar4);
+  if (bw != (System_IO_BinaryWriter *)0x0) {
+    iVar3 = __this->maxKills;
+    func_0x00e97d5c(&iStack_1c,0xd,bw);
+    (*(code *)*puStack_18)(iStack_1c,iVar3);
+    iVar3 = __this->maxTotalKills;
+    func_0x00e97d5c(&iStack_1c,0xd,bw);
+    (*(code *)*puStack_18)(iStack_1c,iVar3);
+    iVar3 = __this->wins;
+    func_0x00e97d5c(&iStack_1c,0xd,bw);
+    (*(code *)*puStack_18)(iStack_1c,iVar3);
+    iVar3 = __this->loses;
+    func_0x00e97d5c(&iStack_1c,0xd,bw);
+    (*(code *)*puStack_18)(iStack_1c,iVar3);
+    iVar3 = __this->score;
+    func_0x00e97d5c(&iStack_1c,0xd,bw);
+    (*(code *)*puStack_18)(iStack_1c,iVar3);
     return;
   }
-  uVar8 = func_0x00e899f0();
-  iVar2 = (int)((ulonglong)uVar8 >> 0x20);
-  iVar3 = (int)uVar8;
+  uVar7 = func_0x00e899f0();
+  iVar2 = (int)((ulonglong)uVar7 >> 0x20);
+  iVar3 = (int)uVar7;
   uStack_20 = 0x15511f;
-  ppiVar5 = &piStack_24;
-  iStack_2c = param_2;
-  iStack_28 = param_1;
+  ppiVar4 = &piStack_24;
+  pSStack_2c = bw;
+  pFStack_28 = __this;
   piStack_24 = (int *)((int)register0x00000054 + -8);
   if (iVar2 != 0) {
     func_0x00e97d5c(&uStack_34,0x13,iVar2);
-    uVar4 = (*(code *)*puStack_30)(uStack_34);
-    *(undefined4 *)(iVar3 + 8) = uVar4;
+    uVar1 = (*(code *)*puStack_30)(uStack_34);
+    *(undefined4 *)(iVar3 + 8) = uVar1;
     func_0x00e97d5c(&uStack_34,0x13,iVar2);
-    uVar4 = (*(code *)*puStack_30)(uStack_34);
-    *(undefined4 *)(iVar3 + 0xc) = uVar4;
+    uVar1 = (*(code *)*puStack_30)(uStack_34);
+    *(undefined4 *)(iVar3 + 0xc) = uVar1;
     func_0x00e97d5c(&uStack_34,0x13,iVar2);
-    uVar4 = (*(code *)*puStack_30)(uStack_34);
-    *(undefined4 *)(iVar3 + 0x10) = uVar4;
+    uVar1 = (*(code *)*puStack_30)(uStack_34);
+    *(undefined4 *)(iVar3 + 0x10) = uVar1;
     func_0x00e97d5c(&uStack_34,0x13,iVar2);
-    uVar4 = (*(code *)*puStack_30)(uStack_34);
-    *(undefined4 *)(iVar3 + 0x14) = uVar4;
+    uVar1 = (*(code *)*puStack_30)(uStack_34);
+    *(undefined4 *)(iVar3 + 0x14) = uVar1;
     func_0x00e97d5c(&uStack_34,0x13,iVar2);
-    uVar4 = (*(code *)*puStack_30)(uStack_34);
-    *(undefined4 *)(iVar3 + 0x18) = uVar4;
+    uVar1 = (*(code *)*puStack_30)(uStack_34);
+    *(undefined4 *)(iVar3 + 0x18) = uVar1;
     return;
   }
-  uVar8 = func_0x00e899f0();
-  iVar2 = (int)((ulonglong)uVar8 >> 0x20);
-  iVar1 = (int)uVar8;
+  uVar7 = func_0x00e899f0();
+  __this_00 = (BytesBuffer *)((ulonglong)uVar7 >> 0x20);
+  iVar2 = (int)uVar7;
   uStack_38 = 0x155199;
-  if (iVar2 == 0) {
+  if (__this_00 == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddInt(iVar2,*(undefined4 *)(iVar1 + 8),0);
-  BytesBuffer::AddInt(iVar2,*(undefined4 *)(iVar1 + 0xc),0);
-  BytesBuffer::AddInt(iVar2,*(undefined4 *)(iVar1 + 0x10),0);
-  BytesBuffer::AddInt(iVar2,*(undefined4 *)(iVar1 + 0x14),0);
-  uVar4 = *(undefined4 *)(iVar1 + 0x18);
-  puVar7 = &uStack_34;
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 8),(void *)0x0);
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 0xc),(void *)0x0);
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 0x10),(void *)0x0);
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 0x14),(void *)0x0);
+  iVar2 = *(int *)(iVar2 + 0x18);
+  puVar6 = &uStack_34;
   while( true ) {
-    puVar7[-1] = uStack_38;
-    puVar7[-2] = ppiVar5;
-    puVar7[-3] = unaff_r6;
-    puVar7[-4] = 0;
-    puVar7[-5] = iVar3;
-    puVar7[-6] = unaff_r11;
-    puVar7[-7] = unaff_r8;
+    puVar6[-1] = uStack_38;
+    puVar6[-2] = ppiVar4;
+    puVar6[-3] = unaff_r6;
+    puVar6[-4] = 0;
+    puVar6[-5] = iVar3;
+    puVar6[-6] = unaff_r11;
+    puVar6[-7] = unaff_r8;
     unaff_r6 = 0x141db20;
     if (cRam0141db20 == '\x01') {
       iVar3 = *(int *)PTR_DAT_0127e1dc;
@@ -134,29 +141,30 @@ void FFAState::Save(int param_1,int param_2)
     if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar3 = System.BitConverter::GetBytes(0,uVar4,0);
-    System.Array::Reverse(0,iVar3,0);
-    if (iVar3 != 0) break;
-    func_0x00e899f0();
-    puVar7[-10] = 0x189dd1;
-    puVar7[-0xb] = puVar7 + -2;
-    puVar7[-0xc] = iVar2;
-    uVar4 = UserState::GetCash();
-    if (extraout_r1 == 0) {
+    array = System.BitConverter::GetBytes((void *)0x0,iVar2,(void *)0x0);
+    System.Array::Reverse((void *)0x0,array,(void *)0x0);
+    if (array != (System_Array *)0x0) break;
+    uVar7 = func_0x00e899f0();
+    method_00 = (BytesBuffer *)((ulonglong)uVar7 >> 0x20);
+    puVar6[-10] = 0x189dd1;
+    puVar6[-0xb] = puVar6 + -2;
+    puVar6[-0xc] = __this_00;
+    iVar2 = UserState::GetCash((UserState *)uVar7,method_00);
+    if (method_00 == (BytesBuffer *)0x0) {
       func_0x00e899f0();
-      uVar4 = extraout_r1_00;
+      iVar2 = extraout_r1;
     }
-    iVar3 = puVar7[-0xc];
-    ppiVar5 = (int **)puVar7[-0xb];
-    uStack_38 = puVar7[-10];
-    puVar7 = puVar7 + -9;
-    iVar2 = extraout_r1;
+    iVar3 = puVar6[-0xc];
+    ppiVar4 = (int **)puVar6[-0xb];
+    uStack_38 = puVar6[-10];
+    puVar6 = puVar6 + -9;
+    __this_00 = method_00;
   }
-  uVar4 = *(undefined4 *)(iVar2 + 8);
-  uVar6 = *(undefined4 *)(iVar2 + 0xc);
-  func_0x00e97d5c(puVar7 + -9,9,iVar3);
-  (**(code **)puVar7[-8])(puVar7[-9],uVar4,uVar6);
-  *(int *)(iVar2 + 0xc) = *(int *)(iVar2 + 0xc) + 4;
+  pvVar5 = __this_00->bytes;
+  iVar3 = __this_00->offset;
+  func_0x00e97d5c(puVar6 + -9,9,array);
+  (**(code **)puVar6[-8])(puVar6[-9],pvVar5,iVar3);
+  __this_00->offset = __this_00->offset + 4;
   return;
 }
 
@@ -165,100 +173,103 @@ void FFAState::Save(int param_1,int param_2)
 // void FFAState__Load (FFAState_o* __this, System_IO_BinaryReader_o* br, const MethodInfo* method);
 // RVA 0x151120
 
-void FFAState::Load(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::Load(FFAState *__this,System_IO_BinaryReader *br,void *method)
 
 {
-  undefined4 uVar1;
+  int iVar1;
+  BytesBuffer *__this_00;
+  System_Array *array;
   int iVar2;
-  int iVar3;
-  int iVar4;
+  BytesBuffer *method_00;
   int extraout_r1;
-  undefined4 extraout_r1_00;
   undefined4 unaff_r6;
   undefined4 unaff_r8;
+  void *pvVar3;
   undefined4 unaff_r11;
-  undefined4 uVar5;
-  undefined4 *puVar6;
-  undefined8 uVar7;
+  undefined4 *puVar4;
+  undefined8 uVar5;
   undefined4 uStack_1c;
   undefined4 uStack_18;
   undefined4 uStack_14;
   
-  iVar4 = (int)register0x00000054 + -8;
-  if (param_2 != 0) {
-    func_0x00e97d5c(&uStack_18,0x13,param_2);
-    uVar1 = (*(code *)*uStack_14)(uStack_18);
-    *(undefined4 *)(param_1 + 8) = uVar1;
-    func_0x00e97d5c(&uStack_18,0x13,param_2);
-    uVar1 = (*(code *)*uStack_14)(uStack_18);
-    *(undefined4 *)(param_1 + 0xc) = uVar1;
-    func_0x00e97d5c(&uStack_18,0x13,param_2);
-    uVar1 = (*(code *)*uStack_14)(uStack_18);
-    *(undefined4 *)(param_1 + 0x10) = uVar1;
-    func_0x00e97d5c(&uStack_18,0x13,param_2);
-    uVar1 = (*(code *)*uStack_14)(uStack_18);
-    *(undefined4 *)(param_1 + 0x14) = uVar1;
-    func_0x00e97d5c(&uStack_18,0x13,param_2);
-    uVar1 = (*(code *)*uStack_14)(uStack_18);
-    *(undefined4 *)(param_1 + 0x18) = uVar1;
+  iVar1 = (int)register0x00000054 + -8;
+  if (br != (System_IO_BinaryReader *)0x0) {
+    func_0x00e97d5c(&uStack_18,0x13,br);
+    iVar1 = (*(code *)*uStack_14)(uStack_18);
+    __this->maxKills = iVar1;
+    func_0x00e97d5c(&uStack_18,0x13,br);
+    iVar1 = (*(code *)*uStack_14)(uStack_18);
+    __this->maxTotalKills = iVar1;
+    func_0x00e97d5c(&uStack_18,0x13,br);
+    iVar1 = (*(code *)*uStack_14)(uStack_18);
+    __this->wins = iVar1;
+    func_0x00e97d5c(&uStack_18,0x13,br);
+    iVar1 = (*(code *)*uStack_14)(uStack_18);
+    __this->loses = iVar1;
+    func_0x00e97d5c(&uStack_18,0x13,br);
+    iVar1 = (*(code *)*uStack_14)(uStack_18);
+    __this->score = iVar1;
     return;
   }
-  uVar7 = func_0x00e899f0();
-  iVar3 = (int)((ulonglong)uVar7 >> 0x20);
-  iVar2 = (int)uVar7;
+  uVar5 = func_0x00e899f0();
+  __this_00 = (BytesBuffer *)((ulonglong)uVar5 >> 0x20);
+  iVar2 = (int)uVar5;
   uStack_1c = 0x155199;
-  if (iVar3 == 0) {
+  if (__this_00 == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddInt(iVar3,*(undefined4 *)(iVar2 + 8),0);
-  BytesBuffer::AddInt(iVar3,*(undefined4 *)(iVar2 + 0xc),0);
-  BytesBuffer::AddInt(iVar3,*(undefined4 *)(iVar2 + 0x10),0);
-  BytesBuffer::AddInt(iVar3,*(undefined4 *)(iVar2 + 0x14),0);
-  uVar1 = *(undefined4 *)(iVar2 + 0x18);
-  puVar6 = &uStack_18;
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 8),(void *)0x0);
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 0xc),(void *)0x0);
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 0x10),(void *)0x0);
+  BytesBuffer::AddInt(__this_00,*(int *)(iVar2 + 0x14),(void *)0x0);
+  iVar2 = *(int *)(iVar2 + 0x18);
+  puVar4 = &uStack_18;
   while( true ) {
-    puVar6[-1] = uStack_1c;
-    puVar6[-2] = iVar4;
-    puVar6[-3] = unaff_r6;
-    puVar6[-4] = 0;
-    puVar6[-5] = param_1;
-    puVar6[-6] = unaff_r11;
-    puVar6[-7] = unaff_r8;
+    puVar4[-1] = uStack_1c;
+    puVar4[-2] = iVar1;
+    puVar4[-3] = unaff_r6;
+    puVar4[-4] = 0;
+    puVar4[-5] = __this;
+    puVar4[-6] = unaff_r11;
+    puVar4[-7] = unaff_r8;
     unaff_r6 = 0x141db20;
     if (cRam0141db20 == '\x01') {
-      iVar4 = *(int *)PTR_DAT_0127e1dc;
+      iVar1 = *(int *)PTR_DAT_0127e1dc;
     }
     else {
-      iVar4 = func_0x00e8e7f8(0x2c8);
-      *(int *)PTR_DAT_0127e1dc = iVar4;
+      iVar1 = func_0x00e8e7f8(0x2c8);
+      *(int *)PTR_DAT_0127e1dc = iVar1;
       cRam0141db20 = '\x01';
     }
-    if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+    if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar4 = System.BitConverter::GetBytes(0,uVar1,0);
-    System.Array::Reverse(0,iVar4,0);
-    if (iVar4 != 0) break;
-    func_0x00e899f0();
-    puVar6[-10] = 0x189dd1;
-    puVar6[-0xb] = puVar6 + -2;
-    puVar6[-0xc] = iVar3;
-    uVar1 = UserState::GetCash();
-    if (extraout_r1 == 0) {
+    array = System.BitConverter::GetBytes((void *)0x0,iVar2,(void *)0x0);
+    System.Array::Reverse((void *)0x0,array,(void *)0x0);
+    if (array != (System_Array *)0x0) break;
+    uVar5 = func_0x00e899f0();
+    method_00 = (BytesBuffer *)((ulonglong)uVar5 >> 0x20);
+    puVar4[-10] = 0x189dd1;
+    puVar4[-0xb] = puVar4 + -2;
+    puVar4[-0xc] = __this_00;
+    iVar2 = UserState::GetCash((UserState *)uVar5,method_00);
+    if (method_00 == (BytesBuffer *)0x0) {
       func_0x00e899f0();
-      uVar1 = extraout_r1_00;
+      iVar2 = extraout_r1;
     }
-    param_1 = puVar6[-0xc];
-    iVar4 = puVar6[-0xb];
-    uStack_1c = puVar6[-10];
-    puVar6 = puVar6 + -9;
-    iVar3 = extraout_r1;
+    __this = (FFAState *)puVar4[-0xc];
+    iVar1 = puVar4[-0xb];
+    uStack_1c = puVar4[-10];
+    puVar4 = puVar4 + -9;
+    __this_00 = method_00;
   }
-  uVar1 = *(undefined4 *)(iVar3 + 8);
-  uVar5 = *(undefined4 *)(iVar3 + 0xc);
-  func_0x00e97d5c(puVar6 + -9,9,iVar4);
-  (**(code **)puVar6[-8])(puVar6[-9],uVar1,uVar5);
-  *(int *)(iVar3 + 0xc) = *(int *)(iVar3 + 0xc) + 4;
+  pvVar3 = __this_00->bytes;
+  iVar1 = __this_00->offset;
+  func_0x00e97d5c(puVar4 + -9,9,array);
+  (**(code **)puVar4[-8])(puVar4[-9],pvVar3,iVar1);
+  __this_00->offset = __this_00->offset + 4;
   return;
 }
 
@@ -267,30 +278,34 @@ void FFAState::Load(int param_1,int param_2)
 // void FFAState__WriteToBuffer (FFAState_o* __this, BytesBuffer_o* buffer, const MethodInfo* method);
 // RVA 0x151198
 
-void FFAState::WriteToBuffer(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::WriteToBuffer(FFAState *__this,BytesBuffer *buffer,void *method)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  System_Array *array;
+  int iVar2;
+  BytesBuffer *method_00;
   int extraout_r1;
-  undefined4 extraout_r1_00;
   int unaff_r4;
   undefined4 unaff_r5;
   undefined4 unaff_r6;
   int unaff_r7;
   undefined4 unaff_r8;
+  void *pvVar3;
   undefined4 unaff_r11;
-  undefined4 uVar3;
   undefined4 unaff_lr;
+  undefined8 uVar4;
   
-  if (param_2 == 0) {
+  if (buffer == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddInt(param_2,*(undefined4 *)(param_1 + 8),0);
-  BytesBuffer::AddInt(param_2,*(undefined4 *)(param_1 + 0xc),0);
-  BytesBuffer::AddInt(param_2,*(undefined4 *)(param_1 + 0x10),0);
-  BytesBuffer::AddInt(param_2,*(undefined4 *)(param_1 + 0x14),0);
-  uVar2 = *(undefined4 *)(param_1 + 0x18);
+  BytesBuffer::AddInt(buffer,__this->maxKills,(void *)0x0);
+  BytesBuffer::AddInt(buffer,__this->maxTotalKills,(void *)0x0);
+  BytesBuffer::AddInt(buffer,__this->wins,(void *)0x0);
+  BytesBuffer::AddInt(buffer,__this->loses,(void *)0x0);
+  iVar2 = __this->score;
   while( true ) {
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(int *)((int)register0x00000054 + -8) = unaff_r7;
@@ -311,31 +326,32 @@ void FFAState::WriteToBuffer(int param_1,int param_2)
     if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar1 = System.BitConverter::GetBytes(0,uVar2,0);
-    System.Array::Reverse(0,iVar1,0);
-    if (iVar1 != 0) break;
-    func_0x00e899f0();
+    array = System.BitConverter::GetBytes((void *)0x0,iVar2,(void *)0x0);
+    System.Array::Reverse((void *)0x0,array,(void *)0x0);
+    if (array != (System_Array *)0x0) break;
+    uVar4 = func_0x00e899f0();
+    method_00 = (BytesBuffer *)((ulonglong)uVar4 >> 0x20);
     *(undefined4 *)((int)register0x00000054 + -0x28) = 0x189dd1;
     *(int *)((int)register0x00000054 + -0x2c) = (int)((int)register0x00000054 + -8);
-    *(int *)((int)register0x00000054 + -0x30) = param_2;
-    uVar2 = UserState::GetCash();
-    if (extraout_r1 == 0) {
+    *(int *)((int)register0x00000054 + -0x30) = (int)buffer;
+    iVar2 = UserState::GetCash((UserState *)uVar4,method_00);
+    if (method_00 == (BytesBuffer *)0x0) {
       func_0x00e899f0();
-      uVar2 = extraout_r1_00;
+      iVar2 = extraout_r1;
     }
     unaff_r4 = *(int *)((int)register0x00000054 + -0x30);
     unaff_r7 = *(int *)((int)register0x00000054 + -0x2c);
     unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
     unaff_r5 = 0;
-    param_2 = extraout_r1;
+    buffer = method_00;
   }
-  uVar2 = *(undefined4 *)(param_2 + 8);
-  uVar3 = *(undefined4 *)(param_2 + 0xc);
-  func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x24),9,iVar1);
+  pvVar3 = buffer->bytes;
+  iVar2 = buffer->offset;
+  func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x24),9,array);
   (*(code *)**(undefined4 **)((int)register0x00000054 + -0x20))
-            (*(undefined4 *)((int)register0x00000054 + -0x24),uVar2,uVar3);
-  *(int *)(param_2 + 0xc) = *(int *)(param_2 + 0xc) + 4;
+            (*(undefined4 *)((int)register0x00000054 + -0x24),pvVar3,iVar2);
+  buffer->offset = buffer->offset + 4;
   return;
 }
 
@@ -344,60 +360,58 @@ void FFAState::WriteToBuffer(int param_1,int param_2)
 // void FFAState__ReadFromBuffer (FFAState_o* __this, BytesBuffer_o* buffer, const MethodInfo* method);
 // RVA 0x1511e0
 
-void FFAState::ReadFromBuffer(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::ReadFromBuffer(FFAState *__this,BytesBuffer *buffer,void *method)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   int iVar2;
-  int iVar3;
+  undefined4 uVar3;
   undefined8 *puVar4;
   undefined8 uVar5;
-  int *piStack_18;
-  int iStack_14;
   
-  if (param_2 != 0) {
-    uVar1 = BytesBuffer::ReadInt(param_2,0);
-    *(undefined4 *)(param_1 + 8) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(param_2,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(param_2,0);
-    *(undefined4 *)(param_1 + 0x10) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(param_2,0);
-    *(undefined4 *)(param_1 + 0x14) = uVar1;
-    uVar1 = BytesBuffer::ReadInt(param_2,0);
-    *(undefined4 *)(param_1 + 0x18) = uVar1;
+  if (buffer != (BytesBuffer *)0x0) {
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->maxKills = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->maxTotalKills = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->wins = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->loses = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->score = iVar1;
     return;
   }
   uVar5 = func_0x00e899f0();
-  iVar2 = (int)uVar5;
-  iStack_14 = 0x155223;
-  piStack_18 = (int *)((int)register0x00000054 + -8);
+  iVar1 = (int)uVar5;
   if (cRam0141d758 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127de8c;
+    uVar3 = *(undefined4 *)PTR_DAT_0127de8c;
   }
   else {
-    uVar1 = func_0x00e8e7f8(0x254);
-    *(undefined4 *)PTR_DAT_0127de8c = uVar1;
+    uVar3 = func_0x00e8e7f8(0x254);
+    *(undefined4 *)PTR_DAT_0127de8c = uVar3;
     cRam0141d758 = '\x01';
   }
-  uVar5 = func_0x00151728((int)((ulonglong)uVar5 >> 0x20),uVar1);
+  uVar5 = func_0x00151728((int)((ulonglong)uVar5 >> 0x20),uVar3);
   puVar4 = (undefined8 *)((ulonglong)uVar5 >> 0x20);
-  iVar3 = (int)uVar5;
-  if (iVar3 != 0) {
-    puVar4 = (undefined8 *)(iVar3 + 8);
+  iVar2 = (int)uVar5;
+  if (iVar2 != 0) {
+    puVar4 = (undefined8 *)(iVar2 + 8);
   }
   uVar5 = puVar4[1];
-  *(undefined8 *)(iVar2 + 8) = *puVar4;
-  *(undefined8 *)(iVar2 + 0x10) = uVar5;
-  if (iVar3 != 0) {
-    *(undefined4 *)(iVar2 + 0x18) = *(undefined4 *)(iVar3 + 0x18);
+  *(undefined8 *)(iVar1 + 8) = *puVar4;
+  *(undefined8 *)(iVar1 + 0x10) = uVar5;
+  if (iVar2 != 0) {
+    *(undefined4 *)(iVar1 + 0x18) = *(undefined4 *)(iVar2 + 0x18);
     return;
   }
   uVar5 = func_0x00e899f0();
-  uVar1 = UnityEngine.Mathf::Max
-                    (0,*(undefined4 *)((int)uVar5 + 8),(int)((ulonglong)uVar5 >> 0x20),0,iVar2,
-                     &piStack_18,0x15528f,param_1,param_2);
-  *(undefined4 *)((int)uVar5 + 8) = uVar1;
+  iVar1 = UnityEngine.Mathf::Max
+                    ((void *)0x0,*(int *)((int)uVar5 + 8),(int)((ulonglong)uVar5 >> 0x20),
+                     (void *)0x0);
+  *(int *)((int)uVar5 + 8) = iVar1;
   return;
 }
 
@@ -406,14 +420,16 @@ void FFAState::ReadFromBuffer(int param_1,int param_2)
 // void FFAState__SetState (FFAState_o* __this, IBattleState_o* state, const MethodInfo* method);
 // RVA 0x151224
 
-void FFAState::SetState(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::SetState(FFAState *__this,void *state,void *method)
 
 {
   int iVar1;
   undefined4 uVar2;
   undefined8 *puVar3;
   undefined8 uVar4;
-  undefined1 auStackY_a0 [128];
+  undefined8 uVar5;
   
   if (cRam0141d758 == '\x01') {
     uVar2 = *(undefined4 *)PTR_DAT_0127de8c;
@@ -423,24 +439,27 @@ void FFAState::SetState(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127de8c = uVar2;
     cRam0141d758 = '\x01';
   }
-  uVar4 = func_0x00151728(param_2,uVar2);
-  puVar3 = (undefined8 *)((ulonglong)uVar4 >> 0x20);
-  iVar1 = (int)uVar4;
+  uVar5 = func_0x00151728(state,uVar2);
+  puVar3 = (undefined8 *)((ulonglong)uVar5 >> 0x20);
+  iVar1 = (int)uVar5;
   if (iVar1 != 0) {
     puVar3 = (undefined8 *)(iVar1 + 8);
   }
+  uVar5 = *puVar3;
   uVar4 = puVar3[1];
-  *(undefined8 *)(param_1 + 8) = *puVar3;
-  *(undefined8 *)(param_1 + 0x10) = uVar4;
+  __this->maxKills = (int)uVar5;
+  __this->maxTotalKills = (int)((ulonglong)uVar5 >> 0x20);
+  __this->wins = (int)uVar4;
+  __this->loses = (int)((ulonglong)uVar4 >> 0x20);
   if (iVar1 != 0) {
-    *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)(iVar1 + 0x18);
+    __this->score = *(int *)(iVar1 + 0x18);
     return;
   }
-  uVar4 = func_0x00e899f0();
-  uVar2 = UnityEngine.Mathf::Max
-                    (0,*(undefined4 *)((int)uVar4 + 8),(int)((ulonglong)uVar4 >> 0x20),0,param_1,
-                     auStackY_a0 + 0x98,0x15528f);
-  *(undefined4 *)((int)uVar4 + 8) = uVar2;
+  uVar5 = func_0x00e899f0();
+  iVar1 = UnityEngine.Mathf::Max
+                    ((void *)0x0,*(int *)((int)uVar5 + 8),(int)((ulonglong)uVar5 >> 0x20),
+                     (void *)0x0);
+  *(int *)((int)uVar5 + 8) = iVar1;
   return;
 }
 
@@ -449,13 +468,15 @@ void FFAState::SetState(int param_1,undefined4 param_2)
 // void FFAState__SetMaxKills (FFAState_o* __this, int32_t kills, const MethodInfo* method);
 // RVA 0x151290
 
-void FFAState::SetMaxKills(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::SetMaxKills(FFAState *__this,int kills,void *method)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
-  uVar1 = UnityEngine.Mathf::Max(0,*(undefined4 *)(param_1 + 8),param_2,0);
-  *(undefined4 *)(param_1 + 8) = uVar1;
+  iVar1 = UnityEngine.Mathf::Max((void *)0x0,__this->maxKills,kills,(void *)0x0);
+  __this->maxKills = iVar1;
   return;
 }
 
@@ -464,10 +485,12 @@ void FFAState::SetMaxKills(int param_1,undefined4 param_2)
 // void FFAState__AddTotalKills (FFAState_o* __this, int32_t kills, const MethodInfo* method);
 // RVA 0x1512a8
 
-void FFAState::AddTotalKills(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::AddTotalKills(FFAState *__this,int kills,void *method)
 
 {
-  *(int *)(param_1 + 0xc) = param_2 + *(int *)(param_1 + 0xc);
+  __this->maxTotalKills = kills + __this->maxTotalKills;
   return;
 }
 
@@ -476,10 +499,12 @@ void FFAState::AddTotalKills(int param_1,int param_2)
 // void FFAState__AtomicWins (FFAState_o* __this, const MethodInfo* method);
 // RVA 0x1512b0
 
-void FFAState::AtomicWins(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::AtomicWins(FFAState *__this,void *method)
 
 {
-  *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + 1;
+  __this->wins = __this->wins + 1;
   return;
 }
 
@@ -488,10 +513,12 @@ void FFAState::AtomicWins(int param_1)
 // void FFAState__AtomicLoses (FFAState_o* __this, const MethodInfo* method);
 // RVA 0x1512b8
 
-void FFAState::AtomicLoses(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::AtomicLoses(FFAState *__this,void *method)
 
 {
-  *(int *)(param_1 + 0x14) = *(int *)(param_1 + 0x14) + 1;
+  __this->loses = __this->loses + 1;
   return;
 }
 
@@ -500,10 +527,12 @@ void FFAState::AtomicLoses(int param_1)
 // void FFAState__AddTotalScore (FFAState_o* __this, int32_t score, const MethodInfo* method);
 // RVA 0x1512c0
 
-void FFAState::AddTotalScore(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FFAState::AddTotalScore(FFAState *__this,int score,void *method)
 
 {
-  *(int *)(param_1 + 0x18) = param_2 + *(int *)(param_1 + 0x18);
+  __this->score = score + __this->score;
   return;
 }
 

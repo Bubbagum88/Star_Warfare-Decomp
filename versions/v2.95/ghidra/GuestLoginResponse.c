@@ -1,10 +1,12 @@
 // GuestLoginResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void GuestLoginResponse___ctor (GuestLoginResponse_o* __this, const MethodInfo* method);
 // RVA 0x1a9044
 
-void GuestLoginResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GuestLoginResponse::_ctor(GuestLoginResponse *__this,void *method)
 
 {
   return;
@@ -15,125 +17,178 @@ void GuestLoginResponse::_ctor(void)
 // void GuestLoginResponse__ReadData (GuestLoginResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1a904c
 
-void GuestLoginResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GuestLoginResponse::ReadData(GuestLoginResponse *__this,void *data,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  longlong lVar4;
-  longlong lVar5;
-  undefined8 uVar6;
-  undefined8 uStack_5c;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
+  undefined1 *puVar1;
+  System_TimeSpan SVar2;
+  System_TimeSpan SVar3;
+  bool bVar4;
+  undefined4 uVar5;
+  BytesBuffer *__this_00;
+  int iVar6;
+  void *pvVar7;
+  System_String *message;
+  void *__this_01;
+  TimeManager *pTVar8;
+  float extraout_r0;
+  Lobby *__this_02;
+  undefined4 extraout_r0_00;
+  Request *__this_03;
+  GameApp *__this_04;
+  NetworkManager *__this_05;
+  UnityEngine_GameObject *x;
+  StartMenuScript *__this_06;
+  void *method_00;
+  int extraout_r2;
+  void *method_01;
+  void *method_02;
+  void *method_03;
+  void *method_04;
+  longlong lVar9;
+  longlong lVar10;
+  System_TimeSpan __this_07;
+  System_TimeSpan __this_08;
+  undefined8 uVar11;
+  System_DateTime __this_09;
+  System_DateTime __this_10;
+  System_DateTime __this_11;
+  int in_stack_ffffffa4;
+  void *in_stack_ffffffa8;
+  int iStack_54;
+  System_DateTime SStack_50;
   undefined4 uStack_44;
   undefined8 uStack_40;
-  undefined4 uStack_38;
+  int iStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
   
   if (cRam0141df04 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
+    uVar5 = *(undefined4 *)PTR_DAT_0127e77c;
   }
   else {
-    uVar1 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+    uVar5 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar5;
     cRam0141df04 = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  BytesBuffer::_ctor(iVar2,param_2,0);
-  if (iVar2 != 0) {
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar1;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar5);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    iVar6 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->channelID = iVar6;
     return;
   }
-  iVar2 = func_0x00e899f0();
+  iVar6 = func_0x00e899f0();
   if (cRam0141df08 == '\0') {
-    uVar1 = func_0x00e8e7f8(0xd);
-    *(undefined4 *)PTR_DAT_0127c318 = uVar1;
-    uVar1 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar1;
-    uVar1 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar1;
-    uVar1 = func_0x00e8e7f8(10);
-    *(undefined4 *)PTR_DAT_0127c1ec = uVar1;
-    uVar1 = func_0x00e8e7f8(0x2f3);
-    *(undefined4 *)PTR_DAT_0127e898 = uVar1;
-    uVar1 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar1;
-    uVar1 = func_0x00e8e864(0x800001c1);
-    *(undefined4 *)PTR_DAT_0127e7b8 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x448);
-    *(undefined4 *)PTR_DAT_0127ea90 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x3bd);
+    uVar5 = func_0x00e8e7f8(0xd);
+    *(undefined4 *)PTR_DAT_0127c318 = uVar5;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar5;
+    uVar5 = func_0x00e8e7f8(10);
+    *(undefined4 *)PTR_DAT_0127c1ec = uVar5;
+    uVar5 = func_0x00e8e7f8(0x2f3);
+    *(undefined4 *)PTR_DAT_0127e898 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar5;
+    uVar5 = func_0x00e8e864(0x800001c1);
+    *(undefined4 *)PTR_DAT_0127e7b8 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x448);
+    *(undefined4 *)PTR_DAT_0127ea90 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x3bd);
     cRam0141df08 = '\x01';
-    *(undefined4 *)PTR_DAT_0127e700 = uVar1;
+    *(undefined4 *)PTR_DAT_0127e700 = uVar5;
   }
   uStack_30 = 0;
   uStack_40 = 0;
-  uStack_48 = 0;
-  uStack_4c = 0;
+  SStack_50.kind = 0;
+  SStack_50.ticks._ticks._4_4_ = 0;
   uStack_34 = 0;
-  uStack_38 = 0;
+  iStack_38 = 0;
   uStack_44 = 0;
-  uStack_50 = *(undefined4 *)(iVar2 + 0xc);
-  uVar1 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&uStack_50);
+  SStack_50.ticks._ticks._0_4_ = *(undefined4 *)(iVar6 + 0xc);
+  pvVar7 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&SStack_50);
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar1 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ea90,uVar1,0);
-  UnityEngine.Debug::Log(0,uVar1,0);
-  iVar3 = TimeManager::GetInstance();
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  if (iVar3 != 0) {
-    *(undefined4 *)(iVar3 + 0x6c) = uVar1;
+  message = System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127ea90,pvVar7,(void *)0x0);
+  UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+  pTVar8 = TimeManager::GetInstance(__this_01,method_00);
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar8 != (TimeManager *)0x0) {
+    pTVar8->LastSynTime = extraout_r0;
     if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
-      uVar1 = func_0x00e97f1c();
+      func_0x00e97f1c(extraout_r0);
     }
-    iVar3 = Lobby::GetInstance(uVar1,0,0);
-    if (iVar3 != 0) {
-      Lobby::SetChannelID(iVar3,*(undefined4 *)(iVar2 + 0xc),0);
+    __this_02 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_02 != (Lobby *)0x0) {
+      Lobby::SetChannelID(__this_02,*(int *)(iVar6 + 0xc),(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c1ec + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c1ec + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      System.DateTime::get_UtcNow(&uStack_5c,0,0);
-      uStack_38 = uStack_54;
-      uStack_40 = uStack_5c;
-      lVar4 = System.DateTime::get_Ticks(&uStack_40,0);
-      System.DateTime::_ctor(&uStack_4c,0x7b2,1,1,0,0,0,0);
-      lVar5 = System.DateTime::get_Ticks(&uStack_4c,0);
-      System.TimeSpan::_ctor
-                (&uStack_34,(int)(lVar4 - lVar5),(int)((ulonglong)(lVar4 - lVar5) >> 0x20),0);
-      uVar6 = System.TimeSpan::get_TotalMilliseconds(&uStack_34,0);
-      iVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e898);
-      Request::_ctor(iVar2,0);
-      uVar6 = ___fixdfdi((int)uVar6,(int)((ulonglong)uVar6 >> 0x20));
-      *(undefined1 *)(iVar2 + 8) = 0;
-      *(undefined8 *)(iVar2 + 0xc) = uVar6;
+      System.DateTime::get_UtcNow
+                ((System_DateTime *)((int)register0x00000054 + -0x5c),(void *)0x0,(void *)0x0);
+      iStack_38 = iStack_54;
+      uStack_40 = CONCAT44(in_stack_ffffffa8,in_stack_ffffffa4);
+      SVar2._ticks._4_4_ = 0;
+      SVar2._ticks._0_4_ = &uStack_40;
+      __this_09.kind = extraout_r2;
+      __this_09.ticks._ticks = SVar2._ticks;
+      lVar9 = System.DateTime::get_Ticks(__this_09,method_03);
+      puVar1 = (undefined1 *)((int)&SStack_50.ticks._ticks + 4);
+      pvVar7 = (void *)0x0;
+      __this_10.ticks._ticks._4_4_ = 0x7b2;
+      __this_10.ticks._ticks._0_4_ = puVar1;
+      __this_10.kind = 1;
+      System.DateTime::_ctor(__this_10,1,0,0,0,0,in_stack_ffffffa4,in_stack_ffffffa8);
+      SVar3._ticks._4_4_ = 0;
+      SVar3._ticks._0_4_ = puVar1;
+      __this_11.kind = __this_10.kind;
+      __this_11.ticks._ticks = SVar3._ticks;
+      lVar10 = System.DateTime::get_Ticks(__this_11,method_04);
+      __this_07._ticks._4_4_ = (int)(lVar9 - lVar10);
+      __this_07._ticks._0_4_ = &uStack_34;
+      System.TimeSpan::_ctor(__this_07,(ulonglong)(lVar9 - lVar10) >> 0x20,pvVar7);
+      __this_08._ticks._4_4_ = 0;
+      __this_08._ticks._0_4_ = &uStack_34;
+      System.TimeSpan::get_TotalMilliseconds(__this_08,method_01);
+      __this_03 = (Request *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e898);
+      Request::_ctor(__this_03,(void *)0x0);
+      uVar11 = ___fixdfdi(extraout_r0_00,__this_08._ticks._4_4_);
+      *(undefined1 *)&__this_03[1].klass = 0;
+      *(undefined8 *)&__this_03[1].monitor = uVar11;
       if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar3 = GameApp::GetInstance(0,0);
-      if ((iVar3 != 0) && (iVar3 = GameApp::GetNetworkManager(iVar3,0), iVar3 != 0)) {
-        NetworkManager::SendRequest(iVar3,iVar2);
-        iVar2 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127e700,0);
-        iVar3 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-        if (iVar3 == 1) {
-          if (iVar2 == 0) goto LAB_001ad3b6;
-          iVar2 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                            (iVar2,*(undefined4 *)PTR_DAT_0127e7b8);
-          iVar3 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-          if (iVar3 == 1) {
-            if (iVar2 == 0) goto LAB_001ad3b6;
-            StartMenuScript::CorrectLogin(iVar2,0);
-            StartMenuScript::GotoMultiMenu(iVar2,0);
+      __this_04 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((__this_04 != (GameApp *)0x0) &&
+         (__this_05 = GameApp::GetNetworkManager(__this_04,(void *)0x0),
+         __this_05 != (NetworkManager *)0x0)) {
+        NetworkManager::SendRequest(__this_05,__this_03,method_02);
+        x = UnityEngine.GameObject::Find
+                      ((void *)0x0,*(System_String **)PTR_DAT_0127e700,(void *)0x0);
+        bVar4 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0
+                          );
+        if (bVar4) {
+          if (x == (UnityEngine_GameObject *)0x0) goto LAB_001ad3b6;
+          __this_06 = (StartMenuScript *)
+                      UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                                (x,*(void **)PTR_DAT_0127e7b8);
+          bVar4 = UnityEngine.Object::op_Inequality
+                            ((void *)0x0,(UnityEngine_Object *)__this_06,(UnityEngine_Object *)0x0,
+                             (void *)0x0);
+          if (bVar4) {
+            if (__this_06 == (StartMenuScript *)0x0) goto LAB_001ad3b6;
+            StartMenuScript::CorrectLogin(__this_06,(void *)0x0);
+            StartMenuScript::GotoMultiMenu(__this_06,(void *)0x0);
           }
         }
         return;
@@ -150,109 +205,160 @@ LAB_001ad3b6:
 // void GuestLoginResponse__ProcessLogic (GuestLoginResponse_o* __this, const MethodInfo* method);
 // RVA 0x1a90b0
 
-void GuestLoginResponse::ProcessLogic(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GuestLoginResponse::ProcessLogic(GuestLoginResponse *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  longlong lVar4;
-  longlong lVar5;
-  undefined8 uVar6;
-  undefined8 uStack_48;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
+  undefined1 *puVar1;
+  System_TimeSpan SVar2;
+  System_TimeSpan SVar3;
+  bool bVar4;
+  undefined4 uVar5;
+  void *pvVar6;
+  System_String *message;
+  void *__this_00;
+  TimeManager *pTVar7;
+  float extraout_r0;
+  Lobby *__this_01;
+  undefined4 extraout_r0_00;
+  Request *__this_02;
+  GameApp *__this_03;
+  NetworkManager *__this_04;
+  UnityEngine_GameObject *x;
+  StartMenuScript *__this_05;
+  void *method_00;
+  int extraout_r2;
+  void *method_01;
+  void *method_02;
+  void *method_03;
+  void *method_04;
+  longlong lVar8;
+  longlong lVar9;
+  System_TimeSpan __this_06;
+  System_TimeSpan __this_07;
+  undefined8 uVar10;
+  System_DateTime __this_08;
+  System_DateTime __this_09;
+  System_DateTime __this_10;
+  int in_stack_ffffffb8;
+  void *in_stack_ffffffbc;
+  int iStack_40;
+  System_DateTime SStack_3c;
   undefined4 uStack_30;
   undefined8 uStack_2c;
-  undefined4 uStack_24;
+  int iStack_24;
   undefined4 uStack_20;
   undefined4 uStack_1c;
   
   if (cRam0141df08 == '\0') {
-    uVar1 = func_0x00e8e7f8(0xd);
-    *(undefined4 *)PTR_DAT_0127c318 = uVar1;
-    uVar1 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar1;
-    uVar1 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar1;
-    uVar1 = func_0x00e8e7f8(10);
-    *(undefined4 *)PTR_DAT_0127c1ec = uVar1;
-    uVar1 = func_0x00e8e7f8(0x2f3);
-    *(undefined4 *)PTR_DAT_0127e898 = uVar1;
-    uVar1 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar1;
-    uVar1 = func_0x00e8e864(0x800001c1);
-    *(undefined4 *)PTR_DAT_0127e7b8 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x448);
-    *(undefined4 *)PTR_DAT_0127ea90 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x3bd);
+    uVar5 = func_0x00e8e7f8(0xd);
+    *(undefined4 *)PTR_DAT_0127c318 = uVar5;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar5;
+    uVar5 = func_0x00e8e7f8(10);
+    *(undefined4 *)PTR_DAT_0127c1ec = uVar5;
+    uVar5 = func_0x00e8e7f8(0x2f3);
+    *(undefined4 *)PTR_DAT_0127e898 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar5;
+    uVar5 = func_0x00e8e864(0x800001c1);
+    *(undefined4 *)PTR_DAT_0127e7b8 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x448);
+    *(undefined4 *)PTR_DAT_0127ea90 = uVar5;
+    uVar5 = func_0x00e8f1d0(0x3bd);
     cRam0141df08 = '\x01';
-    *(undefined4 *)PTR_DAT_0127e700 = uVar1;
+    *(undefined4 *)PTR_DAT_0127e700 = uVar5;
   }
   uStack_1c = 0;
   uStack_2c = 0;
-  uStack_34 = 0;
-  uStack_38 = 0;
+  SStack_3c.kind = 0;
+  SStack_3c.ticks._ticks._4_4_ = 0;
   uStack_20 = 0;
-  uStack_24 = 0;
+  iStack_24 = 0;
   uStack_30 = 0;
-  uStack_3c = *(undefined4 *)(param_1 + 0xc);
-  uVar1 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&uStack_3c);
+  SStack_3c.ticks._ticks._0_4_ = __this->channelID;
+  pvVar6 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&SStack_3c);
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar1 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ea90,uVar1,0);
-  UnityEngine.Debug::Log(0,uVar1,0);
-  iVar2 = TimeManager::GetInstance();
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  if (iVar2 != 0) {
-    *(undefined4 *)(iVar2 + 0x6c) = uVar1;
+  message = System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127ea90,pvVar6,(void *)0x0);
+  UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+  pTVar7 = TimeManager::GetInstance(__this_00,method_00);
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar7 != (TimeManager *)0x0) {
+    pTVar7->LastSynTime = extraout_r0;
     if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
-      uVar1 = func_0x00e97f1c();
+      func_0x00e97f1c(extraout_r0);
     }
-    iVar2 = Lobby::GetInstance(uVar1,0,0);
-    if (iVar2 != 0) {
-      Lobby::SetChannelID(iVar2,*(undefined4 *)(param_1 + 0xc),0);
+    __this_01 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_01 != (Lobby *)0x0) {
+      Lobby::SetChannelID(__this_01,__this->channelID,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c1ec + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c1ec + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      System.DateTime::get_UtcNow(&uStack_48,0,0);
-      uStack_24 = uStack_40;
-      uStack_2c = uStack_48;
-      lVar4 = System.DateTime::get_Ticks(&uStack_2c,0);
-      System.DateTime::_ctor(&uStack_38,0x7b2,1,1,0,0,0,0);
-      lVar5 = System.DateTime::get_Ticks(&uStack_38,0);
-      System.TimeSpan::_ctor
-                (&uStack_20,(int)(lVar4 - lVar5),(int)((ulonglong)(lVar4 - lVar5) >> 0x20),0);
-      uVar6 = System.TimeSpan::get_TotalMilliseconds(&uStack_20,0);
-      iVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e898);
-      Request::_ctor(iVar2,0);
-      uVar6 = ___fixdfdi((int)uVar6,(int)((ulonglong)uVar6 >> 0x20));
-      *(undefined1 *)(iVar2 + 8) = 0;
-      *(undefined8 *)(iVar2 + 0xc) = uVar6;
+      System.DateTime::get_UtcNow
+                ((System_DateTime *)((int)register0x00000054 + -0x48),(void *)0x0,(void *)0x0);
+      iStack_24 = iStack_40;
+      uStack_2c = CONCAT44(in_stack_ffffffbc,in_stack_ffffffb8);
+      SVar2._ticks._4_4_ = 0;
+      SVar2._ticks._0_4_ = &uStack_2c;
+      __this_08.kind = extraout_r2;
+      __this_08.ticks._ticks = SVar2._ticks;
+      lVar8 = System.DateTime::get_Ticks(__this_08,method_03);
+      puVar1 = (undefined1 *)((int)&SStack_3c.ticks._ticks + 4);
+      pvVar6 = (void *)0x0;
+      __this_09.ticks._ticks._4_4_ = 0x7b2;
+      __this_09.ticks._ticks._0_4_ = puVar1;
+      __this_09.kind = 1;
+      System.DateTime::_ctor(__this_09,1,0,0,0,0,in_stack_ffffffb8,in_stack_ffffffbc);
+      SVar3._ticks._4_4_ = 0;
+      SVar3._ticks._0_4_ = puVar1;
+      __this_10.kind = __this_09.kind;
+      __this_10.ticks._ticks = SVar3._ticks;
+      lVar9 = System.DateTime::get_Ticks(__this_10,method_04);
+      __this_06._ticks._4_4_ = (int)(lVar8 - lVar9);
+      __this_06._ticks._0_4_ = &uStack_20;
+      System.TimeSpan::_ctor(__this_06,(ulonglong)(lVar8 - lVar9) >> 0x20,pvVar6);
+      __this_07._ticks._4_4_ = 0;
+      __this_07._ticks._0_4_ = &uStack_20;
+      System.TimeSpan::get_TotalMilliseconds(__this_07,method_01);
+      __this_02 = (Request *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e898);
+      Request::_ctor(__this_02,(void *)0x0);
+      uVar10 = ___fixdfdi(extraout_r0_00,__this_07._ticks._4_4_);
+      *(undefined1 *)&__this_02[1].klass = 0;
+      *(undefined8 *)&__this_02[1].monitor = uVar10;
       if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar3 = GameApp::GetInstance(0,0);
-      if ((iVar3 != 0) && (iVar3 = GameApp::GetNetworkManager(iVar3,0), iVar3 != 0)) {
-        NetworkManager::SendRequest(iVar3,iVar2);
-        iVar2 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127e700,0);
-        iVar3 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-        if (iVar3 == 1) {
-          if (iVar2 == 0) goto LAB_001ad3b6;
-          iVar2 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                            (iVar2,*(undefined4 *)PTR_DAT_0127e7b8);
-          iVar3 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-          if (iVar3 == 1) {
-            if (iVar2 == 0) goto LAB_001ad3b6;
-            StartMenuScript::CorrectLogin(iVar2,0);
-            StartMenuScript::GotoMultiMenu(iVar2,0);
+      __this_03 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((__this_03 != (GameApp *)0x0) &&
+         (__this_04 = GameApp::GetNetworkManager(__this_03,(void *)0x0),
+         __this_04 != (NetworkManager *)0x0)) {
+        NetworkManager::SendRequest(__this_04,__this_02,method_02);
+        x = UnityEngine.GameObject::Find
+                      ((void *)0x0,*(System_String **)PTR_DAT_0127e700,(void *)0x0);
+        bVar4 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0
+                          );
+        if (bVar4) {
+          if (x == (UnityEngine_GameObject *)0x0) goto LAB_001ad3b6;
+          __this_05 = (StartMenuScript *)
+                      UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                                (x,*(void **)PTR_DAT_0127e7b8);
+          bVar4 = UnityEngine.Object::op_Inequality
+                            ((void *)0x0,(UnityEngine_Object *)__this_05,(UnityEngine_Object *)0x0,
+                             (void *)0x0);
+          if (bVar4) {
+            if (__this_05 == (StartMenuScript *)0x0) goto LAB_001ad3b6;
+            StartMenuScript::CorrectLogin(__this_05,(void *)0x0);
+            StartMenuScript::GotoMultiMenu(__this_05,(void *)0x0);
           }
         }
         return;
@@ -269,7 +375,9 @@ LAB_001ad3b6:
 // void GuestLoginResponse__ProcessRobotLogic (GuestLoginResponse_o* __this, Robot_o* robot, const MethodInfo* method);
 // RVA 0x1a93bc
 
-void GuestLoginResponse::ProcessRobotLogic(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GuestLoginResponse::ProcessRobotLogic(GuestLoginResponse *__this,Robot *robot,void *method)
 
 {
   return;

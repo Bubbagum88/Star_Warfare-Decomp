@@ -1,15 +1,18 @@
 // UISlider.OnValueChange - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UISlider_OnValueChange___ctor (UISlider_OnValueChange_o* __this, Il2CppObject* object, intptr_t method, const MethodInfo* method);
 // RVA 0x37410
 
-void UISlider.OnValueChange::_ctor(int param_1,undefined4 param_2,undefined4 *param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISlider.OnValueChange::_ctor
+               (UISlider_OnValueChange *__this,void *object,void *method,void *method_3)
 
 {
-  *(undefined4 *)(param_1 + 8) = *param_3;
-  *(undefined4 *)(param_1 + 0x10) = param_2;
-  *(undefined4 **)(param_1 + 0x14) = param_3;
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
   return;
 }
 
@@ -18,27 +21,29 @@ void UISlider.OnValueChange::_ctor(int param_1,undefined4 param_2,undefined4 *pa
 // void UISlider_OnValueChange__Invoke (UISlider_OnValueChange_o* __this, float val, const MethodInfo* method);
 // RVA 0x37420
 
-void UISlider.OnValueChange::Invoke(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISlider.OnValueChange::Invoke(UISlider_OnValueChange *__this,float val,void *method)
 
 {
   int iVar1;
-  int iVar2;
+  void *pvVar2;
   
-  if (*(int *)(param_1 + 0x2c) != 0) {
-    Invoke(*(int *)(param_1 + 0x2c),param_2);
+  if ((UISlider_OnValueChange *)__this->prev != (UISlider_OnValueChange *)0x0) {
+    Invoke((UISlider_OnValueChange *)__this->prev,val,method);
   }
-  func_0x00e972ec(*(undefined4 *)(param_1 + 0x14));
-  iVar1 = func_0x00e90ab4(*(undefined4 *)(param_1 + 0x14));
-  iVar2 = *(int *)(param_1 + 0x10);
-  if ((iVar2 == 0) || (iVar1 != 0)) {
+  func_0x00e972ec(__this->method);
+  iVar1 = func_0x00e90ab4(__this->method);
+  pvVar2 = __this->m_target;
+  if ((pvVar2 == (void *)0x0) || (iVar1 != 0)) {
                     /* WARNING: Could not recover jumptable at 0x0003b460. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(param_1 + 8))(iVar2,param_2,*(undefined4 *)(param_1 + 0x14));
+    (*__this->method_ptr)(pvVar2,method,__this->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0003b454. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(param_1 + 8))(0,iVar2,param_2,*(undefined4 *)(param_1 + 0x14));
+  (*__this->method_ptr)(0,pvVar2,method,__this->method);
   return;
 }
 
@@ -47,31 +52,35 @@ void UISlider.OnValueChange::Invoke(int param_1,undefined4 param_2)
 // System_IAsyncResult_o* UISlider_OnValueChange__BeginInvoke (UISlider_OnValueChange_o* __this, float val, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x3746c
 
-undefined4
-UISlider.OnValueChange::BeginInvoke
-          (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * UISlider.OnValueChange::BeginInvoke
+                 (UISlider_OnValueChange *__this,float val,System_AsyncCallback *callback,
+                 void *object,void *method)
 
 {
   char cVar1;
   undefined4 uVar2;
-  int *piVar3;
-  int iVar4;
+  void *pvVar3;
+  int *piVar4;
   int iVar5;
+  int iVar6;
   int extraout_r1;
-  uint uVar6;
-  int iVar7;
-  byte bVar8;
-  char cVar9;
-  int iVar10;
+  uint uVar7;
+  int iVar8;
+  byte bVar9;
+  char cVar10;
   int iVar11;
-  undefined4 uStack_2c;
+  int iVar12;
+  float extraout_s0;
+  System_AsyncCallback *pSStack_2c;
   undefined4 uStack_28;
   undefined4 uStack_24;
   int iStack_20;
   
-  iVar10 = *(int *)PTR____stack_chk_guard_0127c00c;
-  uStack_2c = param_2;
-  iStack_20 = iVar10;
+  iVar11 = *(int *)PTR____stack_chk_guard_0127c00c;
+  pSStack_2c = callback;
+  iStack_20 = iVar11;
   if (cRam0141bf64 == '\x01') {
     uVar2 = *(undefined4 *)PTR_DAT_0127c378;
   }
@@ -79,13 +88,14 @@ UISlider.OnValueChange::BeginInvoke
     uVar2 = func_0x00e8e7f8(9);
     *(undefined4 *)PTR_DAT_0127c378 = uVar2;
     cRam0141bf64 = '\x01';
+    val = extraout_s0;
   }
   uStack_24 = 0;
   uStack_28 = 0;
-  uStack_28 = func_0x00e91990(uVar2,&uStack_2c);
-  uVar2 = func_0x00e65948(param_1,&uStack_28,param_3,param_4);
-  if (iVar10 == iStack_20) {
-    return uVar2;
+  uStack_28 = func_0x00e91990(val,uVar2,&pSStack_2c);
+  pvVar3 = (void *)func_0x00e65948(__this,&uStack_28,object,method);
+  if (iVar11 == iStack_20) {
+    return pvVar3;
   }
   func_0x00e0bf54();
   func_0x00e65930();
@@ -100,50 +110,50 @@ UISlider.OnValueChange::BeginInvoke
       uVar2 = func_0x00ea0080(0);
       *(undefined4 *)(extraout_r1 + 0xc) = uVar2;
     }
-    piVar3 = (int *)func_0x00ea00e4();
+    piVar4 = (int *)func_0x00ea00e4();
     func_0x00e65934(extraout_r1);
-    (**(code **)(*piVar3 + 8))(piVar3);
+    (**(code **)(*piVar4 + 8))(piVar4);
   }
   else {
     func_0x00e65934(extraout_r1);
   }
-  iVar10 = *(int *)(extraout_r1 + 0x18);
-  if (*(int *)(iVar10 + 8) != 0) {
+  iVar11 = *(int *)(extraout_r1 + 0x18);
+  if (*(int *)(iVar11 + 8) != 0) {
     func_0x00e65810();
   }
-  iVar10 = *(int *)(iVar10 + 0x1c);
-  if (iVar10 != 0) {
-    bVar8 = 0;
-    iVar10 = func_0x00e86318(iVar10,4,0);
-    iVar4 = *(int *)(extraout_r1 + 0x10);
-    iVar5 = *(int *)(iVar4 + 0x14);
-    cVar1 = *(char *)(iVar5 + 0x2e);
+  iVar11 = *(int *)(iVar11 + 0x1c);
+  if (iVar11 != 0) {
+    bVar9 = 0;
+    iVar11 = func_0x00e86318(iVar11,4,0);
+    iVar5 = *(int *)(extraout_r1 + 0x10);
+    iVar6 = *(int *)(iVar5 + 0x14);
+    cVar1 = *(char *)(iVar6 + 0x2e);
     if (cVar1 != '\0') {
-      iVar11 = 0x10;
-      cVar9 = '\x01';
+      iVar12 = 0x10;
+      cVar10 = '\x01';
       while( true ) {
-        iVar7 = *(int *)(*(int *)(iVar5 + 0x14) + iVar11);
-        iVar5 = func_0x00e657ec(iVar7);
-        if ((*(byte *)(iVar7 + 7) & 0x40) != 0) {
-          iVar7 = func_0x00e657d8(iVar5);
-          uVar6 = (uint)bVar8;
-          if (iVar7 == 1) {
-            _memcpy(*(undefined4 *)(uVar6 * 4),*(undefined4 *)(iVar10 + uVar6 * 4),
-                    *(undefined4 *)(iVar5 + 0x84));
+        iVar8 = *(int *)(*(int *)(iVar6 + 0x14) + iVar12);
+        iVar6 = func_0x00e657ec(iVar8);
+        if ((*(byte *)(iVar8 + 7) & 0x40) != 0) {
+          iVar8 = func_0x00e657d8(iVar6);
+          uVar7 = (uint)bVar9;
+          if (iVar8 == 1) {
+            _memcpy(*(undefined4 *)(uVar7 * 4),*(undefined4 *)(iVar11 + uVar7 * 4),
+                    *(undefined4 *)(iVar6 + 0x84));
           }
           else {
-            **(undefined4 **)(uVar6 * 4) = *(undefined4 *)(iVar10 + uVar6 * 4);
+            **(undefined4 **)(uVar7 * 4) = *(undefined4 *)(iVar11 + uVar7 * 4);
           }
-          bVar8 = bVar8 + 1;
+          bVar9 = bVar9 + 1;
         }
-        if (cVar9 == cVar1) break;
-        cVar9 = cVar9 + '\x01';
-        iVar11 = iVar11 + 0x14;
-        iVar5 = *(int *)(iVar4 + 0x14);
+        if (cVar10 == cVar1) break;
+        cVar10 = cVar10 + '\x01';
+        iVar12 = iVar12 + 0x14;
+        iVar6 = *(int *)(iVar5 + 0x14);
       }
     }
   }
-  return *(undefined4 *)(*(int *)(extraout_r1 + 0x18) + 0x18);
+  return *(void **)(*(int *)(extraout_r1 + 0x18) + 0x18);
 }
 
 
@@ -151,7 +161,9 @@ UISlider.OnValueChange::BeginInvoke
 // void UISlider_OnValueChange__EndInvoke (UISlider_OnValueChange_o* __this, System_IAsyncResult_o* result, const MethodInfo* method);
 // RVA 0x374fc
 
-undefined4 UISlider.OnValueChange::EndInvoke(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISlider.OnValueChange::EndInvoke(UISlider_OnValueChange *__this,void *result,void *method)
 
 {
   char cVar1;
@@ -167,25 +179,25 @@ undefined4 UISlider.OnValueChange::EndInvoke(undefined4 param_1,int param_2)
   int iVar11;
   
   func_0x00e65930();
-  if (*(char *)(param_2 + 0x1e) != '\0') {
-    func_0x00e65934(param_2);
+  if (*(char *)((int)result + 0x1e) != '\0') {
+    func_0x00e65934(result);
     func_0x00e89d34(&UNK_0111a774);
     func_0x00e89944();
   }
-  *(undefined1 *)(param_2 + 0x1e) = 1;
-  if (*(char *)(param_2 + 0x1d) == '\0') {
-    if (*(int *)(param_2 + 0xc) == 0) {
+  *(undefined1 *)((int)result + 0x1e) = 1;
+  if (*(char *)((int)result + 0x1d) == '\0') {
+    if (*(int *)((int)result + 0xc) == 0) {
       uVar2 = func_0x00ea0080(0);
-      *(undefined4 *)(param_2 + 0xc) = uVar2;
+      *(undefined4 *)((int)result + 0xc) = uVar2;
     }
     piVar3 = (int *)func_0x00ea00e4();
-    func_0x00e65934(param_2);
+    func_0x00e65934(result);
     (**(code **)(*piVar3 + 8))(piVar3);
   }
   else {
-    func_0x00e65934(param_2);
+    func_0x00e65934(result);
   }
-  iVar7 = *(int *)(param_2 + 0x18);
+  iVar7 = *(int *)((int)result + 0x18);
   if (*(int *)(iVar7 + 8) != 0) {
     func_0x00e65810();
   }
@@ -193,7 +205,7 @@ undefined4 UISlider.OnValueChange::EndInvoke(undefined4 param_1,int param_2)
   if (iVar7 != 0) {
     bVar9 = 0;
     iVar7 = func_0x00e86318(iVar7,4,0);
-    iVar4 = *(int *)(param_2 + 0x10);
+    iVar4 = *(int *)((int)result + 0x10);
     iVar5 = *(int *)(iVar4 + 0x14);
     cVar1 = *(char *)(iVar5 + 0x2e);
     if (cVar1 != '\0') {
@@ -221,7 +233,7 @@ undefined4 UISlider.OnValueChange::EndInvoke(undefined4 param_1,int param_2)
       }
     }
   }
-  return *(undefined4 *)(*(int *)(param_2 + 0x18) + 0x18);
+  return;
 }
 
 

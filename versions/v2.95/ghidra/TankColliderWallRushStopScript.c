@@ -1,10 +1,12 @@
 // TankColliderWallRushStopScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void TankColliderWallRushStopScript___ctor (TankColliderWallRushStopScript_o* __this, const MethodInfo* method);
 // RVA 0x147554
 
-void TankColliderWallRushStopScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TankColliderWallRushStopScript::_ctor(TankColliderWallRushStopScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void TankColliderWallRushStopScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,7 +23,9 @@ void TankColliderWallRushStopScript::_ctor(undefined4 param_1)
 // void TankColliderWallRushStopScript__Start (TankColliderWallRushStopScript_o* __this, const MethodInfo* method);
 // RVA 0x14755c
 
-void TankColliderWallRushStopScript::Start(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TankColliderWallRushStopScript::Start(TankColliderWallRushStopScript *__this,void *method)
 
 {
   return;
@@ -32,7 +36,9 @@ void TankColliderWallRushStopScript::Start(void)
 // void TankColliderWallRushStopScript__Update (TankColliderWallRushStopScript_o* __this, const MethodInfo* method);
 // RVA 0x147560
 
-void TankColliderWallRushStopScript::Update(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TankColliderWallRushStopScript::Update(TankColliderWallRushStopScript *__this,void *method)
 
 {
   return;
@@ -43,89 +49,109 @@ void TankColliderWallRushStopScript::Update(void)
 // void TankColliderWallRushStopScript__OnTriggerEnter (TankColliderWallRushStopScript_o* __this, const MethodInfo* method);
 // RVA 0x147564
 
-void TankColliderWallRushStopScript::OnTriggerEnter(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TankColliderWallRushStopScript::OnTriggerEnter
+               (TankColliderWallRushStopScript *__this,void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar2;
+  undefined4 uVar3;
+  Lobby *__this_00;
   int iVar4;
-  int *piVar5;
-  undefined4 uVar6;
-  uint uVar7;
-  undefined8 uVar8;
-  undefined8 uStack_48;
-  undefined4 uStack_40;
+  GameApp *pGVar5;
+  GameMode *pGVar6;
+  UnityEngine_Transform *pUVar7;
+  GameWorld *__this_01;
+  Enemy *__this_02;
+  EnemyState *pEVar8;
+  undefined4 uVar9;
+  UnityEngine_MonoBehaviour *__this_03;
+  void *method_00;
+  uint uVar10;
+  ulonglong uVar11;
+  undefined8 uVar12;
+  UnityEngine_ReferenceData UStack_48;
+  void *pvStack_40;
   undefined4 uStack_3c;
   int **ppiStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
   undefined4 *puStack_2c;
-  undefined4 uStack_28;
+  TankColliderWallRushStopScript *pTStack_28;
   undefined4 uStack_24;
   int *piStack_1c;
   int iStack_18;
   
   if (cRam0141d640 == '\0') {
-    uVar2 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar2;
-    uVar2 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x230);
-    *(undefined4 *)PTR_DAT_0127df60 = uVar2;
+    uVar3 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar3;
+    uVar3 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x230);
+    *(undefined4 *)PTR_DAT_0127df60 = uVar3;
     cRam0141d640 = '\x01';
   }
   if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = Lobby::GetInstance(0,0);
-  if (iVar3 != 0) {
-    iVar3 = Lobby::get_IsMasterPlayer(iVar3,0);
-    if (iVar3 == 0) {
-      if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-         (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-        func_0x00e97f1c();
+  __this_00 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 != (Lobby *)0x0) {
+    bVar2 = Lobby::get_IsMasterPlayer(__this_00,(void *)0x0);
+    if (!bVar2) {
+      iVar4 = *(int *)PTR_DAT_0127cb14;
+      uVar11 = (ulonglong)CONCAT14(*(byte *)(iVar4 + 0xad),iVar4);
+      if (((*(byte *)(iVar4 + 0xad) & 1) != 0) &&
+         (uVar11 = CONCAT44(*(int *)(iVar4 + 0x60),iVar4), *(int *)(iVar4 + 0x60) == 0)) {
+        uVar11 = func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance();
-      iVar3 = 0;
-      if (iVar4 != 0) {
-        iVar3 = *(int *)(iVar4 + 0x20);
+      pGVar5 = GameApp::GetInstance((void *)uVar11,(void *)(uVar11 >> 0x20));
+      pGVar6 = (GameMode *)0x0;
+      if (pGVar5 != (GameApp *)0x0) {
+        pGVar6 = pGVar5->gameMode;
       }
-      if (iVar4 == 0 || iVar3 == 0) goto LAB_0014b6dc;
-      if (*(int *)(iVar3 + 8) != 0) {
+      if (pGVar5 == (GameApp *)0x0 || pGVar6 == (GameMode *)0x0) goto LAB_0014b6dc;
+      if (pGVar6-><TypeOfNetwork>k__BackingField != 0) {
         return;
       }
     }
-    iVar3 = UnityEngine.Component::get_transform(param_1,0);
-    if ((iVar3 != 0) && (iVar3 = UnityEngine.Transform::get_parent(iVar3,0), iVar3 != 0)) {
-      param_1 = UnityEngine.Object::get_name(iVar3,0);
-      if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-         (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-        func_0x00e97f1c();
+    pUVar7 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+    if ((pUVar7 != (UnityEngine_Transform *)0x0) &&
+       (pUVar7 = UnityEngine.Transform::get_parent(pUVar7,(void *)0x0),
+       pUVar7 != (UnityEngine_Transform *)0x0)) {
+      __this = (TankColliderWallRushStopScript *)
+               UnityEngine.Object::get_name((UnityEngine_Object *)pUVar7,(void *)0x0);
+      iVar4 = *(int *)PTR_DAT_0127cb14;
+      uVar11 = (ulonglong)CONCAT14(*(byte *)(iVar4 + 0xad),iVar4);
+      if (((*(byte *)(iVar4 + 0xad) & 1) != 0) &&
+         (uVar11 = CONCAT44(*(int *)(iVar4 + 0x60),iVar4), *(int *)(iVar4 + 0x60) == 0)) {
+        uVar11 = func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance();
-      iVar3 = 0;
-      if (iVar4 != 0) {
-        iVar3 = *(int *)(iVar4 + 8);
+      pGVar5 = GameApp::GetInstance((void *)uVar11,(void *)(uVar11 >> 0x20));
+      __this_01 = (GameWorld *)0x0;
+      if (pGVar5 != (GameApp *)0x0) {
+        __this_01 = pGVar5->gameWorld;
       }
-      if (iVar4 != 0 && iVar3 != 0) {
-        piVar5 = (int *)GameWorld::GetEnemyByID(iVar3,param_1);
+      if (pGVar5 != (GameApp *)0x0 && __this_01 != (GameWorld *)0x0) {
+        __this_02 = GameWorld::GetEnemyByID(__this_01,(System_String *)__this,method_00);
         puVar1 = PTR_DAT_0127df60;
-        if (piVar5 != (int *)0x0) {
-          uVar7 = (uint)*(byte *)(*(int *)PTR_DAT_0127df60 + 0xa8);
-          if (uVar7 <= *(byte *)(*piVar5 + 0xa8)) {
-            if (*(int *)(*(int *)(*piVar5 + 0x58) + uVar7 * 4 + -4) != *(int *)PTR_DAT_0127df60) {
+        if (__this_02 != (Enemy *)0x0) {
+          uVar10 = (uint)*(byte *)(*(int *)PTR_DAT_0127df60 + 0xa8);
+          if (uVar10 <= *(byte *)((int)__this_02->klass + 0xa8)) {
+            if (*(int *)(*(int *)((int)__this_02->klass + 0x58) + uVar10 * 4 + -4) !=
+                *(int *)PTR_DAT_0127df60) {
               return;
             }
-            iVar3 = Enemy::GetState(piVar5,0);
+            pEVar8 = Enemy::GetState(__this_02,(void *)0x0);
             iVar4 = *(int *)puVar1;
             if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
               func_0x00e97f1c();
               iVar4 = *(int *)puVar1;
             }
-            if (iVar3 == *(int *)(*(int *)(iVar4 + 0x50) + 4)) {
-              *(undefined1 *)(piVar5 + 0x82) = 1;
+            if (pEVar8 == *(EnemyState **)(*(int *)(iVar4 + 0x50) + 4)) {
+              *(undefined1 *)((int)&__this_02[1].target + 1) = 1;
             }
           }
         }
@@ -134,36 +160,36 @@ void TankColliderWallRushStopScript::OnTriggerEnter(undefined4 param_1)
     }
   }
 LAB_0014b6dc:
-  uVar8 = func_0x00e899f0();
-  uVar2 = (undefined4)((ulonglong)uVar8 >> 0x20);
+  uVar12 = func_0x00e899f0();
+  uVar3 = (undefined4)((ulonglong)uVar12 >> 0x20);
   iStack_18 = 0x14b6e1;
   uStack_24 = 0x141d640;
-  uStack_28 = param_1;
+  pTStack_28 = __this;
   piStack_1c = (int *)((int)register0x00000054 + -8);
   if (cRam0141d818 == '\0') {
-    uVar6 = func_0x00e8e7f8(0xe3);
-    *(undefined4 *)PTR_DAT_0127cac4 = uVar6;
+    uVar9 = func_0x00e8e7f8(0xe3);
+    *(undefined4 *)PTR_DAT_0127cac4 = uVar9;
     cRam0141d818 = '\x01';
   }
-  if (*(int *)((int)uVar8 + 0x10) == 0) {
-    iVar3 = func_0x00e899f0();
+  if (*(int *)((int)uVar12 + 0x10) == 0) {
+    __this_03 = (UnityEngine_MonoBehaviour *)func_0x00e899f0();
     uStack_34 = 0x14b741;
-    *(undefined4 *)(iVar3 + 0x10) = 5;
-    *(undefined4 *)(iVar3 + 0x14) = 0x40a00000;
-    *(undefined4 *)(iVar3 + 0x18) = 0x40a00000;
-    *(undefined4 *)(iVar3 + 0x1c) = 0x3f800000;
-    uStack_3c = uVar2;
+    __this_03[1].klass = (void *)0x5;
+    __this_03[1].monitor = (void *)0x40a00000;
+    __this_03[1].m_UnityRuntimeReferenceData.instanceID = 0x40a00000;
+    __this_03[1].m_UnityRuntimeReferenceData.cachedPtr = (void *)0x3f800000;
+    uStack_3c = uVar3;
     ppiStack_38 = &piStack_1c;
-    UnityEngine.Vector3::get_zero(&uStack_48,0,0);
-    *(undefined4 *)(iVar3 + 0x40) = uStack_40;
-    *(undefined8 *)(iVar3 + 0x38) = uStack_48;
-    *(undefined4 *)(iVar3 + 0x44) = 0x40e00000;
-    UnityEngine.MonoBehaviour::_ctor(iVar3,0);
+    UnityEngine.Vector3::get_zero(&UStack_48,(void *)0x0);
+    __this_03[4].klass = pvStack_40;
+    __this_03[3].m_UnityRuntimeReferenceData = UStack_48;
+    __this_03[4].monitor = (void *)0x40e00000;
+    UnityEngine.MonoBehaviour::_ctor(__this_03,(void *)0x0);
     return;
   }
   func_0x00e97d5c(&uStack_30,0x1e);
-  uVar2 = (*(code *)*puStack_2c)(uStack_30,uVar2);
-  func_0x00151728(uVar2,*(undefined4 *)PTR_DAT_0127cac4);
+  uVar3 = (*(code *)*puStack_2c)(uStack_30,uVar3);
+  func_0x00151728(uVar3,*(undefined4 *)PTR_DAT_0127cac4);
   return;
 }
 

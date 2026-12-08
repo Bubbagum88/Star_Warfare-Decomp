@@ -1,13 +1,16 @@
 // PopupScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PopupScript___ctor (PopupScript_o* __this, const MethodInfo* method);
 // RVA 0x25bd48
 
-void PopupScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PopupScript::_ctor(PopupScript *__this,void *method)
 
 {
   undefined4 uVar1;
+  Timer *__this_00;
   
   if (cRam0141ec34 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127ccb4;
@@ -15,17 +18,18 @@ void PopupScript::_ctor(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0xda);
     *(undefined4 *)PTR_DAT_0127ccb4 = uVar1;
+    method = (void *)0x1;
     cRam0141ec34 = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  Timer::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x18) = uVar1;
+  __this_00 = (Timer *)func_0x00e919f4(uVar1,method);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->fadeTimer = __this_00;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -34,14 +38,16 @@ void PopupScript::_ctor(int param_1)
 // void PopupScript__Awake (PopupScript_o* __this, const MethodInfo* method);
 // RVA 0x25bda0
 
-void PopupScript::Awake(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PopupScript::Awake(PopupScript *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
-  int *piVar3;
-  uint uVar4;
-  undefined4 unaff_r6;
+  UnityEngine_GameObject *__this_00;
+  UIManager *__this_01;
+  uint uVar2;
+  UIManager *unaff_r6;
   
   if (cRam0141ec38 == '\0') {
     uVar1 = func_0x00e8e7f8(0x3cb);
@@ -50,30 +56,33 @@ void PopupScript::Awake(int param_1)
     *(undefined4 *)PTR_DAT_0127f1dc = uVar1;
     cRam0141ec38 = '\x01';
   }
-  iVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (iVar2 == 0) {
+  __this_00 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
 LAB_0025fe5a:
     func_0x00e899f0();
   }
   else {
-    unaff_r6 = 0;
-    piVar3 = (int *)UnityEngine.GameObject::AddComponent(iVar2,*(undefined4 *)PTR_DAT_0127f1dc,0);
-    if (piVar3 != (int *)0x0) {
-      uVar4 = (uint)*(byte *)(*(int *)PTR_DAT_0127efa0 + 0xa8);
-      if ((uVar4 <= *(byte *)(*piVar3 + 0xa8)) &&
-         (*(int *)(*(int *)(*piVar3 + 0x58) + uVar4 * 4 + -4) == *(int *)PTR_DAT_0127efa0)) {
-        *(int **)(param_1 + 0x14) = piVar3;
-        if (piVar3 == (int *)0x0) goto LAB_0025fe60;
-        UIManager::SetParameter(piVar3,0x18,3,0);
-        if (*(int *)(param_1 + 0x14) != 0) {
-          *(int *)(*(int *)(param_1 + 0x14) + 0x24) = param_1;
+    unaff_r6 = (UIManager *)0x0;
+    __this_01 = (UIManager *)
+                UnityEngine.GameObject::AddComponent
+                          (__this_00,*(System_String **)PTR_DAT_0127f1dc,(void *)0x0);
+    if (__this_01 != (UIManager *)0x0) {
+      uVar2 = (uint)*(byte *)(*(int *)PTR_DAT_0127efa0 + 0xa8);
+      if ((uVar2 <= *(byte *)((int)__this_01->klass + 0xa8)) &&
+         (*(int *)(*(int *)((int)__this_01->klass + 0x58) + uVar2 * 4 + -4) ==
+          *(int *)PTR_DAT_0127efa0)) {
+        __this->m_UIManager = __this_01;
+        if (__this_01 == (UIManager *)0x0) goto LAB_0025fe60;
+        UIManager::SetParameter(__this_01,0x18,3,false,(void *)0x0);
+        if (__this->m_UIManager != (UIManager *)0x0) {
+          __this->m_UIManager->m_UIHandler = __this;
           return;
         }
         goto LAB_0025fe5a;
       }
     }
   }
-  *(undefined4 *)(param_1 + 0x14) = unaff_r6;
+  __this->m_UIManager = unaff_r6;
 LAB_0025fe60:
   func_0x00e899f0();
   return;
@@ -84,7 +93,9 @@ LAB_0025fe60:
 // void PopupScript__Start (PopupScript_o* __this, const MethodInfo* method);
 // RVA 0x25be64
 
-void PopupScript::Start(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PopupScript::Start(PopupScript *__this,void *method)
 
 {
   return;
@@ -95,132 +106,114 @@ void PopupScript::Start(void)
 // void PopupScript__Update (PopupScript_o* __this, const MethodInfo* method);
 // RVA 0x25be68
 
-uint PopupScript::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PopupScript::Update(PopupScript *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  uint uVar6;
-  undefined4 uVar7;
+  UITouchInner touch;
+  undefined1 auVar1 [16];
+  undefined1 auVar2 [12];
+  bool bVar3;
+  UnityEngine_Mesh *__this_00;
+  undefined4 uVar4;
+  UnityEngine_Transform *__this_01;
+  void *pvVar5;
+  int iVar6;
+  uint uVar7;
   undefined4 *puVar8;
-  undefined4 uStack_8c;
-  undefined4 *puStack_88;
-  int iStack_84;
-  int **ppiStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 *puStack_74;
-  int *piStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  int iStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  int iStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  int iStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  int iStack_24;
+  UnityEngine_Vector3 UVar9;
+  float d;
+  undefined4 uStackY_8c;
+  undefined4 *puStackY_88;
+  UnityEngine_Transform *pUStackY_84;
+  undefined1 **ppuStackY_80;
+  undefined4 uStackY_7c;
+  undefined4 uStackY_78;
+  undefined4 *puStackY_74;
+  undefined1 *puStackY_70;
+  undefined4 uStackY_6c;
+  void *apvStack_38 [3];
+  undefined1 auStack_2c [12];
   
-  iStack_3c = param_1;
   if (cRam0141ec3c == '\0') {
-    uVar1 = func_0x00e8e7f8(0x182);
-    *(undefined4 *)PTR_DAT_0127db40 = uVar1;
+    uVar4 = func_0x00e8e7f8(0x182);
+    *(undefined4 *)PTR_DAT_0127db40 = uVar4;
     cRam0141ec3c = '\x01';
   }
-  iVar2 = UnityEngine.Component::get_transform(iStack_3c,0);
-  UnityEngine.Vector3::get_up(&uStack_2c,0,0);
-  uStack_68 = iStack_24;
-  iStack_64 = 0x47c35000;
-  uStack_60 = 0;
-  UnityEngine.Vector3::op_Multiply(&uStack_38,0,uStack_2c,uStack_28);
-  if (iVar2 != 0) {
-    uStack_68 = 0;
-    UnityEngine.Transform::set_position(iVar2,uStack_38,uStack_34,uStack_30);
+  __this_01 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  UVar9 = UnityEngine.Vector3::get_up(auStack_2c,(void *)0x0);
+  UVar9 = UnityEngine.Vector3::op_Multiply(apvStack_38,UVar9,d,(void *)0x0);
+  if (__this_01 != (UnityEngine_Transform *)0x0) {
+    UnityEngine.Transform::set_position(__this_01,UVar9,apvStack_38[0]);
     if (((*(byte *)(*(int *)PTR_DAT_0127db40 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127db40 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iStack_50 = iPhoneInputMgr::MockTouches(0,0);
-    if (iStack_50 != 0) {
-      puVar8 = (undefined4 *)(iStack_50 + 0x2c);
-      uVar6 = 0;
+    pvVar5 = iPhoneInputMgr::MockTouches((void *)0x0,(void *)0x0);
+    if (pvVar5 != (void *)0x0) {
+      puVar8 = (undefined4 *)((int)pvVar5 + 0x2c);
+      uVar7 = 0;
       do {
-        uVar3 = *(uint *)(iStack_50 + 0xc);
-        if ((int)uVar3 <= (int)uVar6) {
-          return uVar3;
+        if ((int)*(uint *)((int)pvVar5 + 0xc) <= (int)uVar7) {
+          return;
         }
-        if (uVar3 <= uVar6) {
+        if (*(uint *)((int)pvVar5 + 0xc) <= uVar7) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        uStack_40 = puVar8[-7];
-        uStack_44 = puVar8[-6];
-        uStack_48 = puVar8[-5];
-        uVar7 = puVar8[-4];
-        uVar5 = puVar8[-1];
-        uVar1 = puVar8[-2];
-        iVar2 = puVar8[-3];
-        uStack_4c = *puVar8;
-        iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iStack_3c + 0x14),0,0);
-        if (iVar4 == 1) {
-          if (*(int *)(iStack_3c + 0x14) == 0) break;
-          uStack_58 = uStack_4c;
-          uStack_54 = 0;
-          uStack_68 = uVar7;
-          iStack_64 = iVar2;
-          uStack_60 = uVar1;
-          uStack_5c = uVar5;
-          UIManager::HandleInput(*(int *)(iStack_3c + 0x14),uStack_40,uStack_44,uStack_48);
+        auVar2 = *(undefined1 (*) [12])(puVar8 + -7);
+        __this_01 = (UnityEngine_Transform *)puVar8[-3];
+        auVar1 = *(undefined1 (*) [16])(puVar8 + -4);
+        uVar4 = *puVar8;
+        bVar3 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this->m_UIManager,
+                           (UnityEngine_Object *)0x0,(void *)0x0);
+        if (bVar3) {
+          if (__this->m_UIManager == (UIManager *)0x0) break;
+          touch.phase = uVar4;
+          touch._12_16_ = auVar1;
+          touch._0_12_ = auVar2;
+          UIManager::HandleInput(__this->m_UIManager,touch,(void *)0x0);
         }
         puVar8 = puVar8 + 8;
-        uVar6 = uVar6 + 1;
+        uVar7 = uVar7 + 1;
       } while( true );
     }
   }
-  iVar4 = func_0x00e899f0();
-  uStack_6c = 0x25ff93;
-  iVar4 = *(int *)(iVar4 + 0x14);
-  piStack_70 = (int *)((int)register0x00000054 + -8);
-  if (iVar4 == 0) {
-    iVar4 = func_0x00e899f0();
+  iVar6 = func_0x00e899f0();
+  uStackY_6c = 0x25ff93;
+  iVar6 = *(int *)(iVar6 + 0x14);
+  puStackY_70 = auStack_2c + 0x24;
+  if (iVar6 == 0) {
+    iVar6 = func_0x00e899f0();
   }
-  if (*(int *)(iVar4 + 0x28) != 0) {
-    func_0x00e97d5c(&uStack_78,0x1f);
-    uVar6 = (*(code *)*puStack_74)(uStack_78);
-    return uVar6;
+  if (*(int *)(iVar6 + 0x28) != 0) {
+    func_0x00e97d5c(&uStackY_78,0x1f);
+    (*(code *)*puStackY_74)(uStackY_78);
+    return;
   }
-  iVar4 = func_0x00e899f0(iVar4,0);
-  uStack_7c = 0x100e4f;
-  iVar4 = *(int *)(iVar4 + 0x1c);
-  ppiStack_80 = &piStack_70;
-  if (iVar4 == 0) {
-    iVar4 = func_0x00e899f0();
+  iVar6 = func_0x00e899f0(iVar6,0);
+  uStackY_7c = 0x100e4f;
+  iVar6 = *(int *)(iVar6 + 0x1c);
+  ppuStackY_80 = &puStackY_70;
+  if (iVar6 == 0) {
+    iVar6 = func_0x00e899f0();
   }
-  iStack_84 = iVar2;
-  if (*(int *)(iVar4 + 0x1c) != 0) {
-    func_0x00e97d5c(&uStack_8c,0x1f);
-    (*(code *)*puStack_88)(uStack_8c);
-    if ((*(int *)(iVar4 + 0x14) != 0) &&
-       (iVar2 = UnityEngine.MeshFilter::get_mesh(*(int *)(iVar4 + 0x14),0), iVar2 != 0)) {
-      uVar6 = UnityEngine.Mesh::Clear(iVar2,0);
-      return uVar6;
+  pUStackY_84 = __this_01;
+  if (*(int *)(iVar6 + 0x1c) != 0) {
+    func_0x00e97d5c(&uStackY_8c,0x1f);
+    (*(code *)*puStackY_88)(uStackY_8c);
+    if ((*(UnityEngine_MeshFilter **)(iVar6 + 0x14) != (UnityEngine_MeshFilter *)0x0) &&
+       (__this_00 = UnityEngine.MeshFilter::get_mesh
+                              (*(UnityEngine_MeshFilter **)(iVar6 + 0x14),(void *)0x0),
+       __this_00 != (UnityEngine_Mesh *)0x0)) {
+      UnityEngine.Mesh::Clear(__this_00,(void *)0x0);
+      return;
     }
   }
-  iVar2 = func_0x00e899f0();
-  return *(uint *)(iVar2 + 0x28);
+  func_0x00e899f0();
+  return;
 }
 
 
@@ -228,41 +221,46 @@ uint PopupScript::Update(int param_1)
 // void PopupScript__FrFree (PopupScript_o* __this, const MethodInfo* method);
 // RVA 0x25bf94
 
-undefined4 PopupScript::FrFree(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PopupScript::FrFree(PopupScript *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  int iVar1;
+  UnityEngine_Mesh *__this_00;
+  UIManager *pUVar2;
   undefined4 uStack_24;
   undefined4 *puStack_20;
   undefined4 uStack_10;
   undefined4 *puStack_c;
   
-  iVar2 = *(int *)(param_1 + 0x14);
-  if (iVar2 == 0) {
-    iVar2 = func_0x00e899f0();
+  pUVar2 = __this->m_UIManager;
+  if (pUVar2 == (UIManager *)0x0) {
+    pUVar2 = (UIManager *)func_0x00e899f0();
   }
-  if (*(int *)(iVar2 + 0x28) != 0) {
+  if (pUVar2->m_Controls != (System_Collections_ArrayList *)0x0) {
     func_0x00e97d5c(&uStack_10,0x1f);
-    uVar1 = (*(code *)*puStack_c)(uStack_10);
-    return uVar1;
+    (*(code *)*puStack_c)(uStack_10);
+    return;
   }
-  iVar2 = func_0x00e899f0(iVar2,0);
-  iVar2 = *(int *)(iVar2 + 0x1c);
-  if (iVar2 == 0) {
-    iVar2 = func_0x00e899f0();
+  iVar1 = func_0x00e899f0(pUVar2,0);
+  iVar1 = *(int *)(iVar1 + 0x1c);
+  if (iVar1 == 0) {
+    iVar1 = func_0x00e899f0();
   }
-  if (*(int *)(iVar2 + 0x1c) != 0) {
+  if (*(int *)(iVar1 + 0x1c) != 0) {
     func_0x00e97d5c(&uStack_24,0x1f);
     (*(code *)*puStack_20)(uStack_24);
-    if ((*(int *)(iVar2 + 0x14) != 0) &&
-       (iVar2 = UnityEngine.MeshFilter::get_mesh(*(int *)(iVar2 + 0x14),0), iVar2 != 0)) {
-      uVar1 = UnityEngine.Mesh::Clear(iVar2,0);
-      return uVar1;
+    if ((*(UnityEngine_MeshFilter **)(iVar1 + 0x14) != (UnityEngine_MeshFilter *)0x0) &&
+       (__this_00 = UnityEngine.MeshFilter::get_mesh
+                              (*(UnityEngine_MeshFilter **)(iVar1 + 0x14),(void *)0x0),
+       __this_00 != (UnityEngine_Mesh *)0x0)) {
+      UnityEngine.Mesh::Clear(__this_00,(void *)0x0);
+      return;
     }
   }
-  iVar2 = func_0x00e899f0();
-  return *(undefined4 *)(iVar2 + 0x28);
+  func_0x00e899f0();
+  return;
 }
 
 
@@ -270,7 +268,11 @@ undefined4 PopupScript::FrFree(int param_1)
 // void PopupScript__HandleEvent (PopupScript_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x25bfac
 
-void PopupScript::HandleEvent(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PopupScript::HandleEvent
+               (PopupScript *__this,UIControl *control,int command,float wparam,float lparam,
+               void *method)
 
 {
   return;

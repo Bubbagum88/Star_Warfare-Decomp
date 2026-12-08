@@ -1,10 +1,12 @@
 // AnimationString - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void AnimationString___ctor (AnimationString_o* __this, const MethodInfo* method);
 // RVA 0x15fc90
 
-void AnimationString::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AnimationString::_ctor(AnimationString *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void AnimationString::_ctor(void)
 // void AnimationString___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x15fc98
 
-void AnimationString::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AnimationString::_cctor(void *__this,void *method)
 
 {
   undefined *puVar1;
@@ -297,7 +301,9 @@ void AnimationString::_cctor(void)
 // System_String_o* AnimationString__GetFlyAniString (Il2CppObject* __this, int32_t dir, const MethodInfo* method);
 // RVA 0x160a20
 
-undefined4 AnimationString::GetFlyAniString(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * AnimationString::GetFlyAniString(void *__this,int dir,void *method)
 
 {
   int iVar1;
@@ -317,7 +323,7 @@ undefined4 AnimationString::GetFlyAniString(undefined4 param_1,undefined4 param_
     iVar1 = *(int *)PTR_DAT_0127c980;
   }
   iVar3 = *(int *)(iVar1 + 0x50);
-  switch(param_2) {
+  switch(dir) {
   case 0:
     if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
       func_0x00e97f1c();
@@ -347,7 +353,7 @@ undefined4 AnimationString::GetFlyAniString(undefined4 param_1,undefined4 param_
     }
     puVar2 = (undefined4 *)(iVar3 + 0x30);
   }
-  return *puVar2;
+  return (System_String *)*puVar2;
 }
 
 

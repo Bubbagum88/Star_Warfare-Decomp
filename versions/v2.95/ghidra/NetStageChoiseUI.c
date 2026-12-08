@@ -1,29 +1,29 @@
 // NetStageChoiseUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void NetStageChoiseUI___ctor (NetStageChoiseUI_o* __this, const MethodInfo* method);
 // RVA 0x1f5074
 
-void NetStageChoiseUI::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::_ctor(NetStageChoiseUI *__this,void *method)
 
 {
+  System_Collections_ArrayList *__this_00;
   undefined4 uVar1;
-  undefined4 extraout_r3;
-  undefined4 unaff_r4;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
-  undefined4 unaff_lr;
+  void *__this_01;
   
   if (cRam0141e4b4 == '\0') {
     uVar1 = func_0x00e8e7f8(0x378);
     *(undefined4 *)PTR_DAT_0127d324 = uVar1;
     uVar1 = func_0x00e8e864(0x800001d8);
+    method = PTR_DAT_0127d2e4;
     *(undefined4 *)PTR_DAT_0127d2e4 = uVar1;
     cRam0141e4b4 = '\x01';
   }
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d324);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar1,*(undefined4 *)PTR_DAT_0127d2e4);
-  *(undefined4 *)(param_1 + 0x50) = uVar1;
+  __this_01 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d324,method);
+  System.Collections.Generic.List<Cookie>::_ctor(__this_01,*(void **)PTR_DAT_0127d2e4);
+  __this->pageNavImg = __this_01;
   if (cRam0141c68c == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127c98c;
   }
@@ -32,12 +32,12 @@ void NetStageChoiseUI::_ctor(int param_1)
     *(undefined4 *)PTR_DAT_0127c98c = uVar1;
     cRam0141c68c = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  System.Collections.ArrayList::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x34) = uVar1;
-  UIControl::_ctor(param_1,0);
-  UIControl::set_Visible(param_1,0,0,extraout_r3,unaff_r4,unaff_r5,unaff_r7,unaff_lr);
-  *(undefined1 *)(param_1 + 0x21) = 0;
+  __this_00 = (System_Collections_ArrayList *)func_0x00e919f4(uVar1);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
   return;
 }
 
@@ -46,39 +46,122 @@ void NetStageChoiseUI::_ctor(int param_1)
 // void NetStageChoiseUI___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1f50f4
 
-void NetStageChoiseUI::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::_cctor(void *__this,void *method)
 
 {
   undefined8 *puVar1;
-  undefined8 *puVar2;
-  undefined1 uVar3;
-  undefined1 auVar4 [16];
-  undefined4 *puVar5;
-  undefined4 uVar6;
-  int iVar7;
-  uint uVar8;
-  int iVar9;
-  int *piVar10;
-  undefined4 *puVar11;
-  undefined4 *puVar12;
-  undefined4 uVar13;
-  undefined *puVar14;
-  code *pcVar15;
+  UnitUI *__this_00;
+  undefined8 *method_00;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined1 auVar2 [16];
+  undefined4 uVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined *puVar8;
+  undefined *puVar9;
+  undefined *puVar10;
+  float fVar11;
+  byte bVar12;
+  bool bVar13;
+  undefined4 uVar14;
+  int iVar15;
+  uint uVar16;
+  NetStageChoiseUI *pNVar17;
+  GameApp *pGVar18;
+  UserState *pUVar19;
+  int *piVar20;
+  GameMode *__this_01;
+  Res2DManager *pRVar21;
+  UIControl *pUVar22;
+  UIImage *pUVar23;
+  UISliderStage *pUVar24;
+  UISliderStage *pUVar25;
+  UISliderStage *pUVar26;
+  UISliderStage *pUVar27;
+  int iVar28;
+  UISliderStage *extraout_r0;
+  UISliderStage *extraout_r0_00;
+  undefined4 extraout_r0_01;
+  UnityEngine_GUILayoutEntry *control;
+  UIPanelX *pUVar29;
+  undefined4 *puVar30;
+  undefined *extraout_r0_02;
+  undefined4 extraout_r0_03;
+  undefined4 extraout_r0_04;
+  undefined *extraout_r0_05;
+  undefined4 extraout_r0_06;
+  void *method_01;
+  void *method_02;
+  undefined *puVar31;
+  void *pvVar32;
+  code *pcVar33;
+  void *extraout_r2;
+  void *extraout_r2_00;
   undefined4 *extraout_r3;
-  undefined4 uVar16;
-  undefined4 *puVar17;
-  undefined8 *puVar18;
-  undefined4 *puVar19;
-  undefined4 *unaff_r6;
-  int iVar20;
-  int ***pppiVar21;
-  undefined4 *puVar22;
-  undefined4 unaff_r10;
-  undefined4 *puVar23;
-  int unaff_r11;
-  undefined4 **ppuVar24;
-  undefined8 uVar25;
-  undefined4 extraout_s1;
+  undefined8 *puVar34;
+  undefined4 uVar35;
+  UISliderStage *__this_02;
+  UISliderStage *pUVar36;
+  UISliderStage *unaff_r6;
+  UIBlock *pUVar37;
+  UIClickButton *pUVar38;
+  void ****ppppvVar39;
+  UISliderStage *pUVar40;
+  UISpriteX *unaff_r10;
+  UISliderStage *__this_03;
+  UISliderStage_UIStageIcon *unaff_r11;
+  float extraout_s0;
+  float extraout_s0_00;
+  undefined8 uVar41;
+  undefined1 extraout_var [12];
+  undefined1 auVar42 [16];
+  UnityEngine_Rect value;
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect UVar43;
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect value_00;
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  undefined1 extraout_var_04 [12];
+  undefined1 extraout_var_05 [12];
+  undefined1 extraout_var_06 [12];
+  undefined1 extraout_var_07 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_08 [12];
+  undefined1 extraout_var_09 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_10 [12];
+  undefined1 auVar44 [16];
+  undefined1 extraout_var_11 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_12 [12];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_13 [12];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_14 [12];
+  UnityEngine_Rect __this_09;
+  undefined1 extraout_var_15 [12];
+  UnityEngine_Rect __this_10;
+  undefined1 extraout_var_16 [12];
+  UnityEngine_Rect __this_11;
+  float left;
+  float left_00;
+  undefined4 extraout_s4;
+  float left_01;
+  float top;
+  float top_00;
+  undefined4 extraout_s5;
+  float top_01;
+  float width;
+  float width_00;
+  undefined4 extraout_s6;
+  float width_01;
+  float height;
+  float height_00;
+  float height_01;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
@@ -89,304 +172,259 @@ void NetStageChoiseUI::_cctor(void)
   undefined4 unaff_s29;
   undefined4 unaff_s30;
   undefined4 unaff_s31;
-  undefined8 uVar26;
-  undefined4 *puStack_16c;
-  undefined4 *puStack_168;
-  undefined4 *puStack_164;
-  undefined4 *puStack_160;
-  undefined4 uStack_15c;
-  int *piStack_154;
-  undefined4 *puStack_150;
-  int *piStack_14c;
-  undefined4 *puStack_148;
-  undefined4 *puStack_144;
-  int iStack_140;
-  int *piStack_13c;
-  undefined4 *puStack_138;
-  undefined4 uStack_134;
-  undefined4 uStack_130;
-  undefined4 *puStack_12c;
-  undefined4 *puStack_128;
-  undefined4 *puStack_124;
-  undefined4 *puStack_120;
-  undefined1 auStack_11c [16];
-  undefined4 uStack_10c;
-  undefined4 uStack_108;
-  undefined4 uStack_104;
-  undefined4 *puStack_100;
-  undefined4 *puStack_fc;
-  undefined4 uStack_f8;
-  undefined4 uStack_f4;
-  undefined4 *puStack_f0;
-  undefined4 uStack_ec;
-  undefined4 uStack_e8;
-  undefined4 uStack_e4;
-  undefined4 *puStack_e0;
-  undefined4 uStack_dc;
-  undefined4 uStack_d8;
-  undefined4 uStack_d4;
-  undefined4 *puStack_d0;
-  undefined8 uStack_cc;
-  undefined8 uStack_c4;
-  undefined8 uStack_bc;
-  undefined8 uStack_b4;
-  undefined4 uStack_ac;
-  undefined4 *puStack_a8;
-  undefined4 *puStack_a4;
-  undefined4 uStack_a0;
-  int iStack_9c;
-  int iStack_98;
-  undefined4 *puStack_94;
-  undefined4 *puStack_90;
-  int **ppiStack_8c;
+  undefined8 uVar45;
+  UnityEngine_Rect rct;
+  undefined1 auStackY_1ec [128];
+  undefined1 auStack_11c [32];
+  undefined1 auStack_fc [32];
+  UIButtonBase UStack_dc;
+  UISliderStage *pUStack_94;
+  UISliderStage *pUStack_90;
+  void ***pppvStack_8c;
   undefined4 uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 *puStack_40;
-  int *piStack_1c;
-  int iStack_18;
+  void *apvStack_7c [4];
+  void *pvStack_6c;
+  float fStack_68;
+  void *apvStack_64 [4];
+  void *pvStack_54;
+  float fStack_50;
+  float fStack_4c;
+  void *pvStack_48;
+  int iStack_44;
+  UISpriteX *pUStack_40;
+  void **ppvStack_1c;
+  void *pvStack_18;
   
   if (cRam0141e4b8 == '\0') {
-    uVar6 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x3b1);
-    *(undefined4 *)PTR_DAT_0127ee6c = uVar6;
+    uVar14 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b1);
+    method = PTR_DAT_0127ee6c;
+    *(undefined4 *)PTR_DAT_0127ee6c = uVar14;
     cRam0141e4b8 = '\x01';
   }
-  puVar14 = PTR_DAT_0127ca38;
-  uVar6 = *(undefined4 *)PTR_DAT_0127ca38;
-  func_0x00e87108(uVar6);
-  iVar7 = func_0x00e860a0(uVar6,2);
-  if (iVar7 != 0) {
-    uVar8 = *(uint *)(iVar7 + 0xc);
-    if (uVar8 == 0) {
+  puVar31 = PTR_DAT_0127ca38;
+  uVar14 = *(undefined4 *)PTR_DAT_0127ca38;
+  func_0x00e87108(uVar14,method);
+  iVar15 = func_0x00e860a0(uVar14,2);
+  if (iVar15 != 0) {
+    uVar16 = *(uint *)(iVar15 + 0xc);
+    if (uVar16 == 0) {
       func_0x00e89b48();
       func_0x00e89944();
-      uVar8 = *(uint *)(iVar7 + 0xc);
+      uVar16 = *(uint *)(iVar15 + 0xc);
     }
-    *(undefined1 *)(iVar7 + 0x10) = 0x1a;
-    if (uVar8 < 2) {
+    *(undefined1 *)(iVar15 + 0x10) = 0x1a;
+    if (uVar16 < 2) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    unaff_r6 = (undefined4 *)PTR_DAT_0127ee6c;
-    *(undefined1 *)(iVar7 + 0x11) = 0x1e;
-    **(int **)(*unaff_r6 + 0x50) = iVar7;
-    uVar6 = *(undefined4 *)puVar14;
-    func_0x00e87108(uVar6);
-    iVar7 = func_0x00e860a0(uVar6,2);
-    if (iVar7 != 0) {
-      uVar8 = *(uint *)(iVar7 + 0xc);
-      if (uVar8 == 0) {
+    unaff_r6 = (UISliderStage *)PTR_DAT_0127ee6c;
+    *(undefined1 *)(iVar15 + 0x11) = 0x1e;
+    **(int **)(*(int *)unaff_r6 + 0x50) = iVar15;
+    uVar14 = *(undefined4 *)puVar31;
+    func_0x00e87108(uVar14);
+    iVar15 = func_0x00e860a0(uVar14,2);
+    if (iVar15 != 0) {
+      uVar16 = *(uint *)(iVar15 + 0xc);
+      if (uVar16 == 0) {
         func_0x00e89b48();
         func_0x00e89944();
-        uVar8 = *(uint *)(iVar7 + 0xc);
+        uVar16 = *(uint *)(iVar15 + 0xc);
       }
-      *(undefined1 *)(iVar7 + 0x10) = 0x18;
-      if (uVar8 < 2) {
+      *(undefined1 *)(iVar15 + 0x10) = 0x18;
+      if (uVar16 < 2) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar7 + 0x11) = 0x1d;
-      *(int *)(*(int *)(*unaff_r6 + 0x50) + 4) = iVar7;
+      *(undefined1 *)(iVar15 + 0x11) = 0x1d;
+      *(int *)(*(int *)(*(int *)unaff_r6 + 0x50) + 4) = iVar15;
       return;
     }
   }
-  iVar7 = func_0x00e899f0();
-  iStack_18 = 0x1f91cf;
-  puVar19 = (undefined4 *)0x141e4bc;
-  piStack_1c = (int *)((int)register0x00000054 + -8);
+  pNVar17 = (NetStageChoiseUI *)func_0x00e899f0();
+  pvStack_18 = (void *)0x1f91cf;
+  __this_02 = (UISliderStage *)0x141e4bc;
+  ppvStack_1c = apvStack_64 + 0x17;
   if (cRam0141e4bc == '\0') {
-    uVar6 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar6;
-    uVar6 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x377);
-    *(undefined4 *)PTR_DAT_0127ef6c = uVar6;
-    uVar6 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x144);
-    *(undefined4 *)PTR_DAT_0127d890 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x3b1);
-    *(undefined4 *)PTR_DAT_0127ee6c = uVar6;
-    uVar6 = func_0x00e8e7f8(0x3b2);
-    *(undefined4 *)PTR_DAT_0127d3bc = uVar6;
+    uVar14 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar14;
+    uVar14 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x377);
+    *(undefined4 *)PTR_DAT_0127ef6c = uVar14;
+    uVar14 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x144);
+    *(undefined4 *)PTR_DAT_0127d890 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b1);
+    *(undefined4 *)PTR_DAT_0127ee6c = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b2);
+    *(undefined4 *)PTR_DAT_0127d3bc = uVar14;
     cRam0141e4bc = '\x01';
   }
-  puVar22 = (undefined4 *)PTR_DAT_0127cb14;
+  pUVar27 = (UISliderStage *)PTR_DAT_0127cb14;
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar9 = GameApp::GetInstance(0,0);
-  if ((iVar9 != 0) && (iVar9 = GameApp::GetUserState(iVar9,0), iVar9 != 0)) {
-    puVar19 = (undefined4 *)UserState::GetNetStage(iVar9,0);
-    *(char *)(iVar7 + 0x58) = (char)puVar19;
-    unaff_r6 = (undefined4 *)PTR_DAT_0127cb44;
-    iVar9 = *(int *)PTR_DAT_0127cb44;
-    if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+  pGVar18 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar18 != (GameApp *)0x0) &&
+     (pUVar19 = GameApp::GetUserState(pGVar18,(void *)0x0), pUVar19 != (UserState *)0x0)) {
+    bVar12 = UserState::GetNetStage(pUVar19,(void *)0x0);
+    __this_02 = (UISliderStage *)(uint)bVar12;
+    pNVar17->stageIdx = bVar12;
+    unaff_r6 = (UISliderStage *)PTR_DAT_0127cb44;
+    iVar15 = *(int *)PTR_DAT_0127cb44;
+    if (((*(byte *)(iVar15 + 0xad) & 1) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar9 = *unaff_r6;
+      iVar15 = *(int *)unaff_r6;
     }
-    if ((int)puVar19 < *(int *)(*(int *)(iVar9 + 0x50) + 100)) {
-      if (((*(byte *)(*puVar22 + 0xad) & 1) != 0) && (*(int *)(*puVar22 + 0x60) == 0)) {
+    if ((int)__this_02 < *(int *)(*(int *)(iVar15 + 0x50) + 100)) {
+      if (((*(byte *)(*(int *)pUVar27 + 0xad) & 1) != 0) && (*(int *)(*(int *)pUVar27 + 0x60) == 0))
+      {
         func_0x00e97f1c();
       }
-      iVar9 = GameApp::GetInstance(0,0);
-      if (((iVar9 == 0) || (iVar9 = GameApp::GetUserState(iVar9,0), iVar9 == 0)) ||
-         (piVar10 = (int *)UserState::GetStageState(iVar9,0), piVar10 == (int *)0x0))
+      pGVar18 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (((pGVar18 == (GameApp *)0x0) ||
+          (pUVar19 = GameApp::GetUserState(pGVar18,(void *)0x0), pUVar19 == (UserState *)0x0)) ||
+         (piVar20 = UserState::GetStageState(pUVar19,(void *)0x0), piVar20 == (int *)0x0))
       goto LAB_001f9690;
-      if (*(char *)((int)piVar10 +
-                   (uint)*(byte *)(iVar7 + 0x58) * *(int *)(*piVar10 + 0x80) *
-                   *(int *)(piVar10[2] + 8) + 0x10) == '\0') {
-        *(undefined1 *)(iVar7 + 0x58) = 0;
-        if (((*(byte *)(*puVar22 + 0xad) & 1) != 0) && (*(int *)(*puVar22 + 0x60) == 0)) {
+      if (*(char *)((int)piVar20 +
+                   (uint)pNVar17->stageIdx * *(int *)(*piVar20 + 0x80) * *(int *)(piVar20[2] + 8) +
+                   0x10) == '\0') {
+        pNVar17->stageIdx = 0;
+        if (((*(byte *)(*(int *)pUVar27 + 0xad) & 1) != 0) &&
+           (*(int *)(*(int *)pUVar27 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar9 = GameApp::GetInstance(0,0);
-        if ((iVar9 == 0) || (iVar9 = GameApp::GetUserState(iVar9,0), iVar9 == 0)) goto LAB_001f9690;
-        UserState::SetNetStage(iVar9,*(undefined1 *)(iVar7 + 0x58),0);
+        pGVar18 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((pGVar18 == (GameApp *)0x0) ||
+           (pUVar19 = GameApp::GetUserState(pGVar18,(void *)0x0), pUVar19 == (UserState *)0x0))
+        goto LAB_001f9690;
+        UserState::SetNetStage(pUVar19,pNVar17->stageIdx,(void *)0x0);
       }
     }
-    if (((*(byte *)(*puVar22 + 0xad) & 1) != 0) && (*(int *)(*puVar22 + 0x60) == 0)) {
+    if (((*(byte *)(*(int *)pUVar27 + 0xad) & 1) != 0) && (*(int *)(*(int *)pUVar27 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar9 = GameApp::GetInstance(0,0);
-    if ((iVar9 != 0) && (iVar9 = GameApp::GetGameMode(iVar9,0), iVar9 != 0)) {
-      uVar6 = GameMode::get_ModePlay(iVar9,0);
-      *(undefined4 *)(iVar7 + 0x5c) = uVar6;
-      iVar9 = Res2DManager::GetInstance(0,0);
-      if (iVar9 != 0) {
-        puVar19 = *(undefined4 **)(iVar9 + 0x1c);
+    pGVar18 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar18 != (GameApp *)0x0) &&
+       (__this_01 = GameApp::GetGameMode(pGVar18,(void *)0x0), __this_01 != (GameMode *)0x0)) {
+      iVar15 = GameMode::get_ModePlay(__this_01,(void *)0x0);
+      pNVar17->gameMode = iVar15;
+      pRVar21 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar21 != (Res2DManager *)0x0) {
+        __this_02 = pRVar21->vUI;
       }
-      if (iVar9 != 0 && puVar19 != (undefined4 *)0x0) {
-        if ((uint)puVar19[3] < 4) {
+      if (pRVar21 != (Res2DManager *)0x0 && __this_02 != (UISliderStage *)0x0) {
+        if ((uint)__this_02->m_Id < 4) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        unaff_r10 = puVar19[7];
-        iVar9 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ef6c);
-        unaff_r11 = 0;
-        UIBlock::_ctor(iVar9,0);
-        *(int *)(iVar7 + 0x4c) = iVar9;
-        uVar6 = UnityEngine.Screen::get_width(0,0);
-        unaff_d8 = FixedToFP(CONCAT44(uVar6,uVar6),0,0,0,0x20);
-        uVar6 = UnityEngine.Screen::get_height(0,0);
-        uVar25 = FixedToFP(CONCAT44(uVar6,uVar6),0,0,0,0x20);
-        uStack_50 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-        uStack_4c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-        uStack_48 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-        uStack_80 = 0;
-        uStack_54 = 0;
-        uStack_84 = (undefined4)uVar25;
-        UnityEngine.Rect::_ctor(uStack_84,&uStack_54,0,0,(int)unaff_d8);
-        unaff_r6 = (undefined4 *)0x0;
-        if (iVar9 != 0) {
-          uStack_84 = uStack_48;
-          uStack_80 = 0;
-          UIControl::set_Rect(iVar9,uStack_54,uStack_50,uStack_4c);
-          uVar6 = *(undefined4 *)(iVar7 + 0x4c);
-          func_0x00e97d5c(&uStack_44,0xf,iVar7);
-          (*(code *)*puStack_40)(uStack_44,uVar6);
-          puVar22 = (undefined4 *)PTR_DAT_0127d3a0;
-          iVar9 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-          UIImage::_ctor(iVar9,0);
-          *(int *)(iVar7 + 0x3c) = iVar9;
-          unaff_r6 = (undefined4 *)0x0;
-          if (iVar9 != 0) {
-            puVar19 = (undefined4 *)0x0;
-            uStack_84 = 0;
-            UIImage::AddObject(iVar9,unaff_r10,0,0x1b);
-            iVar9 = *(int *)(iVar7 + 0x3c);
-            unaff_r6 = (undefined4 *)0x0;
-            if (iVar9 != 0) {
-              UIImage::GetObjectRect(&uStack_64,iVar9,0);
-              uStack_84 = uStack_58;
-              uStack_80 = 0;
-              UIImage::set_Rect(iVar9,uStack_64,uStack_60,uStack_5c);
-              puVar19 = (undefined4 *)PTR_DAT_0127ccd8;
-              iVar20 = *(int *)(iVar7 + 0x3c);
-              iVar9 = *(int *)PTR_DAT_0127ccd8;
-              if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
-                func_0x00e97f1c();
-                iVar9 = *puVar19;
+        unaff_r10 = (UISpriteX *)(__this_02->m_Rect).m_Height;
+        pUVar22 = (UIControl *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ef6c);
+        auVar42._12_4_ = 0;
+        auVar42._0_12_ = extraout_var;
+        auVar42 = auVar42 << 0x20;
+        unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+        UIBlock::_ctor(pUVar22,(void *)0x0);
+        pNVar17->m_block = (UIBlock *)pUVar22;
+        iVar15 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+        unaff_d8 = FixedToFP(CONCAT44(iVar15,iVar15),0,0,0,0x20);
+        iVar15 = UnityEngine.Screen::get_height((void *)0x0,(void *)0x0);
+        UVar43._8_8_ = auVar42._8_8_;
+        UVar43._0_8_ = FixedToFP(CONCAT44(iVar15,iVar15),0,0,0,0x20);
+        fStack_50 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+        fStack_4c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+        pvStack_48 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+        pvStack_54 = (void *)0x0;
+        UnityEngine.Rect::_ctor(UVar43,left,top,width,height,&pvStack_54);
+        unaff_r6 = (UISliderStage *)0x0;
+        if (pUVar22 != (UIControl *)0x0) {
+          UIControl::set_Rect(pUVar22,UVar43,pvStack_54);
+          pUVar37 = pNVar17->m_block;
+          func_0x00e97d5c(&iStack_44,0xf,pNVar17);
+          (*pUStack_40->klass)(iStack_44,pUVar37);
+          pUVar27 = (UISliderStage *)PTR_DAT_0127d3a0;
+          pUVar23 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+          UIImage::_ctor(pUVar23,(void *)0x0);
+          pNVar17->shadowImg = pUVar23;
+          unaff_r6 = (UISliderStage *)0x0;
+          if (pUVar23 != (UIImage *)0x0) {
+            __this_02 = (UISliderStage *)0x0;
+            UIImage::AddObject(pUVar23,(UnitUI *)unaff_r10,0,0x1b,(void *)0x0);
+            pUVar23 = pNVar17->shadowImg;
+            unaff_r6 = (UISliderStage *)0x0;
+            if (pUVar23 != (UIImage *)0x0) {
+              value = UIImage::GetObjectRect((UIImage *)apvStack_64,pUVar23);
+              UIImage::set_Rect(pUVar23,value,apvStack_64[0]);
+              __this_02 = (UISliderStage *)PTR_DAT_0127ccd8;
+              pUVar23 = pNVar17->shadowImg;
+              if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
+                 (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
+                value.m_XMin = (float)func_0x00e97f1c();
+                value.m_YMin = (float)extraout_var_00._0_4_;
+                value.m_Width = (float)extraout_var_00._4_4_;
+                value.m_Height = (float)extraout_var_00._8_4_;
               }
-              uStack_68 = 0;
-              uStack_6c = 0;
-              UnityEngine.Vector2::_ctor
-                        (&uStack_6c,*(undefined4 *)(*(int *)(iVar9 + 0x50) + 8),
-                         *(undefined4 *)(*(int *)(iVar9 + 0x50) + 0xc),0);
-              unaff_r6 = (undefined4 *)0x0;
-              if (iVar20 != 0) {
-                UIImage::SetSize(iVar20,uStack_6c,uStack_68,0);
-                unaff_r6 = (undefined4 *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d890);
-                UIClickButton::_ctor(unaff_r6,0);
-                *(undefined4 **)(iVar7 + 0x44) = unaff_r6;
-                puVar19 = (undefined4 *)PTR_DAT_0127ee6c;
+              fStack_68 = 0.0;
+              pvStack_6c = (void *)0x0;
+              UnityEngine.Vector2::_ctor(value._0_8_,value.m_Width,value.m_Height,&pvStack_6c);
+              unaff_r6 = (UISliderStage *)0x0;
+              if (pUVar23 != (UIImage *)0x0) {
+                UIImage::SetSize(pUVar23,value._0_8_,pvStack_6c);
+                unaff_r6 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d890);
+                UIClickButton::_ctor((UIClickButton *)unaff_r6,(void *)0x0);
+                pNVar17->confirmBtn = (UIClickButton *)unaff_r6;
+                __this_02 = (UISliderStage *)PTR_DAT_0127ee6c;
                 if (((*(byte *)(*(int *)PTR_DAT_0127ee6c + 0xad) & 1) != 0) &&
                    (*(int *)(*(int *)PTR_DAT_0127ee6c + 0x60) == 0)) {
                   func_0x00e97f1c();
                 }
-                if (unaff_r6 != (undefined4 *)0x0) {
-                  unaff_r11 = 0;
-                  uStack_84 = **(undefined4 **)(*puVar19 + 0x50);
-                  uStack_80 = 0;
-                  UIButtonBase::AddObject(unaff_r6,0,unaff_r10,0);
-                  if (*(int *)(iVar7 + 0x44) != 0) {
-                    uStack_84 = *(undefined4 *)(*(int *)(*puVar19 + 0x50) + 4);
-                    uStack_80 = 0;
-                    UIButtonBase::AddObject(*(int *)(iVar7 + 0x44),1,unaff_r10,0);
-                    iVar9 = *(int *)(iVar7 + 0x44);
-                    unaff_r6 = (undefined4 *)0x0;
-                    if (iVar9 != 0) {
-                      puVar19 = (undefined4 *)0x0;
-                      UIButtonBase::GetObjectRect(&uStack_7c,iVar9,0,0);
-                      uStack_84 = uStack_70;
-                      uStack_80 = 0;
-                      UIClickButton::set_Rect(iVar9,uStack_7c,uStack_78,uStack_74);
-                      iVar9 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3bc);
-                      UISliderStage::_ctor(iVar9,0);
-                      *(int *)(iVar7 + 0x48) = iVar9;
-                      unaff_r6 = (undefined4 *)0x0;
-                      if (iVar9 != 0) {
-                        puVar19 = (undefined4 *)0x0;
-                        UISliderStage::Create(iVar9,unaff_r10,0);
-                        ResetUIStage(iVar7);
-                        uVar6 = *(undefined4 *)(iVar7 + 0x3c);
-                        func_0x00e97d5c(&uStack_44,0xf,iVar7);
-                        (*(code *)*puStack_40)(uStack_44,uVar6);
-                        uVar6 = *(undefined4 *)(iVar7 + 0x44);
-                        func_0x00e97d5c(&uStack_44,0xf,iVar7);
-                        (*(code *)*puStack_40)(uStack_44,uVar6);
-                        uVar6 = *(undefined4 *)(iVar7 + 0x48);
-                        func_0x00e97d5c(&uStack_44,0xf,iVar7);
-                        (*(code *)*puStack_40)(uStack_44,uVar6);
-                        iVar9 = func_0x00e919f4(*puVar22);
-                        UIImage::_ctor(iVar9,0);
-                        *(int *)(iVar7 + 0x54) = iVar9;
-                        unaff_r6 = (undefined4 *)0x0;
-                        if (iVar9 != 0) {
-                          uStack_84 = 0;
-                          UIImage::AddObject(iVar9,unaff_r10,0,0x17);
-                          ResetPageNav(iVar7);
-                          UIPanelX::SetUIHandler(iVar7,iVar7,0);
+                if (unaff_r6 != (UISliderStage *)0x0) {
+                  unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+                  UIButtonBase::AddObject
+                            ((UIButtonBase *)unaff_r6,0,(UnitUI *)unaff_r10,0,
+                             (void *)**(undefined4 **)(*(int *)__this_02 + 0x50),(void *)0x0);
+                  if (pNVar17->confirmBtn != (UIClickButton *)0x0) {
+                    UIButtonBase::AddObject
+                              ((UIButtonBase *)pNVar17->confirmBtn,1,(UnitUI *)unaff_r10,0,
+                               *(void **)(*(int *)(*(int *)__this_02 + 0x50) + 4),(void *)0x0);
+                    pUVar38 = pNVar17->confirmBtn;
+                    unaff_r6 = (UISliderStage *)0x0;
+                    if (pUVar38 != (UIClickButton *)0x0) {
+                      __this_02 = (UISliderStage *)0x0;
+                      UVar43 = UIButtonBase::GetObjectRect
+                                         ((UIButtonBase *)apvStack_7c,(int)pUVar38,(void *)0x0);
+                      UIClickButton::set_Rect(pUVar38,UVar43,apvStack_7c[0]);
+                      pUVar24 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3bc);
+                      UISliderStage::_ctor(pUVar24,(void *)0x0);
+                      pNVar17->swapStage = pUVar24;
+                      unaff_r6 = (UISliderStage *)0x0;
+                      if (pUVar24 != (UISliderStage *)0x0) {
+                        __this_02 = (UISliderStage *)0x0;
+                        UISliderStage::Create(pUVar24,(UnitUI *)unaff_r10,(void *)0x0);
+                        ResetUIStage(pNVar17,method_01);
+                        pUVar23 = pNVar17->shadowImg;
+                        func_0x00e97d5c(&iStack_44,0xf,pNVar17);
+                        (*pUStack_40->klass)(iStack_44,pUVar23);
+                        pUVar38 = pNVar17->confirmBtn;
+                        func_0x00e97d5c(&iStack_44,0xf,pNVar17);
+                        (*pUStack_40->klass)(iStack_44,pUVar38);
+                        pUVar24 = pNVar17->swapStage;
+                        func_0x00e97d5c(&iStack_44,0xf,pNVar17);
+                        (*pUStack_40->klass)(iStack_44,pUVar24);
+                        pUVar23 = (UIImage *)func_0x00e919f4(pUVar27->klass);
+                        UIImage::_ctor(pUVar23,(void *)0x0);
+                        pNVar17->selectStagePageImg = pUVar23;
+                        unaff_r6 = (UISliderStage *)0x0;
+                        if (pUVar23 != (UIImage *)0x0) {
+                          UIImage::AddObject(pUVar23,(UnitUI *)unaff_r10,0,0x17,(void *)0x0);
+                          ResetPageNav(pNVar17,method_02);
+                          UIPanelX::SetUIHandler((UIPanelX *)pNVar17,pNVar17,(void *)0x0);
                           return;
                         }
                       }
@@ -401,374 +439,389 @@ void NetStageChoiseUI::_cctor(void)
     }
   }
 LAB_001f9690:
-  puVar11 = (undefined4 *)func_0x00e899f0();
+  pUVar25 = (UISliderStage *)func_0x00e899f0();
   uStack_88 = 0x1f9695;
-  pppiVar21 = &ppiStack_8c;
-  ppuVar24 = &puStack_16c;
-  puVar17 = (undefined4 *)0x141e4c0;
-  puStack_150 = puVar11;
-  puStack_a4 = puVar22;
-  uStack_a0 = unaff_r10;
-  iStack_9c = unaff_r11;
-  iStack_98 = iVar7;
-  puStack_94 = puVar19;
-  puStack_90 = unaff_r6;
-  ppiStack_8c = &piStack_1c;
+  ppppvVar39 = &pppvStack_8c;
+  puVar34 = (undefined8 *)(auStackY_1ec + 0x80);
+  pUVar24 = (UISliderStage *)0x141e4c0;
+  UStack_dc.m_State = (int)pUVar27;
+  UStack_dc.m_HoverSprite = unaff_r10;
+  UStack_dc.m_HoverCenterDelta.x = (float)unaff_r11;
+  UStack_dc.m_HoverCenterDelta.y = (float)pNVar17;
+  pUStack_94 = __this_02;
+  pUStack_90 = unaff_r6;
+  pppvStack_8c = &ppvStack_1c;
   if (cRam0141e4c0 == '\0') {
-    uVar6 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x3b3);
-    *(undefined4 *)PTR_DAT_0127efe0 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x144);
-    *(undefined4 *)PTR_DAT_0127d890 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar6;
-    uVar6 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar6;
+    uVar14 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b3);
+    *(undefined4 *)PTR_DAT_0127efe0 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x144);
+    *(undefined4 *)PTR_DAT_0127d890 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar14;
+    uVar14 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar14;
     cRam0141e4c0 = '\x01';
   }
-  uStack_bc = 0;
-  uStack_b4 = 0;
-  uStack_cc = 0;
-  uStack_c4 = 0;
-  puVar23 = puVar11;
-  if (puVar11[0x12] != 0) {
-    UISliderStage::Clear(puVar11[0x12],0);
-    iVar7 = Res2DManager::GetInstance(0,0);
-    if (iVar7 != 0) {
-      puVar17 = *(undefined4 **)(iVar7 + 0x1c);
+  UStack_dc.m_Visible = false;
+  UStack_dc.m_Enable = false;
+  UStack_dc.m_Clip = false;
+  UStack_dc._35_1_ = 0;
+  UStack_dc.m_ClipRect.m_XMin = 0.0;
+  UStack_dc.m_ClipRect.m_YMin = 0.0;
+  UStack_dc.m_ClipRect.m_Width = 0.0;
+  UStack_dc.m_Rect.m_XMin = 0.0;
+  UStack_dc.m_Rect.m_YMin = 0.0;
+  UStack_dc.m_Rect.m_Width = 0.0;
+  UStack_dc.m_Rect.m_Height = 0.0;
+  pUVar26 = (UISliderStage *)(pUVar25->m_showRect).m_XMin;
+  pUVar40 = pUVar27;
+  __this_03 = pUVar25;
+  if (pUVar26 != (UISliderStage *)0x0) {
+    UISliderStage::Clear(pUVar26,(void *)0x0);
+    pRVar21 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar21 != (Res2DManager *)0x0) {
+      pUVar24 = pRVar21->vUI;
     }
-    if (iVar7 != 0 && puVar17 != (undefined4 *)0x0) {
-      if ((uint)puVar17[3] < 4) {
+    if (pRVar21 != (Res2DManager *)0x0 && pUVar24 != (UISliderStage *)0x0) {
+      if ((uint)pUVar24->m_Id < 4) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      puVar19 = (undefined4 *)puVar17[7];
-      puVar11[0x18] = 0;
-      puVar17 = (undefined4 *)PTR_DAT_0127cb44;
-      if (puVar11[0x17] == 2) {
-        iVar7 = *(int *)PTR_DAT_0127cb44;
-        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+      pUVar26 = (UISliderStage *)(pUVar24->m_Rect).m_Height;
+      pUVar25->m_LockIconWidth = 0;
+      pUVar24 = (UISliderStage *)PTR_DAT_0127cb44;
+      if (pUVar25->m_IconHeight == 2) {
+        iVar15 = *(int *)PTR_DAT_0127cb44;
+        if (((*(byte *)(iVar15 + 0xad) & 1) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
           func_0x00e97f1c();
-          iVar7 = *puVar17;
+          iVar15 = *(int *)pUVar24;
         }
-        iStack_140 = *(int *)(*(int *)(iVar7 + 0x50) + 0x60);
-        puVar11[0x18] = iStack_140;
+        iVar15 = *(int *)(*(int *)(iVar15 + 0x50) + 0x60);
+        pUVar25->m_LockIconWidth = iVar15;
       }
       else {
-        iVar7 = *(int *)PTR_DAT_0127cb44;
-        if (puVar11[0x17] == 1) {
-          if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+        iVar15 = *(int *)PTR_DAT_0127cb44;
+        if (pUVar25->m_IconHeight == 1) {
+          if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
             func_0x00e97f1c();
-            iVar7 = *puVar17;
+            iVar15 = *(int *)pUVar24;
           }
-          iStack_140 = *(int *)(*(int *)(iVar7 + 0x50) + 100);
-          puVar11[0x18] = iStack_140;
+          iVar15 = *(int *)(*(int *)(iVar15 + 0x50) + 100);
+          pUVar25->m_LockIconWidth = iVar15;
         }
         else {
-          if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+          if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
             func_0x00e97f1c();
-            iVar7 = *puVar17;
+            iVar15 = *(int *)pUVar24;
           }
-          iStack_140 = *(int *)(*(int *)(iVar7 + 0x50) + 0x5c);
-          puVar11[0x18] = iStack_140;
-          iStack_140 = iStack_140 + 2;
+          iVar15 = *(int *)(*(int *)(iVar15 + 0x50) + 0x5c);
+          pUVar25->m_LockIconWidth = iVar15;
+          iVar15 = iVar15 + 2;
         }
       }
-      puStack_120 = puVar19;
-      if (0 < iStack_140) {
-        puStack_144 = (undefined4 *)PTR_DAT_0127efe0;
-        puStack_148 = (undefined4 *)PTR_DAT_0127d890;
-        puStack_128 = (undefined4 *)PTR_DAT_0127d3a0;
-        piStack_13c = (int *)PTR_DAT_0127cb44;
-        piStack_154 = (int *)PTR_DAT_0127cb14;
-        piStack_14c = (int *)PTR_DAT_0127ccd8;
-        puVar19 = (undefined4 *)0x0;
+      puVar10 = PTR_DAT_0127efe0;
+      puVar9 = PTR_DAT_0127d890;
+      puVar8 = PTR_DAT_0127d3a0;
+      puVar7 = PTR_DAT_0127ccd8;
+      puVar6 = PTR_DAT_0127cb44;
+      puVar31 = PTR_DAT_0127cb14;
+      pUVar36 = pUVar26;
+      if (0 < iVar15) {
+        pUVar36 = (UISliderStage *)0x0;
         do {
-          unaff_r11 = func_0x00e919f4(*puStack_144);
-          UISliderStage.UIStageIcon::_ctor(unaff_r11,0);
-          puVar17 = (undefined4 *)func_0x00e919f4(*puStack_148);
-          UIClickButton::_ctor(puVar17,0);
-          puVar23 = puVar11;
-          if (unaff_r11 == 0) goto LAB_001f9dcc;
-          *(undefined4 **)(unaff_r11 + 0x44) = puVar17;
-          puVar23 = (undefined4 *)puVar11[0x17];
-          puVar12 = (undefined4 *)___modsi3(puVar19,puVar11[0x18]);
-          puVar5 = puStack_120;
-          puVar22 = puVar12;
-          unaff_r6 = puVar11;
-          if (puVar23 == (undefined4 *)0x1) {
-            if (puVar17 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puStack_168 = (undefined4 *)0x0;
-            puStack_16c = puVar12;
-            puStack_12c = puVar19;
-            UIButtonBase::AddObject(puVar17,0,puStack_120,8);
-            puVar17 = puVar5;
-            puVar23 = (undefined4 *)0x0;
-            if (*(int *)(unaff_r11 + 0x44) == 0) goto LAB_001f9dcc;
-            puStack_168 = (undefined4 *)0x0;
-            puStack_16c = puVar12;
-            puStack_124 = puVar12;
-            UIButtonBase::AddObject(*(int *)(unaff_r11 + 0x44),1,puVar5,8);
-            puVar12 = puVar19;
+          unaff_r11 = (UISliderStage_UIStageIcon *)func_0x00e919f4(*(undefined4 *)puVar10);
+          UISliderStage.UIStageIcon::_ctor(unaff_r11,(void *)0x0);
+          pUVar24 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar9);
+          UIClickButton::_ctor((UIClickButton *)pUVar24,(void *)0x0);
+          __this_02 = pUVar36;
+          pUVar40 = pUVar27;
+          __this_03 = pUVar25;
+          if (unaff_r11 == (UISliderStage_UIStageIcon *)0x0) goto LAB_001f9dcc;
+          unaff_r11->m_background = (UIClickButton *)pUVar24;
+          __this_03 = (UISliderStage *)pUVar25->m_IconHeight;
+          pUVar27 = (UISliderStage *)___modsi3(pUVar36,pUVar25->m_LockIconWidth);
+          pUVar40 = pUVar27;
+          if (__this_03 == (UISliderStage *)0x1) {
+            unaff_r6 = pUVar25;
+            if (pUVar24 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)pUVar24,0,(UnitUI *)pUVar26,8,(int)pUVar27,(void *)0x0);
+            pUVar24 = pUVar26;
+            __this_03 = (UISliderStage *)0x0;
+            if (unaff_r11->m_background == (UIClickButton *)0x0) goto LAB_001f9dcc;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)unaff_r11->m_background,1,(UnitUI *)pUVar26,8,(int)pUVar27,
+                       (void *)0x0);
           }
           else {
-            if (puVar23 == (undefined4 *)0x2) {
-              puStack_12c = puVar19;
-              if (puVar17 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar23 = (undefined4 *)0x0;
-              puStack_168 = (undefined4 *)0x0;
-              puStack_16c = puVar12;
-              UIButtonBase::AddObject(puVar17,0,puStack_120,9);
-              iVar7 = *(int *)(unaff_r11 + 0x44);
-              puVar19 = puVar12;
-              puVar22 = puVar5;
-              if (iVar7 == 0) goto LAB_001f9dcc;
-              uVar6 = 9;
+            if (__this_03 == (UISliderStage *)0x2) {
+              unaff_r6 = pUVar25;
+              if (pUVar24 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              __this_03 = (UISliderStage *)0x0;
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)pUVar24,0,(UnitUI *)pUVar26,9,(int)pUVar27,(void *)0x0);
+              pUVar38 = unaff_r11->m_background;
+              __this_02 = pUVar27;
+              pUVar40 = pUVar26;
+              if (pUVar38 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+              iVar28 = 9;
             }
             else {
-              puStack_12c = puVar19;
-              if (puVar17 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar23 = (undefined4 *)0x0;
-              puStack_168 = (undefined4 *)0x0;
-              puStack_16c = puVar12;
-              UIButtonBase::AddObject(puVar17,0,puStack_120,10);
-              iVar7 = *(int *)(unaff_r11 + 0x44);
-              puVar19 = puVar12;
-              puVar22 = puVar5;
-              if (iVar7 == 0) goto LAB_001f9dcc;
-              uVar6 = 10;
+              unaff_r6 = pUVar25;
+              if (pUVar24 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              __this_03 = (UISliderStage *)0x0;
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)pUVar24,0,(UnitUI *)pUVar26,10,(int)pUVar27,(void *)0x0);
+              pUVar38 = unaff_r11->m_background;
+              __this_02 = pUVar27;
+              pUVar40 = pUVar26;
+              if (pUVar38 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+              iVar28 = 10;
             }
-            puStack_168 = (undefined4 *)0x0;
-            puStack_16c = puVar12;
-            puStack_124 = puVar12;
-            UIButtonBase::AddObject(iVar7,1,puVar5,uVar6);
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)pUVar38,1,(UnitUI *)pUVar26,iVar28,(int)pUVar27,(void *)0x0);
+            __this_02 = pUVar27;
           }
-          iVar7 = *(int *)(unaff_r11 + 0x44);
-          puVar17 = (undefined4 *)0x0;
-          puVar19 = puVar12;
-          puVar22 = puVar5;
-          puVar23 = (undefined4 *)0x0;
-          if (iVar7 == 0) goto LAB_001f9dcc;
-          UIButtonBase::GetObjectRect(&uStack_dc,iVar7,0,0);
-          puStack_16c = puStack_d0;
-          puStack_168 = (undefined4 *)0x0;
-          UIClickButton::set_Rect(iVar7,uStack_dc,uStack_d8,uStack_d4);
-          puVar17 = (undefined4 *)func_0x00e919f4(*puStack_128);
-          UIImage::_ctor(puVar17,0);
-          *(undefined4 **)(unaff_r11 + 0x3c) = puVar17;
-          if (puVar11[0x17] == 1) {
-            iVar7 = *piStack_13c;
-            if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+          pUVar38 = unaff_r11->m_background;
+          pUVar24 = (UISliderStage *)0x0;
+          unaff_r6 = pUVar25;
+          pUVar40 = pUVar26;
+          __this_03 = (UISliderStage *)0x0;
+          if (pUVar38 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+          UVar43 = UIButtonBase::GetObjectRect(&UStack_dc,(int)pUVar38,(void *)0x0);
+          UIClickButton::set_Rect(pUVar38,UVar43,UStack_dc.klass);
+          pUVar24 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar8);
+          UIImage::_ctor((UIImage *)pUVar24,(void *)0x0);
+          unaff_r11->m_Lock = (UIImage *)pUVar24;
+          if (pUVar25->m_IconHeight == 1) {
+            iVar28 = *(int *)puVar6;
+            if (((*(byte *)(iVar28 + 0xad) & 1) != 0) && (*(int *)(iVar28 + 0x60) == 0)) {
               func_0x00e97f1c();
-              iVar7 = *piStack_13c;
+              iVar28 = *(int *)puVar6;
             }
-            if ((int)puStack_124 < *(int *)(*(int *)(iVar7 + 0x50) + 0x50)) {
-              if (((*(byte *)(*piStack_154 + 0xad) & 1) != 0) &&
-                 (*(int *)(*piStack_154 + 0x60) == 0)) {
+            if ((int)pUVar27 < *(int *)(*(int *)(iVar28 + 0x50) + 0x50)) {
+              if (((*(byte *)(*(int *)puVar31 + 0xad) & 1) != 0) &&
+                 (*(int *)(*(int *)puVar31 + 0x60) == 0)) {
                 func_0x00e97f1c();
               }
-              iVar7 = GameApp::GetInstance(0,0);
-              puVar23 = puVar11;
-              if (((iVar7 == 0) || (iVar7 = GameApp::GetUserState(iVar7,0), iVar7 == 0)) ||
-                 (piVar10 = (int *)UserState::GetStageState(iVar7,0), piVar10 == (int *)0x0))
-              goto LAB_001f9dcc;
-              if (*(char *)((int)piVar10 +
-                           (int)puStack_124 * *(int *)(*piVar10 + 0x80) * *(int *)(piVar10[2] + 8) +
+              pGVar18 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+              __this_03 = pUVar25;
+              if (((pGVar18 == (GameApp *)0x0) ||
+                  (pUVar19 = GameApp::GetUserState(pGVar18,(void *)0x0), pUVar19 == (UserState *)0x0
+                  )) || (piVar20 = UserState::GetStageState(pUVar19,(void *)0x0),
+                        piVar20 == (int *)0x0)) goto LAB_001f9dcc;
+              if (*(char *)((int)piVar20 +
+                           (int)pUVar27 * *(int *)(*piVar20 + 0x80) * *(int *)(piVar20[2] + 8) +
                            0x10) == '\0') {
-                if (*(int *)(unaff_r11 + 0x3c) == 0) goto LAB_001f9dcc;
-                puStack_16c = (undefined4 *)0x0;
-                UIImage::AddObject(*(int *)(unaff_r11 + 0x3c),puVar5,0,0x1c);
-                puVar17 = *(undefined4 **)(unaff_r11 + 0x3c);
-                puVar23 = (undefined4 *)0x0;
-                if (puVar17 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                UIImage::GetObjectRect(&uStack_ec,puVar17,0);
-                puStack_16c = puStack_e0;
-                puStack_168 = (undefined4 *)0x0;
-                UIImage::set_Rect(puVar17,uStack_ec,uStack_e8,uStack_e4);
-                *(undefined1 *)(unaff_r11 + 0x40) = 1;
+                if (unaff_r11->m_Lock == (UIImage *)0x0) goto LAB_001f9dcc;
+                UIImage::AddObject(unaff_r11->m_Lock,(UnitUI *)pUVar26,0,0x1c,(void *)0x0);
+                pUVar24 = (UISliderStage *)unaff_r11->m_Lock;
+                __this_03 = (UISliderStage *)0x0;
+                if (pUVar24 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                UVar43 = UIImage::GetObjectRect((UIImage *)(auStack_fc + 0x10),pUVar24);
+                UIImage::set_Rect((UIImage *)pUVar24,UVar43,(void *)auStack_fc._16_4_);
+                unaff_r11->m_bLock = true;
               }
             }
           }
-          puVar23 = puVar11;
-          if (puVar5 == (undefined4 *)0x0) goto LAB_001f9dcc;
-          puStack_16c = (undefined4 *)0x1f;
-          puStack_168 = (undefined4 *)0x0;
-          puStack_120 = puVar5;
-          UnitUI::GetModulePositionRect(&puStack_fc,puVar5,0,0);
-          uVar6 = uStack_f8;
-          puVar19 = puStack_fc;
-          uStack_134 = uStack_f4;
-          puStack_138 = puStack_f0;
-          unaff_r6 = (undefined4 *)func_0x00e919f4(*puStack_128);
-          UIImage::_ctor(unaff_r6,0);
-          puVar22 = puStack_124;
-          *(undefined4 **)(unaff_r11 + 0x48) = unaff_r6;
-          if (puVar11[0x17] == 2) {
-            iVar7 = *piStack_14c;
-            if ((*(byte *)(iVar7 + 0xad) & 1) == 0) {
-              uStack_130 = uVar6;
+          __this_03 = pUVar25;
+          if (pUVar26 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+          UnitUI::GetModulePositionRect((UnitUI *)auStack_fc,(int)pUVar26,0,0,(void *)0x1f);
+          __this_02 = (UISliderStage *)auStack_fc._0_4_;
+          unaff_r6 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar8);
+          value_00.m_YMin = (float)extraout_var_01._0_4_;
+          value_00.m_Width = (float)extraout_var_01._4_4_;
+          value_00.m_Height = (float)extraout_var_01._8_4_;
+          value_00.m_XMin = extraout_s0;
+          UIImage::_ctor((UIImage *)unaff_r6,(void *)0x0);
+          unaff_r11->m_level = (UIImage *)unaff_r6;
+          if (pUVar25->m_IconHeight == 2) {
+            iVar28 = *(int *)puVar7;
+            if (((*(byte *)(iVar28 + 0xad) & 1) != 0) && (*(int *)(iVar28 + 0x60) == 0)) {
+              value_00.m_XMin = (float)func_0x00e97f1c();
+              value_00.m_YMin = (float)extraout_var_02._0_4_;
+              value_00.m_Width = (float)extraout_var_02._4_4_;
+              value_00.m_Height = (float)extraout_var_02._8_4_;
+              iVar28 = *(int *)puVar7;
             }
-            else {
-              uStack_130 = uVar6;
-              if (*(int *)(iVar7 + 0x60) == 0) {
-                func_0x00e97f1c();
-                iVar7 = *piStack_14c;
-              }
+            __this_03 = *(UISliderStage **)(*(int *)(iVar28 + 0x50) + 0x3c);
+            if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) &&
+               (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+              value_00.m_XMin = (float)func_0x00e97f1c();
+              value_00.m_YMin = (float)extraout_var_05._0_4_;
+              value_00.m_Width = (float)extraout_var_05._4_4_;
+              value_00.m_Height = (float)extraout_var_05._8_4_;
             }
-            puVar22 = puStack_124;
-            puVar23 = *(undefined4 **)(*(int *)(iVar7 + 0x50) + 0x3c);
-            if (((*(byte *)(*piStack_13c + 0xad) & 1) != 0) && (*(int *)(*piStack_13c + 0x60) == 0))
-            {
-              func_0x00e97f1c();
-            }
-            puVar17 = (undefined4 *)0x0;
-            if (puVar23 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puVar17 = (undefined4 *)(*(int *)(*(int *)(*piStack_13c + 0x50) + 100) + (int)puVar22);
-            if ((undefined4 *)puVar23[3] <= puVar17) {
+            pUVar24 = (UISliderStage *)0x0;
+            pUVar40 = pUVar27;
+            if (__this_03 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            pUVar24 = (UISliderStage *)
+                      ((int)&pUVar27->klass + *(int *)(*(int *)(*(int *)puVar6 + 0x50) + 100));
+            if ((UISliderStage *)__this_03->m_Id <= pUVar24) {
               func_0x00e89b48();
-              func_0x00e89944();
+              value_00.m_XMin = (float)func_0x00e89944();
+              value_00.m_YMin = (float)extraout_var_06._0_4_;
+              value_00.m_Width = (float)extraout_var_06._4_4_;
+              value_00.m_Height = (float)extraout_var_06._8_4_;
             }
-            if (unaff_r6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puStack_16c = (undefined4 *)0x0;
-            UIImage::AddObject(unaff_r6,puStack_120,7,
-                               ((undefined *)((int)puVar23 + (int)puVar17))[0x10]);
-            puVar11 = puStack_150;
+            if (unaff_r6 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pUVar26,7,
+                               (uint)*(byte *)((int)&(pUVar24->m_Rect).m_XMin +
+                                              (int)&__this_03->klass),(void *)0x0);
 LAB_001f9b9c:
-            unaff_r6 = *(undefined4 **)(unaff_r11 + 0x48);
+            unaff_r6 = (UISliderStage *)unaff_r11->m_level;
           }
-          else {
-            uStack_130 = uVar6;
-            if (puVar11[0x17] == 1) {
-              iVar7 = *piStack_14c;
-              if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-                func_0x00e97f1c();
-                iVar7 = *piStack_14c;
-              }
-              puVar17 = *(undefined4 **)(*(int *)(iVar7 + 0x50) + 0x3c);
-              if (puVar17 != (undefined4 *)0x0) {
-                if ((undefined4 *)puVar17[3] <= puVar22) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                if (unaff_r6 != (undefined4 *)0x0) {
-                  puStack_16c = (undefined4 *)0x0;
-                  UIImage::AddObject(unaff_r6,puStack_120,7,
-                                     ((undefined *)((int)puVar17 + (int)puVar22))[0x10]);
-                  goto LAB_001f9b9c;
-                }
-              }
-              goto LAB_001f9dcc;
+          else if (pUVar25->m_IconHeight == 1) {
+            iVar28 = *(int *)puVar7;
+            if (((*(byte *)(iVar28 + 0xad) & 1) != 0) && (*(int *)(iVar28 + 0x60) == 0)) {
+              value_00.m_XMin = (float)func_0x00e97f1c();
+              value_00.m_YMin = (float)extraout_var_03._0_4_;
+              value_00.m_Width = (float)extraout_var_03._4_4_;
+              value_00.m_Height = (float)extraout_var_03._8_4_;
+              iVar28 = *(int *)puVar7;
             }
+            pUVar24 = *(UISliderStage **)(*(int *)(iVar28 + 0x50) + 0x3c);
+            pUVar40 = pUVar27;
+            if (pUVar24 != (UISliderStage *)0x0) {
+              if ((UISliderStage *)pUVar24->m_Id <= pUVar27) {
+                func_0x00e89b48();
+                value_00.m_XMin = (float)func_0x00e89944();
+                value_00.m_YMin = (float)extraout_var_04._0_4_;
+                value_00.m_Width = (float)extraout_var_04._4_4_;
+                value_00.m_Height = (float)extraout_var_04._8_4_;
+              }
+              if (unaff_r6 != (UISliderStage *)0x0) {
+                UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pUVar26,7,
+                                   (uint)*(byte *)((int)&(pUVar27->m_Rect).m_XMin +
+                                                  (int)&pUVar24->klass),(void *)0x0);
+                goto LAB_001f9b9c;
+              }
+            }
+            goto LAB_001f9dcc;
           }
-          puVar17 = (undefined4 *)0x0;
-          puVar23 = puVar11;
-          if (unaff_r6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-          puStack_16c = puStack_138;
-          puStack_168 = (undefined4 *)0x0;
-          UIImage::set_Rect(unaff_r6,puVar19,uStack_130,uStack_134);
-          *(undefined1 *)(unaff_r11 + 0x4c) = 1;
-          UIControl::set_Id(unaff_r11,puVar22,0);
-          if (*(int *)(unaff_r11 + 0x44) == 0) goto LAB_001f9dcc;
-          UIClickButton::get_Rect(&uStack_10c,*(int *)(unaff_r11 + 0x44),0);
-          puStack_16c = puStack_100;
-          puStack_168 = (undefined4 *)0x0;
-          UIControl::set_Rect(unaff_r11,uStack_10c,uStack_108,uStack_104);
-          unaff_r6 = &uStack_ac;
-          uVar6 = *(undefined4 *)(unaff_r11 + 0x44);
+          pUVar24 = (UISliderStage *)0x0;
+          pUVar40 = pUVar27;
+          __this_03 = pUVar25;
+          if (unaff_r6 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+          UIImage::set_Rect((UIImage *)unaff_r6,value_00,__this_02);
+          unaff_r11->m_bLevel = true;
+          UIControl::set_Id((UIControl *)unaff_r11,(int)pUVar27,(void *)0x0);
+          if (unaff_r11->m_background == (UIClickButton *)0x0) goto LAB_001f9dcc;
+          UVar43 = UIClickButton::get_Rect
+                             ((UIClickButton *)(auStack_11c + 0x10),unaff_r11->m_background);
+          UIControl::set_Rect((UIControl *)unaff_r11,UVar43,(void *)auStack_11c._16_4_);
+          unaff_r6 = (UISliderStage *)&UStack_dc.m_ClipRect.m_Height;
+          pUVar38 = unaff_r11->m_background;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*puStack_a8)(uStack_ac,uVar6);
-          uVar6 = *(undefined4 *)(unaff_r11 + 0x3c);
+          (**(code **)UStack_dc.m_SpriteSet)(UStack_dc.m_ClipRect.m_Height,pUVar38);
+          pUVar23 = unaff_r11->m_Lock;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*puStack_a8)(uStack_ac,uVar6);
-          puVar17 = *(undefined4 **)(unaff_r11 + 0x48);
+          (**(code **)UStack_dc.m_SpriteSet)(UStack_dc.m_ClipRect.m_Height,pUVar23);
+          pUVar24 = (UISliderStage *)unaff_r11->m_level;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*puStack_a8)(uStack_ac,puVar17);
+          (**(code **)UStack_dc.m_SpriteSet)(UStack_dc.m_ClipRect.m_Height,pUVar24);
           func_0x00e97d5c(unaff_r6,0xe,unaff_r11);
-          (*(code *)*puStack_a8)(uStack_ac);
-          puVar19 = puStack_12c;
-          if (puVar11[0x12] == 0) goto LAB_001f9dcc;
+          (**(code **)UStack_dc.m_SpriteSet)(UStack_dc.m_ClipRect.m_Height);
+          __this_02 = pUVar36;
+          if ((pUVar25->m_showRect).m_XMin == 0.0) goto LAB_001f9dcc;
           func_0x00e97d5c(unaff_r6,0x11);
-          (*(code *)*puStack_a8)(uStack_ac,unaff_r11);
-          puVar19 = (undefined4 *)((int)puVar19 + 1);
-        } while ((int)puVar19 < iStack_140);
+          (**(code **)UStack_dc.m_SpriteSet)(UStack_dc.m_ClipRect.m_Height,unaff_r11);
+          pUVar36 = (UISliderStage *)((int)&pUVar36->klass + 1);
+        } while ((int)pUVar36 < iVar15);
       }
-      unaff_r6 = puVar11;
-      puVar23 = puVar11;
-      if (puStack_120 != (undefined4 *)0x0) {
-        unaff_r11 = 0;
-        puStack_16c = (undefined4 *)0x2;
-        puStack_168 = (undefined4 *)0x0;
-        UnitUI::GetModulePositionRect(auStack_11c,puStack_120,0,0);
-        uStack_bc = auStack_11c._0_8_;
-        uStack_b4 = auStack_11c._8_8_;
-        puVar17 = (undefined4 *)UnityEngine.Rect::get_y(&uStack_bc,0);
-        puVar14 = PTR_DAT_0127ccd8;
-        iVar7 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar7 = *(int *)puVar14;
+      __this_02 = pUVar36;
+      unaff_r6 = pUVar25;
+      pUVar40 = pUVar27;
+      __this_03 = pUVar25;
+      if (pUVar26 != (UISliderStage *)0x0) {
+        unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+        UVar43 = UnitUI::GetModulePositionRect((UnitUI *)auStack_11c,(int)pUVar26,0,0,(void *)0x2);
+        UStack_dc._32_8_ = auStack_11c._0_8_;
+        UStack_dc.m_ClipRect._4_8_ = auStack_11c._8_8_;
+        __this_04.m_XMin = UnityEngine.Rect::get_y(UVar43,&UStack_dc.m_Visible);
+        puVar31 = PTR_DAT_0127ccd8;
+        __this_04.m_YMin = (float)extraout_var_07._0_4_;
+        __this_04.m_Width = (float)extraout_var_07._4_4_;
+        __this_04.m_Height = (float)extraout_var_07._8_4_;
+        iVar28 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar28 + 0xad) & 1) != 0) && (*(int *)(iVar28 + 0x60) == 0)) {
+          __this_04.m_XMin = (float)func_0x00e97f1c();
+          __this_04.m_YMin = (float)extraout_var_08._0_4_;
+          __this_04.m_Width = (float)extraout_var_08._4_4_;
+          __this_04.m_Height = (float)extraout_var_08._8_4_;
+          iVar28 = *(int *)puVar31;
         }
-        puVar19 = *(undefined4 **)(*(int *)(iVar7 + 0x50) + 8);
-        puVar23 = (undefined4 *)UnityEngine.Rect::get_height(&uStack_bc,0);
-        puStack_168 = (undefined4 *)0x0;
-        puStack_16c = puVar23;
-        UnityEngine.Rect::_ctor(&uStack_cc,0,puVar17,puVar19);
-        puVar22 = puVar11;
-        if (puVar11[0x12] != 0) {
-          unaff_r11 = 0;
-          puVar17 = uStack_c4._4_4_;
-          puStack_16c = uStack_c4._4_4_;
-          puStack_168 = (undefined4 *)0x0;
-          UISliderStage::SetClipRect
-                    (puVar11[0x12],(undefined4 *)uStack_cc,uStack_cc._4_4_,(undefined4 *)uStack_c4);
-          uVar6 = UnityEngine.Rect::get_width(&uStack_bc,0);
-          if (puVar11[0x12] != 0) {
-            uVar25 = FloatVectorAdd(CONCAT44(uVar6,uVar6),CONCAT44(extraout_s1,uRam001f9dd0),2);
-            puVar17 = (undefined4 *)uStack_c4;
-            puVar5 = uStack_cc._4_4_;
-            uVar26 = FixedToFP(CONCAT44(iStack_140,iStack_140),0,0,0,0x20);
-            puVar19 = uStack_c4._4_4_;
-            puStack_16c = (undefined4 *)uStack_cc;
-            puStack_168 = uStack_cc._4_4_;
-            puStack_164 = (undefined4 *)uStack_c4;
-            puStack_160 = uStack_c4._4_4_;
-            uStack_15c = 0;
-            uVar26 = FloatVectorMult(uVar26,uVar25,2,0x20);
-            UISliderStage::SetScroller(puVar11[0x12],0,(int)uVar26,(int)uVar25);
-            unaff_r6 = (undefined4 *)PTR_DAT_0127cb44;
-            if (puVar11[0x17] == 1) {
-              puVar12 = (undefined4 *)puVar11[0x12];
-              unaff_r6 = puVar5;
-              if (puVar12 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar14 = (undefined *)(uint)*(byte *)(puVar11 + 0x16);
+        __this_02 = *(UISliderStage **)(*(int *)(iVar28 + 0x50) + 8);
+        __this_05.m_XMin = UnityEngine.Rect::get_height(__this_04,&UStack_dc.m_Visible);
+        __this_05.m_YMin = (float)extraout_var_09._0_4_;
+        __this_05.m_Width = (float)extraout_var_09._4_4_;
+        __this_05.m_Height = (float)extraout_var_09._8_4_;
+        UnityEngine.Rect::_ctor(__this_05,left_00,top_00,width_00,height_00,&UStack_dc.m_Rect);
+        pUVar27 = (UISliderStage *)(pUVar25->m_showRect).m_XMin;
+        pUVar24 = extraout_r0;
+        pUVar40 = pUVar25;
+        __this_03 = extraout_r0_00;
+        if (pUVar27 != (UISliderStage *)0x0) {
+          unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+          pUVar24 = (UISliderStage *)UStack_dc.m_Rect.m_Height;
+          UISliderStage::SetClipRect(pUVar27,__this_05,(void *)UStack_dc.m_Rect.m_XMin);
+          UnityEngine.Rect::get_width(__this_05,&UStack_dc.m_Visible);
+          pUVar27 = (UISliderStage *)(pUVar25->m_showRect).m_XMin;
+          auVar44._4_12_ = extraout_var_10;
+          auVar44._0_4_ = 0xc37a0000;
+          __this_03 = extraout_r0_00;
+          if (pUVar27 != (UISliderStage *)0x0) {
+            uVar41 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),auVar44._0_8_,2);
+            pUVar24 = (UISliderStage *)UStack_dc.m_Rect.m_Width;
+            fVar11 = UStack_dc.m_Rect.m_YMin;
+            uVar45 = FixedToFP(CONCAT44(iVar15,iVar15),0,0,0,0x20);
+            __this_02 = (UISliderStage *)UStack_dc.m_Rect.m_Height;
+            uVar45 = FloatVectorMult(uVar45,uVar41,2,0x20);
+            rct.m_XMin = (undefined4)((ulonglong)uVar45 >> 0x20);
+            rct.m_YMin = (float)extraout_s4;
+            rct.m_Height = (float)extraout_s6;
+            rct.m_Width = (float)extraout_s5;
+            UISliderStage::SetScroller
+                      (pUVar27,(float)uVar41,(float)((ulonglong)uVar41 >> 0x20),(float)uVar45,rct,
+                       (void *)0x0);
+            unaff_r6 = (UISliderStage *)PTR_DAT_0127cb44;
+            if (pUVar25->m_IconHeight == 1) {
+              pUVar27 = (UISliderStage *)(pUVar25->m_showRect).m_XMin;
+              unaff_r6 = (UISliderStage *)fVar11;
+              __this_03 = extraout_r0_00;
+              if (pUVar27 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              puVar31 = (undefined *)(uint)(byte)pUVar25->m_IconWidth;
             }
             else {
-              puVar19 = (undefined4 *)(uint)*(byte *)(puVar11 + 0x16);
-              puVar12 = (undefined4 *)puVar11[0x12];
-              iVar7 = *(int *)PTR_DAT_0127cb44;
-              puVar17 = puVar12;
-              if (puVar11[0x17] == 2) {
-                if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+              __this_02 = (UISliderStage *)(uint)(byte)pUVar25->m_IconWidth;
+              pUVar27 = (UISliderStage *)(pUVar25->m_showRect).m_XMin;
+              iVar15 = *(int *)PTR_DAT_0127cb44;
+              pUVar24 = pUVar27;
+              if (pUVar25->m_IconHeight == 2) {
+                if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
                   func_0x00e97f1c();
                 }
-                if (puVar12 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                iVar7 = -*(int *)(*(int *)(*unaff_r6 + 0x50) + 100);
+                __this_03 = extraout_r0_00;
+                if (pUVar27 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                iVar15 = -*(int *)(*(int *)(*(int *)unaff_r6 + 0x50) + 100);
               }
               else {
-                if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+                if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
                   func_0x00e97f1c();
-                  iVar7 = *unaff_r6;
+                  iVar15 = *(int *)unaff_r6;
                 }
-                if (puVar12 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                iVar7 = -*(int *)(*(int *)(iVar7 + 0x50) + 100) -
-                        *(int *)(*(int *)(iVar7 + 0x50) + 0x60);
+                __this_03 = extraout_r0_00;
+                if (pUVar27 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                iVar15 = -*(int *)(*(int *)(iVar15 + 0x50) + 100) -
+                         *(int *)(*(int *)(iVar15 + 0x50) + 0x60);
               }
-              puVar14 = (undefined *)((int)puVar19 + iVar7);
+              puVar31 = (undefined *)((int)&__this_02->klass + iVar15);
             }
-            UISliderStage::SetSelection(puVar12,puVar14,0);
+            UISliderStage::SetSelection(pUVar27,(int)puVar31,(void *)0x0);
             return;
           }
         }
@@ -776,317 +829,344 @@ LAB_001f9b9c:
     }
   }
 LAB_001f9dcc:
-  uVar6 = 0x1f9dd1;
-  uVar25 = func_0x00e899f0();
-  iVar7 = (int)uVar25;
-  *extraout_r3 = (int)((ulonglong)uVar25 >> 0x20);
+  uVar14 = 0x1f9dd1;
+  uVar41 = func_0x00e899f0();
+  pNVar17 = (NetStageChoiseUI *)uVar41;
+  *extraout_r3 = (int)((ulonglong)uVar41 >> 0x20);
   extraout_r3[1] = extraout_r3;
-  extraout_r3[2] = puVar17;
-  extraout_r3[3] = puVar19;
+  extraout_r3[2] = pUVar24;
+  extraout_r3[3] = __this_02;
   extraout_r3[4] = unaff_r6;
   do {
-    *(undefined4 *)((int)ppuVar24 + -4) = uVar6;
-    *(int ****)((int)ppuVar24 + -8) = pppiVar21;
-    *(undefined4 **)((int)ppuVar24 + -0xc) = unaff_r6;
-    *(undefined4 **)((int)ppuVar24 + -0x10) = puVar19;
-    *(undefined4 **)((int)ppuVar24 + -0x14) = puVar17;
-    puVar1 = (undefined8 *)((int)ppuVar24 + -8);
-    *(int *)((int)ppuVar24 + -0x18) = unaff_r11;
-    *(undefined4 **)((int)ppuVar24 + -0x1c) = puVar23;
-    *(undefined4 **)((int)ppuVar24 + -0x20) = puVar22;
-    puVar18 = (undefined8 *)((uint)((int)ppuVar24 + -0x60) & 0xfffffff0);
-    *puVar18 = unaff_d8;
-    puVar18[1] = unaff_d9;
-    puVar18[2] = unaff_d10;
-    puVar18[3] = unaff_d11;
-    puVar18[4] = unaff_d12;
-    puVar18[5] = unaff_d13;
-    *(undefined4 *)(puVar18 + 6) = unaff_s28;
-    *(undefined4 *)((int)puVar18 + 0x34) = unaff_s29;
-    *(undefined4 *)(puVar18 + 7) = unaff_s30;
-    *(undefined4 *)((int)puVar18 + 0x3c) = unaff_s31;
-    iVar9 = iRam001fa344;
-    *(int *)((int)puVar18 - 0x3c) = iVar7;
-    uVar8 = uRam001fa348;
-    puVar19 = (undefined4 *)(uint)bRam0141e4c4;
-    *(undefined **)((int)puVar18 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
-    *(int *)(puVar18 + -3) = iVar9 + 0x1f9e10;
-    *(undefined8 **)((int)puVar18 - 0x14) = puVar1;
-    *(undefined8 **)((int)puVar18 - 0xc) = puVar18 + -0x1a;
-    *(uint *)(puVar18 + -2) = (uVar8 | 1) + 0x1f9e24;
-    __Unwind_SjLj_Register((int)puVar18 - 0x34);
-    if (puVar19 == (undefined4 *)0x0) {
-      puVar19 = (undefined4 *)0xffffffff;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(0x3b4);
-      *(undefined4 *)PTR_DAT_0127d1d0 = uVar6;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(7);
-      *(undefined4 *)PTR_DAT_0127c314 = uVar6;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(0xd6);
-      *(undefined4 *)PTR_DAT_0127cb44 = uVar6;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(0x147);
-      *(undefined4 *)PTR_DAT_0127d3a0 = uVar6;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e864(0x800001e1);
-      *(undefined4 *)PTR_DAT_0127d2a4 = uVar6;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e864(0x800001e2);
-      *(undefined4 *)PTR_DAT_0127d184 = uVar6;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e864(0x800001e3);
-      *(undefined4 *)PTR_DAT_0127d138 = uVar6;
+    *(undefined4 *)((int)puVar34 + -4) = uVar14;
+    *(void *****)(puVar34 + -1) = ppppvVar39;
+    *(UISliderStage **)((int)puVar34 + -0xc) = unaff_r6;
+    *(UISliderStage **)(puVar34 + -2) = __this_02;
+    *(UISliderStage **)((int)puVar34 + -0x14) = pUVar24;
+    puVar1 = puVar34 + -1;
+    *(UISliderStage_UIStageIcon **)(puVar34 + -3) = unaff_r11;
+    *(UISliderStage **)((int)puVar34 + -0x1c) = __this_03;
+    *(UISliderStage **)(puVar34 + -4) = pUVar40;
+    puVar34 = (undefined8 *)((uint)(puVar34 + -0xc) & 0xfffffff0);
+    *puVar34 = unaff_d8;
+    puVar34[1] = unaff_d9;
+    puVar34[2] = unaff_d10;
+    puVar34[3] = unaff_d11;
+    puVar34[4] = unaff_d12;
+    puVar34[5] = unaff_d13;
+    *(undefined4 *)(puVar34 + 6) = unaff_s28;
+    *(undefined4 *)((int)puVar34 + 0x34) = unaff_s29;
+    *(undefined4 *)(puVar34 + 7) = unaff_s30;
+    *(undefined4 *)((int)puVar34 + 0x3c) = unaff_s31;
+    *(NetStageChoiseUI **)((int)puVar34 - 0x3c) = pNVar17;
+    __this_02 = (UISliderStage *)(uint)bRam0141e4c4;
+    *(undefined **)((int)puVar34 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
+    *(undefined **)(puVar34 + -3) = &UNK_0125b18c;
+    *(undefined8 **)((int)puVar34 - 0x14) = puVar1;
+    *(undefined8 **)((int)puVar34 - 0xc) = puVar34 + -0x1a;
+    *(undefined **)(puVar34 + -2) = &UNK_001f9fad;
+    __Unwind_SjLj_Register((int)puVar34 - 0x34);
+    if (__this_02 == (UISliderStage *)0x0) {
+      __this_02 = (UISliderStage *)0xffffffff;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(0x3b4);
+      *(undefined4 *)PTR_DAT_0127d1d0 = uVar14;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(7);
+      *(undefined4 *)PTR_DAT_0127c314 = uVar14;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(0xd6);
+      *(undefined4 *)PTR_DAT_0127cb44 = uVar14;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(0x147);
+      *(undefined4 *)PTR_DAT_0127d3a0 = uVar14;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e864(0x800001e1);
+      *(undefined4 *)PTR_DAT_0127d2a4 = uVar14;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e864(0x800001e2);
+      *(undefined4 *)PTR_DAT_0127d184 = uVar14;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e864(0x800001e3);
+      *(undefined4 *)PTR_DAT_0127d138 = uVar14;
       bRam0141e4c4 = 1;
     }
     unaff_s28 = 0;
     unaff_s29 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     unaff_s30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     unaff_s31 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    puVar14 = (undefined *)0xffffffff;
-    *(undefined4 *)((int)puVar18 - 0x54) = 0;
-    *(undefined4 *)(puVar18 + -10) = unaff_s29;
-    *(undefined4 *)((int)puVar18 - 0x4c) = unaff_s30;
-    *(undefined4 *)(puVar18 + -9) = unaff_s31;
-    *(undefined4 *)((int)puVar18 - 100) = 0;
-    *(undefined4 *)(puVar18 + -0xc) = unaff_s29;
-    *(undefined4 *)((int)puVar18 - 0x5c) = unaff_s30;
-    *(undefined4 *)(puVar18 + -0xb) = unaff_s31;
-    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-    iVar7 = Res2DManager::GetInstance(0,0);
-    if (iVar7 == 0) {
+    puVar31 = (undefined *)0xffffffff;
+    *(undefined4 *)((int)puVar34 - 0x54) = 0;
+    *(undefined4 *)(puVar34 + -10) = unaff_s29;
+    *(undefined4 *)((int)puVar34 - 0x4c) = unaff_s30;
+    *(undefined4 *)(puVar34 + -9) = unaff_s31;
+    *(undefined4 *)((int)puVar34 - 100) = 0;
+    *(undefined4 *)(puVar34 + -0xc) = unaff_s29;
+    *(undefined4 *)((int)puVar34 - 0x5c) = unaff_s30;
+    *(undefined4 *)(puVar34 + -0xb) = unaff_s31;
+    *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+    pRVar21 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar21 == (Res2DManager *)0x0) {
 LAB_001fa320:
-      *(undefined **)(puVar18 + -6) = puVar14;
+      *(undefined **)(puVar34 + -6) = puVar31;
       func_0x00e899f0();
     }
     else {
-      puVar14 = *(undefined **)(iVar7 + 0x1c);
-      if (puVar14 == (undefined *)0x0) {
+      puVar31 = pRVar21->vUI;
+      if (puVar31 == (undefined *)0x0) {
 LAB_001fa316:
-        *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+        *(undefined4 *)(puVar34 + -6) = 0xffffffff;
         func_0x00e899f0();
         goto LAB_001fa320;
       }
-      if (*(uint *)(puVar14 + 0xc) < 4) {
-        puVar19 = (undefined4 *)0xffffffff;
-        *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+      if (*(uint *)(puVar31 + 0xc) < 4) {
+        __this_02 = (UISliderStage *)0xffffffff;
+        *(undefined4 *)(puVar34 + -6) = 0xffffffff;
         func_0x00e89b48();
-        *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+        *(undefined4 *)(puVar34 + -6) = 0xffffffff;
         func_0x00e89944();
       }
-      *(undefined4 *)(puVar18 + -7) = *(undefined4 *)(puVar14 + 0x1c);
-      iVar7 = *(int *)(*(int *)((int)puVar18 - 0x3c) + 0x50);
-      if (iVar7 == 0) goto LAB_001fa316;
-      uVar6 = *(undefined4 *)PTR_DAT_0127d2a4;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+      *(undefined4 *)(puVar34 + -7) = *(undefined4 *)(puVar31 + 0x1c);
+      pvVar32 = *(void **)(*(int *)((int)puVar34 - 0x3c) + 0x50);
+      if (pvVar32 == (void *)0x0) goto LAB_001fa316;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
       System.Collections.Generic.List<Cookie>::GetEnumerator
-                ((undefined4 *)((int)puVar18 - 0x74U),iVar7,uVar6);
-      uVar6 = *(undefined4 *)(puVar18 + -0xe);
-      uVar13 = *(undefined4 *)((int)puVar18 - 0x6c);
-      uVar16 = *(undefined4 *)(puVar18 + -0xd);
-      *(undefined4 *)((int)puVar18 - 0x54) = *(undefined4 *)((int)puVar18 - 0x74U);
-      *(undefined4 *)(puVar18 + -10) = uVar6;
-      *(undefined4 *)((int)puVar18 - 0x4c) = uVar13;
-      *(undefined4 *)(puVar18 + -9) = uVar16;
-      *(undefined **)(puVar18 + -0x17) = PTR_DAT_0127d138;
-      *(undefined **)((int)puVar18 - 0xbc) = PTR_DAT_0127d184;
+                ((undefined4 *)((int)puVar34 - 0x74U),pvVar32);
+      uVar14 = *(undefined4 *)(puVar34 + -0xe);
+      uVar35 = *(undefined4 *)((int)puVar34 - 0x6c);
+      uVar5 = *(undefined4 *)(puVar34 + -0xd);
+      *(undefined4 *)((int)puVar34 - 0x54) = *(undefined4 *)((int)puVar34 - 0x74U);
+      *(undefined4 *)(puVar34 + -10) = uVar14;
+      *(undefined4 *)((int)puVar34 - 0x4c) = uVar35;
+      *(undefined4 *)(puVar34 + -9) = uVar5;
+      *(undefined **)(puVar34 + -0x17) = PTR_DAT_0127d138;
+      *(undefined **)((int)puVar34 - 0xbc) = PTR_DAT_0127d184;
       while( true ) {
-        uVar6 = **(undefined4 **)(puVar18 + -0x17);
-        *(undefined4 *)(puVar18 + -6) = 2;
-        iVar7 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          ((int)puVar18 - 0x54,uVar6);
-        puVar14 = PTR_DAT_0127d1d0;
-        if (iVar7 != 1) break;
-        uVar6 = **(undefined4 **)((int)puVar18 - 0xbc);
-        *(undefined4 *)(puVar18 + -6) = 3;
-        uVar6 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          ((int)puVar18 - 0x54,uVar6);
-        uVar13 = *(undefined4 *)((int)puVar18 - 0x3c);
-        *(undefined4 *)(puVar18 + -6) = 1;
-        UIPanelX::Remove(uVar13,uVar6,0);
+        pvVar32 = (void *)**(undefined4 **)(puVar34 + -0x17);
+        *(undefined4 *)(puVar34 + -6) = 2;
+        bVar13 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                           ((int)puVar34 - 0x54,pvVar32);
+        puVar31 = PTR_DAT_0127d1d0;
+        if (!bVar13) break;
+        pvVar32 = (void *)**(undefined4 **)((int)puVar34 - 0xbc);
+        *(undefined4 *)(puVar34 + -6) = 3;
+        control = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                            ((int)puVar34 - 0x54,pvVar32);
+        pUVar29 = *(UIPanelX **)((int)puVar34 - 0x3c);
+        *(undefined4 *)(puVar34 + -6) = 1;
+        UIPanelX::Remove(pUVar29,(UIControl *)control,(void *)0x0);
       }
-      puVar22 = (undefined4 *)0x0;
-      puVar19 = (undefined4 *)0x1;
-      auVar4 = *(undefined1 (*) [16])((int)puVar18 - 0x54);
-      unaff_r6 = (undefined4 *)0xffffffff;
-      *(longlong *)((int)puVar18 - 0x84) = auVar4._0_8_;
-      *(longlong *)((int)puVar18 - 0x7c) = auVar4._8_8_;
-      uVar6 = *(undefined4 *)puVar14;
-      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-      iVar7 = func_0x00e91990(uVar6);
-      if (iVar7 != 0) {
-        uVar6 = *(undefined4 *)PTR_DAT_0127c314;
-        *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-        func_0x00e97d9c((int)puVar18 - 0x44,0,uVar6);
-        uVar6 = *(undefined4 *)((int)puVar18 - 0x44);
-        pcVar15 = (code *)**(undefined4 **)(puVar18 + -8);
-        *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-        (*pcVar15)(uVar6);
-        puVar14 = (undefined *)0x1;
-        if (*(int *)(*(int *)((int)puVar18 - 0x3c) + 0x50) != 0) {
-          puVar19 = (undefined4 *)0xffffffff;
-          uVar13 = *(undefined4 *)((int)puVar18 - 0x3c);
-          *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-          func_0x00e97d5c((int)puVar18 - 0x44,0x17);
-          uVar6 = *(undefined4 *)((int)puVar18 - 0x44);
-          pcVar15 = (code *)**(undefined4 **)(puVar18 + -8);
-          *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-          (*pcVar15)(uVar6);
-          uVar6 = *(undefined4 *)(*(int *)((int)puVar18 - 0x3c) + 0x54);
-          *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-          UIPanelX::Remove(uVar13,uVar6,0);
-          puVar14 = PTR_DAT_0127cb44;
-          iVar7 = *(int *)(*(int *)((int)puVar18 - 0x3c) + 0x5c);
-          if (iVar7 == 2) {
-            iVar7 = *(int *)PTR_DAT_0127cb44;
-            if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+      pUVar40 = (UISliderStage *)0x0;
+      __this_02 = (UISliderStage *)0x1;
+      auVar42 = *(undefined1 (*) [16])((int)puVar34 - 0x54);
+      unaff_r6 = (UISliderStage *)0xffffffff;
+      *(longlong *)((int)puVar34 - 0x84) = auVar42._0_8_;
+      *(longlong *)((int)puVar34 - 0x7c) = auVar42._8_8_;
+      uVar14 = *(undefined4 *)puVar31;
+      *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+      iVar15 = func_0x00e91990(uVar14);
+      if (iVar15 != 0) {
+        uVar14 = *(undefined4 *)PTR_DAT_0127c314;
+        *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+        func_0x00e97d9c((int)puVar34 - 0x44,0,uVar14);
+        uVar14 = *(undefined4 *)((int)puVar34 - 0x44);
+        pcVar33 = (code *)**(undefined4 **)(puVar34 + -8);
+        *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+        (*pcVar33)(uVar14);
+        puVar31 = (undefined *)0x1;
+        if (*(int *)(*(int *)((int)puVar34 - 0x3c) + 0x50) != 0) {
+          __this_02 = (UISliderStage *)0xffffffff;
+          pUVar29 = *(UIPanelX **)((int)puVar34 - 0x3c);
+          *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+          func_0x00e97d5c((int)puVar34 - 0x44,0x17);
+          uVar14 = *(undefined4 *)((int)puVar34 - 0x44);
+          pcVar33 = (code *)**(undefined4 **)(puVar34 + -8);
+          *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+          (*pcVar33)(uVar14);
+          pUVar22 = *(UIControl **)(*(int *)((int)puVar34 - 0x3c) + 0x54);
+          *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+          UIPanelX::Remove(pUVar29,pUVar22,(void *)0x0);
+          puVar31 = PTR_DAT_0127cb44;
+          iVar15 = *(int *)(*(int *)((int)puVar34 - 0x3c) + 0x5c);
+          if (iVar15 == 2) {
+            iVar15 = *(int *)PTR_DAT_0127cb44;
+            if (((*(byte *)(iVar15 + 0xad) & 1) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
+              *(undefined4 *)(puVar34 + -6) = 0xffffffff;
               func_0x00e97f1c();
-              iVar7 = *(int *)puVar14;
+              iVar15 = *(int *)puVar31;
             }
-            piVar10 = (int *)(*(int *)(iVar7 + 0x50) + 0x60);
+            puVar30 = (undefined4 *)(*(int *)(iVar15 + 0x50) + 0x60);
           }
           else {
-            iVar9 = *(int *)PTR_DAT_0127cb44;
-            if (iVar7 == 1) {
-              if (((*(ushort *)(iVar9 + 0xac) & 0x100) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            iVar28 = *(int *)PTR_DAT_0127cb44;
+            if (iVar15 == 1) {
+              if (((*(ushort *)(iVar28 + 0xac) & 0x100) != 0) && (*(int *)(iVar28 + 0x60) == 0)) {
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar9 = *(int *)puVar14;
+                iVar28 = *(int *)puVar31;
               }
-              piVar10 = (int *)(*(int *)(iVar9 + 0x50) + 100);
+              puVar30 = (undefined4 *)(*(int *)(iVar28 + 0x50) + 100);
             }
             else {
-              if (((*(ushort *)(iVar9 + 0xac) & 0x100) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+              if (((*(ushort *)(iVar28 + 0xac) & 0x100) != 0) && (*(int *)(iVar28 + 0x60) == 0)) {
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar9 = *(int *)puVar14;
+                iVar28 = *(int *)puVar31;
               }
-              piVar10 = (int *)(*(int *)(iVar9 + 0x50) + 0x5c);
+              puVar30 = (undefined4 *)(*(int *)(iVar28 + 0x50) + 0x5c);
             }
           }
-          unaff_r11 = *piVar10;
-          if (*(int *)(puVar18 + -7) != 0) {
-            uVar6 = *(undefined4 *)(puVar18 + -7);
-            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-            *(undefined4 *)(puVar18 + -0x1a) = 0x14;
-            *(undefined4 *)((int)puVar18 - 0xcc) = 0;
-            UnitUI::GetModulePositionRect((undefined1 (*) [16])((int)puVar18 - 0x94U),uVar6,0,0);
-            puVar2 = (undefined8 *)((int)puVar18 - 100);
-            auVar4 = *(undefined1 (*) [16])((int)puVar18 - 0x94U);
-            *puVar2 = auVar4._0_8_;
-            *(longlong *)((int)puVar18 - 0x5c) = auVar4._8_8_;
-            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-            puVar14 = (undefined *)UnityEngine.Rect::get_x(puVar2,0);
-            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-            uVar6 = UnityEngine.Rect::get_width(puVar2,0);
-            if (0 < unaff_r11) {
-              iVar7 = unaff_r11 * 0x20 + -0x20;
-              puVar22 = (undefined4 *)((int)puVar18 - 100);
-              uVar25 = FloatVectorMult(CONCAT44(uVar6,uVar6),0x3f0000003f000000,2,0x20);
-              uVar26 = FixedToFP(CONCAT44(iVar7,iVar7),0,0,0,0x20);
+          unaff_r11 = (UISliderStage_UIStageIcon *)*puVar30;
+          if (*(int *)(puVar34 + -7) != 0) {
+            iVar15 = *(int *)(puVar34 + -7);
+            __this_00 = (UnitUI *)((int)puVar34 - 0x94);
+            *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+            *(undefined4 *)(puVar34 + -0x1a) = 0x14;
+            *(undefined4 *)((int)puVar34 - 0xcc) = 0;
+            UVar43 = UnitUI::GetModulePositionRect(__this_00,iVar15,0,0,*(void **)(puVar34 + -0x1a))
+            ;
+            method_00 = (undefined8 *)((int)puVar34 - 100);
+            auVar2._0_4_ = __this_00->klass;
+            auVar2._4_4_ = __this_00->monitor;
+            uVar3 = __this_00->vAnim;
+            uVar4 = __this_00->vFrame;
+            auVar2._8_8_ = CONCAT44(uVar4,uVar3);
+            *method_00 = auVar2._0_8_;
+            *(undefined8 *)((int)puVar34 - 0x5c) = auVar2._8_8_;
+            *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+            __this_06.m_XMin = UnityEngine.Rect::get_x(UVar43,method_00);
+            __this_06.m_YMin = (float)extraout_var_11._0_4_;
+            __this_06.m_Width = (float)extraout_var_11._4_4_;
+            __this_06.m_Height = (float)extraout_var_11._8_4_;
+            *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+            UnityEngine.Rect::get_width(__this_06,method_00);
+            pvVar32 = extraout_r2;
+            puVar31 = extraout_r0_02;
+            if (0 < (int)unaff_r11) {
+              iVar15 = (int)unaff_r11 * 0x20 + -0x20;
+              pUVar40 = (UISliderStage *)((int)puVar34 - 100);
+              uVar41 = FloatVectorMult(CONCAT44(extraout_r0_03,extraout_r0_03),0x3f0000003f000000,2,
+                                       0x20);
+              uVar45 = FixedToFP(CONCAT44(iVar15,iVar15),0,0,0,0x20);
               unaff_d10 = 0xbf000000bf000000;
               unaff_d12 = 0x4200000042000000;
-              uVar25 = FloatVectorAdd(CONCAT44(puVar14,puVar14),uVar25,2);
-              *(undefined **)((int)puVar18 - 0xbc) = PTR_DAT_0127d3a0;
-              uVar26 = FloatVectorMult(uVar26,0x3f0000003f000000,2,0x20);
-              iVar7 = 0;
-              unaff_d8 = FloatVectorSub(uVar25,uVar26,2,0x20);
+              uVar41 = FloatVectorAdd(CONCAT44(extraout_r0_02,extraout_r0_02),uVar41,2);
+              *(undefined **)((int)puVar34 - 0xbc) = PTR_DAT_0127d3a0;
+              uVar45 = FloatVectorMult(uVar45,0x3f0000003f000000,2,0x20);
+              iVar15 = 0;
+              unaff_d8 = FloatVectorSub(uVar41,uVar45,2,0x20);
               do {
-                unaff_r6 = (undefined4 *)0xffffffff;
-                *(int *)(puVar18 + -0x17) = iVar7;
-                uVar6 = **(undefined4 **)((int)puVar18 - 0xbc);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                puVar19 = (undefined4 *)func_0x00e919f4(uVar6);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                UIImage::_ctor(puVar19,0);
-                if (puVar19 == (undefined4 *)0x0) goto LAB_001fa316;
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar18 + -0x1a) = 0;
-                UIImage::AddObject(puVar19,*(undefined4 *)(puVar18 + -7),0,0x14);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                uVar6 = UnityEngine.Rect::get_width(puVar22,0);
-                uVar25 = FloatVectorMult(CONCAT44(uVar6,uVar6),0xbf000000bf000000,2,0x20);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                unaff_d9 = FloatVectorAdd(unaff_d8,uVar25,2);
-                uVar6 = UnityEngine.Rect::get_y(puVar22,0);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                puVar14 = (undefined *)UnityEngine.Rect::get_width(puVar22,0);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                uVar13 = UnityEngine.Rect::get_height(puVar22,0);
-                *(undefined4 *)((int)puVar18 - 0xa4U) = unaff_s28;
-                *(undefined4 *)(puVar18 + -0x14) = unaff_s29;
-                *(undefined4 *)((int)puVar18 - 0x9c) = unaff_s30;
-                *(undefined4 *)(puVar18 + -0x13) = unaff_s31;
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                puVar23 = (undefined4 *)0x0;
-                *(undefined4 *)(puVar18 + -0x1a) = uVar13;
-                *(undefined4 *)((int)puVar18 - 0xcc) = 0;
-                unaff_r6 = (undefined4 *)0xffffffff;
+                unaff_r6 = (UISliderStage *)0xffffffff;
+                *(int *)(puVar34 + -0x17) = iVar15;
+                uVar14 = **(undefined4 **)((int)puVar34 - 0xbc);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                __this_02 = (UISliderStage *)func_0x00e919f4(uVar14);
+                __this_07.m_YMin = (float)extraout_var_12._0_4_;
+                __this_07.m_Width = (float)extraout_var_12._4_4_;
+                __this_07.m_Height = (float)extraout_var_12._8_4_;
+                __this_07.m_XMin = extraout_s0_00;
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                UIImage::_ctor((UIImage *)__this_02,(void *)0x0);
+                if (__this_02 == (UISliderStage *)0x0) goto LAB_001fa316;
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar34 + -0x1a) = 0;
+                UIImage::AddObject((UIImage *)__this_02,*(UnitUI **)(puVar34 + -7),0,0x14,
+                                   *(void **)(puVar34 + -0x1a));
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                __this_08.m_XMin = UnityEngine.Rect::get_width(__this_07,pUVar40);
+                __this_08.m_YMin = (float)extraout_var_13._0_4_;
+                __this_08.m_Width = (float)extraout_var_13._4_4_;
+                __this_08.m_Height = (float)extraout_var_13._8_4_;
+                uVar41 = FloatVectorMult(CONCAT44(extraout_r0_04,extraout_r0_04),0xbf000000bf000000,
+                                         2,0x20);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                unaff_d9 = FloatVectorAdd(unaff_d8,uVar41,2);
+                __this_09.m_XMin = UnityEngine.Rect::get_y(__this_08,pUVar40);
+                __this_09.m_YMin = (float)extraout_var_14._0_4_;
+                __this_09.m_Width = (float)extraout_var_14._4_4_;
+                __this_09.m_Height = (float)extraout_var_14._8_4_;
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                __this_10.m_XMin = UnityEngine.Rect::get_width(__this_09,pUVar40);
+                __this_10.m_YMin = (float)extraout_var_15._0_4_;
+                __this_10.m_Width = (float)extraout_var_15._4_4_;
+                __this_10.m_Height = (float)extraout_var_15._8_4_;
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                __this_11.m_XMin = UnityEngine.Rect::get_height(__this_10,pUVar40);
+                __this_11.m_YMin = (float)extraout_var_16._0_4_;
+                __this_11.m_Width = (float)extraout_var_16._4_4_;
+                __this_11.m_Height = (float)extraout_var_16._8_4_;
+                *(undefined4 *)((int)puVar34 - 0xa4U) = unaff_s28;
+                *(undefined4 *)(puVar34 + -0x14) = unaff_s29;
+                *(undefined4 *)((int)puVar34 - 0x9c) = unaff_s30;
+                *(undefined4 *)(puVar34 + -0x13) = unaff_s31;
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                __this_03 = (UISliderStage *)0x0;
+                *(undefined4 *)(puVar34 + -0x1a) = extraout_r0_06;
+                *(undefined4 *)((int)puVar34 - 0xcc) = 0;
+                unaff_r6 = (UISliderStage *)0xffffffff;
                 UnityEngine.Rect::_ctor
-                          ((undefined4 *)((int)puVar18 - 0xa4U),(int)unaff_d9,uVar6,puVar14);
-                uVar6 = *(undefined4 *)((int)puVar18 - 0xa4);
-                uVar13 = *(undefined4 *)(puVar18 + -0x14);
-                uVar16 = *(undefined4 *)((int)puVar18 - 0x9c);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar18 + -0x1a) = *(undefined4 *)(puVar18 + -0x13);
-                *(undefined4 *)((int)puVar18 - 0xcc) = 0;
-                UIImage::set_Rect(puVar19,uVar6,uVar13,uVar16);
-                if (*(int *)(*(int *)((int)puVar18 - 0x3c) + 0x50) == 0) goto LAB_001fa316;
-                puVar14 = (undefined *)((int)puVar18 - 0x44);
-                puVar23 = *(undefined4 **)((int)puVar18 - 0x3c);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                func_0x00e97d5c(puVar14,0x16);
-                uVar6 = *(undefined4 *)((int)puVar18 - 0x44);
-                pcVar15 = (code *)**(undefined4 **)(puVar18 + -8);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                (*pcVar15)(uVar6,puVar19);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                func_0x00e97d5c(puVar14,0xf,puVar23);
-                uVar6 = *(undefined4 *)((int)puVar18 - 0x44);
-                pcVar15 = (code *)**(undefined4 **)(puVar18 + -8);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                (*pcVar15)(uVar6,puVar19);
+                          (__this_11,left_01,top_01,width_01,height_01,
+                           (undefined4 *)((int)puVar34 - 0xa4U));
+                pvVar32 = *(void **)((int)puVar34 - 0xa4);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar34 + -0x1a) = *(undefined4 *)(puVar34 + -0x13);
+                *(undefined4 *)((int)puVar34 - 0xcc) = 0;
+                UIImage::set_Rect((UIImage *)__this_02,__this_11,pvVar32);
+                puVar31 = extraout_r0_05;
+                if (*(int *)(*(int *)((int)puVar34 - 0x3c) + 0x50) == 0) goto LAB_001fa316;
+                puVar31 = (undefined *)((int)puVar34 - 0x44);
+                __this_03 = *(UISliderStage **)((int)puVar34 - 0x3c);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                func_0x00e97d5c(puVar31,0x16);
+                uVar14 = *(undefined4 *)((int)puVar34 - 0x44);
+                pcVar33 = (code *)**(undefined4 **)(puVar34 + -8);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                (*pcVar33)(uVar14,__this_02);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                func_0x00e97d5c(puVar31,0xf,__this_03);
+                uVar14 = *(undefined4 *)((int)puVar34 - 0x44);
+                pcVar33 = (code *)**(undefined4 **)(puVar34 + -8);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                (*pcVar33)(uVar14,__this_02);
                 unaff_d8 = FloatVectorAdd(unaff_d8,0x4200000042000000,2);
-                iVar7 = *(int *)(puVar18 + -0x17) + 1;
-              } while (iVar7 < unaff_r11);
+                iVar15 = *(int *)(puVar34 + -0x17) + 1;
+                pvVar32 = extraout_r2_00;
+              } while (iVar15 < (int)unaff_r11);
             }
-            puVar23 = *(undefined4 **)(*(int *)((int)puVar18 - 0x3c) + 0x54);
-            puVar19 = *(undefined4 **)(*(int *)((int)puVar18 - 0x3c) + 0x50);
-            uVar3 = *(undefined1 *)(*(int *)((int)puVar18 - 0x3c) + 0x58);
-            uVar6 = *(undefined4 *)((int)puVar18 - 0x3c);
-            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-            unaff_r6 = (undefined4 *)ConvertToUIIndex(uVar6,uVar3);
-            if (puVar19 != (undefined4 *)0x0) {
-              puVar14 = (undefined *)0xffffffff;
-              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-              func_0x00e97d5c((int)puVar18 - 0x44,0x1f,puVar19);
-              uVar6 = *(undefined4 *)((int)puVar18 - 0x44);
-              pcVar15 = (code *)**(undefined4 **)(puVar18 + -8);
-              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-              iVar7 = (*pcVar15)(uVar6,unaff_r6);
-              if (iVar7 == 0) goto LAB_001fa320;
-              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-              puVar19 = (undefined4 *)0x0;
-              UIImage::get_Rect((int)puVar18 - 0xb4,iVar7,0);
-              if (puVar23 != (undefined4 *)0x0) {
-                uVar6 = *(undefined4 *)((int)puVar18 - 0xb4);
-                uVar13 = *(undefined4 *)(puVar18 + -0x16);
-                uVar16 = *(undefined4 *)((int)puVar18 - 0xac);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar18 + -0x1a) = *(undefined4 *)(puVar18 + -0x15);
-                *(undefined4 *)((int)puVar18 - 0xcc) = 0;
-                UIImage::set_Rect(puVar23,uVar6,uVar13,uVar16);
-                uVar13 = *(undefined4 *)(*(int *)((int)puVar18 - 0x3c) + 0x54);
-                uVar6 = *(undefined4 *)((int)puVar18 - 0x3c);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                func_0x00e97d5c((int)puVar18 - 0x44,0xf,uVar6);
-                uVar6 = *(undefined4 *)((int)puVar18 - 0x44);
-                pcVar15 = (code *)**(undefined4 **)(puVar18 + -8);
-                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-                (*pcVar15)(uVar6,uVar13);
-                __Unwind_SjLj_Unregister((int)puVar18 - 0x34);
+            __this_03 = *(UISliderStage **)(*(int *)((int)puVar34 - 0x3c) + 0x54);
+            __this_02 = *(UISliderStage **)(*(int *)((int)puVar34 - 0x3c) + 0x50);
+            bVar12 = *(byte *)(*(int *)((int)puVar34 - 0x3c) + 0x58);
+            pNVar17 = *(NetStageChoiseUI **)((int)puVar34 - 0x3c);
+            *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+            bVar12 = ConvertToUIIndex(pNVar17,bVar12,pvVar32);
+            unaff_r6 = (UISliderStage *)(uint)bVar12;
+            if (__this_02 != (UISliderStage *)0x0) {
+              puVar31 = (undefined *)0xffffffff;
+              *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar34 - 0x44,0x1f,__this_02);
+              uVar14 = *(undefined4 *)((int)puVar34 - 0x44);
+              pcVar33 = (code *)**(undefined4 **)(puVar34 + -8);
+              *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+              pvVar32 = (void *)(*pcVar33)(uVar14,unaff_r6);
+              if (pvVar32 == (void *)0x0) goto LAB_001fa320;
+              *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+              __this_02 = (UISliderStage *)0x0;
+              UVar43 = UIImage::get_Rect((UIImage *)((int)puVar34 - 0xb4),pvVar32);
+              if (__this_03 != (UISliderStage *)0x0) {
+                pvVar32 = *(void **)((int)puVar34 - 0xb4);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar34 + -0x1a) = *(undefined4 *)(puVar34 + -0x15);
+                *(undefined4 *)((int)puVar34 - 0xcc) = 0;
+                UIImage::set_Rect((UIImage *)__this_03,UVar43,pvVar32);
+                uVar35 = *(undefined4 *)(*(int *)((int)puVar34 - 0x3c) + 0x54);
+                uVar14 = *(undefined4 *)((int)puVar34 - 0x3c);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                func_0x00e97d5c((int)puVar34 - 0x44,0xf,uVar14);
+                uVar14 = *(undefined4 *)((int)puVar34 - 0x44);
+                pcVar33 = (code *)**(undefined4 **)(puVar34 + -8);
+                *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+                (*pcVar33)(uVar14,uVar35);
+                __Unwind_SjLj_Unregister((int)puVar34 - 0x34);
                 return;
               }
             }
@@ -1095,22 +1175,23 @@ LAB_001fa316:
         goto LAB_001fa316;
       }
     }
-    *(undefined4 **)(puVar18 + -6) = unaff_r6;
+    *(UISliderStage **)(puVar34 + -6) = unaff_r6;
     func_0x00e899f0();
-    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-    func_0x001c50f0(puVar22);
-    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
-    uVar25 = __Unwind_SjLj_Resume();
-    unaff_r6 = (undefined4 *)((int)uVar25 << 4);
-    iVar7 = (int)((ulonglong)uVar25 >> 0x20) << 6;
-    *(undefined4 *)((int)puVar18 - 0xd4) = 0x1fa343;
-    *(undefined8 **)(puVar18 + -0x1b) = puVar1;
-    *(int *)((int)puVar18 - 0xdcU) = (int)puVar1 >> 0xd;
-    ResetUIStage();
-    puVar17 = *(undefined4 **)((int)puVar18 - 0xdcU);
-    pppiVar21 = *(int ****)(puVar18 + -0x1b);
-    uVar6 = *(undefined4 *)((int)puVar18 - 0xd4);
-    ppuVar24 = (undefined4 **)(puVar18 + -0x1a);
+    *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+    func_0x001c50f0(pUVar40);
+    *(undefined4 *)(puVar34 + -6) = 0xffffffff;
+    uVar41 = __Unwind_SjLj_Resume();
+    pvVar32 = (void *)((ulonglong)uVar41 >> 0x20);
+    unaff_r6 = (UISliderStage *)((int)uVar41 << 4);
+    pNVar17 = (NetStageChoiseUI *)((int)pvVar32 << 6);
+    *(undefined4 *)((int)puVar34 - 0xd4) = 0x1fa343;
+    *(undefined8 **)(puVar34 + -0x1b) = puVar1;
+    *(int *)((int)puVar34 - 0xdcU) = (int)puVar1 >> 0xd;
+    ResetUIStage(pNVar17,pvVar32);
+    pUVar24 = *(UISliderStage **)((int)puVar34 - 0xdcU);
+    ppppvVar39 = *(void *****)(puVar34 + -0x1b);
+    uVar14 = *(undefined4 *)((int)puVar34 - 0xd4);
+    puVar34 = puVar34 + -0x1a;
   } while( true );
 }
 
@@ -1119,38 +1200,121 @@ LAB_001fa316:
 // void NetStageChoiseUI__Create (NetStageChoiseUI_o* __this, const MethodInfo* method);
 // RVA 0x1f51d0
 
-void NetStageChoiseUI::Create(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::Create(NetStageChoiseUI *__this,void *method)
 
 {
   undefined8 *puVar1;
-  undefined8 *puVar2;
-  undefined1 uVar3;
-  undefined1 auVar4 [16];
-  uint uVar5;
-  undefined4 *puVar6;
-  undefined4 uVar7;
-  int iVar8;
-  int *piVar9;
-  undefined4 *puVar10;
-  undefined4 *puVar11;
-  undefined4 uVar12;
-  undefined *puVar13;
-  code *pcVar14;
+  UnitUI *__this_00;
+  undefined8 *method_00;
+  undefined4 uVar3;
+  undefined4 uVar4;
+  undefined1 auVar2 [16];
+  undefined4 uVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined *puVar8;
+  undefined *puVar9;
+  undefined *puVar10;
+  float fVar11;
+  byte bVar12;
+  bool bVar13;
+  undefined4 uVar14;
+  GameApp *pGVar15;
+  UserState *pUVar16;
+  int iVar17;
+  int *piVar18;
+  GameMode *__this_01;
+  Res2DManager *pRVar19;
+  UIControl *pUVar20;
+  UIImage *pUVar21;
+  UISliderStage *pUVar22;
+  UISliderStage *pUVar23;
+  UISliderStage *pUVar24;
+  UISliderStage *pUVar25;
+  int iVar26;
+  UISliderStage *extraout_r0;
+  UISliderStage *extraout_r0_00;
+  undefined4 extraout_r0_01;
+  UnityEngine_GUILayoutEntry *control;
+  UIPanelX *pUVar27;
+  undefined4 *puVar28;
+  undefined *extraout_r0_02;
+  undefined4 extraout_r0_03;
+  undefined4 extraout_r0_04;
+  undefined *extraout_r0_05;
+  undefined4 extraout_r0_06;
+  NetStageChoiseUI *pNVar29;
+  void *method_01;
+  void *method_02;
+  undefined *puVar30;
+  void *pvVar31;
+  code *pcVar32;
+  void *extraout_r2;
+  void *extraout_r2_00;
   undefined4 *extraout_r3;
-  undefined4 uVar15;
-  undefined4 *puVar16;
-  undefined8 *puVar17;
-  undefined4 *puVar18;
-  undefined4 *unaff_r6;
-  int iVar19;
-  int **ppiVar20;
-  undefined4 *puVar21;
-  undefined4 unaff_r10;
-  undefined4 *puVar22;
-  int unaff_r11;
-  undefined4 **ppuVar23;
-  undefined8 uVar24;
-  undefined4 extraout_s1;
+  undefined8 *puVar33;
+  undefined4 uVar34;
+  UISliderStage *__this_02;
+  UISliderStage *pUVar35;
+  UISliderStage *unaff_r6;
+  UIBlock *pUVar36;
+  UIClickButton *pUVar37;
+  void ***pppvVar38;
+  UISliderStage *pUVar39;
+  UISpriteX *unaff_r10;
+  UISliderStage *__this_03;
+  UISliderStage_UIStageIcon *unaff_r11;
+  float extraout_s0;
+  float extraout_s0_00;
+  undefined8 uVar40;
+  undefined1 extraout_var [12];
+  undefined1 auVar41 [16];
+  UnityEngine_Rect value;
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect UVar42;
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect value_00;
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  undefined1 extraout_var_04 [12];
+  undefined1 extraout_var_05 [12];
+  undefined1 extraout_var_06 [12];
+  undefined1 extraout_var_07 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_08 [12];
+  undefined1 extraout_var_09 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_10 [12];
+  undefined1 auVar43 [16];
+  undefined1 extraout_var_11 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_12 [12];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_13 [12];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_14 [12];
+  UnityEngine_Rect __this_09;
+  undefined1 extraout_var_15 [12];
+  UnityEngine_Rect __this_10;
+  undefined1 extraout_var_16 [12];
+  UnityEngine_Rect __this_11;
+  float left;
+  float left_00;
+  undefined4 extraout_s4;
+  float left_01;
+  float top;
+  float top_00;
+  undefined4 extraout_s5;
+  float top_01;
+  float width;
+  float width_00;
+  undefined4 extraout_s6;
+  float width_01;
+  float height;
+  float height_00;
+  float height_01;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
@@ -1161,253 +1325,207 @@ void NetStageChoiseUI::Create(int param_1)
   undefined4 unaff_s29;
   undefined4 unaff_s30;
   undefined4 unaff_s31;
-  undefined8 uVar25;
-  undefined4 *puStack_158;
-  undefined4 *puStack_154;
-  undefined4 *puStack_150;
-  undefined4 *puStack_14c;
-  undefined4 uStack_148;
-  int *piStack_140;
-  undefined4 *puStack_13c;
-  int *piStack_138;
-  undefined4 *puStack_134;
-  undefined4 *puStack_130;
-  int iStack_12c;
-  int *piStack_128;
-  undefined4 *puStack_124;
-  undefined4 uStack_120;
-  undefined4 uStack_11c;
-  undefined4 *puStack_118;
-  undefined4 *puStack_114;
-  undefined4 *puStack_110;
-  undefined4 *puStack_10c;
-  undefined1 auStack_108 [16];
-  undefined4 uStack_f8;
-  undefined4 uStack_f4;
-  undefined4 uStack_f0;
-  undefined4 *puStack_ec;
-  undefined4 *puStack_e8;
-  undefined4 uStack_e4;
-  undefined4 uStack_e0;
-  undefined4 *puStack_dc;
-  undefined4 uStack_d8;
-  undefined4 uStack_d4;
-  undefined4 uStack_d0;
-  undefined4 *puStack_cc;
-  undefined4 uStack_c8;
-  undefined4 uStack_c4;
-  undefined4 uStack_c0;
-  undefined4 *puStack_bc;
-  undefined8 uStack_b8;
-  undefined8 uStack_b0;
-  undefined8 uStack_a8;
-  undefined8 uStack_a0;
-  undefined4 uStack_98;
-  undefined4 *puStack_94;
-  undefined4 *puStack_90;
-  undefined4 uStack_8c;
-  int iStack_88;
-  int iStack_84;
-  undefined4 *puStack_80;
-  undefined4 *puStack_7c;
-  int *piStack_78;
+  undefined8 uVar44;
+  UnityEngine_Rect rct;
+  undefined1 auStackY_1d8 [128];
+  undefined1 auStack_108 [32];
+  undefined1 auStack_e8 [32];
+  UIButtonBase UStack_c8;
+  UISliderStage *pUStack_80;
+  UISliderStage *pUStack_7c;
+  void **ppvStack_78;
   undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  int iStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 *puStack_2c;
+  void *apvStack_68 [4];
+  void *pvStack_58;
+  float fStack_54;
+  void *apvStack_50 [4];
+  void *pvStack_40;
+  float fStack_3c;
+  float fStack_38;
+  void *pvStack_34;
+  int iStack_30;
+  UISpriteX *pUStack_2c;
   
-  puVar18 = (undefined4 *)0x141e4bc;
+  __this_02 = (UISliderStage *)0x141e4bc;
   if (cRam0141e4bc == '\0') {
-    uVar7 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar7;
-    uVar7 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x377);
-    *(undefined4 *)PTR_DAT_0127ef6c = uVar7;
-    uVar7 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x144);
-    *(undefined4 *)PTR_DAT_0127d890 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x3b1);
-    *(undefined4 *)PTR_DAT_0127ee6c = uVar7;
-    uVar7 = func_0x00e8e7f8(0x3b2);
-    *(undefined4 *)PTR_DAT_0127d3bc = uVar7;
+    uVar14 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar14;
+    uVar14 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x377);
+    *(undefined4 *)PTR_DAT_0127ef6c = uVar14;
+    uVar14 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x144);
+    *(undefined4 *)PTR_DAT_0127d890 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b1);
+    *(undefined4 *)PTR_DAT_0127ee6c = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b2);
+    *(undefined4 *)PTR_DAT_0127d3bc = uVar14;
     cRam0141e4bc = '\x01';
   }
-  puVar21 = (undefined4 *)PTR_DAT_0127cb14;
+  pUVar25 = (UISliderStage *)PTR_DAT_0127cb14;
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar8 = GameApp::GetInstance(0,0);
-  if ((iVar8 != 0) && (iVar8 = GameApp::GetUserState(iVar8,0), iVar8 != 0)) {
-    puVar18 = (undefined4 *)UserState::GetNetStage(iVar8,0);
-    *(char *)(param_1 + 0x58) = (char)puVar18;
-    unaff_r6 = (undefined4 *)PTR_DAT_0127cb44;
-    iVar8 = *(int *)PTR_DAT_0127cb44;
-    if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+  pGVar15 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar15 != (GameApp *)0x0) &&
+     (pUVar16 = GameApp::GetUserState(pGVar15,(void *)0x0), pUVar16 != (UserState *)0x0)) {
+    bVar12 = UserState::GetNetStage(pUVar16,(void *)0x0);
+    __this_02 = (UISliderStage *)(uint)bVar12;
+    __this->stageIdx = bVar12;
+    unaff_r6 = (UISliderStage *)PTR_DAT_0127cb44;
+    iVar17 = *(int *)PTR_DAT_0127cb44;
+    if (((*(byte *)(iVar17 + 0xad) & 1) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar8 = *unaff_r6;
+      iVar17 = *(int *)unaff_r6;
     }
-    if ((int)puVar18 < *(int *)(*(int *)(iVar8 + 0x50) + 100)) {
-      if (((*(byte *)(*puVar21 + 0xad) & 1) != 0) && (*(int *)(*puVar21 + 0x60) == 0)) {
+    if ((int)__this_02 < *(int *)(*(int *)(iVar17 + 0x50) + 100)) {
+      if (((*(byte *)(*(int *)pUVar25 + 0xad) & 1) != 0) && (*(int *)(*(int *)pUVar25 + 0x60) == 0))
+      {
         func_0x00e97f1c();
       }
-      iVar8 = GameApp::GetInstance(0,0);
-      if (((iVar8 == 0) || (iVar8 = GameApp::GetUserState(iVar8,0), iVar8 == 0)) ||
-         (piVar9 = (int *)UserState::GetStageState(iVar8,0), piVar9 == (int *)0x0))
+      pGVar15 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (((pGVar15 == (GameApp *)0x0) ||
+          (pUVar16 = GameApp::GetUserState(pGVar15,(void *)0x0), pUVar16 == (UserState *)0x0)) ||
+         (piVar18 = UserState::GetStageState(pUVar16,(void *)0x0), piVar18 == (int *)0x0))
       goto LAB_001f9690;
-      if (*(char *)((int)piVar9 +
-                   (uint)*(byte *)(param_1 + 0x58) * *(int *)(*piVar9 + 0x80) *
-                   *(int *)(piVar9[2] + 8) + 0x10) == '\0') {
-        *(undefined1 *)(param_1 + 0x58) = 0;
-        if (((*(byte *)(*puVar21 + 0xad) & 1) != 0) && (*(int *)(*puVar21 + 0x60) == 0)) {
+      if (*(char *)((int)piVar18 +
+                   (uint)__this->stageIdx * *(int *)(*piVar18 + 0x80) * *(int *)(piVar18[2] + 8) +
+                   0x10) == '\0') {
+        __this->stageIdx = 0;
+        if (((*(byte *)(*(int *)pUVar25 + 0xad) & 1) != 0) &&
+           (*(int *)(*(int *)pUVar25 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar8 = GameApp::GetInstance(0,0);
-        if ((iVar8 == 0) || (iVar8 = GameApp::GetUserState(iVar8,0), iVar8 == 0)) goto LAB_001f9690;
-        UserState::SetNetStage(iVar8,*(undefined1 *)(param_1 + 0x58),0);
+        pGVar15 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((pGVar15 == (GameApp *)0x0) ||
+           (pUVar16 = GameApp::GetUserState(pGVar15,(void *)0x0), pUVar16 == (UserState *)0x0))
+        goto LAB_001f9690;
+        UserState::SetNetStage(pUVar16,__this->stageIdx,(void *)0x0);
       }
     }
-    if (((*(byte *)(*puVar21 + 0xad) & 1) != 0) && (*(int *)(*puVar21 + 0x60) == 0)) {
+    if (((*(byte *)(*(int *)pUVar25 + 0xad) & 1) != 0) && (*(int *)(*(int *)pUVar25 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar8 = GameApp::GetInstance(0,0);
-    if ((iVar8 != 0) && (iVar8 = GameApp::GetGameMode(iVar8,0), iVar8 != 0)) {
-      uVar7 = GameMode::get_ModePlay(iVar8,0);
-      *(undefined4 *)(param_1 + 0x5c) = uVar7;
-      iVar8 = Res2DManager::GetInstance(0,0);
-      if (iVar8 != 0) {
-        puVar18 = *(undefined4 **)(iVar8 + 0x1c);
+    pGVar15 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar15 != (GameApp *)0x0) &&
+       (__this_01 = GameApp::GetGameMode(pGVar15,(void *)0x0), __this_01 != (GameMode *)0x0)) {
+      iVar17 = GameMode::get_ModePlay(__this_01,(void *)0x0);
+      __this->gameMode = iVar17;
+      pRVar19 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      if (pRVar19 != (Res2DManager *)0x0) {
+        __this_02 = pRVar19->vUI;
       }
-      if (iVar8 != 0 && puVar18 != (undefined4 *)0x0) {
-        if ((uint)puVar18[3] < 4) {
+      if (pRVar19 != (Res2DManager *)0x0 && __this_02 != (UISliderStage *)0x0) {
+        if ((uint)__this_02->m_Id < 4) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        unaff_r10 = puVar18[7];
-        iVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ef6c);
-        unaff_r11 = 0;
-        UIBlock::_ctor(iVar8,0);
-        *(int *)(param_1 + 0x4c) = iVar8;
-        uVar7 = UnityEngine.Screen::get_width(0,0);
-        unaff_d8 = FixedToFP(CONCAT44(uVar7,uVar7),0,0,0,0x20);
-        uVar7 = UnityEngine.Screen::get_height(0,0);
-        uVar24 = FixedToFP(CONCAT44(uVar7,uVar7),0,0,0,0x20);
-        uStack_3c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-        uStack_38 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-        uStack_34 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-        uStack_6c = 0;
-        uStack_40 = 0;
-        uStack_70 = (undefined4)uVar24;
-        UnityEngine.Rect::_ctor(uStack_70,&uStack_40,0,0,(int)unaff_d8);
-        unaff_r6 = (undefined4 *)0x0;
-        if (iVar8 != 0) {
-          uStack_70 = uStack_34;
-          uStack_6c = 0;
-          UIControl::set_Rect(iVar8,uStack_40,uStack_3c,uStack_38);
-          uVar7 = *(undefined4 *)(param_1 + 0x4c);
-          func_0x00e97d5c(&uStack_30,0xf,param_1);
-          (*(code *)*puStack_2c)(uStack_30,uVar7);
-          puVar21 = (undefined4 *)PTR_DAT_0127d3a0;
-          iVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-          UIImage::_ctor(iVar8,0);
-          *(int *)(param_1 + 0x3c) = iVar8;
-          unaff_r6 = (undefined4 *)0x0;
-          if (iVar8 != 0) {
-            puVar18 = (undefined4 *)0x0;
-            uStack_70 = 0;
-            UIImage::AddObject(iVar8,unaff_r10,0,0x1b);
-            iVar8 = *(int *)(param_1 + 0x3c);
-            unaff_r6 = (undefined4 *)0x0;
-            if (iVar8 != 0) {
-              UIImage::GetObjectRect(&uStack_50,iVar8,0);
-              uStack_70 = uStack_44;
-              uStack_6c = 0;
-              UIImage::set_Rect(iVar8,uStack_50,uStack_4c,uStack_48);
-              puVar18 = (undefined4 *)PTR_DAT_0127ccd8;
-              iVar19 = *(int *)(param_1 + 0x3c);
-              iVar8 = *(int *)PTR_DAT_0127ccd8;
-              if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
-                func_0x00e97f1c();
-                iVar8 = *puVar18;
+        unaff_r10 = (UISpriteX *)(__this_02->m_Rect).m_Height;
+        pUVar20 = (UIControl *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ef6c);
+        auVar41._12_4_ = 0;
+        auVar41._0_12_ = extraout_var;
+        auVar41 = auVar41 << 0x20;
+        unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+        UIBlock::_ctor(pUVar20,(void *)0x0);
+        __this->m_block = (UIBlock *)pUVar20;
+        iVar17 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+        unaff_d8 = FixedToFP(CONCAT44(iVar17,iVar17),0,0,0,0x20);
+        iVar17 = UnityEngine.Screen::get_height((void *)0x0,(void *)0x0);
+        UVar42._8_8_ = auVar41._8_8_;
+        UVar42._0_8_ = FixedToFP(CONCAT44(iVar17,iVar17),0,0,0,0x20);
+        fStack_3c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+        fStack_38 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+        pvStack_34 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+        pvStack_40 = (void *)0x0;
+        UnityEngine.Rect::_ctor(UVar42,left,top,width,height,&pvStack_40);
+        unaff_r6 = (UISliderStage *)0x0;
+        if (pUVar20 != (UIControl *)0x0) {
+          UIControl::set_Rect(pUVar20,UVar42,pvStack_40);
+          pUVar36 = __this->m_block;
+          func_0x00e97d5c(&iStack_30,0xf,__this);
+          (*pUStack_2c->klass)(iStack_30,pUVar36);
+          pUVar25 = (UISliderStage *)PTR_DAT_0127d3a0;
+          pUVar21 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+          UIImage::_ctor(pUVar21,(void *)0x0);
+          __this->shadowImg = pUVar21;
+          unaff_r6 = (UISliderStage *)0x0;
+          if (pUVar21 != (UIImage *)0x0) {
+            __this_02 = (UISliderStage *)0x0;
+            UIImage::AddObject(pUVar21,(UnitUI *)unaff_r10,0,0x1b,(void *)0x0);
+            pUVar21 = __this->shadowImg;
+            unaff_r6 = (UISliderStage *)0x0;
+            if (pUVar21 != (UIImage *)0x0) {
+              value = UIImage::GetObjectRect((UIImage *)apvStack_50,pUVar21);
+              UIImage::set_Rect(pUVar21,value,apvStack_50[0]);
+              __this_02 = (UISliderStage *)PTR_DAT_0127ccd8;
+              pUVar21 = __this->shadowImg;
+              if (((*(byte *)(*(int *)PTR_DAT_0127ccd8 + 0xad) & 1) != 0) &&
+                 (*(int *)(*(int *)PTR_DAT_0127ccd8 + 0x60) == 0)) {
+                value.m_XMin = (float)func_0x00e97f1c();
+                value.m_YMin = (float)extraout_var_00._0_4_;
+                value.m_Width = (float)extraout_var_00._4_4_;
+                value.m_Height = (float)extraout_var_00._8_4_;
               }
-              uStack_54 = 0;
-              uStack_58 = 0;
-              UnityEngine.Vector2::_ctor
-                        (&uStack_58,*(undefined4 *)(*(int *)(iVar8 + 0x50) + 8),
-                         *(undefined4 *)(*(int *)(iVar8 + 0x50) + 0xc),0);
-              unaff_r6 = (undefined4 *)0x0;
-              if (iVar19 != 0) {
-                UIImage::SetSize(iVar19,uStack_58,uStack_54,0);
-                unaff_r6 = (undefined4 *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d890);
-                UIClickButton::_ctor(unaff_r6,0);
-                *(undefined4 **)(param_1 + 0x44) = unaff_r6;
-                puVar18 = (undefined4 *)PTR_DAT_0127ee6c;
+              fStack_54 = 0.0;
+              pvStack_58 = (void *)0x0;
+              UnityEngine.Vector2::_ctor(value._0_8_,value.m_Width,value.m_Height,&pvStack_58);
+              unaff_r6 = (UISliderStage *)0x0;
+              if (pUVar21 != (UIImage *)0x0) {
+                UIImage::SetSize(pUVar21,value._0_8_,pvStack_58);
+                unaff_r6 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d890);
+                UIClickButton::_ctor((UIClickButton *)unaff_r6,(void *)0x0);
+                __this->confirmBtn = (UIClickButton *)unaff_r6;
+                __this_02 = (UISliderStage *)PTR_DAT_0127ee6c;
                 if (((*(byte *)(*(int *)PTR_DAT_0127ee6c + 0xad) & 1) != 0) &&
                    (*(int *)(*(int *)PTR_DAT_0127ee6c + 0x60) == 0)) {
                   func_0x00e97f1c();
                 }
-                if (unaff_r6 != (undefined4 *)0x0) {
-                  unaff_r11 = 0;
-                  uStack_70 = **(undefined4 **)(*puVar18 + 0x50);
-                  uStack_6c = 0;
-                  UIButtonBase::AddObject(unaff_r6,0,unaff_r10,0);
-                  if (*(int *)(param_1 + 0x44) != 0) {
-                    uStack_70 = *(undefined4 *)(*(int *)(*puVar18 + 0x50) + 4);
-                    uStack_6c = 0;
-                    UIButtonBase::AddObject(*(int *)(param_1 + 0x44),1,unaff_r10,0);
-                    iVar8 = *(int *)(param_1 + 0x44);
-                    unaff_r6 = (undefined4 *)0x0;
-                    if (iVar8 != 0) {
-                      puVar18 = (undefined4 *)0x0;
-                      UIButtonBase::GetObjectRect(&iStack_68,iVar8,0,0);
-                      uStack_70 = uStack_5c;
-                      uStack_6c = 0;
-                      UIClickButton::set_Rect(iVar8,iStack_68,uStack_64,uStack_60);
-                      iVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3bc);
-                      UISliderStage::_ctor(iVar8,0);
-                      *(int *)(param_1 + 0x48) = iVar8;
-                      unaff_r6 = (undefined4 *)0x0;
-                      if (iVar8 != 0) {
-                        puVar18 = (undefined4 *)0x0;
-                        UISliderStage::Create(iVar8,unaff_r10,0);
-                        ResetUIStage(param_1);
-                        uVar7 = *(undefined4 *)(param_1 + 0x3c);
-                        func_0x00e97d5c(&uStack_30,0xf,param_1);
-                        (*(code *)*puStack_2c)(uStack_30,uVar7);
-                        uVar7 = *(undefined4 *)(param_1 + 0x44);
-                        func_0x00e97d5c(&uStack_30,0xf,param_1);
-                        (*(code *)*puStack_2c)(uStack_30,uVar7);
-                        uVar7 = *(undefined4 *)(param_1 + 0x48);
-                        func_0x00e97d5c(&uStack_30,0xf,param_1);
-                        (*(code *)*puStack_2c)(uStack_30,uVar7);
-                        iVar8 = func_0x00e919f4(*puVar21);
-                        UIImage::_ctor(iVar8,0);
-                        *(int *)(param_1 + 0x54) = iVar8;
-                        unaff_r6 = (undefined4 *)0x0;
-                        if (iVar8 != 0) {
-                          uStack_70 = 0;
-                          UIImage::AddObject(iVar8,unaff_r10,0,0x17);
-                          ResetPageNav(param_1);
-                          UIPanelX::SetUIHandler(param_1,param_1,0);
+                if (unaff_r6 != (UISliderStage *)0x0) {
+                  unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+                  UIButtonBase::AddObject
+                            ((UIButtonBase *)unaff_r6,0,(UnitUI *)unaff_r10,0,
+                             (void *)**(undefined4 **)(*(int *)__this_02 + 0x50),(void *)0x0);
+                  if (__this->confirmBtn != (UIClickButton *)0x0) {
+                    UIButtonBase::AddObject
+                              ((UIButtonBase *)__this->confirmBtn,1,(UnitUI *)unaff_r10,0,
+                               *(void **)(*(int *)(*(int *)__this_02 + 0x50) + 4),(void *)0x0);
+                    pUVar37 = __this->confirmBtn;
+                    unaff_r6 = (UISliderStage *)0x0;
+                    if (pUVar37 != (UIClickButton *)0x0) {
+                      __this_02 = (UISliderStage *)0x0;
+                      UVar42 = UIButtonBase::GetObjectRect
+                                         ((UIButtonBase *)apvStack_68,(int)pUVar37,(void *)0x0);
+                      UIClickButton::set_Rect(pUVar37,UVar42,apvStack_68[0]);
+                      pUVar22 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3bc);
+                      UISliderStage::_ctor(pUVar22,(void *)0x0);
+                      __this->swapStage = pUVar22;
+                      unaff_r6 = (UISliderStage *)0x0;
+                      if (pUVar22 != (UISliderStage *)0x0) {
+                        __this_02 = (UISliderStage *)0x0;
+                        UISliderStage::Create(pUVar22,(UnitUI *)unaff_r10,(void *)0x0);
+                        ResetUIStage(__this,method_01);
+                        pUVar21 = __this->shadowImg;
+                        func_0x00e97d5c(&iStack_30,0xf,__this);
+                        (*pUStack_2c->klass)(iStack_30,pUVar21);
+                        pUVar37 = __this->confirmBtn;
+                        func_0x00e97d5c(&iStack_30,0xf,__this);
+                        (*pUStack_2c->klass)(iStack_30,pUVar37);
+                        pUVar22 = __this->swapStage;
+                        func_0x00e97d5c(&iStack_30,0xf,__this);
+                        (*pUStack_2c->klass)(iStack_30,pUVar22);
+                        pUVar21 = (UIImage *)func_0x00e919f4(pUVar25->klass);
+                        UIImage::_ctor(pUVar21,(void *)0x0);
+                        __this->selectStagePageImg = pUVar21;
+                        unaff_r6 = (UISliderStage *)0x0;
+                        if (pUVar21 != (UIImage *)0x0) {
+                          UIImage::AddObject(pUVar21,(UnitUI *)unaff_r10,0,0x17,(void *)0x0);
+                          ResetPageNav(__this,method_02);
+                          UIPanelX::SetUIHandler((UIPanelX *)__this,__this,(void *)0x0);
                           return;
                         }
                       }
@@ -1422,374 +1540,389 @@ void NetStageChoiseUI::Create(int param_1)
     }
   }
 LAB_001f9690:
-  puVar10 = (undefined4 *)func_0x00e899f0();
+  pUVar23 = (UISliderStage *)func_0x00e899f0();
   uStack_74 = 0x1f9695;
-  ppiVar20 = &piStack_78;
-  ppuVar23 = &puStack_158;
-  puVar16 = (undefined4 *)0x141e4c0;
-  puStack_13c = puVar10;
-  puStack_90 = puVar21;
-  uStack_8c = unaff_r10;
-  iStack_88 = unaff_r11;
-  iStack_84 = param_1;
-  puStack_80 = puVar18;
-  puStack_7c = unaff_r6;
-  piStack_78 = (int *)((int)register0x00000054 + -8);
+  pppvVar38 = &ppvStack_78;
+  puVar33 = (undefined8 *)(auStackY_1d8 + 0x80);
+  pUVar22 = (UISliderStage *)0x141e4c0;
+  UStack_c8.m_State = (int)pUVar25;
+  UStack_c8.m_HoverSprite = unaff_r10;
+  UStack_c8.m_HoverCenterDelta.x = (float)unaff_r11;
+  UStack_c8.m_HoverCenterDelta.y = (float)__this;
+  pUStack_80 = __this_02;
+  pUStack_7c = unaff_r6;
+  ppvStack_78 = apvStack_50 + 0x12;
   if (cRam0141e4c0 == '\0') {
-    uVar7 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x3b3);
-    *(undefined4 *)PTR_DAT_0127efe0 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x144);
-    *(undefined4 *)PTR_DAT_0127d890 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar7;
-    uVar7 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar7;
-    uVar7 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar7;
+    uVar14 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x3b3);
+    *(undefined4 *)PTR_DAT_0127efe0 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x144);
+    *(undefined4 *)PTR_DAT_0127d890 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar14;
+    uVar14 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar14;
+    uVar14 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar14;
     cRam0141e4c0 = '\x01';
   }
-  uStack_a8 = 0;
-  uStack_a0 = 0;
-  uStack_b8 = 0;
-  uStack_b0 = 0;
-  puVar22 = puVar10;
-  if (puVar10[0x12] != 0) {
-    UISliderStage::Clear(puVar10[0x12],0);
-    iVar8 = Res2DManager::GetInstance(0,0);
-    if (iVar8 != 0) {
-      puVar16 = *(undefined4 **)(iVar8 + 0x1c);
+  UStack_c8.m_Visible = false;
+  UStack_c8.m_Enable = false;
+  UStack_c8.m_Clip = false;
+  UStack_c8._35_1_ = 0;
+  UStack_c8.m_ClipRect.m_XMin = 0.0;
+  UStack_c8.m_ClipRect.m_YMin = 0.0;
+  UStack_c8.m_ClipRect.m_Width = 0.0;
+  UStack_c8.m_Rect.m_XMin = 0.0;
+  UStack_c8.m_Rect.m_YMin = 0.0;
+  UStack_c8.m_Rect.m_Width = 0.0;
+  UStack_c8.m_Rect.m_Height = 0.0;
+  pUVar24 = (UISliderStage *)(pUVar23->m_showRect).m_XMin;
+  pUVar39 = pUVar25;
+  __this_03 = pUVar23;
+  if (pUVar24 != (UISliderStage *)0x0) {
+    UISliderStage::Clear(pUVar24,(void *)0x0);
+    pRVar19 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar19 != (Res2DManager *)0x0) {
+      pUVar22 = pRVar19->vUI;
     }
-    if (iVar8 != 0 && puVar16 != (undefined4 *)0x0) {
-      if ((uint)puVar16[3] < 4) {
+    if (pRVar19 != (Res2DManager *)0x0 && pUVar22 != (UISliderStage *)0x0) {
+      if ((uint)pUVar22->m_Id < 4) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      puVar18 = (undefined4 *)puVar16[7];
-      puVar10[0x18] = 0;
-      puVar16 = (undefined4 *)PTR_DAT_0127cb44;
-      if (puVar10[0x17] == 2) {
-        iVar8 = *(int *)PTR_DAT_0127cb44;
-        if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+      pUVar24 = (UISliderStage *)(pUVar22->m_Rect).m_Height;
+      pUVar23->m_LockIconWidth = 0;
+      pUVar22 = (UISliderStage *)PTR_DAT_0127cb44;
+      if (pUVar23->m_IconHeight == 2) {
+        iVar17 = *(int *)PTR_DAT_0127cb44;
+        if (((*(byte *)(iVar17 + 0xad) & 1) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
           func_0x00e97f1c();
-          iVar8 = *puVar16;
+          iVar17 = *(int *)pUVar22;
         }
-        iStack_12c = *(int *)(*(int *)(iVar8 + 0x50) + 0x60);
-        puVar10[0x18] = iStack_12c;
+        iVar17 = *(int *)(*(int *)(iVar17 + 0x50) + 0x60);
+        pUVar23->m_LockIconWidth = iVar17;
       }
       else {
-        iVar8 = *(int *)PTR_DAT_0127cb44;
-        if (puVar10[0x17] == 1) {
-          if (((*(ushort *)(iVar8 + 0xac) & 0x100) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+        iVar17 = *(int *)PTR_DAT_0127cb44;
+        if (pUVar23->m_IconHeight == 1) {
+          if (((*(ushort *)(iVar17 + 0xac) & 0x100) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
             func_0x00e97f1c();
-            iVar8 = *puVar16;
+            iVar17 = *(int *)pUVar22;
           }
-          iStack_12c = *(int *)(*(int *)(iVar8 + 0x50) + 100);
-          puVar10[0x18] = iStack_12c;
+          iVar17 = *(int *)(*(int *)(iVar17 + 0x50) + 100);
+          pUVar23->m_LockIconWidth = iVar17;
         }
         else {
-          if (((*(ushort *)(iVar8 + 0xac) & 0x100) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+          if (((*(ushort *)(iVar17 + 0xac) & 0x100) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
             func_0x00e97f1c();
-            iVar8 = *puVar16;
+            iVar17 = *(int *)pUVar22;
           }
-          iStack_12c = *(int *)(*(int *)(iVar8 + 0x50) + 0x5c);
-          puVar10[0x18] = iStack_12c;
-          iStack_12c = iStack_12c + 2;
+          iVar17 = *(int *)(*(int *)(iVar17 + 0x50) + 0x5c);
+          pUVar23->m_LockIconWidth = iVar17;
+          iVar17 = iVar17 + 2;
         }
       }
-      puStack_10c = puVar18;
-      if (0 < iStack_12c) {
-        puStack_130 = (undefined4 *)PTR_DAT_0127efe0;
-        puStack_134 = (undefined4 *)PTR_DAT_0127d890;
-        puStack_114 = (undefined4 *)PTR_DAT_0127d3a0;
-        piStack_128 = (int *)PTR_DAT_0127cb44;
-        piStack_140 = (int *)PTR_DAT_0127cb14;
-        piStack_138 = (int *)PTR_DAT_0127ccd8;
-        puVar18 = (undefined4 *)0x0;
+      puVar10 = PTR_DAT_0127efe0;
+      puVar9 = PTR_DAT_0127d890;
+      puVar8 = PTR_DAT_0127d3a0;
+      puVar7 = PTR_DAT_0127ccd8;
+      puVar6 = PTR_DAT_0127cb44;
+      puVar30 = PTR_DAT_0127cb14;
+      pUVar35 = pUVar24;
+      if (0 < iVar17) {
+        pUVar35 = (UISliderStage *)0x0;
         do {
-          unaff_r11 = func_0x00e919f4(*puStack_130);
-          UISliderStage.UIStageIcon::_ctor(unaff_r11,0);
-          puVar16 = (undefined4 *)func_0x00e919f4(*puStack_134);
-          UIClickButton::_ctor(puVar16,0);
-          puVar22 = puVar10;
-          if (unaff_r11 == 0) goto LAB_001f9dcc;
-          *(undefined4 **)(unaff_r11 + 0x44) = puVar16;
-          puVar22 = (undefined4 *)puVar10[0x17];
-          puVar11 = (undefined4 *)___modsi3(puVar18,puVar10[0x18]);
-          puVar6 = puStack_10c;
-          puVar21 = puVar11;
-          unaff_r6 = puVar10;
-          if (puVar22 == (undefined4 *)0x1) {
-            if (puVar16 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puStack_154 = (undefined4 *)0x0;
-            puStack_158 = puVar11;
-            puStack_118 = puVar18;
-            UIButtonBase::AddObject(puVar16,0,puStack_10c,8);
-            puVar16 = puVar6;
-            puVar22 = (undefined4 *)0x0;
-            if (*(int *)(unaff_r11 + 0x44) == 0) goto LAB_001f9dcc;
-            puStack_154 = (undefined4 *)0x0;
-            puStack_158 = puVar11;
-            puStack_110 = puVar11;
-            UIButtonBase::AddObject(*(int *)(unaff_r11 + 0x44),1,puVar6,8);
-            puVar11 = puVar18;
+          unaff_r11 = (UISliderStage_UIStageIcon *)func_0x00e919f4(*(undefined4 *)puVar10);
+          UISliderStage.UIStageIcon::_ctor(unaff_r11,(void *)0x0);
+          pUVar22 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar9);
+          UIClickButton::_ctor((UIClickButton *)pUVar22,(void *)0x0);
+          __this_02 = pUVar35;
+          pUVar39 = pUVar25;
+          __this_03 = pUVar23;
+          if (unaff_r11 == (UISliderStage_UIStageIcon *)0x0) goto LAB_001f9dcc;
+          unaff_r11->m_background = (UIClickButton *)pUVar22;
+          __this_03 = (UISliderStage *)pUVar23->m_IconHeight;
+          pUVar25 = (UISliderStage *)___modsi3(pUVar35,pUVar23->m_LockIconWidth);
+          pUVar39 = pUVar25;
+          if (__this_03 == (UISliderStage *)0x1) {
+            unaff_r6 = pUVar23;
+            if (pUVar22 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)pUVar22,0,(UnitUI *)pUVar24,8,(int)pUVar25,(void *)0x0);
+            pUVar22 = pUVar24;
+            __this_03 = (UISliderStage *)0x0;
+            if (unaff_r11->m_background == (UIClickButton *)0x0) goto LAB_001f9dcc;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)unaff_r11->m_background,1,(UnitUI *)pUVar24,8,(int)pUVar25,
+                       (void *)0x0);
           }
           else {
-            if (puVar22 == (undefined4 *)0x2) {
-              puStack_118 = puVar18;
-              if (puVar16 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar22 = (undefined4 *)0x0;
-              puStack_154 = (undefined4 *)0x0;
-              puStack_158 = puVar11;
-              UIButtonBase::AddObject(puVar16,0,puStack_10c,9);
-              iVar8 = *(int *)(unaff_r11 + 0x44);
-              puVar18 = puVar11;
-              puVar21 = puVar6;
-              if (iVar8 == 0) goto LAB_001f9dcc;
-              uVar7 = 9;
+            if (__this_03 == (UISliderStage *)0x2) {
+              unaff_r6 = pUVar23;
+              if (pUVar22 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              __this_03 = (UISliderStage *)0x0;
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)pUVar22,0,(UnitUI *)pUVar24,9,(int)pUVar25,(void *)0x0);
+              pUVar37 = unaff_r11->m_background;
+              __this_02 = pUVar25;
+              pUVar39 = pUVar24;
+              if (pUVar37 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+              iVar26 = 9;
             }
             else {
-              puStack_118 = puVar18;
-              if (puVar16 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar22 = (undefined4 *)0x0;
-              puStack_154 = (undefined4 *)0x0;
-              puStack_158 = puVar11;
-              UIButtonBase::AddObject(puVar16,0,puStack_10c,10);
-              iVar8 = *(int *)(unaff_r11 + 0x44);
-              puVar18 = puVar11;
-              puVar21 = puVar6;
-              if (iVar8 == 0) goto LAB_001f9dcc;
-              uVar7 = 10;
+              unaff_r6 = pUVar23;
+              if (pUVar22 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              __this_03 = (UISliderStage *)0x0;
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)pUVar22,0,(UnitUI *)pUVar24,10,(int)pUVar25,(void *)0x0);
+              pUVar37 = unaff_r11->m_background;
+              __this_02 = pUVar25;
+              pUVar39 = pUVar24;
+              if (pUVar37 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+              iVar26 = 10;
             }
-            puStack_154 = (undefined4 *)0x0;
-            puStack_158 = puVar11;
-            puStack_110 = puVar11;
-            UIButtonBase::AddObject(iVar8,1,puVar6,uVar7);
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)pUVar37,1,(UnitUI *)pUVar24,iVar26,(int)pUVar25,(void *)0x0);
+            __this_02 = pUVar25;
           }
-          iVar8 = *(int *)(unaff_r11 + 0x44);
-          puVar16 = (undefined4 *)0x0;
-          puVar18 = puVar11;
-          puVar21 = puVar6;
-          puVar22 = (undefined4 *)0x0;
-          if (iVar8 == 0) goto LAB_001f9dcc;
-          UIButtonBase::GetObjectRect(&uStack_c8,iVar8,0,0);
-          puStack_158 = puStack_bc;
-          puStack_154 = (undefined4 *)0x0;
-          UIClickButton::set_Rect(iVar8,uStack_c8,uStack_c4,uStack_c0);
-          puVar16 = (undefined4 *)func_0x00e919f4(*puStack_114);
-          UIImage::_ctor(puVar16,0);
-          *(undefined4 **)(unaff_r11 + 0x3c) = puVar16;
-          if (puVar10[0x17] == 1) {
-            iVar8 = *piStack_128;
-            if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+          pUVar37 = unaff_r11->m_background;
+          pUVar22 = (UISliderStage *)0x0;
+          unaff_r6 = pUVar23;
+          pUVar39 = pUVar24;
+          __this_03 = (UISliderStage *)0x0;
+          if (pUVar37 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+          UVar42 = UIButtonBase::GetObjectRect(&UStack_c8,(int)pUVar37,(void *)0x0);
+          UIClickButton::set_Rect(pUVar37,UVar42,UStack_c8.klass);
+          pUVar22 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar8);
+          UIImage::_ctor((UIImage *)pUVar22,(void *)0x0);
+          unaff_r11->m_Lock = (UIImage *)pUVar22;
+          if (pUVar23->m_IconHeight == 1) {
+            iVar26 = *(int *)puVar6;
+            if (((*(byte *)(iVar26 + 0xad) & 1) != 0) && (*(int *)(iVar26 + 0x60) == 0)) {
               func_0x00e97f1c();
-              iVar8 = *piStack_128;
+              iVar26 = *(int *)puVar6;
             }
-            if ((int)puStack_110 < *(int *)(*(int *)(iVar8 + 0x50) + 0x50)) {
-              if (((*(byte *)(*piStack_140 + 0xad) & 1) != 0) &&
-                 (*(int *)(*piStack_140 + 0x60) == 0)) {
+            if ((int)pUVar25 < *(int *)(*(int *)(iVar26 + 0x50) + 0x50)) {
+              if (((*(byte *)(*(int *)puVar30 + 0xad) & 1) != 0) &&
+                 (*(int *)(*(int *)puVar30 + 0x60) == 0)) {
                 func_0x00e97f1c();
               }
-              iVar8 = GameApp::GetInstance(0,0);
-              puVar22 = puVar10;
-              if (((iVar8 == 0) || (iVar8 = GameApp::GetUserState(iVar8,0), iVar8 == 0)) ||
-                 (piVar9 = (int *)UserState::GetStageState(iVar8,0), piVar9 == (int *)0x0))
-              goto LAB_001f9dcc;
-              if (*(char *)((int)piVar9 +
-                           (int)puStack_110 * *(int *)(*piVar9 + 0x80) * *(int *)(piVar9[2] + 8) +
+              pGVar15 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+              __this_03 = pUVar23;
+              if (((pGVar15 == (GameApp *)0x0) ||
+                  (pUVar16 = GameApp::GetUserState(pGVar15,(void *)0x0), pUVar16 == (UserState *)0x0
+                  )) || (piVar18 = UserState::GetStageState(pUVar16,(void *)0x0),
+                        piVar18 == (int *)0x0)) goto LAB_001f9dcc;
+              if (*(char *)((int)piVar18 +
+                           (int)pUVar25 * *(int *)(*piVar18 + 0x80) * *(int *)(piVar18[2] + 8) +
                            0x10) == '\0') {
-                if (*(int *)(unaff_r11 + 0x3c) == 0) goto LAB_001f9dcc;
-                puStack_158 = (undefined4 *)0x0;
-                UIImage::AddObject(*(int *)(unaff_r11 + 0x3c),puVar6,0,0x1c);
-                puVar16 = *(undefined4 **)(unaff_r11 + 0x3c);
-                puVar22 = (undefined4 *)0x0;
-                if (puVar16 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                UIImage::GetObjectRect(&uStack_d8,puVar16,0);
-                puStack_158 = puStack_cc;
-                puStack_154 = (undefined4 *)0x0;
-                UIImage::set_Rect(puVar16,uStack_d8,uStack_d4,uStack_d0);
-                *(undefined1 *)(unaff_r11 + 0x40) = 1;
+                if (unaff_r11->m_Lock == (UIImage *)0x0) goto LAB_001f9dcc;
+                UIImage::AddObject(unaff_r11->m_Lock,(UnitUI *)pUVar24,0,0x1c,(void *)0x0);
+                pUVar22 = (UISliderStage *)unaff_r11->m_Lock;
+                __this_03 = (UISliderStage *)0x0;
+                if (pUVar22 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                UVar42 = UIImage::GetObjectRect((UIImage *)(auStack_e8 + 0x10),pUVar22);
+                UIImage::set_Rect((UIImage *)pUVar22,UVar42,(void *)auStack_e8._16_4_);
+                unaff_r11->m_bLock = true;
               }
             }
           }
-          puVar22 = puVar10;
-          if (puVar6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-          puStack_158 = (undefined4 *)0x1f;
-          puStack_154 = (undefined4 *)0x0;
-          puStack_10c = puVar6;
-          UnitUI::GetModulePositionRect(&puStack_e8,puVar6,0,0);
-          uVar7 = uStack_e4;
-          puVar18 = puStack_e8;
-          uStack_120 = uStack_e0;
-          puStack_124 = puStack_dc;
-          unaff_r6 = (undefined4 *)func_0x00e919f4(*puStack_114);
-          UIImage::_ctor(unaff_r6,0);
-          puVar21 = puStack_110;
-          *(undefined4 **)(unaff_r11 + 0x48) = unaff_r6;
-          if (puVar10[0x17] == 2) {
-            iVar8 = *piStack_138;
-            if ((*(byte *)(iVar8 + 0xad) & 1) == 0) {
-              uStack_11c = uVar7;
+          __this_03 = pUVar23;
+          if (pUVar24 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+          UnitUI::GetModulePositionRect((UnitUI *)auStack_e8,(int)pUVar24,0,0,(void *)0x1f);
+          __this_02 = (UISliderStage *)auStack_e8._0_4_;
+          unaff_r6 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar8);
+          value_00.m_YMin = (float)extraout_var_01._0_4_;
+          value_00.m_Width = (float)extraout_var_01._4_4_;
+          value_00.m_Height = (float)extraout_var_01._8_4_;
+          value_00.m_XMin = extraout_s0;
+          UIImage::_ctor((UIImage *)unaff_r6,(void *)0x0);
+          unaff_r11->m_level = (UIImage *)unaff_r6;
+          if (pUVar23->m_IconHeight == 2) {
+            iVar26 = *(int *)puVar7;
+            if (((*(byte *)(iVar26 + 0xad) & 1) != 0) && (*(int *)(iVar26 + 0x60) == 0)) {
+              value_00.m_XMin = (float)func_0x00e97f1c();
+              value_00.m_YMin = (float)extraout_var_02._0_4_;
+              value_00.m_Width = (float)extraout_var_02._4_4_;
+              value_00.m_Height = (float)extraout_var_02._8_4_;
+              iVar26 = *(int *)puVar7;
             }
-            else {
-              uStack_11c = uVar7;
-              if (*(int *)(iVar8 + 0x60) == 0) {
-                func_0x00e97f1c();
-                iVar8 = *piStack_138;
-              }
+            __this_03 = *(UISliderStage **)(*(int *)(iVar26 + 0x50) + 0x3c);
+            if (((*(byte *)(*(int *)puVar6 + 0xad) & 1) != 0) &&
+               (*(int *)(*(int *)puVar6 + 0x60) == 0)) {
+              value_00.m_XMin = (float)func_0x00e97f1c();
+              value_00.m_YMin = (float)extraout_var_05._0_4_;
+              value_00.m_Width = (float)extraout_var_05._4_4_;
+              value_00.m_Height = (float)extraout_var_05._8_4_;
             }
-            puVar21 = puStack_110;
-            puVar22 = *(undefined4 **)(*(int *)(iVar8 + 0x50) + 0x3c);
-            if (((*(byte *)(*piStack_128 + 0xad) & 1) != 0) && (*(int *)(*piStack_128 + 0x60) == 0))
-            {
-              func_0x00e97f1c();
-            }
-            puVar16 = (undefined4 *)0x0;
-            if (puVar22 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puVar16 = (undefined4 *)(*(int *)(*(int *)(*piStack_128 + 0x50) + 100) + (int)puVar21);
-            if ((undefined4 *)puVar22[3] <= puVar16) {
+            pUVar22 = (UISliderStage *)0x0;
+            pUVar39 = pUVar25;
+            if (__this_03 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            pUVar22 = (UISliderStage *)
+                      ((int)&pUVar25->klass + *(int *)(*(int *)(*(int *)puVar6 + 0x50) + 100));
+            if ((UISliderStage *)__this_03->m_Id <= pUVar22) {
               func_0x00e89b48();
-              func_0x00e89944();
+              value_00.m_XMin = (float)func_0x00e89944();
+              value_00.m_YMin = (float)extraout_var_06._0_4_;
+              value_00.m_Width = (float)extraout_var_06._4_4_;
+              value_00.m_Height = (float)extraout_var_06._8_4_;
             }
-            if (unaff_r6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puStack_158 = (undefined4 *)0x0;
-            UIImage::AddObject(unaff_r6,puStack_10c,7,
-                               ((undefined *)((int)puVar22 + (int)puVar16))[0x10]);
-            puVar10 = puStack_13c;
+            if (unaff_r6 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pUVar24,7,
+                               (uint)*(byte *)((int)&(pUVar22->m_Rect).m_XMin +
+                                              (int)&__this_03->klass),(void *)0x0);
 LAB_001f9b9c:
-            unaff_r6 = *(undefined4 **)(unaff_r11 + 0x48);
+            unaff_r6 = (UISliderStage *)unaff_r11->m_level;
           }
-          else {
-            uStack_11c = uVar7;
-            if (puVar10[0x17] == 1) {
-              iVar8 = *piStack_138;
-              if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
-                func_0x00e97f1c();
-                iVar8 = *piStack_138;
-              }
-              puVar16 = *(undefined4 **)(*(int *)(iVar8 + 0x50) + 0x3c);
-              if (puVar16 != (undefined4 *)0x0) {
-                if ((undefined4 *)puVar16[3] <= puVar21) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                if (unaff_r6 != (undefined4 *)0x0) {
-                  puStack_158 = (undefined4 *)0x0;
-                  UIImage::AddObject(unaff_r6,puStack_10c,7,
-                                     ((undefined *)((int)puVar16 + (int)puVar21))[0x10]);
-                  goto LAB_001f9b9c;
-                }
-              }
-              goto LAB_001f9dcc;
+          else if (pUVar23->m_IconHeight == 1) {
+            iVar26 = *(int *)puVar7;
+            if (((*(byte *)(iVar26 + 0xad) & 1) != 0) && (*(int *)(iVar26 + 0x60) == 0)) {
+              value_00.m_XMin = (float)func_0x00e97f1c();
+              value_00.m_YMin = (float)extraout_var_03._0_4_;
+              value_00.m_Width = (float)extraout_var_03._4_4_;
+              value_00.m_Height = (float)extraout_var_03._8_4_;
+              iVar26 = *(int *)puVar7;
             }
+            pUVar22 = *(UISliderStage **)(*(int *)(iVar26 + 0x50) + 0x3c);
+            pUVar39 = pUVar25;
+            if (pUVar22 != (UISliderStage *)0x0) {
+              if ((UISliderStage *)pUVar22->m_Id <= pUVar25) {
+                func_0x00e89b48();
+                value_00.m_XMin = (float)func_0x00e89944();
+                value_00.m_YMin = (float)extraout_var_04._0_4_;
+                value_00.m_Width = (float)extraout_var_04._4_4_;
+                value_00.m_Height = (float)extraout_var_04._8_4_;
+              }
+              if (unaff_r6 != (UISliderStage *)0x0) {
+                UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pUVar24,7,
+                                   (uint)*(byte *)((int)&(pUVar25->m_Rect).m_XMin +
+                                                  (int)&pUVar22->klass),(void *)0x0);
+                goto LAB_001f9b9c;
+              }
+            }
+            goto LAB_001f9dcc;
           }
-          puVar16 = (undefined4 *)0x0;
-          puVar22 = puVar10;
-          if (unaff_r6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-          puStack_158 = puStack_124;
-          puStack_154 = (undefined4 *)0x0;
-          UIImage::set_Rect(unaff_r6,puVar18,uStack_11c,uStack_120);
-          *(undefined1 *)(unaff_r11 + 0x4c) = 1;
-          UIControl::set_Id(unaff_r11,puVar21,0);
-          if (*(int *)(unaff_r11 + 0x44) == 0) goto LAB_001f9dcc;
-          UIClickButton::get_Rect(&uStack_f8,*(int *)(unaff_r11 + 0x44),0);
-          puStack_158 = puStack_ec;
-          puStack_154 = (undefined4 *)0x0;
-          UIControl::set_Rect(unaff_r11,uStack_f8,uStack_f4,uStack_f0);
-          unaff_r6 = &uStack_98;
-          uVar7 = *(undefined4 *)(unaff_r11 + 0x44);
+          pUVar22 = (UISliderStage *)0x0;
+          pUVar39 = pUVar25;
+          __this_03 = pUVar23;
+          if (unaff_r6 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+          UIImage::set_Rect((UIImage *)unaff_r6,value_00,__this_02);
+          unaff_r11->m_bLevel = true;
+          UIControl::set_Id((UIControl *)unaff_r11,(int)pUVar25,(void *)0x0);
+          if (unaff_r11->m_background == (UIClickButton *)0x0) goto LAB_001f9dcc;
+          UVar42 = UIClickButton::get_Rect
+                             ((UIClickButton *)(auStack_108 + 0x10),unaff_r11->m_background);
+          UIControl::set_Rect((UIControl *)unaff_r11,UVar42,(void *)auStack_108._16_4_);
+          unaff_r6 = (UISliderStage *)&UStack_c8.m_ClipRect.m_Height;
+          pUVar37 = unaff_r11->m_background;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*puStack_94)(uStack_98,uVar7);
-          uVar7 = *(undefined4 *)(unaff_r11 + 0x3c);
+          (**(code **)UStack_c8.m_SpriteSet)(UStack_c8.m_ClipRect.m_Height,pUVar37);
+          pUVar21 = unaff_r11->m_Lock;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*puStack_94)(uStack_98,uVar7);
-          puVar16 = *(undefined4 **)(unaff_r11 + 0x48);
+          (**(code **)UStack_c8.m_SpriteSet)(UStack_c8.m_ClipRect.m_Height,pUVar21);
+          pUVar22 = (UISliderStage *)unaff_r11->m_level;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*puStack_94)(uStack_98,puVar16);
+          (**(code **)UStack_c8.m_SpriteSet)(UStack_c8.m_ClipRect.m_Height,pUVar22);
           func_0x00e97d5c(unaff_r6,0xe,unaff_r11);
-          (*(code *)*puStack_94)(uStack_98);
-          puVar18 = puStack_118;
-          if (puVar10[0x12] == 0) goto LAB_001f9dcc;
+          (**(code **)UStack_c8.m_SpriteSet)(UStack_c8.m_ClipRect.m_Height);
+          __this_02 = pUVar35;
+          if ((pUVar23->m_showRect).m_XMin == 0.0) goto LAB_001f9dcc;
           func_0x00e97d5c(unaff_r6,0x11);
-          (*(code *)*puStack_94)(uStack_98,unaff_r11);
-          puVar18 = (undefined4 *)((int)puVar18 + 1);
-        } while ((int)puVar18 < iStack_12c);
+          (**(code **)UStack_c8.m_SpriteSet)(UStack_c8.m_ClipRect.m_Height,unaff_r11);
+          pUVar35 = (UISliderStage *)((int)&pUVar35->klass + 1);
+        } while ((int)pUVar35 < iVar17);
       }
-      unaff_r6 = puVar10;
-      puVar22 = puVar10;
-      if (puStack_10c != (undefined4 *)0x0) {
-        unaff_r11 = 0;
-        puStack_158 = (undefined4 *)0x2;
-        puStack_154 = (undefined4 *)0x0;
-        UnitUI::GetModulePositionRect(auStack_108,puStack_10c,0,0);
-        uStack_a8 = auStack_108._0_8_;
-        uStack_a0 = auStack_108._8_8_;
-        puVar16 = (undefined4 *)UnityEngine.Rect::get_y(&uStack_a8,0);
-        puVar13 = PTR_DAT_0127ccd8;
-        iVar8 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar8 = *(int *)puVar13;
+      __this_02 = pUVar35;
+      unaff_r6 = pUVar23;
+      pUVar39 = pUVar25;
+      __this_03 = pUVar23;
+      if (pUVar24 != (UISliderStage *)0x0) {
+        unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+        UVar42 = UnitUI::GetModulePositionRect((UnitUI *)auStack_108,(int)pUVar24,0,0,(void *)0x2);
+        UStack_c8._32_8_ = auStack_108._0_8_;
+        UStack_c8.m_ClipRect._4_8_ = auStack_108._8_8_;
+        __this_04.m_XMin = UnityEngine.Rect::get_y(UVar42,&UStack_c8.m_Visible);
+        puVar30 = PTR_DAT_0127ccd8;
+        __this_04.m_YMin = (float)extraout_var_07._0_4_;
+        __this_04.m_Width = (float)extraout_var_07._4_4_;
+        __this_04.m_Height = (float)extraout_var_07._8_4_;
+        iVar26 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar26 + 0xad) & 1) != 0) && (*(int *)(iVar26 + 0x60) == 0)) {
+          __this_04.m_XMin = (float)func_0x00e97f1c();
+          __this_04.m_YMin = (float)extraout_var_08._0_4_;
+          __this_04.m_Width = (float)extraout_var_08._4_4_;
+          __this_04.m_Height = (float)extraout_var_08._8_4_;
+          iVar26 = *(int *)puVar30;
         }
-        puVar18 = *(undefined4 **)(*(int *)(iVar8 + 0x50) + 8);
-        puVar22 = (undefined4 *)UnityEngine.Rect::get_height(&uStack_a8,0);
-        puStack_154 = (undefined4 *)0x0;
-        puStack_158 = puVar22;
-        UnityEngine.Rect::_ctor(&uStack_b8,0,puVar16,puVar18);
-        puVar21 = puVar10;
-        if (puVar10[0x12] != 0) {
-          unaff_r11 = 0;
-          puVar16 = uStack_b0._4_4_;
-          puStack_158 = uStack_b0._4_4_;
-          puStack_154 = (undefined4 *)0x0;
-          UISliderStage::SetClipRect
-                    (puVar10[0x12],(undefined4 *)uStack_b8,uStack_b8._4_4_,(undefined4 *)uStack_b0);
-          uVar7 = UnityEngine.Rect::get_width(&uStack_a8,0);
-          if (puVar10[0x12] != 0) {
-            uVar24 = FloatVectorAdd(CONCAT44(uVar7,uVar7),CONCAT44(extraout_s1,uRam001f9dd0),2);
-            puVar16 = (undefined4 *)uStack_b0;
-            puVar6 = uStack_b8._4_4_;
-            uVar25 = FixedToFP(CONCAT44(iStack_12c,iStack_12c),0,0,0,0x20);
-            puVar18 = uStack_b0._4_4_;
-            puStack_158 = (undefined4 *)uStack_b8;
-            puStack_154 = uStack_b8._4_4_;
-            puStack_150 = (undefined4 *)uStack_b0;
-            puStack_14c = uStack_b0._4_4_;
-            uStack_148 = 0;
-            uVar25 = FloatVectorMult(uVar25,uVar24,2,0x20);
-            UISliderStage::SetScroller(puVar10[0x12],0,(int)uVar25,(int)uVar24);
-            unaff_r6 = (undefined4 *)PTR_DAT_0127cb44;
-            if (puVar10[0x17] == 1) {
-              puVar11 = (undefined4 *)puVar10[0x12];
-              unaff_r6 = puVar6;
-              if (puVar11 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar13 = (undefined *)(uint)*(byte *)(puVar10 + 0x16);
+        __this_02 = *(UISliderStage **)(*(int *)(iVar26 + 0x50) + 8);
+        __this_05.m_XMin = UnityEngine.Rect::get_height(__this_04,&UStack_c8.m_Visible);
+        __this_05.m_YMin = (float)extraout_var_09._0_4_;
+        __this_05.m_Width = (float)extraout_var_09._4_4_;
+        __this_05.m_Height = (float)extraout_var_09._8_4_;
+        UnityEngine.Rect::_ctor(__this_05,left_00,top_00,width_00,height_00,&UStack_c8.m_Rect);
+        pUVar25 = (UISliderStage *)(pUVar23->m_showRect).m_XMin;
+        pUVar22 = extraout_r0;
+        pUVar39 = pUVar23;
+        __this_03 = extraout_r0_00;
+        if (pUVar25 != (UISliderStage *)0x0) {
+          unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+          pUVar22 = (UISliderStage *)UStack_c8.m_Rect.m_Height;
+          UISliderStage::SetClipRect(pUVar25,__this_05,(void *)UStack_c8.m_Rect.m_XMin);
+          UnityEngine.Rect::get_width(__this_05,&UStack_c8.m_Visible);
+          pUVar25 = (UISliderStage *)(pUVar23->m_showRect).m_XMin;
+          auVar43._4_12_ = extraout_var_10;
+          auVar43._0_4_ = 0xc37a0000;
+          __this_03 = extraout_r0_00;
+          if (pUVar25 != (UISliderStage *)0x0) {
+            uVar40 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),auVar43._0_8_,2);
+            pUVar22 = (UISliderStage *)UStack_c8.m_Rect.m_Width;
+            fVar11 = UStack_c8.m_Rect.m_YMin;
+            uVar44 = FixedToFP(CONCAT44(iVar17,iVar17),0,0,0,0x20);
+            __this_02 = (UISliderStage *)UStack_c8.m_Rect.m_Height;
+            uVar44 = FloatVectorMult(uVar44,uVar40,2,0x20);
+            rct.m_XMin = (undefined4)((ulonglong)uVar44 >> 0x20);
+            rct.m_YMin = (float)extraout_s4;
+            rct.m_Height = (float)extraout_s6;
+            rct.m_Width = (float)extraout_s5;
+            UISliderStage::SetScroller
+                      (pUVar25,(float)uVar40,(float)((ulonglong)uVar40 >> 0x20),(float)uVar44,rct,
+                       (void *)0x0);
+            unaff_r6 = (UISliderStage *)PTR_DAT_0127cb44;
+            if (pUVar23->m_IconHeight == 1) {
+              pUVar25 = (UISliderStage *)(pUVar23->m_showRect).m_XMin;
+              unaff_r6 = (UISliderStage *)fVar11;
+              __this_03 = extraout_r0_00;
+              if (pUVar25 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              puVar30 = (undefined *)(uint)(byte)pUVar23->m_IconWidth;
             }
             else {
-              puVar18 = (undefined4 *)(uint)*(byte *)(puVar10 + 0x16);
-              puVar11 = (undefined4 *)puVar10[0x12];
-              iVar8 = *(int *)PTR_DAT_0127cb44;
-              puVar16 = puVar11;
-              if (puVar10[0x17] == 2) {
-                if (((*(ushort *)(iVar8 + 0xac) & 0x100) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+              __this_02 = (UISliderStage *)(uint)(byte)pUVar23->m_IconWidth;
+              pUVar25 = (UISliderStage *)(pUVar23->m_showRect).m_XMin;
+              iVar17 = *(int *)PTR_DAT_0127cb44;
+              pUVar22 = pUVar25;
+              if (pUVar23->m_IconHeight == 2) {
+                if (((*(ushort *)(iVar17 + 0xac) & 0x100) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
                   func_0x00e97f1c();
                 }
-                if (puVar11 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                iVar8 = -*(int *)(*(int *)(*unaff_r6 + 0x50) + 100);
+                __this_03 = extraout_r0_00;
+                if (pUVar25 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                iVar17 = -*(int *)(*(int *)(*(int *)unaff_r6 + 0x50) + 100);
               }
               else {
-                if (((*(ushort *)(iVar8 + 0xac) & 0x100) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+                if (((*(ushort *)(iVar17 + 0xac) & 0x100) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
                   func_0x00e97f1c();
-                  iVar8 = *unaff_r6;
+                  iVar17 = *(int *)unaff_r6;
                 }
-                if (puVar11 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                iVar8 = -*(int *)(*(int *)(iVar8 + 0x50) + 100) -
-                        *(int *)(*(int *)(iVar8 + 0x50) + 0x60);
+                __this_03 = extraout_r0_00;
+                if (pUVar25 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                iVar17 = -*(int *)(*(int *)(iVar17 + 0x50) + 100) -
+                         *(int *)(*(int *)(iVar17 + 0x50) + 0x60);
               }
-              puVar13 = (undefined *)((int)puVar18 + iVar8);
+              puVar30 = (undefined *)((int)&__this_02->klass + iVar17);
             }
-            UISliderStage::SetSelection(puVar11,puVar13,0);
+            UISliderStage::SetSelection(pUVar25,(int)puVar30,(void *)0x0);
             return;
           }
         }
@@ -1797,317 +1930,344 @@ LAB_001f9b9c:
     }
   }
 LAB_001f9dcc:
-  uVar7 = 0x1f9dd1;
-  uVar24 = func_0x00e899f0();
-  iVar8 = (int)uVar24;
-  *extraout_r3 = (int)((ulonglong)uVar24 >> 0x20);
+  uVar14 = 0x1f9dd1;
+  uVar40 = func_0x00e899f0();
+  pNVar29 = (NetStageChoiseUI *)uVar40;
+  *extraout_r3 = (int)((ulonglong)uVar40 >> 0x20);
   extraout_r3[1] = extraout_r3;
-  extraout_r3[2] = puVar16;
-  extraout_r3[3] = puVar18;
+  extraout_r3[2] = pUVar22;
+  extraout_r3[3] = __this_02;
   extraout_r3[4] = unaff_r6;
   do {
-    *(undefined4 *)((int)ppuVar23 + -4) = uVar7;
-    *(int ***)((int)ppuVar23 + -8) = ppiVar20;
-    *(undefined4 **)((int)ppuVar23 + -0xc) = unaff_r6;
-    *(undefined4 **)((int)ppuVar23 + -0x10) = puVar18;
-    *(undefined4 **)((int)ppuVar23 + -0x14) = puVar16;
-    puVar1 = (undefined8 *)((int)ppuVar23 + -8);
-    *(int *)((int)ppuVar23 + -0x18) = unaff_r11;
-    *(undefined4 **)((int)ppuVar23 + -0x1c) = puVar22;
-    *(undefined4 **)((int)ppuVar23 + -0x20) = puVar21;
-    puVar17 = (undefined8 *)((uint)((int)ppuVar23 + -0x60) & 0xfffffff0);
-    *puVar17 = unaff_d8;
-    puVar17[1] = unaff_d9;
-    puVar17[2] = unaff_d10;
-    puVar17[3] = unaff_d11;
-    puVar17[4] = unaff_d12;
-    puVar17[5] = unaff_d13;
-    *(undefined4 *)(puVar17 + 6) = unaff_s28;
-    *(undefined4 *)((int)puVar17 + 0x34) = unaff_s29;
-    *(undefined4 *)(puVar17 + 7) = unaff_s30;
-    *(undefined4 *)((int)puVar17 + 0x3c) = unaff_s31;
-    iVar19 = iRam001fa344;
-    *(int *)((int)puVar17 - 0x3c) = iVar8;
-    uVar5 = uRam001fa348;
-    puVar18 = (undefined4 *)(uint)bRam0141e4c4;
-    *(undefined **)((int)puVar17 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
-    *(int *)(puVar17 + -3) = iVar19 + 0x1f9e10;
-    *(undefined8 **)((int)puVar17 - 0x14) = puVar1;
-    *(undefined8 **)((int)puVar17 - 0xc) = puVar17 + -0x1a;
-    *(uint *)(puVar17 + -2) = (uVar5 | 1) + 0x1f9e24;
-    __Unwind_SjLj_Register((int)puVar17 - 0x34);
-    if (puVar18 == (undefined4 *)0x0) {
-      puVar18 = (undefined4 *)0xffffffff;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e7f8(0x3b4);
-      *(undefined4 *)PTR_DAT_0127d1d0 = uVar7;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e7f8(7);
-      *(undefined4 *)PTR_DAT_0127c314 = uVar7;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e7f8(0xd6);
-      *(undefined4 *)PTR_DAT_0127cb44 = uVar7;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e7f8(0x147);
-      *(undefined4 *)PTR_DAT_0127d3a0 = uVar7;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e864(0x800001e1);
-      *(undefined4 *)PTR_DAT_0127d2a4 = uVar7;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e864(0x800001e2);
-      *(undefined4 *)PTR_DAT_0127d184 = uVar7;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      uVar7 = func_0x00e8e864(0x800001e3);
-      *(undefined4 *)PTR_DAT_0127d138 = uVar7;
+    *(undefined4 *)((int)puVar33 + -4) = uVar14;
+    *(void ****)(puVar33 + -1) = pppvVar38;
+    *(UISliderStage **)((int)puVar33 + -0xc) = unaff_r6;
+    *(UISliderStage **)(puVar33 + -2) = __this_02;
+    *(UISliderStage **)((int)puVar33 + -0x14) = pUVar22;
+    puVar1 = puVar33 + -1;
+    *(UISliderStage_UIStageIcon **)(puVar33 + -3) = unaff_r11;
+    *(UISliderStage **)((int)puVar33 + -0x1c) = __this_03;
+    *(UISliderStage **)(puVar33 + -4) = pUVar39;
+    puVar33 = (undefined8 *)((uint)(puVar33 + -0xc) & 0xfffffff0);
+    *puVar33 = unaff_d8;
+    puVar33[1] = unaff_d9;
+    puVar33[2] = unaff_d10;
+    puVar33[3] = unaff_d11;
+    puVar33[4] = unaff_d12;
+    puVar33[5] = unaff_d13;
+    *(undefined4 *)(puVar33 + 6) = unaff_s28;
+    *(undefined4 *)((int)puVar33 + 0x34) = unaff_s29;
+    *(undefined4 *)(puVar33 + 7) = unaff_s30;
+    *(undefined4 *)((int)puVar33 + 0x3c) = unaff_s31;
+    *(NetStageChoiseUI **)((int)puVar33 - 0x3c) = pNVar29;
+    __this_02 = (UISliderStage *)(uint)bRam0141e4c4;
+    *(undefined **)((int)puVar33 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
+    *(undefined **)(puVar33 + -3) = &UNK_0125b18c;
+    *(undefined8 **)((int)puVar33 - 0x14) = puVar1;
+    *(undefined8 **)((int)puVar33 - 0xc) = puVar33 + -0x1a;
+    *(undefined **)(puVar33 + -2) = &UNK_001f9fad;
+    __Unwind_SjLj_Register((int)puVar33 - 0x34);
+    if (__this_02 == (UISliderStage *)0x0) {
+      __this_02 = (UISliderStage *)0xffffffff;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(0x3b4);
+      *(undefined4 *)PTR_DAT_0127d1d0 = uVar14;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(7);
+      *(undefined4 *)PTR_DAT_0127c314 = uVar14;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(0xd6);
+      *(undefined4 *)PTR_DAT_0127cb44 = uVar14;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e7f8(0x147);
+      *(undefined4 *)PTR_DAT_0127d3a0 = uVar14;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e864(0x800001e1);
+      *(undefined4 *)PTR_DAT_0127d2a4 = uVar14;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e864(0x800001e2);
+      *(undefined4 *)PTR_DAT_0127d184 = uVar14;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      uVar14 = func_0x00e8e864(0x800001e3);
+      *(undefined4 *)PTR_DAT_0127d138 = uVar14;
       bRam0141e4c4 = 1;
     }
     unaff_s28 = 0;
     unaff_s29 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     unaff_s30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     unaff_s31 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    puVar13 = (undefined *)0xffffffff;
-    *(undefined4 *)((int)puVar17 - 0x54) = 0;
-    *(undefined4 *)(puVar17 + -10) = unaff_s29;
-    *(undefined4 *)((int)puVar17 - 0x4c) = unaff_s30;
-    *(undefined4 *)(puVar17 + -9) = unaff_s31;
-    *(undefined4 *)((int)puVar17 - 100) = 0;
-    *(undefined4 *)(puVar17 + -0xc) = unaff_s29;
-    *(undefined4 *)((int)puVar17 - 0x5c) = unaff_s30;
-    *(undefined4 *)(puVar17 + -0xb) = unaff_s31;
-    *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-    iVar8 = Res2DManager::GetInstance(0,0);
-    if (iVar8 == 0) {
+    puVar30 = (undefined *)0xffffffff;
+    *(undefined4 *)((int)puVar33 - 0x54) = 0;
+    *(undefined4 *)(puVar33 + -10) = unaff_s29;
+    *(undefined4 *)((int)puVar33 - 0x4c) = unaff_s30;
+    *(undefined4 *)(puVar33 + -9) = unaff_s31;
+    *(undefined4 *)((int)puVar33 - 100) = 0;
+    *(undefined4 *)(puVar33 + -0xc) = unaff_s29;
+    *(undefined4 *)((int)puVar33 - 0x5c) = unaff_s30;
+    *(undefined4 *)(puVar33 + -0xb) = unaff_s31;
+    *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+    pRVar19 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar19 == (Res2DManager *)0x0) {
 LAB_001fa320:
-      *(undefined **)(puVar17 + -6) = puVar13;
+      *(undefined **)(puVar33 + -6) = puVar30;
       func_0x00e899f0();
     }
     else {
-      puVar13 = *(undefined **)(iVar8 + 0x1c);
-      if (puVar13 == (undefined *)0x0) {
+      puVar30 = pRVar19->vUI;
+      if (puVar30 == (undefined *)0x0) {
 LAB_001fa316:
-        *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+        *(undefined4 *)(puVar33 + -6) = 0xffffffff;
         func_0x00e899f0();
         goto LAB_001fa320;
       }
-      if (*(uint *)(puVar13 + 0xc) < 4) {
-        puVar18 = (undefined4 *)0xffffffff;
-        *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+      if (*(uint *)(puVar30 + 0xc) < 4) {
+        __this_02 = (UISliderStage *)0xffffffff;
+        *(undefined4 *)(puVar33 + -6) = 0xffffffff;
         func_0x00e89b48();
-        *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+        *(undefined4 *)(puVar33 + -6) = 0xffffffff;
         func_0x00e89944();
       }
-      *(undefined4 *)(puVar17 + -7) = *(undefined4 *)(puVar13 + 0x1c);
-      iVar8 = *(int *)(*(int *)((int)puVar17 - 0x3c) + 0x50);
-      if (iVar8 == 0) goto LAB_001fa316;
-      uVar7 = *(undefined4 *)PTR_DAT_0127d2a4;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+      *(undefined4 *)(puVar33 + -7) = *(undefined4 *)(puVar30 + 0x1c);
+      pvVar31 = *(void **)(*(int *)((int)puVar33 - 0x3c) + 0x50);
+      if (pvVar31 == (void *)0x0) goto LAB_001fa316;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
       System.Collections.Generic.List<Cookie>::GetEnumerator
-                ((undefined4 *)((int)puVar17 - 0x74U),iVar8,uVar7);
-      uVar7 = *(undefined4 *)(puVar17 + -0xe);
-      uVar12 = *(undefined4 *)((int)puVar17 - 0x6c);
-      uVar15 = *(undefined4 *)(puVar17 + -0xd);
-      *(undefined4 *)((int)puVar17 - 0x54) = *(undefined4 *)((int)puVar17 - 0x74U);
-      *(undefined4 *)(puVar17 + -10) = uVar7;
-      *(undefined4 *)((int)puVar17 - 0x4c) = uVar12;
-      *(undefined4 *)(puVar17 + -9) = uVar15;
-      *(undefined **)(puVar17 + -0x17) = PTR_DAT_0127d138;
-      *(undefined **)((int)puVar17 - 0xbc) = PTR_DAT_0127d184;
+                ((undefined4 *)((int)puVar33 - 0x74U),pvVar31);
+      uVar14 = *(undefined4 *)(puVar33 + -0xe);
+      uVar34 = *(undefined4 *)((int)puVar33 - 0x6c);
+      uVar5 = *(undefined4 *)(puVar33 + -0xd);
+      *(undefined4 *)((int)puVar33 - 0x54) = *(undefined4 *)((int)puVar33 - 0x74U);
+      *(undefined4 *)(puVar33 + -10) = uVar14;
+      *(undefined4 *)((int)puVar33 - 0x4c) = uVar34;
+      *(undefined4 *)(puVar33 + -9) = uVar5;
+      *(undefined **)(puVar33 + -0x17) = PTR_DAT_0127d138;
+      *(undefined **)((int)puVar33 - 0xbc) = PTR_DAT_0127d184;
       while( true ) {
-        uVar7 = **(undefined4 **)(puVar17 + -0x17);
-        *(undefined4 *)(puVar17 + -6) = 2;
-        iVar8 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          ((int)puVar17 - 0x54,uVar7);
-        puVar13 = PTR_DAT_0127d1d0;
-        if (iVar8 != 1) break;
-        uVar7 = **(undefined4 **)((int)puVar17 - 0xbc);
-        *(undefined4 *)(puVar17 + -6) = 3;
-        uVar7 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          ((int)puVar17 - 0x54,uVar7);
-        uVar12 = *(undefined4 *)((int)puVar17 - 0x3c);
-        *(undefined4 *)(puVar17 + -6) = 1;
-        UIPanelX::Remove(uVar12,uVar7,0);
+        pvVar31 = (void *)**(undefined4 **)(puVar33 + -0x17);
+        *(undefined4 *)(puVar33 + -6) = 2;
+        bVar13 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                           ((int)puVar33 - 0x54,pvVar31);
+        puVar30 = PTR_DAT_0127d1d0;
+        if (!bVar13) break;
+        pvVar31 = (void *)**(undefined4 **)((int)puVar33 - 0xbc);
+        *(undefined4 *)(puVar33 + -6) = 3;
+        control = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                            ((int)puVar33 - 0x54,pvVar31);
+        pUVar27 = *(UIPanelX **)((int)puVar33 - 0x3c);
+        *(undefined4 *)(puVar33 + -6) = 1;
+        UIPanelX::Remove(pUVar27,(UIControl *)control,(void *)0x0);
       }
-      puVar21 = (undefined4 *)0x0;
-      puVar18 = (undefined4 *)0x1;
-      auVar4 = *(undefined1 (*) [16])((int)puVar17 - 0x54);
-      unaff_r6 = (undefined4 *)0xffffffff;
-      *(longlong *)((int)puVar17 - 0x84) = auVar4._0_8_;
-      *(longlong *)((int)puVar17 - 0x7c) = auVar4._8_8_;
-      uVar7 = *(undefined4 *)puVar13;
-      *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-      iVar8 = func_0x00e91990(uVar7);
-      if (iVar8 != 0) {
-        uVar7 = *(undefined4 *)PTR_DAT_0127c314;
-        *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-        func_0x00e97d9c((int)puVar17 - 0x44,0,uVar7);
-        uVar7 = *(undefined4 *)((int)puVar17 - 0x44);
-        pcVar14 = (code *)**(undefined4 **)(puVar17 + -8);
-        *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-        (*pcVar14)(uVar7);
-        puVar13 = (undefined *)0x1;
-        if (*(int *)(*(int *)((int)puVar17 - 0x3c) + 0x50) != 0) {
-          puVar18 = (undefined4 *)0xffffffff;
-          uVar12 = *(undefined4 *)((int)puVar17 - 0x3c);
-          *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-          func_0x00e97d5c((int)puVar17 - 0x44,0x17);
-          uVar7 = *(undefined4 *)((int)puVar17 - 0x44);
-          pcVar14 = (code *)**(undefined4 **)(puVar17 + -8);
-          *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-          (*pcVar14)(uVar7);
-          uVar7 = *(undefined4 *)(*(int *)((int)puVar17 - 0x3c) + 0x54);
-          *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-          UIPanelX::Remove(uVar12,uVar7,0);
-          puVar13 = PTR_DAT_0127cb44;
-          iVar8 = *(int *)(*(int *)((int)puVar17 - 0x3c) + 0x5c);
-          if (iVar8 == 2) {
-            iVar8 = *(int *)PTR_DAT_0127cb44;
-            if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
-              *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+      pUVar39 = (UISliderStage *)0x0;
+      __this_02 = (UISliderStage *)0x1;
+      auVar41 = *(undefined1 (*) [16])((int)puVar33 - 0x54);
+      unaff_r6 = (UISliderStage *)0xffffffff;
+      *(longlong *)((int)puVar33 - 0x84) = auVar41._0_8_;
+      *(longlong *)((int)puVar33 - 0x7c) = auVar41._8_8_;
+      uVar14 = *(undefined4 *)puVar30;
+      *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+      iVar17 = func_0x00e91990(uVar14);
+      if (iVar17 != 0) {
+        uVar14 = *(undefined4 *)PTR_DAT_0127c314;
+        *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+        func_0x00e97d9c((int)puVar33 - 0x44,0,uVar14);
+        uVar14 = *(undefined4 *)((int)puVar33 - 0x44);
+        pcVar32 = (code *)**(undefined4 **)(puVar33 + -8);
+        *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+        (*pcVar32)(uVar14);
+        puVar30 = (undefined *)0x1;
+        if (*(int *)(*(int *)((int)puVar33 - 0x3c) + 0x50) != 0) {
+          __this_02 = (UISliderStage *)0xffffffff;
+          pUVar27 = *(UIPanelX **)((int)puVar33 - 0x3c);
+          *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+          func_0x00e97d5c((int)puVar33 - 0x44,0x17);
+          uVar14 = *(undefined4 *)((int)puVar33 - 0x44);
+          pcVar32 = (code *)**(undefined4 **)(puVar33 + -8);
+          *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+          (*pcVar32)(uVar14);
+          pUVar20 = *(UIControl **)(*(int *)((int)puVar33 - 0x3c) + 0x54);
+          *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+          UIPanelX::Remove(pUVar27,pUVar20,(void *)0x0);
+          puVar30 = PTR_DAT_0127cb44;
+          iVar17 = *(int *)(*(int *)((int)puVar33 - 0x3c) + 0x5c);
+          if (iVar17 == 2) {
+            iVar17 = *(int *)PTR_DAT_0127cb44;
+            if (((*(byte *)(iVar17 + 0xad) & 1) != 0) && (*(int *)(iVar17 + 0x60) == 0)) {
+              *(undefined4 *)(puVar33 + -6) = 0xffffffff;
               func_0x00e97f1c();
-              iVar8 = *(int *)puVar13;
+              iVar17 = *(int *)puVar30;
             }
-            piVar9 = (int *)(*(int *)(iVar8 + 0x50) + 0x60);
+            puVar28 = (undefined4 *)(*(int *)(iVar17 + 0x50) + 0x60);
           }
           else {
-            iVar19 = *(int *)PTR_DAT_0127cb44;
-            if (iVar8 == 1) {
-              if (((*(ushort *)(iVar19 + 0xac) & 0x100) != 0) && (*(int *)(iVar19 + 0x60) == 0)) {
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+            iVar26 = *(int *)PTR_DAT_0127cb44;
+            if (iVar17 == 1) {
+              if (((*(ushort *)(iVar26 + 0xac) & 0x100) != 0) && (*(int *)(iVar26 + 0x60) == 0)) {
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar19 = *(int *)puVar13;
+                iVar26 = *(int *)puVar30;
               }
-              piVar9 = (int *)(*(int *)(iVar19 + 0x50) + 100);
+              puVar28 = (undefined4 *)(*(int *)(iVar26 + 0x50) + 100);
             }
             else {
-              if (((*(ushort *)(iVar19 + 0xac) & 0x100) != 0) && (*(int *)(iVar19 + 0x60) == 0)) {
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
+              if (((*(ushort *)(iVar26 + 0xac) & 0x100) != 0) && (*(int *)(iVar26 + 0x60) == 0)) {
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar19 = *(int *)puVar13;
+                iVar26 = *(int *)puVar30;
               }
-              piVar9 = (int *)(*(int *)(iVar19 + 0x50) + 0x5c);
+              puVar28 = (undefined4 *)(*(int *)(iVar26 + 0x50) + 0x5c);
             }
           }
-          unaff_r11 = *piVar9;
-          if (*(int *)(puVar17 + -7) != 0) {
-            uVar7 = *(undefined4 *)(puVar17 + -7);
-            *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-            *(undefined4 *)(puVar17 + -0x1a) = 0x14;
-            *(undefined4 *)((int)puVar17 - 0xcc) = 0;
-            UnitUI::GetModulePositionRect((undefined1 (*) [16])((int)puVar17 - 0x94U),uVar7,0,0);
-            puVar2 = (undefined8 *)((int)puVar17 - 100);
-            auVar4 = *(undefined1 (*) [16])((int)puVar17 - 0x94U);
-            *puVar2 = auVar4._0_8_;
-            *(longlong *)((int)puVar17 - 0x5c) = auVar4._8_8_;
-            *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-            puVar13 = (undefined *)UnityEngine.Rect::get_x(puVar2,0);
-            *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-            uVar7 = UnityEngine.Rect::get_width(puVar2,0);
-            if (0 < unaff_r11) {
-              iVar8 = unaff_r11 * 0x20 + -0x20;
-              puVar21 = (undefined4 *)((int)puVar17 - 100);
-              uVar24 = FloatVectorMult(CONCAT44(uVar7,uVar7),0x3f0000003f000000,2,0x20);
-              uVar25 = FixedToFP(CONCAT44(iVar8,iVar8),0,0,0,0x20);
+          unaff_r11 = (UISliderStage_UIStageIcon *)*puVar28;
+          if (*(int *)(puVar33 + -7) != 0) {
+            iVar17 = *(int *)(puVar33 + -7);
+            __this_00 = (UnitUI *)((int)puVar33 - 0x94);
+            *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+            *(undefined4 *)(puVar33 + -0x1a) = 0x14;
+            *(undefined4 *)((int)puVar33 - 0xcc) = 0;
+            UVar42 = UnitUI::GetModulePositionRect(__this_00,iVar17,0,0,*(void **)(puVar33 + -0x1a))
+            ;
+            method_00 = (undefined8 *)((int)puVar33 - 100);
+            auVar2._0_4_ = __this_00->klass;
+            auVar2._4_4_ = __this_00->monitor;
+            uVar3 = __this_00->vAnim;
+            uVar4 = __this_00->vFrame;
+            auVar2._8_8_ = CONCAT44(uVar4,uVar3);
+            *method_00 = auVar2._0_8_;
+            *(undefined8 *)((int)puVar33 - 0x5c) = auVar2._8_8_;
+            *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+            __this_06.m_XMin = UnityEngine.Rect::get_x(UVar42,method_00);
+            __this_06.m_YMin = (float)extraout_var_11._0_4_;
+            __this_06.m_Width = (float)extraout_var_11._4_4_;
+            __this_06.m_Height = (float)extraout_var_11._8_4_;
+            *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+            UnityEngine.Rect::get_width(__this_06,method_00);
+            pvVar31 = extraout_r2;
+            puVar30 = extraout_r0_02;
+            if (0 < (int)unaff_r11) {
+              iVar17 = (int)unaff_r11 * 0x20 + -0x20;
+              pUVar39 = (UISliderStage *)((int)puVar33 - 100);
+              uVar40 = FloatVectorMult(CONCAT44(extraout_r0_03,extraout_r0_03),0x3f0000003f000000,2,
+                                       0x20);
+              uVar44 = FixedToFP(CONCAT44(iVar17,iVar17),0,0,0,0x20);
               unaff_d10 = 0xbf000000bf000000;
               unaff_d12 = 0x4200000042000000;
-              uVar24 = FloatVectorAdd(CONCAT44(puVar13,puVar13),uVar24,2);
-              *(undefined **)((int)puVar17 - 0xbc) = PTR_DAT_0127d3a0;
-              uVar25 = FloatVectorMult(uVar25,0x3f0000003f000000,2,0x20);
-              iVar8 = 0;
-              unaff_d8 = FloatVectorSub(uVar24,uVar25,2,0x20);
+              uVar40 = FloatVectorAdd(CONCAT44(extraout_r0_02,extraout_r0_02),uVar40,2);
+              *(undefined **)((int)puVar33 - 0xbc) = PTR_DAT_0127d3a0;
+              uVar44 = FloatVectorMult(uVar44,0x3f0000003f000000,2,0x20);
+              iVar17 = 0;
+              unaff_d8 = FloatVectorSub(uVar40,uVar44,2,0x20);
               do {
-                unaff_r6 = (undefined4 *)0xffffffff;
-                *(int *)(puVar17 + -0x17) = iVar8;
-                uVar7 = **(undefined4 **)((int)puVar17 - 0xbc);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                puVar18 = (undefined4 *)func_0x00e919f4(uVar7);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                UIImage::_ctor(puVar18,0);
-                if (puVar18 == (undefined4 *)0x0) goto LAB_001fa316;
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar17 + -0x1a) = 0;
-                UIImage::AddObject(puVar18,*(undefined4 *)(puVar17 + -7),0,0x14);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                uVar7 = UnityEngine.Rect::get_width(puVar21,0);
-                uVar24 = FloatVectorMult(CONCAT44(uVar7,uVar7),0xbf000000bf000000,2,0x20);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                unaff_d9 = FloatVectorAdd(unaff_d8,uVar24,2);
-                uVar7 = UnityEngine.Rect::get_y(puVar21,0);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                puVar13 = (undefined *)UnityEngine.Rect::get_width(puVar21,0);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                uVar12 = UnityEngine.Rect::get_height(puVar21,0);
-                *(undefined4 *)((int)puVar17 - 0xa4U) = unaff_s28;
-                *(undefined4 *)(puVar17 + -0x14) = unaff_s29;
-                *(undefined4 *)((int)puVar17 - 0x9c) = unaff_s30;
-                *(undefined4 *)(puVar17 + -0x13) = unaff_s31;
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                puVar22 = (undefined4 *)0x0;
-                *(undefined4 *)(puVar17 + -0x1a) = uVar12;
-                *(undefined4 *)((int)puVar17 - 0xcc) = 0;
-                unaff_r6 = (undefined4 *)0xffffffff;
+                unaff_r6 = (UISliderStage *)0xffffffff;
+                *(int *)(puVar33 + -0x17) = iVar17;
+                uVar14 = **(undefined4 **)((int)puVar33 - 0xbc);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                __this_02 = (UISliderStage *)func_0x00e919f4(uVar14);
+                __this_07.m_YMin = (float)extraout_var_12._0_4_;
+                __this_07.m_Width = (float)extraout_var_12._4_4_;
+                __this_07.m_Height = (float)extraout_var_12._8_4_;
+                __this_07.m_XMin = extraout_s0_00;
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                UIImage::_ctor((UIImage *)__this_02,(void *)0x0);
+                if (__this_02 == (UISliderStage *)0x0) goto LAB_001fa316;
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar33 + -0x1a) = 0;
+                UIImage::AddObject((UIImage *)__this_02,*(UnitUI **)(puVar33 + -7),0,0x14,
+                                   *(void **)(puVar33 + -0x1a));
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                __this_08.m_XMin = UnityEngine.Rect::get_width(__this_07,pUVar39);
+                __this_08.m_YMin = (float)extraout_var_13._0_4_;
+                __this_08.m_Width = (float)extraout_var_13._4_4_;
+                __this_08.m_Height = (float)extraout_var_13._8_4_;
+                uVar40 = FloatVectorMult(CONCAT44(extraout_r0_04,extraout_r0_04),0xbf000000bf000000,
+                                         2,0x20);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                unaff_d9 = FloatVectorAdd(unaff_d8,uVar40,2);
+                __this_09.m_XMin = UnityEngine.Rect::get_y(__this_08,pUVar39);
+                __this_09.m_YMin = (float)extraout_var_14._0_4_;
+                __this_09.m_Width = (float)extraout_var_14._4_4_;
+                __this_09.m_Height = (float)extraout_var_14._8_4_;
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                __this_10.m_XMin = UnityEngine.Rect::get_width(__this_09,pUVar39);
+                __this_10.m_YMin = (float)extraout_var_15._0_4_;
+                __this_10.m_Width = (float)extraout_var_15._4_4_;
+                __this_10.m_Height = (float)extraout_var_15._8_4_;
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                __this_11.m_XMin = UnityEngine.Rect::get_height(__this_10,pUVar39);
+                __this_11.m_YMin = (float)extraout_var_16._0_4_;
+                __this_11.m_Width = (float)extraout_var_16._4_4_;
+                __this_11.m_Height = (float)extraout_var_16._8_4_;
+                *(undefined4 *)((int)puVar33 - 0xa4U) = unaff_s28;
+                *(undefined4 *)(puVar33 + -0x14) = unaff_s29;
+                *(undefined4 *)((int)puVar33 - 0x9c) = unaff_s30;
+                *(undefined4 *)(puVar33 + -0x13) = unaff_s31;
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                __this_03 = (UISliderStage *)0x0;
+                *(undefined4 *)(puVar33 + -0x1a) = extraout_r0_06;
+                *(undefined4 *)((int)puVar33 - 0xcc) = 0;
+                unaff_r6 = (UISliderStage *)0xffffffff;
                 UnityEngine.Rect::_ctor
-                          ((undefined4 *)((int)puVar17 - 0xa4U),(int)unaff_d9,uVar7,puVar13);
-                uVar7 = *(undefined4 *)((int)puVar17 - 0xa4);
-                uVar12 = *(undefined4 *)(puVar17 + -0x14);
-                uVar15 = *(undefined4 *)((int)puVar17 - 0x9c);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar17 + -0x1a) = *(undefined4 *)(puVar17 + -0x13);
-                *(undefined4 *)((int)puVar17 - 0xcc) = 0;
-                UIImage::set_Rect(puVar18,uVar7,uVar12,uVar15);
-                if (*(int *)(*(int *)((int)puVar17 - 0x3c) + 0x50) == 0) goto LAB_001fa316;
-                puVar13 = (undefined *)((int)puVar17 - 0x44);
-                puVar22 = *(undefined4 **)((int)puVar17 - 0x3c);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                func_0x00e97d5c(puVar13,0x16);
-                uVar7 = *(undefined4 *)((int)puVar17 - 0x44);
-                pcVar14 = (code *)**(undefined4 **)(puVar17 + -8);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                (*pcVar14)(uVar7,puVar18);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                func_0x00e97d5c(puVar13,0xf,puVar22);
-                uVar7 = *(undefined4 *)((int)puVar17 - 0x44);
-                pcVar14 = (code *)**(undefined4 **)(puVar17 + -8);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                (*pcVar14)(uVar7,puVar18);
+                          (__this_11,left_01,top_01,width_01,height_01,
+                           (undefined4 *)((int)puVar33 - 0xa4U));
+                pvVar31 = *(void **)((int)puVar33 - 0xa4);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar33 + -0x1a) = *(undefined4 *)(puVar33 + -0x13);
+                *(undefined4 *)((int)puVar33 - 0xcc) = 0;
+                UIImage::set_Rect((UIImage *)__this_02,__this_11,pvVar31);
+                puVar30 = extraout_r0_05;
+                if (*(int *)(*(int *)((int)puVar33 - 0x3c) + 0x50) == 0) goto LAB_001fa316;
+                puVar30 = (undefined *)((int)puVar33 - 0x44);
+                __this_03 = *(UISliderStage **)((int)puVar33 - 0x3c);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                func_0x00e97d5c(puVar30,0x16);
+                uVar14 = *(undefined4 *)((int)puVar33 - 0x44);
+                pcVar32 = (code *)**(undefined4 **)(puVar33 + -8);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                (*pcVar32)(uVar14,__this_02);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                func_0x00e97d5c(puVar30,0xf,__this_03);
+                uVar14 = *(undefined4 *)((int)puVar33 - 0x44);
+                pcVar32 = (code *)**(undefined4 **)(puVar33 + -8);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                (*pcVar32)(uVar14,__this_02);
                 unaff_d8 = FloatVectorAdd(unaff_d8,0x4200000042000000,2);
-                iVar8 = *(int *)(puVar17 + -0x17) + 1;
-              } while (iVar8 < unaff_r11);
+                iVar17 = *(int *)(puVar33 + -0x17) + 1;
+                pvVar31 = extraout_r2_00;
+              } while (iVar17 < (int)unaff_r11);
             }
-            puVar22 = *(undefined4 **)(*(int *)((int)puVar17 - 0x3c) + 0x54);
-            puVar18 = *(undefined4 **)(*(int *)((int)puVar17 - 0x3c) + 0x50);
-            uVar3 = *(undefined1 *)(*(int *)((int)puVar17 - 0x3c) + 0x58);
-            uVar7 = *(undefined4 *)((int)puVar17 - 0x3c);
-            *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-            unaff_r6 = (undefined4 *)ConvertToUIIndex(uVar7,uVar3);
-            if (puVar18 != (undefined4 *)0x0) {
-              puVar13 = (undefined *)0xffffffff;
-              *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-              func_0x00e97d5c((int)puVar17 - 0x44,0x1f,puVar18);
-              uVar7 = *(undefined4 *)((int)puVar17 - 0x44);
-              pcVar14 = (code *)**(undefined4 **)(puVar17 + -8);
-              *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-              iVar8 = (*pcVar14)(uVar7,unaff_r6);
-              if (iVar8 == 0) goto LAB_001fa320;
-              *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-              puVar18 = (undefined4 *)0x0;
-              UIImage::get_Rect((int)puVar17 - 0xb4,iVar8,0);
-              if (puVar22 != (undefined4 *)0x0) {
-                uVar7 = *(undefined4 *)((int)puVar17 - 0xb4);
-                uVar12 = *(undefined4 *)(puVar17 + -0x16);
-                uVar15 = *(undefined4 *)((int)puVar17 - 0xac);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar17 + -0x1a) = *(undefined4 *)(puVar17 + -0x15);
-                *(undefined4 *)((int)puVar17 - 0xcc) = 0;
-                UIImage::set_Rect(puVar22,uVar7,uVar12,uVar15);
-                uVar12 = *(undefined4 *)(*(int *)((int)puVar17 - 0x3c) + 0x54);
-                uVar7 = *(undefined4 *)((int)puVar17 - 0x3c);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                func_0x00e97d5c((int)puVar17 - 0x44,0xf,uVar7);
-                uVar7 = *(undefined4 *)((int)puVar17 - 0x44);
-                pcVar14 = (code *)**(undefined4 **)(puVar17 + -8);
-                *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-                (*pcVar14)(uVar7,uVar12);
-                __Unwind_SjLj_Unregister((int)puVar17 - 0x34);
+            __this_03 = *(UISliderStage **)(*(int *)((int)puVar33 - 0x3c) + 0x54);
+            __this_02 = *(UISliderStage **)(*(int *)((int)puVar33 - 0x3c) + 0x50);
+            bVar12 = *(byte *)(*(int *)((int)puVar33 - 0x3c) + 0x58);
+            pNVar29 = *(NetStageChoiseUI **)((int)puVar33 - 0x3c);
+            *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+            bVar12 = ConvertToUIIndex(pNVar29,bVar12,pvVar31);
+            unaff_r6 = (UISliderStage *)(uint)bVar12;
+            if (__this_02 != (UISliderStage *)0x0) {
+              puVar30 = (undefined *)0xffffffff;
+              *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar33 - 0x44,0x1f,__this_02);
+              uVar14 = *(undefined4 *)((int)puVar33 - 0x44);
+              pcVar32 = (code *)**(undefined4 **)(puVar33 + -8);
+              *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+              pvVar31 = (void *)(*pcVar32)(uVar14,unaff_r6);
+              if (pvVar31 == (void *)0x0) goto LAB_001fa320;
+              *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+              __this_02 = (UISliderStage *)0x0;
+              UVar42 = UIImage::get_Rect((UIImage *)((int)puVar33 - 0xb4),pvVar31);
+              if (__this_03 != (UISliderStage *)0x0) {
+                pvVar31 = *(void **)((int)puVar33 - 0xb4);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar33 + -0x1a) = *(undefined4 *)(puVar33 + -0x15);
+                *(undefined4 *)((int)puVar33 - 0xcc) = 0;
+                UIImage::set_Rect((UIImage *)__this_03,UVar42,pvVar31);
+                uVar34 = *(undefined4 *)(*(int *)((int)puVar33 - 0x3c) + 0x54);
+                uVar14 = *(undefined4 *)((int)puVar33 - 0x3c);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                func_0x00e97d5c((int)puVar33 - 0x44,0xf,uVar14);
+                uVar14 = *(undefined4 *)((int)puVar33 - 0x44);
+                pcVar32 = (code *)**(undefined4 **)(puVar33 + -8);
+                *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+                (*pcVar32)(uVar14,uVar34);
+                __Unwind_SjLj_Unregister((int)puVar33 - 0x34);
                 return;
               }
             }
@@ -2116,22 +2276,23 @@ LAB_001fa316:
         goto LAB_001fa316;
       }
     }
-    *(undefined4 **)(puVar17 + -6) = unaff_r6;
+    *(UISliderStage **)(puVar33 + -6) = unaff_r6;
     func_0x00e899f0();
-    *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-    func_0x001c50f0(puVar21);
-    *(undefined4 *)(puVar17 + -6) = 0xffffffff;
-    uVar24 = __Unwind_SjLj_Resume();
-    unaff_r6 = (undefined4 *)((int)uVar24 << 4);
-    iVar8 = (int)((ulonglong)uVar24 >> 0x20) << 6;
-    *(undefined4 *)((int)puVar17 - 0xd4) = 0x1fa343;
-    *(undefined8 **)(puVar17 + -0x1b) = puVar1;
-    *(int *)((int)puVar17 - 0xdcU) = (int)puVar1 >> 0xd;
-    ResetUIStage();
-    puVar16 = *(undefined4 **)((int)puVar17 - 0xdcU);
-    ppiVar20 = *(int ***)(puVar17 + -0x1b);
-    uVar7 = *(undefined4 *)((int)puVar17 - 0xd4);
-    ppuVar23 = (undefined4 **)(puVar17 + -0x1a);
+    *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+    func_0x001c50f0(pUVar39);
+    *(undefined4 *)(puVar33 + -6) = 0xffffffff;
+    uVar40 = __Unwind_SjLj_Resume();
+    pvVar31 = (void *)((ulonglong)uVar40 >> 0x20);
+    unaff_r6 = (UISliderStage *)((int)uVar40 << 4);
+    pNVar29 = (NetStageChoiseUI *)((int)pvVar31 << 6);
+    *(undefined4 *)((int)puVar33 - 0xd4) = 0x1fa343;
+    *(undefined8 **)(puVar33 + -0x1b) = puVar1;
+    *(int *)((int)puVar33 - 0xdcU) = (int)puVar1 >> 0xd;
+    ResetUIStage(pNVar29,pvVar31);
+    pUVar22 = *(UISliderStage **)((int)puVar33 - 0xdcU);
+    pppvVar38 = *(void ****)(puVar33 + -0x1b);
+    uVar14 = *(undefined4 *)((int)puVar33 - 0xd4);
+    puVar33 = puVar33 + -0x1a;
   } while( true );
 }
 
@@ -2140,35 +2301,106 @@ LAB_001fa316:
 // void NetStageChoiseUI__ResetUIStage (NetStageChoiseUI_o* __this, const MethodInfo* method);
 // RVA 0x1f5694
 
-void NetStageChoiseUI::ResetUIStage(undefined4 *param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::ResetUIStage(NetStageChoiseUI *__this,void *method)
 
 {
-  undefined8 *puVar1;
-  undefined8 *puVar2;
-  undefined1 uVar3;
-  undefined1 auVar4 [16];
-  uint uVar5;
-  undefined4 uVar6;
-  int iVar7;
-  undefined4 *puVar8;
-  int *piVar9;
-  int iVar10;
-  undefined4 uVar11;
-  undefined *puVar12;
-  code *pcVar13;
+  UnitUI *__this_00;
+  undefined8 *method_00;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  undefined1 auVar1 [16];
+  undefined4 uVar4;
+  undefined *puVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  undefined *puVar8;
+  undefined *puVar9;
+  float fVar10;
+  bool bVar11;
+  byte bVar12;
+  undefined4 uVar13;
+  Res2DManager *pRVar14;
+  int iVar15;
+  int iVar16;
+  GameApp *__this_01;
+  UserState *__this_02;
+  int *piVar17;
+  UISliderStage *extraout_r0;
+  NetStageChoiseUI *extraout_r0_00;
+  undefined4 extraout_r0_01;
+  UnityEngine_GUILayoutEntry *control;
+  UIPanelX *pUVar18;
+  undefined4 *puVar19;
+  undefined *extraout_r0_02;
+  undefined4 extraout_r0_03;
+  undefined4 extraout_r0_04;
+  undefined *extraout_r0_05;
+  undefined4 extraout_r0_06;
+  NetStageChoiseUI *pNVar20;
+  uint index;
+  void *pvVar21;
+  UIControl *control_00;
+  code *pcVar22;
+  void *extraout_r2;
+  void *extraout_r2_00;
   undefined4 *extraout_r3;
-  undefined4 uVar14;
-  undefined4 *puVar15;
-  undefined8 *puVar16;
-  undefined4 *unaff_r5;
-  undefined4 *puVar17;
-  undefined4 *unaff_r6;
-  undefined4 *unaff_r8;
-  undefined4 *puVar18;
-  int unaff_r11;
-  undefined4 **ppuVar19;
-  undefined4 extraout_s1;
-  undefined8 uVar20;
+  UISliderStage *pUVar23;
+  UIClickButton *pUVar24;
+  UIImage *pUVar25;
+  undefined8 *puVar26;
+  undefined *puVar27;
+  undefined4 uVar28;
+  UISliderStage *unaff_r5;
+  UISliderStage *pUVar29;
+  UISliderStage *pUVar30;
+  NetStageChoiseUI *unaff_r6;
+  undefined8 *puVar31;
+  UISliderStage *unaff_r8;
+  UISliderStage *pUVar32;
+  NetStageChoiseUI *__this_03;
+  UISliderStage_UIStageIcon *unaff_r11;
+  float extraout_s0;
+  float extraout_s0_00;
+  undefined8 uVar33;
+  UnityEngine_Rect UVar34;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  undefined1 extraout_var_04 [12];
+  undefined1 extraout_var_05 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_06 [12];
+  undefined1 extraout_var_07 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_08 [12];
+  undefined1 auVar35 [16];
+  undefined1 extraout_var_09 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_10 [12];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_11 [12];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_12 [12];
+  UnityEngine_Rect __this_09;
+  undefined1 extraout_var_13 [12];
+  UnityEngine_Rect __this_10;
+  undefined1 extraout_var_14 [12];
+  UnityEngine_Rect __this_11;
+  float left;
+  undefined4 extraout_s4;
+  float left_00;
+  float top;
+  undefined4 extraout_s5;
+  float top_00;
+  float width;
+  undefined4 extraout_s6;
+  float width_00;
+  float height;
+  float height_00;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
@@ -2179,411 +2411,392 @@ void NetStageChoiseUI::ResetUIStage(undefined4 *param_1)
   undefined4 unaff_s29;
   undefined4 unaff_s30;
   undefined4 unaff_s31;
-  undefined8 uVar21;
-  undefined4 *puStack_e8;
-  undefined4 *puStack_e4;
-  undefined4 *puStack_e0;
-  undefined4 *puStack_dc;
-  undefined4 uStack_d8;
-  int *piStack_d0;
-  undefined4 *puStack_cc;
-  int *piStack_c8;
-  undefined4 *puStack_c4;
-  undefined4 *puStack_c0;
-  int iStack_bc;
-  int *piStack_b8;
-  undefined4 *puStack_b4;
-  undefined4 uStack_b0;
-  undefined4 uStack_ac;
-  undefined4 *puStack_a8;
-  undefined4 *puStack_a4;
-  undefined4 *puStack_a0;
-  undefined4 *puStack_9c;
-  undefined1 auStack_98 [16];
-  undefined4 uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 *puStack_7c;
-  undefined4 *puStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 *puStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 *puStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 *puStack_4c;
-  undefined8 uStack_48;
+  undefined8 uVar36;
+  UnityEngine_Rect rct;
+  undefined1 auStackY_168 [128];
+  undefined1 auStack_98 [32];
+  undefined1 auStack_78 [32];
+  void *apvStack_58 [4];
+  UnityEngine_Vector2 UStack_48;
   undefined8 uStack_40;
-  undefined8 uStack_38;
-  undefined8 uStack_30;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
+  undefined8 auStack_38 [2];
+  void *pvStack_28;
+  undefined4 *puStack_24;
   
-  iVar10 = (int)register0x00000054 + -8;
-  ppuVar19 = &puStack_e8;
-  puVar15 = (undefined4 *)0x141e4c0;
-  puStack_cc = param_1;
+  puVar31 = auStack_38 + 6;
+  puVar26 = (undefined8 *)(auStackY_168 + 0x80);
+  pUVar23 = (UISliderStage *)0x141e4c0;
   if (cRam0141e4c0 == '\0') {
-    uVar6 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x3b3);
-    *(undefined4 *)PTR_DAT_0127efe0 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x144);
-    *(undefined4 *)PTR_DAT_0127d890 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x147);
-    *(undefined4 *)PTR_DAT_0127d3a0 = uVar6;
-    uVar6 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x123);
-    *(undefined4 *)PTR_DAT_0127ccd8 = uVar6;
+    uVar13 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar13;
+    uVar13 = func_0x00e8e7f8(0x3b3);
+    *(undefined4 *)PTR_DAT_0127efe0 = uVar13;
+    uVar13 = func_0x00e8e7f8(0x144);
+    *(undefined4 *)PTR_DAT_0127d890 = uVar13;
+    uVar13 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar13;
+    uVar13 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar13;
+    uVar13 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar13;
     cRam0141e4c0 = '\x01';
   }
-  uStack_38 = 0;
-  uStack_30 = 0;
-  uStack_48 = 0;
-  uStack_40 = 0;
-  puVar18 = param_1;
-  if (param_1[0x12] != 0) {
-    UISliderStage::Clear(param_1[0x12],0);
-    iVar7 = Res2DManager::GetInstance(0,0);
-    if (iVar7 != 0) {
-      puVar15 = *(undefined4 **)(iVar7 + 0x1c);
+  auStack_38[0]._0_1_ = false;
+  auStack_38[0]._1_1_ = false;
+  auStack_38[0]._2_1_ = false;
+  auStack_38[0]._3_1_ = 0;
+  auStack_38[0]._4_4_ = 0.0;
+  auStack_38[1]._0_4_ = 0.0;
+  auStack_38[1]._4_4_ = 0.0;
+  UStack_48.x = 0.0;
+  UStack_48.y = 0.0;
+  uStack_40._0_4_ = (UISliderStage *)0x0;
+  uStack_40._4_4_ = (UISliderStage *)0x0;
+  pUVar32 = unaff_r8;
+  __this_03 = __this;
+  if (__this->swapStage != (UISliderStage *)0x0) {
+    UISliderStage::Clear(__this->swapStage,(void *)0x0);
+    pRVar14 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar14 != (Res2DManager *)0x0) {
+      pUVar23 = pRVar14->vUI;
     }
-    if (iVar7 != 0 && puVar15 != (undefined4 *)0x0) {
-      if ((uint)puVar15[3] < 4) {
+    if (pRVar14 != (Res2DManager *)0x0 && pUVar23 != (UISliderStage *)0x0) {
+      if ((uint)pUVar23->m_Id < 4) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      puVar17 = (undefined4 *)puVar15[7];
-      param_1[0x18] = 0;
-      puVar15 = (undefined4 *)PTR_DAT_0127cb44;
-      if (param_1[0x17] == 2) {
-        iVar7 = *(int *)PTR_DAT_0127cb44;
-        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+      pUVar29 = (UISliderStage *)(pUVar23->m_Rect).m_Height;
+      __this->stageCount = 0;
+      pUVar23 = (UISliderStage *)PTR_DAT_0127cb44;
+      if (__this->gameMode == 2) {
+        iVar15 = *(int *)PTR_DAT_0127cb44;
+        if (((*(byte *)(iVar15 + 0xad) & 1) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
           func_0x00e97f1c();
-          iVar7 = *puVar15;
+          iVar15 = *(int *)pUVar23;
         }
-        iStack_bc = *(int *)(*(int *)(iVar7 + 0x50) + 0x60);
-        param_1[0x18] = iStack_bc;
+        iVar15 = *(int *)(*(int *)(iVar15 + 0x50) + 0x60);
+        __this->stageCount = iVar15;
       }
       else {
-        iVar7 = *(int *)PTR_DAT_0127cb44;
-        if (param_1[0x17] == 1) {
-          if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+        iVar15 = *(int *)PTR_DAT_0127cb44;
+        if (__this->gameMode == 1) {
+          if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
             func_0x00e97f1c();
-            iVar7 = *puVar15;
+            iVar15 = *(int *)pUVar23;
           }
-          iStack_bc = *(int *)(*(int *)(iVar7 + 0x50) + 100);
-          param_1[0x18] = iStack_bc;
+          iVar15 = *(int *)(*(int *)(iVar15 + 0x50) + 100);
+          __this->stageCount = iVar15;
         }
         else {
-          if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+          if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
             func_0x00e97f1c();
-            iVar7 = *puVar15;
+            iVar15 = *(int *)pUVar23;
           }
-          iStack_bc = *(int *)(*(int *)(iVar7 + 0x50) + 0x5c);
-          param_1[0x18] = iStack_bc;
-          iStack_bc = iStack_bc + 2;
+          iVar15 = *(int *)(*(int *)(iVar15 + 0x50) + 0x5c);
+          __this->stageCount = iVar15;
+          iVar15 = iVar15 + 2;
         }
       }
-      puStack_9c = puVar17;
-      if (0 < iStack_bc) {
-        puStack_c0 = (undefined4 *)PTR_DAT_0127efe0;
-        puStack_c4 = (undefined4 *)PTR_DAT_0127d890;
-        puStack_a4 = (undefined4 *)PTR_DAT_0127d3a0;
-        piStack_b8 = (int *)PTR_DAT_0127cb44;
-        piStack_d0 = (int *)PTR_DAT_0127cb14;
-        piStack_c8 = (int *)PTR_DAT_0127ccd8;
-        unaff_r5 = (undefined4 *)0x0;
+      puVar9 = PTR_DAT_0127efe0;
+      puVar8 = PTR_DAT_0127d890;
+      puVar7 = PTR_DAT_0127d3a0;
+      puVar6 = PTR_DAT_0127ccd8;
+      puVar5 = PTR_DAT_0127cb44;
+      puVar27 = PTR_DAT_0127cb14;
+      pUVar30 = pUVar29;
+      if (0 < iVar15) {
+        pUVar30 = (UISliderStage *)0x0;
         do {
-          unaff_r11 = func_0x00e919f4(*puStack_c0);
-          UISliderStage.UIStageIcon::_ctor(unaff_r11,0);
-          puVar15 = (undefined4 *)func_0x00e919f4(*puStack_c4);
-          UIClickButton::_ctor(puVar15,0);
-          puVar18 = param_1;
-          if (unaff_r11 == 0) goto LAB_001f9dcc;
-          *(undefined4 **)(unaff_r11 + 0x44) = puVar15;
-          puVar18 = (undefined4 *)param_1[0x17];
-          puVar8 = (undefined4 *)___modsi3(unaff_r5,param_1[0x18]);
-          puVar17 = puStack_9c;
-          unaff_r6 = param_1;
-          unaff_r8 = puVar8;
-          if (puVar18 == (undefined4 *)0x1) {
-            if (puVar15 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puStack_e4 = (undefined4 *)0x0;
-            puStack_e8 = puVar8;
-            puStack_a8 = unaff_r5;
-            UIButtonBase::AddObject(puVar15,0,puStack_9c,8);
-            puVar15 = puVar17;
-            puVar18 = (undefined4 *)0x0;
-            if (*(int *)(unaff_r11 + 0x44) == 0) goto LAB_001f9dcc;
-            puStack_e4 = (undefined4 *)0x0;
-            puStack_e8 = puVar8;
-            puStack_a0 = puVar8;
-            UIButtonBase::AddObject(*(int *)(unaff_r11 + 0x44),1,puVar17,8);
-            puVar8 = unaff_r5;
+          unaff_r11 = (UISliderStage_UIStageIcon *)func_0x00e919f4(*(undefined4 *)puVar9);
+          UISliderStage.UIStageIcon::_ctor(unaff_r11,(void *)0x0);
+          pUVar23 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar8);
+          UIClickButton::_ctor((UIClickButton *)pUVar23,(void *)0x0);
+          unaff_r5 = pUVar30;
+          pUVar32 = unaff_r8;
+          __this_03 = __this;
+          if (unaff_r11 == (UISliderStage_UIStageIcon *)0x0) goto LAB_001f9dcc;
+          unaff_r11->m_background = (UIClickButton *)pUVar23;
+          __this_03 = (NetStageChoiseUI *)__this->gameMode;
+          unaff_r8 = (UISliderStage *)___modsi3(pUVar30,__this->stageCount);
+          pUVar32 = unaff_r8;
+          if (__this_03 == (NetStageChoiseUI *)0x1) {
+            unaff_r6 = __this;
+            if (pUVar23 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)pUVar23,0,(UnitUI *)pUVar29,8,(int)unaff_r8,(void *)0x0);
+            pUVar23 = pUVar29;
+            __this_03 = (NetStageChoiseUI *)0x0;
+            if (unaff_r11->m_background == (UIClickButton *)0x0) goto LAB_001f9dcc;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)unaff_r11->m_background,1,(UnitUI *)pUVar29,8,(int)unaff_r8,
+                       (void *)0x0);
           }
           else {
-            if (puVar18 == (undefined4 *)0x2) {
-              puStack_a8 = unaff_r5;
-              if (puVar15 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar18 = (undefined4 *)0x0;
-              puStack_e4 = (undefined4 *)0x0;
-              puStack_e8 = puVar8;
-              UIButtonBase::AddObject(puVar15,0,puStack_9c,9);
-              iVar7 = *(int *)(unaff_r11 + 0x44);
-              unaff_r5 = puVar8;
-              unaff_r8 = puVar17;
-              if (iVar7 == 0) goto LAB_001f9dcc;
-              uVar6 = 9;
+            if (__this_03 == (NetStageChoiseUI *)0x2) {
+              unaff_r6 = __this;
+              if (pUVar23 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              __this_03 = (NetStageChoiseUI *)0x0;
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)pUVar23,0,(UnitUI *)pUVar29,9,(int)unaff_r8,(void *)0x0);
+              pUVar24 = unaff_r11->m_background;
+              unaff_r5 = unaff_r8;
+              pUVar32 = pUVar29;
+              if (pUVar24 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+              iVar16 = 9;
             }
             else {
-              puStack_a8 = unaff_r5;
-              if (puVar15 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar18 = (undefined4 *)0x0;
-              puStack_e4 = (undefined4 *)0x0;
-              puStack_e8 = puVar8;
-              UIButtonBase::AddObject(puVar15,0,puStack_9c,10);
-              iVar7 = *(int *)(unaff_r11 + 0x44);
-              unaff_r5 = puVar8;
-              unaff_r8 = puVar17;
-              if (iVar7 == 0) goto LAB_001f9dcc;
-              uVar6 = 10;
+              unaff_r6 = __this;
+              if (pUVar23 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              __this_03 = (NetStageChoiseUI *)0x0;
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)pUVar23,0,(UnitUI *)pUVar29,10,(int)unaff_r8,(void *)0x0);
+              pUVar24 = unaff_r11->m_background;
+              unaff_r5 = unaff_r8;
+              pUVar32 = pUVar29;
+              if (pUVar24 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+              iVar16 = 10;
             }
-            puStack_e4 = (undefined4 *)0x0;
-            puStack_e8 = puVar8;
-            puStack_a0 = puVar8;
-            UIButtonBase::AddObject(iVar7,1,puVar17,uVar6);
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)pUVar24,1,(UnitUI *)pUVar29,iVar16,(int)unaff_r8,(void *)0x0)
+            ;
+            unaff_r5 = unaff_r8;
           }
-          iVar7 = *(int *)(unaff_r11 + 0x44);
-          puVar15 = (undefined4 *)0x0;
-          unaff_r5 = puVar8;
-          unaff_r8 = puVar17;
-          puVar18 = (undefined4 *)0x0;
-          if (iVar7 == 0) goto LAB_001f9dcc;
-          UIButtonBase::GetObjectRect(&uStack_58,iVar7,0,0);
-          puStack_e8 = puStack_4c;
-          puStack_e4 = (undefined4 *)0x0;
-          UIClickButton::set_Rect(iVar7,uStack_58,uStack_54,uStack_50);
-          puVar15 = (undefined4 *)func_0x00e919f4(*puStack_a4);
-          UIImage::_ctor(puVar15,0);
-          *(undefined4 **)(unaff_r11 + 0x3c) = puVar15;
-          if (param_1[0x17] == 1) {
-            iVar7 = *piStack_b8;
-            if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+          pUVar24 = unaff_r11->m_background;
+          pUVar23 = (UISliderStage *)0x0;
+          unaff_r6 = __this;
+          pUVar32 = pUVar29;
+          __this_03 = (NetStageChoiseUI *)0x0;
+          if (pUVar24 == (UIClickButton *)0x0) goto LAB_001f9dcc;
+          UVar34 = UIButtonBase::GetObjectRect((UIButtonBase *)apvStack_58,(int)pUVar24,(void *)0x0)
+          ;
+          UIClickButton::set_Rect(pUVar24,UVar34,apvStack_58[0]);
+          pUVar23 = (UISliderStage *)func_0x00e919f4(*(undefined4 *)puVar7);
+          UIImage::_ctor((UIImage *)pUVar23,(void *)0x0);
+          unaff_r11->m_Lock = (UIImage *)pUVar23;
+          if (__this->gameMode == 1) {
+            iVar16 = *(int *)puVar5;
+            if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
               func_0x00e97f1c();
-              iVar7 = *piStack_b8;
+              iVar16 = *(int *)puVar5;
             }
-            if ((int)puStack_a0 < *(int *)(*(int *)(iVar7 + 0x50) + 0x50)) {
-              if (((*(byte *)(*piStack_d0 + 0xad) & 1) != 0) && (*(int *)(*piStack_d0 + 0x60) == 0))
-              {
+            if ((int)unaff_r8 < *(int *)(*(int *)(iVar16 + 0x50) + 0x50)) {
+              if (((*(byte *)(*(int *)puVar27 + 0xad) & 1) != 0) &&
+                 (*(int *)(*(int *)puVar27 + 0x60) == 0)) {
                 func_0x00e97f1c();
               }
-              iVar7 = GameApp::GetInstance(0,0);
-              puVar18 = param_1;
-              if (((iVar7 == 0) || (iVar7 = GameApp::GetUserState(iVar7,0), iVar7 == 0)) ||
-                 (piVar9 = (int *)UserState::GetStageState(iVar7,0), piVar9 == (int *)0x0))
+              __this_01 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+              __this_03 = __this;
+              if (((__this_01 == (GameApp *)0x0) ||
+                  (__this_02 = GameApp::GetUserState(__this_01,(void *)0x0),
+                  __this_02 == (UserState *)0x0)) ||
+                 (piVar17 = UserState::GetStageState(__this_02,(void *)0x0), piVar17 == (int *)0x0))
               goto LAB_001f9dcc;
-              if (*(char *)((int)piVar9 +
-                           (int)puStack_a0 * *(int *)(*piVar9 + 0x80) * *(int *)(piVar9[2] + 8) +
+              if (*(char *)((int)piVar17 +
+                           (int)unaff_r8 * *(int *)(*piVar17 + 0x80) * *(int *)(piVar17[2] + 8) +
                            0x10) == '\0') {
-                if (*(int *)(unaff_r11 + 0x3c) == 0) goto LAB_001f9dcc;
-                puStack_e8 = (undefined4 *)0x0;
-                UIImage::AddObject(*(int *)(unaff_r11 + 0x3c),puVar17,0,0x1c);
-                puVar15 = *(undefined4 **)(unaff_r11 + 0x3c);
-                puVar18 = (undefined4 *)0x0;
-                if (puVar15 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                UIImage::GetObjectRect(&uStack_68,puVar15,0);
-                puStack_e8 = puStack_5c;
-                puStack_e4 = (undefined4 *)0x0;
-                UIImage::set_Rect(puVar15,uStack_68,uStack_64,uStack_60);
-                *(undefined1 *)(unaff_r11 + 0x40) = 1;
+                if (unaff_r11->m_Lock == (UIImage *)0x0) goto LAB_001f9dcc;
+                UIImage::AddObject(unaff_r11->m_Lock,(UnitUI *)pUVar29,0,0x1c,(void *)0x0);
+                pUVar23 = (UISliderStage *)unaff_r11->m_Lock;
+                __this_03 = (NetStageChoiseUI *)0x0;
+                if (pUVar23 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                UVar34 = UIImage::GetObjectRect((UIImage *)(auStack_78 + 0x10),pUVar23);
+                UIImage::set_Rect((UIImage *)pUVar23,UVar34,(void *)auStack_78._16_4_);
+                unaff_r11->m_bLock = true;
               }
             }
           }
-          puVar18 = param_1;
-          if (puVar17 == (undefined4 *)0x0) goto LAB_001f9dcc;
-          puStack_e8 = (undefined4 *)0x1f;
-          puStack_e4 = (undefined4 *)0x0;
-          puStack_9c = puVar17;
-          UnitUI::GetModulePositionRect(&puStack_78,puVar17,0,0);
-          uVar6 = uStack_74;
-          unaff_r5 = puStack_78;
-          uStack_b0 = uStack_70;
-          puStack_b4 = puStack_6c;
-          unaff_r6 = (undefined4 *)func_0x00e919f4(*puStack_a4);
-          UIImage::_ctor(unaff_r6,0);
-          unaff_r8 = puStack_a0;
-          *(undefined4 **)(unaff_r11 + 0x48) = unaff_r6;
-          if (param_1[0x17] == 2) {
-            iVar7 = *piStack_c8;
-            if ((*(byte *)(iVar7 + 0xad) & 1) == 0) {
-              uStack_ac = uVar6;
+          __this_03 = __this;
+          if (pUVar29 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+          UnitUI::GetModulePositionRect((UnitUI *)auStack_78,(int)pUVar29,0,0,(void *)0x1f);
+          unaff_r5 = (UISliderStage *)auStack_78._0_4_;
+          unaff_r6 = (NetStageChoiseUI *)func_0x00e919f4(*(undefined4 *)puVar7);
+          UVar34.m_YMin = (float)extraout_var._0_4_;
+          UVar34.m_Width = (float)extraout_var._4_4_;
+          UVar34.m_Height = (float)extraout_var._8_4_;
+          UVar34.m_XMin = extraout_s0;
+          UIImage::_ctor((UIImage *)unaff_r6,(void *)0x0);
+          unaff_r11->m_level = (UIImage *)unaff_r6;
+          if (__this->gameMode == 2) {
+            iVar16 = *(int *)puVar6;
+            if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
+              UVar34.m_XMin = (float)func_0x00e97f1c();
+              UVar34.m_YMin = (float)extraout_var_00._0_4_;
+              UVar34.m_Width = (float)extraout_var_00._4_4_;
+              UVar34.m_Height = (float)extraout_var_00._8_4_;
+              iVar16 = *(int *)puVar6;
             }
-            else {
-              uStack_ac = uVar6;
-              if (*(int *)(iVar7 + 0x60) == 0) {
-                func_0x00e97f1c();
-                iVar7 = *piStack_c8;
-              }
+            __this_03 = *(NetStageChoiseUI **)(*(int *)(iVar16 + 0x50) + 0x3c);
+            if (((*(byte *)(*(int *)puVar5 + 0xad) & 1) != 0) &&
+               (*(int *)(*(int *)puVar5 + 0x60) == 0)) {
+              UVar34.m_XMin = (float)func_0x00e97f1c();
+              UVar34.m_YMin = (float)extraout_var_03._0_4_;
+              UVar34.m_Width = (float)extraout_var_03._4_4_;
+              UVar34.m_Height = (float)extraout_var_03._8_4_;
             }
-            unaff_r8 = puStack_a0;
-            puVar18 = *(undefined4 **)(*(int *)(iVar7 + 0x50) + 0x3c);
-            if (((*(byte *)(*piStack_b8 + 0xad) & 1) != 0) && (*(int *)(*piStack_b8 + 0x60) == 0)) {
-              func_0x00e97f1c();
-            }
-            puVar15 = (undefined4 *)0x0;
-            if (puVar18 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puVar15 = (undefined4 *)(*(int *)(*(int *)(*piStack_b8 + 0x50) + 100) + (int)unaff_r8);
-            if ((undefined4 *)puVar18[3] <= puVar15) {
+            pUVar23 = (UISliderStage *)0x0;
+            pUVar32 = unaff_r8;
+            if (__this_03 == (NetStageChoiseUI *)0x0) goto LAB_001f9dcc;
+            pUVar23 = (UISliderStage *)
+                      ((int)&unaff_r8->klass + *(int *)(*(int *)(*(int *)puVar5 + 0x50) + 100));
+            if ((UISliderStage *)__this_03->m_Id <= pUVar23) {
               func_0x00e89b48();
-              func_0x00e89944();
+              UVar34.m_XMin = (float)func_0x00e89944();
+              UVar34.m_YMin = (float)extraout_var_04._0_4_;
+              UVar34.m_Width = (float)extraout_var_04._4_4_;
+              UVar34.m_Height = (float)extraout_var_04._8_4_;
             }
-            if (unaff_r6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-            puStack_e8 = (undefined4 *)0x0;
-            UIImage::AddObject(unaff_r6,puStack_9c,7,
-                               ((undefined *)((int)puVar18 + (int)puVar15))[0x10]);
-            param_1 = puStack_cc;
+            if (unaff_r6 == (NetStageChoiseUI *)0x0) goto LAB_001f9dcc;
+            UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pUVar29,7,
+                               (uint)*(byte *)((int)&(pUVar23->m_Rect).m_XMin +
+                                              (int)&__this_03->klass),(void *)0x0);
 LAB_001f9b9c:
-            unaff_r6 = *(undefined4 **)(unaff_r11 + 0x48);
+            unaff_r6 = (NetStageChoiseUI *)unaff_r11->m_level;
           }
-          else {
-            uStack_ac = uVar6;
-            if (param_1[0x17] == 1) {
-              iVar7 = *piStack_c8;
-              if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-                func_0x00e97f1c();
-                iVar7 = *piStack_c8;
-              }
-              puVar15 = *(undefined4 **)(*(int *)(iVar7 + 0x50) + 0x3c);
-              if (puVar15 != (undefined4 *)0x0) {
-                if ((undefined4 *)puVar15[3] <= unaff_r8) {
-                  func_0x00e89b48();
-                  func_0x00e89944();
-                }
-                if (unaff_r6 != (undefined4 *)0x0) {
-                  puStack_e8 = (undefined4 *)0x0;
-                  UIImage::AddObject(unaff_r6,puStack_9c,7,
-                                     ((undefined *)((int)puVar15 + (int)unaff_r8))[0x10]);
-                  goto LAB_001f9b9c;
-                }
-              }
-              goto LAB_001f9dcc;
+          else if (__this->gameMode == 1) {
+            iVar16 = *(int *)puVar6;
+            if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
+              UVar34.m_XMin = (float)func_0x00e97f1c();
+              UVar34.m_YMin = (float)extraout_var_01._0_4_;
+              UVar34.m_Width = (float)extraout_var_01._4_4_;
+              UVar34.m_Height = (float)extraout_var_01._8_4_;
+              iVar16 = *(int *)puVar6;
             }
+            pUVar23 = *(UISliderStage **)(*(int *)(iVar16 + 0x50) + 0x3c);
+            pUVar32 = unaff_r8;
+            if (pUVar23 != (UISliderStage *)0x0) {
+              if ((UISliderStage *)pUVar23->m_Id <= unaff_r8) {
+                func_0x00e89b48();
+                UVar34.m_XMin = (float)func_0x00e89944();
+                UVar34.m_YMin = (float)extraout_var_02._0_4_;
+                UVar34.m_Width = (float)extraout_var_02._4_4_;
+                UVar34.m_Height = (float)extraout_var_02._8_4_;
+              }
+              if (unaff_r6 != (NetStageChoiseUI *)0x0) {
+                UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pUVar29,7,
+                                   (uint)*(byte *)((int)&(unaff_r8->m_Rect).m_XMin +
+                                                  (int)&pUVar23->klass),(void *)0x0);
+                goto LAB_001f9b9c;
+              }
+            }
+            goto LAB_001f9dcc;
           }
-          puVar15 = (undefined4 *)0x0;
-          puVar18 = param_1;
-          if (unaff_r6 == (undefined4 *)0x0) goto LAB_001f9dcc;
-          puStack_e8 = puStack_b4;
-          puStack_e4 = (undefined4 *)0x0;
-          UIImage::set_Rect(unaff_r6,unaff_r5,uStack_ac,uStack_b0);
-          *(undefined1 *)(unaff_r11 + 0x4c) = 1;
-          UIControl::set_Id(unaff_r11,unaff_r8,0);
-          if (*(int *)(unaff_r11 + 0x44) == 0) goto LAB_001f9dcc;
-          UIClickButton::get_Rect(&uStack_88,*(int *)(unaff_r11 + 0x44),0);
-          puStack_e8 = puStack_7c;
-          puStack_e4 = (undefined4 *)0x0;
-          UIControl::set_Rect(unaff_r11,uStack_88,uStack_84,uStack_80);
-          unaff_r6 = &uStack_28;
-          uVar6 = *(undefined4 *)(unaff_r11 + 0x44);
+          pUVar23 = (UISliderStage *)0x0;
+          pUVar32 = unaff_r8;
+          __this_03 = __this;
+          if (unaff_r6 == (NetStageChoiseUI *)0x0) goto LAB_001f9dcc;
+          UIImage::set_Rect((UIImage *)unaff_r6,UVar34,unaff_r5);
+          unaff_r11->m_bLevel = true;
+          UIControl::set_Id((UIControl *)unaff_r11,(int)unaff_r8,(void *)0x0);
+          if (unaff_r11->m_background == (UIClickButton *)0x0) goto LAB_001f9dcc;
+          UVar34 = UIClickButton::get_Rect
+                             ((UIClickButton *)(auStack_98 + 0x10),unaff_r11->m_background);
+          UIControl::set_Rect((UIControl *)unaff_r11,UVar34,(void *)auStack_98._16_4_);
+          unaff_r6 = (NetStageChoiseUI *)&pvStack_28;
+          pUVar24 = unaff_r11->m_background;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*uStack_24)(uStack_28,uVar6);
-          uVar6 = *(undefined4 *)(unaff_r11 + 0x3c);
+          (*(code *)*puStack_24)(pvStack_28,pUVar24);
+          pUVar25 = unaff_r11->m_Lock;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*uStack_24)(uStack_28,uVar6);
-          puVar15 = *(undefined4 **)(unaff_r11 + 0x48);
+          (*(code *)*puStack_24)(pvStack_28,pUVar25);
+          pUVar23 = (UISliderStage *)unaff_r11->m_level;
           func_0x00e97d5c(unaff_r6,0xf,unaff_r11);
-          (*(code *)*uStack_24)(uStack_28,puVar15);
+          (*(code *)*puStack_24)(pvStack_28,pUVar23);
           func_0x00e97d5c(unaff_r6,0xe,unaff_r11);
-          (*(code *)*uStack_24)(uStack_28);
-          puVar17 = puStack_a8;
-          unaff_r5 = puStack_a8;
-          if (param_1[0x12] == 0) goto LAB_001f9dcc;
+          (*(code *)*puStack_24)(pvStack_28);
+          unaff_r5 = pUVar30;
+          if (__this->swapStage == (UISliderStage *)0x0) goto LAB_001f9dcc;
           func_0x00e97d5c(unaff_r6,0x11);
-          (*(code *)*uStack_24)(uStack_28,unaff_r11);
-          puVar17 = (undefined4 *)((int)puVar17 + 1);
-          unaff_r5 = puVar17;
-        } while ((int)puVar17 < iStack_bc);
+          (*(code *)*puStack_24)(pvStack_28,unaff_r11);
+          pUVar30 = (UISliderStage *)((int)&pUVar30->klass + 1);
+        } while ((int)pUVar30 < iVar15);
       }
-      unaff_r5 = puVar17;
-      unaff_r6 = param_1;
-      puVar18 = param_1;
-      if (puStack_9c != (undefined4 *)0x0) {
-        unaff_r11 = 0;
-        puStack_e8 = (undefined4 *)0x2;
-        puStack_e4 = (undefined4 *)0x0;
-        UnitUI::GetModulePositionRect(auStack_98,puStack_9c,0,0);
-        uStack_38 = auStack_98._0_8_;
-        uStack_30 = auStack_98._8_8_;
-        puVar15 = (undefined4 *)UnityEngine.Rect::get_y(&uStack_38,0);
-        puVar12 = PTR_DAT_0127ccd8;
-        iVar7 = *(int *)PTR_DAT_0127ccd8;
-        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-          func_0x00e97f1c();
-          iVar7 = *(int *)puVar12;
+      unaff_r5 = pUVar30;
+      unaff_r6 = __this;
+      pUVar32 = unaff_r8;
+      __this_03 = __this;
+      if (pUVar29 != (UISliderStage *)0x0) {
+        unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+        UVar34 = UnitUI::GetModulePositionRect((UnitUI *)auStack_98,(int)pUVar29,0,0,(void *)0x2);
+        auStack_38[0] = auStack_98._0_8_;
+        auStack_38[1] = auStack_98._8_8_;
+        __this_04.m_XMin = UnityEngine.Rect::get_y(UVar34,auStack_38);
+        puVar27 = PTR_DAT_0127ccd8;
+        __this_04.m_YMin = (float)extraout_var_05._0_4_;
+        __this_04.m_Width = (float)extraout_var_05._4_4_;
+        __this_04.m_Height = (float)extraout_var_05._8_4_;
+        iVar16 = *(int *)PTR_DAT_0127ccd8;
+        if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
+          __this_04.m_XMin = (float)func_0x00e97f1c();
+          __this_04.m_YMin = (float)extraout_var_06._0_4_;
+          __this_04.m_Width = (float)extraout_var_06._4_4_;
+          __this_04.m_Height = (float)extraout_var_06._8_4_;
+          iVar16 = *(int *)puVar27;
         }
-        unaff_r5 = *(undefined4 **)(*(int *)(iVar7 + 0x50) + 8);
-        puVar18 = (undefined4 *)UnityEngine.Rect::get_height(&uStack_38,0);
-        puStack_e4 = (undefined4 *)0x0;
-        puStack_e8 = puVar18;
-        UnityEngine.Rect::_ctor(&uStack_48,0,puVar15,unaff_r5);
-        unaff_r8 = param_1;
-        if (param_1[0x12] != 0) {
-          unaff_r11 = 0;
-          puVar15 = uStack_40._4_4_;
-          puStack_e8 = uStack_40._4_4_;
-          puStack_e4 = (undefined4 *)0x0;
-          UISliderStage::SetClipRect
-                    (param_1[0x12],(undefined4 *)uStack_48,uStack_48._4_4_,(undefined4 *)uStack_40);
-          uVar6 = UnityEngine.Rect::get_width(&uStack_38,0);
-          if (param_1[0x12] != 0) {
-            uVar20 = FloatVectorAdd(CONCAT44(uVar6,uVar6),CONCAT44(extraout_s1,uRam001f9dd0),2);
-            puVar15 = (undefined4 *)uStack_40;
-            puVar17 = uStack_48._4_4_;
-            uVar21 = FixedToFP(CONCAT44(iStack_bc,iStack_bc),0,0,0,0x20);
+        unaff_r5 = *(UISliderStage **)(*(int *)(iVar16 + 0x50) + 8);
+        __this_05.m_XMin = UnityEngine.Rect::get_height(__this_04,auStack_38);
+        __this_05.m_YMin = (float)extraout_var_07._0_4_;
+        __this_05.m_Width = (float)extraout_var_07._4_4_;
+        __this_05.m_Height = (float)extraout_var_07._8_4_;
+        UnityEngine.Rect::_ctor(__this_05,left,top,width,height,&UStack_48);
+        pUVar23 = extraout_r0;
+        pUVar32 = (UISliderStage *)__this;
+        __this_03 = extraout_r0_00;
+        if (__this->swapStage != (UISliderStage *)0x0) {
+          unaff_r11 = (UISliderStage_UIStageIcon *)0x0;
+          pUVar23 = uStack_40._4_4_;
+          UISliderStage::SetClipRect(__this->swapStage,__this_05,(void *)UStack_48.x);
+          UnityEngine.Rect::get_width(__this_05,auStack_38);
+          auVar35._4_12_ = extraout_var_08;
+          auVar35._0_4_ = 0xc37a0000;
+          __this_03 = extraout_r0_00;
+          if (__this->swapStage != (UISliderStage *)0x0) {
+            uVar33 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),auVar35._0_8_,2);
+            pUVar23 = (UISliderStage *)uStack_40;
+            fVar10 = UStack_48.y;
+            uVar36 = FixedToFP(CONCAT44(iVar15,iVar15),0,0,0,0x20);
             unaff_r5 = uStack_40._4_4_;
-            puStack_e8 = (undefined4 *)uStack_48;
-            puStack_e4 = uStack_48._4_4_;
-            puStack_e0 = (undefined4 *)uStack_40;
-            puStack_dc = uStack_40._4_4_;
-            uStack_d8 = 0;
-            uVar21 = FloatVectorMult(uVar21,uVar20,2,0x20);
-            UISliderStage::SetScroller(param_1[0x12],0,(int)uVar21,(int)uVar20);
-            unaff_r6 = (undefined4 *)PTR_DAT_0127cb44;
-            if (param_1[0x17] == 1) {
-              puVar8 = (undefined4 *)param_1[0x12];
-              unaff_r6 = puVar17;
-              if (puVar8 == (undefined4 *)0x0) goto LAB_001f9dcc;
-              puVar12 = (undefined *)(uint)*(byte *)(param_1 + 0x16);
+            uVar36 = FloatVectorMult(uVar36,uVar33,2,0x20);
+            rct.m_XMin = (undefined4)((ulonglong)uVar36 >> 0x20);
+            rct.m_YMin = (float)extraout_s4;
+            rct.m_Height = (float)extraout_s6;
+            rct.m_Width = (float)extraout_s5;
+            UISliderStage::SetScroller
+                      (__this->swapStage,(float)uVar33,(float)((ulonglong)uVar33 >> 0x20),
+                       (float)uVar36,rct,(void *)0x0);
+            unaff_r6 = (NetStageChoiseUI *)PTR_DAT_0127cb44;
+            if (__this->gameMode == 1) {
+              pUVar29 = __this->swapStage;
+              unaff_r6 = (NetStageChoiseUI *)fVar10;
+              __this_03 = extraout_r0_00;
+              if (pUVar29 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+              index = (uint)__this->stageIdx;
             }
             else {
-              unaff_r5 = (undefined4 *)(uint)*(byte *)(param_1 + 0x16);
-              puVar8 = (undefined4 *)param_1[0x12];
-              iVar7 = *(int *)PTR_DAT_0127cb44;
-              puVar15 = puVar8;
-              if (param_1[0x17] == 2) {
-                if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+              unaff_r5 = (UISliderStage *)(uint)__this->stageIdx;
+              pUVar29 = __this->swapStage;
+              iVar15 = *(int *)PTR_DAT_0127cb44;
+              pUVar23 = pUVar29;
+              if (__this->gameMode == 2) {
+                if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
                   func_0x00e97f1c();
                 }
-                if (puVar8 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                iVar10 = -*(int *)(*(int *)(*unaff_r6 + 0x50) + 100);
+                __this_03 = extraout_r0_00;
+                if (pUVar29 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                iVar15 = -*(int *)(*(int *)(*(int *)unaff_r6 + 0x50) + 100);
               }
               else {
-                if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+                if (((*(ushort *)(iVar15 + 0xac) & 0x100) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
                   func_0x00e97f1c();
-                  iVar7 = *unaff_r6;
+                  iVar15 = *(int *)unaff_r6;
                 }
-                if (puVar8 == (undefined4 *)0x0) goto LAB_001f9dcc;
-                iVar10 = -*(int *)(*(int *)(iVar7 + 0x50) + 100) -
-                         *(int *)(*(int *)(iVar7 + 0x50) + 0x60);
+                __this_03 = extraout_r0_00;
+                if (pUVar29 == (UISliderStage *)0x0) goto LAB_001f9dcc;
+                iVar15 = -*(int *)(*(int *)(iVar15 + 0x50) + 100) -
+                         *(int *)(*(int *)(iVar15 + 0x50) + 0x60);
               }
-              puVar12 = (undefined *)((int)unaff_r5 + iVar10);
+              index = (int)&unaff_r5->klass + iVar15;
             }
-            UISliderStage::SetSelection(puVar8,puVar12,0);
+            UISliderStage::SetSelection(pUVar29,index,(void *)0x0);
             return;
           }
         }
@@ -2591,317 +2804,344 @@ LAB_001f9b9c:
     }
   }
 LAB_001f9dcc:
-  uVar6 = 0x1f9dd1;
-  uVar20 = func_0x00e899f0();
-  iVar7 = (int)uVar20;
-  *extraout_r3 = (int)((ulonglong)uVar20 >> 0x20);
+  uVar13 = 0x1f9dd1;
+  uVar33 = func_0x00e899f0();
+  pNVar20 = (NetStageChoiseUI *)uVar33;
+  *extraout_r3 = (int)((ulonglong)uVar33 >> 0x20);
   extraout_r3[1] = extraout_r3;
-  extraout_r3[2] = puVar15;
+  extraout_r3[2] = pUVar23;
   extraout_r3[3] = unaff_r5;
   extraout_r3[4] = unaff_r6;
   do {
-    *(undefined4 *)((int)ppuVar19 + -4) = uVar6;
-    *(int *)((int)ppuVar19 + -8) = iVar10;
-    *(undefined4 **)((int)ppuVar19 + -0xc) = unaff_r6;
-    *(undefined4 **)((int)ppuVar19 + -0x10) = unaff_r5;
-    *(undefined4 **)((int)ppuVar19 + -0x14) = puVar15;
-    puVar1 = (undefined8 *)((int)ppuVar19 + -8);
-    *(int *)((int)ppuVar19 + -0x18) = unaff_r11;
-    *(undefined4 **)((int)ppuVar19 + -0x1c) = puVar18;
-    *(undefined4 **)((int)ppuVar19 + -0x20) = unaff_r8;
-    puVar16 = (undefined8 *)((uint)((int)ppuVar19 + -0x60) & 0xfffffff0);
-    *puVar16 = unaff_d8;
-    puVar16[1] = unaff_d9;
-    puVar16[2] = unaff_d10;
-    puVar16[3] = unaff_d11;
-    puVar16[4] = unaff_d12;
-    puVar16[5] = unaff_d13;
-    *(undefined4 *)(puVar16 + 6) = unaff_s28;
-    *(undefined4 *)((int)puVar16 + 0x34) = unaff_s29;
-    *(undefined4 *)(puVar16 + 7) = unaff_s30;
-    *(undefined4 *)((int)puVar16 + 0x3c) = unaff_s31;
-    iVar10 = iRam001fa344;
-    *(int *)((int)puVar16 - 0x3c) = iVar7;
-    uVar5 = uRam001fa348;
-    unaff_r5 = (undefined4 *)(uint)bRam0141e4c4;
-    *(undefined **)((int)puVar16 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
-    *(int *)(puVar16 + -3) = iVar10 + 0x1f9e10;
-    *(undefined8 **)((int)puVar16 - 0x14) = puVar1;
-    *(undefined8 **)((int)puVar16 - 0xc) = puVar16 + -0x1a;
-    *(uint *)(puVar16 + -2) = (uVar5 | 1) + 0x1f9e24;
-    __Unwind_SjLj_Register((int)puVar16 - 0x34);
-    if (unaff_r5 == (undefined4 *)0x0) {
-      unaff_r5 = (undefined4 *)0xffffffff;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(0x3b4);
-      *(undefined4 *)PTR_DAT_0127d1d0 = uVar6;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(7);
-      *(undefined4 *)PTR_DAT_0127c314 = uVar6;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(0xd6);
-      *(undefined4 *)PTR_DAT_0127cb44 = uVar6;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e7f8(0x147);
-      *(undefined4 *)PTR_DAT_0127d3a0 = uVar6;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e864(0x800001e1);
-      *(undefined4 *)PTR_DAT_0127d2a4 = uVar6;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e864(0x800001e2);
-      *(undefined4 *)PTR_DAT_0127d184 = uVar6;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar6 = func_0x00e8e864(0x800001e3);
-      *(undefined4 *)PTR_DAT_0127d138 = uVar6;
+    *(undefined4 *)((int)puVar26 + -4) = uVar13;
+    *(undefined8 **)(puVar26 + -1) = puVar31;
+    *(NetStageChoiseUI **)((int)puVar26 + -0xc) = unaff_r6;
+    *(UISliderStage **)(puVar26 + -2) = unaff_r5;
+    *(UISliderStage **)((int)puVar26 + -0x14) = pUVar23;
+    puVar31 = puVar26 + -1;
+    *(UISliderStage_UIStageIcon **)(puVar26 + -3) = unaff_r11;
+    *(NetStageChoiseUI **)((int)puVar26 + -0x1c) = __this_03;
+    *(UISliderStage **)(puVar26 + -4) = pUVar32;
+    puVar26 = (undefined8 *)((uint)(puVar26 + -0xc) & 0xfffffff0);
+    *puVar26 = unaff_d8;
+    puVar26[1] = unaff_d9;
+    puVar26[2] = unaff_d10;
+    puVar26[3] = unaff_d11;
+    puVar26[4] = unaff_d12;
+    puVar26[5] = unaff_d13;
+    *(undefined4 *)(puVar26 + 6) = unaff_s28;
+    *(undefined4 *)((int)puVar26 + 0x34) = unaff_s29;
+    *(undefined4 *)(puVar26 + 7) = unaff_s30;
+    *(undefined4 *)((int)puVar26 + 0x3c) = unaff_s31;
+    *(NetStageChoiseUI **)((int)puVar26 - 0x3c) = pNVar20;
+    unaff_r5 = (UISliderStage *)(uint)bRam0141e4c4;
+    *(undefined **)((int)puVar26 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
+    *(undefined **)(puVar26 + -3) = &UNK_0125b18c;
+    *(undefined8 **)((int)puVar26 - 0x14) = puVar31;
+    *(undefined8 **)((int)puVar26 - 0xc) = puVar26 + -0x1a;
+    *(undefined **)(puVar26 + -2) = &UNK_001f9fad;
+    __Unwind_SjLj_Register((int)puVar26 - 0x34);
+    if (unaff_r5 == (UISliderStage *)0x0) {
+      unaff_r5 = (UISliderStage *)0xffffffff;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e7f8(0x3b4);
+      *(undefined4 *)PTR_DAT_0127d1d0 = uVar13;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e7f8(7);
+      *(undefined4 *)PTR_DAT_0127c314 = uVar13;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e7f8(0xd6);
+      *(undefined4 *)PTR_DAT_0127cb44 = uVar13;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e7f8(0x147);
+      *(undefined4 *)PTR_DAT_0127d3a0 = uVar13;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e864(0x800001e1);
+      *(undefined4 *)PTR_DAT_0127d2a4 = uVar13;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e864(0x800001e2);
+      *(undefined4 *)PTR_DAT_0127d184 = uVar13;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      uVar13 = func_0x00e8e864(0x800001e3);
+      *(undefined4 *)PTR_DAT_0127d138 = uVar13;
       bRam0141e4c4 = 1;
     }
     unaff_s28 = 0;
     unaff_s29 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     unaff_s30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     unaff_s31 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    puVar12 = (undefined *)0xffffffff;
-    *(undefined4 *)((int)puVar16 - 0x54) = 0;
-    *(undefined4 *)(puVar16 + -10) = unaff_s29;
-    *(undefined4 *)((int)puVar16 - 0x4c) = unaff_s30;
-    *(undefined4 *)(puVar16 + -9) = unaff_s31;
-    *(undefined4 *)((int)puVar16 - 100) = 0;
-    *(undefined4 *)(puVar16 + -0xc) = unaff_s29;
-    *(undefined4 *)((int)puVar16 - 0x5c) = unaff_s30;
-    *(undefined4 *)(puVar16 + -0xb) = unaff_s31;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    iVar10 = Res2DManager::GetInstance(0,0);
-    if (iVar10 == 0) {
+    puVar27 = (undefined *)0xffffffff;
+    *(undefined4 *)((int)puVar26 - 0x54) = 0;
+    *(undefined4 *)(puVar26 + -10) = unaff_s29;
+    *(undefined4 *)((int)puVar26 - 0x4c) = unaff_s30;
+    *(undefined4 *)(puVar26 + -9) = unaff_s31;
+    *(undefined4 *)((int)puVar26 - 100) = 0;
+    *(undefined4 *)(puVar26 + -0xc) = unaff_s29;
+    *(undefined4 *)((int)puVar26 - 0x5c) = unaff_s30;
+    *(undefined4 *)(puVar26 + -0xb) = unaff_s31;
+    *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+    pRVar14 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar14 == (Res2DManager *)0x0) {
 LAB_001fa320:
-      *(undefined **)(puVar16 + -6) = puVar12;
+      *(undefined **)(puVar26 + -6) = puVar27;
       func_0x00e899f0();
     }
     else {
-      puVar12 = *(undefined **)(iVar10 + 0x1c);
-      if (puVar12 == (undefined *)0x0) {
+      puVar27 = pRVar14->vUI;
+      if (puVar27 == (undefined *)0x0) {
 LAB_001fa316:
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+        *(undefined4 *)(puVar26 + -6) = 0xffffffff;
         func_0x00e899f0();
         goto LAB_001fa320;
       }
-      if (*(uint *)(puVar12 + 0xc) < 4) {
-        unaff_r5 = (undefined4 *)0xffffffff;
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+      if (*(uint *)(puVar27 + 0xc) < 4) {
+        unaff_r5 = (UISliderStage *)0xffffffff;
+        *(undefined4 *)(puVar26 + -6) = 0xffffffff;
         func_0x00e89b48();
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+        *(undefined4 *)(puVar26 + -6) = 0xffffffff;
         func_0x00e89944();
       }
-      *(undefined4 *)(puVar16 + -7) = *(undefined4 *)(puVar12 + 0x1c);
-      iVar10 = *(int *)(*(int *)((int)puVar16 - 0x3c) + 0x50);
-      if (iVar10 == 0) goto LAB_001fa316;
-      uVar6 = *(undefined4 *)PTR_DAT_0127d2a4;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+      *(undefined4 *)(puVar26 + -7) = *(undefined4 *)(puVar27 + 0x1c);
+      pvVar21 = *(void **)(*(int *)((int)puVar26 - 0x3c) + 0x50);
+      if (pvVar21 == (void *)0x0) goto LAB_001fa316;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
       System.Collections.Generic.List<Cookie>::GetEnumerator
-                ((undefined4 *)((int)puVar16 - 0x74U),iVar10,uVar6);
-      uVar6 = *(undefined4 *)(puVar16 + -0xe);
-      uVar11 = *(undefined4 *)((int)puVar16 - 0x6c);
-      uVar14 = *(undefined4 *)(puVar16 + -0xd);
-      *(undefined4 *)((int)puVar16 - 0x54) = *(undefined4 *)((int)puVar16 - 0x74U);
-      *(undefined4 *)(puVar16 + -10) = uVar6;
-      *(undefined4 *)((int)puVar16 - 0x4c) = uVar11;
-      *(undefined4 *)(puVar16 + -9) = uVar14;
-      *(undefined **)(puVar16 + -0x17) = PTR_DAT_0127d138;
-      *(undefined **)((int)puVar16 - 0xbc) = PTR_DAT_0127d184;
+                ((undefined4 *)((int)puVar26 - 0x74U),pvVar21);
+      uVar13 = *(undefined4 *)(puVar26 + -0xe);
+      uVar28 = *(undefined4 *)((int)puVar26 - 0x6c);
+      uVar4 = *(undefined4 *)(puVar26 + -0xd);
+      *(undefined4 *)((int)puVar26 - 0x54) = *(undefined4 *)((int)puVar26 - 0x74U);
+      *(undefined4 *)(puVar26 + -10) = uVar13;
+      *(undefined4 *)((int)puVar26 - 0x4c) = uVar28;
+      *(undefined4 *)(puVar26 + -9) = uVar4;
+      *(undefined **)(puVar26 + -0x17) = PTR_DAT_0127d138;
+      *(undefined **)((int)puVar26 - 0xbc) = PTR_DAT_0127d184;
       while( true ) {
-        uVar6 = **(undefined4 **)(puVar16 + -0x17);
-        *(undefined4 *)(puVar16 + -6) = 2;
-        iVar10 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                           ((int)puVar16 - 0x54,uVar6);
-        puVar12 = PTR_DAT_0127d1d0;
-        if (iVar10 != 1) break;
-        uVar6 = **(undefined4 **)((int)puVar16 - 0xbc);
-        *(undefined4 *)(puVar16 + -6) = 3;
-        uVar6 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          ((int)puVar16 - 0x54,uVar6);
-        uVar11 = *(undefined4 *)((int)puVar16 - 0x3c);
-        *(undefined4 *)(puVar16 + -6) = 1;
-        UIPanelX::Remove(uVar11,uVar6,0);
+        pvVar21 = (void *)**(undefined4 **)(puVar26 + -0x17);
+        *(undefined4 *)(puVar26 + -6) = 2;
+        bVar11 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                           ((int)puVar26 - 0x54,pvVar21);
+        puVar27 = PTR_DAT_0127d1d0;
+        if (!bVar11) break;
+        pvVar21 = (void *)**(undefined4 **)((int)puVar26 - 0xbc);
+        *(undefined4 *)(puVar26 + -6) = 3;
+        control = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                            ((int)puVar26 - 0x54,pvVar21);
+        pUVar18 = *(UIPanelX **)((int)puVar26 - 0x3c);
+        *(undefined4 *)(puVar26 + -6) = 1;
+        UIPanelX::Remove(pUVar18,(UIControl *)control,(void *)0x0);
       }
-      unaff_r8 = (undefined4 *)0x0;
-      unaff_r5 = (undefined4 *)0x1;
-      auVar4 = *(undefined1 (*) [16])((int)puVar16 - 0x54);
-      unaff_r6 = (undefined4 *)0xffffffff;
-      *(longlong *)((int)puVar16 - 0x84) = auVar4._0_8_;
-      *(longlong *)((int)puVar16 - 0x7c) = auVar4._8_8_;
-      uVar6 = *(undefined4 *)puVar12;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      iVar10 = func_0x00e91990(uVar6);
-      if (iVar10 != 0) {
-        uVar6 = *(undefined4 *)PTR_DAT_0127c314;
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-        func_0x00e97d9c((int)puVar16 - 0x44,0,uVar6);
-        uVar6 = *(undefined4 *)((int)puVar16 - 0x44);
-        pcVar13 = (code *)**(undefined4 **)(puVar16 + -8);
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-        (*pcVar13)(uVar6);
-        puVar12 = (undefined *)0x1;
-        if (*(int *)(*(int *)((int)puVar16 - 0x3c) + 0x50) != 0) {
-          unaff_r5 = (undefined4 *)0xffffffff;
-          uVar11 = *(undefined4 *)((int)puVar16 - 0x3c);
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          func_0x00e97d5c((int)puVar16 - 0x44,0x17);
-          uVar6 = *(undefined4 *)((int)puVar16 - 0x44);
-          pcVar13 = (code *)**(undefined4 **)(puVar16 + -8);
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          (*pcVar13)(uVar6);
-          uVar6 = *(undefined4 *)(*(int *)((int)puVar16 - 0x3c) + 0x54);
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          UIPanelX::Remove(uVar11,uVar6,0);
-          puVar12 = PTR_DAT_0127cb44;
-          iVar10 = *(int *)(*(int *)((int)puVar16 - 0x3c) + 0x5c);
-          if (iVar10 == 2) {
-            iVar10 = *(int *)PTR_DAT_0127cb44;
-            if (((*(byte *)(iVar10 + 0xad) & 1) != 0) && (*(int *)(iVar10 + 0x60) == 0)) {
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+      pUVar32 = (UISliderStage *)0x0;
+      unaff_r5 = (UISliderStage *)0x1;
+      auVar35 = *(undefined1 (*) [16])((int)puVar26 - 0x54);
+      unaff_r6 = (NetStageChoiseUI *)0xffffffff;
+      *(longlong *)((int)puVar26 - 0x84) = auVar35._0_8_;
+      *(longlong *)((int)puVar26 - 0x7c) = auVar35._8_8_;
+      uVar13 = *(undefined4 *)puVar27;
+      *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+      iVar15 = func_0x00e91990(uVar13);
+      if (iVar15 != 0) {
+        uVar13 = *(undefined4 *)PTR_DAT_0127c314;
+        *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+        func_0x00e97d9c((int)puVar26 - 0x44,0,uVar13);
+        uVar13 = *(undefined4 *)((int)puVar26 - 0x44);
+        pcVar22 = (code *)**(undefined4 **)(puVar26 + -8);
+        *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+        (*pcVar22)(uVar13);
+        puVar27 = (undefined *)0x1;
+        if (*(int *)(*(int *)((int)puVar26 - 0x3c) + 0x50) != 0) {
+          unaff_r5 = (UISliderStage *)0xffffffff;
+          pUVar18 = *(UIPanelX **)((int)puVar26 - 0x3c);
+          *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+          func_0x00e97d5c((int)puVar26 - 0x44,0x17);
+          uVar13 = *(undefined4 *)((int)puVar26 - 0x44);
+          pcVar22 = (code *)**(undefined4 **)(puVar26 + -8);
+          *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+          (*pcVar22)(uVar13);
+          control_00 = *(UIControl **)(*(int *)((int)puVar26 - 0x3c) + 0x54);
+          *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+          UIPanelX::Remove(pUVar18,control_00,(void *)0x0);
+          puVar27 = PTR_DAT_0127cb44;
+          iVar15 = *(int *)(*(int *)((int)puVar26 - 0x3c) + 0x5c);
+          if (iVar15 == 2) {
+            iVar15 = *(int *)PTR_DAT_0127cb44;
+            if (((*(byte *)(iVar15 + 0xad) & 1) != 0) && (*(int *)(iVar15 + 0x60) == 0)) {
+              *(undefined4 *)(puVar26 + -6) = 0xffffffff;
               func_0x00e97f1c();
-              iVar10 = *(int *)puVar12;
+              iVar15 = *(int *)puVar27;
             }
-            piVar9 = (int *)(*(int *)(iVar10 + 0x50) + 0x60);
+            puVar19 = (undefined4 *)(*(int *)(iVar15 + 0x50) + 0x60);
           }
           else {
-            iVar7 = *(int *)PTR_DAT_0127cb44;
-            if (iVar10 == 1) {
-              if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            iVar16 = *(int *)PTR_DAT_0127cb44;
+            if (iVar15 == 1) {
+              if (((*(ushort *)(iVar16 + 0xac) & 0x100) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar7 = *(int *)puVar12;
+                iVar16 = *(int *)puVar27;
               }
-              piVar9 = (int *)(*(int *)(iVar7 + 0x50) + 100);
+              puVar19 = (undefined4 *)(*(int *)(iVar16 + 0x50) + 100);
             }
             else {
-              if (((*(ushort *)(iVar7 + 0xac) & 0x100) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+              if (((*(ushort *)(iVar16 + 0xac) & 0x100) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar7 = *(int *)puVar12;
+                iVar16 = *(int *)puVar27;
               }
-              piVar9 = (int *)(*(int *)(iVar7 + 0x50) + 0x5c);
+              puVar19 = (undefined4 *)(*(int *)(iVar16 + 0x50) + 0x5c);
             }
           }
-          unaff_r11 = *piVar9;
-          if (*(int *)(puVar16 + -7) != 0) {
-            uVar6 = *(undefined4 *)(puVar16 + -7);
-            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-            *(undefined4 *)(puVar16 + -0x1a) = 0x14;
-            *(undefined4 *)((int)puVar16 - 0xcc) = 0;
-            UnitUI::GetModulePositionRect((undefined1 (*) [16])((int)puVar16 - 0x94U),uVar6,0,0);
-            puVar2 = (undefined8 *)((int)puVar16 - 100);
-            auVar4 = *(undefined1 (*) [16])((int)puVar16 - 0x94U);
-            *puVar2 = auVar4._0_8_;
-            *(longlong *)((int)puVar16 - 0x5c) = auVar4._8_8_;
-            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-            puVar12 = (undefined *)UnityEngine.Rect::get_x(puVar2,0);
-            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-            uVar6 = UnityEngine.Rect::get_width(puVar2,0);
-            if (0 < unaff_r11) {
-              iVar10 = unaff_r11 * 0x20 + -0x20;
-              unaff_r8 = (undefined4 *)((int)puVar16 - 100);
-              uVar20 = FloatVectorMult(CONCAT44(uVar6,uVar6),0x3f0000003f000000,2,0x20);
-              uVar21 = FixedToFP(CONCAT44(iVar10,iVar10),0,0,0,0x20);
+          unaff_r11 = (UISliderStage_UIStageIcon *)*puVar19;
+          if (*(int *)(puVar26 + -7) != 0) {
+            iVar15 = *(int *)(puVar26 + -7);
+            __this_00 = (UnitUI *)((int)puVar26 - 0x94);
+            *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+            *(undefined4 *)(puVar26 + -0x1a) = 0x14;
+            *(undefined4 *)((int)puVar26 - 0xcc) = 0;
+            UVar34 = UnitUI::GetModulePositionRect(__this_00,iVar15,0,0,*(void **)(puVar26 + -0x1a))
+            ;
+            method_00 = (undefined8 *)((int)puVar26 - 100);
+            auVar1._0_4_ = __this_00->klass;
+            auVar1._4_4_ = __this_00->monitor;
+            uVar2 = __this_00->vAnim;
+            uVar3 = __this_00->vFrame;
+            auVar1._8_8_ = CONCAT44(uVar3,uVar2);
+            *method_00 = auVar1._0_8_;
+            *(undefined8 *)((int)puVar26 - 0x5c) = auVar1._8_8_;
+            *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+            __this_06.m_XMin = UnityEngine.Rect::get_x(UVar34,method_00);
+            __this_06.m_YMin = (float)extraout_var_09._0_4_;
+            __this_06.m_Width = (float)extraout_var_09._4_4_;
+            __this_06.m_Height = (float)extraout_var_09._8_4_;
+            *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+            UnityEngine.Rect::get_width(__this_06,method_00);
+            pvVar21 = extraout_r2;
+            puVar27 = extraout_r0_02;
+            if (0 < (int)unaff_r11) {
+              iVar15 = (int)unaff_r11 * 0x20 + -0x20;
+              pUVar32 = (UISliderStage *)((int)puVar26 - 100);
+              uVar33 = FloatVectorMult(CONCAT44(extraout_r0_03,extraout_r0_03),0x3f0000003f000000,2,
+                                       0x20);
+              uVar36 = FixedToFP(CONCAT44(iVar15,iVar15),0,0,0,0x20);
               unaff_d10 = 0xbf000000bf000000;
               unaff_d12 = 0x4200000042000000;
-              uVar20 = FloatVectorAdd(CONCAT44(puVar12,puVar12),uVar20,2);
-              *(undefined **)((int)puVar16 - 0xbc) = PTR_DAT_0127d3a0;
-              uVar21 = FloatVectorMult(uVar21,0x3f0000003f000000,2,0x20);
-              iVar10 = 0;
-              unaff_d8 = FloatVectorSub(uVar20,uVar21,2,0x20);
+              uVar33 = FloatVectorAdd(CONCAT44(extraout_r0_02,extraout_r0_02),uVar33,2);
+              *(undefined **)((int)puVar26 - 0xbc) = PTR_DAT_0127d3a0;
+              uVar36 = FloatVectorMult(uVar36,0x3f0000003f000000,2,0x20);
+              iVar15 = 0;
+              unaff_d8 = FloatVectorSub(uVar33,uVar36,2,0x20);
               do {
-                unaff_r6 = (undefined4 *)0xffffffff;
-                *(int *)(puVar16 + -0x17) = iVar10;
-                uVar6 = **(undefined4 **)((int)puVar16 - 0xbc);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                unaff_r5 = (undefined4 *)func_0x00e919f4(uVar6);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                UIImage::_ctor(unaff_r5,0);
-                if (unaff_r5 == (undefined4 *)0x0) goto LAB_001fa316;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar16 + -0x1a) = 0;
-                UIImage::AddObject(unaff_r5,*(undefined4 *)(puVar16 + -7),0,0x14);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar6 = UnityEngine.Rect::get_width(unaff_r8,0);
-                uVar20 = FloatVectorMult(CONCAT44(uVar6,uVar6),0xbf000000bf000000,2,0x20);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                unaff_d9 = FloatVectorAdd(unaff_d8,uVar20,2);
-                uVar6 = UnityEngine.Rect::get_y(unaff_r8,0);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                puVar12 = (undefined *)UnityEngine.Rect::get_width(unaff_r8,0);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar11 = UnityEngine.Rect::get_height(unaff_r8,0);
-                *(undefined4 *)((int)puVar16 - 0xa4U) = unaff_s28;
-                *(undefined4 *)(puVar16 + -0x14) = unaff_s29;
-                *(undefined4 *)((int)puVar16 - 0x9c) = unaff_s30;
-                *(undefined4 *)(puVar16 + -0x13) = unaff_s31;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                puVar18 = (undefined4 *)0x0;
-                *(undefined4 *)(puVar16 + -0x1a) = uVar11;
-                *(undefined4 *)((int)puVar16 - 0xcc) = 0;
-                unaff_r6 = (undefined4 *)0xffffffff;
+                unaff_r6 = (NetStageChoiseUI *)0xffffffff;
+                *(int *)(puVar26 + -0x17) = iVar15;
+                uVar13 = **(undefined4 **)((int)puVar26 - 0xbc);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                unaff_r5 = (UISliderStage *)func_0x00e919f4(uVar13);
+                __this_07.m_YMin = (float)extraout_var_10._0_4_;
+                __this_07.m_Width = (float)extraout_var_10._4_4_;
+                __this_07.m_Height = (float)extraout_var_10._8_4_;
+                __this_07.m_XMin = extraout_s0_00;
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0);
+                if (unaff_r5 == (UISliderStage *)0x0) goto LAB_001fa316;
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar26 + -0x1a) = 0;
+                UIImage::AddObject((UIImage *)unaff_r5,*(UnitUI **)(puVar26 + -7),0,0x14,
+                                   *(void **)(puVar26 + -0x1a));
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                __this_08.m_XMin = UnityEngine.Rect::get_width(__this_07,pUVar32);
+                __this_08.m_YMin = (float)extraout_var_11._0_4_;
+                __this_08.m_Width = (float)extraout_var_11._4_4_;
+                __this_08.m_Height = (float)extraout_var_11._8_4_;
+                uVar33 = FloatVectorMult(CONCAT44(extraout_r0_04,extraout_r0_04),0xbf000000bf000000,
+                                         2,0x20);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                unaff_d9 = FloatVectorAdd(unaff_d8,uVar33,2);
+                __this_09.m_XMin = UnityEngine.Rect::get_y(__this_08,pUVar32);
+                __this_09.m_YMin = (float)extraout_var_12._0_4_;
+                __this_09.m_Width = (float)extraout_var_12._4_4_;
+                __this_09.m_Height = (float)extraout_var_12._8_4_;
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                __this_10.m_XMin = UnityEngine.Rect::get_width(__this_09,pUVar32);
+                __this_10.m_YMin = (float)extraout_var_13._0_4_;
+                __this_10.m_Width = (float)extraout_var_13._4_4_;
+                __this_10.m_Height = (float)extraout_var_13._8_4_;
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                __this_11.m_XMin = UnityEngine.Rect::get_height(__this_10,pUVar32);
+                __this_11.m_YMin = (float)extraout_var_14._0_4_;
+                __this_11.m_Width = (float)extraout_var_14._4_4_;
+                __this_11.m_Height = (float)extraout_var_14._8_4_;
+                *(undefined4 *)((int)puVar26 - 0xa4U) = unaff_s28;
+                *(undefined4 *)(puVar26 + -0x14) = unaff_s29;
+                *(undefined4 *)((int)puVar26 - 0x9c) = unaff_s30;
+                *(undefined4 *)(puVar26 + -0x13) = unaff_s31;
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                __this_03 = (NetStageChoiseUI *)0x0;
+                *(undefined4 *)(puVar26 + -0x1a) = extraout_r0_06;
+                *(undefined4 *)((int)puVar26 - 0xcc) = 0;
+                unaff_r6 = (NetStageChoiseUI *)0xffffffff;
                 UnityEngine.Rect::_ctor
-                          ((undefined4 *)((int)puVar16 - 0xa4U),(int)unaff_d9,uVar6,puVar12);
-                uVar6 = *(undefined4 *)((int)puVar16 - 0xa4);
-                uVar11 = *(undefined4 *)(puVar16 + -0x14);
-                uVar14 = *(undefined4 *)((int)puVar16 - 0x9c);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar16 + -0x1a) = *(undefined4 *)(puVar16 + -0x13);
-                *(undefined4 *)((int)puVar16 - 0xcc) = 0;
-                UIImage::set_Rect(unaff_r5,uVar6,uVar11,uVar14);
-                if (*(int *)(*(int *)((int)puVar16 - 0x3c) + 0x50) == 0) goto LAB_001fa316;
-                puVar12 = (undefined *)((int)puVar16 - 0x44);
-                puVar18 = *(undefined4 **)((int)puVar16 - 0x3c);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                func_0x00e97d5c(puVar12,0x16);
-                uVar6 = *(undefined4 *)((int)puVar16 - 0x44);
-                pcVar13 = (code *)**(undefined4 **)(puVar16 + -8);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                (*pcVar13)(uVar6,unaff_r5);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                func_0x00e97d5c(puVar12,0xf,puVar18);
-                uVar6 = *(undefined4 *)((int)puVar16 - 0x44);
-                pcVar13 = (code *)**(undefined4 **)(puVar16 + -8);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                (*pcVar13)(uVar6,unaff_r5);
+                          (__this_11,left_00,top_00,width_00,height_00,
+                           (undefined4 *)((int)puVar26 - 0xa4U));
+                pvVar21 = *(void **)((int)puVar26 - 0xa4);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar26 + -0x1a) = *(undefined4 *)(puVar26 + -0x13);
+                *(undefined4 *)((int)puVar26 - 0xcc) = 0;
+                UIImage::set_Rect((UIImage *)unaff_r5,__this_11,pvVar21);
+                puVar27 = extraout_r0_05;
+                if (*(int *)(*(int *)((int)puVar26 - 0x3c) + 0x50) == 0) goto LAB_001fa316;
+                puVar27 = (undefined *)((int)puVar26 - 0x44);
+                __this_03 = *(NetStageChoiseUI **)((int)puVar26 - 0x3c);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                func_0x00e97d5c(puVar27,0x16);
+                uVar13 = *(undefined4 *)((int)puVar26 - 0x44);
+                pcVar22 = (code *)**(undefined4 **)(puVar26 + -8);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                (*pcVar22)(uVar13,unaff_r5);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                func_0x00e97d5c(puVar27,0xf,__this_03);
+                uVar13 = *(undefined4 *)((int)puVar26 - 0x44);
+                pcVar22 = (code *)**(undefined4 **)(puVar26 + -8);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                (*pcVar22)(uVar13,unaff_r5);
                 unaff_d8 = FloatVectorAdd(unaff_d8,0x4200000042000000,2);
-                iVar10 = *(int *)(puVar16 + -0x17) + 1;
-              } while (iVar10 < unaff_r11);
+                iVar15 = *(int *)(puVar26 + -0x17) + 1;
+                pvVar21 = extraout_r2_00;
+              } while (iVar15 < (int)unaff_r11);
             }
-            puVar18 = *(undefined4 **)(*(int *)((int)puVar16 - 0x3c) + 0x54);
-            unaff_r5 = *(undefined4 **)(*(int *)((int)puVar16 - 0x3c) + 0x50);
-            uVar3 = *(undefined1 *)(*(int *)((int)puVar16 - 0x3c) + 0x58);
-            uVar6 = *(undefined4 *)((int)puVar16 - 0x3c);
-            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-            unaff_r6 = (undefined4 *)ConvertToUIIndex(uVar6,uVar3);
-            if (unaff_r5 != (undefined4 *)0x0) {
-              puVar12 = (undefined *)0xffffffff;
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              func_0x00e97d5c((int)puVar16 - 0x44,0x1f,unaff_r5);
-              uVar6 = *(undefined4 *)((int)puVar16 - 0x44);
-              pcVar13 = (code *)**(undefined4 **)(puVar16 + -8);
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              iVar10 = (*pcVar13)(uVar6,unaff_r6);
-              if (iVar10 == 0) goto LAB_001fa320;
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              unaff_r5 = (undefined4 *)0x0;
-              UIImage::get_Rect((int)puVar16 - 0xb4,iVar10,0);
-              if (puVar18 != (undefined4 *)0x0) {
-                uVar6 = *(undefined4 *)((int)puVar16 - 0xb4);
-                uVar11 = *(undefined4 *)(puVar16 + -0x16);
-                uVar14 = *(undefined4 *)((int)puVar16 - 0xac);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                *(undefined4 *)(puVar16 + -0x1a) = *(undefined4 *)(puVar16 + -0x15);
-                *(undefined4 *)((int)puVar16 - 0xcc) = 0;
-                UIImage::set_Rect(puVar18,uVar6,uVar11,uVar14);
-                uVar11 = *(undefined4 *)(*(int *)((int)puVar16 - 0x3c) + 0x54);
-                uVar6 = *(undefined4 *)((int)puVar16 - 0x3c);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                func_0x00e97d5c((int)puVar16 - 0x44,0xf,uVar6);
-                uVar6 = *(undefined4 *)((int)puVar16 - 0x44);
-                pcVar13 = (code *)**(undefined4 **)(puVar16 + -8);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                (*pcVar13)(uVar6,uVar11);
-                __Unwind_SjLj_Unregister((int)puVar16 - 0x34);
+            __this_03 = *(NetStageChoiseUI **)(*(int *)((int)puVar26 - 0x3c) + 0x54);
+            unaff_r5 = *(UISliderStage **)(*(int *)((int)puVar26 - 0x3c) + 0x50);
+            bVar12 = *(byte *)(*(int *)((int)puVar26 - 0x3c) + 0x58);
+            pNVar20 = *(NetStageChoiseUI **)((int)puVar26 - 0x3c);
+            *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+            bVar12 = ConvertToUIIndex(pNVar20,bVar12,pvVar21);
+            unaff_r6 = (NetStageChoiseUI *)(uint)bVar12;
+            if (unaff_r5 != (UISliderStage *)0x0) {
+              puVar27 = (undefined *)0xffffffff;
+              *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar26 - 0x44,0x1f,unaff_r5);
+              uVar13 = *(undefined4 *)((int)puVar26 - 0x44);
+              pcVar22 = (code *)**(undefined4 **)(puVar26 + -8);
+              *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+              pvVar21 = (void *)(*pcVar22)(uVar13,unaff_r6);
+              if (pvVar21 == (void *)0x0) goto LAB_001fa320;
+              *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+              unaff_r5 = (UISliderStage *)0x0;
+              UVar34 = UIImage::get_Rect((UIImage *)((int)puVar26 - 0xb4),pvVar21);
+              if (__this_03 != (NetStageChoiseUI *)0x0) {
+                pvVar21 = *(void **)((int)puVar26 - 0xb4);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                *(undefined4 *)(puVar26 + -0x1a) = *(undefined4 *)(puVar26 + -0x15);
+                *(undefined4 *)((int)puVar26 - 0xcc) = 0;
+                UIImage::set_Rect((UIImage *)__this_03,UVar34,pvVar21);
+                uVar28 = *(undefined4 *)(*(int *)((int)puVar26 - 0x3c) + 0x54);
+                uVar13 = *(undefined4 *)((int)puVar26 - 0x3c);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                func_0x00e97d5c((int)puVar26 - 0x44,0xf,uVar13);
+                uVar13 = *(undefined4 *)((int)puVar26 - 0x44);
+                pcVar22 = (code *)**(undefined4 **)(puVar26 + -8);
+                *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+                (*pcVar22)(uVar13,uVar28);
+                __Unwind_SjLj_Unregister((int)puVar26 - 0x34);
                 return;
               }
             }
@@ -2910,22 +3150,23 @@ LAB_001fa316:
         goto LAB_001fa316;
       }
     }
-    *(undefined4 **)(puVar16 + -6) = unaff_r6;
+    *(NetStageChoiseUI **)(puVar26 + -6) = unaff_r6;
     func_0x00e899f0();
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    func_0x001c50f0(unaff_r8);
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar20 = __Unwind_SjLj_Resume();
-    unaff_r6 = (undefined4 *)((int)uVar20 << 4);
-    iVar7 = (int)((ulonglong)uVar20 >> 0x20) << 6;
-    *(undefined4 *)((int)puVar16 - 0xd4) = 0x1fa343;
-    *(undefined8 **)(puVar16 + -0x1b) = puVar1;
-    *(int *)((int)puVar16 - 0xdcU) = (int)puVar1 >> 0xd;
-    ResetUIStage();
-    puVar15 = *(undefined4 **)((int)puVar16 - 0xdcU);
-    iVar10 = *(int *)(puVar16 + -0x1b);
-    uVar6 = *(undefined4 *)((int)puVar16 - 0xd4);
-    ppuVar19 = (undefined4 **)(puVar16 + -0x1a);
+    *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+    func_0x001c50f0(pUVar32);
+    *(undefined4 *)(puVar26 + -6) = 0xffffffff;
+    uVar33 = __Unwind_SjLj_Resume();
+    pvVar21 = (void *)((ulonglong)uVar33 >> 0x20);
+    unaff_r6 = (NetStageChoiseUI *)((int)uVar33 << 4);
+    pNVar20 = (NetStageChoiseUI *)((int)pvVar21 << 6);
+    *(undefined4 *)((int)puVar26 - 0xd4) = 0x1fa343;
+    *(undefined8 **)(puVar26 + -0x1b) = puVar31;
+    *(int *)((int)puVar26 - 0xdcU) = (int)puVar31 >> 0xd;
+    ResetUIStage(pNVar20,pvVar21);
+    pUVar23 = *(UISliderStage **)((int)puVar26 - 0xdcU);
+    puVar31 = *(undefined8 **)(puVar26 + -0x1b);
+    uVar13 = *(undefined4 *)((int)puVar26 - 0xd4);
+    puVar26 = puVar26 + -0x1a;
   } while( true );
 }
 
@@ -2934,27 +3175,57 @@ LAB_001fa316:
 // void NetStageChoiseUI__ResetPageNav (NetStageChoiseUI_o* __this, const MethodInfo* method);
 // RVA 0x1f5dd4
 
-void NetStageChoiseUI::ResetPageNav(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::ResetPageNav(NetStageChoiseUI *__this,void *method)
 
 {
   undefined1 *puVar1;
-  undefined8 *puVar2;
-  undefined1 uVar3;
-  uint uVar4;
-  undefined4 uVar5;
+  undefined8 *method_00;
+  bool bVar2;
+  byte bVar3;
+  undefined4 uVar4;
+  Res2DManager *pRVar5;
+  UnityEngine_GUILayoutEntry *control;
   int iVar6;
   int *piVar7;
-  code *pcVar8;
+  undefined *extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined *extraout_r0_02;
+  undefined4 extraout_r0_03;
+  void *pvVar8;
+  UIControl *control_00;
+  code *pcVar9;
+  void *extraout_r2;
+  void *extraout_r2_00;
   int unaff_r4;
-  undefined *puVar9;
-  undefined4 uVar10;
-  uint unaff_r5;
-  int unaff_r6;
+  undefined *puVar10;
+  UIPanelX *__this_00;
+  UIImage *unaff_r5;
+  uint unaff_r6;
   int unaff_r7;
   undefined1 *unaff_r8;
-  int unaff_r10;
+  UIImage *unaff_r10;
   int unaff_r11;
   undefined4 unaff_lr;
+  float extraout_s0;
+  UnityEngine_Rect UVar11;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect __this_01;
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_02 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_05;
+  float left;
+  float top;
+  float width;
+  float height;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
@@ -2965,18 +3236,18 @@ void NetStageChoiseUI::ResetPageNav(int param_1)
   undefined4 unaff_s29;
   undefined4 unaff_s30;
   undefined4 unaff_s31;
-  undefined8 uVar11;
   undefined8 uVar12;
+  undefined8 uVar13;
   
   do {
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(int *)((int)register0x00000054 + -8) = unaff_r7;
-    *(int *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(uint *)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(uint *)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(UIImage **)((int)register0x00000054 + -0x10) = unaff_r5;
     *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
     puVar1 = (undefined1 *)((int)register0x00000054 + -8);
     *(int *)((int)register0x00000054 + -0x18) = unaff_r11;
-    *(int *)((int)register0x00000054 + -0x1c) = unaff_r10;
+    *(UIImage **)((int)register0x00000054 + -0x1c) = unaff_r10;
     *(undefined1 **)((int)register0x00000054 + -0x20) = unaff_r8;
     *(undefined8 *)((int)register0x00000054 + -0x60) = unaff_d8;
     *(undefined8 *)((int)register0x00000054 + -0x58) = unaff_d9;
@@ -2988,386 +3259,17 @@ void NetStageChoiseUI::ResetPageNav(int param_1)
     *(undefined4 *)((int)register0x00000054 + -0x2c) = unaff_s29;
     *(undefined4 *)((int)register0x00000054 + -0x28) = unaff_s30;
     *(undefined4 *)((int)register0x00000054 + -0x24) = unaff_s31;
-    iVar6 = iRam001fa344;
-    *(int *)((int)register0x00000054 + -0x9c) = param_1;
-    uVar4 = uRam001fa348;
-    unaff_r5 = (uint)bRam0141e4c4;
+    *(NetStageChoiseUI **)((int)register0x00000054 + -0x9c) = __this;
+    unaff_r5 = (UIImage *)(uint)bRam0141e4c4;
     *(undefined **)((int)register0x00000054 + -0x7c) = PTR____gxx_personality_sj0_0127c070;
-    *(int *)((int)register0x00000054 + -0x78) = iVar6 + 0x1f9e10;
+    *(undefined **)((int)register0x00000054 + -0x78) = &UNK_0125b18c;
     *(undefined1 **)((int)register0x00000054 + -0x74) = puVar1;
     *(undefined1 **)((int)register0x00000054 + -0x6c) =
          (undefined1 *)((int)register0x00000054 + -0x130);
-    *(uint *)((int)register0x00000054 + -0x70) = (uVar4 | 1) + 0x1f9e24;
+    *(undefined **)((int)register0x00000054 + -0x70) = &UNK_001f9fad;
     __Unwind_SjLj_Register((undefined1 *)((int)register0x00000054 + -0x94));
-    if (unaff_r5 == 0) {
-      unaff_r5 = 0xffffffff;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e7f8(0x3b4);
-      *(undefined4 *)PTR_DAT_0127d1d0 = uVar5;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e7f8(7);
-      *(undefined4 *)PTR_DAT_0127c314 = uVar5;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e7f8(0xd6);
-      *(undefined4 *)PTR_DAT_0127cb44 = uVar5;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e7f8(0x147);
-      *(undefined4 *)PTR_DAT_0127d3a0 = uVar5;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e864(0x800001e1);
-      *(undefined4 *)PTR_DAT_0127d2a4 = uVar5;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e864(0x800001e2);
-      *(undefined4 *)PTR_DAT_0127d184 = uVar5;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      uVar5 = func_0x00e8e864(0x800001e3);
-      *(undefined4 *)PTR_DAT_0127d138 = uVar5;
-      bRam0141e4c4 = 1;
-    }
-    unaff_s28 = 0;
-    unaff_s29 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-    unaff_s30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-    unaff_s31 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    puVar9 = (undefined *)0xffffffff;
-    *(undefined4 *)((int)register0x00000054 + -0xb4) = 0;
-    *(undefined4 *)((int)register0x00000054 + -0xb0) = unaff_s29;
-    *(undefined4 *)((int)register0x00000054 + -0xac) = unaff_s30;
-    *(undefined4 *)((int)register0x00000054 + -0xa8) = unaff_s31;
-    *(undefined4 *)((int)register0x00000054 + -0xc4) = 0;
-    *(undefined4 *)((int)register0x00000054 + -0xc0) = unaff_s29;
-    *(undefined4 *)((int)register0x00000054 + -0xbc) = unaff_s30;
-    *(undefined4 *)((int)register0x00000054 + -0xb8) = unaff_s31;
-    *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-    iVar6 = Res2DManager::GetInstance(0,0);
-    if (iVar6 == 0) {
-LAB_001fa320:
-      *(undefined **)((int)register0x00000054 + -0x90) = puVar9;
-      func_0x00e899f0();
-    }
-    else {
-      puVar9 = *(undefined **)(iVar6 + 0x1c);
-      if (puVar9 == (undefined *)0x0) {
-LAB_001fa316:
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-        func_0x00e899f0();
-        goto LAB_001fa320;
-      }
-      if (*(uint *)(puVar9 + 0xc) < 4) {
-        unaff_r5 = 0xffffffff;
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-        func_0x00e89b48();
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-        func_0x00e89944();
-      }
-      *(undefined4 *)((int)register0x00000054 + -0x98) = *(undefined4 *)(puVar9 + 0x1c);
-      iVar6 = *(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
-      if (iVar6 == 0) goto LAB_001fa316;
-      uVar5 = *(undefined4 *)PTR_DAT_0127d2a4;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      System.Collections.Generic.List<Cookie>::GetEnumerator
-                ((undefined8 *)((int)register0x00000054 + -0xd4),iVar6,uVar5);
-      *(undefined8 *)((int)register0x00000054 + -0xb4) =
-           *(undefined8 *)((int)register0x00000054 + -0xd4);
-      *(undefined8 *)((int)register0x00000054 + -0xac) =
-           *(undefined8 *)((int)register0x00000054 + -0xcc);
-      *(undefined **)((int)register0x00000054 + -0x118) = PTR_DAT_0127d138;
-      *(undefined **)((int)register0x00000054 + -0x11c) = PTR_DAT_0127d184;
-      while( true ) {
-        uVar5 = **(undefined4 **)((int)register0x00000054 + -0x118);
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 2;
-        iVar6 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          ((undefined1 *)((int)register0x00000054 + -0xb4),uVar5);
-        puVar9 = PTR_DAT_0127d1d0;
-        if (iVar6 != 1) break;
-        uVar5 = **(undefined4 **)((int)register0x00000054 + -0x11c);
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 3;
-        uVar5 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          ((undefined1 *)((int)register0x00000054 + -0xb4),uVar5);
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 1;
-        UIPanelX::Remove(*(undefined4 *)((int)register0x00000054 + -0x9c),uVar5,0);
-      }
-      unaff_r8 = (undefined1 *)0x0;
-      unaff_r5 = 1;
-      unaff_r6 = -1;
-      *(undefined8 *)((int)register0x00000054 + -0xe4) =
-           *(undefined8 *)((int)register0x00000054 + -0xb4);
-      *(undefined8 *)((int)register0x00000054 + -0xdc) =
-           *(undefined8 *)((int)register0x00000054 + -0xac);
-      uVar5 = *(undefined4 *)puVar9;
-      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      iVar6 = func_0x00e91990(uVar5);
-      if (iVar6 != 0) {
-        uVar5 = *(undefined4 *)PTR_DAT_0127c314;
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-        func_0x00e97d9c((undefined1 *)((int)register0x00000054 + -0xa4),0,uVar5);
-        pcVar8 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
-        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-        (*pcVar8)(*(undefined4 *)((int)register0x00000054 + -0xa4));
-        puVar9 = (undefined *)0x1;
-        if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50) != 0) {
-          unaff_r5 = 0xffffffff;
-          uVar10 = *(undefined4 *)((int)register0x00000054 + -0x9c);
-          *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-          func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0x17);
-          pcVar8 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
-          *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-          (*pcVar8)(*(undefined4 *)((int)register0x00000054 + -0xa4));
-          uVar5 = *(undefined4 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
-          *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-          UIPanelX::Remove(uVar10,uVar5,0);
-          puVar9 = PTR_DAT_0127cb44;
-          if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x5c) == 2) {
-            iVar6 = *(int *)PTR_DAT_0127cb44;
-            if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
-              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-              func_0x00e97f1c();
-              iVar6 = *(int *)puVar9;
-            }
-            piVar7 = (int *)(*(int *)(iVar6 + 0x50) + 0x60);
-          }
-          else {
-            iVar6 = *(int *)PTR_DAT_0127cb44;
-            if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x5c) == 1) {
-              if (((*(ushort *)(iVar6 + 0xac) & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97f1c();
-                iVar6 = *(int *)puVar9;
-              }
-              piVar7 = (int *)(*(int *)(iVar6 + 0x50) + 100);
-            }
-            else {
-              if (((*(ushort *)(iVar6 + 0xac) & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97f1c();
-                iVar6 = *(int *)puVar9;
-              }
-              piVar7 = (int *)(*(int *)(iVar6 + 0x50) + 0x5c);
-            }
-          }
-          unaff_r11 = *piVar7;
-          if (*(int *)((int)register0x00000054 + -0x98) != 0) {
-            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            *(undefined4 *)((int)register0x00000054 + -0x130) = 0x14;
-            *(undefined4 *)((int)register0x00000054 + -300) = 0;
-            UnitUI::GetModulePositionRect
-                      ((undefined8 *)((int)register0x00000054 + -0xf4),
-                       *(undefined4 *)((int)register0x00000054 + -0x98),0,0);
-            puVar2 = (undefined8 *)((int)register0x00000054 + -0xc4);
-            *puVar2 = *(undefined8 *)((int)register0x00000054 + -0xf4);
-            *(undefined8 *)((int)register0x00000054 + -0xbc) =
-                 *(undefined8 *)((int)register0x00000054 + -0xec);
-            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            puVar9 = (undefined *)UnityEngine.Rect::get_x(puVar2,0);
-            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            uVar5 = UnityEngine.Rect::get_width(puVar2,0);
-            if (0 < unaff_r11) {
-              iVar6 = unaff_r11 * 0x20 + -0x20;
-              unaff_r8 = (undefined1 *)((int)register0x00000054 + -0xc4);
-              uVar11 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-              uVar12 = FixedToFP(CONCAT44(iVar6,iVar6),0,0,0,0x20);
-              unaff_d10 = 0xbf000000bf000000;
-              unaff_d12 = 0x4200000042000000;
-              uVar11 = FloatVectorAdd(CONCAT44(puVar9,puVar9),uVar11,2);
-              *(undefined **)((int)register0x00000054 + -0x11c) = PTR_DAT_0127d3a0;
-              uVar12 = FloatVectorMult(uVar12,0x3f0000003f000000,2,0x20);
-              iVar6 = 0;
-              unaff_d8 = FloatVectorSub(uVar11,uVar12,2,0x20);
-              do {
-                unaff_r6 = -1;
-                *(int *)((int)register0x00000054 + -0x118) = iVar6;
-                uVar5 = **(undefined4 **)((int)register0x00000054 + -0x11c);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                unaff_r5 = func_0x00e919f4(uVar5);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                UIImage::_ctor(unaff_r5,0);
-                if (unaff_r5 == 0) goto LAB_001fa316;
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                *(undefined4 *)((int)register0x00000054 + -0x130) = 0;
-                UIImage::AddObject(unaff_r5,*(undefined4 *)((int)register0x00000054 + -0x98),0,0x14)
-                ;
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                uVar5 = UnityEngine.Rect::get_width(unaff_r8,0);
-                uVar11 = FloatVectorMult(CONCAT44(uVar5,uVar5),0xbf000000bf000000,2,0x20);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                unaff_d9 = FloatVectorAdd(unaff_d8,uVar11,2);
-                uVar5 = UnityEngine.Rect::get_y(unaff_r8,0);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                puVar9 = (undefined *)UnityEngine.Rect::get_width(unaff_r8,0);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                uVar10 = UnityEngine.Rect::get_height(unaff_r8,0);
-                *(undefined4 *)((int)register0x00000054 + -0x104) = unaff_s28;
-                *(undefined4 *)((int)register0x00000054 + -0x100) = unaff_s29;
-                *(undefined4 *)((int)register0x00000054 + -0xfc) = unaff_s30;
-                *(undefined4 *)((int)register0x00000054 + -0xf8) = unaff_s31;
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                unaff_r10 = 0;
-                *(undefined4 *)((int)register0x00000054 + -0x130) = uVar10;
-                *(undefined4 *)((int)register0x00000054 + -300) = 0;
-                unaff_r6 = -1;
-                UnityEngine.Rect::_ctor
-                          ((undefined4 *)((int)register0x00000054 + -0x104),(int)unaff_d9,uVar5,
-                           puVar9);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                *(undefined4 *)((int)register0x00000054 + -0x130) =
-                     *(undefined4 *)((int)register0x00000054 + -0xf8);
-                *(undefined4 *)((int)register0x00000054 + -300) = 0;
-                UIImage::set_Rect(unaff_r5,*(undefined4 *)((int)register0x00000054 + -0x104),
-                                  *(undefined4 *)((int)register0x00000054 + -0x100),
-                                  *(undefined4 *)((int)register0x00000054 + -0xfc));
-                if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50) == 0)
-                goto LAB_001fa316;
-                puVar9 = (undefined *)((int)register0x00000054 + -0xa4);
-                unaff_r10 = *(int *)((int)register0x00000054 + -0x9c);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97d5c(puVar9,0x16);
-                pcVar8 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                (*pcVar8)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97d5c(puVar9,0xf,unaff_r10);
-                pcVar8 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                (*pcVar8)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
-                unaff_d8 = FloatVectorAdd(unaff_d8,0x4200000042000000,2);
-                iVar6 = *(int *)((int)register0x00000054 + -0x118) + 1;
-              } while (iVar6 < unaff_r11);
-            }
-            unaff_r10 = *(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
-            unaff_r5 = *(uint *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
-            uVar3 = *(undefined1 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x58);
-            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            unaff_r6 = ConvertToUIIndex(*(undefined4 *)((int)register0x00000054 + -0x9c),uVar3);
-            if (unaff_r5 != 0) {
-              puVar9 = (undefined *)0xffffffff;
-              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-              func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0x1f,unaff_r5);
-              pcVar8 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
-              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-              iVar6 = (*pcVar8)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r6);
-              if (iVar6 == 0) goto LAB_001fa320;
-              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-              unaff_r5 = 0;
-              UIImage::get_Rect((undefined1 *)((int)register0x00000054 + -0x114),iVar6,0);
-              if (unaff_r10 != 0) {
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                *(undefined4 *)((int)register0x00000054 + -0x130) =
-                     *(undefined4 *)((int)register0x00000054 + -0x108);
-                *(undefined4 *)((int)register0x00000054 + -300) = 0;
-                UIImage::set_Rect(unaff_r10,*(undefined4 *)((int)register0x00000054 + -0x114),
-                                  *(undefined4 *)((int)register0x00000054 + -0x110),
-                                  *(undefined4 *)((int)register0x00000054 + -0x10c));
-                uVar5 = *(undefined4 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0xf,
-                                *(undefined4 *)((int)register0x00000054 + -0x9c));
-                pcVar8 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
-                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                (*pcVar8)(*(undefined4 *)((int)register0x00000054 + -0xa4),uVar5);
-                __Unwind_SjLj_Unregister((undefined1 *)((int)register0x00000054 + -0x94));
-                return;
-              }
-            }
-          }
-        }
-        goto LAB_001fa316;
-      }
-    }
-    *(int *)((int)register0x00000054 + -0x90) = unaff_r6;
-    func_0x00e899f0();
-    *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-    func_0x001c50f0(unaff_r8);
-    *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-    uVar11 = __Unwind_SjLj_Resume();
-    unaff_r6 = (int)uVar11 << 4;
-    param_1 = (int)((ulonglong)uVar11 >> 0x20) << 6;
-    *(undefined4 *)((int)register0x00000054 + -0x134) = 0x1fa343;
-    *(int *)((int)register0x00000054 + -0x138) = (int)puVar1;
-    *(int *)((int)register0x00000054 + -0x13c) = (int)puVar1 >> 0xd;
-    ResetUIStage();
-    unaff_r4 = *(int *)((int)register0x00000054 + -0x13c);
-    unaff_r7 = *(int *)((int)register0x00000054 + -0x138);
-    unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x134);
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x130);
-  } while( true );
-}
-
-
-
-// void NetStageChoiseUI__Init (NetStageChoiseUI_o* __this, const MethodInfo* method);
-// RVA 0x1f634c
-
-void NetStageChoiseUI::Init(int param_1)
-
-{
-  undefined8 *puVar1;
-  undefined1 uVar2;
-  uint uVar3;
-  undefined4 uVar4;
-  int *piVar5;
-  code *pcVar6;
-  undefined *puVar7;
-  undefined4 uVar8;
-  int unaff_r4;
-  int iVar9;
-  uint unaff_r5;
-  int unaff_r6;
-  undefined4 *unaff_r7;
-  undefined1 *unaff_r8;
-  int unaff_r10;
-  int unaff_r11;
-  undefined4 unaff_lr;
-  undefined4 *puVar10;
-  undefined8 unaff_d8;
-  undefined8 unaff_d9;
-  undefined8 unaff_d10;
-  undefined8 unaff_d11;
-  undefined8 unaff_d12;
-  undefined8 unaff_d13;
-  undefined4 unaff_s28;
-  undefined4 unaff_s29;
-  undefined4 unaff_s30;
-  undefined4 unaff_s31;
-  undefined8 uVar11;
-  undefined8 uVar12;
-  
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
-    puVar10 = (undefined4 *)((int)register0x00000054 + -8);
-    *puVar10 = unaff_r7;
-    *(int *)((int)register0x00000054 + -0xc) = unaff_r4;
-    ResetUIStage();
-    iVar9 = *(int *)((int)register0x00000054 + -0xc);
-    *(undefined4 *)((int)register0x00000054 + -4) = *(undefined4 *)((int)register0x00000054 + -4);
-    *puVar10 = *puVar10;
-    *(int *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(uint *)((int)register0x00000054 + -0x10) = unaff_r5;
-    *(int *)((int)register0x00000054 + -0x14) = iVar9;
-    *(int *)((int)register0x00000054 + -0x18) = unaff_r11;
-    *(int *)((int)register0x00000054 + -0x1c) = unaff_r10;
-    *(undefined1 **)((int)register0x00000054 + -0x20) = unaff_r8;
-    *(undefined8 *)((int)register0x00000054 + -0x60) = unaff_d8;
-    *(undefined8 *)((int)register0x00000054 + -0x58) = unaff_d9;
-    *(undefined8 *)((int)register0x00000054 + -0x50) = unaff_d10;
-    *(undefined8 *)((int)register0x00000054 + -0x48) = unaff_d11;
-    *(undefined8 *)((int)register0x00000054 + -0x40) = unaff_d12;
-    *(undefined8 *)((int)register0x00000054 + -0x38) = unaff_d13;
-    *(undefined4 *)((int)register0x00000054 + -0x30) = unaff_s28;
-    *(undefined4 *)((int)register0x00000054 + -0x2c) = unaff_s29;
-    *(undefined4 *)((int)register0x00000054 + -0x28) = unaff_s30;
-    *(undefined4 *)((int)register0x00000054 + -0x24) = unaff_s31;
-    iVar9 = iRam001fa344;
-    *(int *)((int)register0x00000054 + -0x9c) = param_1;
-    uVar3 = uRam001fa348;
-    unaff_r5 = (uint)bRam0141e4c4;
-    *(undefined **)((int)register0x00000054 + -0x7c) = PTR____gxx_personality_sj0_0127c070;
-    *(int *)((int)register0x00000054 + -0x78) = iVar9 + 0x1f9e10;
-    *(undefined4 **)((int)register0x00000054 + -0x74) = puVar10;
-    *(undefined1 **)((int)register0x00000054 + -0x6c) =
-         (undefined1 *)((int)register0x00000054 + -0x130);
-    *(uint *)((int)register0x00000054 + -0x70) = (uVar3 | 1) + 0x1f9e24;
-    __Unwind_SjLj_Register((undefined1 *)((int)register0x00000054 + -0x94));
-    if (unaff_r5 == 0) {
-      unaff_r5 = 0xffffffff;
+    if (unaff_r5 == (UIImage *)0x0) {
+      unaff_r5 = (UIImage *)0xffffffff;
       *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
       uVar4 = func_0x00e8e7f8(0x3b4);
       *(undefined4 *)PTR_DAT_0127d1d0 = uVar4;
@@ -3395,7 +3297,7 @@ void NetStageChoiseUI::Init(int param_1)
     unaff_s29 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     unaff_s30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     unaff_s31 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    puVar7 = (undefined *)0xffffffff;
+    puVar10 = (undefined *)0xffffffff;
     *(undefined4 *)((int)register0x00000054 + -0xb4) = 0;
     *(undefined4 *)((int)register0x00000054 + -0xb0) = unaff_s29;
     *(undefined4 *)((int)register0x00000054 + -0xac) = unaff_s30;
@@ -3405,34 +3307,33 @@ void NetStageChoiseUI::Init(int param_1)
     *(undefined4 *)((int)register0x00000054 + -0xbc) = unaff_s30;
     *(undefined4 *)((int)register0x00000054 + -0xb8) = unaff_s31;
     *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-    iVar9 = Res2DManager::GetInstance(0,0);
-    if (iVar9 == 0) {
+    pRVar5 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar5 == (Res2DManager *)0x0) {
 LAB_001fa320:
-      *(undefined **)((int)register0x00000054 + -0x90) = puVar7;
+      *(undefined **)((int)register0x00000054 + -0x90) = puVar10;
       func_0x00e899f0();
     }
     else {
-      puVar7 = *(undefined **)(iVar9 + 0x1c);
-      if (puVar7 == (undefined *)0x0) {
+      puVar10 = pRVar5->vUI;
+      if (puVar10 == (undefined *)0x0) {
 LAB_001fa316:
         *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
         func_0x00e899f0();
         goto LAB_001fa320;
       }
-      if (*(uint *)(puVar7 + 0xc) < 4) {
-        unaff_r5 = 0xffffffff;
+      if (*(uint *)(puVar10 + 0xc) < 4) {
+        unaff_r5 = (UIImage *)0xffffffff;
         *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
         func_0x00e89b48();
         *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
         func_0x00e89944();
       }
-      *(undefined4 *)((int)register0x00000054 + -0x98) = *(undefined4 *)(puVar7 + 0x1c);
-      iVar9 = *(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
-      if (iVar9 == 0) goto LAB_001fa316;
-      uVar4 = *(undefined4 *)PTR_DAT_0127d2a4;
+      *(undefined4 *)((int)register0x00000054 + -0x98) = *(undefined4 *)(puVar10 + 0x1c);
+      pvVar8 = *(void **)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
+      if (pvVar8 == (void *)0x0) goto LAB_001fa316;
       *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
       System.Collections.Generic.List<Cookie>::GetEnumerator
-                ((undefined8 *)((int)register0x00000054 + -0xd4),iVar9,uVar4);
+                ((undefined8 *)((int)register0x00000054 + -0xd4),pvVar8);
       *(undefined8 *)((int)register0x00000054 + -0xb4) =
            *(undefined8 *)((int)register0x00000054 + -0xd4);
       *(undefined8 *)((int)register0x00000054 + -0xac) =
@@ -3440,196 +3341,221 @@ LAB_001fa316:
       *(undefined **)((int)register0x00000054 + -0x118) = PTR_DAT_0127d138;
       *(undefined **)((int)register0x00000054 + -0x11c) = PTR_DAT_0127d184;
       while( true ) {
-        uVar4 = **(undefined4 **)((int)register0x00000054 + -0x118);
+        pvVar8 = (void *)**(undefined4 **)((int)register0x00000054 + -0x118);
         *(undefined4 *)((int)register0x00000054 + -0x90) = 2;
-        iVar9 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          ((undefined1 *)((int)register0x00000054 + -0xb4),uVar4);
-        puVar7 = PTR_DAT_0127d1d0;
-        if (iVar9 != 1) break;
-        uVar4 = **(undefined4 **)((int)register0x00000054 + -0x11c);
+        bVar2 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                          ((undefined1 *)((int)register0x00000054 + -0xb4),pvVar8);
+        puVar10 = PTR_DAT_0127d1d0;
+        if (!bVar2) break;
+        pvVar8 = (void *)**(undefined4 **)((int)register0x00000054 + -0x11c);
         *(undefined4 *)((int)register0x00000054 + -0x90) = 3;
-        uVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          ((undefined1 *)((int)register0x00000054 + -0xb4),uVar4);
+        control = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                            ((undefined1 *)((int)register0x00000054 + -0xb4),pvVar8);
         *(undefined4 *)((int)register0x00000054 + -0x90) = 1;
-        UIPanelX::Remove(*(undefined4 *)((int)register0x00000054 + -0x9c),uVar4,0);
+        UIPanelX::Remove(*(UIPanelX **)((int)register0x00000054 + -0x9c),(UIControl *)control,
+                         (void *)0x0);
       }
       unaff_r8 = (undefined1 *)0x0;
-      unaff_r5 = 1;
-      unaff_r6 = -1;
+      unaff_r5 = (UIImage *)0x1;
+      unaff_r6 = 0xffffffff;
       *(undefined8 *)((int)register0x00000054 + -0xe4) =
            *(undefined8 *)((int)register0x00000054 + -0xb4);
       *(undefined8 *)((int)register0x00000054 + -0xdc) =
            *(undefined8 *)((int)register0x00000054 + -0xac);
-      uVar4 = *(undefined4 *)puVar7;
+      uVar4 = *(undefined4 *)puVar10;
       *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-      iVar9 = func_0x00e91990(uVar4);
-      if (iVar9 != 0) {
+      iVar6 = func_0x00e91990(uVar4);
+      if (iVar6 != 0) {
         uVar4 = *(undefined4 *)PTR_DAT_0127c314;
         *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
         func_0x00e97d9c((undefined1 *)((int)register0x00000054 + -0xa4),0,uVar4);
-        pcVar6 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+        pcVar9 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
         *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-        (*pcVar6)(*(undefined4 *)((int)register0x00000054 + -0xa4));
-        puVar7 = (undefined *)0x1;
+        (*pcVar9)(*(undefined4 *)((int)register0x00000054 + -0xa4));
+        puVar10 = (undefined *)0x1;
         if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50) != 0) {
-          unaff_r5 = 0xffffffff;
-          uVar8 = *(undefined4 *)((int)register0x00000054 + -0x9c);
+          unaff_r5 = (UIImage *)0xffffffff;
+          __this_00 = *(UIPanelX **)((int)register0x00000054 + -0x9c);
           *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
           func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0x17);
-          pcVar6 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+          pcVar9 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
           *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-          (*pcVar6)(*(undefined4 *)((int)register0x00000054 + -0xa4));
-          uVar4 = *(undefined4 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
+          (*pcVar9)(*(undefined4 *)((int)register0x00000054 + -0xa4));
+          control_00 = *(UIControl **)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
           *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-          UIPanelX::Remove(uVar8,uVar4,0);
-          puVar7 = PTR_DAT_0127cb44;
+          UIPanelX::Remove(__this_00,control_00,(void *)0x0);
+          puVar10 = PTR_DAT_0127cb44;
           if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x5c) == 2) {
-            iVar9 = *(int *)PTR_DAT_0127cb44;
-            if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+            iVar6 = *(int *)PTR_DAT_0127cb44;
+            if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
               *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
               func_0x00e97f1c();
-              iVar9 = *(int *)puVar7;
+              iVar6 = *(int *)puVar10;
             }
-            piVar5 = (int *)(*(int *)(iVar9 + 0x50) + 0x60);
+            piVar7 = (int *)(*(int *)(iVar6 + 0x50) + 0x60);
           }
           else {
-            iVar9 = *(int *)PTR_DAT_0127cb44;
+            iVar6 = *(int *)PTR_DAT_0127cb44;
             if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x5c) == 1) {
-              if (((*(ushort *)(iVar9 + 0xac) & 0x100) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+              if (((*(ushort *)(iVar6 + 0xac) & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar9 = *(int *)puVar7;
+                iVar6 = *(int *)puVar10;
               }
-              piVar5 = (int *)(*(int *)(iVar9 + 0x50) + 100);
+              piVar7 = (int *)(*(int *)(iVar6 + 0x50) + 100);
             }
             else {
-              if (((*(ushort *)(iVar9 + 0xac) & 0x100) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+              if (((*(ushort *)(iVar6 + 0xac) & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
                 func_0x00e97f1c();
-                iVar9 = *(int *)puVar7;
+                iVar6 = *(int *)puVar10;
               }
-              piVar5 = (int *)(*(int *)(iVar9 + 0x50) + 0x5c);
+              piVar7 = (int *)(*(int *)(iVar6 + 0x50) + 0x5c);
             }
           }
-          unaff_r11 = *piVar5;
+          unaff_r11 = *piVar7;
           if (*(int *)((int)register0x00000054 + -0x98) != 0) {
             *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
             *(undefined4 *)((int)register0x00000054 + -0x130) = 0x14;
             *(undefined4 *)((int)register0x00000054 + -300) = 0;
-            UnitUI::GetModulePositionRect
-                      ((undefined8 *)((int)register0x00000054 + -0xf4),
-                       *(undefined4 *)((int)register0x00000054 + -0x98),0,0);
-            puVar1 = (undefined8 *)((int)register0x00000054 + -0xc4);
-            *puVar1 = *(undefined8 *)((int)register0x00000054 + -0xf4);
+            UVar11 = UnitUI::GetModulePositionRect
+                               ((UnitUI *)((int)register0x00000054 + -0xf4),
+                                *(int *)((int)register0x00000054 + -0x98),0,0,
+                                *(void **)((int)register0x00000054 + -0x130));
+            method_00 = (undefined8 *)((int)register0x00000054 + -0xc4);
+            *method_00 = *(undefined8 *)((int)register0x00000054 + -0xf4);
             *(undefined8 *)((int)register0x00000054 + -0xbc) =
                  *(undefined8 *)((int)register0x00000054 + -0xec);
             *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            puVar7 = (undefined *)UnityEngine.Rect::get_x(puVar1,0);
+            UVar11.m_XMin = UnityEngine.Rect::get_x(UVar11,method_00);
+            UVar11.m_YMin = (float)extraout_var._0_4_;
+            UVar11.m_Width = (float)extraout_var._4_4_;
+            UVar11.m_Height = (float)extraout_var._8_4_;
             *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            uVar4 = UnityEngine.Rect::get_width(puVar1,0);
+            UnityEngine.Rect::get_width(UVar11,method_00);
+            pvVar8 = extraout_r2;
+            puVar10 = extraout_r0;
             if (0 < unaff_r11) {
-              iVar9 = unaff_r11 * 0x20 + -0x20;
+              iVar6 = unaff_r11 * 0x20 + -0x20;
               unaff_r8 = (undefined1 *)((int)register0x00000054 + -0xc4);
-              uVar11 = FloatVectorMult(CONCAT44(uVar4,uVar4),0x3f0000003f000000,2,0x20);
-              uVar12 = FixedToFP(CONCAT44(iVar9,iVar9),0,0,0,0x20);
+              uVar12 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,
+                                       0x20);
+              uVar13 = FixedToFP(CONCAT44(iVar6,iVar6),0,0,0,0x20);
               unaff_d10 = 0xbf000000bf000000;
               unaff_d12 = 0x4200000042000000;
-              uVar11 = FloatVectorAdd(CONCAT44(puVar7,puVar7),uVar11,2);
+              uVar12 = FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar12,2);
               *(undefined **)((int)register0x00000054 + -0x11c) = PTR_DAT_0127d3a0;
-              uVar12 = FloatVectorMult(uVar12,0x3f0000003f000000,2,0x20);
-              iVar9 = 0;
-              unaff_d8 = FloatVectorSub(uVar11,uVar12,2,0x20);
+              uVar13 = FloatVectorMult(uVar13,0x3f0000003f000000,2,0x20);
+              iVar6 = 0;
+              unaff_d8 = FloatVectorSub(uVar12,uVar13,2,0x20);
               do {
-                unaff_r6 = -1;
-                *(int *)((int)register0x00000054 + -0x118) = iVar9;
+                unaff_r6 = 0xffffffff;
+                *(int *)((int)register0x00000054 + -0x118) = iVar6;
                 uVar4 = **(undefined4 **)((int)register0x00000054 + -0x11c);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                unaff_r5 = func_0x00e919f4(uVar4);
+                unaff_r5 = (UIImage *)func_0x00e919f4(uVar4);
+                __this_01.m_YMin = (float)extraout_var_00._0_4_;
+                __this_01.m_Width = (float)extraout_var_00._4_4_;
+                __this_01.m_Height = (float)extraout_var_00._8_4_;
+                __this_01.m_XMin = extraout_s0;
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                UIImage::_ctor(unaff_r5,0);
-                if (unaff_r5 == 0) goto LAB_001fa316;
+                UIImage::_ctor(unaff_r5,(void *)0x0);
+                if (unaff_r5 == (UIImage *)0x0) goto LAB_001fa316;
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
                 *(undefined4 *)((int)register0x00000054 + -0x130) = 0;
-                UIImage::AddObject(unaff_r5,*(undefined4 *)((int)register0x00000054 + -0x98),0,0x14)
-                ;
+                UIImage::AddObject(unaff_r5,*(UnitUI **)((int)register0x00000054 + -0x98),0,0x14,
+                                   *(void **)((int)register0x00000054 + -0x130));
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                uVar4 = UnityEngine.Rect::get_width(unaff_r8,0);
-                uVar11 = FloatVectorMult(CONCAT44(uVar4,uVar4),0xbf000000bf000000,2,0x20);
+                __this_02.m_XMin = UnityEngine.Rect::get_width(__this_01,unaff_r8);
+                __this_02.m_YMin = (float)extraout_var_01._0_4_;
+                __this_02.m_Width = (float)extraout_var_01._4_4_;
+                __this_02.m_Height = (float)extraout_var_01._8_4_;
+                uVar12 = FloatVectorMult(CONCAT44(extraout_r0_01,extraout_r0_01),0xbf000000bf000000,
+                                         2,0x20);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                unaff_d9 = FloatVectorAdd(unaff_d8,uVar11,2);
-                uVar4 = UnityEngine.Rect::get_y(unaff_r8,0);
+                unaff_d9 = FloatVectorAdd(unaff_d8,uVar12,2);
+                __this_03.m_XMin = UnityEngine.Rect::get_y(__this_02,unaff_r8);
+                __this_03.m_YMin = (float)extraout_var_02._0_4_;
+                __this_03.m_Width = (float)extraout_var_02._4_4_;
+                __this_03.m_Height = (float)extraout_var_02._8_4_;
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                puVar7 = (undefined *)UnityEngine.Rect::get_width(unaff_r8,0);
+                __this_04.m_XMin = UnityEngine.Rect::get_width(__this_03,unaff_r8);
+                __this_04.m_YMin = (float)extraout_var_03._0_4_;
+                __this_04.m_Width = (float)extraout_var_03._4_4_;
+                __this_04.m_Height = (float)extraout_var_03._8_4_;
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                uVar8 = UnityEngine.Rect::get_height(unaff_r8,0);
+                __this_05.m_XMin = UnityEngine.Rect::get_height(__this_04,unaff_r8);
+                __this_05.m_YMin = (float)extraout_var_04._0_4_;
+                __this_05.m_Width = (float)extraout_var_04._4_4_;
+                __this_05.m_Height = (float)extraout_var_04._8_4_;
                 *(undefined4 *)((int)register0x00000054 + -0x104) = unaff_s28;
                 *(undefined4 *)((int)register0x00000054 + -0x100) = unaff_s29;
                 *(undefined4 *)((int)register0x00000054 + -0xfc) = unaff_s30;
                 *(undefined4 *)((int)register0x00000054 + -0xf8) = unaff_s31;
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                unaff_r10 = 0;
-                *(undefined4 *)((int)register0x00000054 + -0x130) = uVar8;
+                unaff_r10 = (UIImage *)0x0;
+                *(undefined4 *)((int)register0x00000054 + -0x130) = extraout_r0_03;
                 *(undefined4 *)((int)register0x00000054 + -300) = 0;
-                unaff_r6 = -1;
+                unaff_r6 = 0xffffffff;
                 UnityEngine.Rect::_ctor
-                          ((undefined4 *)((int)register0x00000054 + -0x104),(int)unaff_d9,uVar4,
-                           puVar7);
+                          (__this_05,left,top,width,height,
+                           (undefined4 *)((int)register0x00000054 + -0x104));
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
                 *(undefined4 *)((int)register0x00000054 + -0x130) =
                      *(undefined4 *)((int)register0x00000054 + -0xf8);
                 *(undefined4 *)((int)register0x00000054 + -300) = 0;
-                UIImage::set_Rect(unaff_r5,*(undefined4 *)((int)register0x00000054 + -0x104),
-                                  *(undefined4 *)((int)register0x00000054 + -0x100),
-                                  *(undefined4 *)((int)register0x00000054 + -0xfc));
+                UIImage::set_Rect(unaff_r5,__this_05,*(void **)((int)register0x00000054 + -0x104));
+                puVar10 = extraout_r0_02;
                 if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50) == 0)
                 goto LAB_001fa316;
-                puVar7 = (undefined *)((int)register0x00000054 + -0xa4);
-                unaff_r10 = *(int *)((int)register0x00000054 + -0x9c);
+                puVar10 = (undefined *)((int)register0x00000054 + -0xa4);
+                unaff_r10 = *(UIImage **)((int)register0x00000054 + -0x9c);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97d5c(puVar7,0x16);
-                pcVar6 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+                func_0x00e97d5c(puVar10,0x16);
+                pcVar9 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                (*pcVar6)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
+                (*pcVar9)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                func_0x00e97d5c(puVar7,0xf,unaff_r10);
-                pcVar6 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+                func_0x00e97d5c(puVar10,0xf,unaff_r10);
+                pcVar9 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                (*pcVar6)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
+                (*pcVar9)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
                 unaff_d8 = FloatVectorAdd(unaff_d8,0x4200000042000000,2);
-                iVar9 = *(int *)((int)register0x00000054 + -0x118) + 1;
-              } while (iVar9 < unaff_r11);
+                iVar6 = *(int *)((int)register0x00000054 + -0x118) + 1;
+                pvVar8 = extraout_r2_00;
+              } while (iVar6 < unaff_r11);
             }
-            unaff_r10 = *(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
-            unaff_r5 = *(uint *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
-            uVar2 = *(undefined1 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x58);
+            unaff_r10 = *(UIImage **)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
+            unaff_r5 = *(UIImage **)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
+            bVar3 = *(byte *)(*(int *)((int)register0x00000054 + -0x9c) + 0x58);
             *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-            unaff_r6 = ConvertToUIIndex(*(undefined4 *)((int)register0x00000054 + -0x9c),uVar2);
-            if (unaff_r5 != 0) {
-              puVar7 = (undefined *)0xffffffff;
+            bVar3 = ConvertToUIIndex(*(NetStageChoiseUI **)((int)register0x00000054 + -0x9c),bVar3,
+                                     pvVar8);
+            unaff_r6 = (uint)bVar3;
+            if (unaff_r5 != (UIImage *)0x0) {
+              puVar10 = (undefined *)0xffffffff;
               *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
               func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0x1f,unaff_r5);
-              pcVar6 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+              pcVar9 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
               *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-              iVar9 = (*pcVar6)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r6);
-              if (iVar9 == 0) goto LAB_001fa320;
+              pvVar8 = (void *)(*pcVar9)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r6);
+              if (pvVar8 == (void *)0x0) goto LAB_001fa320;
               *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-              unaff_r5 = 0;
-              UIImage::get_Rect((undefined1 *)((int)register0x00000054 + -0x114),iVar9,0);
-              if (unaff_r10 != 0) {
+              unaff_r5 = (UIImage *)0x0;
+              UVar11 = UIImage::get_Rect((UIImage *)((int)register0x00000054 + -0x114),pvVar8);
+              if (unaff_r10 != (UIImage *)0x0) {
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
                 *(undefined4 *)((int)register0x00000054 + -0x130) =
                      *(undefined4 *)((int)register0x00000054 + -0x108);
                 *(undefined4 *)((int)register0x00000054 + -300) = 0;
-                UIImage::set_Rect(unaff_r10,*(undefined4 *)((int)register0x00000054 + -0x114),
-                                  *(undefined4 *)((int)register0x00000054 + -0x110),
-                                  *(undefined4 *)((int)register0x00000054 + -0x10c));
+                UIImage::set_Rect(unaff_r10,UVar11,*(void **)((int)register0x00000054 + -0x114));
                 uVar4 = *(undefined4 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
                 func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0xf,
                                 *(undefined4 *)((int)register0x00000054 + -0x9c));
-                pcVar6 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+                pcVar9 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
                 *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
-                (*pcVar6)(*(undefined4 *)((int)register0x00000054 + -0xa4),uVar4);
+                (*pcVar9)(*(undefined4 *)((int)register0x00000054 + -0xa4),uVar4);
                 __Unwind_SjLj_Unregister((undefined1 *)((int)register0x00000054 + -0x94));
                 return;
               }
@@ -3639,16 +3565,437 @@ LAB_001fa316:
         goto LAB_001fa316;
       }
     }
-    *(int *)((int)register0x00000054 + -0x90) = unaff_r6;
+    *(uint *)((int)register0x00000054 + -0x90) = unaff_r6;
+    func_0x00e899f0();
+    *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+    func_0x001c50f0(unaff_r8);
+    *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+    uVar12 = __Unwind_SjLj_Resume();
+    pvVar8 = (void *)((ulonglong)uVar12 >> 0x20);
+    unaff_r6 = (int)uVar12 << 4;
+    __this = (NetStageChoiseUI *)((int)pvVar8 << 6);
+    *(undefined4 *)((int)register0x00000054 + -0x134) = 0x1fa343;
+    *(int *)((int)register0x00000054 + -0x138) = (int)puVar1;
+    *(int *)((int)register0x00000054 + -0x13c) = (int)puVar1 >> 0xd;
+    ResetUIStage(__this,pvVar8);
+    unaff_r4 = *(int *)((int)register0x00000054 + -0x13c);
+    unaff_r7 = *(int *)((int)register0x00000054 + -0x138);
+    unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x134);
+    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x130);
+  } while( true );
+}
+
+
+
+// void NetStageChoiseUI__Init (NetStageChoiseUI_o* __this, const MethodInfo* method);
+// RVA 0x1f634c
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::Init(NetStageChoiseUI *__this,void *method)
+
+{
+  undefined8 *method_00;
+  bool bVar1;
+  byte bVar2;
+  undefined4 uVar3;
+  Res2DManager *pRVar4;
+  UnityEngine_GUILayoutEntry *control;
+  int *piVar5;
+  undefined *extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined *extraout_r0_02;
+  undefined4 extraout_r0_03;
+  void *pvVar6;
+  UIControl *control_00;
+  code *pcVar7;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  undefined *puVar8;
+  UIPanelX *__this_00;
+  int unaff_r4;
+  int iVar9;
+  UIImage *unaff_r5;
+  uint unaff_r6;
+  undefined4 *unaff_r7;
+  undefined1 *unaff_r8;
+  UIImage *unaff_r10;
+  int unaff_r11;
+  undefined4 unaff_lr;
+  undefined4 *puVar10;
+  float extraout_s0;
+  UnityEngine_Rect UVar11;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect __this_01;
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_02 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_05;
+  float left;
+  float top;
+  float width;
+  float height;
+  undefined8 unaff_d8;
+  undefined8 unaff_d9;
+  undefined8 unaff_d10;
+  undefined8 unaff_d11;
+  undefined8 unaff_d12;
+  undefined8 unaff_d13;
+  undefined4 unaff_s28;
+  undefined4 unaff_s29;
+  undefined4 unaff_s30;
+  undefined4 unaff_s31;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  
+  do {
+    *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
+    puVar10 = (undefined4 *)((int)register0x00000054 + -8);
+    *puVar10 = unaff_r7;
+    *(int *)((int)register0x00000054 + -0xc) = unaff_r4;
+    ResetUIStage(__this,method);
+    iVar9 = *(int *)((int)register0x00000054 + -0xc);
+    *(undefined4 *)((int)register0x00000054 + -4) = *(undefined4 *)((int)register0x00000054 + -4);
+    *puVar10 = *puVar10;
+    *(uint *)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(UIImage **)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(int *)((int)register0x00000054 + -0x14) = iVar9;
+    *(int *)((int)register0x00000054 + -0x18) = unaff_r11;
+    *(UIImage **)((int)register0x00000054 + -0x1c) = unaff_r10;
+    *(undefined1 **)((int)register0x00000054 + -0x20) = unaff_r8;
+    *(undefined8 *)((int)register0x00000054 + -0x60) = unaff_d8;
+    *(undefined8 *)((int)register0x00000054 + -0x58) = unaff_d9;
+    *(undefined8 *)((int)register0x00000054 + -0x50) = unaff_d10;
+    *(undefined8 *)((int)register0x00000054 + -0x48) = unaff_d11;
+    *(undefined8 *)((int)register0x00000054 + -0x40) = unaff_d12;
+    *(undefined8 *)((int)register0x00000054 + -0x38) = unaff_d13;
+    *(undefined4 *)((int)register0x00000054 + -0x30) = unaff_s28;
+    *(undefined4 *)((int)register0x00000054 + -0x2c) = unaff_s29;
+    *(undefined4 *)((int)register0x00000054 + -0x28) = unaff_s30;
+    *(undefined4 *)((int)register0x00000054 + -0x24) = unaff_s31;
+    *(NetStageChoiseUI **)((int)register0x00000054 + -0x9c) = __this;
+    unaff_r5 = (UIImage *)(uint)bRam0141e4c4;
+    *(undefined **)((int)register0x00000054 + -0x7c) = PTR____gxx_personality_sj0_0127c070;
+    *(undefined **)((int)register0x00000054 + -0x78) = &UNK_0125b18c;
+    *(undefined4 **)((int)register0x00000054 + -0x74) = puVar10;
+    *(undefined1 **)((int)register0x00000054 + -0x6c) =
+         (undefined1 *)((int)register0x00000054 + -0x130);
+    *(undefined **)((int)register0x00000054 + -0x70) = &UNK_001f9fad;
+    __Unwind_SjLj_Register((undefined1 *)((int)register0x00000054 + -0x94));
+    if (unaff_r5 == (UIImage *)0x0) {
+      unaff_r5 = (UIImage *)0xffffffff;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e7f8(0x3b4);
+      *(undefined4 *)PTR_DAT_0127d1d0 = uVar3;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e7f8(7);
+      *(undefined4 *)PTR_DAT_0127c314 = uVar3;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e7f8(0xd6);
+      *(undefined4 *)PTR_DAT_0127cb44 = uVar3;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e7f8(0x147);
+      *(undefined4 *)PTR_DAT_0127d3a0 = uVar3;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e864(0x800001e1);
+      *(undefined4 *)PTR_DAT_0127d2a4 = uVar3;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e864(0x800001e2);
+      *(undefined4 *)PTR_DAT_0127d184 = uVar3;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      uVar3 = func_0x00e8e864(0x800001e3);
+      *(undefined4 *)PTR_DAT_0127d138 = uVar3;
+      bRam0141e4c4 = 1;
+    }
+    unaff_s28 = 0;
+    unaff_s29 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    unaff_s30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    unaff_s31 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    puVar8 = (undefined *)0xffffffff;
+    *(undefined4 *)((int)register0x00000054 + -0xb4) = 0;
+    *(undefined4 *)((int)register0x00000054 + -0xb0) = unaff_s29;
+    *(undefined4 *)((int)register0x00000054 + -0xac) = unaff_s30;
+    *(undefined4 *)((int)register0x00000054 + -0xa8) = unaff_s31;
+    *(undefined4 *)((int)register0x00000054 + -0xc4) = 0;
+    *(undefined4 *)((int)register0x00000054 + -0xc0) = unaff_s29;
+    *(undefined4 *)((int)register0x00000054 + -0xbc) = unaff_s30;
+    *(undefined4 *)((int)register0x00000054 + -0xb8) = unaff_s31;
+    *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+    pRVar4 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar4 == (Res2DManager *)0x0) {
+LAB_001fa320:
+      *(undefined **)((int)register0x00000054 + -0x90) = puVar8;
+      func_0x00e899f0();
+    }
+    else {
+      puVar8 = pRVar4->vUI;
+      if (puVar8 == (undefined *)0x0) {
+LAB_001fa316:
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+        func_0x00e899f0();
+        goto LAB_001fa320;
+      }
+      if (*(uint *)(puVar8 + 0xc) < 4) {
+        unaff_r5 = (UIImage *)0xffffffff;
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+        func_0x00e89b48();
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+        func_0x00e89944();
+      }
+      *(undefined4 *)((int)register0x00000054 + -0x98) = *(undefined4 *)(puVar8 + 0x1c);
+      pvVar6 = *(void **)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
+      if (pvVar6 == (void *)0x0) goto LAB_001fa316;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      System.Collections.Generic.List<Cookie>::GetEnumerator
+                ((undefined8 *)((int)register0x00000054 + -0xd4),pvVar6);
+      *(undefined8 *)((int)register0x00000054 + -0xb4) =
+           *(undefined8 *)((int)register0x00000054 + -0xd4);
+      *(undefined8 *)((int)register0x00000054 + -0xac) =
+           *(undefined8 *)((int)register0x00000054 + -0xcc);
+      *(undefined **)((int)register0x00000054 + -0x118) = PTR_DAT_0127d138;
+      *(undefined **)((int)register0x00000054 + -0x11c) = PTR_DAT_0127d184;
+      while( true ) {
+        pvVar6 = (void *)**(undefined4 **)((int)register0x00000054 + -0x118);
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 2;
+        bVar1 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                          ((undefined1 *)((int)register0x00000054 + -0xb4),pvVar6);
+        puVar8 = PTR_DAT_0127d1d0;
+        if (!bVar1) break;
+        pvVar6 = (void *)**(undefined4 **)((int)register0x00000054 + -0x11c);
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 3;
+        control = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                            ((undefined1 *)((int)register0x00000054 + -0xb4),pvVar6);
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 1;
+        UIPanelX::Remove(*(UIPanelX **)((int)register0x00000054 + -0x9c),(UIControl *)control,
+                         (void *)0x0);
+      }
+      unaff_r8 = (undefined1 *)0x0;
+      unaff_r5 = (UIImage *)0x1;
+      unaff_r6 = 0xffffffff;
+      *(undefined8 *)((int)register0x00000054 + -0xe4) =
+           *(undefined8 *)((int)register0x00000054 + -0xb4);
+      *(undefined8 *)((int)register0x00000054 + -0xdc) =
+           *(undefined8 *)((int)register0x00000054 + -0xac);
+      uVar3 = *(undefined4 *)puVar8;
+      *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+      iVar9 = func_0x00e91990(uVar3);
+      if (iVar9 != 0) {
+        uVar3 = *(undefined4 *)PTR_DAT_0127c314;
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+        func_0x00e97d9c((undefined1 *)((int)register0x00000054 + -0xa4),0,uVar3);
+        pcVar7 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+        *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+        (*pcVar7)(*(undefined4 *)((int)register0x00000054 + -0xa4));
+        puVar8 = (undefined *)0x1;
+        if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50) != 0) {
+          unaff_r5 = (UIImage *)0xffffffff;
+          __this_00 = *(UIPanelX **)((int)register0x00000054 + -0x9c);
+          *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+          func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0x17);
+          pcVar7 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+          *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+          (*pcVar7)(*(undefined4 *)((int)register0x00000054 + -0xa4));
+          control_00 = *(UIControl **)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
+          *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+          UIPanelX::Remove(__this_00,control_00,(void *)0x0);
+          puVar8 = PTR_DAT_0127cb44;
+          if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x5c) == 2) {
+            iVar9 = *(int *)PTR_DAT_0127cb44;
+            if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+              func_0x00e97f1c();
+              iVar9 = *(int *)puVar8;
+            }
+            piVar5 = (int *)(*(int *)(iVar9 + 0x50) + 0x60);
+          }
+          else {
+            iVar9 = *(int *)PTR_DAT_0127cb44;
+            if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x5c) == 1) {
+              if (((*(ushort *)(iVar9 + 0xac) & 0x100) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                func_0x00e97f1c();
+                iVar9 = *(int *)puVar8;
+              }
+              piVar5 = (int *)(*(int *)(iVar9 + 0x50) + 100);
+            }
+            else {
+              if (((*(ushort *)(iVar9 + 0xac) & 0x100) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                func_0x00e97f1c();
+                iVar9 = *(int *)puVar8;
+              }
+              piVar5 = (int *)(*(int *)(iVar9 + 0x50) + 0x5c);
+            }
+          }
+          unaff_r11 = *piVar5;
+          if (*(int *)((int)register0x00000054 + -0x98) != 0) {
+            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+            *(undefined4 *)((int)register0x00000054 + -0x130) = 0x14;
+            *(undefined4 *)((int)register0x00000054 + -300) = 0;
+            UVar11 = UnitUI::GetModulePositionRect
+                               ((UnitUI *)((int)register0x00000054 + -0xf4),
+                                *(int *)((int)register0x00000054 + -0x98),0,0,
+                                *(void **)((int)register0x00000054 + -0x130));
+            method_00 = (undefined8 *)((int)register0x00000054 + -0xc4);
+            *method_00 = *(undefined8 *)((int)register0x00000054 + -0xf4);
+            *(undefined8 *)((int)register0x00000054 + -0xbc) =
+                 *(undefined8 *)((int)register0x00000054 + -0xec);
+            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+            UVar11.m_XMin = UnityEngine.Rect::get_x(UVar11,method_00);
+            UVar11.m_YMin = (float)extraout_var._0_4_;
+            UVar11.m_Width = (float)extraout_var._4_4_;
+            UVar11.m_Height = (float)extraout_var._8_4_;
+            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+            UnityEngine.Rect::get_width(UVar11,method_00);
+            pvVar6 = extraout_r2;
+            puVar8 = extraout_r0;
+            if (0 < unaff_r11) {
+              iVar9 = unaff_r11 * 0x20 + -0x20;
+              unaff_r8 = (undefined1 *)((int)register0x00000054 + -0xc4);
+              uVar12 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,
+                                       0x20);
+              uVar13 = FixedToFP(CONCAT44(iVar9,iVar9),0,0,0,0x20);
+              unaff_d10 = 0xbf000000bf000000;
+              unaff_d12 = 0x4200000042000000;
+              uVar12 = FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar12,2);
+              *(undefined **)((int)register0x00000054 + -0x11c) = PTR_DAT_0127d3a0;
+              uVar13 = FloatVectorMult(uVar13,0x3f0000003f000000,2,0x20);
+              iVar9 = 0;
+              unaff_d8 = FloatVectorSub(uVar12,uVar13,2,0x20);
+              do {
+                unaff_r6 = 0xffffffff;
+                *(int *)((int)register0x00000054 + -0x118) = iVar9;
+                uVar3 = **(undefined4 **)((int)register0x00000054 + -0x11c);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                unaff_r5 = (UIImage *)func_0x00e919f4(uVar3);
+                __this_01.m_YMin = (float)extraout_var_00._0_4_;
+                __this_01.m_Width = (float)extraout_var_00._4_4_;
+                __this_01.m_Height = (float)extraout_var_00._8_4_;
+                __this_01.m_XMin = extraout_s0;
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                UIImage::_ctor(unaff_r5,(void *)0x0);
+                if (unaff_r5 == (UIImage *)0x0) goto LAB_001fa316;
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                *(undefined4 *)((int)register0x00000054 + -0x130) = 0;
+                UIImage::AddObject(unaff_r5,*(UnitUI **)((int)register0x00000054 + -0x98),0,0x14,
+                                   *(void **)((int)register0x00000054 + -0x130));
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                __this_02.m_XMin = UnityEngine.Rect::get_width(__this_01,unaff_r8);
+                __this_02.m_YMin = (float)extraout_var_01._0_4_;
+                __this_02.m_Width = (float)extraout_var_01._4_4_;
+                __this_02.m_Height = (float)extraout_var_01._8_4_;
+                uVar12 = FloatVectorMult(CONCAT44(extraout_r0_01,extraout_r0_01),0xbf000000bf000000,
+                                         2,0x20);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                unaff_d9 = FloatVectorAdd(unaff_d8,uVar12,2);
+                __this_03.m_XMin = UnityEngine.Rect::get_y(__this_02,unaff_r8);
+                __this_03.m_YMin = (float)extraout_var_02._0_4_;
+                __this_03.m_Width = (float)extraout_var_02._4_4_;
+                __this_03.m_Height = (float)extraout_var_02._8_4_;
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                __this_04.m_XMin = UnityEngine.Rect::get_width(__this_03,unaff_r8);
+                __this_04.m_YMin = (float)extraout_var_03._0_4_;
+                __this_04.m_Width = (float)extraout_var_03._4_4_;
+                __this_04.m_Height = (float)extraout_var_03._8_4_;
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                __this_05.m_XMin = UnityEngine.Rect::get_height(__this_04,unaff_r8);
+                __this_05.m_YMin = (float)extraout_var_04._0_4_;
+                __this_05.m_Width = (float)extraout_var_04._4_4_;
+                __this_05.m_Height = (float)extraout_var_04._8_4_;
+                *(undefined4 *)((int)register0x00000054 + -0x104) = unaff_s28;
+                *(undefined4 *)((int)register0x00000054 + -0x100) = unaff_s29;
+                *(undefined4 *)((int)register0x00000054 + -0xfc) = unaff_s30;
+                *(undefined4 *)((int)register0x00000054 + -0xf8) = unaff_s31;
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                unaff_r10 = (UIImage *)0x0;
+                *(undefined4 *)((int)register0x00000054 + -0x130) = extraout_r0_03;
+                *(undefined4 *)((int)register0x00000054 + -300) = 0;
+                unaff_r6 = 0xffffffff;
+                UnityEngine.Rect::_ctor
+                          (__this_05,left,top,width,height,
+                           (undefined4 *)((int)register0x00000054 + -0x104));
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                *(undefined4 *)((int)register0x00000054 + -0x130) =
+                     *(undefined4 *)((int)register0x00000054 + -0xf8);
+                *(undefined4 *)((int)register0x00000054 + -300) = 0;
+                UIImage::set_Rect(unaff_r5,__this_05,*(void **)((int)register0x00000054 + -0x104));
+                puVar8 = extraout_r0_02;
+                if (*(int *)(*(int *)((int)register0x00000054 + -0x9c) + 0x50) == 0)
+                goto LAB_001fa316;
+                puVar8 = (undefined *)((int)register0x00000054 + -0xa4);
+                unaff_r10 = *(UIImage **)((int)register0x00000054 + -0x9c);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                func_0x00e97d5c(puVar8,0x16);
+                pcVar7 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                (*pcVar7)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                func_0x00e97d5c(puVar8,0xf,unaff_r10);
+                pcVar7 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                (*pcVar7)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r5);
+                unaff_d8 = FloatVectorAdd(unaff_d8,0x4200000042000000,2);
+                iVar9 = *(int *)((int)register0x00000054 + -0x118) + 1;
+                pvVar6 = extraout_r2_00;
+              } while (iVar9 < unaff_r11);
+            }
+            unaff_r10 = *(UIImage **)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
+            unaff_r5 = *(UIImage **)(*(int *)((int)register0x00000054 + -0x9c) + 0x50);
+            bVar2 = *(byte *)(*(int *)((int)register0x00000054 + -0x9c) + 0x58);
+            *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+            bVar2 = ConvertToUIIndex(*(NetStageChoiseUI **)((int)register0x00000054 + -0x9c),bVar2,
+                                     pvVar6);
+            unaff_r6 = (uint)bVar2;
+            if (unaff_r5 != (UIImage *)0x0) {
+              puVar8 = (undefined *)0xffffffff;
+              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+              func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0x1f,unaff_r5);
+              pcVar7 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+              pvVar6 = (void *)(*pcVar7)(*(undefined4 *)((int)register0x00000054 + -0xa4),unaff_r6);
+              if (pvVar6 == (void *)0x0) goto LAB_001fa320;
+              *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+              unaff_r5 = (UIImage *)0x0;
+              UVar11 = UIImage::get_Rect((UIImage *)((int)register0x00000054 + -0x114),pvVar6);
+              if (unaff_r10 != (UIImage *)0x0) {
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                *(undefined4 *)((int)register0x00000054 + -0x130) =
+                     *(undefined4 *)((int)register0x00000054 + -0x108);
+                *(undefined4 *)((int)register0x00000054 + -300) = 0;
+                UIImage::set_Rect(unaff_r10,UVar11,*(void **)((int)register0x00000054 + -0x114));
+                uVar3 = *(undefined4 *)(*(int *)((int)register0x00000054 + -0x9c) + 0x54);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0xa4),0xf,
+                                *(undefined4 *)((int)register0x00000054 + -0x9c));
+                pcVar7 = (code *)**(undefined4 **)((int)register0x00000054 + -0xa0);
+                *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
+                (*pcVar7)(*(undefined4 *)((int)register0x00000054 + -0xa4),uVar3);
+                __Unwind_SjLj_Unregister((undefined1 *)((int)register0x00000054 + -0x94));
+                return;
+              }
+            }
+          }
+        }
+        goto LAB_001fa316;
+      }
+    }
+    *(uint *)((int)register0x00000054 + -0x90) = unaff_r6;
     func_0x00e899f0();
     *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
     func_0x001c50f0(unaff_r8);
     *(undefined4 *)((int)register0x00000054 + -0x90) = 0xffffffff;
     unaff_lr = 0x1fa343;
-    uVar11 = __Unwind_SjLj_Resume();
+    uVar12 = __Unwind_SjLj_Resume();
+    method = (void *)((ulonglong)uVar12 >> 0x20);
     unaff_r4 = (int)puVar10 >> 0xd;
-    unaff_r6 = (int)uVar11 << 4;
-    param_1 = (int)((ulonglong)uVar11 >> 0x20) << 6;
+    unaff_r6 = (int)uVar12 << 4;
+    __this = (NetStageChoiseUI *)((int)method << 6);
     unaff_r7 = puVar10;
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x130);
   } while( true );
@@ -3659,11 +4006,13 @@ LAB_001fa316:
 // void NetStageChoiseUI__SetNetStage (NetStageChoiseUI_o* __this, int32_t mode, uint8_t stageIdx, const MethodInfo* method);
 // RVA 0x1f6360
 
-void NetStageChoiseUI::SetNetStage(int param_1,undefined4 param_2,undefined1 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStageChoiseUI::SetNetStage(NetStageChoiseUI *__this,int mode,byte stageIdx,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x5c) = param_2;
-  *(undefined1 *)(param_1 + 0x58) = param_3;
+  __this->gameMode = mode;
+  __this->stageIdx = stageIdx;
   return;
 }
 
@@ -3672,7 +4021,9 @@ void NetStageChoiseUI::SetNetStage(int param_1,undefined4 param_2,undefined1 par
 // uint8_t NetStageChoiseUI__ConvertToUIIndex (NetStageChoiseUI_o* __this, uint8_t curId, const MethodInfo* method);
 // RVA 0x1f6368
 
-uint NetStageChoiseUI::ConvertToUIIndex(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte NetStageChoiseUI::ConvertToUIIndex(NetStageChoiseUI *__this,byte curId,void *method)
 
 {
   undefined *puVar1;
@@ -3685,14 +4036,14 @@ uint NetStageChoiseUI::ConvertToUIIndex(int param_1,uint param_2)
     cRam0141e4c8 = '\x01';
   }
   puVar1 = PTR_DAT_0127cb44;
-  if (*(int *)(param_1 + 0x5c) != 1) {
-    if (*(int *)(param_1 + 0x5c) == 2) {
+  if (__this->gameMode != 1) {
+    if (__this->gameMode == 2) {
       iVar3 = *(int *)PTR_DAT_0127cb44;
       if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
         func_0x00e97f1c();
         iVar3 = *(int *)puVar1;
       }
-      param_2 = param_2 - *(int *)(*(int *)(iVar3 + 0x50) + 100);
+      curId = curId - (char)*(undefined4 *)(*(int *)(iVar3 + 0x50) + 100);
     }
     else {
       iVar3 = *(int *)PTR_DAT_0127cb44;
@@ -3700,11 +4051,11 @@ uint NetStageChoiseUI::ConvertToUIIndex(int param_1,uint param_2)
         func_0x00e97f1c();
         iVar3 = *(int *)puVar1;
       }
-      param_2 = (param_2 - *(int *)(*(int *)(iVar3 + 0x50) + 100)) -
-                *(int *)(*(int *)(iVar3 + 0x50) + 0x60);
+      curId = (curId - (char)*(undefined4 *)(*(int *)(iVar3 + 0x50) + 100)) -
+              (char)*(undefined4 *)(*(int *)(iVar3 + 0x50) + 0x60);
     }
   }
-  return param_2 & 0xff;
+  return curId;
 }
 
 
@@ -3713,16 +4064,21 @@ uint NetStageChoiseUI::ConvertToUIIndex(int param_1,uint param_2)
 // RVA 0x1f63fc
 
 /* WARNING: Removing unreachable block (ram,0x000887b0) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 NetStageChoiseUI::Draw(int param_1)
+void NetStageChoiseUI::Draw(NetStageChoiseUI *__this,void *method)
 
 {
-  undefined *puVar1;
-  char cVar2;
+  char cVar1;
+  bool bVar2;
   undefined4 uVar3;
   int iVar4;
-  int extraout_r2;
-  int extraout_r2_00;
+  UIControl *__this_00;
+  UnityEngine_GUILayoutEntry *pUVar5;
+  undefined *extraout_r1;
+  undefined *puVar6;
+  void *method_00;
+  UIControl *extraout_r2;
   undefined4 unaff_r8;
   int extraout_r12;
   undefined4 *puStack_1a0;
@@ -3739,18 +4095,18 @@ undefined4 NetStageChoiseUI::Draw(int param_1)
   undefined4 *puStack_174;
   undefined4 uStack_170;
   undefined4 *puStack_16c;
-  int iStack_168;
+  UIPanelX *pUStack_168;
   undefined1 auStack_164 [4];
   undefined4 uStack_160;
   undefined *puStack_14c;
-  int iStack_148;
+  undefined *puStack_148;
   undefined1 **ppuStack_144;
-  int iStack_140;
+  undefined *puStack_140;
   undefined1 *puStack_13c;
   undefined1 *puStack_d8;
   undefined4 uStack_d4;
   undefined1 auStack_d0 [12];
-  int iStack_c4;
+  UIControl *pUStack_c4;
   undefined4 *puStack_c0;
   undefined4 *puStack_bc;
   undefined4 uStack_b8;
@@ -3765,20 +4121,20 @@ undefined4 NetStageChoiseUI::Draw(int param_1)
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
-  cVar2 = cRam0141c690;
+  cVar1 = cRam0141c690;
   puStack_6c = auStack_d0;
-  iStack_78 = iRam000887fc + 0x885e4;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam00088800 | 1) + 0x885fc;
+  puStack_78 = &UNK_012580f0;
+  puStack_70 = &UNK_00088745;
   puStack_74 = auStack_68 + 0x60;
   func_0x00e0bfbc(auStack_94);
-  if (cVar2 == '\0') {
+  if (cVar1 == '\0') {
     uStack_90 = 0xffffffff;
     uVar3 = func_0x00e8e7f8(0x65);
     *(undefined4 *)PTR_DAT_0127c754 = uVar3;
@@ -3791,28 +4147,29 @@ undefined4 NetStageChoiseUI::Draw(int param_1)
     cRam0141c690 = '\x01';
   }
   uStack_90 = 0xffffffff;
-  UIControl::Draw(param_1,0);
+  UIControl::Draw((UIControl *)__this,(void *)0x0);
   uStack_90 = 0xffffffff;
-  iVar4 = UIControl::get_Visible(param_1,0);
-  if (iVar4 == 1) {
-    if (*(int *)(param_1 + 0x34) == 0) {
+  bVar2 = UIControl::get_Visible((UIControl *)__this,(void *)0x0);
+  if (bVar2) {
+    if (__this->m_Controls == (System_Collections_ArrayList *)0x0) {
       uStack_90 = 0xffffffff;
       func_0x00e899f0();
       uStack_90 = 0xffffffff;
       func_0x00e0bfa0();
       uStack_90 = 0xffffffff;
       iVar4 = func_0x00085808(unaff_r8);
-      cVar2 = cRam0141c65c;
-      iStack_168 = (iVar4 - extraout_r12 * extraout_r12) * 0x20;
+      cVar1 = cRam0141c65c;
+      pUStack_168 = (UIPanelX *)((iVar4 - extraout_r12 * extraout_r12) * 0x20);
       uStack_d4 = 0x887fb;
       ppuStack_144 = &puStack_d8;
       puStack_13c = (undefined1 *)&puStack_1a0;
-      iStack_148 = iRam00088aac + 0x8883e;
       puStack_14c = PTR____gxx_personality_sj0_0127c070;
-      iStack_140 = (uRam00088ab0 | 1) + 0x88850;
+      puStack_148 = &UNK_01258110;
+      puStack_140 = &UNK_0008897b;
       puStack_d8 = auStack_68 + 0x60;
       func_0x00e0bfbc(auStack_164);
-      if (cVar2 == '\0') {
+      puVar6 = extraout_r1;
+      if (cVar1 == '\0') {
         uStack_160 = 0xffffffff;
         uVar3 = func_0x00e8e7f8(0x46e);
         *(undefined4 *)PTR_DAT_0127d1d8 = uVar3;
@@ -3827,6 +4184,7 @@ undefined4 NetStageChoiseUI::Draw(int param_1)
         *(undefined4 *)PTR_DAT_0127d18c = uVar3;
         uStack_160 = 0xffffffff;
         uVar3 = func_0x00e8e864(0x80000270);
+        puVar6 = PTR_DAT_0127d140;
         *(undefined4 *)PTR_DAT_0127d140 = uVar3;
         cRam0141c65c = '\x01';
       }
@@ -3835,38 +4193,38 @@ undefined4 NetStageChoiseUI::Draw(int param_1)
       uStack_17c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
       uStack_188 = 0;
       uStack_160 = 0xffffffff;
-      UIPanelX::Destory(iStack_168);
-      if (*(int *)(iStack_168 + 0x4c) == 0) {
+      UIPanelX::Destory(pUStack_168,puVar6);
+      method_00 = (void *)pUStack_168[1].m_Rect.m_XMin;
+      if (method_00 == (void *)0x0) {
 LAB_00088a24:
-        if (*(int *)(iStack_168 + 0x50) != 0) {
+        if (pUStack_168[1].m_Rect.m_YMin != 0.0) {
           uStack_160 = 0xffffffff;
           func_0x00e97d5c(&uStack_170,7);
           uStack_160 = 0xffffffff;
           (*(code *)*puStack_16c)(uStack_170);
         }
-        if (*(int *)(iStack_168 + 0x54) != 0) {
+        if (pUStack_168[1].m_Rect.m_Width != 0.0) {
           uStack_160 = 0xffffffff;
           func_0x00e97d5c(&uStack_170,7);
           uStack_160 = 0xffffffff;
           (*(code *)*puStack_16c)(uStack_170);
         }
-        uVar3 = func_0x00e0bfa4(auStack_164);
-        return uVar3;
+        func_0x00e0bfa4(auStack_164);
+        return;
       }
       uStack_160 = 0xffffffff;
-      System.Collections.Generic.List<Cookie>::GetEnumerator
-                (&uStack_188,*(int *)(iStack_168 + 0x4c),*(undefined4 *)PTR_DAT_0127d2ac);
+      System.Collections.Generic.List<Cookie>::GetEnumerator(&uStack_188,method_00);
       puStack_19c = (undefined4 *)PTR_DAT_0127d140;
       puStack_1a0 = (undefined4 *)PTR_DAT_0127d18c;
       while( true ) {
         uStack_160 = 3;
-        iVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          (&uStack_188,*puStack_19c);
-        if (iVar4 != 1) break;
+        bVar2 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                          (&uStack_188,(void *)*puStack_19c);
+        if (!bVar2) break;
         uStack_160 = 4;
-        iVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          (&uStack_188,*puStack_1a0);
-        if (iVar4 != 0) {
+        pUVar5 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                           (&uStack_188,(void *)*puStack_1a0);
+        if (pUVar5 != (UnityEngine_GUILayoutEntry *)0x0) {
           uStack_160 = 1;
           func_0x00e97d5c(&uStack_178,7);
           uStack_160 = 2;
@@ -3890,7 +4248,7 @@ LAB_00088a24:
         func_0x00e97d9c(&uStack_170,0,*(undefined4 *)PTR_DAT_0127c314);
         uStack_160 = 0xffffffff;
         (*(code *)*puStack_16c)(uStack_170);
-        if (*(int *)(iStack_168 + 0x4c) != 0) {
+        if (pUStack_168[1].m_Rect.m_XMin != 0.0) {
           uStack_160 = 0xffffffff;
           func_0x00e97d5c(&uStack_170,0x17);
           uStack_160 = 0xffffffff;
@@ -3902,7 +4260,7 @@ LAB_00088a24:
       func_0x00e899f0();
       uStack_160 = 0xffffffff;
       func_0x00e0bfa0();
-      return *(undefined4 *)(extraout_r2_00 + 0x11c);
+      return;
     }
     uStack_90 = 0xffffffff;
     func_0x00e97d5c(&uStack_a0,0x2b);
@@ -3921,25 +4279,25 @@ LAB_00088a24:
       func_0x00e97d9c(&uStack_a8,1,*puStack_bc,iStack_98);
       uStack_90 = 10;
       iVar4 = (*(code *)*puStack_a4)(uStack_a8);
-      puVar1 = PTR_DAT_0127c314;
+      puVar6 = PTR_DAT_0127c314;
       if (iVar4 == 0) break;
       uStack_90 = 1;
       func_0x00e97d9c(&uStack_b8,0,*puStack_bc,iStack_98);
       uStack_90 = 2;
       uVar3 = (*(code *)*puStack_b4)(uStack_b8);
       uStack_90 = 3;
-      iVar4 = func_0x0008a690(uVar3,*puStack_c0);
-      if (iVar4 == 0) {
+      __this_00 = (UIControl *)func_0x0008a690(uVar3,*puStack_c0);
+      if (__this_00 == (UIControl *)0x0) {
         uStack_90 = 4;
         func_0x00e899f0();
-        iVar4 = extraout_r2;
+        __this_00 = extraout_r2;
       }
       uStack_90 = 5;
-      iStack_c4 = iVar4;
-      iVar4 = UIControl::get_Visible(iVar4,0);
-      if (iVar4 != 0) {
+      pUStack_c4 = __this_00;
+      bVar2 = UIControl::get_Visible(__this_00,(void *)0x0);
+      if (bVar2) {
         uStack_90 = 6;
-        func_0x00e97d5c(&uStack_b0,5,iStack_c4);
+        func_0x00e97d5c(&uStack_b0,5,pUStack_c4);
         uStack_90 = 7;
         (*(code *)*puStack_ac)(uStack_b0);
       }
@@ -3948,13 +4306,13 @@ LAB_00088a24:
     iVar4 = func_0x00e91ac4(iStack_98,*(undefined4 *)PTR_DAT_0127c314);
     if (iVar4 != 0) {
       uStack_90 = 0xffffffff;
-      func_0x00e97d9c(&uStack_a0,0,*(undefined4 *)puVar1);
+      func_0x00e97d9c(&uStack_a0,0,*(undefined4 *)puVar6);
       uStack_90 = 0xffffffff;
       (*(code *)*puStack_9c)(uStack_a0);
     }
   }
-  uVar3 = func_0x00e0bfa4(auStack_94);
-  return uVar3;
+  func_0x00e0bfa4(auStack_94);
+  return;
 }
 
 
@@ -3962,11 +4320,24 @@ LAB_00088a24:
 // bool NetStageChoiseUI__HandleInput (NetStageChoiseUI_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x1f6404
 
-void NetStageChoiseUI::HandleInput(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool NetStageChoiseUI::HandleInput(NetStageChoiseUI *__this,UITouchInner touch,void *method)
 
 {
-  UIPanelX::HandleInput();
-  return;
+  UITouchInner touch_00;
+  bool bVar1;
+  
+  touch_00.position.x = touch.position.x;
+  touch_00.fingerId = touch.fingerId;
+  touch_00.position.y = touch.position.y;
+  touch_00.deltaPosition.x = (float)touch.deltaPosition.x;
+  touch_00.deltaPosition.y = (float)touch.deltaPosition.y;
+  touch_00.deltaTime = touch.deltaTime;
+  touch_00.tapCount = touch.tapCount;
+  touch_00.phase = touch.phase;
+  bVar1 = UIPanelX::HandleInput((UIPanelX *)__this,touch_00,(void *)0x0);
+  return bVar1;
 }
 
 
@@ -3974,7 +4345,9 @@ void NetStageChoiseUI::HandleInput(void)
 // uint8_t NetStageChoiseUI__ConvertToStageIndex (NetStageChoiseUI_o* __this, uint8_t curId, const MethodInfo* method);
 // RVA 0x1f6438
 
-uint NetStageChoiseUI::ConvertToStageIndex(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte NetStageChoiseUI::ConvertToStageIndex(NetStageChoiseUI *__this,byte curId,void *method)
 
 {
   undefined *puVar1;
@@ -3987,14 +4360,14 @@ uint NetStageChoiseUI::ConvertToStageIndex(int param_1,uint param_2)
     cRam0141e4cc = '\x01';
   }
   puVar1 = PTR_DAT_0127cb44;
-  if (*(int *)(param_1 + 0x5c) != 1) {
-    if (*(int *)(param_1 + 0x5c) == 2) {
+  if (__this->gameMode != 1) {
+    if (__this->gameMode == 2) {
       iVar3 = *(int *)PTR_DAT_0127cb44;
       if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
         func_0x00e97f1c();
         iVar3 = *(int *)puVar1;
       }
-      param_2 = param_2 + *(int *)(*(int *)(iVar3 + 0x50) + 100);
+      curId = curId + (char)*(undefined4 *)(*(int *)(iVar3 + 0x50) + 100);
     }
     else {
       iVar3 = *(int *)PTR_DAT_0127cb44;
@@ -4002,11 +4375,11 @@ uint NetStageChoiseUI::ConvertToStageIndex(int param_1,uint param_2)
         func_0x00e97f1c();
         iVar3 = *(int *)puVar1;
       }
-      param_2 = *(int *)(*(int *)(iVar3 + 0x50) + 100) + param_2 +
-                *(int *)(*(int *)(iVar3 + 0x50) + 0x60);
+      curId = (char)*(undefined4 *)(*(int *)(iVar3 + 0x50) + 100) + curId +
+              (char)*(undefined4 *)(*(int *)(iVar3 + 0x50) + 0x60);
     }
   }
-  return param_2 & 0xff;
+  return curId;
 }
 
 
@@ -4014,174 +4387,212 @@ uint NetStageChoiseUI::ConvertToStageIndex(int param_1,uint param_2)
 // void NetStageChoiseUI__HandleEvent (NetStageChoiseUI_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x1f64cc
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void NetStageChoiseUI::HandleEvent
-               (int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+               (NetStageChoiseUI *__this,UIControl *control,int command,float wparam,float lparam,
+               void *method)
 
 {
-  byte bVar1;
-  undefined *puVar2;
-  undefined1 uVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
+  undefined1 auVar1 [12];
+  undefined1 auVar2 [16];
+  undefined *puVar3;
+  byte bVar4;
+  undefined4 uVar5;
+  AudioManager *pAVar6;
   int iVar7;
-  int iVar8;
-  undefined4 extraout_s1;
-  undefined8 uVar9;
-  undefined4 extraout_s1_00;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
+  GameApp *pGVar8;
+  UserState *pUVar9;
+  int *piVar10;
+  int iVar11;
+  void *extraout_r2;
+  void *method_00;
+  void *pvVar12;
+  UIImage *__this_00;
+  undefined8 in_d1;
+  undefined1 auVar14 [16];
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 auVar15 [16];
+  undefined8 uVar13;
+  undefined1 extraout_var_01 [12];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  UnityEngine_Rect value;
+  undefined4 in_stack_00000000;
+  void *apvStack_3c [4];
+  float fStack_2c;
   undefined4 *puStack_28;
   
+  auVar1._4_8_ = in_d1;
+  auVar1._0_4_ = lparam;
+  pvVar12 = (void *)command;
   if (cRam0141e4d0 == '\0') {
-    uVar4 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar4;
-    uVar4 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
-    uVar4 = func_0x00e8e7f8(0x284);
-    *(undefined4 *)PTR_DAT_0127e1d0 = uVar4;
-    uVar4 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar4;
+    uVar5 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar5;
+    uVar5 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar5;
+    uVar5 = func_0x00e8e7f8(0x284);
+    *(undefined4 *)PTR_DAT_0127e1d0 = uVar5;
+    uVar5 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar5;
     cRam0141e4d0 = '\x01';
+    pvVar12 = extraout_r2;
+    auVar1 = extraout_var;
   }
-  puVar2 = PTR_DAT_0127cb44;
-  if (param_2 == *(int *)(param_1 + 0x44)) {
-    bVar1 = *(byte *)(param_1 + 0x58);
-    iVar5 = *(int *)PTR_DAT_0127cb44;
-    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+  puVar3 = PTR_DAT_0127cb44;
+  auVar2._12_4_ = 0;
+  auVar2._0_12_ = auVar1;
+  auVar14 = auVar2 << 0x20;
+  if ((UIClickButton *)control == __this->confirmBtn) {
+    bVar4 = __this->stageIdx;
+    iVar7 = *(int *)PTR_DAT_0127cb44;
+    if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar5 = *(int *)puVar2;
+      iVar7 = *(int *)puVar3;
     }
-    if ((int)(uint)bVar1 < *(int *)(*(int *)(iVar5 + 0x50) + 100)) {
+    if ((int)(uint)bVar4 < *(int *)(*(int *)(iVar7 + 0x50) + 100)) {
       if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar5 = GameApp::GetInstance(0,0);
-      if (((iVar5 == 0) || (iVar5 = GameApp::GetUserState(iVar5,0), iVar5 == 0)) ||
-         (piVar6 = (int *)UserState::GetStageState(iVar5,0), piVar6 == (int *)0x0))
+      pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (((pGVar8 == (GameApp *)0x0) ||
+          (pUVar9 = GameApp::GetUserState(pGVar8,(void *)0x0), pUVar9 == (UserState *)0x0)) ||
+         (piVar10 = UserState::GetStageState(pUVar9,(void *)0x0), piVar10 == (int *)0x0))
       goto LAB_001fa85e;
-      if (*(char *)((int)piVar6 +
-                   (uint)*(byte *)(param_1 + 0x58) * *(int *)(*piVar6 + 0x80) *
-                   *(int *)(piVar6[2] + 8) + 0x10) != '\x01') {
+      if (*(char *)((int)piVar10 +
+                   (uint)__this->stageIdx * *(int *)(*piVar10 + 0x80) * *(int *)(piVar10[2] + 8) +
+                   0x10) != '\x01') {
         return;
       }
     }
-    iVar5 = AudioManager::GetInstance(0,0);
-    puVar2 = PTR_DAT_0127e1d0;
+    pAVar6 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+    puVar3 = PTR_DAT_0127e1d0;
     if (((*(byte *)(*(int *)PTR_DAT_0127e1d0 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127e1d0 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    if ((iVar5 != 0) &&
-       (AudioManager::PlaySound(iVar5,**(undefined4 **)(*(int *)puVar2 + 0x50),0),
-       *(int *)(param_1 + 8) != 0)) {
+    if ((pAVar6 != (AudioManager *)0x0) &&
+       (AudioManager::PlaySound
+                  (pAVar6,(System_String *)**(undefined4 **)(*(int *)puVar3 + 0x50),(void *)0x0),
+       __this->m_Parent != (void *)0x0)) {
 LAB_001fa712:
-      bVar1 = *(byte *)(param_1 + 0x58);
-      func_0x00e97d9c(&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394);
-      uVar9 = FixedToFP((ulonglong)CONCAT14(bVar1,(uint)bVar1),0,1,0,0x20);
-      (*(code *)*puStack_28)((int)uVar9,uStack_2c,param_1,0,(int)uVar9,param_5,puStack_28);
+      bVar4 = __this->stageIdx;
+      func_0x00e97d9c(&fStack_2c,1,*(undefined4 *)PTR_DAT_0127d394);
+      uVar13 = FixedToFP((ulonglong)CONCAT14(bVar4,(uint)bVar4),0,1,0,0x20);
+      (*(code *)*puStack_28)(fStack_2c,__this,0,(int)uVar13,in_stack_00000000,puStack_28);
       return;
     }
   }
   else {
-    if (param_2 != *(int *)(param_1 + 0x48)) {
+    if ((UISliderStage *)control != __this->swapStage) {
       return;
     }
-    if (param_3 == 1) {
-      iVar5 = AudioManager::GetInstance(0,0);
-      puVar2 = PTR_DAT_0127e1d0;
+    if (command == 1) {
+      pAVar6 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+      puVar3 = PTR_DAT_0127e1d0;
       if (((*(byte *)(*(int *)PTR_DAT_0127e1d0 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127e1d0 + 0x60) == 0)) {
         func_0x00e97f1c();
+        auVar14._12_4_ = 0;
+        auVar14._0_12_ = extraout_var_00;
+        auVar14 = auVar14 << 0x20;
       }
-      if (iVar5 != 0) {
-        AudioManager::PlaySound(iVar5,*(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x14),0);
-        uVar9 = FixedToFP(CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 0x60)),0,0,0,0x20);
-        uVar4 = _fmodf(param_4,(int)uVar9);
-        uVar9 = FPToFixed(CONCAT44(uVar4,uVar4),0,0,3,0x20);
-        uVar3 = ConvertToStageIndex(param_1,(int)uVar9);
-        *(undefined1 *)(param_1 + 0x58) = uVar3;
-        iVar5 = *(int *)(param_1 + 0x50);
-        if (iVar5 != 0) {
-          iVar8 = *(int *)(param_1 + 0x54);
-          uVar9 = FixedToFP(CONCAT44(extraout_s1_00,*(undefined4 *)(param_1 + 0x60)),0,0,0,0x20);
-          uVar4 = _fmodf(param_4,(int)uVar9);
-          func_0x00e97d5c(&uStack_2c,0x1f,iVar5);
-          uVar9 = FPToFixed(CONCAT44(uVar4,uVar4),0,0,3,0x20);
-          iVar5 = (*(code *)*puStack_28)(uStack_2c,(int)uVar9);
-          if ((iVar5 != 0) && (UIImage::get_Rect(&uStack_3c,iVar5,0), iVar8 != 0)) {
-            UIImage::set_Rect(iVar8,uStack_3c,uStack_38,uStack_34,uStack_30,0);
+      if (pAVar6 != (AudioManager *)0x0) {
+        AudioManager::PlaySound
+                  (pAVar6,*(System_String **)(*(int *)(*(int *)puVar3 + 0x50) + 0x14),(void *)0x0);
+        auVar15._4_12_ = auVar14._4_12_;
+        auVar15._0_4_ = __this->stageCount;
+        uVar13 = FixedToFP(auVar15._0_8_,0,0,0,0x20);
+        uVar5 = _fmodf(method,(int)uVar13);
+        auVar16._8_8_ = extraout_var_01._4_8_;
+        auVar16._0_8_ = FPToFixed(CONCAT44(uVar5,uVar5),0,0,3,0x20);
+        bVar4 = ConvertToStageIndex(__this,(byte)auVar16._0_8_,method_00);
+        __this->stageIdx = bVar4;
+        pvVar12 = __this->pageNavImg;
+        if (pvVar12 != (void *)0x0) {
+          auVar17._4_12_ = auVar16._4_12_;
+          auVar17._0_4_ = __this->stageCount;
+          __this_00 = __this->selectStagePageImg;
+          uVar13 = FixedToFP(auVar17._0_8_,0,0,0,0x20);
+          uVar5 = _fmodf(method,(int)uVar13);
+          func_0x00e97d5c(&fStack_2c,0x1f,pvVar12);
+          uVar13 = FPToFixed(CONCAT44(uVar5,uVar5),0,0,3,0x20);
+          pvVar12 = (void *)(*(code *)*puStack_28)(fStack_2c,(int)uVar13);
+          if ((pvVar12 != (void *)0x0) &&
+             (value = UIImage::get_Rect((UIImage *)apvStack_3c,pvVar12), __this_00 != (UIImage *)0x0
+             )) {
+            UIImage::set_Rect(__this_00,value,apvStack_3c[0]);
             return;
           }
         }
       }
     }
     else {
-      if (param_3 != 0) {
+      if (command != 0) {
         return;
       }
-      uVar9 = FPToFixed(CONCAT44(param_4,param_4),0,0,3,0x20);
-      iVar5 = ConvertToStageIndex(param_1,(int)uVar9);
-      *(char *)(param_1 + 0x58) = (char)iVar5;
-      puVar2 = PTR_DAT_0127cb44;
-      iVar8 = *(int *)PTR_DAT_0127cb44;
-      if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+      uVar13 = FPToFixed(CONCAT44(method,method),0,0,3,0x20);
+      bVar4 = ConvertToStageIndex(__this,(byte)uVar13,pvVar12);
+      __this->stageIdx = bVar4;
+      puVar3 = PTR_DAT_0127cb44;
+      iVar7 = *(int *)PTR_DAT_0127cb44;
+      if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
         func_0x00e97f1c();
-        iVar8 = *(int *)puVar2;
+        iVar7 = *(int *)puVar3;
       }
-      iVar7 = *(int *)(*(int *)(iVar8 + 0x50) + 100);
-      if (iVar5 < iVar7) {
-        bVar1 = *(byte *)(param_1 + 0x58);
-        if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+      iVar11 = *(int *)(*(int *)(iVar7 + 0x50) + 100);
+      if ((int)(uint)bVar4 < iVar11) {
+        bVar4 = __this->stageIdx;
+        if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
           func_0x00e97f1c();
-          iVar7 = *(int *)(*(int *)(*(int *)puVar2 + 0x50) + 100);
+          iVar11 = *(int *)(*(int *)(*(int *)puVar3 + 0x50) + 100);
         }
-        if (iVar7 <= (int)(uint)bVar1) {
+        if (iVar11 <= (int)(uint)bVar4) {
           return;
         }
         if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar5 = GameApp::GetInstance(0,0);
-        if (((iVar5 == 0) || (iVar5 = GameApp::GetUserState(iVar5,0), iVar5 == 0)) ||
-           (piVar6 = (int *)UserState::GetStageState(iVar5,0), piVar6 == (int *)0x0))
+        pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if (((pGVar8 == (GameApp *)0x0) ||
+            (pUVar9 = GameApp::GetUserState(pGVar8,(void *)0x0), pUVar9 == (UserState *)0x0)) ||
+           (piVar10 = UserState::GetStageState(pUVar9,(void *)0x0), piVar10 == (int *)0x0))
         goto LAB_001fa85e;
-        if (*(char *)((int)piVar6 +
-                     (uint)*(byte *)(param_1 + 0x58) * *(int *)(*piVar6 + 0x80) *
-                     *(int *)(piVar6[2] + 8) + 0x10) != '\x01') {
+        if (*(char *)((int)piVar10 +
+                     (uint)__this->stageIdx * *(int *)(*piVar10 + 0x80) * *(int *)(piVar10[2] + 8) +
+                     0x10) != '\x01') {
           return;
         }
       }
-      iVar5 = AudioManager::GetInstance(0,0);
-      puVar2 = PTR_DAT_0127e1d0;
+      pAVar6 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+      puVar3 = PTR_DAT_0127e1d0;
       if (((*(byte *)(*(int *)PTR_DAT_0127e1d0 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127e1d0 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      if (iVar5 != 0) {
-        AudioManager::PlaySound(iVar5,**(undefined4 **)(*(int *)puVar2 + 0x50),0);
-        if (*(int *)(param_1 + 8) != 0) goto LAB_001fa712;
+      if (pAVar6 != (AudioManager *)0x0) {
+        AudioManager::PlaySound
+                  (pAVar6,(System_String *)**(undefined4 **)(*(int *)puVar3 + 0x50),(void *)0x0);
+        if (__this->m_Parent != (void *)0x0) goto LAB_001fa712;
         func_0x00e899f0();
       }
     }
   }
 LAB_001fa85e:
-  uVar9 = func_0x00e899f0();
-  iVar5 = (int)uVar9;
-  *(undefined4 *)(iVar5 + 0x30) = 0x36;
-  *(undefined4 *)(iVar5 + 0x34) = 0x18;
-  *(undefined1 *)(iVar5 + 0x44) = 1;
-  *(undefined1 *)(iVar5 + 0x45) = 1;
-  *(undefined4 *)(iVar5 + 0x48) = 0x3f800000;
-  *(undefined4 *)(iVar5 + 0x4c) = 0x3f800000;
-  System.Object::_ctor(iVar5,0);
-  *(int *)(iVar5 + 8) = (int)((ulonglong)uVar9 >> 0x20);
-  *(undefined1 *)(iVar5 + 0x10) = 0;
+  uVar13 = func_0x00e899f0();
+  pvVar12 = (void *)uVar13;
+  *(undefined4 *)((int)pvVar12 + 0x30) = 0x36;
+  *(undefined4 *)((int)pvVar12 + 0x34) = 0x18;
+  *(undefined1 *)((int)pvVar12 + 0x44) = 1;
+  *(undefined1 *)((int)pvVar12 + 0x45) = 1;
+  *(undefined4 *)((int)pvVar12 + 0x48) = 0x3f800000;
+  *(undefined4 *)((int)pvVar12 + 0x4c) = 0x3f800000;
+  System.Object::_ctor(pvVar12,(void *)0x0);
+  *(int *)((int)pvVar12 + 8) = (int)((ulonglong)uVar13 >> 0x20);
+  *(undefined1 *)((int)pvVar12 + 0x10) = 0;
   return;
 }
 

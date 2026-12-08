@@ -1,10 +1,12 @@
 // UIInputValidator - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIInputValidator___ctor (UIInputValidator_o* __this, const MethodInfo* method);
 // RVA 0x33350
 
-void UIInputValidator::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIInputValidator::_ctor(UIInputValidator *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void UIInputValidator::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,140 +23,125 @@ void UIInputValidator::_ctor(undefined4 param_1)
 // void UIInputValidator__Start (UIInputValidator_o* __this, const MethodInfo* method);
 // RVA 0x33358
 
-uint UIInputValidator::Start(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIInputValidator::Start(UIInputValidator *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
-  int iVar4;
-  uint uVar5;
-  int iVar6;
-  uint extraout_r2;
+  bool bVar1;
+  ushort uVar2;
+  undefined4 uVar3;
+  UnityEngine_GUILayer *pUVar4;
+  UIInput_Validator *__this_00;
+  UnityEngine_Behaviour *__this_01;
+  int iVar5;
+  System_String *__this_02;
+  int extraout_r2;
   undefined4 *extraout_r2_00;
-  undefined4 uVar7;
-  bool bVar8;
-  bool bVar9;
-  undefined8 uVar10;
+  void *method_00;
+  undefined8 uVar6;
   
   if (cRam0141bef8 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x52);
-    *(undefined4 *)PTR_DAT_0127c890 = uVar1;
-    uVar1 = func_0x00e8e864(0x8000007a);
-    *(undefined4 *)PTR_DAT_0127c690 = uVar1;
-    uVar1 = func_0x00e8e864(0x7b);
-    *(undefined4 *)PTR_DAT_0127c820 = uVar1;
+    uVar3 = func_0x00e8e7f8(0x52);
+    *(undefined4 *)PTR_DAT_0127c890 = uVar3;
+    uVar3 = func_0x00e8e864(0x8000007a);
+    *(undefined4 *)PTR_DAT_0127c690 = uVar3;
+    uVar3 = func_0x00e8e864(0x7b);
+    *(undefined4 *)PTR_DAT_0127c820 = uVar3;
     cRam0141bef8 = '\x01';
   }
-  iVar2 = UnityEngine.Component::GetComponent<GUILayer>(param_1,*(undefined4 *)PTR_DAT_0127c690);
-  uVar7 = *(undefined4 *)PTR_DAT_0127c820;
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c890);
-  uVar3 = UIInput.Validator::_ctor(uVar1,param_1,uVar7,0);
-  if (iVar2 != 0) {
-    *(undefined4 *)(iVar2 + 0x1c) = uVar1;
-    return uVar3;
+  pUVar4 = UnityEngine.Component::GetComponent<GUILayer>
+                     ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c690);
+  method_00 = *(void **)PTR_DAT_0127c820;
+  __this_00 = (UIInput_Validator *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c890);
+  UIInput.Validator::_ctor(__this_00,__this,method_00,(void *)0x0);
+  if (pUVar4 != (UnityEngine_GUILayer *)0x0) {
+    pUVar4[1].m_UnityRuntimeReferenceData.cachedPtr = __this_00;
+    return;
   }
-  uVar10 = func_0x00e899f0();
-  iVar6 = (int)((ulonglong)uVar10 >> 0x20);
-  iVar2 = (int)uVar10;
+  uVar6 = func_0x00e899f0();
+  __this_02 = (System_String *)((ulonglong)uVar6 >> 0x20);
+  __this_01 = (UnityEngine_Behaviour *)uVar6;
   if (cRam0141befc == '\0') {
-    uVar1 = func_0x00e8f1d0(0x7a);
-    *(undefined4 *)PTR_DAT_0127c8e8 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x7b);
-    *(undefined4 *)PTR_DAT_0127c8ec = uVar1;
+    uVar3 = func_0x00e8f1d0(0x7a);
+    *(undefined4 *)PTR_DAT_0127c8e8 = uVar3;
+    uVar3 = func_0x00e8f1d0(0x7b);
+    *(undefined4 *)PTR_DAT_0127c8ec = uVar3;
     cRam0141befc = '\x01';
   }
-  uVar3 = extraout_r2;
-  if ((*(int *)(iVar2 + 0x10) == 0) ||
-     (iVar4 = UnityEngine.Behaviour::get_enabled(iVar2,0), iVar4 != 1)) goto LAB_00037594;
-  switch(*(undefined4 *)(iVar2 + 0x10)) {
-  case 1:
-    if ((extraout_r2 - 0x30 & 0xffff) < 10) goto LAB_00037594;
+  if (__this_01[1].klass == (void *)0x0) {
+    return;
+  }
+  bVar1 = UnityEngine.Behaviour::get_enabled(__this_01,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  switch(__this_01[1].klass) {
+  case (void *)0x1:
+    if ((extraout_r2 - 0x30U & 0xffff) < 10) {
+      return;
+    }
     goto code_r0x00037510;
-  case 2:
-    if ((extraout_r2 - 0x30 & 0xffff) < 10) goto LAB_00037594;
+  case (void *)0x2:
+    if ((extraout_r2 - 0x30U & 0xffff) < 10) {
+      return;
+    }
     if (extraout_r2 == 0x2e) {
-      if (iVar6 == 0) goto code_r0x000375a0;
-      iVar2 = System.String::Contains(iVar6,*(undefined4 *)PTR_DAT_0127c8e8,0);
-      if (iVar2 != 0) {
-        uVar3 = 0;
+      if (__this_02 != (System_String *)0x0) {
+        System.String::Contains(__this_02,*(System_String **)PTR_DAT_0127c8e8,(void *)0x0);
+        return;
       }
-      goto LAB_00037594;
+      goto code_r0x000375a0;
     }
 code_r0x00037510:
     if (extraout_r2 == 0x2d) {
-      if (iVar6 == 0) {
+      if (__this_02 == (System_String *)0x0) {
 code_r0x000375a0:
-        uVar10 = func_0x00e899f0();
-        uVar3 = (uint)uVar10;
-        *(undefined4 *)(uVar3 + 8) = *extraout_r2_00;
-        *(int *)(uVar3 + 0x10) = (int)((ulonglong)uVar10 >> 0x20);
-        *(undefined4 **)(uVar3 + 0x14) = extraout_r2_00;
-        return uVar3;
+        uVar6 = func_0x00e899f0();
+        iVar5 = (int)uVar6;
+        *(undefined4 *)(iVar5 + 8) = *extraout_r2_00;
+        *(int *)(iVar5 + 0x10) = (int)((ulonglong)uVar6 >> 0x20);
+        *(undefined4 **)(iVar5 + 0x14) = extraout_r2_00;
+        return;
       }
-      iVar2 = System.String::get_Length(iVar6,0);
-      if (iVar2 == 0) {
-        uVar3 = 0x2d;
-        goto LAB_00037594;
-      }
+      System.String::get_Length(__this_02,(void *)0x0);
     }
     break;
-  case 3:
-    if ((extraout_r2 - 0x41 & 0xffff) < 0x1a) goto LAB_00037594;
-    goto code_r0x000374d4;
-  case 4:
-    if ((extraout_r2 - 0x41 & 0xffff) < 0x1a) {
-      uVar3 = extraout_r2 + 0x20;
-      goto LAB_00037594;
-    }
-code_r0x000374d4:
-    uVar5 = extraout_r2 - 0x61 & 0xffff;
-    bVar9 = 0x19 < uVar5;
-    bVar8 = uVar5 == 0x1a;
-    if (bVar9) {
-      uVar5 = extraout_r2 - 0x30 & 0xffff;
-      bVar8 = uVar5 == 9;
-    }
-    if ((!bVar9 || uVar5 < 9) || bVar8) goto LAB_00037594;
+  case (void *)0x3:
     break;
-  case 5:
-    if (iVar6 == 0) goto code_r0x000375a0;
-    iVar2 = System.String::get_Length(iVar6,0);
-    if (iVar2 < 1) {
-      iVar2 = 0x20;
-    }
-    else {
-      iVar2 = System.String::get_Length(iVar6,0);
-      iVar2 = System.String::get_Chars(iVar6,iVar2 + -1,0);
-    }
-    if ((extraout_r2 - 0x61 & 0xffff) < 0x1a) {
-      if (iVar2 == 0x20) {
-        uVar3 = extraout_r2 + 0xffe0;
+  case (void *)0x4:
+    break;
+  case (void *)0x5:
+    if (__this_02 != (System_String *)0x0) {
+      iVar5 = System.String::get_Length(__this_02,(void *)0x0);
+      if (iVar5 < 1) {
+        uVar2 = 0x20;
       }
-      goto LAB_00037594;
-    }
-    if ((extraout_r2 - 0x41 & 0xffff) < 0x1a) {
-      if ((iVar2 != 0x20) && (iVar2 != 0x27)) {
-        uVar3 = extraout_r2 + 0x20;
+      else {
+        iVar5 = System.String::get_Length(__this_02,(void *)0x0);
+        uVar2 = System.String::get_Chars(__this_02,iVar5 + -1,(void *)0x0);
       }
-      goto LAB_00037594;
-    }
-    if (extraout_r2 == 0x20) {
-      if (iVar2 != 0x20 && iVar2 != 0x27) {
-        uVar3 = 0x20;
-        goto LAB_00037594;
+      if ((extraout_r2 - 0x61U & 0xffff) < 0x1a) {
+        return;
       }
+      if ((extraout_r2 - 0x41U & 0xffff) < 0x1a) {
+        return;
+      }
+      if (extraout_r2 == 0x20) {
+        return;
+      }
+      if (extraout_r2 != 0x27) {
+        return;
+      }
+      if (uVar2 == 0x20 || uVar2 == 0x27) {
+        return;
+      }
+      System.String::Contains(__this_02,*(System_String **)PTR_DAT_0127c8ec,(void *)0x0);
+      return;
     }
-    else if (((extraout_r2 == 0x27) && (iVar2 != 0x20 && iVar2 != 0x27)) &&
-            (iVar2 = System.String::Contains(iVar6,*(undefined4 *)PTR_DAT_0127c8ec,0), iVar2 == 0))
-    {
-      uVar3 = 0x27;
-      goto LAB_00037594;
-    }
+    goto code_r0x000375a0;
   }
-  uVar3 = 0;
-LAB_00037594:
-  return uVar3 & 0xffff;
+  return;
 }
 
 
@@ -162,114 +149,132 @@ LAB_00037594:
 // uint16_t UIInputValidator__Validate (UIInputValidator_o* __this, System_String_o* text, uint16_t ch, const MethodInfo* method);
 // RVA 0x33408
 
-uint UIInputValidator::Validate(int param_1,int param_2,uint param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+ushort UIInputValidator::Validate
+                 (UIInputValidator *__this,System_String *text,ushort ch,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
+  bool bVar1;
+  ushort uVar2;
+  undefined4 uVar3;
+  int iVar4;
   undefined4 *extraout_r2;
-  bool bVar4;
   bool bVar5;
   undefined8 uVar6;
   
   if (cRam0141befc == '\0') {
-    uVar1 = func_0x00e8f1d0(0x7a);
-    *(undefined4 *)PTR_DAT_0127c8e8 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x7b);
-    *(undefined4 *)PTR_DAT_0127c8ec = uVar1;
+    uVar3 = func_0x00e8f1d0(0x7a);
+    *(undefined4 *)PTR_DAT_0127c8e8 = uVar3;
+    uVar3 = func_0x00e8f1d0(0x7b);
+    *(undefined4 *)PTR_DAT_0127c8ec = uVar3;
     cRam0141befc = '\x01';
   }
-  if ((*(int *)(param_1 + 0x10) == 0) ||
-     (iVar2 = UnityEngine.Behaviour::get_enabled(param_1,0), iVar2 != 1)) goto LAB_00037594;
-  switch(*(undefined4 *)(param_1 + 0x10)) {
+  if (__this->logic == 0) {
+    return ch;
+  }
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar1) {
+    return ch;
+  }
+  switch(__this->logic) {
   case 1:
-    if ((param_3 - 0x30 & 0xffff) < 10) goto LAB_00037594;
-    goto code_r0x00037510;
-  case 2:
-    if ((param_3 - 0x30 & 0xffff) < 10) goto LAB_00037594;
-    if (param_3 == 0x2e) {
-      if (param_2 == 0) goto code_r0x000375a0;
-      iVar2 = System.String::Contains(param_2,*(undefined4 *)PTR_DAT_0127c8e8,0);
-      if (iVar2 != 0) {
-        param_3 = 0;
-      }
-      goto LAB_00037594;
+    if ((ushort)(ch - 0x30) < 10) {
+      return ch;
     }
-code_r0x00037510:
-    if (param_3 == 0x2d) {
-      if (param_2 == 0) {
-code_r0x000375a0:
-        uVar6 = func_0x00e899f0();
-        uVar3 = (uint)uVar6;
-        *(undefined4 *)(uVar3 + 8) = *extraout_r2;
-        *(int *)(uVar3 + 0x10) = (int)((ulonglong)uVar6 >> 0x20);
-        *(undefined4 **)(uVar3 + 0x14) = extraout_r2;
-        return uVar3;
+    break;
+  case 2:
+    if ((ushort)(ch - 0x30) < 10) {
+      return ch;
+    }
+    if (ch == 0x2e) {
+      if (text != (System_String *)0x0) {
+        bVar1 = System.String::Contains(text,*(System_String **)PTR_DAT_0127c8e8,(void *)0x0);
+        uVar2 = 0x2e;
+        if (bVar1) {
+          uVar2 = 0;
+        }
+        return uVar2;
       }
-      iVar2 = System.String::get_Length(param_2,0);
-      if (iVar2 == 0) {
-        param_3 = 0x2d;
-        goto LAB_00037594;
-      }
+      goto code_r0x000375a0;
     }
     break;
   case 3:
-    if ((param_3 - 0x41 & 0xffff) < 0x1a) goto LAB_00037594;
+    if ((ushort)(ch - 0x41) < 0x1a) {
+      return ch;
+    }
     goto code_r0x000374d4;
   case 4:
-    if ((param_3 - 0x41 & 0xffff) < 0x1a) {
-      param_3 = param_3 + 0x20;
-      goto LAB_00037594;
+    if ((ushort)(ch - 0x41) < 0x1a) {
+      return ch + 0x20;
     }
 code_r0x000374d4:
-    uVar3 = param_3 - 0x61 & 0xffff;
-    bVar5 = 0x19 < uVar3;
-    bVar4 = uVar3 == 0x1a;
+    uVar2 = ch - 0x61;
+    bVar5 = 0x19 < uVar2;
+    bVar1 = uVar2 == 0x1a;
     if (bVar5) {
-      uVar3 = param_3 - 0x30 & 0xffff;
-      bVar4 = uVar3 == 9;
+      uVar2 = ch - 0x30;
+      bVar1 = uVar2 == 9;
     }
-    if ((!bVar5 || uVar3 < 9) || bVar4) goto LAB_00037594;
-    break;
+    if ((bVar5 && 8 < uVar2) && !bVar1) {
+      return 0;
+    }
+    return ch;
   case 5:
-    if (param_2 == 0) goto code_r0x000375a0;
-    iVar2 = System.String::get_Length(param_2,0);
-    if (iVar2 < 1) {
-      iVar2 = 0x20;
+    if (text == (System_String *)0x0) goto code_r0x000375a0;
+    iVar4 = System.String::get_Length(text,(void *)0x0);
+    if (iVar4 < 1) {
+      uVar2 = 0x20;
     }
     else {
-      iVar2 = System.String::get_Length(param_2,0);
-      iVar2 = System.String::get_Chars(param_2,iVar2 + -1,0);
+      iVar4 = System.String::get_Length(text,(void *)0x0);
+      uVar2 = System.String::get_Chars(text,iVar4 + -1,(void *)0x0);
     }
-    if ((param_3 - 0x61 & 0xffff) < 0x1a) {
-      if (iVar2 == 0x20) {
-        param_3 = param_3 + 0xffe0;
+    if ((ushort)(ch - 0x61) < 0x1a) {
+      if (uVar2 == 0x20) {
+        ch = ch - 0x20;
       }
-      goto LAB_00037594;
+      return ch;
     }
-    if ((param_3 - 0x41 & 0xffff) < 0x1a) {
-      if ((iVar2 != 0x20) && (iVar2 != 0x27)) {
-        param_3 = param_3 + 0x20;
+    if ((ushort)(ch - 0x41) < 0x1a) {
+      if (uVar2 == 0x20) {
+        return ch;
       }
-      goto LAB_00037594;
+      if (uVar2 != 0x27) {
+        ch = ch + 0x20;
+      }
+      return ch;
     }
-    if (param_3 == 0x20) {
-      if (iVar2 != 0x20 && iVar2 != 0x27) {
-        param_3 = 0x20;
-        goto LAB_00037594;
+    if (ch == 0x20) {
+      if (uVar2 != 0x20 && uVar2 != 0x27) {
+        return 0x20;
       }
     }
-    else if (((param_3 == 0x27) && (iVar2 != 0x20 && iVar2 != 0x27)) &&
-            (iVar2 = System.String::Contains(param_2,*(undefined4 *)PTR_DAT_0127c8ec,0), iVar2 == 0)
-            ) {
-      param_3 = 0x27;
-      goto LAB_00037594;
+    else if (((ch == 0x27) && (uVar2 != 0x20 && uVar2 != 0x27)) &&
+            (bVar1 = System.String::Contains(text,*(System_String **)PTR_DAT_0127c8ec,(void *)0x0),
+            !bVar1)) {
+      return 0x27;
+    }
+  default:
+    goto LAB_00037592;
+  }
+  if (ch == 0x2d) {
+    if (text == (System_String *)0x0) {
+code_r0x000375a0:
+      uVar6 = func_0x00e899f0();
+      iVar4 = (int)uVar6;
+      *(undefined4 *)(iVar4 + 8) = *extraout_r2;
+      *(int *)(iVar4 + 0x10) = (int)((ulonglong)uVar6 >> 0x20);
+      *(undefined4 **)(iVar4 + 0x14) = extraout_r2;
+      return (ushort)uVar6;
+    }
+    iVar4 = System.String::get_Length(text,(void *)0x0);
+    if (iVar4 == 0) {
+      return 0x2d;
     }
   }
-  param_3 = 0;
-LAB_00037594:
-  return param_3 & 0xffff;
+LAB_00037592:
+  return 0;
 }
 
 

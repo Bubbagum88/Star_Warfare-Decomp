@@ -1,10 +1,12 @@
 // SetMasterPlayerResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SetMasterPlayerResponse___ctor (SetMasterPlayerResponse_o* __this, const MethodInfo* method);
 // RVA 0x1aaf28
 
-void SetMasterPlayerResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SetMasterPlayerResponse::_ctor(SetMasterPlayerResponse *__this,void *method)
 
 {
   return;
@@ -15,14 +17,18 @@ void SetMasterPlayerResponse::_ctor(void)
 // void SetMasterPlayerResponse__ReadData (SetMasterPlayerResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1aaf30
 
-void SetMasterPlayerResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SetMasterPlayerResponse::ReadData(SetMasterPlayerResponse *__this,void *data,void *method)
 
 {
   undefined4 uVar1;
+  BytesBuffer *__this_00;
   int iVar2;
   int iVar3;
-  int iVar4;
-  undefined1 uVar5;
+  Lobby *pLVar4;
+  int iVar5;
+  bool bVar6;
   
   if (cRam0141df3c == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
@@ -32,11 +38,11 @@ void SetMasterPlayerResponse::ReadData(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127e77c = uVar1;
     cRam0141df3c = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  BytesBuffer::_ctor(iVar2,param_2,0);
-  if (iVar2 != 0) {
-    uVar1 = BytesBuffer::ReadInt(iVar2,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar1;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar1);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->playerID = iVar2;
     return;
   }
   iVar2 = func_0x00e899f0();
@@ -52,31 +58,31 @@ void SetMasterPlayerResponse::ReadData(int param_1,undefined4 param_2)
   if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = Lobby::GetInstance(0,0);
-  if (iVar3 == 0) {
+  pLVar4 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (pLVar4 == (Lobby *)0x0) {
 LAB_001af05c:
     func_0x00e899f0();
     return;
   }
-  iVar3 = Lobby::GetChannelID(iVar3,0);
-  iVar4 = *(int *)PTR_DAT_0127cbe4;
+  iVar3 = Lobby::GetChannelID(pLVar4,(void *)0x0);
+  iVar5 = *(int *)PTR_DAT_0127cbe4;
   if (iVar2 == iVar3) {
-    if (((*(ushort *)(iVar4 + 0xac) & 0x100) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+    if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar2 = Lobby::GetInstance(0,0);
-    if (iVar2 == 0) goto LAB_001af05c;
-    uVar5 = 1;
+    pLVar4 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar4 == (Lobby *)0x0) goto LAB_001af05c;
+    bVar6 = true;
   }
   else {
-    if (((*(ushort *)(iVar4 + 0xac) & 0x100) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+    if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar2 = Lobby::GetInstance(0,0);
-    if (iVar2 == 0) goto LAB_001af05c;
-    uVar5 = 0;
+    pLVar4 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar4 == (Lobby *)0x0) goto LAB_001af05c;
+    bVar6 = false;
   }
-  *(undefined1 *)(iVar2 + 0x24) = uVar5;
+  pLVar4-><IsMasterPlayer>k__BackingField = bVar6;
   return;
 }
 
@@ -85,13 +91,16 @@ LAB_001af05c:
 // void SetMasterPlayerResponse__ProcessLogic (SetMasterPlayerResponse_o* __this, const MethodInfo* method);
 // RVA 0x1aaf94
 
-void SetMasterPlayerResponse::ProcessLogic(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SetMasterPlayerResponse::ProcessLogic(SetMasterPlayerResponse *__this,void *method)
 
 {
   int iVar1;
-  int iVar2;
-  undefined1 uVar3;
-  int iVar4;
+  Lobby *pLVar2;
+  int iVar3;
+  bool bVar4;
+  int iVar5;
   
   if (cRam0141df40 == '\x01') {
     iVar1 = *(int *)PTR_DAT_0127cbe4;
@@ -101,35 +110,35 @@ void SetMasterPlayerResponse::ProcessLogic(int param_1)
     *(int *)PTR_DAT_0127cbe4 = iVar1;
     cRam0141df40 = '\x01';
   }
-  iVar4 = *(int *)(param_1 + 0xc);
+  iVar5 = __this->playerID;
   if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar1 = Lobby::GetInstance(0,0);
-  if (iVar1 == 0) {
+  pLVar2 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (pLVar2 == (Lobby *)0x0) {
 LAB_001af05c:
     func_0x00e899f0();
     return;
   }
-  iVar1 = Lobby::GetChannelID(iVar1,0);
-  iVar2 = *(int *)PTR_DAT_0127cbe4;
-  if (iVar4 == iVar1) {
-    if (((*(ushort *)(iVar2 + 0xac) & 0x100) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
+  iVar1 = Lobby::GetChannelID(pLVar2,(void *)0x0);
+  iVar3 = *(int *)PTR_DAT_0127cbe4;
+  if (iVar5 == iVar1) {
+    if (((*(ushort *)(iVar3 + 0xac) & 0x100) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar1 = Lobby::GetInstance(0,0);
-    if (iVar1 == 0) goto LAB_001af05c;
-    uVar3 = 1;
+    pLVar2 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar2 == (Lobby *)0x0) goto LAB_001af05c;
+    bVar4 = true;
   }
   else {
-    if (((*(ushort *)(iVar2 + 0xac) & 0x100) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
+    if (((*(ushort *)(iVar3 + 0xac) & 0x100) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar1 = Lobby::GetInstance(0,0);
-    if (iVar1 == 0) goto LAB_001af05c;
-    uVar3 = 0;
+    pLVar2 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar2 == (Lobby *)0x0) goto LAB_001af05c;
+    bVar4 = false;
   }
-  *(undefined1 *)(iVar1 + 0x24) = uVar3;
+  pLVar2-><IsMasterPlayer>k__BackingField = bVar4;
   return;
 }
 

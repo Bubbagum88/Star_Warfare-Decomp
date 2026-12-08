@@ -1,13 +1,16 @@
 // AutoDisableEmitterScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void AutoDisableEmitterScript___ctor (AutoDisableEmitterScript_o* __this, const MethodInfo* method);
 // RVA 0x1bf270
 
-void AutoDisableEmitterScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AutoDisableEmitterScript::_ctor(AutoDisableEmitterScript *__this,void *method)
 
 {
   undefined4 uVar1;
+  Timer *__this_00;
   
   if (cRam0141e23c == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127ccb4;
@@ -15,17 +18,18 @@ void AutoDisableEmitterScript::_ctor(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0xda);
     *(undefined4 *)PTR_DAT_0127ccb4 = uVar1;
+    method = (void *)0x1;
     cRam0141e23c = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  Timer::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x10) = uVar1;
+  __this_00 = (Timer *)func_0x00e919f4(uVar1,method);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->timer = __this_00;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -36,76 +40,75 @@ void AutoDisableEmitterScript::_ctor(int param_1)
 
 /* WARNING: Removing unreachable block (ram,0x001993d4) */
 /* WARNING: Removing unreachable block (ram,0x001993d6) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-float AutoDisableEmitterScript::Start(int param_1)
+void AutoDisableEmitterScript::Start(AutoDisableEmitterScript *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  float fVar3;
+  float extraout_r0;
+  int iVar3;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
   undefined4 uVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  undefined4 extraout_s0;
+  Timer *pTVar5;
+  TimerInfo *pTVar6;
+  TimerInfo *pTVar7;
+  float fVar8;
   undefined4 extraout_s1;
   undefined8 uVar9;
   undefined4 extraout_s1_00;
   undefined8 in_d16;
   
-  iVar6 = *(int *)(param_1 + 0x10);
-  if (iVar6 == 0) {
-    iVar6 = func_0x00e899f0();
+  pTVar5 = __this->timer;
+  if (pTVar5 == (Timer *)0x0) {
+    pTVar5 = (Timer *)func_0x00e899f0();
   }
-  iVar7 = *(int *)(iVar6 + 8);
-  uVar4 = UnityEngine.Time::get_time(0,0,0,0);
-  iVar8 = 0;
-  if (iVar7 != 0) {
-    *(undefined4 *)(iVar7 + 8) = uVar4;
-    iVar8 = *(int *)(iVar6 + 8);
+  pTVar6 = pTVar5->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  pTVar7 = (TimerInfo *)0x0;
+  if (pTVar6 != (TimerInfo *)0x0) {
+    pTVar6->lastDoTime = extraout_r0;
+    pTVar7 = pTVar5->info;
   }
-  if (iVar7 != 0 && iVar8 != 0) {
-    *(undefined4 *)(iVar8 + 0xc) = 0x40800000;
-    *(undefined1 *)(iVar6 + 0xc) = 1;
-    return 1.4013e-45;
+  if (pTVar6 != (TimerInfo *)0x0 && pTVar7 != (TimerInfo *)0x0) {
+    pTVar7->interval = 4.0;
+    pTVar5->start = true;
+    return;
   }
-  iVar6 = func_0x00e899f0();
-  iVar6 = *(int *)(iVar6 + 8);
-  fVar3 = (float)UnityEngine.Time::get_time(0,0);
-  if (iVar6 != 0) {
-    *(float *)(iVar6 + 8) = fVar3;
-    return fVar3;
+  iVar3 = func_0x00e899f0();
+  iVar3 = *(int *)(iVar3 + 8);
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (iVar3 != 0) {
+    *(undefined4 *)(iVar3 + 8) = extraout_r0_00;
+    return;
   }
-  iVar6 = func_0x00e899f0();
-  if (*(char *)(iVar6 + 0xc) != '\0') {
-    uVar4 = UnityEngine.Time::get_time(0,0);
-    iVar6 = *(int *)(iVar6 + 8);
-    if (iVar6 == 0) {
-      iVar6 = func_0x00e899f0();
-      if (*(int *)(iVar6 + 8) != 0) {
-        return *(float *)(*(int *)(iVar6 + 8) + 0xc);
+  iVar3 = func_0x00e899f0();
+  if (*(char *)(iVar3 + 0xc) != '\0') {
+    UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+    iVar3 = *(int *)(iVar3 + 8);
+    if (iVar3 == 0) {
+      iVar3 = func_0x00e899f0();
+      if (*(int *)(iVar3 + 8) != 0) {
+        return;
       }
-      iVar6 = func_0x00e899f0(0);
-      if (*(char *)(iVar6 + 0xc) == '\0') {
-        return 0.0;
+      iVar3 = func_0x00e899f0(0);
+      if (*(char *)(iVar3 + 0xc) == '\0') {
+        return;
       }
-      uVar5 = UnityEngine.Time::get_time(0,0);
-      iVar6 = *(int *)(iVar6 + 8);
-      uVar4 = extraout_s0;
-      if (iVar6 != 0) {
-        in_d16 = CONCAT44(uVar5,uVar5);
-        uVar4 = *(undefined4 *)(iVar6 + 8);
+      fVar8 = UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+      iVar3 = *(int *)(iVar3 + 8);
+      if (iVar3 != 0) {
+        in_d16 = CONCAT44(extraout_r0_02,extraout_r0_02);
+        fVar8 = *(float *)(iVar3 + 8);
       }
-      uVar9 = FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,uVar4),2,0x20);
-      if (iVar6 != 0) {
-        fVar3 = *(float *)(iVar6 + 0xc);
-        if ((float)uVar9 < *(float *)(iVar6 + 0xc)) {
-          fVar3 = (float)uVar9;
-        }
-        return fVar3;
+      FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,fVar8),2,0x20);
+      if (iVar3 != 0) {
+        return;
       }
-      iVar6 = func_0x00e899f0(uVar5);
+      iVar3 = func_0x00e899f0();
       if (cRam0141dc80 == '\0') {
         uVar4 = func_0x00e8f1d0(0x3d9);
         *(undefined4 *)PTR_DAT_0127e770 = uVar4;
@@ -114,30 +117,30 @@ float AutoDisableEmitterScript::Start(int param_1)
         cRam0141dc80 = '\x01';
       }
       puVar2 = PTR_DAT_0127e770;
-      *(undefined1 *)(iVar6 + 0x10) = 1;
-      *(undefined1 *)(iVar6 + 0x11) = 1;
-      *(undefined4 *)(iVar6 + 0x14) = 0x3f800000;
-      *(undefined1 *)(iVar6 + 0x18) = 1;
-      *(undefined1 *)(iVar6 + 0x19) = 1;
-      *(undefined4 *)(iVar6 + 0x1c) = 0x3f800000;
+      *(undefined1 *)(iVar3 + 0x10) = 1;
+      *(undefined1 *)(iVar3 + 0x11) = 1;
+      *(undefined4 *)(iVar3 + 0x14) = 0x3f800000;
+      *(undefined1 *)(iVar3 + 0x18) = 1;
+      *(undefined1 *)(iVar3 + 0x19) = 1;
+      *(undefined4 *)(iVar3 + 0x1c) = 0x3f800000;
       puVar1 = PTR_DAT_0127cf80;
-      *(undefined4 *)(iVar6 + 0x28) = *(undefined4 *)puVar2;
-      *(undefined4 *)(iVar6 + 0x2c) = *(undefined4 *)puVar1;
+      *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)puVar2;
+      *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)puVar1;
       if (pcRam014249f4 == (code *)0x0) {
         pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
       }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      fVar3 = (float)(*pcRam014249f4)(iVar6);
-      return fVar3;
+      (*pcRam014249f4)(iVar3);
+      return;
     }
-    uVar9 = FloatVectorSub(CONCAT44(uVar4,uVar4),CONCAT44(extraout_s1,*(undefined4 *)(iVar6 + 8)),2,
-                           0x20);
-    if (*(float *)(iVar6 + 0xc) < (float)uVar9) {
-      return 1.4013e-45;
+    uVar9 = FloatVectorSub(CONCAT44(extraout_r0_01,extraout_r0_01),
+                           CONCAT44(extraout_s1,*(undefined4 *)(iVar3 + 8)),2,0x20);
+    if (*(float *)(iVar3 + 0xc) < (float)uVar9) {
+      return;
     }
   }
-  return 0.0;
+  return;
 }
 
 
@@ -145,151 +148,152 @@ float AutoDisableEmitterScript::Start(int param_1)
 // void AutoDisableEmitterScript__Update (AutoDisableEmitterScript_o* __this, const MethodInfo* method);
 // RVA 0x1bf2e8
 
-float AutoDisableEmitterScript::Update(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AutoDisableEmitterScript::Update(AutoDisableEmitterScript *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  float fVar5;
-  int iVar6;
-  undefined4 extraout_r1;
+  bool bVar3;
+  float extraout_r0;
+  int iVar4;
+  undefined4 extraout_r0_00;
+  AutoDisableEmitterScript *pAVar5;
+  undefined4 extraout_r0_01;
+  undefined4 uVar6;
+  UnityEngine_ParticleEmitter *__this_00;
+  Timer *__this_01;
   int iVar7;
+  TimerInfo *pTVar8;
   int unaff_r5;
-  undefined4 ****ppppuVar8;
-  int *piVar9;
-  undefined4 extraout_s0;
+  undefined4 *******pppppppuVar9;
+  int *piVar10;
+  float fVar11;
   undefined4 extraout_s1;
+  undefined8 uVar12;
   undefined4 extraout_s1_00;
   undefined8 in_d16;
-  undefined8 uVar10;
   int iStack_30;
   int iStack_2c;
-  undefined4 ****ppppuStack_28;
+  undefined4 *******pppppppuStack_28;
   undefined4 uStack_24;
-  undefined4 ****ppppuStack_20;
-  int iStack_1c;
-  undefined4 ****ppppuStack_14;
+  undefined4 *******pppppppuStack_20;
+  AutoDisableEmitterScript *pAStack_1c;
+  undefined4 *******pppppppuStack_14;
   undefined4 uStack_10;
   
-  piVar9 = (int *)((int)register0x00000054 + -0xc);
-  if (*(int *)(param_1 + 0x10) != 0) {
-    fVar5 = (float)Timer::Ready(*(int *)(param_1 + 0x10),0);
-    if (fVar5 != 1.4013e-45) {
-      return fVar5;
+  piVar10 = (int *)((int)register0x00000054 + -0xc);
+  if (__this->timer != (Timer *)0x0) {
+    bVar3 = Timer::Ready(__this->timer,(void *)0x0);
+    if (!bVar3) {
+      return;
     }
-    uVar10 = UnityEngine.Component::get_particleEmitter(param_1,0);
-    param_2 = (undefined4)((ulonglong)uVar10 >> 0x20);
-    if ((int)uVar10 != 0) {
-      UnityEngine.ParticleEmitter::set_emit((int)uVar10,0,0);
-      param_2 = extraout_r1;
-      if (*(int *)(param_1 + 0x10) != 0) {
-        iVar7 = *(int *)(*(int *)(param_1 + 0x10) + 8);
-        fVar5 = (float)UnityEngine.Time::get_time(0,0);
+    __this_00 = UnityEngine.Component::get_particleEmitter
+                          ((UnityEngine_Component *)__this,(void *)0x0);
+    if (__this_00 != (UnityEngine_ParticleEmitter *)0x0) {
+      UnityEngine.ParticleEmitter::set_emit(__this_00,false,(void *)0x0);
+      if (__this->timer != (Timer *)0x0) {
+        pTVar8 = __this->timer->info;
+        UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+        if (pTVar8 != (TimerInfo *)0x0) {
+          pTVar8->lastDoTime = extraout_r0;
+          return;
+        }
+        iVar4 = func_0x00e899f0();
+        uStack_10 = 0x19943d;
+        if (*(char *)(iVar4 + 0xc) == '\0') {
+          return;
+        }
+        pppppppuStack_14 = (undefined4 *******)((int)register0x00000054 + -8);
+        UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+        iVar7 = *(int *)(iVar4 + 8);
         if (iVar7 != 0) {
-          *(float *)(iVar7 + 8) = fVar5;
-          return fVar5;
+          uVar12 = FloatVectorSub(CONCAT44(extraout_r0_00,extraout_r0_00),
+                                  CONCAT44(extraout_s1,*(undefined4 *)(iVar7 + 8)),2,0x20);
+          if ((float)uVar12 <= *(float *)(iVar7 + 0xc)) {
+            return;
+          }
+          return;
         }
         iVar7 = func_0x00e899f0();
-        uStack_10 = 0x19943d;
-        if (*(char *)(iVar7 + 0xc) == '\0') {
-          return 0.0;
+        pAStack_1c = (AutoDisableEmitterScript *)(Timer::GetInterval + 1);
+        pppppppuStack_28 = &pppppppuStack_20;
+        if (*(int *)(iVar7 + 8) != 0) {
+          return;
         }
-        ppppuStack_14 = (undefined4 ****)((int)register0x00000054 + -8);
-        uVar3 = UnityEngine.Time::get_time(0,0);
-        iVar6 = *(int *)(iVar7 + 8);
-        if (iVar6 != 0) {
-          uVar10 = FloatVectorSub(CONCAT44(uVar3,uVar3),
-                                  CONCAT44(extraout_s1,*(undefined4 *)(iVar6 + 8)),2,0x20);
-          if ((float)uVar10 <= *(float *)(iVar6 + 0xc)) {
-            return 0.0;
-          }
-          return 1.4013e-45;
-        }
-        iVar6 = func_0x00e899f0();
-        iStack_1c = 0x199479;
-        ppppuStack_28 = &ppppuStack_20;
-        if (*(int *)(iVar6 + 8) != 0) {
-          return *(float *)(*(int *)(iVar6 + 8) + 0xc);
-        }
-        ppppuStack_20 = &ppppuStack_14;
-        iVar6 = func_0x00e899f0(0);
+        pppppppuStack_20 = &pppppppuStack_14;
+        pAVar5 = (AutoDisableEmitterScript *)func_0x00e899f0(0);
         uStack_24 = 0x19948b;
-        piVar9 = &iStack_2c;
-        if (*(char *)(iVar6 + 0xc) == '\0') {
-          return 0.0;
+        piVar10 = &iStack_2c;
+        if (*(char *)&(pAVar5->m_UnityRuntimeReferenceData).cachedPtr == '\0') {
+          return;
         }
-        iStack_2c = iVar7;
-        uVar4 = UnityEngine.Time::get_time(0,0);
-        iVar7 = *(int *)(iVar6 + 8);
-        uVar3 = extraout_s0;
-        if (iVar7 != 0) {
-          in_d16 = CONCAT44(uVar4,uVar4);
-          uVar3 = *(undefined4 *)(iVar7 + 8);
+        iStack_2c = iVar4;
+        fVar11 = UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+        iVar4 = (pAVar5->m_UnityRuntimeReferenceData).instanceID;
+        if (iVar4 != 0) {
+          in_d16 = CONCAT44(extraout_r0_01,extraout_r0_01);
+          fVar11 = *(float *)(iVar4 + 8);
         }
-        uVar10 = FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,uVar3),2,0x20);
-        if (iVar7 != 0) {
-          fVar5 = *(float *)(iVar7 + 0xc);
-          if ((float)uVar10 < *(float *)(iVar7 + 0xc)) {
-            fVar5 = (float)uVar10;
-          }
-          return fVar5;
+        FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,fVar11),2,0x20);
+        if (iVar4 != 0) {
+          return;
         }
-        iVar7 = func_0x00e899f0(uVar4);
+        iVar4 = func_0x00e899f0();
         iStack_30 = 0x1994d1;
         if (cRam0141dc80 == '\0') {
-          uVar3 = func_0x00e8f1d0(0x3d9);
-          *(undefined4 *)PTR_DAT_0127e770 = uVar3;
-          uVar3 = func_0x00e8f1d0(0x130);
-          *(undefined4 *)PTR_DAT_0127cf80 = uVar3;
+          uVar6 = func_0x00e8f1d0(0x3d9);
+          *(undefined4 *)PTR_DAT_0127e770 = uVar6;
+          uVar6 = func_0x00e8f1d0(0x130);
+          *(undefined4 *)PTR_DAT_0127cf80 = uVar6;
           cRam0141dc80 = '\x01';
         }
         puVar2 = PTR_DAT_0127e770;
-        *(undefined1 *)(iVar7 + 0x10) = 1;
-        *(undefined1 *)(iVar7 + 0x11) = 1;
-        *(undefined4 *)(iVar7 + 0x14) = 0x3f800000;
-        *(undefined1 *)(iVar7 + 0x18) = 1;
-        *(undefined1 *)(iVar7 + 0x19) = 1;
-        *(undefined4 *)(iVar7 + 0x1c) = 0x3f800000;
+        *(undefined1 *)(iVar4 + 0x10) = 1;
+        *(undefined1 *)(iVar4 + 0x11) = 1;
+        *(undefined4 *)(iVar4 + 0x14) = 0x3f800000;
+        *(undefined1 *)(iVar4 + 0x18) = 1;
+        *(undefined1 *)(iVar4 + 0x19) = 1;
+        *(undefined4 *)(iVar4 + 0x1c) = 0x3f800000;
         puVar1 = PTR_DAT_0127cf80;
-        *(undefined4 *)(iVar7 + 0x28) = *(undefined4 *)puVar2;
-        *(undefined4 *)(iVar7 + 0x2c) = *(undefined4 *)puVar1;
-        ppppuVar8 = &ppppuStack_28;
+        *(undefined4 *)(iVar4 + 0x28) = *(undefined4 *)puVar2;
+        *(undefined4 *)(iVar4 + 0x2c) = *(undefined4 *)puVar1;
+        pppppppuVar9 = &pppppppuStack_28;
         goto UnityEngine_MonoBehaviour__ctor;
       }
     }
   }
-  iVar7 = func_0x00e899f0(0,param_2);
+  iVar4 = func_0x00e899f0();
   uStack_10 = 0x1c3325;
-  iStack_1c = param_1;
-  ppppuStack_14 = (undefined4 ****)((int)register0x00000054 + -8);
+  pAStack_1c = __this;
+  pppppppuStack_14 = (undefined4 *******)((int)register0x00000054 + -8);
   if (cRam0141e240 == '\x01') {
-    uVar3 = *(undefined4 *)PTR_DAT_0127ccb4;
+    uVar6 = *(undefined4 *)PTR_DAT_0127ccb4;
   }
   else {
-    uVar3 = func_0x00e8e7f8(0xda);
-    *(undefined4 *)PTR_DAT_0127ccb4 = uVar3;
+    uVar6 = func_0x00e8e7f8(0xda);
+    *(undefined4 *)PTR_DAT_0127ccb4 = uVar6;
     cRam0141e240 = '\x01';
   }
-  uVar3 = func_0x00e919f4(uVar3);
-  Timer::_ctor(uVar3,0);
-  *(undefined4 *)(iVar7 + 0x18) = uVar3;
-  iVar6 = iStack_1c;
-  ppppuVar8 = ppppuStack_14;
+  __this_01 = (Timer *)func_0x00e919f4(uVar6);
+  Timer::_ctor(__this_01,(void *)0x0);
+  *(Timer **)(iVar4 + 0x18) = __this_01;
+  pAVar5 = pAStack_1c;
+  pppppppuVar9 = pppppppuStack_14;
   iStack_30 = uStack_10;
 UnityEngine_MonoBehaviour__ctor:
-  piVar9[-1] = iStack_30;
-  piVar9[-2] = (int)ppppuVar8;
-  piVar9[-3] = unaff_r5;
-  piVar9[-4] = iVar6;
+  piVar10[-1] = iStack_30;
+  piVar10[-2] = (int)pppppppuVar9;
+  piVar10[-3] = unaff_r5;
+  piVar10[-4] = (int)pAVar5;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  fVar5 = (float)(*pcRam014249f4)(iVar7);
-  return fVar5;
+  (*pcRam014249f4)(iVar4);
+  return;
 }
 
 

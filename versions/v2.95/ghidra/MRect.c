@@ -1,10 +1,12 @@
 // MRect - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void MRect___ctor (MRect_o* __this, const MethodInfo* method);
 // RVA 0x100724
 
-void MRect::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MRect::_ctor(MRect *__this,void *method)
 
 {
   return;
@@ -15,30 +17,31 @@ void MRect::_ctor(void)
 // void MRect__Load (MRect_o* __this, System_IO_BinaryReader_o* br, const MethodInfo* method);
 // RVA 0x10072c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void MRect::Load(int param_1,int param_2)
+void MRect::Load(MRect *__this,System_IO_BinaryReader *br,void *method)
 
 {
   undefined *puVar1;
   char cVar2;
   undefined4 uVar3;
-  undefined4 *puVar4;
-  int iVar5;
+  void *pvVar4;
+  undefined4 *puVar5;
+  int iVar6;
   undefined4 *extraout_r2;
   undefined4 *extraout_r2_00;
   undefined4 *extraout_r2_01;
-  int extraout_r2_02;
+  void *extraout_r2_02;
   undefined4 *extraout_r2_03;
   undefined4 *extraout_r2_04;
   undefined4 *extraout_r2_05;
   undefined1 auStack_f0 [4];
   undefined4 *puStack_ec;
-  int iStack_e8;
-  int iStack_e4;
+  void *pvStack_e8;
+  System_IO_BinaryReader *pSStack_e4;
   undefined4 *puStack_e0;
   int iStack_dc;
-  int iStack_d8;
+  MRect *pMStack_d8;
   undefined4 uStack_d4;
   undefined4 *puStack_d0;
   undefined4 uStack_cc;
@@ -58,19 +61,19 @@ void MRect::Load(int param_1,int param_2)
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   cVar2 = cRam0141cee0;
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = auStack_f0;
-  iStack_78 = _DAT_00104cd8 + 0x104768;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (_DAT_00104cdc | 1) + 0x104782;
-  iStack_d8 = param_1;
+  puStack_78 = &UNK_01259c94;
+  puStack_70 = &UNK_00104c0b;
+  pMStack_d8 = __this;
   __Unwind_SjLj_Register(auStack_94);
   if (cVar2 == '\0') {
     uStack_90 = 0xffffffff;
@@ -90,207 +93,207 @@ void MRect::Load(int param_1,int param_2)
     *(undefined4 *)PTR_DAT_0127d808 = uVar3;
     cRam0141cee0 = '\x01';
   }
-  if (param_2 == 0) {
+  if (br == (System_IO_BinaryReader *)0x0) {
     uStack_90 = 1;
     func_0x00e899f0();
   }
   uStack_90 = 2;
-  iStack_e4 = param_2;
-  func_0x00e97d5c(&uStack_d4,0x12,param_2);
+  pSStack_e4 = br;
+  func_0x00e97d5c(&uStack_d4,0x12,br);
   uStack_90 = 3;
   iStack_dc = (*(code *)*puStack_d0)(uStack_d4);
   if (0 < iStack_dc) {
     puStack_e0 = (undefined4 *)PTR_DAT_0127d7c4;
-    iStack_e8 = *(int *)PTR_DAT_0127d7c4;
+    pvStack_e8 = *(void **)PTR_DAT_0127d7c4;
     uStack_90 = 5;
     func_0x00e87108();
     uStack_90 = 6;
-    uVar3 = func_0x00e860a0(iStack_e8,iStack_dc);
-    *(undefined4 *)(iStack_d8 + 8) = uVar3;
-    iStack_e8 = *puStack_e0;
+    pvVar4 = (void *)func_0x00e860a0(pvStack_e8,iStack_dc);
+    pMStack_d8->sWidth = pvVar4;
+    pvStack_e8 = (void *)*puStack_e0;
     uStack_90 = 7;
     func_0x00e87108();
     uStack_90 = 8;
-    uVar3 = func_0x00e860a0(iStack_e8,iStack_dc);
+    pvVar4 = (void *)func_0x00e860a0(pvStack_e8,iStack_dc);
     puVar1 = PTR_DAT_0127d684;
-    *(undefined4 *)(iStack_d8 + 0xc) = uVar3;
-    iStack_e8 = *(int *)puVar1;
+    pMStack_d8->sHeight = pvVar4;
+    pvStack_e8 = *(void **)puVar1;
     uStack_90 = 9;
     func_0x00e87108();
     uStack_90 = 10;
-    uVar3 = func_0x00e860a0(iStack_e8,iStack_dc);
+    pvVar4 = (void *)func_0x00e860a0(pvStack_e8,iStack_dc);
     puVar1 = PTR_DAT_0127c75c;
     puStack_ec = (undefined4 *)PTR_DAT_0127c75c;
-    *(undefined4 *)(iStack_d8 + 0x10) = uVar3;
-    iStack_e8 = *(int *)puVar1;
+    pMStack_d8->bHasBGColor = pvVar4;
+    pvStack_e8 = *(void **)puVar1;
     uStack_90 = 0xb;
     func_0x00e87108();
     uStack_90 = 0xc;
-    uVar3 = func_0x00e860a0(iStack_e8,iStack_dc);
+    pvVar4 = (void *)func_0x00e860a0(pvStack_e8,iStack_dc);
     puVar1 = PTR_DAT_0127ca38;
-    *(undefined4 *)(iStack_d8 + 0x14) = uVar3;
-    iStack_e8 = *(int *)puVar1;
+    pMStack_d8->nBGColor = pvVar4;
+    pvStack_e8 = *(void **)puVar1;
     uStack_90 = 0xd;
     func_0x00e87108();
     uStack_90 = 0xe;
-    uVar3 = func_0x00e860a0(iStack_e8,iStack_dc);
-    *(undefined4 *)(iStack_d8 + 0x18) = uVar3;
-    iStack_e8 = *puStack_ec;
+    pvVar4 = (void *)func_0x00e860a0(pvStack_e8,iStack_dc);
+    pMStack_d8->byBorderThick = pvVar4;
+    pvStack_e8 = (void *)*puStack_ec;
     uStack_90 = 0xf;
     func_0x00e87108();
     uStack_90 = 0x10;
-    uVar3 = func_0x00e860a0(iStack_e8,iStack_dc);
-    *(undefined4 *)(iStack_d8 + 0x1c) = uVar3;
+    pvVar4 = (void *)func_0x00e860a0(pvStack_e8,iStack_dc);
+    pMStack_d8->nBorderColor = pvVar4;
     puStack_e0 = (undefined4 *)*puStack_e0;
     uStack_90 = 0x11;
     func_0x00e87108();
     uStack_90 = 0x12;
-    uVar3 = func_0x00e860a0(puStack_e0,iStack_dc);
-    *(undefined4 *)(iStack_d8 + 0x20) = uVar3;
+    pvVar4 = (void *)func_0x00e860a0(puStack_e0,iStack_dc);
+    pMStack_d8->sArcLen = pvVar4;
     puStack_e0 = (undefined4 *)0x0;
     do {
-      iStack_e8 = *(int *)(iStack_d8 + 8);
+      pvStack_e8 = pMStack_d8->sWidth;
       uStack_90 = 0x13;
-      func_0x00e97d5c(&uStack_cc,0x12,iStack_e4);
+      func_0x00e97d5c(&uStack_cc,0x12,pSStack_e4);
       uStack_90 = 0x14;
-      puVar4 = (undefined4 *)(*(code *)*puStack_c8)(uStack_cc);
-      iVar5 = iStack_e8;
-      if (iStack_e8 == 0) {
+      puVar5 = (undefined4 *)(*(code *)*puStack_c8)(uStack_cc);
+      pvVar4 = pvStack_e8;
+      if (pvStack_e8 == (void *)0x0) {
         uStack_90 = 0x15;
-        iVar5 = func_0x00e899f0();
-        puVar4 = extraout_r2;
+        pvVar4 = (void *)func_0x00e899f0();
+        puVar5 = extraout_r2;
       }
-      if (*(uint *)(iVar5 + 0xc) <= puStack_e0) {
+      if (*(uint *)((int)pvVar4 + 0xc) <= puStack_e0) {
         uStack_90 = 0x16;
-        puStack_ec = puVar4;
+        puStack_ec = puVar5;
         func_0x00e89b48();
         uStack_90 = 0x17;
         func_0x00e89944();
-        puVar4 = puStack_ec;
+        puVar5 = puStack_ec;
       }
-      *(short *)(iStack_e8 + (int)puStack_e0 * 2 + 0x10) = (short)puVar4;
-      iStack_e8 = *(int *)(iStack_d8 + 0xc);
+      *(short *)((int)pvStack_e8 + (int)puStack_e0 * 2 + 0x10) = (short)puVar5;
+      pvStack_e8 = pMStack_d8->sHeight;
       uStack_90 = 0x18;
-      func_0x00e97d5c(&uStack_c4,0x12,iStack_e4);
+      func_0x00e97d5c(&uStack_c4,0x12,pSStack_e4);
       uStack_90 = 0x19;
-      puVar4 = (undefined4 *)(*(code *)*puStack_c0)(uStack_c4);
-      iVar5 = iStack_e8;
-      if (iStack_e8 == 0) {
+      puVar5 = (undefined4 *)(*(code *)*puStack_c0)(uStack_c4);
+      pvVar4 = pvStack_e8;
+      if (pvStack_e8 == (void *)0x0) {
         uStack_90 = 0x1a;
-        iVar5 = func_0x00e899f0();
-        puVar4 = extraout_r2_00;
+        pvVar4 = (void *)func_0x00e899f0();
+        puVar5 = extraout_r2_00;
       }
-      if (*(uint *)(iVar5 + 0xc) <= puStack_e0) {
+      if (*(uint *)((int)pvVar4 + 0xc) <= puStack_e0) {
         uStack_90 = 0x1b;
-        puStack_ec = puVar4;
+        puStack_ec = puVar5;
         func_0x00e89b48();
         uStack_90 = 0x1c;
         func_0x00e89944();
-        puVar4 = puStack_ec;
+        puVar5 = puStack_ec;
       }
-      *(short *)(iStack_e8 + (int)puStack_e0 * 2 + 0x10) = (short)puVar4;
+      *(short *)((int)pvStack_e8 + (int)puStack_e0 * 2 + 0x10) = (short)puVar5;
       uStack_90 = 0x1d;
-      func_0x00e97d5c(&uStack_bc,0xd,iStack_e4);
+      func_0x00e97d5c(&uStack_bc,0xd,pSStack_e4);
       uStack_90 = 0x1e;
-      iVar5 = (*(code *)*puStack_b8)(uStack_bc);
-      if (iVar5 == 1) {
-        iVar5 = *(int *)(iStack_d8 + 0x10);
-        if (*(int *)(iStack_d8 + 0x10) == 0) {
+      iVar6 = (*(code *)*puStack_b8)(uStack_bc);
+      if (iVar6 == 1) {
+        pvVar4 = pMStack_d8->bHasBGColor;
+        if (pMStack_d8->bHasBGColor == (void *)0x0) {
           uStack_90 = 0x1f;
           func_0x00e899f0();
-          iVar5 = extraout_r2_02;
+          pvVar4 = extraout_r2_02;
         }
-        iStack_e8 = iVar5;
-        if (*(uint *)(iStack_e8 + 0xc) <= puStack_e0) {
+        pvStack_e8 = pvVar4;
+        if (*(uint *)((int)pvStack_e8 + 0xc) <= puStack_e0) {
           uStack_90 = 0x20;
           func_0x00e89b48();
           uStack_90 = 0x21;
           func_0x00e89944();
         }
-        *(undefined1 *)((int)puStack_e0 + iStack_e8 + 0x10) = 1;
+        *(undefined1 *)((int)pvStack_e8 + (int)puStack_e0 + 0x10U) = 1;
       }
-      iStack_e8 = *(int *)(iStack_d8 + 0x14);
+      pvStack_e8 = pMStack_d8->nBGColor;
       uStack_90 = 0x22;
-      func_0x00e97d5c(&uStack_b4,0x13,iStack_e4);
+      func_0x00e97d5c(&uStack_b4,0x13,pSStack_e4);
       uStack_90 = 0x23;
-      puVar4 = (undefined4 *)(*(code *)*puStack_b0)(uStack_b4);
-      iVar5 = iStack_e8;
-      if (iStack_e8 == 0) {
+      puVar5 = (undefined4 *)(*(code *)*puStack_b0)(uStack_b4);
+      pvVar4 = pvStack_e8;
+      if (pvStack_e8 == (void *)0x0) {
         uStack_90 = 0x24;
-        iVar5 = func_0x00e899f0();
-        puVar4 = extraout_r2_01;
+        pvVar4 = (void *)func_0x00e899f0();
+        puVar5 = extraout_r2_01;
       }
-      if (*(uint *)(iVar5 + 0xc) <= puStack_e0) {
+      if (*(uint *)((int)pvVar4 + 0xc) <= puStack_e0) {
         uStack_90 = 0x25;
-        puStack_ec = puVar4;
+        puStack_ec = puVar5;
         func_0x00e89b48();
         uStack_90 = 0x26;
         func_0x00e89944();
-        puVar4 = puStack_ec;
+        puVar5 = puStack_ec;
       }
-      *(undefined4 **)(iStack_e8 + (int)puStack_e0 * 4 + 0x10) = puVar4;
-      iStack_e8 = *(int *)(iStack_d8 + 0x18);
+      *(undefined4 **)((int)pvStack_e8 + (int)puStack_e0 * 4 + 0x10) = puVar5;
+      pvStack_e8 = pMStack_d8->byBorderThick;
       uStack_90 = 0x27;
-      func_0x00e97d5c(&uStack_ac,0xd,iStack_e4);
+      func_0x00e97d5c(&uStack_ac,0xd,pSStack_e4);
       uStack_90 = 0x28;
-      puVar4 = (undefined4 *)(*(code *)*puStack_a8)(uStack_ac);
-      iVar5 = iStack_e8;
-      if (iStack_e8 == 0) {
+      puVar5 = (undefined4 *)(*(code *)*puStack_a8)(uStack_ac);
+      pvVar4 = pvStack_e8;
+      if (pvStack_e8 == (void *)0x0) {
         uStack_90 = 0x29;
-        iVar5 = func_0x00e899f0();
-        puVar4 = extraout_r2_03;
+        pvVar4 = (void *)func_0x00e899f0();
+        puVar5 = extraout_r2_03;
       }
-      if (*(uint *)(iVar5 + 0xc) <= puStack_e0) {
+      if (*(uint *)((int)pvVar4 + 0xc) <= puStack_e0) {
         uStack_90 = 0x2a;
-        puStack_ec = puVar4;
+        puStack_ec = puVar5;
         func_0x00e89b48();
         uStack_90 = 0x2b;
         func_0x00e89944();
-        puVar4 = puStack_ec;
+        puVar5 = puStack_ec;
       }
-      *(char *)((int)puStack_e0 + iStack_e8 + 0x10) = (char)puVar4;
-      iStack_e8 = *(int *)(iStack_d8 + 0x1c);
+      *(char *)((int)pvStack_e8 + (int)puStack_e0 + 0x10U) = (char)puVar5;
+      pvStack_e8 = pMStack_d8->nBorderColor;
       uStack_90 = 0x2c;
-      func_0x00e97d5c(&uStack_a4,0x13,iStack_e4);
+      func_0x00e97d5c(&uStack_a4,0x13,pSStack_e4);
       uStack_90 = 0x2d;
-      puVar4 = (undefined4 *)(*(code *)*puStack_a0)(uStack_a4);
-      iVar5 = iStack_e8;
-      if (iStack_e8 == 0) {
+      puVar5 = (undefined4 *)(*(code *)*puStack_a0)(uStack_a4);
+      pvVar4 = pvStack_e8;
+      if (pvStack_e8 == (void *)0x0) {
         uStack_90 = 0x2e;
-        iVar5 = func_0x00e899f0();
-        puVar4 = extraout_r2_04;
+        pvVar4 = (void *)func_0x00e899f0();
+        puVar5 = extraout_r2_04;
       }
-      if (*(uint *)(iVar5 + 0xc) <= puStack_e0) {
+      if (*(uint *)((int)pvVar4 + 0xc) <= puStack_e0) {
         uStack_90 = 0x2f;
-        puStack_ec = puVar4;
+        puStack_ec = puVar5;
         func_0x00e89b48();
         uStack_90 = 0x30;
         func_0x00e89944();
-        puVar4 = puStack_ec;
+        puVar5 = puStack_ec;
       }
-      *(undefined4 **)(iStack_e8 + (int)puStack_e0 * 4 + 0x10) = puVar4;
-      iStack_e8 = *(int *)(iStack_d8 + 0x20);
+      *(undefined4 **)((int)pvStack_e8 + (int)puStack_e0 * 4 + 0x10) = puVar5;
+      pvStack_e8 = pMStack_d8->sArcLen;
       uStack_90 = 0x31;
-      func_0x00e97d5c(&uStack_9c,0x12,iStack_e4);
+      func_0x00e97d5c(&uStack_9c,0x12,pSStack_e4);
       uStack_90 = 0x32;
-      puVar4 = (undefined4 *)(*(code *)*puStack_98)(uStack_9c);
-      iVar5 = iStack_e8;
-      if (iStack_e8 == 0) {
+      puVar5 = (undefined4 *)(*(code *)*puStack_98)(uStack_9c);
+      pvVar4 = pvStack_e8;
+      if (pvStack_e8 == (void *)0x0) {
         uStack_90 = 0x33;
-        iVar5 = func_0x00e899f0();
-        puVar4 = extraout_r2_05;
+        pvVar4 = (void *)func_0x00e899f0();
+        puVar5 = extraout_r2_05;
       }
-      if (*(uint *)(iVar5 + 0xc) <= puStack_e0) {
+      if (*(uint *)((int)pvVar4 + 0xc) <= puStack_e0) {
         uStack_90 = 0x34;
-        puStack_ec = puVar4;
+        puStack_ec = puVar5;
         func_0x00e89b48();
         uStack_90 = 0x35;
         func_0x00e89944();
-        puVar4 = puStack_ec;
+        puVar5 = puStack_ec;
       }
-      iVar5 = (int)puStack_e0 * 2;
+      iVar6 = (int)puStack_e0 * 2;
       puStack_e0 = (undefined4 *)((int)puStack_e0 + 1);
-      *(short *)(iStack_e8 + iVar5 + 0x10) = (short)puVar4;
+      *(short *)((int)pvStack_e8 + iVar6 + 0x10) = (short)puVar5;
     } while ((int)puStack_e0 < iStack_dc);
   }
   __Unwind_SjLj_Unregister(auStack_94);
@@ -302,17 +305,19 @@ void MRect::Load(int param_1,int param_2)
 // void MRect__Free (MRect_o* __this, const MethodInfo* method);
 // RVA 0x100ce0
 
-void MRect::Free(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MRect::Free(MRect *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = 0;
-  *(undefined4 *)(param_1 + 0x18) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(param_1 + 0x1c) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)(param_1 + 0x20) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  *(undefined4 *)(param_1 + 8) = 0;
-  *(undefined4 *)(param_1 + 0xc) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(param_1 + 0x10) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)(param_1 + 0x14) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  __this->nBGColor = (void *)0x0;
+  __this->byBorderThick = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  __this->nBorderColor = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  __this->sArcLen = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  __this->sWidth = (void *)0x0;
+  __this->sHeight = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  __this->bHasBGColor = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  __this->nBGColor = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
   return;
 }
 
@@ -321,38 +326,43 @@ void MRect::Free(int param_1)
 // UnityEngine_Vector2_o MRect__GetSize (MRect_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0x100cf4
 
-void MRect::GetSize(undefined4 *param_1,int param_2,uint param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector2 MRect::GetSize(MRect *__this,int index,void *method)
 
 {
   int iVar1;
   int iVar2;
-  undefined8 uVar3;
+  UnityEngine_Vector2 UVar3;
+  UnityEngine_Vector2 extraout_d0;
+  float extraout_s1;
   undefined8 uVar4;
   
-  iVar1 = *(int *)(param_2 + 8);
+  iVar1 = *(int *)(index + 8);
   if (iVar1 != 0) {
-    if (*(uint *)(iVar1 + 0xc) <= param_3) {
+    if (*(void **)(iVar1 + 0xc) <= method) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    iVar2 = *(int *)(param_2 + 0xc);
+    iVar2 = *(int *)(index + 0xc);
     if (iVar2 != 0) {
-      if (*(uint *)(iVar2 + 0xc) <= param_3) {
+      if (*(void **)(iVar2 + 0xc) <= method) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *param_1 = 0;
-      param_1[1] = 0;
-      iVar2 = (int)*(short *)(iVar2 + param_3 * 2 + 0x10);
-      iVar1 = (int)*(short *)(iVar1 + param_3 * 2 + 0x10);
-      uVar3 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
+      __this->klass = (void *)0x0;
+      __this->monitor = (void *)0x0;
+      iVar2 = (int)*(short *)(iVar2 + (int)method * 2 + 0x10);
+      iVar1 = (int)*(short *)(iVar1 + (int)method * 2 + 0x10);
+      UVar3 = (UnityEngine_Vector2)FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
       uVar4 = FixedToFP(CONCAT44(iVar2,iVar2),0,0,0,0x20);
-      UnityEngine.Vector2::_ctor(param_1,(int)uVar3,(int)uVar4,0);
-      return;
+      UnityEngine.Vector2::_ctor(UVar3,(float)uVar4,(float)((ulonglong)uVar4 >> 0x20),__this);
+      return extraout_d0;
     }
   }
-  func_0x00e899f0();
-  return;
+  UVar3.x = (float)func_0x00e899f0();
+  UVar3.y = extraout_s1;
+  return UVar3;
 }
 
 

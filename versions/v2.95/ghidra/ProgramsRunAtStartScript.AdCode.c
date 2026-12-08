@@ -1,10 +1,12 @@
 // ProgramsRunAtStartScript.AdCode - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void ProgramsRunAtStartScript_AdCode___ctor (ProgramsRunAtStartScript_AdCode_o* __this, const MethodInfo* method);
 // RVA 0x197594
 
-void ProgramsRunAtStartScript.AdCode::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ProgramsRunAtStartScript.AdCode::_ctor(ProgramsRunAtStartScript_AdCode *__this,void *method)
 
 {
   return;
@@ -15,10 +17,13 @@ void ProgramsRunAtStartScript.AdCode::_ctor(void)
 // void ProgramsRunAtStartScript_AdCode__set_Code (ProgramsRunAtStartScript_AdCode_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x19759c
 
-void ProgramsRunAtStartScript.AdCode::set_Code(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ProgramsRunAtStartScript.AdCode::set_Code
+               (ProgramsRunAtStartScript_AdCode *__this,System_String *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this-><Code>k__BackingField = value;
   return;
 }
 
@@ -27,10 +32,13 @@ void ProgramsRunAtStartScript.AdCode::set_Code(int param_1,undefined4 param_2)
 // System_String_o* ProgramsRunAtStartScript_AdCode__get_Code (ProgramsRunAtStartScript_AdCode_o* __this, const MethodInfo* method);
 // RVA 0x1975a0
 
-undefined4 ProgramsRunAtStartScript.AdCode::get_Code(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String *
+ProgramsRunAtStartScript.AdCode::get_Code(ProgramsRunAtStartScript_AdCode *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this-><Code>k__BackingField;
 }
 
 
@@ -38,10 +46,13 @@ undefined4 ProgramsRunAtStartScript.AdCode::get_Code(int param_1)
 // void ProgramsRunAtStartScript_AdCode__set_Status (ProgramsRunAtStartScript_AdCode_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x1975a4
 
-void ProgramsRunAtStartScript.AdCode::set_Status(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ProgramsRunAtStartScript.AdCode::set_Status
+               (ProgramsRunAtStartScript_AdCode *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0xc) = param_2;
+  __this-><Status>k__BackingField = value;
   return;
 }
 
@@ -50,10 +61,13 @@ void ProgramsRunAtStartScript.AdCode::set_Status(int param_1,undefined1 param_2)
 // uint8_t ProgramsRunAtStartScript_AdCode__get_Status (ProgramsRunAtStartScript_AdCode_o* __this, const MethodInfo* method);
 // RVA 0x1975a8
 
-undefined1 ProgramsRunAtStartScript.AdCode::get_Status(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte ProgramsRunAtStartScript.AdCode::get_Status
+               (ProgramsRunAtStartScript_AdCode *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xc);
+  return __this-><Status>k__BackingField;
 }
 
 
@@ -61,10 +75,13 @@ undefined1 ProgramsRunAtStartScript.AdCode::get_Status(int param_1)
 // void ProgramsRunAtStartScript_AdCode__set_Size (ProgramsRunAtStartScript_AdCode_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x1975ac
 
-void ProgramsRunAtStartScript.AdCode::set_Size(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ProgramsRunAtStartScript.AdCode::set_Size
+               (ProgramsRunAtStartScript_AdCode *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0xd) = param_2;
+  __this-><Size>k__BackingField = value;
   return;
 }
 
@@ -73,10 +90,12 @@ void ProgramsRunAtStartScript.AdCode::set_Size(int param_1,undefined1 param_2)
 // uint8_t ProgramsRunAtStartScript_AdCode__get_Size (ProgramsRunAtStartScript_AdCode_o* __this, const MethodInfo* method);
 // RVA 0x1975b0
 
-undefined1 ProgramsRunAtStartScript.AdCode::get_Size(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte ProgramsRunAtStartScript.AdCode::get_Size(ProgramsRunAtStartScript_AdCode *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0xd);
+  return __this-><Size>k__BackingField;
 }
 
 

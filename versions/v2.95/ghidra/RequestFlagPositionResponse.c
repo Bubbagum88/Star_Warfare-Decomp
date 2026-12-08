@@ -1,10 +1,12 @@
 // RequestFlagPositionResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void RequestFlagPositionResponse___ctor (RequestFlagPositionResponse_o* __this, const MethodInfo* method);
 // RVA 0x1ba830
 
-void RequestFlagPositionResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void RequestFlagPositionResponse::_ctor(RequestFlagPositionResponse *__this,void *method)
 
 {
   return;
@@ -15,7 +17,10 @@ void RequestFlagPositionResponse::_ctor(void)
 // void RequestFlagPositionResponse__ReadData (RequestFlagPositionResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1ba838
 
-void RequestFlagPositionResponse::ReadData(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void RequestFlagPositionResponse::ReadData
+               (RequestFlagPositionResponse *__this,void *data,void *method)
 
 {
   return;
@@ -26,28 +31,53 @@ void RequestFlagPositionResponse::ReadData(void)
 // void RequestFlagPositionResponse__ProcessLogic (RequestFlagPositionResponse_o* __this, const MethodInfo* method);
 // RVA 0x1ba83c
 
-undefined4 RequestFlagPositionResponse::ProcessLogic(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void RequestFlagPositionResponse::ProcessLogic(RequestFlagPositionResponse *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined4 uVar3;
-  int iVar4;
-  uint uVar5;
-  undefined **ppuVar6;
+  GameApp *pGVar4;
+  GameWorld *pGVar5;
+  int iVar6;
+  void *pvVar7;
+  uint uVar8;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Transform *method_00;
+  DropTheFlagRequest *__this_01;
+  NetworkManager *__this_02;
+  PlayerLoginResponse *__this_03;
+  CreateRoomResponse *__this_04;
+  GetMithrilPriceResponse *__this_05;
+  TestRespones *__this_06;
+  JoinRoomResponse *__this_07;
+  GetRoomListResponse *__this_08;
+  GetRoomDataResponse *__this_09;
+  StartGameResponse *__this_10;
+  SetMasterPlayerResponse *__this_11;
+  PlayerLoginGameServerResponse *__this_12;
+  RoomTimeSynchronizeResponse *__this_13;
+  GuestLoginResponse *__this_14;
+  ChangeSeatResponse *__this_15;
+  GetBattleStateResponse *__this_16;
+  undefined **ppuVar9;
   int extraout_r1;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
+  float extraout_s0;
+  UnityEngine_Vector3 UVar10;
+  undefined8 extraout_var;
+  float d;
+  undefined4 extraout_s3;
+  undefined4 extraout_s4;
+  float extraout_s5;
+  undefined8 uVar11;
+  UnityEngine_Vector3 b;
+  bool abStack_48 [4];
+  void *pvStack_44;
+  undefined1 auStack_3c [12];
+  undefined1 auStack_30 [12];
+  undefined1 auStack_24 [12];
   
   if (cRam0141e19c == '\0') {
     uVar3 = func_0x00e8e7f8(0xcd);
@@ -63,43 +93,52 @@ undefined4 RequestFlagPositionResponse::ProcessLogic(void)
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar4 = GameApp::GetInstance(0,0);
-  if (iVar4 != 0) {
-    iVar4 = GameApp::GetGameWorld(iVar4,0);
+  pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar4 != (GameApp *)0x0) {
+    pGVar5 = GameApp::GetGameWorld(pGVar4,(void *)0x0);
     puVar2 = PTR_DAT_0127ccac;
-    if (iVar4 == 0) {
-      return 0;
+    if (pGVar5 == (GameWorld *)0x0) {
+      return;
     }
-    iVar4 = *(int *)PTR_DAT_0127ccac;
-    if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+    iVar6 = *(int *)PTR_DAT_0127ccac;
+    if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar4 = *(int *)puVar2;
+      iVar6 = *(int *)puVar2;
     }
-    iVar4 = UnityEngine.GameObject::FindGameObjectsWithTag
-                      (0,*(undefined4 *)(*(int *)(iVar4 + 0x50) + 0x18),0);
-    if (iVar4 != 0) {
-      uVar5 = UnityEngine.Random::Range(0,0,*(undefined4 *)(iVar4 + 0xc),0);
-      if (*(uint *)(iVar4 + 0xc) <= uVar5) {
+    pvVar7 = UnityEngine.GameObject::FindGameObjectsWithTag
+                       ((void *)0x0,*(System_String **)(*(int *)(iVar6 + 0x50) + 0x18),(void *)0x0);
+    if (pvVar7 != (void *)0x0) {
+      uVar8 = UnityEngine.Random::Range((void *)0x0,0,*(int *)((int)pvVar7 + 0xc),(void *)0x0);
+      if (*(uint *)((int)pvVar7 + 0xc) <= uVar8) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iVar4 = *(int *)(iVar4 + uVar5 * 4 + 0x10);
-      if ((iVar4 != 0) && (iVar4 = UnityEngine.GameObject::get_transform(iVar4,0), iVar4 != 0)) {
-        UnityEngine.Transform::get_position(&uStack_24,iVar4,0);
-        UnityEngine.Vector3::get_up(&uStack_30,0,0);
-        UnityEngine.Vector3::op_Multiply(&uStack_3c,0,uStack_30,uStack_2c,uStack_28,0,0);
-        UnityEngine.Vector3::op_Addition
-                  (&uStack_48,0,uStack_24,uStack_20,uStack_1c,uStack_3c,uStack_38,uStack_34,0);
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cabc);
-        DropTheFlagRequest::_ctor(uVar3,0xffffffff,uStack_48,uStack_44,uStack_40,1,0);
+      __this_00 = *(UnityEngine_GameObject **)((int)pvVar7 + uVar8 * 4 + 0x10);
+      if ((__this_00 != (UnityEngine_GameObject *)0x0) &&
+         (method_00 = UnityEngine.GameObject::get_transform(__this_00,(void *)0x0),
+         method_00 != (UnityEngine_Transform *)0x0)) {
+        UnityEngine.Transform::get_position((UnityEngine_Transform *)auStack_24,method_00);
+        UVar10 = UnityEngine.Vector3::get_up(auStack_30,(void *)0x0);
+        UVar10 = UnityEngine.Vector3::op_Multiply(auStack_3c,UVar10,d,(void *)0x0);
+        b.y = (float)extraout_s4;
+        b.x = (float)extraout_s3;
+        b.z = extraout_s5;
+        UnityEngine.Vector3::op_Addition(abStack_48,UVar10,b,(void *)0x0);
+        __this_01 = (DropTheFlagRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cabc);
+        UVar10.y = (float)(int)extraout_var;
+        UVar10.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+        UVar10.x = extraout_s0;
+        DropTheFlagRequest::_ctor(__this_01,-1,UVar10,abStack_48[0],pvStack_44);
         if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
         {
           func_0x00e97f1c();
         }
-        iVar4 = GameApp::GetInstance(0,0);
-        if ((iVar4 != 0) && (iVar4 = GameApp::GetNetworkManager(iVar4,0), iVar4 != 0)) {
-          uVar3 = NetworkManager::SendRequest(iVar4,uVar3,0);
-          return uVar3;
+        pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((pGVar4 != (GameApp *)0x0) &&
+           (__this_02 = GameApp::GetNetworkManager(pGVar4,(void *)0x0),
+           __this_02 != (NetworkManager *)0x0)) {
+          NetworkManager::SendRequest(__this_02,__this_01,(void *)0x0);
+          return;
         }
       }
     }
@@ -248,9 +287,9 @@ undefined4 RequestFlagPositionResponse::ProcessLogic(void)
   }
   switch(extraout_r1) {
   case 0x32:
-    uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec2c);
-    TestRespones::_ctor(uVar3,0);
-    return uVar3;
+    __this_06 = (TestRespones *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec2c);
+    TestRespones::_ctor(__this_06,(void *)0x0);
+    return;
   case 0x33:
   case 0x34:
   case 0x35:
@@ -305,241 +344,246 @@ undefined4 RequestFlagPositionResponse::ProcessLogic(void)
   case 0x70:
 LAB_001bf0f2:
     if (extraout_r1 == 1) {
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebb0);
-      PlayerLoginResponse::_ctor(uVar3,0);
-      return uVar3;
+      __this_03 = (PlayerLoginResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebb0);
+      PlayerLoginResponse::_ctor(__this_03,(void *)0x0);
+      return;
     }
     if (extraout_r1 != 2) {
       switch(extraout_r1) {
       case 4:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf4);
-        CreateRoomResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_04 = (CreateRoomResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf4);
+        CreateRoomResponse::_ctor(__this_04,(void *)0x0);
+        return;
       case 5:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb68);
-        JoinRoomResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_07 = (JoinRoomResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb68);
+        JoinRoomResponse::_ctor(__this_07,(void *)0x0);
+        return;
       case 7:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb50);
-        GetRoomListResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_08 = (GetRoomListResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb50);
+        GetRoomListResponse::_ctor(__this_08,(void *)0x0);
+        return;
       case 8:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb4c);
-        GetRoomDataResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_09 = (GetRoomDataResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb4c);
+        GetRoomDataResponse::_ctor(__this_09,(void *)0x0);
+        return;
       case 9:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec24);
-        StartGameResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_10 = (StartGameResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec24);
+        StartGameResponse::_ctor(__this_10,(void *)0x0);
+        return;
       case 10:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec1c);
-        SetMasterPlayerResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_11 = (SetMasterPlayerResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec1c);
+        SetMasterPlayerResponse::_ctor(__this_11,(void *)0x0);
+        return;
       case 0xc:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebac);
-        PlayerLoginGameServerResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_12 = (PlayerLoginGameServerResponse *)
+                    func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebac);
+        PlayerLoginGameServerResponse::_ctor(__this_12,(void *)0x0);
+        return;
       case 0xd:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebe8);
-        RoomTimeSynchronizeResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_13 = (RoomTimeSynchronizeResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebe8);
+        RoomTimeSynchronizeResponse::_ctor(__this_13,(void *)0x0);
+        return;
       case 0xe:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb60);
-        GuestLoginResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_14 = (GuestLoginResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb60);
+        GuestLoginResponse::_ctor(__this_14,(void *)0x0);
+        return;
       case 0x14:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaec);
-        ChangeSeatResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_15 = (ChangeSeatResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaec);
+        ChangeSeatResponse::_ctor(__this_15,(void *)0x0);
+        return;
       case 0x16:
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb40);
-        GetBattleStateResponse::_ctor(uVar3,0);
-        return uVar3;
+        __this_16 = (GetBattleStateResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb40);
+        GetBattleStateResponse::_ctor(__this_16,(void *)0x0);
+        return;
       }
     }
     if (extraout_r1 == 0x1b) {
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb48);
-      GetMithrilPriceResponse::_ctor(uVar3,0);
-      return uVar3;
+      __this_05 = (GetMithrilPriceResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb48);
+      GetMithrilPriceResponse::_ctor(__this_05,(void *)0x0);
+      return;
     }
-    return 0;
+    return;
   case 100:
-    ppuVar6 = &PTR_DAT_0127ec30;
+    ppuVar9 = &PTR_DAT_0127ec30;
     break;
   case 0x65:
-    uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb54);
-    GetSceneStateResponse::_ctor();
-    return uVar3;
+    uVar11 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb54);
+    GetSceneStateResponse::_ctor
+              ((GetSceneStateResponse *)uVar11,(void *)((ulonglong)uVar11 >> 0x20));
+    return;
   case 0x66:
-    ppuVar6 = &PTR_DAT_0127ec0c;
+    ppuVar9 = &PTR_DAT_0127ec0c;
     break;
   case 0x67:
-    ppuVar6 = &PTR_DAT_0127ec00;
+    ppuVar9 = &PTR_DAT_0127ec00;
     break;
   case 0x68:
-    ppuVar6 = &PTR_DAT_0127eb08;
+    ppuVar9 = &PTR_DAT_0127eb08;
     break;
   case 0x69:
-    ppuVar6 = &PTR_DAT_0127eafc;
+    ppuVar9 = &PTR_DAT_0127eafc;
     break;
   case 0x6a:
-    ppuVar6 = &PTR_DAT_0127eb0c;
+    ppuVar9 = &PTR_DAT_0127eb0c;
     break;
   case 0x6c:
-    ppuVar6 = &PTR_DAT_0127eb00;
+    ppuVar9 = &PTR_DAT_0127eb00;
     break;
   case 0x6e:
-    ppuVar6 = &PTR_DAT_0127ebb4;
+    ppuVar9 = &PTR_DAT_0127ebb4;
     break;
   case 0x6f:
-    ppuVar6 = &PTR_DAT_0127eb80;
+    ppuVar9 = &PTR_DAT_0127eb80;
     break;
   case 0x71:
-    ppuVar6 = &PTR_DAT_0127eba8;
+    ppuVar9 = &PTR_DAT_0127eba8;
     break;
   default:
     switch(extraout_r1) {
     case 0x72:
-      ppuVar6 = &PTR_DAT_0127eb84;
+      ppuVar9 = &PTR_DAT_0127eb84;
       break;
     case 0x73:
-      ppuVar6 = &PTR_DAT_0127eb90;
+      ppuVar9 = &PTR_DAT_0127eb90;
       break;
     case 0x74:
-      ppuVar6 = &PTR_DAT_0127eb04;
+      ppuVar9 = &PTR_DAT_0127eb04;
       break;
     case 0x75:
-      ppuVar6 = &PTR_DAT_0127ebd0;
+      ppuVar9 = &PTR_DAT_0127ebd0;
       break;
     case 0x76:
-      ppuVar6 = &PTR_DAT_0127eb94;
+      ppuVar9 = &PTR_DAT_0127eb94;
       break;
     case 0x77:
-      ppuVar6 = &PTR_DAT_0127eb64;
+      ppuVar9 = &PTR_DAT_0127eb64;
       break;
     case 0x78:
-      ppuVar6 = &PTR_DAT_0127eb78;
+      ppuVar9 = &PTR_DAT_0127eb78;
       break;
     case 0x79:
-      ppuVar6 = &PTR_DAT_0127ebb8;
+      ppuVar9 = &PTR_DAT_0127ebb8;
       break;
     case 0x7a:
-      ppuVar6 = &PTR_DAT_0127ebcc;
+      ppuVar9 = &PTR_DAT_0127ebcc;
       break;
     case 0x7b:
-      ppuVar6 = &PTR_DAT_0127eb7c;
+      ppuVar9 = &PTR_DAT_0127eb7c;
       break;
     case 0x7c:
-      ppuVar6 = &PTR_DAT_0127ec04;
+      ppuVar9 = &PTR_DAT_0127ec04;
       break;
     case 0x7d:
-      ppuVar6 = &PTR_DAT_0127ebbc;
+      ppuVar9 = &PTR_DAT_0127ebbc;
       break;
     case 0x7e:
-      ppuVar6 = &PTR_DAT_0127eba4;
+      ppuVar9 = &PTR_DAT_0127eba4;
       break;
     case 0x7f:
-      ppuVar6 = &PTR_DAT_0127ec3c;
+      ppuVar9 = &PTR_DAT_0127ec3c;
       break;
     case 0x80:
-      ppuVar6 = &PTR_DAT_0127ec38;
+      ppuVar9 = &PTR_DAT_0127ec38;
       break;
     case 0x81:
-      ppuVar6 = &PTR_DAT_0127ec34;
+      ppuVar9 = &PTR_DAT_0127ec34;
       break;
     case 0x82:
-      ppuVar6 = &PTR_DAT_0127ec40;
+      ppuVar9 = &PTR_DAT_0127ec40;
       break;
     case 0x83:
-      ppuVar6 = &PTR_DAT_0127ebd4;
+      ppuVar9 = &PTR_DAT_0127ebd4;
       break;
     case 0x84:
-      ppuVar6 = &PTR_DAT_0127ebc0;
+      ppuVar9 = &PTR_DAT_0127ebc0;
       break;
     case 0x85:
-      ppuVar6 = &PTR_DAT_0127ec18;
+      ppuVar9 = &PTR_DAT_0127ec18;
       break;
     case 0x86:
-      ppuVar6 = &PTR_DAT_0127eaf8;
+      ppuVar9 = &PTR_DAT_0127eaf8;
       break;
     case 0x87:
-      ppuVar6 = &PTR_DAT_0127eae8;
+      ppuVar9 = &PTR_DAT_0127eae8;
       break;
     case 0x88:
-      ppuVar6 = &PTR_DAT_0127eb58;
+      ppuVar9 = &PTR_DAT_0127eb58;
       break;
     case 0x89:
-      ppuVar6 = &PTR_DAT_0127ebfc;
+      ppuVar9 = &PTR_DAT_0127ebfc;
       break;
     case 0x8a:
-      ppuVar6 = &PTR_DAT_0127ebdc;
+      ppuVar9 = &PTR_DAT_0127ebdc;
       break;
     case 0x8b:
-      ppuVar6 = &PTR_DAT_0127ec20;
+      ppuVar9 = &PTR_DAT_0127ec20;
       break;
     case 0x8c:
-      ppuVar6 = &PTR_DAT_0127ec08;
+      ppuVar9 = &PTR_DAT_0127ec08;
       break;
     case 0x8d:
-      ppuVar6 = &PTR_DAT_0127ec10;
+      ppuVar9 = &PTR_DAT_0127ec10;
       break;
     case 0x8e:
-      ppuVar6 = &PTR_DAT_0127eb5c;
+      ppuVar9 = &PTR_DAT_0127eb5c;
       break;
     case 0x8f:
-      ppuVar6 = &PTR_DAT_0127ec44;
+      ppuVar9 = &PTR_DAT_0127ec44;
       break;
     case 0x90:
-      ppuVar6 = &PTR_DAT_0127ebf0;
+      ppuVar9 = &PTR_DAT_0127ebf0;
       break;
     case 0x91:
-      ppuVar6 = &PTR_DAT_0127eb98;
+      ppuVar9 = &PTR_DAT_0127eb98;
       break;
     case 0x92:
-      ppuVar6 = &PTR_DAT_0127ebc8;
+      ppuVar9 = &PTR_DAT_0127ebc8;
       break;
     case 0x93:
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebec);
-      SatanMachineGiftBombResponse::_ctor();
-      return uVar3;
+      uVar11 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebec);
+      SatanMachineGiftBombResponse::_ctor
+                ((SatanMachineGiftBombResponse *)uVar11,(void *)((ulonglong)uVar11 >> 0x20));
+      return;
     default:
       goto LAB_001bf0f2;
     case 0x96:
-      ppuVar6 = &PTR_DAT_0127ebf4;
+      ppuVar9 = &PTR_DAT_0127ebf4;
       break;
     case 0x97:
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf0);
-      CreateGiftCMIResponse::_ctor();
-      return uVar3;
+      uVar11 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf0);
+      CreateGiftCMIResponse::_ctor
+                ((CreateGiftCMIResponse *)uVar11,(void *)((ulonglong)uVar11 >> 0x20));
+      return;
     case 0x98:
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb44);
-      GetCMISceneStateResponse::_ctor();
-      return uVar3;
+      uVar11 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb44);
+      GetCMISceneStateResponse::_ctor
+                ((GetCMISceneStateResponse *)uVar11,(void *)((ulonglong)uVar11 >> 0x20));
+      return;
     case 0x99:
-      ppuVar6 = &PTR_DAT_0127eb8c;
+      ppuVar9 = &PTR_DAT_0127eb8c;
       break;
     case 0x9a:
-      ppuVar6 = &PTR_DAT_0127ebc4;
+      ppuVar9 = &PTR_DAT_0127ebc4;
       break;
     case 0x9b:
-      ppuVar6 = &PTR_DAT_0127ebd8;
+      ppuVar9 = &PTR_DAT_0127ebd8;
       break;
     case 0x9d:
-      ppuVar6 = &PTR_DAT_0127eb28;
+      ppuVar9 = &PTR_DAT_0127eb28;
       break;
     case 0x9e:
-      ppuVar6 = &PTR_DAT_0127eb30;
+      ppuVar9 = &PTR_DAT_0127eb30;
       break;
     case 0x9f:
-      ppuVar6 = &PTR_DAT_0127eb2c;
+      ppuVar9 = &PTR_DAT_0127eb2c;
       break;
     case 0xa0:
-      ppuVar6 = &PTR_DAT_0127eb88;
+      ppuVar9 = &PTR_DAT_0127eb88;
     }
   }
-  uVar3 = func_0x00e919f4(*(undefined4 *)*ppuVar6);
-  System.Object::_ctor(uVar3,0);
-  return uVar3;
+  pvVar7 = (void *)func_0x00e919f4(*(undefined4 *)*ppuVar9);
+  System.Object::_ctor(pvVar7,(void *)0x0);
+  return;
 }
 
 

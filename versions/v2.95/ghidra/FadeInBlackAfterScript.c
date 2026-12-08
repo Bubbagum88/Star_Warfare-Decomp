@@ -1,19 +1,21 @@
 // FadeInBlackAfterScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FadeInBlackAfterScript___ctor (FadeInBlackAfterScript_o* __this, const MethodInfo* method);
 // RVA 0x18d07c
 
-void FadeInBlackAfterScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FadeInBlackAfterScript::_ctor(FadeInBlackAfterScript *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = 0x40400000;
+  __this->afterSeconds = 3.0;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -22,13 +24,15 @@ void FadeInBlackAfterScript::_ctor(int param_1)
 // void FadeInBlackAfterScript__Start (FadeInBlackAfterScript_o* __this, const MethodInfo* method);
 // RVA 0x18d08c
 
-void FadeInBlackAfterScript::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FadeInBlackAfterScript::Start(FadeInBlackAfterScript *__this,void *method)
 
 {
-  undefined4 uVar1;
+  float extraout_r0;
   
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  *(undefined4 *)(param_1 + 0x14) = uVar1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->startTime = extraout_r0;
   return;
 }
 
@@ -37,11 +41,17 @@ void FadeInBlackAfterScript::Start(int param_1)
 // void FadeInBlackAfterScript__Update (FadeInBlackAfterScript_o* __this, const MethodInfo* method);
 // RVA 0x18d0a0
 
-void FadeInBlackAfterScript::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FadeInBlackAfterScript::Update(FadeInBlackAfterScript *__this,void *method)
 
 {
   undefined4 uVar1;
+  undefined4 extraout_r0;
+  FadeAnimationScript *__this_00;
   int iVar2;
+  void *method_00;
+  void *method_01;
   undefined4 extraout_s3;
   undefined8 uVar3;
   
@@ -50,18 +60,18 @@ void FadeInBlackAfterScript::Update(int param_1)
     *(undefined4 *)PTR_DAT_0127e700 = uVar1;
     cRam0141db54 = '\x01';
   }
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  uVar3 = FloatVectorSub(CONCAT44(uVar1,uVar1),CONCAT44(extraout_s3,*(undefined4 *)(param_1 + 0x14))
-                         ,2,0x20);
-  if ((float)uVar3 <= *(float *)(param_1 + 0x10)) {
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  uVar3 = FloatVectorSub(CONCAT44(extraout_r0,extraout_r0),CONCAT44(extraout_s3,__this->startTime),2
+                         ,0x20);
+  if ((float)uVar3 <= __this->afterSeconds) {
     return;
   }
-  if (*(char *)(param_1 + 0x18) != '\0') {
+  if (__this->startFade != false) {
     return;
   }
-  iVar2 = FadeAnimationScript::GetInstance();
-  if (iVar2 != 0) {
-    FadeAnimationScript::FadeInBlack();
+  __this_00 = FadeAnimationScript::GetInstance((void *)0x0,method_00);
+  if (__this_00 != (FadeAnimationScript *)0x0) {
+    FadeAnimationScript::FadeInBlack(__this_00,method_01);
     uVar1 = *(undefined4 *)PTR_DAT_0127e700;
     if (pcRam01424900 == (code *)0x0) {
       pcRam01424900 =

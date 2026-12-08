@@ -1,10 +1,12 @@
 // SatanMachineWhirlingAttackState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SatanMachineWhirlingAttackState___ctor (SatanMachineWhirlingAttackState_o* __this, const MethodInfo* method);
 // RVA 0x1441d8
 
-void SatanMachineWhirlingAttackState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SatanMachineWhirlingAttackState::_ctor(SatanMachineWhirlingAttackState *__this,void *method)
 
 {
   return;
@@ -15,143 +17,169 @@ void SatanMachineWhirlingAttackState::_ctor(void)
 // void SatanMachineWhirlingAttackState__NextState (SatanMachineWhirlingAttackState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x1441e0
 
-int SatanMachineWhirlingAttackState::NextState(int param_1,int *param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SatanMachineWhirlingAttackState::NextState
+               (SatanMachineWhirlingAttackState *__this,Enemy *enemy,float deltaTime,Player *player,
+               void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int *piVar4;
-  int *piVar5;
-  int iVar6;
-  int extraout_r2;
-  undefined4 extraout_s1;
-  undefined8 uVar7;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
+  bool bVar2;
+  undefined4 uVar3;
+  int iVar4;
+  float extraout_r0;
+  UnityEngine_Object *pUVar5;
+  UnityEngine_Component *pUVar6;
+  UnityEngine_GameObject *pUVar7;
+  UnityEngine_Transform *pUVar8;
+  UnityEngine_Object *pUVar9;
+  UnityEngine_Transform *value;
+  undefined4 extraout_r0_00;
+  GameApp *pGVar10;
+  GameWorld *pGVar11;
+  AudioManager *__this_00;
+  uint uVar12;
+  void *extraout_r2;
+  void *pvVar13;
+  System_String *pSVar14;
+  float fVar15;
+  undefined8 uVar16;
+  UnityEngine_Quaternion UVar17;
+  undefined1 extraout_var [12];
+  undefined1 auVar18 [16];
+  undefined4 extraout_s4;
+  undefined4 extraout_s5;
+  undefined4 extraout_s6;
+  ulonglong uVar19;
+  UnityEngine_Quaternion rotation;
+  undefined1 auStack_44 [16];
+  UnityEngine_Transform UStack_34;
   undefined4 *puStack_24;
   
   if (cRam0141d5d4 == '\0') {
-    uVar2 = func_0x00e8e7f8(0xe3);
-    *(undefined4 *)PTR_DAT_0127cac4 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x209);
-    *(undefined4 *)PTR_DAT_0127dc60 = uVar2;
-    uVar2 = func_0x00e8e7f8(0xc2);
-    *(undefined4 *)PTR_DAT_0127c980 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x5a);
-    *(undefined4 *)PTR_DAT_0127c750 = uVar2;
-    uVar2 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar2;
-    uVar2 = func_0x00e8f1d0(0x27b);
-    *(undefined4 *)PTR_DAT_0127dfc4 = uVar2;
-    uVar2 = func_0x00e8f1d0(0x27c);
-    *(undefined4 *)PTR_DAT_0127dfc8 = uVar2;
-    uVar2 = func_0x00e8f1d0(0x24f);
-    *(undefined4 *)PTR_DAT_0127dd40 = uVar2;
+    uVar3 = func_0x00e8e7f8(0xe3);
+    *(undefined4 *)PTR_DAT_0127cac4 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x209);
+    *(undefined4 *)PTR_DAT_0127dc60 = uVar3;
+    uVar3 = func_0x00e8e7f8(0xc2);
+    *(undefined4 *)PTR_DAT_0127c980 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x5a);
+    *(undefined4 *)PTR_DAT_0127c750 = uVar3;
+    uVar3 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar3;
+    uVar3 = func_0x00e8f1d0(0x27b);
+    *(undefined4 *)PTR_DAT_0127dfc4 = uVar3;
+    uVar3 = func_0x00e8f1d0(0x27c);
+    *(undefined4 *)PTR_DAT_0127dfc8 = uVar3;
+    uVar3 = func_0x00e8f1d0(0x24f);
+    *(undefined4 *)PTR_DAT_0127dd40 = uVar3;
     cRam0141d5d4 = '\x01';
   }
-  if (param_2 == (int *)0x0) {
+  if (enemy == (Enemy *)0x0) {
 LAB_00148684:
     func_0x00e899f0();
   }
   else {
-    iVar3 = Enemy::get_HP(param_2,0);
-    if (iVar3 < 1) {
-      func_0x00e97d5c(&uStack_28,0x1f,param_2);
-      (*(code *)*puStack_24)(uStack_28);
+    iVar4 = Enemy::get_HP(enemy,(void *)0x0);
+    if (iVar4 < 1) {
+      func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,0x1f,enemy);
+      (*(code *)*puStack_24)(UStack_34.m_UnityRuntimeReferenceData.cachedPtr);
       puVar1 = PTR_DAT_0127cac4;
       if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar2 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x14);
-      func_0x00e97d5c(&uStack_28,0xd,param_2);
-      iVar3 = (*(code *)*puStack_24)(uStack_28,uVar2);
-      return iVar3;
+      uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x14);
+      func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,0xd,enemy);
+      (*(code *)*puStack_24)(UStack_34.m_UnityRuntimeReferenceData.cachedPtr,uVar3);
+      return;
     }
-    iVar3 = *(int *)PTR_DAT_0127dc60;
-    if ((uint)*(byte *)(*param_2 + 0xa8) < (uint)*(byte *)(iVar3 + 0xa8)) {
-      return iVar3;
+    uVar12 = (uint)*(byte *)(*(int *)PTR_DAT_0127dc60 + 0xa8);
+    if (*(byte *)((int)enemy->klass + 0xa8) < uVar12) {
+      return;
     }
-    if (*(int *)(*(int *)(*param_2 + 0x58) + (uint)*(byte *)(iVar3 + 0xa8) * 4 + -4) != iVar3) {
-      return iVar3;
+    if (*(int *)(*(int *)((int)enemy->klass + 0x58) + uVar12 * 4 + -4) != *(int *)PTR_DAT_0127dc60)
+    {
+      return;
     }
-    iVar3 = SatanMachine::get_IsDoWhirlingAttackBegin(param_2,0);
+    bVar2 = SatanMachine::get_IsDoWhirlingAttackBegin((SatanMachine *)enemy,(void *)0x0);
     puVar1 = PTR_DAT_0127c980;
-    if (iVar3 != 0) {
-      iVar3 = SatanMachine::get_IsDoWhirlingAttackProcess(param_2,0);
+    if (bVar2) {
+      bVar2 = SatanMachine::get_IsDoWhirlingAttackProcess((SatanMachine *)enemy,(void *)0x0);
       puVar1 = PTR_DAT_0127c980;
-      if (iVar3 != 0) {
-        iVar3 = SatanMachine::get_IsDoWhirlingAttackEnd(param_2,0);
+      if (bVar2) {
+        bVar2 = SatanMachine::get_IsDoWhirlingAttackEnd((SatanMachine *)enemy,(void *)0x0);
         puVar1 = PTR_DAT_0127c980;
-        if (iVar3 != 0) {
-          return iVar3;
+        if (bVar2) {
+          return;
         }
-        iVar3 = *(int *)PTR_DAT_0127c980;
-        if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+        iVar4 = *(int *)PTR_DAT_0127c980;
+        if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
           func_0x00e97f1c();
-          iVar3 = *(int *)puVar1;
+          iVar4 = *(int *)puVar1;
         }
-        uVar2 = *(undefined4 *)(*(int *)(iVar3 + 0x50) + 0x158);
-        func_0x00e97d5c(&uStack_28,7,param_2);
-        (*(code *)*puStack_24)(uStack_28,uVar2,8,0x3f800000,puStack_24);
-        iVar3 = Enemy::AnimationPlayed(param_2,uVar2,0x3f800000,0);
-        if (iVar3 != 1) {
-          return iVar3;
+        pSVar14 = *(System_String **)(*(int *)(iVar4 + 0x50) + 0x158);
+        func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,7,enemy);
+        fVar15 = (float)(*(code *)*puStack_24)
+                                  (UStack_34.m_UnityRuntimeReferenceData.cachedPtr,pSVar14,8,
+                                   0x3f800000,puStack_24);
+        bVar2 = Enemy::AnimationPlayed(enemy,pSVar14,fVar15,(void *)0x3f800000);
+        if (!bVar2) {
+          return;
         }
-        SatanMachine::set_IsDoWhirlingAttackEnd(param_2,1,0);
-        iVar3 = SatanMachine::IsRageEnd(param_2,0);
-        if (iVar3 == 1) {
-          iVar3 = SatanMachine::ReadyToEndRage(param_2,0);
-          return iVar3;
+        SatanMachine::set_IsDoWhirlingAttackEnd((SatanMachine *)enemy,true,(void *)0x0);
+        bVar2 = SatanMachine::IsRageEnd((SatanMachine *)enemy,(void *)0x0);
+        if (bVar2) {
+          SatanMachine::ReadyToEndRage((SatanMachine *)enemy,(void *)0x0);
+          return;
         }
-        iVar3 = SatanMachine::ReadyToThrowBall(param_2,0);
-        return iVar3;
+        SatanMachine::ReadyToThrowBall((SatanMachine *)enemy,(void *)0x0);
+        return;
       }
       if (((*(byte *)(*(int *)PTR_DAT_0127c980 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c980 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar2 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x154);
-      func_0x00e97d5c(&uStack_28,7,param_2);
-      (*(code *)*puStack_24)(uStack_28,uVar2,2,0x3f800000,puStack_24);
-      uVar2 = UnityEngine.Time::get_time(0,0);
-      uVar7 = FloatVectorSub(CONCAT44(uVar2,uVar2),
-                             CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 8)),2,0x20);
-      if (10.0 < (float)uVar7) {
-        SatanMachine::set_IsDoWhirlingAttackProcess(param_2,1,0);
-        iVar3 = UnityEngine.Object::Destroy(0,*(undefined4 *)(param_1 + 0xc),0);
-        *(undefined4 *)(param_1 + 0xc) = 0;
-        return iVar3;
+      uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x154);
+      func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,7,enemy);
+      (*(code *)*puStack_24)
+                (UStack_34.m_UnityRuntimeReferenceData.cachedPtr,uVar3,2,0x3f800000,puStack_24);
+      UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+      auVar18._0_4_ = __this->startTime;
+      auVar18._4_12_ = extraout_var;
+      uVar16 = FloatVectorSub(CONCAT44(extraout_r0_00,extraout_r0_00),auVar18._0_8_,2,0x20);
+      if (10.0 < (float)uVar16) {
+        SatanMachine::set_IsDoWhirlingAttackProcess((SatanMachine *)enemy,true,(void *)0x0);
+        UnityEngine.Object::Destroy((void *)0x0,(UnityEngine_Object *)__this->effect,(void *)0x0);
+        __this->effect = (UnityEngine_GameObject *)0x0;
+        return;
       }
-      func_0x00e97d5c(&uStack_28,0x22,param_2);
-      (*(code *)*puStack_24)(uStack_28,param_3);
-      iVar3 = SatanMachine::CheckWhirlingAttackHit(param_2,0);
-      if (iVar3 == 1) {
-        if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-           (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-          func_0x00e97f1c();
+      func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,0x22,enemy);
+      (*(code *)*puStack_24)(UStack_34.m_UnityRuntimeReferenceData.cachedPtr,player);
+      bVar2 = SatanMachine::CheckWhirlingAttackHit((SatanMachine *)enemy,(void *)0x0);
+      if (bVar2) {
+        iVar4 = *(int *)PTR_DAT_0127cb14;
+        uVar19 = (ulonglong)CONCAT14(*(byte *)(iVar4 + 0xad),iVar4);
+        if (((*(byte *)(iVar4 + 0xad) & 1) != 0) &&
+           (uVar19 = CONCAT44(*(int *)(iVar4 + 0x60),iVar4), *(int *)(iVar4 + 0x60) == 0)) {
+          uVar19 = func_0x00e97f1c();
         }
-        iVar3 = GameApp::GetInstance();
-        if (iVar3 != 0) {
-          iVar6 = *(int *)(iVar3 + 8);
-          iVar3 = extraout_r2;
-          if (iVar6 != 0) {
-            iVar3 = *(int *)(iVar6 + 0xc);
+        pGVar10 = GameApp::GetInstance((void *)uVar19,(void *)(uVar19 >> 0x20));
+        if (pGVar10 != (GameApp *)0x0) {
+          pGVar11 = pGVar10->gameWorld;
+          pvVar13 = extraout_r2;
+          if (pGVar11 != (GameWorld *)0x0) {
+            pvVar13 = pGVar11->remotePlayerList;
           }
-          if (iVar6 != 0 && iVar3 != 0) {
-            func_0x00e97d5c(&uStack_28,0x14);
-            iVar3 = (*(code *)*puStack_24)(uStack_28);
-            if (iVar3 == 0) {
-              SatanMachine::set_IsDoWhirlingAttackProcess(param_2,1,0);
-              UnityEngine.Object::Destroy(0,*(undefined4 *)(param_1 + 0xc),0);
-              *(undefined4 *)(param_1 + 0xc) = 0;
+          if (pGVar11 != (GameWorld *)0x0 && pvVar13 != (void *)0x0) {
+            func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,0x14);
+            iVar4 = (*(code *)*puStack_24)(UStack_34.m_UnityRuntimeReferenceData.cachedPtr);
+            if (iVar4 == 0) {
+              SatanMachine::set_IsDoWhirlingAttackProcess((SatanMachine *)enemy,true,(void *)0x0);
+              UnityEngine.Object::Destroy
+                        ((void *)0x0,(UnityEngine_Object *)__this->effect,(void *)0x0);
+              __this->effect = (UnityEngine_GameObject *)0x0;
             }
             goto LAB_0014863e;
           }
@@ -159,62 +187,76 @@ LAB_00148684:
       }
       else {
 LAB_0014863e:
-        iVar3 = AudioManager::GetInstance(0,0);
-        if (iVar3 != 0) {
-          iVar3 = AudioManager::IsPlaying(iVar3,*(undefined4 *)PTR_DAT_0127dfc8,0);
-          if (iVar3 == 0) {
-            iVar3 = EnemyBoss::PlaySound(param_2,*(undefined4 *)PTR_DAT_0127dd40,0);
+        __this_00 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+        if (__this_00 != (AudioManager *)0x0) {
+          bVar2 = AudioManager::IsPlaying(__this_00,*(System_String **)PTR_DAT_0127dfc8,(void *)0x0)
+          ;
+          if (!bVar2) {
+            EnemyBoss::PlaySound((EnemyBoss *)enemy,*(System_String **)PTR_DAT_0127dd40,(void *)0x0)
+            ;
           }
-          return iVar3;
+          return;
         }
       }
       goto LAB_00148684;
     }
-    iVar3 = *(int *)PTR_DAT_0127c980;
-    if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    iVar4 = *(int *)PTR_DAT_0127c980;
+    if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar3 = *(int *)puVar1;
+      iVar4 = *(int *)puVar1;
     }
-    uVar2 = *(undefined4 *)(*(int *)(iVar3 + 0x50) + 0x150);
-    func_0x00e97d5c(&uStack_28,7,param_2);
-    (*(code *)*puStack_24)(uStack_28,uVar2,8,0x3f800000,puStack_24);
-    iVar3 = Enemy::AnimationPlayed(param_2,uVar2,0x3f800000,0);
-    if (iVar3 != 1) {
-      return iVar3;
+    pSVar14 = *(System_String **)(*(int *)(iVar4 + 0x50) + 0x150);
+    func_0x00e97d5c(&UStack_34.m_UnityRuntimeReferenceData.cachedPtr,7,enemy);
+    fVar15 = (float)(*(code *)*puStack_24)
+                              (UStack_34.m_UnityRuntimeReferenceData.cachedPtr,pSVar14,8,0x3f800000,
+                               puStack_24);
+    bVar2 = Enemy::AnimationPlayed(enemy,pSVar14,fVar15,(void *)0x3f800000);
+    if (!bVar2) {
+      return;
     }
-    SatanMachine::set_IsDoWhirlingAttackBegin(param_2,1,0);
-    uVar2 = UnityEngine.Time::get_time(0,0);
-    *(undefined4 *)(param_1 + 8) = uVar2;
-    piVar4 = (int *)UnityEngine.Resources::Load(0,*(undefined4 *)PTR_DAT_0127dfc4,0);
-    piVar5 = (int *)0x0;
-    if ((piVar4 != (int *)0x0) && (*piVar4 == *(int *)PTR_DAT_0127c750)) {
-      piVar5 = piVar4;
+    SatanMachine::set_IsDoWhirlingAttackBegin((SatanMachine *)enemy,true,(void *)0x0);
+    UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+    __this->startTime = extraout_r0;
+    pUVar5 = UnityEngine.Resources::Load
+                       ((void *)0x0,*(System_String **)PTR_DAT_0127dfc4,(void *)0x0);
+    pUVar9 = (UnityEngine_Object *)0x0;
+    if ((pUVar5 != (UnityEngine_Object *)0x0) && (pUVar5->klass == *(void **)PTR_DAT_0127c750)) {
+      pUVar9 = pUVar5;
     }
-    if (((param_2[0xc1] == 0) ||
-        (iVar3 = UnityEngine.Component::get_gameObject(param_2[0xc1],0), iVar3 == 0)) ||
-       (iVar3 = UnityEngine.GameObject::get_transform(iVar3,0), iVar3 == 0)) goto LAB_00148684;
-    UnityEngine.Transform::get_position(&uStack_34,iVar3,0);
-    UnityEngine.Quaternion::get_identity(&uStack_44,0,0);
-    piVar5 = (int *)UnityEngine.Object::Instantiate
-                              (0,piVar5,uStack_34,uStack_30,uStack_2c,uStack_44,uStack_40,uStack_3c,
-                               uStack_38,0);
-    if ((piVar5 != (int *)0x0) && (*piVar5 == *(int *)PTR_DAT_0127c750)) {
-      *(int **)(param_1 + 0xc) = piVar5;
-      if (piVar5 == (int *)0x0) goto LAB_0014868e;
-      iVar3 = UnityEngine.GameObject::get_transform(piVar5,0);
-      if (((param_2[0xc1] != 0) &&
-          (iVar6 = UnityEngine.Component::get_gameObject(param_2[0xc1],0), iVar6 != 0)) &&
-         (uVar2 = UnityEngine.GameObject::get_transform(iVar6,0), iVar3 != 0)) {
-        iVar3 = UnityEngine.Transform::set_parent(iVar3,uVar2,0);
-        return iVar3;
+    pUVar6 = *(UnityEngine_Component **)((int)&enemy[1].ray.m_Origin.y + 1);
+    if (((pUVar6 == (UnityEngine_Component *)0x0) ||
+        (pUVar7 = UnityEngine.Component::get_gameObject(pUVar6,(void *)0x0),
+        pUVar7 == (UnityEngine_GameObject *)0x0)) ||
+       (pUVar8 = UnityEngine.GameObject::get_transform(pUVar7,(void *)0x0),
+       pUVar8 == (UnityEngine_Transform *)0x0)) goto LAB_00148684;
+    UnityEngine.Transform::get_position(&UStack_34,pUVar8);
+    UVar17 = UnityEngine.Quaternion::get_identity(auStack_44,(void *)0x0);
+    rotation.x = UVar17.w;
+    rotation.y = (float)extraout_s4;
+    rotation.w = (float)extraout_s6;
+    rotation.z = (float)extraout_s5;
+    pUVar9 = UnityEngine.Object::Instantiate
+                       ((void *)0x0,pUVar9,UVar17._0_12_,rotation,UStack_34.klass);
+    if ((pUVar9 != (UnityEngine_Object *)0x0) && (pUVar9->klass == *(void **)PTR_DAT_0127c750)) {
+      __this->effect = (UnityEngine_GameObject *)pUVar9;
+      if (pUVar9 == (UnityEngine_Object *)0x0) goto LAB_0014868e;
+      pUVar8 = UnityEngine.GameObject::get_transform((UnityEngine_GameObject *)pUVar9,(void *)0x0);
+      pUVar6 = *(UnityEngine_Component **)((int)&enemy[1].ray.m_Origin.y + 1);
+      if (((pUVar6 != (UnityEngine_Component *)0x0) &&
+          (pUVar7 = UnityEngine.Component::get_gameObject(pUVar6,(void *)0x0),
+          pUVar7 != (UnityEngine_GameObject *)0x0)) &&
+         (value = UnityEngine.GameObject::get_transform(pUVar7,(void *)0x0),
+         pUVar8 != (UnityEngine_Transform *)0x0)) {
+        UnityEngine.Transform::set_parent(pUVar8,value,(void *)0x0);
+        return;
       }
       goto LAB_00148684;
     }
   }
-  *(undefined4 *)(param_1 + 0xc) = 0;
+  __this->effect = (UnityEngine_GameObject *)0x0;
 LAB_0014868e:
-  iVar3 = func_0x00e899f0();
-  return *(int *)(iVar3 + 8);
+  func_0x00e899f0();
+  return;
 }
 
 

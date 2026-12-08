@@ -1,10 +1,12 @@
 // Response - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void Response___ctor (Response_o* __this, const MethodInfo* method);
 // RVA 0x1af2f4
 
-void Response::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Response::_ctor(Response *__this,void *method)
 
 {
   return;
@@ -15,11 +17,29 @@ void Response::_ctor(void)
 // Response_o* Response__CreateResponse (Il2CppObject* __this, uint8_t responseID, const MethodInfo* method);
 // RVA 0x1ba9e4
 
-undefined4 Response::CreateResponse(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+Response * Response::CreateResponse(void *__this,byte responseID,void *method)
 
 {
   undefined4 uVar1;
+  PlayerLoginResponse *__this_00;
+  CreateRoomResponse *__this_01;
+  GetMithrilPriceResponse *__this_02;
+  TestRespones *__this_03;
+  JoinRoomResponse *__this_04;
+  GetRoomListResponse *__this_05;
+  GetRoomDataResponse *__this_06;
+  StartGameResponse *__this_07;
+  SetMasterPlayerResponse *__this_08;
+  PlayerLoginGameServerResponse *__this_09;
+  RoomTimeSynchronizeResponse *__this_10;
+  GuestLoginResponse *__this_11;
+  ChangeSeatResponse *__this_12;
+  GetBattleStateResponse *__this_13;
   undefined **ppuVar2;
+  Response *__this_14;
+  undefined8 uVar3;
   
   if (cRam0141e1a0 == '\0') {
     uVar1 = func_0x00e8e7f8(0x329);
@@ -162,11 +182,11 @@ undefined4 Response::CreateResponse(undefined4 param_1,int param_2)
     *(undefined4 *)PTR_DAT_0127eb88 = uVar1;
     cRam0141e1a0 = '\x01';
   }
-  switch(param_2) {
+  switch(responseID) {
   case 0x32:
-    uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec2c);
-    TestRespones::_ctor(uVar1,0);
-    return uVar1;
+    __this_03 = (TestRespones *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec2c);
+    TestRespones::_ctor(__this_03,(void *)0x0);
+    return (Response *)__this_03;
   case 0x33:
   case 0x34:
   case 0x35:
@@ -220,72 +240,73 @@ undefined4 Response::CreateResponse(undefined4 param_1,int param_2)
   case 0x6d:
   case 0x70:
 LAB_001bf0f2:
-    if (param_2 == 1) {
-      uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebb0);
-      PlayerLoginResponse::_ctor(uVar1,0);
-      return uVar1;
+    if (responseID == 1) {
+      __this_00 = (PlayerLoginResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebb0);
+      PlayerLoginResponse::_ctor(__this_00,(void *)0x0);
+      return (Response *)__this_00;
     }
-    if (param_2 != 2) {
-      switch(param_2) {
+    if (responseID != 2) {
+      switch(responseID) {
       case 4:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf4);
-        CreateRoomResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_01 = (CreateRoomResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf4);
+        CreateRoomResponse::_ctor(__this_01,(void *)0x0);
+        return (Response *)__this_01;
       case 5:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb68);
-        JoinRoomResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_04 = (JoinRoomResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb68);
+        JoinRoomResponse::_ctor(__this_04,(void *)0x0);
+        return (Response *)__this_04;
       case 7:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb50);
-        GetRoomListResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_05 = (GetRoomListResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb50);
+        GetRoomListResponse::_ctor(__this_05,(void *)0x0);
+        return (Response *)__this_05;
       case 8:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb4c);
-        GetRoomDataResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_06 = (GetRoomDataResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb4c);
+        GetRoomDataResponse::_ctor(__this_06,(void *)0x0);
+        return (Response *)__this_06;
       case 9:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec24);
-        StartGameResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_07 = (StartGameResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec24);
+        StartGameResponse::_ctor(__this_07,(void *)0x0);
+        return (Response *)__this_07;
       case 10:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec1c);
-        SetMasterPlayerResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_08 = (SetMasterPlayerResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ec1c);
+        SetMasterPlayerResponse::_ctor(__this_08,(void *)0x0);
+        return (Response *)__this_08;
       case 0xc:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebac);
-        PlayerLoginGameServerResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_09 = (PlayerLoginGameServerResponse *)
+                    func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebac);
+        PlayerLoginGameServerResponse::_ctor(__this_09,(void *)0x0);
+        return (Response *)__this_09;
       case 0xd:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebe8);
-        RoomTimeSynchronizeResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_10 = (RoomTimeSynchronizeResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebe8);
+        RoomTimeSynchronizeResponse::_ctor(__this_10,(void *)0x0);
+        return (Response *)__this_10;
       case 0xe:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb60);
-        GuestLoginResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_11 = (GuestLoginResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb60);
+        GuestLoginResponse::_ctor(__this_11,(void *)0x0);
+        return (Response *)__this_11;
       case 0x14:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaec);
-        ChangeSeatResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_12 = (ChangeSeatResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaec);
+        ChangeSeatResponse::_ctor(__this_12,(void *)0x0);
+        return (Response *)__this_12;
       case 0x16:
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb40);
-        GetBattleStateResponse::_ctor(uVar1,0);
-        return uVar1;
+        __this_13 = (GetBattleStateResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb40);
+        GetBattleStateResponse::_ctor(__this_13,(void *)0x0);
+        return (Response *)__this_13;
       }
     }
-    if (param_2 == 0x1b) {
-      uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb48);
-      GetMithrilPriceResponse::_ctor(uVar1,0);
-      return uVar1;
+    if (responseID == 0x1b) {
+      __this_02 = (GetMithrilPriceResponse *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb48);
+      GetMithrilPriceResponse::_ctor(__this_02,(void *)0x0);
+      return (Response *)__this_02;
     }
-    return 0;
+    return (Response *)0x0;
   case 100:
     ppuVar2 = &PTR_DAT_0127ec30;
     break;
   case 0x65:
-    uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb54);
-    GetSceneStateResponse::_ctor();
-    return uVar1;
+    uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb54);
+    GetSceneStateResponse::_ctor((GetSceneStateResponse *)uVar3,(void *)((ulonglong)uVar3 >> 0x20));
+    return (Response *)(GetSceneStateResponse *)uVar3;
   case 0x66:
     ppuVar2 = &PTR_DAT_0127ec0c;
     break;
@@ -314,7 +335,7 @@ LAB_001bf0f2:
     ppuVar2 = &PTR_DAT_0127eba8;
     break;
   default:
-    switch(param_2) {
+    switch(responseID) {
     case 0x72:
       ppuVar2 = &PTR_DAT_0127eb84;
       break;
@@ -415,22 +436,25 @@ LAB_001bf0f2:
       ppuVar2 = &PTR_DAT_0127ebc8;
       break;
     case 0x93:
-      uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebec);
-      SatanMachineGiftBombResponse::_ctor();
-      return uVar1;
+      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ebec);
+      SatanMachineGiftBombResponse::_ctor
+                ((SatanMachineGiftBombResponse *)uVar3,(void *)((ulonglong)uVar3 >> 0x20));
+      return (Response *)(SatanMachineGiftBombResponse *)uVar3;
     default:
       goto LAB_001bf0f2;
     case 0x96:
       ppuVar2 = &PTR_DAT_0127ebf4;
       break;
     case 0x97:
-      uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf0);
-      CreateGiftCMIResponse::_ctor();
-      return uVar1;
+      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eaf0);
+      CreateGiftCMIResponse::_ctor
+                ((CreateGiftCMIResponse *)uVar3,(void *)((ulonglong)uVar3 >> 0x20));
+      return (Response *)(CreateGiftCMIResponse *)uVar3;
     case 0x98:
-      uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb44);
-      GetCMISceneStateResponse::_ctor();
-      return uVar1;
+      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127eb44);
+      GetCMISceneStateResponse::_ctor
+                ((GetCMISceneStateResponse *)uVar3,(void *)((ulonglong)uVar3 >> 0x20));
+      return (Response *)(GetCMISceneStateResponse *)uVar3;
     case 0x99:
       ppuVar2 = &PTR_DAT_0127eb8c;
       break;
@@ -453,9 +477,9 @@ LAB_001bf0f2:
       ppuVar2 = &PTR_DAT_0127eb88;
     }
   }
-  uVar1 = func_0x00e919f4(*(undefined4 *)*ppuVar2);
-  System.Object::_ctor(uVar1,0);
-  return uVar1;
+  __this_14 = (Response *)func_0x00e919f4(*(undefined4 *)*ppuVar2);
+  System.Object::_ctor(__this_14,(void *)0x0);
+  return __this_14;
 }
 
 
@@ -463,7 +487,9 @@ LAB_001bf0f2:
 // void Response__ReadData (Response_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1bb6e4
 
-void Response::ReadData(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Response::ReadData(Response *__this,void *data,void *method)
 
 {
   return;
@@ -474,7 +500,9 @@ void Response::ReadData(void)
 // void Response__ProcessRobotLogic (Response_o* __this, Robot_o* robot, const MethodInfo* method);
 // RVA 0x1bb6e8
 
-void Response::ProcessRobotLogic(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Response::ProcessRobotLogic(Response *__this,Robot *robot,void *method)
 
 {
   return;

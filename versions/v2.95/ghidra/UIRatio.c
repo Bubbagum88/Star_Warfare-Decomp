@@ -1,19 +1,21 @@
 // UIRatio - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIRatio___ctor (UIRatio_o* __this, const MethodInfo* method);
 // RVA 0x23d940
 
-void UIRatio::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIRatio::_ctor(UIRatio *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x19) = 1;
+  __this->autoRefresh = true;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -22,7 +24,9 @@ void UIRatio::_ctor(int param_1)
 // void UIRatio___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x23d94c
 
-void UIRatio::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIRatio::_cctor(void *__this,void *method)
 
 {
   int iVar1;
@@ -47,16 +51,18 @@ void UIRatio::_cctor(void)
 // void UIRatio__Awake (UIRatio_o* __this, const MethodInfo* method);
 // RVA 0x23d99c
 
-void UIRatio::Awake(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIRatio::Awake(UIRatio *__this,void *method)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   
-  CalculateRatio();
-  uVar1 = UnityEngine.Screen::get_width(0,0);
-  *(undefined4 *)(param_1 + 0x1c) = uVar1;
-  uVar1 = UnityEngine.Screen::get_height(0,0);
-  *(undefined4 *)(param_1 + 0x20) = uVar1;
+  CalculateRatio(__this,method);
+  iVar1 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+  __this->screenWidth = iVar1;
+  iVar1 = UnityEngine.Screen::get_height((void *)0x0,(void *)0x0);
+  __this->screenHeight = iVar1;
   return;
 }
 
@@ -65,52 +71,62 @@ void UIRatio::Awake(int param_1)
 // void UIRatio__CalculateRatio (UIRatio_o* __this, const MethodInfo* method);
 // RVA 0x23d9bc
 
-void UIRatio::CalculateRatio(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIRatio::CalculateRatio(UIRatio *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
+  bool bVar1;
+  undefined4 uVar2;
+  UIRoot *pUVar3;
+  int iVar4;
+  int iVar5;
+  UIRatio *__this_00;
+  int iVar6;
+  uint uVar7;
   uint extraout_r2;
   undefined4 *unaff_r4;
-  int *piVar5;
+  int *piVar8;
   undefined4 unaff_r8;
-  float fVar6;
-  float extraout_s0;
-  undefined8 uVar7;
-  undefined8 uVar8;
   float fVar9;
+  float extraout_s0;
+  undefined8 uVar10;
+  undefined8 uVar11;
+  float fVar12;
   float extraout_s4;
-  ulonglong uVar10;
+  ulonglong uVar13;
   undefined1 auStack_a8 [128];
   
-  piVar5 = (int *)0x141ea90;
+  piVar8 = (int *)0x141ea90;
   if (cRam0141ea90 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x435);
-    *(undefined4 *)PTR_DAT_0127f5b0 = uVar1;
-    uVar1 = func_0x00e8e864(0x80000203);
-    *(undefined4 *)PTR_DAT_0127ed08 = uVar1;
-    uVar1 = func_0x00e8f1d0(0x549);
-    *(undefined4 *)PTR_DAT_0127f65c = uVar1;
+    uVar2 = func_0x00e8e7f8(0x435);
+    *(undefined4 *)PTR_DAT_0127f5b0 = uVar2;
+    uVar2 = func_0x00e8e864(0x80000203);
+    *(undefined4 *)PTR_DAT_0127ed08 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x549);
+    *(undefined4 *)PTR_DAT_0127f65c = uVar2;
     cRam0141ea90 = '\x01';
   }
-  uVar1 = UnityEngine.Component::GetComponent<GUILayer>(param_1,*(undefined4 *)PTR_DAT_0127ed08);
-  *(undefined4 *)(param_1 + 0x10) = uVar1;
-  iVar2 = UnityEngine.Object::op_Equality(0,uVar1,0,0);
-  if (iVar2 == 1) {
-    iVar2 = *(int *)PTR_DAT_0127f65c;
+  pUVar3 = (UIRoot *)
+           UnityEngine.Component::GetComponent<GUILayer>
+                     ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127ed08);
+  __this->root = pUVar3;
+  bVar1 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar3,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    iVar6 = *(int *)PTR_DAT_0127f65c;
     if (cRam01424638 == '\0') {
-      uVar1 = func_0x00e8f1d0(0x7c5,iVar2,0);
-      *(undefined4 *)PTR_DAT_01283fd8 = uVar1;
+      uVar2 = func_0x00e8f1d0(0x7c5,iVar6,0);
+      *(undefined4 *)PTR_DAT_01283fd8 = uVar2;
       cRam01424638 = '\x01';
     }
-    if (iVar2 == 0) {
-      uVar1 = *(undefined4 *)PTR_DAT_01283fd8;
+    if (iVar6 == 0) {
+      uVar2 = *(undefined4 *)PTR_DAT_01283fd8;
     }
     else {
-      func_0x00e97d5c(auStack_a8 + 0x90,3,iVar2);
-      uVar1 = (*(code *)*unaff_r4)(unaff_r8);
+      func_0x00e97d5c(auStack_a8 + 0x90,3,iVar6);
+      uVar2 = (*(code *)*unaff_r4)(unaff_r8);
     }
     if (pcRam014249d8 == (code *)0x0) {
       pcRam014249d8 =
@@ -118,105 +134,106 @@ void UIRatio::CalculateRatio(int param_1)
                                   "UnityEngine.Debug::Internal_Log(System.Int32,System.String,UnityEngine.Object)"
                                   );
     }
-    (*pcRam014249d8)(0,uVar1,0);
+    (*pcRam014249d8)(0,uVar2,0);
     return;
   }
-  if (*(int *)(param_1 + 0x10) == 0) goto LAB_00241b9c;
-  *(undefined1 *)(*(int *)(param_1 + 0x10) + 0x14) = 0;
-  uVar1 = UnityEngine.Screen::get_width(0,0);
-  iVar2 = UnityEngine.Screen::get_height(0,0);
-  piVar5 = (int *)PTR_DAT_0127f5b0;
-  iVar3 = *(int *)PTR_DAT_0127f5b0;
-  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+  if (__this->root == (UIRoot *)0x0) goto LAB_00241b9c;
+  __this->root->automatic = false;
+  iVar6 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+  iVar4 = UnityEngine.Screen::get_height((void *)0x0,(void *)0x0);
+  piVar8 = (int *)PTR_DAT_0127f5b0;
+  iVar5 = *(int *)PTR_DAT_0127f5b0;
+  if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar3 = *piVar5;
+    iVar5 = *piVar8;
   }
-  if (3 < *(uint *)(param_1 + 0x14)) {
+  if (3 < (uint)__this->fixedType) {
     return;
   }
-  uVar7 = FixedToFP(CONCAT44(uVar1,uVar1),0,0,0,0x20);
-  uVar8 = FixedToFP(CONCAT44(iVar2,iVar2),0,0,0,0x20);
-  fVar6 = (float)uVar7 / (float)uVar8;
-  uVar7 = FixedToFP(**(undefined8 **)(iVar3 + 0x50),0,0,0,0x20);
-  fVar9 = (float)uVar7 / (float)((ulonglong)uVar7 >> 0x20);
-  switch(*(uint *)(param_1 + 0x14)) {
+  uVar10 = FixedToFP(CONCAT44(iVar6,iVar6),0,0,0,0x20);
+  uVar11 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
+  fVar9 = (float)uVar10 / (float)uVar11;
+  uVar10 = FixedToFP(**(undefined8 **)(iVar5 + 0x50),0,0,0,0x20);
+  fVar12 = (float)uVar10 / (float)((ulonglong)uVar10 >> 0x20);
+  switch(__this->fixedType) {
   case 0:
-    iVar2 = *(int *)(param_1 + 0x10);
-    if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    pUVar3 = __this->root;
+    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 0x18) = *(undefined4 *)(*(int *)(*piVar5 + 0x50) + 4);
+    if (pUVar3 != (UIRoot *)0x0) {
+      pUVar3->manualHeight = *(int *)(*(int *)(*piVar8 + 0x50) + 4);
       return;
     }
     break;
   case 1:
-    param_1 = *(int *)(param_1 + 0x10);
-    if (fVar9 < fVar6) {
-      if (((*(ushort *)(iVar3 + 0xac) & 0x100) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    __this = (UIRatio *)__this->root;
+    if (fVar12 < fVar9) {
+      if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      if (param_1 == 0) {
-        iVar3 = func_0x00e899f0();
-        param_1 = 0;
-        fVar9 = extraout_s4;
-        fVar6 = extraout_s0;
+      if ((UIRoot *)__this == (UIRoot *)0x0) {
+        iVar5 = func_0x00e899f0();
+        __this = (UIRatio *)0x0;
+        fVar12 = extraout_s4;
+        fVar9 = extraout_s0;
         goto code_r0x00241b36;
       }
       goto code_r0x00241b7a;
     }
-    if (((*(ushort *)(iVar3 + 0xac) & 0x100) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    if (param_1 == 0) break;
+    if ((UIRoot *)__this == (UIRoot *)0x0) break;
     goto code_r0x00241bb2;
   case 2:
 code_r0x00241b36:
-    param_1 = *(int *)(param_1 + 0x10);
-    uVar4 = 0xffff;
-    uVar10 = (ulonglong)CONCAT24(*(ushort *)(iVar3 + 0xac),iVar3) & 0x100ffffffff;
-    if (fVar6 < fVar9) {
-      if (((*(ushort *)(iVar3 + 0xac) & 0x100) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    __this = (UIRatio *)__this->root;
+    uVar7 = 0xffff;
+    uVar13 = (ulonglong)CONCAT24(*(ushort *)(iVar5 + 0xac),iVar5) & 0x100ffffffff;
+    if (fVar9 < fVar12) {
+      if (((*(ushort *)(iVar5 + 0xac) & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      if (param_1 != 0) goto code_r0x00241b7a;
-      iVar3 = func_0x00e899f0();
-      param_1 = 0;
+      if ((UIRoot *)__this != (UIRoot *)0x0) goto code_r0x00241b7a;
+      iVar5 = func_0x00e899f0();
+      __this = (UIRatio *)0x0;
       goto code_r0x00241b62;
     }
     goto code_r0x00241ba0;
   case 3:
 code_r0x00241b62:
-    param_1 = *(int *)(param_1 + 0x10);
-    if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+    __this = (UIRatio *)__this->root;
+    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    if (param_1 != 0) {
+    if ((UIRoot *)__this != (UIRoot *)0x0) {
 code_r0x00241b7a:
-      uVar1 = ___divsi3(iVar2 * **(int **)(*piVar5 + 0x50),uVar1);
+      uVar2 = ___divsi3(iVar4 * **(int **)(*piVar8 + 0x50),iVar6);
       goto code_r0x00241bb8;
     }
   }
 LAB_00241b9c:
-  uVar10 = func_0x00e899f0();
-  uVar4 = extraout_r2;
+  uVar13 = func_0x00e899f0();
+  uVar7 = extraout_r2;
 code_r0x00241ba0:
-  if ((((uint)(uVar10 >> 0x20) & uVar4) != 0) && (*(int *)((int)uVar10 + 0x60) == 0)) {
+  if ((((uint)(uVar13 >> 0x20) & uVar7) != 0) && (*(int *)((int)uVar13 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  if (param_1 == 0) {
-    iVar2 = func_0x00e899f0();
-    if (*(char *)(iVar2 + 0x18) == '\0') {
+  if ((UIRoot *)__this == (UIRoot *)0x0) {
+    uVar10 = func_0x00e899f0();
+    __this_00 = (UIRatio *)uVar10;
+    if (__this_00->refresh == false) {
       return;
     }
-    CalculateRatio(iVar2);
-    *(undefined1 *)(iVar2 + 0x18) = 0;
+    CalculateRatio(__this_00,(void *)((ulonglong)uVar10 >> 0x20));
+    __this_00->refresh = false;
     return;
   }
 code_r0x00241bb2:
-  uVar1 = *(undefined4 *)(*(int *)(*piVar5 + 0x50) + 4);
+  uVar2 = *(undefined4 *)(*(int *)(*piVar8 + 0x50) + 4);
 code_r0x00241bb8:
-  *(undefined4 *)(param_1 + 0x18) = uVar1;
+  ((UIRoot *)__this)->manualHeight = uVar2;
   return;
 }
 
@@ -225,14 +242,16 @@ code_r0x00241bb8:
 // void UIRatio__Update (UIRatio_o* __this, const MethodInfo* method);
 // RVA 0x23dbcc
 
-void UIRatio::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIRatio::Update(UIRatio *__this,void *method)
 
 {
-  if (*(char *)(param_1 + 0x18) == '\0') {
+  if (__this->refresh == false) {
     return;
   }
-  CalculateRatio(param_1);
-  *(undefined1 *)(param_1 + 0x18) = 0;
+  CalculateRatio(__this,method);
+  __this->refresh = false;
   return;
 }
 

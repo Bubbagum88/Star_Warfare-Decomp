@@ -1,10 +1,12 @@
 // ObjectNamePrefix - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void ObjectNamePrefix___ctor (ObjectNamePrefix_o* __this, const MethodInfo* method);
 // RVA 0x15fba8
 
-void ObjectNamePrefix::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ObjectNamePrefix::_ctor(ObjectNamePrefix *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void ObjectNamePrefix::_ctor(void)
 // void ObjectNamePrefix___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x15fbb0
 
-void ObjectNamePrefix::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ObjectNamePrefix::_cctor(void *__this,void *method)
 
 {
   undefined *puVar1;

@@ -1,14 +1,16 @@
 // VSClock - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void VSClock___ctor (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d778
 
-void VSClock::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::_ctor(VSClock *__this,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 0x10) = 0x5dc;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->totalGameSeconds = 0x5dc;
   return;
 }
 
@@ -17,12 +19,14 @@ void VSClock::_ctor(int param_1)
 // void VSClock__Restart (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d78c
 
-void VSClock::Restart(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::Restart(VSClock *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = 0;
-  *(undefined1 *)(param_1 + 0xc) = 1;
-  *(undefined1 *)(param_1 + 0x14) = 0;
+  __this->currentTime = 0.0;
+  __this->clockRunning = true;
+  __this->sentTimeUpRequest = false;
   return;
 }
 
@@ -31,10 +35,12 @@ void VSClock::Restart(int param_1)
 // void VSClock__Reset (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d798
 
-void VSClock::Reset(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::Reset(VSClock *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = 0;
+  __this->currentTime = 0.0;
   return;
 }
 
@@ -43,15 +49,18 @@ void VSClock::Reset(int param_1)
 // void VSClock__SetTimeLeft (VSClock_o* __this, int32_t seconds, const MethodInfo* method);
 // RVA 0x7d7a0
 
-undefined4 VSClock::SetTimeLeft(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::SetTimeLeft(VSClock *__this,int seconds,void *method)
 
 {
-  undefined8 uVar1;
+  int iVar1;
+  undefined8 uVar2;
   
-  param_2 = *(int *)(param_1 + 0x10) - param_2;
-  uVar1 = FixedToFP(CONCAT44(param_2,param_2),0,0,0,0x20);
-  *(int *)(param_1 + 8) = (int)uVar1;
-  return (int)uVar1;
+  iVar1 = __this->totalGameSeconds - seconds;
+  uVar2 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
+  __this->currentTime = (float)uVar2;
+  return;
 }
 
 
@@ -59,17 +68,19 @@ undefined4 VSClock::SetTimeLeft(int param_1,int param_2)
 // float VSClock__GetTimeLeft (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d7b8
 
-undefined4 VSClock::GetTimeLeft(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSClock::GetTimeLeft(VSClock *__this,void *method)
 
 {
   undefined8 in_d0;
   undefined4 in_s3;
   undefined8 uVar1;
   
-  uVar1 = FixedToFP(CONCAT44(in_s3,*(undefined4 *)(param_1 + 0x10)),0,0,0,0x20);
-  uVar1 = FloatVectorSub(uVar1,CONCAT44((int)((ulonglong)in_d0 >> 0x20),*(undefined4 *)(param_1 + 8)
-                                       ),2,0x20);
-  return (int)uVar1;
+  uVar1 = FixedToFP(CONCAT44(in_s3,__this->totalGameSeconds),0,0,0,0x20);
+  uVar1 = FloatVectorSub(uVar1,CONCAT44((int)((ulonglong)in_d0 >> 0x20),__this->currentTime),2,0x20)
+  ;
+  return (float)uVar1;
 }
 
 
@@ -77,10 +88,12 @@ undefined4 VSClock::GetTimeLeft(int param_1)
 // void VSClock__SetTotalGameSeconds (VSClock_o* __this, int32_t seconds, const MethodInfo* method);
 // RVA 0x7d7d0
 
-void VSClock::SetTotalGameSeconds(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::SetTotalGameSeconds(VSClock *__this,int seconds,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this->totalGameSeconds = seconds;
   return;
 }
 
@@ -89,14 +102,15 @@ void VSClock::SetTotalGameSeconds(int param_1,undefined4 param_2)
 // int32_t VSClock__GetCurrentTimeSeconds (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d7d4
 
-int VSClock::GetCurrentTimeSeconds(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int VSClock::GetCurrentTimeSeconds(VSClock *__this,void *method)
 
 {
   undefined8 in_d0;
   undefined8 uVar1;
   
-  uVar1 = FPToFixed(CONCAT44((int)((ulonglong)in_d0 >> 0x20),*(undefined4 *)(param_1 + 8)),0,0,3,
-                    0x20);
+  uVar1 = FPToFixed(CONCAT44((int)((ulonglong)in_d0 >> 0x20),__this->currentTime),0,0,3,0x20);
   return (int)uVar1 + 1;
 }
 
@@ -105,10 +119,12 @@ int VSClock::GetCurrentTimeSeconds(int param_1)
 // void VSClock__SetCurrentTime (VSClock_o* __this, float currentTime, const MethodInfo* method);
 // RVA 0x7d7f8
 
-void VSClock::SetCurrentTime(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::SetCurrentTime(VSClock *__this,float currentTime,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this->currentTime = (float)method;
   return;
 }
 
@@ -117,10 +133,14 @@ void VSClock::SetCurrentTime(int param_1,undefined4 param_2)
 // float VSClock__GetCurrentTime (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d7fc
 
-undefined4 VSClock::GetCurrentTime(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSClock::GetCurrentTime(VSClock *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -128,10 +148,12 @@ undefined4 VSClock::GetCurrentTime(int param_1)
 // void VSClock__StopTime (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d800
 
-void VSClock::StopTime(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::StopTime(VSClock *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0xc) = 0;
+  __this->clockRunning = false;
   return;
 }
 
@@ -140,17 +162,18 @@ void VSClock::StopTime(int param_1)
 // void VSClock__StopAtEnd (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d808
 
-undefined4 VSClock::StopAtEnd(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::StopAtEnd(VSClock *__this,void *method)
 
 {
   undefined8 in_d0;
   undefined8 uVar1;
   
-  uVar1 = FixedToFP(CONCAT44((int)((ulonglong)in_d0 >> 0x20),*(undefined4 *)(param_1 + 0x10)),0,0,0,
-                    0x20);
-  *(int *)(param_1 + 8) = (int)uVar1;
-  *(undefined1 *)(param_1 + 0xc) = 0;
-  return (int)uVar1;
+  uVar1 = FixedToFP(CONCAT44((int)((ulonglong)in_d0 >> 0x20),__this->totalGameSeconds),0,0,0,0x20);
+  __this->currentTime = (float)uVar1;
+  __this->clockRunning = false;
+  return;
 }
 
 
@@ -158,10 +181,12 @@ undefined4 VSClock::StopAtEnd(int param_1)
 // void VSClock__ResumeTime (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d820
 
-void VSClock::ResumeTime(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::ResumeTime(VSClock *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0xc) = 1;
+  __this->clockRunning = true;
   return;
 }
 
@@ -170,27 +195,30 @@ void VSClock::ResumeTime(int param_1)
 // void VSClock__Update (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d828
 
-void VSClock::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSClock::Update(VSClock *__this,void *method)
 
 {
-  undefined4 uVar1;
+  undefined4 extraout_r0;
   undefined8 in_d0;
+  undefined4 uVar2;
   undefined4 extraout_s1;
-  undefined8 uVar2;
+  undefined8 uVar1;
   undefined8 unaff_d8;
   undefined8 uVar3;
   
-  uVar1 = (undefined4)((ulonglong)in_d0 >> 0x20);
-  uVar3 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),*(undefined4 *)(param_1 + 8));
-  if (*(char *)(param_1 + 0xc) != '\0') {
-    uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-    uVar3 = FloatVectorAdd(uVar3,CONCAT44(uVar1,uVar1),2);
-    *(int *)(param_1 + 8) = (int)uVar3;
-    uVar1 = extraout_s1;
+  uVar2 = (undefined4)((ulonglong)in_d0 >> 0x20);
+  uVar3 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),__this->currentTime);
+  if (__this->clockRunning != false) {
+    UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+    uVar3 = FloatVectorAdd(uVar3,CONCAT44(extraout_r0,extraout_r0),2);
+    __this->currentTime = (float)uVar3;
+    uVar2 = extraout_s1;
   }
-  uVar2 = FixedToFP(CONCAT44(uVar1,*(undefined4 *)(param_1 + 0x10)),0,0,0,0x20);
-  if ((float)uVar2 < (float)uVar3) {
-    *(float *)(param_1 + 8) = (float)uVar2;
+  uVar1 = FixedToFP(CONCAT44(uVar2,__this->totalGameSeconds),0,0,0,0x20);
+  if ((float)uVar1 < (float)uVar3) {
+    __this->currentTime = (float)uVar1;
   }
   return;
 }
@@ -200,15 +228,16 @@ void VSClock::Update(int param_1)
 // bool VSClock__IsGameOver (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x7d870
 
-bool VSClock::IsGameOver(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool VSClock::IsGameOver(VSClock *__this,void *method)
 
 {
   undefined8 in_d1;
   undefined8 uVar1;
   
-  uVar1 = FixedToFP(CONCAT44((int)((ulonglong)in_d1 >> 0x20),*(undefined4 *)(param_1 + 0x10)),0,0,0,
-                    0x20);
-  return (float)uVar1 <= *(float *)(param_1 + 8);
+  uVar1 = FixedToFP(CONCAT44((int)((ulonglong)in_d1 >> 0x20),__this->totalGameSeconds),0,0,0,0x20);
+  return (float)uVar1 <= __this->currentTime;
 }
 
 

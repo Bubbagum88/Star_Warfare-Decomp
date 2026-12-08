@@ -1,10 +1,12 @@
 // TestScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void TestScript___ctor (TestScript_o* __this, const MethodInfo* method);
 // RVA 0x1c02e4
 
-void TestScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestScript::_ctor(TestScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void TestScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,68 +23,105 @@ void TestScript::_ctor(undefined4 param_1)
 // void TestScript__Start (TestScript_o* __this, const MethodInfo* method);
 // RVA 0x1c02ec
 
-void TestScript::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestScript::Start(TestScript *__this,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
+  void *method_00;
+  int iVar1;
+  GameApp *__this_00;
+  NetworkManager *pNVar2;
   undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  int iVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
+  SendTransformStateRequest *__this_01;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  undefined8 extraout_var;
+  UnityEngine_Vector3 __this_02;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 pos;
+  float extraout_s3;
+  float extraout_s3_00;
+  float x;
+  float x_00;
+  undefined4 extraout_s3_01;
+  float extraout_s4;
+  float extraout_s4_00;
+  float y;
+  float y_00;
+  undefined4 extraout_s4_01;
+  float extraout_s5;
+  float extraout_s5_00;
+  float z;
+  float z_00;
+  float extraout_s5_01;
+  UnityEngine_Vector3 elurAngles;
   undefined4 uStack_48;
   undefined4 uStack_44;
   undefined4 uStack_40;
-  undefined4 uStack_3c;
+  void *pvStack_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
   
   if (cRam0141e268 == '\x01') {
-    iVar6 = *(int *)PTR_DAT_0127cb14;
+    iVar1 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar6 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar6;
+    iVar1 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar1;
     cRam0141e268 = '\x01';
   }
-  if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
+  if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar6 = GameApp::GetInstance(0,0);
-  if (iVar6 != 0) {
-    uVar7 = GameApp::CreateNetwork(iVar6,0);
-    *(undefined4 *)(param_1 + 0x10) = uVar7;
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 != (GameApp *)0x0) {
+    pNVar2 = GameApp::CreateNetwork(__this_00,(void *)0x0);
+    __this->network = pNVar2;
     return;
   }
-  iVar6 = func_0x00e899f0();
+  iVar1 = func_0x00e899f0();
+  __this_02.y = (float)(int)extraout_var;
+  __this_02.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  __this_02.x = extraout_s0;
+  x = extraout_s3;
+  y = extraout_s4;
+  z = extraout_s5;
   if (cRam0141e26c == '\0') {
-    uVar7 = func_0x00e8e7f8(0xf5);
-    *(undefined4 *)PTR_DAT_0127cc88 = uVar7;
+    uVar3 = func_0x00e8e7f8(0xf5);
+    __this_02.y = (float)(int)extraout_var_00;
+    __this_02.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+    __this_02.x = extraout_s0_00;
+    *(undefined4 *)PTR_DAT_0127cc88 = uVar3;
     cRam0141e26c = '\x01';
+    x = extraout_s3_00;
+    y = extraout_s4_00;
+    z = extraout_s5_00;
   }
   uStack_38 = 0;
-  uStack_3c = 0;
+  pvStack_3c = (void *)0x0;
   uStack_44 = 0;
   uStack_48 = 0;
   uStack_34 = 0;
   uStack_40 = 0;
-  UnityEngine.Vector3::_ctor(&uStack_3c,0x41200000,0x41a00000,0x41f00000,0);
-  UnityEngine.Vector3::_ctor(&uStack_48,0,0x43480000,0,0);
-  uVar5 = uStack_34;
-  uVar4 = uStack_38;
-  uVar3 = uStack_3c;
-  uVar2 = uStack_40;
-  uVar1 = uStack_44;
-  uVar7 = uStack_48;
-  uVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc88);
-  SendTransformStateRequest::_ctor(uVar8,uVar3,uVar4,uVar5,uVar7,uVar1,uVar2);
-  if (*(int *)(iVar6 + 0x10) == 0) {
+  UnityEngine.Vector3::_ctor(__this_02,x,y,z,&pvStack_3c);
+  UnityEngine.Vector3::_ctor(__this_02,x_00,y_00,z_00,&uStack_48);
+  method_00 = pvStack_3c;
+  __this_01 = (SendTransformStateRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc88);
+  pos.y = (float)(int)extraout_var_01;
+  pos.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  pos.x = extraout_s0_01;
+  elurAngles.y = (float)extraout_s4_01;
+  elurAngles.x = (float)extraout_s3_01;
+  elurAngles.z = extraout_s5_01;
+  SendTransformStateRequest::_ctor(__this_01,pos,elurAngles,method_00);
+  if (*(NetworkManager **)(iVar1 + 0x10) == (NetworkManager *)0x0) {
     func_0x00e899f0();
     return;
   }
-  NetworkManager::SendRequest(*(int *)(iVar6 + 0x10),uVar8,0);
+  NetworkManager::SendRequest(*(NetworkManager **)(iVar1 + 0x10),__this_01,(void *)0x0);
   return;
 }
 
@@ -91,49 +130,73 @@ void TestScript::Start(int param_1)
 // void TestScript__Update (TestScript_o* __this, const MethodInfo* method);
 // RVA 0x1c0358
 
-void TestScript::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestScript::Update(TestScript *__this,void *method)
 
 {
+  void *method_00;
   undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
+  SendTransformStateRequest *__this_00;
+  float extraout_s0;
+  float extraout_s0_00;
+  UnityEngine_Vector3 in_q0;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  UnityEngine_Vector3 pos;
+  float in_s3;
+  float extraout_s3;
+  float x;
+  undefined4 extraout_s3_00;
+  float in_s4;
+  float extraout_s4;
+  float y;
+  undefined4 extraout_s4_00;
+  float in_s5;
+  float extraout_s5;
+  float z;
+  float extraout_s5_00;
+  UnityEngine_Vector3 elurAngles;
   undefined4 uStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
-  undefined4 uStack_2c;
+  void *pvStack_2c;
   undefined4 uStack_28;
   undefined4 uStack_24;
   
   if (cRam0141e26c == '\0') {
-    uVar6 = func_0x00e8e7f8(0xf5);
-    *(undefined4 *)PTR_DAT_0127cc88 = uVar6;
+    uVar1 = func_0x00e8e7f8(0xf5);
+    in_q0.y = (float)(int)extraout_var;
+    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    in_q0.x = extraout_s0;
+    *(undefined4 *)PTR_DAT_0127cc88 = uVar1;
     cRam0141e26c = '\x01';
+    in_s3 = extraout_s3;
+    in_s4 = extraout_s4;
+    in_s5 = extraout_s5;
   }
   uStack_28 = 0;
-  uStack_2c = 0;
+  pvStack_2c = (void *)0x0;
   uStack_34 = 0;
   uStack_38 = 0;
   uStack_24 = 0;
   uStack_30 = 0;
-  UnityEngine.Vector3::_ctor(&uStack_2c,0x41200000,0x41a00000,0x41f00000,0);
-  UnityEngine.Vector3::_ctor(&uStack_38,0,0x43480000,0,0);
-  uVar5 = uStack_24;
-  uVar4 = uStack_28;
-  uVar3 = uStack_2c;
-  uVar2 = uStack_30;
-  uVar1 = uStack_34;
-  uVar6 = uStack_38;
-  uVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc88);
-  SendTransformStateRequest::_ctor(uVar7,uVar3,uVar4,uVar5,uVar6,uVar1,uVar2);
-  if (*(int *)(param_1 + 0x10) == 0) {
+  UnityEngine.Vector3::_ctor(in_q0,in_s3,in_s4,in_s5,&pvStack_2c);
+  UnityEngine.Vector3::_ctor(in_q0,x,y,z,&uStack_38);
+  method_00 = pvStack_2c;
+  __this_00 = (SendTransformStateRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc88);
+  pos.y = (float)(int)extraout_var_00;
+  pos.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+  pos.x = extraout_s0_00;
+  elurAngles.y = (float)extraout_s4_00;
+  elurAngles.x = (float)extraout_s3_00;
+  elurAngles.z = extraout_s5_00;
+  SendTransformStateRequest::_ctor(__this_00,pos,elurAngles,method_00);
+  if (__this->network == (NetworkManager *)0x0) {
     func_0x00e899f0();
     return;
   }
-  NetworkManager::SendRequest(*(int *)(param_1 + 0x10),uVar7,0);
+  NetworkManager::SendRequest(__this->network,__this_00,(void *)0x0);
   return;
 }
 

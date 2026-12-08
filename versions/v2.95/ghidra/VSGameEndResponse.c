@@ -1,10 +1,12 @@
 // VSGameEndResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void VSGameEndResponse___ctor (VSGameEndResponse_o* __this, const MethodInfo* method);
 // RVA 0x1bb5b4
 
-void VSGameEndResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSGameEndResponse::_ctor(VSGameEndResponse *__this,void *method)
 
 {
   return;
@@ -230,37 +232,44 @@ void VSGameEndResponse::_ctor(void)
 /* WARNING: Removing unreachable block (ram,0x001c17fe) */
 /* WARNING: Removing unreachable block (ram,0x001c17fa) */
 /* WARNING: Removing unreachable block (ram,0x001c180c) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * VSGameEndResponse::ReadData(int param_1,undefined4 param_2)
+void VSGameEndResponse::ReadData(VSGameEndResponse *__this,void *data,void *method)
 
 {
   bool bVar1;
   undefined *puVar2;
   char cVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
-  undefined4 uVar7;
-  int iVar8;
-  undefined *puVar9;
-  uint uVar10;
-  int unaff_r8;
-  undefined8 uVar11;
+  byte bVar4;
+  undefined4 uVar5;
+  BytesBuffer *__this_00;
+  undefined4 uVar6;
+  GameApp *pGVar7;
+  Lobby *pLVar8;
+  VSClock *__this_01;
+  UserState *__this_02;
+  void *pvVar9;
+  int iVar10;
+  int *piVar11;
+  int iVar12;
+  undefined *puVar13;
+  uint uVar14;
+  GameWorld *unaff_r8;
+  undefined8 uVar15;
   undefined1 auStack_2a0 [4];
   int iStack_29c;
   undefined1 auStack_298 [4];
   undefined1 auStack_294 [4];
   undefined4 uStack_290;
   undefined *puStack_27c;
-  int iStack_278;
+  undefined *puStack_278;
   int ***pppiStack_274;
-  int iStack_270;
+  undefined *puStack_270;
   undefined1 *puStack_26c;
   int **ppiStack_208;
   undefined4 uStack_204;
   undefined1 auStack_200 [16];
-  undefined4 uStack_1f0;
+  void *pvStack_1f0;
   undefined *puStack_1ec;
   undefined4 uStack_1e8;
   undefined4 uStack_138;
@@ -283,101 +292,101 @@ int * VSGameEndResponse::ReadData(int param_1,undefined4 param_2)
   undefined4 uStack_f4;
   undefined4 uStack_f0;
   undefined4 uStack_ec;
-  int iStack_b8;
+  LocalPlayer *pLStack_b8;
   undefined1 auStack_b4 [4];
   undefined *puStack_b0;
   undefined *puStack_9c;
-  int iStack_98;
+  undefined *puStack_98;
   int **ppiStack_94;
-  int iStack_90;
+  undefined *puStack_90;
   undefined1 *puStack_8c;
   int *piStack_1c;
   int iStack_18;
   
   if (cRam0141e20c == '\x01') {
-    uVar4 = *(undefined4 *)PTR_DAT_0127e77c;
+    uVar5 = *(undefined4 *)PTR_DAT_0127e77c;
   }
   else {
-    uVar4 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar4;
+    uVar5 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar5;
     cRam0141e20c = '\x01';
   }
-  iVar5 = func_0x00e919f4(uVar4);
-  BytesBuffer::_ctor(iVar5,param_2,0);
-  if (iVar5 != 0) {
-    piVar6 = (int *)BytesBuffer::ReadByte(iVar5,0);
-    *(char *)(param_1 + 9) = (char)piVar6;
-    return piVar6;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar5);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    bVar4 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->id = bVar4;
+    return;
   }
-  uVar4 = func_0x00e899f0();
+  uVar5 = func_0x00e899f0();
   cVar3 = cRam0141e210;
   iStack_18 = 0x1c0fb3;
   puStack_8c = auStack_200;
-  iStack_98 = _DAT_001c1ee8 + 0x1c0fee;
   puStack_9c = PTR____gxx_personality_sj0_0127c070;
-  iStack_90 = (_DAT_001c1eec | 1) + 0x1c1008;
+  puStack_98 = &UNK_0125aed4;
+  puStack_90 = &UNK_001c22ed;
   ppiStack_94 = &piStack_1c;
   piStack_1c = (int *)((int)register0x00000054 + -8);
   __Unwind_SjLj_Register(auStack_b4);
   if (cVar3 == '\0') {
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar7;
+    uVar6 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar7;
+    uVar6 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x253);
-    *(undefined4 *)PTR_DAT_0127df5c = uVar7;
+    uVar6 = func_0x00e8e7f8(0x253);
+    *(undefined4 *)PTR_DAT_0127df5c = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x254);
-    *(undefined4 *)PTR_DAT_0127de8c = uVar7;
+    uVar6 = func_0x00e8e7f8(0x254);
+    *(undefined4 *)PTR_DAT_0127de8c = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x255);
-    *(undefined4 *)PTR_DAT_0127df94 = uVar7;
+    uVar6 = func_0x00e8e7f8(0x255);
+    *(undefined4 *)PTR_DAT_0127df94 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x256);
-    *(undefined4 *)PTR_DAT_0127de04 = uVar7;
+    uVar6 = func_0x00e8e7f8(0x256);
+    *(undefined4 *)PTR_DAT_0127de04 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0xd7);
-    *(undefined4 *)PTR_DAT_0127cc68 = uVar7;
+    uVar6 = func_0x00e8e7f8(0xd7);
+    *(undefined4 *)PTR_DAT_0127cc68 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0xe2);
-    *(undefined4 *)PTR_DAT_0127caf4 = uVar7;
+    uVar6 = func_0x00e8e7f8(0xe2);
+    *(undefined4 *)PTR_DAT_0127caf4 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(7);
-    *(undefined4 *)PTR_DAT_0127c314 = uVar7;
+    uVar6 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0x36e);
-    *(undefined4 *)PTR_DAT_0127ec28 = uVar7;
+    uVar6 = func_0x00e8e7f8(0x36e);
+    *(undefined4 *)PTR_DAT_0127ec28 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar7;
+    uVar6 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e7f8(0xd);
-    *(undefined4 *)PTR_DAT_0127c318 = uVar7;
+    uVar6 = func_0x00e8e7f8(0xd);
+    *(undefined4 *)PTR_DAT_0127c318 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e864(0x8000010e);
-    *(undefined4 *)PTR_DAT_0127cb74 = uVar7;
+    uVar6 = func_0x00e8e864(0x8000010e);
+    *(undefined4 *)PTR_DAT_0127cb74 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e864(0x8000010f);
-    *(undefined4 *)PTR_DAT_0127cae0 = uVar7;
+    uVar6 = func_0x00e8e864(0x8000010f);
+    *(undefined4 *)PTR_DAT_0127cae0 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8e864(0x80000110);
-    *(undefined4 *)PTR_DAT_0127cacc = uVar7;
+    uVar6 = func_0x00e8e864(0x80000110);
+    *(undefined4 *)PTR_DAT_0127cacc = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8f1d0(0x47c);
-    *(undefined4 *)PTR_DAT_0127ecb4 = uVar7;
+    uVar6 = func_0x00e8f1d0(0x47c);
+    *(undefined4 *)PTR_DAT_0127ecb4 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8f1d0(0x47d);
-    *(undefined4 *)PTR_DAT_0127ecb8 = uVar7;
+    uVar6 = func_0x00e8f1d0(0x47d);
+    *(undefined4 *)PTR_DAT_0127ecb8 = uVar6;
     puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = func_0x00e8f1d0(0x47e);
+    uVar6 = func_0x00e8f1d0(0x47e);
     cRam0141e210 = '\x01';
-    *(undefined4 *)PTR_DAT_0127ecbc = uVar7;
+    *(undefined4 *)PTR_DAT_0127ecbc = uVar6;
   }
   puVar2 = PTR_DAT_0127cb14;
-  uVar10 = (uint)(cVar3 == '\0');
+  uVar14 = (uint)(cVar3 == '\0');
   uStack_134 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
   uStack_130 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
   uStack_12c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
@@ -403,136 +412,139 @@ int * VSGameEndResponse::ReadData(int param_1,undefined4 param_2)
     puStack_b0 = (undefined *)0xffffffff;
     func_0x00e97f1c();
   }
-  puVar9 = (undefined *)0xffffffff;
+  puVar13 = (undefined *)0xffffffff;
   puStack_b0 = (undefined *)0xffffffff;
-  iVar5 = GameApp::GetInstance(0,0);
-  if (iVar5 == 0) goto LAB_001c25b0;
+  pGVar7 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar7 == (GameApp *)0x0) goto LAB_001c25b0;
   puStack_b0 = (undefined *)0xffffffff;
-  unaff_r8 = GameApp::GetGameWorld(iVar5,0);
-  if (unaff_r8 == 0) {
+  unaff_r8 = GameApp::GetGameWorld(pGVar7,(void *)0x0);
+  if (unaff_r8 == (GameWorld *)0x0) {
 LAB_001c2566:
-    piVar6 = (int *)__Unwind_SjLj_Unregister(auStack_b4);
-    return piVar6;
+    __Unwind_SjLj_Unregister(auStack_b4);
+    return;
   }
-  uVar10 = 0xffffffff;
+  uVar14 = 0xffffffff;
   puStack_b0 = (undefined *)0xffffffff;
-  iStack_b8 = GameWorld::GetPlayer(unaff_r8,0);
-  puVar9 = PTR_DAT_0127cbe4;
+  pLStack_b8 = GameWorld::GetPlayer(unaff_r8,(void *)0x0);
+  puVar13 = PTR_DAT_0127cbe4;
   if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
     puStack_b0 = (undefined *)0xffffffff;
     func_0x00e97f1c();
   }
   puStack_b0 = (undefined *)0xffffffff;
-  iVar5 = Lobby::GetInstance(0,0);
-  if (iVar5 == 0) goto LAB_001c25a6;
-  puStack_b0 = (undefined *)0xffffffff;
-  Lobby::GetChannelID(iVar5,0);
-  if (iStack_b8 == 0) goto LAB_001c2566;
-  if (((*(byte *)(*(int *)puVar9 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar9 + 0x60) == 0)) {
+  pLVar8 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (pLVar8 == (Lobby *)0x0) {
+LAB_001c25a6:
     puStack_b0 = (undefined *)0xffffffff;
-    func_0x00e97f1c();
-  }
-  puVar9 = (undefined *)0xffffffff;
-  puStack_b0 = (undefined *)0xffffffff;
-  iVar5 = Lobby::GetInstance(0,0);
-  if (iVar5 == 0) {
-LAB_001c25b0:
-    puStack_b0 = puVar9;
     func_0x00e899f0();
-    puStack_b0 = (undefined *)uVar10;
-    func_0x00e899f0();
-    puStack_b0 = puVar2;
-    func_0x00e899f0();
-    puStack_b0 = (undefined *)0xffffffff;
-    func_0x001b2208(unaff_r8);
-    puStack_b0 = (undefined *)0xffffffff;
-    __Unwind_SjLj_Resume();
-    uVar7 = 0x1c25e1;
-    puStack_b0 = (undefined *)uVar4;
-    uVar11 = func_0x00e899f0();
   }
   else {
     puStack_b0 = (undefined *)0xffffffff;
-    iVar5 = Lobby::GetVSClock(iVar5,0);
-    if (iVar5 == 0) {
-LAB_001c25a6:
-      puStack_b0 = (undefined *)0xffffffff;
-      func_0x00e899f0();
-      goto LAB_001c25b0;
-    }
-    puVar9 = (undefined *)0xffffffff;
-    puStack_b0 = (undefined *)0xffffffff;
-    VSClock::StopAtEnd(iVar5,0);
-    puStack_b0 = (undefined *)0xffffffff;
-    uStack_1f0 = GameWorld::GetRemotePlayers(unaff_r8,0);
-    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    Lobby::GetChannelID(pLVar8,(void *)0x0);
+    if (pLStack_b8 == (LocalPlayer *)0x0) goto LAB_001c2566;
+    if (((*(byte *)(*(int *)puVar13 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar13 + 0x60) == 0)) {
       puStack_b0 = (undefined *)0xffffffff;
       func_0x00e97f1c();
     }
+    puVar13 = (undefined *)0xffffffff;
     puStack_b0 = (undefined *)0xffffffff;
-    iVar5 = GameApp::GetInstance(0,0);
-    if (iVar5 == 0) goto LAB_001c25a6;
-    puVar9 = (undefined *)0xffffffff;
-    puStack_b0 = (undefined *)0xffffffff;
-    iVar5 = GameApp::GetUserState(iVar5,0);
-    if (iVar5 == 0) goto LAB_001c25b0;
-    puStack_b0 = (undefined *)0xffffffff;
-    iVar5 = UserState::GetBattleStates(iVar5,0);
-    puVar9 = (undefined *)0x0;
-    if (iVar5 == 0) goto LAB_001c25a6;
-    puStack_1ec = puVar2;
-    uStack_1e8 = uVar4;
-    if (*(uint *)(iVar5 + 0xc) < 2) {
+    pLVar8 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar8 != (Lobby *)0x0) {
       puStack_b0 = (undefined *)0xffffffff;
-      func_0x00e89b48();
-      puStack_b0 = (undefined *)0xffffffff;
-      func_0x00e89944();
+      __this_01 = Lobby::GetVSClock(pLVar8,(void *)0x0);
+      if (__this_01 != (VSClock *)0x0) {
+        puVar13 = (undefined *)0xffffffff;
+        puStack_b0 = (undefined *)0xffffffff;
+        VSClock::StopAtEnd(__this_01,(void *)0x0);
+        puStack_b0 = (undefined *)0xffffffff;
+        pvStack_1f0 = GameWorld::GetRemotePlayers(unaff_r8,(void *)0x0);
+        if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0))
+        {
+          puStack_b0 = (undefined *)0xffffffff;
+          func_0x00e97f1c();
+        }
+        puStack_b0 = (undefined *)0xffffffff;
+        pGVar7 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if (pGVar7 != (GameApp *)0x0) {
+          puVar13 = (undefined *)0xffffffff;
+          puStack_b0 = (undefined *)0xffffffff;
+          __this_02 = GameApp::GetUserState(pGVar7,(void *)0x0);
+          if (__this_02 == (UserState *)0x0) goto LAB_001c25b0;
+          puStack_b0 = (undefined *)0xffffffff;
+          pvVar9 = UserState::GetBattleStates(__this_02,(void *)0x0);
+          puVar13 = (undefined *)0x0;
+          if (pvVar9 != (void *)0x0) {
+            puStack_1ec = puVar2;
+            uStack_1e8 = uVar5;
+            if (*(uint *)((int)pvVar9 + 0xc) < 2) {
+              puStack_b0 = (undefined *)0xffffffff;
+              func_0x00e89b48();
+              puStack_b0 = (undefined *)0xffffffff;
+              func_0x00e89944();
+            }
+            uVar15 = CONCAT44(*(undefined4 *)PTR_DAT_0127df5c,*(undefined4 *)((int)pvVar9 + 0x14));
+            puStack_b0 = (undefined *)0xffffffff;
+            uVar6 = 0x1c1367;
+            goto SUB_001c25e0;
+          }
+        }
+      }
+      goto LAB_001c25a6;
     }
-    uVar11 = CONCAT44(*(undefined4 *)PTR_DAT_0127df5c,*(undefined4 *)(iVar5 + 0x14));
-    puStack_b0 = (undefined *)0xffffffff;
-    uVar7 = 0x1c1367;
   }
-  iVar5 = (int)((ulonglong)uVar11 >> 0x20);
-  piVar6 = (int *)uVar11;
+LAB_001c25b0:
+  puStack_b0 = puVar13;
+  func_0x00e899f0();
+  puStack_b0 = (undefined *)uVar14;
+  func_0x00e899f0();
+  puStack_b0 = puVar2;
+  func_0x00e899f0();
+  puStack_b0 = (undefined *)0xffffffff;
+  func_0x001b2208(unaff_r8);
+  puStack_b0 = (undefined *)0xffffffff;
+  __Unwind_SjLj_Resume();
+  uVar6 = 0x1c25e1;
+  puStack_b0 = (undefined *)uVar5;
+  uVar15 = func_0x00e899f0();
+SUB_001c25e0:
+  iVar12 = (int)((ulonglong)uVar15 >> 0x20);
   pppiStack_274 = &ppiStack_208;
   puStack_26c = auStack_2a0;
-  iStack_278 = _DAT_001c271c + 0x1c2612;
   puStack_27c = PTR____gxx_personality_sj0_0127c070;
-  iStack_270 = (_DAT_001c2720 | 1) + 0x1c2626;
+  puStack_278 = &UNK_0125af28;
+  puStack_270 = &UNK_001c26c7;
   ppiStack_208 = &piStack_1c;
-  uStack_204 = uVar7;
+  uStack_204 = uVar6;
   __Unwind_SjLj_Register(auStack_294);
-  if (piVar6 != (int *)0x0) {
-    iVar8 = *piVar6;
-    if (((uint)*(byte *)(iVar5 + 0xa8) <= (uint)*(byte *)(iVar8 + 0xa8)) &&
-       (*(int *)(*(int *)(iVar8 + 0x58) + (uint)*(byte *)(iVar5 + 0xa8) * 4 + -4) == iVar5))
-    goto LAB_001c2684;
-    uStack_290 = 0xffffffff;
-    func_0x00e89e94(&iStack_29c,*(undefined4 *)(iVar8 + 0x18),iVar5);
-    uStack_290 = 1;
-    func_0x00e89b0c(iStack_29c);
-    uStack_290 = 2;
-    func_0x00e89944();
-    if ((undefined *)(iStack_29c + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar6 = (int *)(iStack_29c + -4);
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar6);
-        iVar5 = *piVar6;
-        bVar1 = (bool)hasExclusiveAccess(piVar6);
-      } while (!bVar1);
-      *piVar6 = iVar5 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar5 < 1) {
-        __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_29c + -0xc),auStack_298);
+  if ((int *)uVar15 != (int *)0x0) {
+    iVar10 = *(int *)uVar15;
+    if (((uint)*(byte *)(iVar10 + 0xa8) < (uint)*(byte *)(iVar12 + 0xa8)) ||
+       (*(int *)(*(int *)(iVar10 + 0x58) + (uint)*(byte *)(iVar12 + 0xa8) * 4 + -4) != iVar12)) {
+      uStack_290 = 0xffffffff;
+      func_0x00e89e94(&iStack_29c,*(undefined4 *)(iVar10 + 0x18),iVar12);
+      uStack_290 = 1;
+      func_0x00e89b0c(iStack_29c);
+      uStack_290 = 2;
+      func_0x00e89944();
+      if ((undefined *)(iStack_29c + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
+        piVar11 = (int *)(iStack_29c + -4);
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar11);
+          iVar12 = *piVar11;
+          bVar1 = (bool)hasExclusiveAccess(piVar11);
+        } while (!bVar1);
+        *piVar11 = iVar12 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar12 < 1) {
+          __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_29c + -0xc),auStack_298);
+        }
       }
     }
   }
-  piVar6 = (int *)0x0;
-LAB_001c2684:
   __Unwind_SjLj_Unregister(auStack_294);
-  return piVar6;
+  return;
 }
 
 
@@ -755,38 +767,43 @@ LAB_001c2684:
 /* WARNING: Removing unreachable block (ram,0x001c17fe) */
 /* WARNING: Removing unreachable block (ram,0x001c17fa) */
 /* WARNING: Removing unreachable block (ram,0x001c180c) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * VSGameEndResponse::ProcessLogic(undefined4 param_1)
+void VSGameEndResponse::ProcessLogic(VSGameEndResponse *__this,void *method)
 
 {
   bool bVar1;
   undefined *puVar2;
   char cVar3;
   undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
-  int iVar7;
-  undefined *puVar8;
+  GameApp *pGVar5;
+  Lobby *pLVar6;
+  VSClock *__this_00;
+  UserState *__this_01;
+  void *pvVar7;
+  int iVar8;
+  int *piVar9;
+  int iVar10;
+  undefined *puVar11;
   undefined4 unaff_r6;
-  int unaff_r8;
-  undefined8 uVar9;
+  GameWorld *unaff_r8;
+  undefined8 uVar12;
   undefined1 auStack_280 [4];
   int iStack_27c;
   undefined1 auStack_278 [4];
   undefined1 auStack_274 [4];
   undefined4 uStack_270;
   undefined *puStack_25c;
-  int iStack_258;
+  undefined *puStack_258;
   undefined1 **ppuStack_254;
-  int iStack_250;
+  undefined *puStack_250;
   undefined1 *puStack_24c;
   undefined1 *puStack_1e8;
   undefined4 uStack_1e4;
   undefined1 auStack_1e0 [16];
-  undefined4 uStack_1d0;
+  void *pvStack_1d0;
   undefined *puStack_1cc;
-  undefined4 uStack_1c8;
+  VSGameEndResponse *pVStack_1c8;
   undefined4 uStack_118;
   undefined4 uStack_114;
   undefined4 uStack_110;
@@ -807,77 +824,77 @@ int * VSGameEndResponse::ProcessLogic(undefined4 param_1)
   undefined4 uStack_d4;
   undefined4 uStack_d0;
   undefined4 uStack_cc;
-  int iStack_98;
+  LocalPlayer *pLStack_98;
   undefined1 auStack_94 [4];
-  undefined *puStack_90;
+  VSGameEndResponse *pVStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   cVar3 = cRam0141e210;
   puStack_6c = auStack_1e0;
-  iStack_78 = _DAT_001c1ee8 + 0x1c0fee;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (_DAT_001c1eec | 1) + 0x1c1008;
+  puStack_78 = &UNK_0125aed4;
+  puStack_70 = &UNK_001c22ed;
   puStack_74 = auStack_68 + 0x60;
   __Unwind_SjLj_Register(auStack_94);
   if (cVar3 == '\0') {
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0xcd);
     *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0xdc);
     *(undefined4 *)PTR_DAT_0127cbe4 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0x253);
     *(undefined4 *)PTR_DAT_0127df5c = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0x254);
     *(undefined4 *)PTR_DAT_0127de8c = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0x255);
     *(undefined4 *)PTR_DAT_0127df94 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0x256);
     *(undefined4 *)PTR_DAT_0127de04 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0xd7);
     *(undefined4 *)PTR_DAT_0127cc68 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0xe2);
     *(undefined4 *)PTR_DAT_0127caf4 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(7);
     *(undefined4 *)PTR_DAT_0127c314 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0x36e);
     unaff_r6 = 1;
     *(undefined4 *)PTR_DAT_0127ec28 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(1);
     *(undefined4 *)PTR_DAT_0127c380 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e7f8(0xd);
     *(undefined4 *)PTR_DAT_0127c318 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e864(0x8000010e);
     *(undefined4 *)PTR_DAT_0127cb74 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e864(0x8000010f);
     *(undefined4 *)PTR_DAT_0127cae0 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8e864(0x80000110);
     *(undefined4 *)PTR_DAT_0127cacc = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8f1d0(0x47c);
     *(undefined4 *)PTR_DAT_0127ecb4 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8f1d0(0x47d);
     *(undefined4 *)PTR_DAT_0127ecb8 = uVar4;
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     uVar4 = func_0x00e8f1d0(0x47e);
     cRam0141e210 = '\x01';
     *(undefined4 *)PTR_DAT_0127ecbc = uVar4;
@@ -905,139 +922,142 @@ int * VSGameEndResponse::ProcessLogic(undefined4 param_1)
   uStack_cc = uStack_10c;
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     func_0x00e97f1c();
   }
-  puVar8 = (undefined *)0xffffffff;
-  puStack_90 = (undefined *)0xffffffff;
-  iVar5 = GameApp::GetInstance(0,0);
-  if (iVar5 == 0) goto LAB_001c25b0;
-  puStack_90 = (undefined *)0xffffffff;
-  unaff_r8 = GameApp::GetGameWorld(iVar5,0);
-  if (unaff_r8 == 0) {
+  puVar11 = (undefined *)0xffffffff;
+  pVStack_90 = (VSGameEndResponse *)0xffffffff;
+  pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar5 == (GameApp *)0x0) goto LAB_001c25b0;
+  pVStack_90 = (VSGameEndResponse *)0xffffffff;
+  unaff_r8 = GameApp::GetGameWorld(pGVar5,(void *)0x0);
+  if (unaff_r8 == (GameWorld *)0x0) {
 LAB_001c2566:
-    piVar6 = (int *)__Unwind_SjLj_Unregister(auStack_94);
-    return piVar6;
+    __Unwind_SjLj_Unregister(auStack_94);
+    return;
   }
   unaff_r6 = 0xffffffff;
-  puStack_90 = (undefined *)0xffffffff;
-  iStack_98 = GameWorld::GetPlayer(unaff_r8,0);
-  puVar8 = PTR_DAT_0127cbe4;
+  pVStack_90 = (VSGameEndResponse *)0xffffffff;
+  pLStack_98 = GameWorld::GetPlayer(unaff_r8,(void *)0x0);
+  puVar11 = PTR_DAT_0127cbe4;
   if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
-    puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     func_0x00e97f1c();
   }
-  puStack_90 = (undefined *)0xffffffff;
-  iVar5 = Lobby::GetInstance(0,0);
-  if (iVar5 == 0) goto LAB_001c25a6;
-  puStack_90 = (undefined *)0xffffffff;
-  Lobby::GetChannelID(iVar5,0);
-  if (iStack_98 == 0) goto LAB_001c2566;
-  if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
-    puStack_90 = (undefined *)0xffffffff;
-    func_0x00e97f1c();
-  }
-  puVar8 = (undefined *)0xffffffff;
-  puStack_90 = (undefined *)0xffffffff;
-  iVar5 = Lobby::GetInstance(0,0);
-  if (iVar5 == 0) {
-LAB_001c25b0:
-    puStack_90 = puVar8;
+  pVStack_90 = (VSGameEndResponse *)0xffffffff;
+  pLVar6 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (pLVar6 == (Lobby *)0x0) {
+LAB_001c25a6:
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
     func_0x00e899f0();
-    puStack_90 = (undefined *)unaff_r6;
-    func_0x00e899f0();
-    puStack_90 = puVar2;
-    func_0x00e899f0();
-    puStack_90 = (undefined *)0xffffffff;
-    func_0x001b2208(unaff_r8);
-    puStack_90 = (undefined *)0xffffffff;
-    __Unwind_SjLj_Resume();
-    uVar4 = 0x1c25e1;
-    puStack_90 = (undefined *)param_1;
-    uVar9 = func_0x00e899f0();
   }
   else {
-    puStack_90 = (undefined *)0xffffffff;
-    iVar5 = Lobby::GetVSClock(iVar5,0);
-    if (iVar5 == 0) {
-LAB_001c25a6:
-      puStack_90 = (undefined *)0xffffffff;
-      func_0x00e899f0();
-      goto LAB_001c25b0;
-    }
-    puVar8 = (undefined *)0xffffffff;
-    puStack_90 = (undefined *)0xffffffff;
-    VSClock::StopAtEnd(iVar5,0);
-    puStack_90 = (undefined *)0xffffffff;
-    uStack_1d0 = GameWorld::GetRemotePlayers(unaff_r8,0);
-    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
-      puStack_90 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
+    Lobby::GetChannelID(pLVar6,(void *)0x0);
+    if (pLStack_98 == (LocalPlayer *)0x0) goto LAB_001c2566;
+    if (((*(byte *)(*(int *)puVar11 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar11 + 0x60) == 0)) {
+      pVStack_90 = (VSGameEndResponse *)0xffffffff;
       func_0x00e97f1c();
     }
-    puStack_90 = (undefined *)0xffffffff;
-    iVar5 = GameApp::GetInstance(0,0);
-    if (iVar5 == 0) goto LAB_001c25a6;
-    puVar8 = (undefined *)0xffffffff;
-    puStack_90 = (undefined *)0xffffffff;
-    iVar5 = GameApp::GetUserState(iVar5,0);
-    if (iVar5 == 0) goto LAB_001c25b0;
-    puStack_90 = (undefined *)0xffffffff;
-    iVar5 = UserState::GetBattleStates(iVar5,0);
-    puVar8 = (undefined *)0x0;
-    if (iVar5 == 0) goto LAB_001c25a6;
-    puStack_1cc = puVar2;
-    uStack_1c8 = param_1;
-    if (*(uint *)(iVar5 + 0xc) < 2) {
-      puStack_90 = (undefined *)0xffffffff;
-      func_0x00e89b48();
-      puStack_90 = (undefined *)0xffffffff;
-      func_0x00e89944();
+    puVar11 = (undefined *)0xffffffff;
+    pVStack_90 = (VSGameEndResponse *)0xffffffff;
+    pLVar6 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (pLVar6 != (Lobby *)0x0) {
+      pVStack_90 = (VSGameEndResponse *)0xffffffff;
+      __this_00 = Lobby::GetVSClock(pLVar6,(void *)0x0);
+      if (__this_00 != (VSClock *)0x0) {
+        puVar11 = (undefined *)0xffffffff;
+        pVStack_90 = (VSGameEndResponse *)0xffffffff;
+        VSClock::StopAtEnd(__this_00,(void *)0x0);
+        pVStack_90 = (VSGameEndResponse *)0xffffffff;
+        pvStack_1d0 = GameWorld::GetRemotePlayers(unaff_r8,(void *)0x0);
+        if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0))
+        {
+          pVStack_90 = (VSGameEndResponse *)0xffffffff;
+          func_0x00e97f1c();
+        }
+        pVStack_90 = (VSGameEndResponse *)0xffffffff;
+        pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if (pGVar5 != (GameApp *)0x0) {
+          puVar11 = (undefined *)0xffffffff;
+          pVStack_90 = (VSGameEndResponse *)0xffffffff;
+          __this_01 = GameApp::GetUserState(pGVar5,(void *)0x0);
+          if (__this_01 == (UserState *)0x0) goto LAB_001c25b0;
+          pVStack_90 = (VSGameEndResponse *)0xffffffff;
+          pvVar7 = UserState::GetBattleStates(__this_01,(void *)0x0);
+          puVar11 = (undefined *)0x0;
+          if (pvVar7 != (void *)0x0) {
+            puStack_1cc = puVar2;
+            pVStack_1c8 = __this;
+            if (*(uint *)((int)pvVar7 + 0xc) < 2) {
+              pVStack_90 = (VSGameEndResponse *)0xffffffff;
+              func_0x00e89b48();
+              pVStack_90 = (VSGameEndResponse *)0xffffffff;
+              func_0x00e89944();
+            }
+            uVar12 = CONCAT44(*(undefined4 *)PTR_DAT_0127df5c,*(undefined4 *)((int)pvVar7 + 0x14));
+            pVStack_90 = (VSGameEndResponse *)0xffffffff;
+            uVar4 = 0x1c1367;
+            goto SUB_001c25e0;
+          }
+        }
+      }
+      goto LAB_001c25a6;
     }
-    uVar9 = CONCAT44(*(undefined4 *)PTR_DAT_0127df5c,*(undefined4 *)(iVar5 + 0x14));
-    puStack_90 = (undefined *)0xffffffff;
-    uVar4 = 0x1c1367;
   }
-  iVar5 = (int)((ulonglong)uVar9 >> 0x20);
-  piVar6 = (int *)uVar9;
+LAB_001c25b0:
+  pVStack_90 = (VSGameEndResponse *)puVar11;
+  func_0x00e899f0();
+  pVStack_90 = (VSGameEndResponse *)unaff_r6;
+  func_0x00e899f0();
+  pVStack_90 = (VSGameEndResponse *)puVar2;
+  func_0x00e899f0();
+  pVStack_90 = (VSGameEndResponse *)0xffffffff;
+  func_0x001b2208(unaff_r8);
+  pVStack_90 = (VSGameEndResponse *)0xffffffff;
+  __Unwind_SjLj_Resume();
+  uVar4 = 0x1c25e1;
+  pVStack_90 = __this;
+  uVar12 = func_0x00e899f0();
+SUB_001c25e0:
+  iVar10 = (int)((ulonglong)uVar12 >> 0x20);
   ppuStack_254 = &puStack_1e8;
   puStack_24c = auStack_280;
-  iStack_258 = _DAT_001c271c + 0x1c2612;
   puStack_25c = PTR____gxx_personality_sj0_0127c070;
-  iStack_250 = (_DAT_001c2720 | 1) + 0x1c2626;
+  puStack_258 = &UNK_0125af28;
+  puStack_250 = &UNK_001c26c7;
   puStack_1e8 = auStack_68 + 0x60;
   uStack_1e4 = uVar4;
   __Unwind_SjLj_Register(auStack_274);
-  if (piVar6 != (int *)0x0) {
-    iVar7 = *piVar6;
-    if (((uint)*(byte *)(iVar5 + 0xa8) <= (uint)*(byte *)(iVar7 + 0xa8)) &&
-       (*(int *)(*(int *)(iVar7 + 0x58) + (uint)*(byte *)(iVar5 + 0xa8) * 4 + -4) == iVar5))
-    goto LAB_001c2684;
-    uStack_270 = 0xffffffff;
-    func_0x00e89e94(&iStack_27c,*(undefined4 *)(iVar7 + 0x18),iVar5);
-    uStack_270 = 1;
-    func_0x00e89b0c(iStack_27c);
-    uStack_270 = 2;
-    func_0x00e89944();
-    if ((undefined *)(iStack_27c + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar6 = (int *)(iStack_27c + -4);
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar6);
-        iVar5 = *piVar6;
-        bVar1 = (bool)hasExclusiveAccess(piVar6);
-      } while (!bVar1);
-      *piVar6 = iVar5 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar5 < 1) {
-        __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_27c + -0xc),auStack_278);
+  if ((int *)uVar12 != (int *)0x0) {
+    iVar8 = *(int *)uVar12;
+    if (((uint)*(byte *)(iVar8 + 0xa8) < (uint)*(byte *)(iVar10 + 0xa8)) ||
+       (*(int *)(*(int *)(iVar8 + 0x58) + (uint)*(byte *)(iVar10 + 0xa8) * 4 + -4) != iVar10)) {
+      uStack_270 = 0xffffffff;
+      func_0x00e89e94(&iStack_27c,*(undefined4 *)(iVar8 + 0x18),iVar10);
+      uStack_270 = 1;
+      func_0x00e89b0c(iStack_27c);
+      uStack_270 = 2;
+      func_0x00e89944();
+      if ((undefined *)(iStack_27c + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
+        piVar9 = (int *)(iStack_27c + -4);
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar9);
+          iVar10 = *piVar9;
+          bVar1 = (bool)hasExclusiveAccess(piVar9);
+        } while (!bVar1);
+        *piVar9 = iVar10 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar10 < 1) {
+          __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_27c + -0xc),auStack_278);
+        }
       }
     }
   }
-  piVar6 = (int *)0x0;
-LAB_001c2684:
   __Unwind_SjLj_Unregister(auStack_274);
-  return piVar6;
+  return;
 }
 
 

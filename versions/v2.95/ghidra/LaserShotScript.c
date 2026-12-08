@@ -1,13 +1,15 @@
 // LaserShotScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void LaserShotScript__set_GunType (LaserShotScript_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0xb9960
 
-void LaserShotScript::set_GunType(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void LaserShotScript::set_GunType(LaserShotScript *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x2c) = param_2;
+  __this->gunType = value;
   return;
 }
 
@@ -16,10 +18,13 @@ void LaserShotScript::set_GunType(int param_1,undefined4 param_2)
 // void LaserShotScript___ctor (LaserShotScript_o* __this, const MethodInfo* method);
 // RVA 0xbb254
 
-void LaserShotScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void LaserShotScript::_ctor(LaserShotScript *__this,void *method)
 
 {
   undefined4 uVar1;
+  Timer *__this_00;
   
   if (cRam0141ca20 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127ccb4;
@@ -29,19 +34,19 @@ void LaserShotScript::_ctor(int param_1)
     *(undefined4 *)PTR_DAT_0127ccb4 = uVar1;
     cRam0141ca20 = '\x01';
   }
-  *(undefined1 *)(param_1 + 0x24) = 1;
-  *(undefined4 *)(param_1 + 0x58) = 0x40000000;
-  *(undefined4 *)(param_1 + 0x68) = 0x41800000;
-  *(undefined4 *)(param_1 + 0x74) = 0x42480000;
-  uVar1 = func_0x00e919f4(uVar1);
-  Timer::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x78) = uVar1;
+  __this->isLocal = true;
+  __this->life = 2.0;
+  __this->gravity = 16.0;
+  __this->initAngel = 50.0;
+  __this_00 = (Timer *)func_0x00e919f4(uVar1);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->laserTimer = __this_00;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -52,83 +57,83 @@ void LaserShotScript::_ctor(int param_1)
 
 /* WARNING: Removing unreachable block (ram,0x001993d4) */
 /* WARNING: Removing unreachable block (ram,0x001993d6) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-float LaserShotScript::Start(int param_1)
+void LaserShotScript::Start(LaserShotScript *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  undefined4 uVar3;
+  float extraout_r0;
+  Timer *pTVar3;
+  float extraout_r0_00;
   int iVar4;
-  float fVar5;
-  undefined4 uVar6;
-  int iVar7;
-  int iVar8;
-  undefined4 extraout_s0;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  undefined4 extraout_r0_03;
+  undefined4 uVar5;
+  TimerInfo *pTVar6;
+  TimerInfo *pTVar7;
+  float fVar8;
   undefined4 extraout_s1;
   undefined8 uVar9;
   undefined4 extraout_s1_00;
   undefined8 in_d16;
   
-  uVar3 = UnityEngine.Time::get_time(0,0);
-  *(undefined4 *)(param_1 + 0x60) = uVar3;
-  iVar4 = *(int *)(param_1 + 0x78);
-  if (iVar4 == 0) {
-    iVar4 = func_0x00e899f0();
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->createdTime = extraout_r0;
+  pTVar3 = __this->laserTimer;
+  if (pTVar3 == (Timer *)0x0) {
+    pTVar3 = (Timer *)func_0x00e899f0();
   }
-  iVar7 = *(int *)(iVar4 + 8);
-  uVar3 = UnityEngine.Time::get_time(0,0,0,0);
-  iVar8 = 0;
-  if (iVar7 != 0) {
-    *(undefined4 *)(iVar7 + 8) = uVar3;
-    iVar8 = *(int *)(iVar4 + 8);
+  pTVar6 = pTVar3->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  pTVar7 = (TimerInfo *)0x0;
+  if (pTVar6 != (TimerInfo *)0x0) {
+    pTVar6->lastDoTime = extraout_r0_00;
+    pTVar7 = pTVar3->info;
   }
-  if (iVar7 != 0 && iVar8 != 0) {
-    *(undefined4 *)(iVar8 + 0xc) = 0x3e4ccccd;
-    *(undefined1 *)(iVar4 + 0xc) = 1;
-    return 1.4013e-45;
+  if (pTVar6 != (TimerInfo *)0x0 && pTVar7 != (TimerInfo *)0x0) {
+    pTVar7->interval = 0.2;
+    pTVar3->start = true;
+    return;
   }
   iVar4 = func_0x00e899f0();
   iVar4 = *(int *)(iVar4 + 8);
-  fVar5 = (float)UnityEngine.Time::get_time(0,0);
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
   if (iVar4 != 0) {
-    *(float *)(iVar4 + 8) = fVar5;
-    return fVar5;
+    *(undefined4 *)(iVar4 + 8) = extraout_r0_01;
+    return;
   }
   iVar4 = func_0x00e899f0();
   if (*(char *)(iVar4 + 0xc) != '\0') {
-    uVar3 = UnityEngine.Time::get_time(0,0);
+    UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
     iVar4 = *(int *)(iVar4 + 8);
     if (iVar4 == 0) {
       iVar4 = func_0x00e899f0();
       if (*(int *)(iVar4 + 8) != 0) {
-        return *(float *)(*(int *)(iVar4 + 8) + 0xc);
+        return;
       }
       iVar4 = func_0x00e899f0(0);
       if (*(char *)(iVar4 + 0xc) == '\0') {
-        return 0.0;
+        return;
       }
-      uVar6 = UnityEngine.Time::get_time(0,0);
+      fVar8 = UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
       iVar4 = *(int *)(iVar4 + 8);
-      uVar3 = extraout_s0;
       if (iVar4 != 0) {
-        in_d16 = CONCAT44(uVar6,uVar6);
-        uVar3 = *(undefined4 *)(iVar4 + 8);
+        in_d16 = CONCAT44(extraout_r0_03,extraout_r0_03);
+        fVar8 = *(float *)(iVar4 + 8);
       }
-      uVar9 = FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,uVar3),2,0x20);
+      FloatVectorSub(in_d16,CONCAT44(extraout_s1_00,fVar8),2,0x20);
       if (iVar4 != 0) {
-        fVar5 = *(float *)(iVar4 + 0xc);
-        if ((float)uVar9 < *(float *)(iVar4 + 0xc)) {
-          fVar5 = (float)uVar9;
-        }
-        return fVar5;
+        return;
       }
-      iVar4 = func_0x00e899f0(uVar6);
+      iVar4 = func_0x00e899f0();
       if (cRam0141dc80 == '\0') {
-        uVar3 = func_0x00e8f1d0(0x3d9);
-        *(undefined4 *)PTR_DAT_0127e770 = uVar3;
-        uVar3 = func_0x00e8f1d0(0x130);
-        *(undefined4 *)PTR_DAT_0127cf80 = uVar3;
+        uVar5 = func_0x00e8f1d0(0x3d9);
+        *(undefined4 *)PTR_DAT_0127e770 = uVar5;
+        uVar5 = func_0x00e8f1d0(0x130);
+        *(undefined4 *)PTR_DAT_0127cf80 = uVar5;
         cRam0141dc80 = '\x01';
       }
       puVar2 = PTR_DAT_0127e770;
@@ -146,16 +151,16 @@ float LaserShotScript::Start(int param_1)
       }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      fVar5 = (float)(*pcRam014249f4)(iVar4);
-      return fVar5;
+      (*pcRam014249f4)(iVar4);
+      return;
     }
-    uVar9 = FloatVectorSub(CONCAT44(uVar3,uVar3),CONCAT44(extraout_s1,*(undefined4 *)(iVar4 + 8)),2,
-                           0x20);
+    uVar9 = FloatVectorSub(CONCAT44(extraout_r0_02,extraout_r0_02),
+                           CONCAT44(extraout_s1,*(undefined4 *)(iVar4 + 8)),2,0x20);
     if (*(float *)(iVar4 + 0xc) < (float)uVar9) {
-      return 1.4013e-45;
+      return;
     }
   }
-  return 0.0;
+  return;
 }
 
 
@@ -163,26 +168,25 @@ float LaserShotScript::Start(int param_1)
 // void LaserShotScript__Update (LaserShotScript_o* __this, const MethodInfo* method);
 // RVA 0xbb2f8
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void LaserShotScript::Update(int param_1)
+void LaserShotScript::Update(LaserShotScript *__this,void *method)
 
 {
-  undefined4 uVar1;
+  undefined4 extraout_r0;
+  undefined8 uVar1;
   float fVar2;
-  undefined8 uVar3;
-  undefined4 uVar4;
   undefined8 unaff_d8;
   
-  uVar4 = *(undefined4 *)(param_1 + 0x70);
-  uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-  uVar3 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar4),CONCAT44(uVar1,uVar1),2)
-  ;
+  fVar2 = __this->deltaTime;
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  uVar1 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),fVar2),
+                         CONCAT44(extraout_r0,extraout_r0),2);
   fVar2 = 0.0;
-  if ((float)uVar3 < _UNK_000bf338) {
-    fVar2 = (float)uVar3;
+  if ((float)uVar1 < 0.03) {
+    fVar2 = (float)uVar1;
   }
-  *(float *)(param_1 + 0x70) = fVar2;
+  __this->deltaTime = fVar2;
   return;
 }
 
@@ -191,37 +195,78 @@ void LaserShotScript::Update(int param_1)
 // void LaserShotScript__OnTriggerStay (LaserShotScript_o* __this, UnityEngine_Collider_o* other, const MethodInfo* method);
 // RVA 0xbb33c
 
-void LaserShotScript::OnTriggerStay(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void LaserShotScript::OnTriggerStay
+               (LaserShotScript *__this,UnityEngine_Collider *other,void *method)
 
 {
-  char cVar1;
-  undefined *puVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  int *piVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  uint uVar10;
-  int *piVar11;
-  undefined4 uVar12;
-  undefined4 uVar13;
-  undefined4 extraout_s1;
-  undefined8 uVar14;
-  undefined4 extraout_s1_00;
+  undefined1 auVar1 [12];
+  undefined1 auVar2 [12];
+  undefined1 auVar3 [12];
+  undefined1 auVar4 [12];
+  undefined1 auVar5 [12];
+  undefined1 auVar6 [12];
+  undefined1 auVar7 [12];
+  undefined *puVar8;
+  bool bVar9;
+  undefined4 uVar10;
+  GameApp *pGVar11;
+  GameWorld *pGVar12;
+  LocalPlayer *__this_00;
+  Weapon *pWVar13;
+  DamageProperty *__this_01;
+  int iVar14;
+  float extraout_r0;
+  PlayerHitPlayerRequest *__this_02;
+  System_String *pSVar15;
+  Enemy *__this_03;
+  UnityEngine_Transform *method_00;
+  UnityEngine_GameObject *__this_04;
+  int iVar16;
+  GameMode *pGVar17;
+  RemotePlayer *__this_05;
+  NetworkManager *__this_06;
+  uint uVar18;
+  Weapon *__this_07;
+  int *piVar19;
+  float extraout_s0;
+  undefined8 extraout_var;
+  UnityEngine_Vector3 UVar20;
+  undefined1 auVar21 [12];
+  UnityEngine_Vector3 a;
+  undefined1 auVar22 [12];
+  ulonglong extraout_var_00;
+  ulonglong extraout_var_01;
+  undefined1 auVar23 [12];
+  ulonglong extraout_var_02;
+  ulonglong extraout_var_03;
+  ulonglong extraout_var_04;
+  ulonglong extraout_var_05;
+  ulonglong extraout_var_06;
+  undefined1 auVar24 [12];
+  float x;
+  undefined4 extraout_s3;
+  float d;
+  undefined4 extraout_s3_00;
+  float y;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  float z;
+  float extraout_s5;
+  float extraout_s5_00;
+  float fVar25;
   undefined8 unaff_d8;
+  undefined8 uVar26;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 b_00;
   undefined8 uStack_78;
-  undefined4 uStack_70;
+  float fStack_70;
   undefined1 auStack_6c [12];
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
+  undefined1 auStack_60 [12];
   undefined8 uStack_54;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
+  float fStack_4c;
+  undefined1 auStack_48 [12];
   undefined4 uStack_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
@@ -229,228 +274,278 @@ void LaserShotScript::OnTriggerStay(int param_1,int param_2)
   undefined4 *puStack_2c;
   
   if (cRam0141ca24 == '\0') {
-    uVar3 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar3;
-    uVar3 = func_0x00e8e7f8(0xe4);
-    *(undefined4 *)PTR_DAT_0127ca9c = uVar3;
-    uVar3 = func_0x00e8e7f8(0xf3);
-    *(undefined4 *)PTR_DAT_0127cb6c = uVar3;
-    uVar3 = func_0x00e8e7f8(0xe3);
-    *(undefined4 *)PTR_DAT_0127cac4 = uVar3;
-    uVar3 = func_0x00e8e7f8(0xd5);
-    *(undefined4 *)PTR_DAT_0127cc1c = uVar3;
-    uVar3 = func_0x00e8e7f8(0xe1);
-    *(undefined4 *)PTR_DAT_0127cc34 = uVar3;
-    uVar3 = func_0x00e8e7f8(0x48b);
-    *(undefined4 *)PTR_DAT_0127d374 = uVar3;
-    uVar3 = func_0x00e8f1d0(0x136);
-    *(undefined4 *)PTR_DAT_0127cf98 = uVar3;
+    uVar10 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar10;
+    uVar10 = func_0x00e8e7f8(0xe4);
+    *(undefined4 *)PTR_DAT_0127ca9c = uVar10;
+    uVar10 = func_0x00e8e7f8(0xf3);
+    *(undefined4 *)PTR_DAT_0127cb6c = uVar10;
+    uVar10 = func_0x00e8e7f8(0xe3);
+    *(undefined4 *)PTR_DAT_0127cac4 = uVar10;
+    uVar10 = func_0x00e8e7f8(0xd5);
+    *(undefined4 *)PTR_DAT_0127cc1c = uVar10;
+    uVar10 = func_0x00e8e7f8(0xe1);
+    *(undefined4 *)PTR_DAT_0127cc34 = uVar10;
+    uVar10 = func_0x00e8e7f8(0x48b);
+    *(undefined4 *)PTR_DAT_0127d374 = uVar10;
+    uVar10 = func_0x00e8f1d0(0x136);
+    *(undefined4 *)PTR_DAT_0127cf98 = uVar10;
     cRam0141ca24 = '\x01';
   }
-  puVar2 = PTR_DAT_0127cb14;
+  puVar8 = PTR_DAT_0127cb14;
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar4 = GameApp::GetInstance(0,0);
-  if (((iVar4 != 0) && (iVar4 = GameApp::GetGameWorld(iVar4,0), iVar4 != 0)) &&
-     (iVar5 = GameWorld::GetPlayer(iVar4,0), iVar5 != 0)) {
-    piVar6 = (int *)Player::GetWeapon(iVar5,0);
-    iVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ca9c);
-    DamageProperty::_ctor(iVar7,0);
-    uVar3 = *(undefined4 *)(param_1 + 0x34);
-    uVar12 = *(undefined4 *)(param_1 + 0x38);
-    uVar13 = *(undefined4 *)(param_1 + 0x3c);
+  pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (((pGVar11 != (GameApp *)0x0) &&
+      (pGVar12 = GameApp::GetGameWorld(pGVar11,(void *)0x0), pGVar12 != (GameWorld *)0x0)) &&
+     (__this_00 = GameWorld::GetPlayer(pGVar12,(void *)0x0), __this_00 != (LocalPlayer *)0x0)) {
+    pWVar13 = Player::GetWeapon((Player *)__this_00,(void *)0x0);
+    __this_01 = (DamageProperty *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ca9c);
+    UVar20.y = (float)(int)extraout_var;
+    UVar20.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    UVar20.x = extraout_s0;
+    DamageProperty::_ctor(__this_01,(void *)0x0);
     uStack_38 = 0;
     uStack_3c = 0;
     uStack_34 = 0;
-    UnityEngine.Vector3::_ctor(&uStack_3c,0,0x3e3851ec,0,0);
-    UnityEngine.Vector3::op_Addition(&uStack_48,0,uVar3,uVar12,uVar13);
-    UnityEngine.Vector3::op_Multiply
-              (*(undefined4 *)(param_1 + 0x40),&uStack_54,0,uStack_48,uStack_44,uStack_40);
-    if (iVar7 == 0) goto LAB_000bf940;
-    *(undefined4 *)(iVar7 + 0x10) = uStack_4c;
-    *(undefined8 *)(iVar7 + 8) = uStack_54;
-    uVar14 = FPToFixed(CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 0x5c)),0,0,3,0x20);
-    *(int *)(iVar7 + 0x14) = (int)uVar14;
-    iVar8 = UnityEngine.Random::Range((int)uVar14,0,0,100,0);
-    *(bool *)(iVar7 + 0x28) = iVar8 < 0x3c;
-    cVar1 = *(char *)(param_1 + 0x24);
-    *(char *)(iVar7 + 0x29) = cVar1;
-    *(undefined4 *)(iVar7 + 0x18) = *(undefined4 *)(param_1 + 0x2c);
-    piVar11 = (int *)0x0;
-    if (piVar6 != (int *)0x0) {
-      uVar10 = (uint)*(byte *)(*(int *)PTR_DAT_0127cb6c + 0xa8);
-      piVar11 = (int *)0x0;
-      if ((uVar10 <= *(byte *)(*piVar6 + 0xa8)) &&
-         (*(int *)(*(int *)(*piVar6 + 0x58) + uVar10 * 4 + -4) == *(int *)PTR_DAT_0127cb6c)) {
-        piVar11 = piVar6;
+    UnityEngine.Vector3::_ctor(UVar20,x,y,z,&uStack_3c);
+    b.y = (float)extraout_s4;
+    b.x = (float)extraout_s3;
+    b.z = extraout_s5;
+    UVar20 = UnityEngine.Vector3::op_Addition(auStack_48,UVar20,b,(void *)0x0);
+    auVar21._4_8_ = UVar20._4_8_;
+    auVar21._0_4_ = __this->hitForce;
+    a._0_8_ = auVar21._0_8_;
+    a.z = UVar20.z;
+    UVar20 = UnityEngine.Vector3::op_Multiply(&uStack_54,a,d,(void *)0x0);
+    if (__this_01 == (DamageProperty *)0x0) goto LAB_000bf940;
+    (__this_01->hitForce).z = fStack_4c;
+    (__this_01->hitForce).x = (float)(undefined4)uStack_54;
+    (__this_01->hitForce).y = (float)uStack_54._4_4_;
+    auVar22._4_8_ = UVar20._4_8_;
+    auVar22._0_4_ = __this->damage;
+    auVar23._8_4_ = UVar20.z;
+    auVar23._0_8_ = FPToFixed(auVar22._0_8_,0,0,3,0x20);
+    __this_01->damage = (int)auVar23._0_8_;
+    iVar14 = UnityEngine.Random::Range((void *)0x0,0,100,(void *)0x0);
+    __this_01->criticalAttack = iVar14 < 0x3c;
+    bVar9 = __this->isLocal;
+    __this_01->isLocal = bVar9;
+    __this_01->wType = __this->gunType;
+    __this_07 = (Weapon *)0x0;
+    if (pWVar13 != (Weapon *)0x0) {
+      uVar18 = (uint)*(byte *)(*(int *)PTR_DAT_0127cb6c + 0xa8);
+      __this_07 = (Weapon *)0x0;
+      if ((uVar18 <= *(byte *)((int)pWVar13->klass + 0xa8)) &&
+         (*(int *)(*(int *)((int)pWVar13->klass + 0x58) + uVar18 * 4 + -4) ==
+          *(int *)PTR_DAT_0127cb6c)) {
+        __this_07 = pWVar13;
       }
     }
-    if (cVar1 == '\0') {
-      if (*(int *)(param_1 + 0x78) == 0) goto LAB_000bf940;
-      iVar8 = Timer::Ready(*(int *)(param_1 + 0x78),0);
-      if (iVar8 != 1) {
+    if (bVar9 == false) {
+      if (__this->laserTimer == (Timer *)0x0) goto LAB_000bf940;
+      bVar9 = Timer::Ready(__this->laserTimer,(void *)0x0);
+      if (!bVar9) {
         return;
       }
     }
     else {
-      if (piVar11 == (int *)0x0) goto LAB_000bf940;
-      func_0x00e97d5c(&uStack_30,0x1b,piVar11);
-      iVar8 = (*(code *)*puStack_2c)(uStack_30);
-      if (iVar8 == 0) {
+      if (__this_07 == (Weapon *)0x0) goto LAB_000bf940;
+      func_0x00e97d5c(&uStack_30,0x1b,__this_07);
+      iVar14 = (*(code *)*puStack_2c)(uStack_30);
+      auVar1._8_4_ = 0;
+      auVar1._0_8_ = extraout_var_00;
+      auVar23 = auVar1 << 0x20;
+      if (iVar14 == 0) {
         return;
       }
     }
-    if (*(char *)(param_1 + 0x24) == '\0') {
-      if (*(int *)(param_1 + 0x78) == 0) goto LAB_000bf940;
-      Timer::Do(*(int *)(param_1 + 0x78),0);
+    if (__this->isLocal == false) {
+      if (__this->laserTimer == (Timer *)0x0) goto LAB_000bf940;
+      Timer::Do(__this->laserTimer,(void *)0x0);
     }
     else {
-      if (piVar11 == (int *)0x0) goto LAB_000bf940;
-      iVar8 = UnityEngine.Time::get_time(0,0);
-      piVar11[3] = iVar8;
-      Weapon::SetLastAttackTimeShared(piVar11,0);
+      if (__this_07 == (Weapon *)0x0) goto LAB_000bf940;
+      UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+      auVar2._8_4_ = 0;
+      auVar2._0_8_ = extraout_var_01;
+      auVar23 = auVar2 << 0x20;
+      __this_07->lastAttackTime = extraout_r0;
+      Weapon::SetLastAttackTimeShared(__this_07,(void *)0x0);
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
       func_0x00e97f1c();
+      auVar3._8_4_ = 0;
+      auVar3._0_8_ = extraout_var_02;
+      auVar23 = auVar3 << 0x20;
     }
-    iVar8 = Enemy::GetEnemyByCollider(0,param_2,0);
-    if ((iVar8 == 0) || (iVar9 = UnityEngine.Object::get_name(iVar8,0), iVar9 == 0))
-    goto LAB_000bf940;
-    iVar9 = System.String::StartsWith(iVar9,*(undefined4 *)PTR_DAT_0127cf98,0);
-    if (iVar9 == 1) {
-      if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    __this_02 = (PlayerHitPlayerRequest *)Enemy::GetEnemyByCollider((void *)0x0,other,(void *)0x0);
+    if ((__this_02 == (PlayerHitPlayerRequest *)0x0) ||
+       (pSVar15 = UnityEngine.Object::get_name((UnityEngine_Object *)__this_02,(void *)0x0),
+       pSVar15 == (System_String *)0x0)) goto LAB_000bf940;
+    bVar9 = System.String::StartsWith(pSVar15,*(System_String **)PTR_DAT_0127cf98,(void *)0x0);
+    if (bVar9) {
+      if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance(0,0);
-      if (iVar4 != 0) {
-        iVar4 = GameApp::GetGameWorld(iVar4,0);
-        uVar3 = UnityEngine.Object::get_name(iVar8,0);
-        if (iVar4 != 0) {
-          iVar4 = GameWorld::GetEnemyByID(iVar4,uVar3,0);
-          if (iVar4 == 0) {
+      pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar11 != (GameApp *)0x0) {
+        pGVar12 = GameApp::GetGameWorld(pGVar11,(void *)0x0);
+        pSVar15 = UnityEngine.Object::get_name((UnityEngine_Object *)__this_02,(void *)0x0);
+        if (pGVar12 != (GameWorld *)0x0) {
+          __this_03 = GameWorld::GetEnemyByID(pGVar12,pSVar15,(void *)0x0);
+          if (__this_03 == (Enemy *)0x0) {
             return;
           }
-          iVar5 = Enemy::GetTransform(iVar4,0);
-          if (iVar5 != 0) {
-            UnityEngine.Transform::get_position(&uStack_60,iVar5,0);
-            UnityEngine.Vector3::get_up(auStack_6c,0,0);
-            UnityEngine.Vector3::op_Addition(&uStack_78,0,uStack_60,uStack_5c,uStack_58);
-            *(undefined4 *)(iVar7 + 0x24) = uStack_70;
-            *(undefined8 *)(iVar7 + 0x1c) = uStack_78;
-            Enemy::HitEnemy(iVar4,iVar7,0);
+          method_00 = Enemy::GetTransform(__this_03,(void *)0x0);
+          if (method_00 != (UnityEngine_Transform *)0x0) {
+            UnityEngine.Transform::get_position((UnityEngine_Transform *)auStack_60,method_00);
+            UVar20 = UnityEngine.Vector3::get_up(auStack_6c,(void *)0x0);
+            b_00.y = (float)extraout_s4_00;
+            b_00.x = (float)extraout_s3_00;
+            b_00.z = extraout_s5_00;
+            UnityEngine.Vector3::op_Addition(&uStack_78,UVar20,b_00,(void *)0x0);
+            (__this_01->hitpoint).z = fStack_70;
+            (__this_01->hitpoint).x = (float)(undefined4)uStack_78;
+            (__this_01->hitpoint).y = (float)uStack_78._4_4_;
+            Enemy::HitEnemy(__this_03,__this_01,(void *)0x0);
             return;
           }
         }
       }
       goto LAB_000bf940;
     }
-    if ((param_2 == 0) || (iVar7 = UnityEngine.Component::get_gameObject(param_2,0), iVar7 == 0))
-    goto LAB_000bf940;
-    iVar7 = UnityEngine.GameObject::get_layer(iVar7,0);
-    piVar6 = (int *)PTR_DAT_0127cc1c;
-    iVar9 = *(int *)PTR_DAT_0127cc1c;
-    if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+    if ((other == (UnityEngine_Collider *)0x0) ||
+       (__this_04 = UnityEngine.Component::get_gameObject
+                              ((UnityEngine_Component *)other,(void *)0x0),
+       __this_04 == (UnityEngine_GameObject *)0x0)) goto LAB_000bf940;
+    iVar14 = UnityEngine.GameObject::get_layer(__this_04,(void *)0x0);
+    piVar19 = (int *)PTR_DAT_0127cc1c;
+    iVar16 = *(int *)PTR_DAT_0127cc1c;
+    if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar9 = *piVar6;
+      auVar4._8_4_ = 0;
+      auVar4._0_8_ = extraout_var_03;
+      auVar23 = auVar4 << 0x20;
+      iVar16 = *piVar19;
     }
-    if (iVar7 == *(int *)(*(int *)(iVar9 + 0x50) + 0x24)) {
-      if (*(char *)(param_1 + 0x24) == '\0') {
+    if (iVar14 == *(int *)(*(int *)(iVar16 + 0x50) + 0x24)) {
+      if (__this->isLocal == false) {
         return;
       }
-      if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+      if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar7 = GameApp::GetInstance(0,0);
-      if ((iVar7 == 0) || (iVar7 = GameApp::GetGameMode(iVar7,0), iVar7 == 0)) goto LAB_000bf940;
-      iVar7 = GameMode::IsVSMode(iVar7,0);
-      if (iVar7 != 1) {
+      pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar11 == (GameApp *)0x0) ||
+         (pGVar17 = GameApp::GetGameMode(pGVar11,(void *)0x0), pGVar17 == (GameMode *)0x0))
+      goto LAB_000bf940;
+      bVar9 = GameMode::IsVSMode(pGVar17,(void *)0x0);
+      if (!bVar9) {
         return;
       }
-      if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+      if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar7 = GameApp::GetInstance(0,0);
-      if ((iVar7 == 0) || (iVar7 = GameApp::GetGameMode(iVar7,0), iVar7 == 0)) goto LAB_000bf940;
-      piVar6 = (int *)0x0;
-      iVar7 = GameMode::IsTeamMode(iVar7,0);
-      if (iVar7 == 1) {
-        uVar3 = UnityEngine.Object::get_name(iVar8,0);
-        uVar3 = System.Int32::Parse(0,uVar3,0);
-        iVar4 = GameWorld::GetRemotePlayerByUserID(iVar4,uVar3,0);
-        if (iVar4 == 0) {
+      pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar11 == (GameApp *)0x0) ||
+         (pGVar17 = GameApp::GetGameMode(pGVar11,(void *)0x0), pGVar17 == (GameMode *)0x0))
+      goto LAB_000bf940;
+      piVar19 = (int *)0x0;
+      bVar9 = GameMode::IsTeamMode(pGVar17,(void *)0x0);
+      if (bVar9) {
+        pSVar15 = UnityEngine.Object::get_name((UnityEngine_Object *)__this_02,(void *)0x0);
+        iVar14 = System.Int32::Parse((void *)0x0,pSVar15,(void *)0x0);
+        __this_05 = GameWorld::GetRemotePlayerByUserID(pGVar12,iVar14,(void *)0x0);
+        if (__this_05 == (RemotePlayer *)0x0) {
           return;
         }
-        iVar4 = Player::IsSameTeam(iVar4,iVar5,0);
-        if (iVar4 != 0) {
+        bVar9 = Player::IsSameTeam((Player *)__this_05,(Player *)__this_00,(void *)0x0);
+        if (bVar9) {
           return;
         }
       }
-      uVar12 = *(undefined4 *)(param_1 + 0x5c);
-      uVar3 = UnityEngine.Object::get_name(iVar8,0);
-      uVar3 = System.Int32::Parse(0,uVar3,0);
-      uVar14 = FPToFixed(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar12),0,0,3,0x20);
-      iVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc34);
-      PlayerHitPlayerRequest::_ctor(iVar8,(int)uVar14,uVar3,0,8);
-      if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+      fVar25 = __this->damage;
+      pSVar15 = UnityEngine.Object::get_name((UnityEngine_Object *)__this_02,(void *)0x0);
+      iVar14 = System.Int32::Parse((void *)0x0,pSVar15,(void *)0x0);
+      uVar26 = FPToFixed(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),fVar25),0,0,3,0x20);
+      __this_02 = (PlayerHitPlayerRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cc34);
+      PlayerHitPlayerRequest::_ctor(__this_02,(short)uVar26,iVar14,false,8,(void *)0x0);
+      if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance(0,0);
-      if (iVar4 == 0) goto LAB_000bf940;
-      iVar4 = GameApp::GetNetworkManager(iVar4,0);
-      if (iVar4 != 0) goto LAB_000bf92c;
+      pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar11 == (GameApp *)0x0) goto LAB_000bf940;
+      __this_06 = GameApp::GetNetworkManager(pGVar11,(void *)0x0);
+      if (__this_06 != (NetworkManager *)0x0) goto LAB_000bf92c;
       func_0x00e899f0();
+      auVar5._8_4_ = 0;
+      auVar5._0_8_ = extraout_var_04;
+      auVar23 = auVar5 << 0x20;
     }
-    iVar4 = UnityEngine.GameObject::get_layer(iVar8,0);
-    iVar5 = *piVar6;
-    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+    iVar14 = UnityEngine.GameObject::get_layer((UnityEngine_GameObject *)__this_02,(void *)0x0);
+    iVar16 = *piVar19;
+    if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar5 = *piVar6;
+      auVar6._8_4_ = 0;
+      auVar6._0_8_ = extraout_var_05;
+      auVar23 = auVar6 << 0x20;
+      iVar16 = *piVar19;
     }
-    if (iVar4 != *(int *)(*(int *)(iVar5 + 0x50) + 0x40)) {
+    if (iVar14 != *(int *)(*(int *)(iVar16 + 0x50) + 0x40)) {
       return;
     }
-    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
       func_0x00e97f1c();
+      auVar7._8_4_ = 0;
+      auVar7._0_8_ = extraout_var_06;
+      auVar23 = auVar7 << 0x20;
     }
-    iVar4 = GameApp::GetInstance(0,0);
-    if ((iVar4 != 0) && (iVar4 = GameApp::GetGameMode(iVar4,0), iVar4 != 0)) {
-      iVar4 = GameMode::get_ModePlay(iVar4,0);
-      if (iVar4 != 9) {
+    pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar11 != (GameApp *)0x0) &&
+       (pGVar17 = GameApp::GetGameMode(pGVar11,(void *)0x0), pGVar17 != (GameMode *)0x0)) {
+      iVar14 = GameMode::get_ModePlay(pGVar17,(void *)0x0);
+      if (iVar14 != 9) {
         return;
       }
-      if (*(char *)(param_1 + 0x24) == '\0') {
+      if (__this->isLocal == false) {
         return;
       }
-      uVar3 = UnityEngine.Object::get_name(iVar8,0);
-      uVar3 = CMIGift::GetIdByName(0,uVar3,0);
-      uVar14 = FPToFixed(CONCAT44(extraout_s1_00,*(undefined4 *)(param_1 + 0x5c)),0,0,3,0x20);
-      iVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d374);
-      PlayerHitItemRequest::_ctor(iVar8,(int)uVar14,uVar3,0,8);
-      if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+      pSVar15 = UnityEngine.Object::get_name((UnityEngine_Object *)__this_02,(void *)0x0);
+      iVar14 = CMIGift::GetIdByName((void *)0x0,pSVar15,(void *)0x0);
+      auVar24._4_8_ = auVar23._4_8_;
+      auVar24._0_4_ = __this->damage;
+      uVar26 = FPToFixed(auVar24._0_8_,0,0,3,0x20);
+      __this_02 = (PlayerHitPlayerRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d374);
+      PlayerHitItemRequest::_ctor
+                ((PlayerHitItemRequest *)__this_02,(short)uVar26,iVar14,false,8,(void *)0x0);
+      if (((*(byte *)(*(int *)puVar8 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar8 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance(0,0);
-      if ((iVar4 != 0) && (iVar4 = GameApp::GetNetworkManager(iVar4,0), iVar4 != 0)) {
+      pGVar11 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar11 != (GameApp *)0x0) &&
+         (__this_06 = GameApp::GetNetworkManager(pGVar11,(void *)0x0),
+         __this_06 != (NetworkManager *)0x0)) {
 LAB_000bf92c:
-        NetworkManager::SendRequest(iVar4,iVar8,0);
+        NetworkManager::SendRequest(__this_06,__this_02,(void *)0x0);
         return;
       }
     }
   }
 LAB_000bf940:
-  iVar4 = func_0x00e899f0();
-  *(undefined4 *)(iVar4 + 0x10) = 0x3cf5c28f;
-  *(undefined4 *)(iVar4 + 0x14) = 0x3d75c28f;
-  *(undefined4 *)(iVar4 + 0x18) = 0x3dcccccd;
+  iVar14 = func_0x00e899f0();
+  *(undefined4 *)(iVar14 + 0x10) = 0x3cf5c28f;
+  *(undefined4 *)(iVar14 + 0x14) = 0x3d75c28f;
+  *(undefined4 *)(iVar14 + 0x18) = 0x3dcccccd;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(iVar4);
+  (*pcRam014249f4)(iVar14);
   return;
 }
 

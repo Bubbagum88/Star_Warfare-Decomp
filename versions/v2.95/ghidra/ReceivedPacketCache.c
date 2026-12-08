@@ -1,13 +1,17 @@
 // ReceivedPacketCache - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void ReceivedPacketCache___ctor (ReceivedPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19e0dc
 
-int ReceivedPacketCache::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ReceivedPacketCache::_ctor(ReceivedPacketCache *__this,void *method)
 
 {
   undefined4 uVar1;
+  SynQueue *__this_00;
+  void *method_00;
   
   if (cRam0141dd3c == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e888;
@@ -15,12 +19,13 @@ int ReceivedPacketCache::_ctor(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x301);
     *(undefined4 *)PTR_DAT_0127e888 = uVar1;
+    method = (void *)0x1;
     cRam0141dd3c = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  SynQueue::_ctor(uVar1,10000);
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  return param_1;
+  __this_00 = (SynQueue *)func_0x00e919f4(uVar1,method);
+  SynQueue::_ctor(__this_00,10000,method_00);
+  __this->synQueue = __this_00;
+  return;
 }
 
 
@@ -28,121 +33,131 @@ int ReceivedPacketCache::_ctor(int param_1)
 // Il2CppObject* ReceivedPacketCache__RetrivePacket (ReceivedPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19f4dc
 
-undefined4 ReceivedPacketCache::RetrivePacket(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * ReceivedPacketCache::RetrivePacket(ReceivedPacketCache *__this,void *method)
 
 {
   int iVar1;
-  uint uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
+  SynQueue *pSVar2;
+  uint uVar3;
+  SynQueue *pSVar4;
+  int iVar5;
+  int iVar6;
+  undefined4 uVar7;
+  undefined4 *puVar8;
   undefined4 extraout_r3;
   undefined4 extraout_r3_00;
   undefined4 extraout_r3_01;
-  undefined4 uVar6;
-  int iVar7;
+  undefined4 uVar9;
+  void *pvVar10;
   int unaff_r5;
-  int *piVar8;
+  int *piVar11;
   uint unaff_r6;
-  uint uVar9;
+  uint uVar12;
   uint unaff_r10;
-  undefined8 uVar10;
+  undefined8 uVar13;
   
-  iVar1 = *(int *)(param_1 + 8);
-  if (iVar1 == 0) {
-    iVar1 = func_0x00e899f0();
+  pSVar2 = __this->synQueue;
+  if (pSVar2 == (SynQueue *)0x0) {
+    uVar13 = func_0x00e899f0();
+    method = (void *)((ulonglong)uVar13 >> 0x20);
+    pSVar2 = (SynQueue *)uVar13;
   }
-  iVar7 = *(int *)(iVar1 + 0x10);
-  if (iVar7 != 0) {
-    unaff_r6 = *(uint *)(iVar7 + 0xc);
-    unaff_r10 = *(uint *)(iVar1 + 8);
-    unaff_r5 = *(int *)(iVar1 + 0xc) + 1;
-    uVar2 = ___modsi3(unaff_r5,unaff_r6);
-    if (uVar2 == unaff_r10) {
-      return 0;
+  pvVar10 = pSVar2->elements;
+  pSVar4 = pSVar2;
+  if (pvVar10 != (void *)0x0) {
+    unaff_r6 = *(uint *)((int)pvVar10 + 0xc);
+    unaff_r10 = pSVar2->tail;
+    unaff_r5 = pSVar2->head + 1;
+    uVar3 = ___modsi3(unaff_r5,unaff_r6);
+    if (uVar3 == unaff_r10) {
+      return (void *)0x0;
     }
-    if (unaff_r6 <= uVar2) {
+    if (unaff_r6 <= uVar3) {
       func_0x00e89b48();
       func_0x00e89944();
-      unaff_r6 = *(uint *)(iVar7 + 0xc);
+      unaff_r6 = *(uint *)((int)pvVar10 + 0xc);
     }
-    iVar3 = ___modsi3(unaff_r5,unaff_r6);
-    if (*(int *)(iVar7 + iVar3 * 4 + 0x10) == 0) {
-      return 0;
+    uVar13 = ___modsi3(unaff_r5,unaff_r6);
+    method = (void *)((ulonglong)uVar13 >> 0x20);
+    pSVar4 = *(SynQueue **)((int)pvVar10 + (int)uVar13 * 4 + 0x10);
+    if (pSVar4 == (SynQueue *)0x0) {
+      return (void *)0x0;
     }
-    iVar7 = *(int *)(iVar1 + 0x10);
-    if (iVar7 != 0) {
-      uVar9 = *(uint *)(iVar7 + 0xc);
-      uVar2 = ___modsi3(*(int *)(iVar1 + 0xc) + 1,uVar9);
-      *(uint *)(iVar1 + 0xc) = uVar2;
-      if (uVar9 <= uVar2) {
+    pvVar10 = pSVar2->elements;
+    if (pvVar10 != (void *)0x0) {
+      uVar12 = *(uint *)((int)pvVar10 + 0xc);
+      uVar3 = ___modsi3(pSVar2->head + 1,uVar12);
+      pSVar2->head = uVar3;
+      if (uVar12 <= uVar3) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      return *(undefined4 *)(iVar7 + uVar2 * 4 + 0x10);
+      return *(void **)((int)pvVar10 + uVar3 * 4 + 0x10);
     }
   }
-  uVar4 = 0;
-  uVar10 = func_0x00e899f0();
-  iVar7 = *(int *)((int)uVar10 + 8);
-  uVar10 = CONCAT44((int)((ulonglong)uVar10 >> 0x20),iVar7);
-  if (iVar7 == 0) {
-    uVar10 = func_0x00e899f0();
+  uVar7 = 0;
+  uVar13 = func_0x00e899f0(pSVar4,method);
+  iVar5 = *(int *)((int)uVar13 + 8);
+  uVar13 = CONCAT44((int)((ulonglong)uVar13 >> 0x20),iVar5);
+  if (iVar5 == 0) {
+    uVar13 = func_0x00e899f0();
   }
-  puVar5 = (undefined4 *)((ulonglong)uVar10 >> 0x20);
-  iVar7 = (int)uVar10;
-  piVar8 = *(int **)(iVar7 + 0x10);
-  if (piVar8 == (int *)0x0) {
+  puVar8 = (undefined4 *)((ulonglong)uVar13 >> 0x20);
+  iVar5 = (int)uVar13;
+  piVar11 = *(int **)(iVar5 + 0x10);
+  if (piVar11 == (int *)0x0) {
     func_0x00e899f0();
   }
   else {
-    uVar9 = *(uint *)(iVar7 + 8);
-    uVar2 = piVar8[3];
-    iVar3 = ___modsi3(uVar9 + 1,uVar2);
-    if (iVar3 == *(int *)(iVar7 + 0xc)) {
-      return 0;
+    uVar12 = *(uint *)(iVar5 + 8);
+    uVar3 = piVar11[3];
+    iVar6 = ___modsi3(uVar12 + 1,uVar3);
+    if (iVar6 == *(int *)(iVar5 + 0xc)) {
+      return (void *)0x0;
     }
-    uVar6 = extraout_r3;
-    if (uVar2 <= uVar9) {
+    uVar9 = extraout_r3;
+    if (uVar3 <= uVar12) {
       func_0x00e89b48();
       func_0x00e89944();
-      uVar6 = extraout_r3_00;
+      uVar9 = extraout_r3_00;
     }
-    if ((puVar5 != (undefined4 *)0x0) &&
-       (iVar3 = func_0x00e87760(*(undefined4 *)(*piVar8 + 0x18),*puVar5), uVar6 = extraout_r3_01,
-       iVar3 == 0)) goto LAB_001a3bfe;
-    piVar8[uVar9 + 4] = (int)puVar5;
-    if (*(int *)(iVar7 + 0x10) != 0) {
-      uVar4 = ___modsi3(*(int *)(iVar7 + 8) + 1,*(undefined4 *)(*(int *)(iVar7 + 0x10) + 0xc),
-                        *(int *)(iVar7 + 8),uVar6,iVar1,unaff_r10,uVar4,unaff_r5,unaff_r6);
-      *(undefined4 *)(iVar7 + 8) = uVar4;
-      return 1;
+    if ((puVar8 != (undefined4 *)0x0) &&
+       (iVar6 = func_0x00e87760(*(undefined4 *)(*piVar11 + 0x18),*puVar8), uVar9 = extraout_r3_01,
+       iVar6 == 0)) goto LAB_001a3bfe;
+    piVar11[uVar12 + 4] = (int)puVar8;
+    if (*(int *)(iVar5 + 0x10) != 0) {
+      uVar7 = ___modsi3(*(int *)(iVar5 + 8) + 1,*(undefined4 *)(*(int *)(iVar5 + 0x10) + 0xc),
+                        *(int *)(iVar5 + 8),uVar9,pSVar2,unaff_r10,uVar7,unaff_r5,unaff_r6);
+      *(undefined4 *)(iVar5 + 8) = uVar7;
+      return (void *)0x1;
     }
   }
   func_0x00e899f0();
 LAB_001a3bfe:
   func_0x00e89c8c();
-  iVar1 = func_0x00199dc4();
-  iVar7 = *(int *)(iVar1 + 0x10);
-  if (iVar7 != 0) {
-    uVar2 = 0;
+  iVar5 = func_0x00199dc4();
+  iVar6 = *(int *)(iVar5 + 0x10);
+  if (iVar6 != 0) {
+    uVar3 = 0;
     do {
-      if ((int)*(uint *)(iVar7 + 0xc) <= (int)uVar2) goto LAB_001a3c40;
-      if (*(uint *)(iVar7 + 0xc) <= uVar2) {
+      if ((int)*(uint *)(iVar6 + 0xc) <= (int)uVar3) goto LAB_001a3c40;
+      if (*(uint *)(iVar6 + 0xc) <= uVar3) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iVar3 = uVar2 * 4;
-      uVar2 = uVar2 + 1;
-      *(undefined4 *)(iVar7 + iVar3 + 0x10) = 0;
-      iVar7 = *(int *)(iVar1 + 0x10);
-    } while (iVar7 != 0);
+      iVar1 = uVar3 * 4;
+      uVar3 = uVar3 + 1;
+      *(undefined4 *)(iVar6 + iVar1 + 0x10) = 0;
+      iVar6 = *(int *)(iVar5 + 0x10);
+    } while (iVar6 != 0);
   }
   func_0x00e899f0();
 LAB_001a3c40:
-  *(undefined4 *)(iVar1 + 8) = 1;
-  *(undefined4 *)(iVar1 + 0xc) = 0;
-  return 1;
+  *(undefined4 *)(iVar5 + 8) = 1;
+  *(undefined4 *)(iVar5 + 0xc) = 0;
+  return (void *)0x1;
 }
 
 
@@ -150,69 +165,86 @@ LAB_001a3c40:
 // bool ReceivedPacketCache__isEmpty (ReceivedPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19f4f4
 
-uint ReceivedPacketCache::isEmpty(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool ReceivedPacketCache::isEmpty(ReceivedPacketCache *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined *puVar3;
-  int iVar4;
-  undefined4 uVar5;
-  uint uVar6;
+  bool bVar4;
+  undefined1 uVar5;
+  SynQueue *pSVar6;
   int iVar7;
-  int iVar8;
-  undefined8 uVar9;
+  undefined4 uVar8;
+  ReceivedPacketCache *__this_00;
+  void *pvVar9;
+  System_String *a;
+  undefined **method_00;
+  void *method_01;
+  undefined **extraout_r1;
+  int iVar10;
+  undefined8 uVar11;
+  undefined8 uVar12;
   undefined4 uStack_38;
   undefined4 *puStack_34;
   
-  iVar4 = *(int *)(param_1 + 8);
-  if (iVar4 != 0) {
-    param_2 = *(int *)(iVar4 + 0x10);
+  pSVar6 = __this->synQueue;
+  if (pSVar6 != (SynQueue *)0x0) {
+    method = pSVar6->elements;
   }
-  if (iVar4 != 0 && param_2 != 0) {
-    iVar8 = *(int *)(iVar4 + 8);
-    iVar4 = ___modsi3(*(int *)(iVar4 + 0xc) + 1,*(undefined4 *)(param_2 + 0xc));
-    return (uint)(iVar4 == iVar8);
+  if (pSVar6 != (SynQueue *)0x0 && method != (void *)0x0) {
+    iVar10 = pSVar6->tail;
+    iVar7 = ___modsi3(pSVar6->head + 1,*(undefined4 *)((int)method + 0xc));
+    return iVar7 == iVar10;
   }
-  uVar9 = func_0x00e899f0();
-  iVar4 = (int)uVar9;
+  uVar11 = func_0x00e899f0();
+  iVar7 = (int)uVar11;
   if (cRam0141dd38 == '\0') {
-    uVar5 = func_0x00e8e7f8(0x300);
-    *(undefined4 *)PTR_DAT_0127e820 = uVar5;
-    uVar5 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
-    uVar5 = func_0x00e8f1d0(0x429);
+    uVar8 = func_0x00e8e7f8(0x300);
+    *(undefined4 *)PTR_DAT_0127e820 = uVar8;
+    uVar8 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
+    uVar8 = func_0x00e8f1d0(0x429);
     cRam0141dd38 = '\x01';
-    *(undefined4 *)PTR_DAT_0127ea14 = uVar5;
+    *(undefined4 *)PTR_DAT_0127ea14 = uVar8;
   }
   puVar3 = PTR_DAT_0127ea14;
   puVar2 = PTR_DAT_0127e820;
   puVar1 = PTR_DAT_0127c380;
-  iVar8 = *(int *)(iVar4 + 0x34);
-  while (iVar8 != 0) {
-    uVar6 = isEmpty();
-    if (uVar6 != 0) {
-      return uVar6;
-    }
-    if (*(int *)(iVar4 + 0x34) == 0) break;
-    uVar5 = RetrivePacket();
-    iVar8 = func_0x001a2a3c(uVar5,*(undefined4 *)puVar2);
-    if (iVar8 != 0) {
-      uVar5 = UnityEngine.Application::get_loadedLevelName(0,0);
-      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
-        func_0x00e97f1c();
+  __this_00 = *(ReceivedPacketCache **)(iVar7 + 0x34);
+  if (__this_00 != (ReceivedPacketCache *)0x0) {
+    method_00 = &PTR_DAT_0127ea14;
+    do {
+      bVar4 = isEmpty(__this_00,method_00);
+      if (bVar4) {
+        return true;
       }
-      iVar7 = System.String::op_Equality(0,uVar5,*(undefined4 *)puVar3,0);
-      if ((iVar7 == 1) && (99 < *(byte *)(iVar8 + 8))) {
-        return (uint)*(byte *)(iVar8 + 8);
+      if (*(ReceivedPacketCache **)(iVar7 + 0x34) == (ReceivedPacketCache *)0x0) break;
+      pvVar9 = RetrivePacket(*(ReceivedPacketCache **)(iVar7 + 0x34),method_01);
+      uVar12 = func_0x001a2a3c(pvVar9,*(undefined4 *)puVar2);
+      method_00 = (undefined **)((ulonglong)uVar12 >> 0x20);
+      iVar10 = (int)uVar12;
+      if (iVar10 != 0) {
+        a = UnityEngine.Application::get_loadedLevelName((void *)0x0,(void *)0x0);
+        if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
+        {
+          func_0x00e97f1c();
+        }
+        bVar4 = System.String::op_Equality((void *)0x0,a,*(System_String **)puVar3,(void *)0x0);
+        if ((bVar4) && (99 < *(byte *)(iVar10 + 8))) {
+          return (bool)*(byte *)(iVar10 + 8);
+        }
+        func_0x00e97d5c(&uStack_38,6,iVar10);
+        (*(code *)*puStack_34)(uStack_38,(int)((ulonglong)uVar11 >> 0x20));
+        method_00 = extraout_r1;
       }
-      func_0x00e97d5c(&uStack_38,6,iVar8);
-      (*(code *)*puStack_34)(uStack_38,(int)((ulonglong)uVar9 >> 0x20));
-    }
-    iVar8 = *(int *)(iVar4 + 0x34);
+      __this_00 = *(ReceivedPacketCache **)(iVar7 + 0x34);
+    } while (__this_00 != (ReceivedPacketCache *)0x0);
   }
-  uVar6 = func_0x00e899f0();
-  return uVar6;
+  uVar5 = func_0x00e899f0();
+  return (bool)uVar5;
 }
 
 
@@ -220,37 +252,43 @@ uint ReceivedPacketCache::isEmpty(int param_1,int param_2)
 // void ReceivedPacketCache__Clear (ReceivedPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19f94c
 
-void ReceivedPacketCache::Clear(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ReceivedPacketCache::Clear(ReceivedPacketCache *__this,void *method)
 
 {
   int iVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
+  SynQueue *pSVar2;
+  uint uVar3;
+  void *extraout_r1;
+  void *pvVar4;
+  uint uVar5;
   
-  iVar2 = *(int *)(param_1 + 8);
-  if (iVar2 == 0) {
+  pSVar2 = __this->synQueue;
+  if (pSVar2 == (SynQueue *)0x0) {
     return;
   }
-  iVar3 = *(int *)(iVar2 + 0x10);
-  if (iVar3 != 0) {
-    uVar4 = 0;
+  pvVar4 = pSVar2->elements;
+  if (pvVar4 != (void *)0x0) {
+    uVar5 = 0;
     do {
-      if ((int)*(uint *)(iVar3 + 0xc) <= (int)uVar4) goto LAB_001a3c40;
-      if (*(uint *)(iVar3 + 0xc) <= uVar4) {
-        func_0x00e89b48();
+      uVar3 = *(uint *)((int)pvVar4 + 0xc);
+      if ((int)uVar3 <= (int)uVar5) goto LAB_001a3c40;
+      if (uVar3 <= uVar5) {
+        func_0x00e89b48(uVar3,method);
         func_0x00e89944();
+        method = extraout_r1;
       }
-      iVar1 = uVar4 * 4;
-      uVar4 = uVar4 + 1;
-      *(undefined4 *)(iVar3 + iVar1 + 0x10) = 0;
-      iVar3 = *(int *)(iVar2 + 0x10);
-    } while (iVar3 != 0);
+      iVar1 = uVar5 * 4;
+      uVar5 = uVar5 + 1;
+      *(undefined4 *)((int)pvVar4 + iVar1 + 0x10) = 0;
+      pvVar4 = pSVar2->elements;
+    } while (pvVar4 != (void *)0x0);
   }
   func_0x00e899f0();
 LAB_001a3c40:
-  *(undefined4 *)(iVar2 + 8) = 1;
-  *(undefined4 *)(iVar2 + 0xc) = 0;
+  pSVar2->tail = 1;
+  pSVar2->head = 0;
   return;
 }
 
@@ -259,73 +297,75 @@ LAB_001a3c40:
 // void ReceivedPacketCache__AddPacket (ReceivedPacketCache_o* __this, Il2CppObject* p, const MethodInfo* method);
 // RVA 0x19fb74
 
-undefined4 ReceivedPacketCache::AddPacket(int param_1,undefined4 *param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ReceivedPacketCache::AddPacket(ReceivedPacketCache *__this,void *p,void *method)
 
 {
   int iVar1;
-  int iVar2;
+  SynQueue *pSVar2;
   int iVar3;
-  undefined4 uVar4;
-  int *piVar5;
+  int *piVar4;
+  int iVar5;
   uint uVar6;
   uint uVar7;
   undefined8 uVar8;
   
-  iVar2 = *(int *)(param_1 + 8);
-  if (iVar2 == 0) {
+  pSVar2 = __this->synQueue;
+  if (pSVar2 == (SynQueue *)0x0) {
     uVar8 = func_0x00e899f0();
-    param_2 = (undefined4 *)((ulonglong)uVar8 >> 0x20);
-    iVar2 = (int)uVar8;
+    p = (void *)((ulonglong)uVar8 >> 0x20);
+    pSVar2 = (SynQueue *)uVar8;
   }
-  piVar5 = *(int **)(iVar2 + 0x10);
-  if (piVar5 == (int *)0x0) {
+  piVar4 = pSVar2->elements;
+  if (piVar4 == (int *)0x0) {
     func_0x00e899f0();
   }
   else {
-    uVar7 = *(uint *)(iVar2 + 8);
-    uVar6 = piVar5[3];
+    uVar7 = pSVar2->tail;
+    uVar6 = piVar4[3];
     iVar3 = ___modsi3(uVar7 + 1,uVar6);
-    if (iVar3 == *(int *)(iVar2 + 0xc)) {
-      return 0;
+    if (iVar3 == pSVar2->head) {
+      return;
     }
     if (uVar6 <= uVar7) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    if ((param_2 != (undefined4 *)0x0) &&
-       (iVar3 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),*param_2), iVar3 == 0))
+    if ((p != (undefined4 *)0x0) &&
+       (iVar3 = func_0x00e87760(*(undefined4 *)(*piVar4 + 0x18),*(undefined4 *)p), iVar3 == 0))
     goto LAB_001a3bfe;
-    piVar5[uVar7 + 4] = (int)param_2;
-    if (*(int *)(iVar2 + 0x10) != 0) {
-      uVar4 = ___modsi3(*(int *)(iVar2 + 8) + 1,*(undefined4 *)(*(int *)(iVar2 + 0x10) + 0xc));
-      *(undefined4 *)(iVar2 + 8) = uVar4;
-      return 1;
+    piVar4[uVar7 + 4] = (int)p;
+    if (pSVar2->elements != (void *)0x0) {
+      iVar3 = ___modsi3(pSVar2->tail + 1,*(undefined4 *)((int)pSVar2->elements + 0xc));
+      pSVar2->tail = iVar3;
+      return;
     }
   }
   func_0x00e899f0();
 LAB_001a3bfe:
   func_0x00e89c8c();
-  iVar2 = func_0x00199dc4();
-  iVar3 = *(int *)(iVar2 + 0x10);
-  if (iVar3 != 0) {
+  iVar3 = func_0x00199dc4();
+  iVar5 = *(int *)(iVar3 + 0x10);
+  if (iVar5 != 0) {
     uVar6 = 0;
     do {
-      if ((int)*(uint *)(iVar3 + 0xc) <= (int)uVar6) goto LAB_001a3c40;
-      if (*(uint *)(iVar3 + 0xc) <= uVar6) {
+      if ((int)*(uint *)(iVar5 + 0xc) <= (int)uVar6) goto LAB_001a3c40;
+      if (*(uint *)(iVar5 + 0xc) <= uVar6) {
         func_0x00e89b48();
         func_0x00e89944();
       }
       iVar1 = uVar6 * 4;
       uVar6 = uVar6 + 1;
-      *(undefined4 *)(iVar3 + iVar1 + 0x10) = 0;
-      iVar3 = *(int *)(iVar2 + 0x10);
-    } while (iVar3 != 0);
+      *(undefined4 *)(iVar5 + iVar1 + 0x10) = 0;
+      iVar5 = *(int *)(iVar3 + 0x10);
+    } while (iVar5 != 0);
   }
   func_0x00e899f0();
 LAB_001a3c40:
-  *(undefined4 *)(iVar2 + 8) = 1;
-  *(undefined4 *)(iVar2 + 0xc) = 0;
-  return 1;
+  *(undefined4 *)(iVar3 + 8) = 1;
+  *(undefined4 *)(iVar3 + 0xc) = 0;
+  return;
 }
 
 

@@ -1,10 +1,12 @@
 // BMSymbol - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void BMSymbol___ctor (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a5cc
 
-void BMSymbol::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMSymbol::_ctor(BMSymbol *__this,void *method)
 
 {
   return;
@@ -15,20 +17,22 @@ void BMSymbol::_ctor(void)
 // int32_t BMSymbol__get_length (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a5d4
 
-int BMSymbol::get_length(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMSymbol::get_length(BMSymbol *__this,void *method)
 
 {
   int iVar1;
   
-  if (*(int *)(param_1 + 0x18) != 0) {
-    return *(int *)(param_1 + 0x18);
+  if (__this->mLength != 0) {
+    return __this->mLength;
   }
-  if (*(int *)(param_1 + 8) == 0) {
+  if (__this->sequence == (System_String *)0x0) {
     iVar1 = func_0x00e899f0();
     return *(int *)(iVar1 + 0x1c);
   }
-  iVar1 = System.String::get_Length(*(int *)(param_1 + 8),0);
-  *(int *)(param_1 + 0x18) = iVar1;
+  iVar1 = System.String::get_Length(__this->sequence,(void *)0x0);
+  __this->mLength = iVar1;
   return iVar1;
 }
 
@@ -37,10 +41,12 @@ int BMSymbol::get_length(int param_1)
 // int32_t BMSymbol__get_offsetX (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a5f4
 
-undefined4 BMSymbol::get_offsetX(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMSymbol::get_offsetX(BMSymbol *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x1c);
+  return __this->mOffsetX;
 }
 
 
@@ -48,10 +54,12 @@ undefined4 BMSymbol::get_offsetX(int param_1)
 // int32_t BMSymbol__get_offsetY (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a5f8
 
-undefined4 BMSymbol::get_offsetY(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMSymbol::get_offsetY(BMSymbol *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x20);
+  return __this->mOffsetY;
 }
 
 
@@ -59,10 +67,12 @@ undefined4 BMSymbol::get_offsetY(int param_1)
 // int32_t BMSymbol__get_width (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a5fc
 
-undefined4 BMSymbol::get_width(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMSymbol::get_width(BMSymbol *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x24);
+  return __this->mWidth;
 }
 
 
@@ -70,10 +80,12 @@ undefined4 BMSymbol::get_width(int param_1)
 // int32_t BMSymbol__get_height (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a600
 
-undefined4 BMSymbol::get_height(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMSymbol::get_height(BMSymbol *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x28);
+  return __this->mHeight;
 }
 
 
@@ -81,10 +93,12 @@ undefined4 BMSymbol::get_height(int param_1)
 // int32_t BMSymbol__get_advance (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a604
 
-undefined4 BMSymbol::get_advance(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMSymbol::get_advance(BMSymbol *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x2c);
+  return __this->mAdvance;
 }
 
 
@@ -92,15 +106,22 @@ undefined4 BMSymbol::get_advance(int param_1)
 // UnityEngine_Rect_o BMSymbol__get_uvRect (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a608
 
-void BMSymbol::get_uvRect(undefined8 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect BMSymbol::get_uvRect(BMSymbol *__this,void *method)
 
 {
+  UnityEngine_Rect in_q0;
   undefined8 uVar1;
+  undefined8 uVar2;
   
-  uVar1 = *(undefined8 *)(param_2 + 0x38);
-  *param_1 = *(undefined8 *)(param_2 + 0x30);
-  param_1[1] = uVar1;
-  return;
+  uVar1 = *(undefined8 *)((int)method + 0x30);
+  uVar2 = *(undefined8 *)((int)method + 0x38);
+  __this->klass = (void *)(int)uVar1;
+  __this->monitor = (void *)(int)((ulonglong)uVar1 >> 0x20);
+  __this->sequence = (void *)(int)uVar2;
+  __this->spriteName = (void *)(int)((ulonglong)uVar2 >> 0x20);
+  return in_q0;
 }
 
 
@@ -108,10 +129,12 @@ void BMSymbol::get_uvRect(undefined8 *param_1,int param_2)
 // void BMSymbol__MarkAsDirty (BMSymbol_o* __this, const MethodInfo* method);
 // RVA 0x3a614
 
-void BMSymbol::MarkAsDirty(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMSymbol::MarkAsDirty(BMSymbol *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x14) = 0;
+  __this->mIsValid = false;
   return;
 }
 
@@ -120,208 +143,322 @@ void BMSymbol::MarkAsDirty(int param_1)
 // bool BMSymbol__Validate (BMSymbol_o* __this, UIAtlas_o* atlas, const MethodInfo* method);
 // RVA 0x3a61c
 
-uint BMSymbol::Validate(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool BMSymbol::Validate(BMSymbol *__this,UIAtlas *atlas,void *method)
 
 {
-  int *piVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 uVar5;
-  undefined4 *puVar6;
-  float fVar7;
-  float fVar8;
+  UIAtlas_Sprite **ppUVar1;
+  float fVar2;
+  bool bVar3;
+  undefined4 uVar4;
+  UnityEngine_Texture *x;
+  int iVar5;
+  float fVar6;
+  void *method_00;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  void *method_01;
+  void *method_02;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  undefined4 *puVar7;
+  float extraout_r0_03;
+  float extraout_r0_04;
+  float extraout_r0_05;
+  float extraout_r0_06;
+  float extraout_r0_07;
   undefined4 extraout_r2;
   undefined4 extraout_r3;
-  uint uVar9;
-  int iVar10;
-  undefined8 uVar11;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 extraout_s3;
-  float fVar12;
+  System_String *value;
+  UIAtlas_Sprite *pUVar8;
+  void *method_03;
+  bool bVar9;
+  float extraout_s0;
+  float extraout_s0_00;
+  undefined1 extraout_var [12];
+  UnityEngine_Rect rect;
+  UnityEngine_Rect UVar10;
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_00;
+  undefined1 extraout_var_02 [12];
+  UnityEngine_Rect __this_01;
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_05 [12];
+  undefined1 auVar11 [16];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_06 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_07 [12];
+  undefined1 auVar12 [16];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_08 [12];
+  undefined1 auVar13 [16];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_09 [12];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_10 [12];
+  undefined1 auVar16 [16];
+  undefined1 auVar17 [16];
+  UnityEngine_Rect __this_09;
+  float value_00;
+  float value_01;
+  float value_02;
+  float value_03;
+  float fVar18;
   undefined8 unaff_d8;
-  undefined4 uStack_e0;
-  undefined4 uStack_dc;
-  undefined4 uStack_d8;
-  uint uStack_d4;
-  undefined1 auStack_d0 [8];
-  undefined4 uStack_c8;
-  uint uStack_c4;
-  undefined8 uStack_c0;
-  undefined4 uStack_8c;
-  uint uStack_88;
-  undefined4 uStack_84;
-  uint uStack_80;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  uint uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  uint uStack_3c;
+  undefined8 uVar19;
+  undefined4 uStackY_e0;
+  undefined4 uStackY_dc;
+  void *pvStackY_d8;
+  float fStackY_d4;
+  undefined1 auStackY_d0 [8];
+  void *pvStackY_c8;
+  float fStackY_c4;
+  undefined8 uStackY_c0;
+  void *in_stack_ffffff74;
+  float fStack_88;
+  float fStack_84;
+  float fStack_80;
+  float fStack_68;
+  float fStack_64;
+  void *pvStack_60;
+  float fStack_5c;
+  float fStack_58;
+  float fStack_54;
+  float fStack_50;
+  float fStack_4c;
+  float fStack_48;
+  float fStack_44;
+  void *pvStack_40;
+  float fStack_3c;
   undefined4 uStack_38;
   undefined4 *puStack_34;
   
   if (cRam0141bfc8 == '\0') {
-    uVar3 = func_0x00e8e7f8(1);
+    uVar4 = func_0x00e8e7f8(1);
     cRam0141bfc8 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
   }
-  uStack_44 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_40 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_3c = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  uStack_48 = 0;
-  uVar9 = 0;
-  iVar4 = UnityEngine.Object::op_Equality(0,param_2,0,0);
-  if (iVar4 == 0) {
-    if (*(char *)(param_1 + 0x14) == '\0') {
-      uVar3 = *(undefined4 *)(param_1 + 0xc);
+  fStack_44 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  pvStack_40 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fStack_3c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  fStack_48 = 0.0;
+  bVar9 = false;
+  bVar3 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)atlas,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar3) {
+    if (__this->mIsValid == false) {
+      value = __this->spriteName;
       if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar4 = System.String::IsNullOrEmpty(0,uVar3,0);
-      if (iVar4 != 0) {
-        return 0;
+      bVar3 = System.String::IsNullOrEmpty((void *)0x0,value,(void *)0x0);
+      if (bVar3) {
+        return false;
       }
-      iVar10 = 0;
-      iVar4 = UnityEngine.Object::op_Inequality(0,param_2,0,0);
-      if (iVar4 == 1) {
-        if (param_2 == 0) goto LAB_0003e8ea;
-        iVar10 = UIAtlas::GetSprite(param_2,*(undefined4 *)(param_1 + 0xc),0);
+      pUVar8 = (UIAtlas_Sprite *)0x0;
+      bVar3 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)atlas,(UnityEngine_Object *)0x0,
+                         (void *)0x0);
+      if (bVar3) {
+        pvStackY_d8 = in_stack_ffffff74;
+        if (atlas == (UIAtlas *)0x0) goto LAB_0003e8ea;
+        pUVar8 = UIAtlas::GetSprite(atlas,__this->spriteName,(void *)0x0);
       }
-      if (param_1 == 0) goto LAB_0003e8ea;
-      piVar1 = (int *)(param_1 + 0x10);
-      *piVar1 = iVar10;
-      if (iVar10 != 0) {
-        if (param_2 == 0) goto LAB_0003e8ea;
-        iVar4 = UIAtlas::get_texture(param_2,0);
-        iVar10 = UnityEngine.Object::op_Equality(0,iVar4,0,0);
-        if (iVar10 == 1) {
-          *piVar1 = 0;
+      pvStackY_d8 = in_stack_ffffff74;
+      if (__this == (BMSymbol *)0x0) goto LAB_0003e8ea;
+      ppUVar1 = &__this->mSprite;
+      *ppUVar1 = pUVar8;
+      if (pUVar8 != (UIAtlas_Sprite *)0x0) {
+        if (atlas == (UIAtlas *)0x0) goto LAB_0003e8ea;
+        x = UIAtlas::get_texture(atlas,(void *)0x0);
+        bVar3 = UnityEngine.Object::op_Equality
+                          ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0
+                          );
+        if (bVar3) {
+          *ppUVar1 = (UIAtlas_Sprite *)0x0;
         }
         else {
-          iVar10 = *piVar1;
-          if (iVar10 == 0) {
+          pUVar8 = *ppUVar1;
+          pvStackY_d8 = in_stack_ffffff74;
+          if (pUVar8 == (UIAtlas_Sprite *)0x0) {
 LAB_0003e8ea:
-            puVar6 = (undefined4 *)func_0x00e899f0();
-            uVar11 = FixedToFP(CONCAT44(extraout_s1_00,uStack_84),0,0,0,0x20);
-            uStack_c8 = uStack_8c;
-            uStack_c4 = uStack_88;
-            fVar8 = (float)uVar11;
-            uStack_d8 = uStack_8c;
-            uStack_d4 = uStack_88;
-            uStack_e0 = extraout_r2;
-            uStack_dc = extraout_r3;
-            if (fVar8 != 0.0) {
-              uVar11 = FixedToFP(CONCAT44(uStack_80,uStack_80),0,0,0,0x20);
-              fVar12 = (float)uVar11;
-              uStack_88 = uStack_80;
-              if (fVar12 != 0.0) {
-                uStack_c0 = unaff_d8;
-                fVar7 = (float)UnityEngine.Rect::get_xMin(auStack_d0,0);
-                UnityEngine.Rect::set_xMin(&uStack_e0,fVar7 / fVar8,0);
-                fVar7 = (float)UnityEngine.Rect::get_xMax(auStack_d0,0);
-                UnityEngine.Rect::set_xMax(&uStack_e0,fVar7 / fVar8,0);
-                fVar8 = (float)UnityEngine.Rect::get_yMax(auStack_d0,0);
-                uVar11 = FloatVectorSub(0x3f8000003f800000,CONCAT44(fVar8,fVar8 / fVar12),2,0x20);
-                UnityEngine.Rect::set_yMin(&uStack_e0,(int)uVar11,0);
-                fVar8 = (float)UnityEngine.Rect::get_yMin(auStack_d0,0);
-                uVar11 = FloatVectorSub(0x3f8000003f800000,CONCAT44(fVar8,fVar8 / fVar12),2,0x20);
-                uStack_88 = UnityEngine.Rect::set_yMax(&uStack_e0,(int)uVar11,0);
+            puVar7 = (undefined4 *)func_0x00e899f0();
+            __this_05.m_YMin = (float)extraout_var_06._0_4_;
+            __this_05.m_Width = (float)extraout_var_06._4_4_;
+            __this_05.m_Height = (float)extraout_var_06._8_4_;
+            __this_05.m_XMin = fStack_84;
+            uVar19 = FixedToFP(__this_05._0_8_,0,0,0,0x20);
+            fStackY_c4 = fStack_88;
+            fVar6 = (float)uVar19;
+            fStackY_d4 = fStack_88;
+            uStackY_e0 = extraout_r2;
+            uStackY_dc = extraout_r3;
+            if (fVar6 != 0.0) {
+              uVar19 = FixedToFP(CONCAT44(fStack_80,fStack_80),0,0,0,0x20);
+              fVar18 = (float)uVar19;
+              fStack_88 = fStack_80;
+              if (fVar18 != 0.0) {
+                pvStackY_c8 = pvStackY_d8;
+                uStackY_c0 = unaff_d8;
+                UnityEngine.Rect::get_xMin(__this_05,auStackY_d0);
+                auVar12._8_8_ = extraout_var_07._4_8_;
+                auVar12._4_4_ = extraout_r0_03;
+                auVar12._0_4_ = extraout_r0_03;
+                __this_06._4_12_ = auVar12._4_12_;
+                __this_06.m_XMin = extraout_r0_03 / fVar6;
+                UnityEngine.Rect::set_xMin(__this_06,value_00,&uStackY_e0);
+                UnityEngine.Rect::get_xMax(__this_06,auStackY_d0);
+                auVar13._8_8_ = extraout_var_08._4_8_;
+                auVar13._4_4_ = extraout_r0_04;
+                auVar13._0_4_ = extraout_r0_04;
+                __this_07._4_12_ = auVar13._4_12_;
+                __this_07.m_XMin = extraout_r0_04 / fVar6;
+                UnityEngine.Rect::set_xMax(__this_07,value_01,&uStackY_e0);
+                UnityEngine.Rect::get_yMax(__this_07,auStackY_d0);
+                auVar14._8_8_ = extraout_var_09._4_8_;
+                auVar14._4_4_ = extraout_r0_05;
+                auVar14._0_4_ = extraout_r0_05;
+                auVar15._4_12_ = auVar14._4_12_;
+                auVar15._0_4_ = extraout_r0_05 / fVar18;
+                __this_08._0_8_ = FloatVectorSub(0x3f8000003f800000,auVar15._0_8_,2,0x20);
+                __this_08.m_Width = (float)extraout_var_09._4_4_;
+                __this_08.m_Height = (float)extraout_var_09._8_4_;
+                UnityEngine.Rect::set_yMin(__this_08,value_02,&uStackY_e0);
+                UnityEngine.Rect::get_yMin(__this_08,auStackY_d0);
+                auVar16._8_8_ = extraout_var_10._4_8_;
+                auVar16._4_4_ = extraout_r0_06;
+                auVar16._0_4_ = extraout_r0_06;
+                auVar17._4_12_ = auVar16._4_12_;
+                auVar17._0_4_ = extraout_r0_06 / fVar18;
+                __this_09._0_8_ = FloatVectorSub(0x3f8000003f800000,auVar17._0_8_,2,0x20);
+                __this_09.m_Width = (float)extraout_var_10._4_4_;
+                __this_09.m_Height = (float)extraout_var_10._8_4_;
+                UnityEngine.Rect::set_yMax(__this_09,value_03,&uStackY_e0);
+                fStack_88 = extraout_r0_07;
               }
             }
-            *puVar6 = uStack_e0;
-            puVar6[1] = uStack_dc;
-            puVar6[2] = uStack_d8;
-            puVar6[3] = uStack_d4;
-            return uStack_88;
+            *puVar7 = uStackY_e0;
+            puVar7[1] = uStackY_dc;
+            puVar7[2] = pvStackY_d8;
+            puVar7[3] = fStackY_d4;
+            return SUB41(fStack_88,0);
           }
-          uStack_48 = *(undefined4 *)(iVar10 + 0xc);
-          uStack_44 = *(undefined4 *)(iVar10 + 0x10);
-          uStack_40 = *(undefined4 *)(iVar10 + 0x14);
-          uStack_3c = *(uint *)(iVar10 + 0x18);
-          *(undefined4 *)(param_1 + 0x30) = uStack_48;
-          *(undefined4 *)(param_1 + 0x34) = uStack_44;
-          *(undefined4 *)(param_1 + 0x38) = uStack_40;
-          *(uint *)(param_1 + 0x3c) = uStack_3c;
-          iVar10 = UIAtlas::get_coordinates(param_2,0);
-          uVar9 = uStack_3c;
-          uVar2 = uStack_40;
-          uVar5 = uStack_44;
-          uVar3 = uStack_48;
-          if (iVar10 == 0) {
-            if (iVar4 == 0) goto LAB_0003e8ea;
-            uVar3 = *(undefined4 *)(param_1 + 0x30);
-            uVar5 = *(undefined4 *)(param_1 + 0x34);
-            uStack_88 = *(uint *)(param_1 + 0x3c);
-            uStack_8c = *(undefined4 *)(param_1 + 0x38);
-            func_0x00e97d5c(&uStack_38,4,iVar4);
-            uStack_84 = (*(code *)*puStack_34)(uStack_38);
-            func_0x00e97d5c(&uStack_38,5,iVar4);
-            uStack_80 = (*(code *)*puStack_34)(uStack_38);
-            NGUIMath::ConvertToTexCoords(&uStack_58,uStack_88,uVar3,uVar5);
-            *(undefined4 *)(param_1 + 0x30) = uStack_58;
-            *(undefined4 *)(param_1 + 0x34) = uStack_54;
-            *(undefined4 *)(param_1 + 0x38) = uStack_50;
-            *(undefined4 *)(param_1 + 0x3c) = uStack_4c;
+          fStack_48 = (pUVar8->outer).m_XMin;
+          fStack_44 = (pUVar8->outer).m_YMin;
+          pvStack_40 = (void *)(pUVar8->outer).m_Width;
+          fStack_3c = (pUVar8->outer).m_Height;
+          (__this->mUV).m_XMin = fStack_48;
+          (__this->mUV).m_YMin = fStack_44;
+          (__this->mUV).m_Width = (float)pvStack_40;
+          (__this->mUV).m_Height = fStack_3c;
+          iVar5 = UIAtlas::get_coordinates(atlas,(void *)0x0);
+          fVar2 = fStack_3c;
+          method_03 = pvStack_40;
+          fVar18 = fStack_44;
+          fVar6 = fStack_48;
+          pvStackY_d8 = in_stack_ffffff74;
+          if (iVar5 == 0) {
+            if (x == (UnityEngine_Texture *)0x0) goto LAB_0003e8ea;
+            fVar6 = (__this->mUV).m_XMin;
+            method_00 = (void *)(__this->mUV).m_YMin;
+            fStack_88 = (__this->mUV).m_Height;
+            method_03 = (void *)(__this->mUV).m_Width;
+            func_0x00e97d5c(&uStack_38,4,x);
+            fStack_84 = (float)(*(code *)*puStack_34)(uStack_38);
+            func_0x00e97d5c(&uStack_38,5,x);
+            fStack_80 = (float)(*(code *)*puStack_34)(uStack_38);
+            UVar10.m_YMin = (float)extraout_var_00._0_4_;
+            UVar10.m_Width = (float)extraout_var_00._4_4_;
+            UVar10.m_Height = (float)extraout_var_00._8_4_;
+            UVar10.m_XMin = extraout_s0_00;
+            UVar10 = NGUIMath::ConvertToTexCoords
+                               (&fStack_58,UVar10,(int)fStack_88,(int)fVar6,method_00);
+            (__this->mUV).m_XMin = fStack_58;
+            (__this->mUV).m_YMin = fStack_54;
+            (__this->mUV).m_Width = fStack_50;
+            (__this->mUV).m_Height = fStack_4c;
           }
           else {
-            if (iVar4 == 0) goto LAB_0003e8ea;
-            func_0x00e97d5c(&uStack_38,4,iVar4);
-            uStack_84 = (*(code *)*puStack_34)(uStack_38);
-            func_0x00e97d5c(&uStack_38,5,iVar4);
-            uStack_80 = (*(code *)*puStack_34)(uStack_38);
-            uStack_8c = uVar2;
-            uStack_88 = uVar9;
-            NGUIMath::ConvertToPixels(&uStack_68,1,uVar3,uVar5);
-            uStack_48 = uStack_68;
-            uStack_44 = uStack_64;
-            uStack_40 = uStack_60;
-            uStack_3c = uStack_5c;
+            if (x == (UnityEngine_Texture *)0x0) goto LAB_0003e8ea;
+            func_0x00e97d5c(&uStack_38,4,x);
+            fStack_84 = (float)(*(code *)*puStack_34)(uStack_38);
+            func_0x00e97d5c(&uStack_38,5,x);
+            fStack_80 = (float)(*(code *)*puStack_34)(uStack_38);
+            rect.m_YMin = (float)extraout_var._0_4_;
+            rect.m_Width = (float)extraout_var._4_4_;
+            rect.m_Height = (float)extraout_var._8_4_;
+            rect.m_XMin = extraout_s0;
+            fStack_88 = fVar2;
+            UVar10 = NGUIMath::ConvertToPixels
+                               (&fStack_68,rect,1,(int)fVar6,SUB41(fVar18,0),method_03);
+            fStack_48 = fStack_68;
+            fStack_44 = fStack_64;
+            pvStack_40 = pvStack_60;
+            fStack_3c = fStack_5c;
           }
-          if (*piVar1 == 0) goto LAB_0003e8ea;
-          uVar5 = (undefined4)((ulonglong)unaff_d8 >> 0x20);
-          unaff_d8 = CONCAT44(uVar5,*(undefined4 *)(*piVar1 + 0x30));
-          uVar3 = UnityEngine.Rect::get_width(&uStack_48,0);
-          uVar11 = FloatVectorMult(unaff_d8,CONCAT44(uVar3,uVar3),2,0x20);
-          uVar3 = UnityEngine.Mathf::RoundToInt(0,(int)uVar11,0);
-          *(undefined4 *)(param_1 + 0x1c) = uVar3;
-          if (*(int *)(param_1 + 0x10) == 0) goto LAB_0003e8ea;
-          unaff_d8 = CONCAT44(uVar5,*(undefined4 *)(*(int *)(param_1 + 0x10) + 0x38));
-          uVar3 = UnityEngine.Rect::get_width(&uStack_48,0);
-          uVar11 = FloatVectorMult(unaff_d8,CONCAT44(uVar3,uVar3),2,0x20);
-          uVar3 = UnityEngine.Mathf::RoundToInt(0,(int)uVar11,0);
-          *(undefined4 *)(param_1 + 0x20) = uVar3;
-          uVar3 = UnityEngine.Rect::get_width(&uStack_48,0);
-          uVar3 = UnityEngine.Mathf::RoundToInt(0,uVar3,0);
-          *(undefined4 *)(param_1 + 0x24) = uVar3;
-          uVar3 = UnityEngine.Rect::get_height(&uStack_48,0);
-          uVar3 = UnityEngine.Mathf::RoundToInt(0,uVar3,0);
-          *(undefined4 *)(param_1 + 0x28) = uVar3;
-          uVar3 = UnityEngine.Rect::get_width(&uStack_48,0);
-          iVar4 = *(int *)(param_1 + 0x10);
-          if (iVar4 == 0) goto LAB_0003e8ea;
-          uVar11 = FloatVectorAdd(CONCAT44(extraout_s3,*(undefined4 *)(iVar4 + 0x34)),
-                                  CONCAT44(extraout_s1,*(undefined4 *)(iVar4 + 0x30)),2);
-          uVar5 = UnityEngine.Rect::get_width(&uStack_48,0);
-          uVar11 = FloatVectorMult(uVar11,CONCAT44(uVar5,uVar5),2,0x20);
-          uVar11 = FloatVectorAdd(CONCAT44(uVar3,uVar3),uVar11,2);
-          uVar3 = UnityEngine.Mathf::RoundToInt(0,(int)uVar11,0);
-          *(undefined4 *)(param_1 + 0x2c) = uVar3;
-          *(undefined1 *)(param_1 + 0x14) = 1;
+          pvStackY_d8 = method_03;
+          if (*ppUVar1 == (UIAtlas_Sprite *)0x0) goto LAB_0003e8ea;
+          uVar4 = (undefined4)((ulonglong)unaff_d8 >> 0x20);
+          unaff_d8 = CONCAT44(uVar4,(*ppUVar1)->paddingLeft);
+          UnityEngine.Rect::get_width(UVar10,&fStack_48);
+          __this_00._8_8_ = extraout_var_01._4_8_;
+          __this_00._0_8_ = FloatVectorMult(unaff_d8,CONCAT44(extraout_r0,extraout_r0),2,0x20);
+          iVar5 = UnityEngine.Mathf::RoundToInt
+                            ((void *)0x0,(float)__this_00._0_8_,(void *)(float)__this_00._0_8_);
+          __this->mOffsetX = iVar5;
+          pvStackY_d8 = method_03;
+          if (__this->mSprite == (UIAtlas_Sprite *)0x0) goto LAB_0003e8ea;
+          unaff_d8 = CONCAT44(uVar4,__this->mSprite->paddingTop);
+          UnityEngine.Rect::get_width(__this_00,&fStack_48);
+          __this_01._8_8_ = extraout_var_02._4_8_;
+          __this_01._0_8_ = FloatVectorMult(unaff_d8,CONCAT44(extraout_r0_00,extraout_r0_00),2,0x20)
+          ;
+          iVar5 = UnityEngine.Mathf::RoundToInt
+                            ((void *)0x0,(float)__this_01._0_8_,(void *)(float)__this_01._0_8_);
+          __this->mOffsetY = iVar5;
+          __this_02.m_XMin = UnityEngine.Rect::get_width(__this_01,&fStack_48);
+          __this_02.m_YMin = (float)extraout_var_03._0_4_;
+          __this_02.m_Width = (float)extraout_var_03._4_4_;
+          __this_02.m_Height = (float)extraout_var_03._8_4_;
+          iVar5 = UnityEngine.Mathf::RoundToInt((void *)0x0,__this_02.m_XMin,method_01);
+          __this->mWidth = iVar5;
+          __this_03.m_XMin = UnityEngine.Rect::get_height(__this_02,&fStack_48);
+          __this_03.m_YMin = (float)extraout_var_04._0_4_;
+          __this_03.m_Width = (float)extraout_var_04._4_4_;
+          __this_03.m_Height = (float)extraout_var_04._8_4_;
+          iVar5 = UnityEngine.Mathf::RoundToInt((void *)0x0,__this_03.m_XMin,method_02);
+          __this->mHeight = iVar5;
+          UnityEngine.Rect::get_width(__this_03,&fStack_48);
+          pUVar8 = __this->mSprite;
+          pvStackY_d8 = method_03;
+          if (pUVar8 == (UIAtlas_Sprite *)0x0) goto LAB_0003e8ea;
+          auVar11._0_4_ = pUVar8->paddingLeft;
+          auVar11._4_12_ = extraout_var_05;
+          __this_04.m_Height = extraout_var_05._8_4_;
+          __this_04._0_8_ = auVar11._0_8_;
+          __this_04.m_Width = pUVar8->paddingRight;
+          uVar19 = FloatVectorAdd(__this_04._8_8_,__this_04._0_8_,2);
+          UnityEngine.Rect::get_width(__this_04,&fStack_48);
+          uVar19 = FloatVectorMult(uVar19,CONCAT44(extraout_r0_02,extraout_r0_02),2,0x20);
+          uVar19 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar19,2);
+          iVar5 = UnityEngine.Mathf::RoundToInt((void *)0x0,(float)uVar19,(void *)(float)uVar19);
+          __this->mAdvance = iVar5;
+          __this->mIsValid = true;
         }
       }
     }
-    uVar9 = (uint)(*(int *)(param_1 + 0x10) != 0);
+    bVar9 = __this->mSprite != (UIAtlas_Sprite *)0x0;
   }
-  return uVar9;
+  return bVar9;
 }
 
 

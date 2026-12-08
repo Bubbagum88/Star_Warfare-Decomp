@@ -1,10 +1,12 @@
 // MantisLaserFireScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void MantisLaserFireScript___ctor (MantisLaserFireScript_o* __this, const MethodInfo* method);
 // RVA 0x12992c
 
-void MantisLaserFireScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisLaserFireScript::_ctor(MantisLaserFireScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void MantisLaserFireScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,7 +23,9 @@ void MantisLaserFireScript::_ctor(undefined4 param_1)
 // void MantisLaserFireScript__Start (MantisLaserFireScript_o* __this, const MethodInfo* method);
 // RVA 0x129934
 
-void MantisLaserFireScript::Start(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisLaserFireScript::Start(MantisLaserFireScript *__this,void *method)
 
 {
   return;
@@ -32,67 +36,75 @@ void MantisLaserFireScript::Start(void)
 // void MantisLaserFireScript__Update (MantisLaserFireScript_o* __this, const MethodInfo* method);
 // RVA 0x129938
 
-void MantisLaserFireScript::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisLaserFireScript::Update(MantisLaserFireScript *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
-  undefined4 uStack_18;
+  UnityEngine_Transform *pUVar1;
+  int iVar2;
+  undefined4 uVar3;
+  Timer *__this_00;
+  UnityEngine_Vector3 UVar4;
+  float extraout_s3;
+  float extraout_s3_00;
+  UnityEngine_Vector3 a;
+  UnityEngine_Vector3 a_00;
+  void *apvStack_50 [3];
+  UnityEngine_Transform UStack_44;
+  UnityEngine_Transform UStack_2c;
   
-  iVar1 = UnityEngine.Component::get_transform(param_1,0);
-  if ((*(int *)(param_1 + 0x10) != 0) &&
-     (UnityEngine.Transform::get_position(&uStack_20,*(int *)(param_1 + 0x10),0), iVar1 != 0)) {
-    UnityEngine.Transform::set_position(iVar1,uStack_20,uStack_1c,uStack_18,0);
-    iVar1 = UnityEngine.Component::get_transform(param_1,0);
-    if (*(int *)(param_1 + 0x10) != 0) {
-      UnityEngine.Transform::get_right(&uStack_2c,*(int *)(param_1 + 0x10),0);
-      UnityEngine.Vector3::op_Multiply(&uStack_38,0,0xbe99999a,uStack_2c,uStack_28,uStack_24,0);
-      if (iVar1 != 0) {
-        UnityEngine.Transform::Translate(iVar1,uStack_38,uStack_34,uStack_30,0);
-        iVar1 = UnityEngine.Component::get_transform(param_1,0);
-        if (*(int *)(param_1 + 0x10) != 0) {
-          UnityEngine.Transform::get_up(&uStack_44,*(int *)(param_1 + 0x10),0);
-          UnityEngine.Vector3::op_Multiply(&uStack_50,0,0x3dcccccd,uStack_44,uStack_40,uStack_3c,0);
-          if (iVar1 != 0) {
-            UnityEngine.Transform::Translate(iVar1,uStack_50,uStack_4c,uStack_48,0);
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  if ((__this->mouthTransform != (UnityEngine_Transform *)0x0) &&
+     (UVar4 = UnityEngine.Transform::get_position
+                        ((UnityEngine_Transform *)&UStack_2c.m_UnityRuntimeReferenceData.cachedPtr,
+                         __this->mouthTransform), pUVar1 != (UnityEngine_Transform *)0x0)) {
+    UnityEngine.Transform::set_position
+              (pUVar1,UVar4,UStack_2c.m_UnityRuntimeReferenceData.cachedPtr);
+    pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+    if (__this->mouthTransform != (UnityEngine_Transform *)0x0) {
+      UVar4 = UnityEngine.Transform::get_right(&UStack_2c,__this->mouthTransform);
+      a.z = extraout_s3;
+      a.x = UVar4.y;
+      a.y = UVar4.z;
+      UVar4 = UnityEngine.Vector3::op_Multiply
+                        (&UStack_44.m_UnityRuntimeReferenceData.cachedPtr,UVar4.x,a,(void *)0x0);
+      if (pUVar1 != (UnityEngine_Transform *)0x0) {
+        UnityEngine.Transform::Translate
+                  (pUVar1,UVar4,UStack_44.m_UnityRuntimeReferenceData.cachedPtr);
+        pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+        if (__this->mouthTransform != (UnityEngine_Transform *)0x0) {
+          UVar4 = UnityEngine.Transform::get_up(&UStack_44,__this->mouthTransform);
+          a_00.z = extraout_s3_00;
+          a_00.x = UVar4.y;
+          a_00.y = UVar4.z;
+          UVar4 = UnityEngine.Vector3::op_Multiply(apvStack_50,UVar4.x,a_00,(void *)0x0);
+          if (pUVar1 != (UnityEngine_Transform *)0x0) {
+            UnityEngine.Transform::Translate(pUVar1,UVar4,apvStack_50[0]);
             return;
           }
         }
       }
     }
   }
-  iVar1 = func_0x00e899f0();
+  iVar2 = func_0x00e899f0();
   if (cRam0141d2b0 == '\x01') {
-    uVar2 = *(undefined4 *)PTR_DAT_0127ccb4;
+    uVar3 = *(undefined4 *)PTR_DAT_0127ccb4;
   }
   else {
-    uVar2 = func_0x00e8e7f8(0xda);
-    *(undefined4 *)PTR_DAT_0127ccb4 = uVar2;
+    uVar3 = func_0x00e8e7f8(0xda);
+    *(undefined4 *)PTR_DAT_0127ccb4 = uVar3;
     cRam0141d2b0 = '\x01';
   }
-  uVar2 = func_0x00e919f4(uVar2);
-  Timer::_ctor(uVar2,0);
-  *(undefined4 *)(iVar1 + 0x1c) = uVar2;
+  __this_00 = (Timer *)func_0x00e919f4(uVar3);
+  Timer::_ctor(__this_00,(void *)0x0);
+  *(Timer **)(iVar2 + 0x1c) = __this_00;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(iVar1);
+  (*pcRam014249f4)(iVar2);
   return;
 }
 

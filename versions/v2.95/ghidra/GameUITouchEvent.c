@@ -1,10 +1,12 @@
 // GameUITouchEvent - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void GameUITouchEvent___ctor (GameUITouchEvent_o* __this, const MethodInfo* method);
 // RVA 0x233c2c
 
-void GameUITouchEvent::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUITouchEvent::_ctor(GameUITouchEvent *__this,void *method)
 
 {
   return;
@@ -15,10 +17,12 @@ void GameUITouchEvent::_ctor(void)
 // void GameUITouchEvent__set_EventID (GameUITouchEvent_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x233c34
 
-void GameUITouchEvent::set_EventID(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUITouchEvent::set_EventID(GameUITouchEvent *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this-><EventID>k__BackingField = value;
   return;
 }
 
@@ -27,10 +31,12 @@ void GameUITouchEvent::set_EventID(int param_1,undefined4 param_2)
 // void GameUITouchEvent__set_EventAction (GameUITouchEvent_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x233c38
 
-void GameUITouchEvent::set_EventAction(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUITouchEvent::set_EventAction(GameUITouchEvent *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this-><EventAction>k__BackingField = value;
   return;
 }
 
@@ -39,10 +45,12 @@ void GameUITouchEvent::set_EventAction(int param_1,undefined4 param_2)
 // void GameUITouchEvent__set_ArgObject (GameUITouchEvent_o* __this, Il2CppObject* value, const MethodInfo* method);
 // RVA 0x233c3c
 
-void GameUITouchEvent::set_ArgObject(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUITouchEvent::set_ArgObject(GameUITouchEvent *__this,void *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this-><ArgObject>k__BackingField = value;
   return;
 }
 
@@ -51,10 +59,12 @@ void GameUITouchEvent::set_ArgObject(int param_1,undefined4 param_2)
 // int32_t GameUITouchEvent__get_EventID (GameUITouchEvent_o* __this, const MethodInfo* method);
 // RVA 0x237510
 
-undefined4 GameUITouchEvent::get_EventID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int GameUITouchEvent::get_EventID(GameUITouchEvent *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this-><EventID>k__BackingField;
 }
 
 
@@ -62,10 +72,12 @@ undefined4 GameUITouchEvent::get_EventID(int param_1)
 // int32_t GameUITouchEvent__get_EventAction (GameUITouchEvent_o* __this, const MethodInfo* method);
 // RVA 0x2385e0
 
-undefined4 GameUITouchEvent::get_EventAction(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int GameUITouchEvent::get_EventAction(GameUITouchEvent *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this-><EventAction>k__BackingField;
 }
 
 
@@ -73,10 +85,12 @@ undefined4 GameUITouchEvent::get_EventAction(int param_1)
 // Il2CppObject* GameUITouchEvent__get_ArgObject (GameUITouchEvent_o* __this, const MethodInfo* method);
 // RVA 0x2385e4
 
-undefined4 GameUITouchEvent::get_ArgObject(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * GameUITouchEvent::get_ArgObject(GameUITouchEvent *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this-><ArgObject>k__BackingField;
 }
 
 

@@ -1,10 +1,12 @@
 // StatePersonalPopulation - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void StatePersonalPopulation___ctor (StatePersonalPopulation_o* __this, const MethodInfo* method);
 // RVA 0x2318e0
 
-void StatePersonalPopulation::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StatePersonalPopulation::_ctor(StatePersonalPopulation *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void StatePersonalPopulation::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,83 +23,87 @@ void StatePersonalPopulation::_ctor(undefined4 param_1)
 // void StatePersonalPopulation__Update (StatePersonalPopulation_o* __this, const MethodInfo* method);
 // RVA 0x2318e8
 
-void StatePersonalPopulation::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StatePersonalPopulation::Update(StatePersonalPopulation *__this,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
+  bool bVar1;
+  UserStateUI *__this_00;
+  void *pvVar2;
+  void *pvVar3;
   int iVar4;
-  uint uVar5;
-  int iVar6;
+  UnityEngine_GameObject *pUVar5;
+  uint uVar6;
+  int iVar7;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
-  iVar1 = UserStateUI::GetInstance(0,0);
-  if (iVar1 != 0) {
-    iVar1 = UserStateUI::GetRemotePlayerList(iVar1,0);
-    iVar2 = *(int *)(param_1 + 0x10);
-    if (iVar2 != 0) {
-      iVar6 = 4;
+  __this_00 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 != (UserStateUI *)0x0) {
+    pvVar2 = UserStateUI::GetRemotePlayerList(__this_00,(void *)0x0);
+    pvVar3 = __this->player;
+    if (pvVar3 != (void *)0x0) {
+      iVar7 = 4;
       while( true ) {
-        uVar5 = iVar6 - 4;
-        if (*(int *)(iVar2 + 0xc) <= (int)uVar5) {
+        uVar6 = iVar7 - 4;
+        if (*(int *)((int)pvVar3 + 0xc) <= (int)uVar6) {
           return;
         }
-        if (iVar1 == 0) break;
-        func_0x00e97d5c(&uStack_28,0x14,iVar1);
-        iVar2 = (*(code *)*puStack_24)(uStack_28);
-        iVar4 = *(int *)(param_1 + 0x10);
-        if (iVar4 == 0) break;
-        if ((int)uVar5 < iVar2) {
-          if (*(uint *)(iVar4 + 0xc) <= uVar5) {
+        if (pvVar2 == (void *)0x0) break;
+        func_0x00e97d5c(&uStack_28,0x14,pvVar2);
+        iVar4 = (*(code *)*puStack_24)(uStack_28);
+        pvVar3 = __this->player;
+        if (pvVar3 == (void *)0x0) break;
+        if ((int)uVar6 < iVar4) {
+          if (*(uint *)((int)pvVar3 + 0xc) <= uVar6) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          iVar2 = *(int *)(iVar4 + iVar6 * 4);
-          if (iVar2 == 0) break;
-          iVar2 = UnityEngine.GameObject::get_activeSelf(iVar2,0);
-          if (iVar2 == 0) {
-            iVar2 = *(int *)(param_1 + 0x10);
-            if (iVar2 == 0) break;
-            if (*(uint *)(iVar2 + 0xc) <= uVar5) {
+          pUVar5 = *(UnityEngine_GameObject **)((int)pvVar3 + iVar7 * 4);
+          if (pUVar5 == (UnityEngine_GameObject *)0x0) break;
+          bVar1 = UnityEngine.GameObject::get_activeSelf(pUVar5,(void *)0x0);
+          if (!bVar1) {
+            pvVar3 = __this->player;
+            if (pvVar3 == (void *)0x0) break;
+            if (*(uint *)((int)pvVar3 + 0xc) <= uVar6) {
               func_0x00e89b48();
               func_0x00e89944();
             }
-            iVar2 = *(int *)(iVar2 + iVar6 * 4);
-            if (iVar2 == 0) break;
-            uVar3 = 1;
+            pUVar5 = *(UnityEngine_GameObject **)((int)pvVar3 + iVar7 * 4);
+            if (pUVar5 == (UnityEngine_GameObject *)0x0) break;
+            bVar1 = true;
 LAB_002359b4:
-            UnityEngine.GameObject::SetActive(iVar2,uVar3,0);
+            UnityEngine.GameObject::SetActive(pUVar5,bVar1,(void *)0x0);
           }
         }
         else {
-          if (*(uint *)(iVar4 + 0xc) <= uVar5) {
+          if (*(uint *)((int)pvVar3 + 0xc) <= uVar6) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          iVar2 = *(int *)(iVar4 + iVar6 * 4);
-          if (iVar2 == 0) break;
-          iVar2 = UnityEngine.GameObject::get_activeSelf(iVar2,0);
-          if (iVar2 == 1) {
-            iVar2 = *(int *)(param_1 + 0x10);
-            if (iVar2 != 0) {
-              if (*(uint *)(iVar2 + 0xc) <= uVar5) {
+          pUVar5 = *(UnityEngine_GameObject **)((int)pvVar3 + iVar7 * 4);
+          if (pUVar5 == (UnityEngine_GameObject *)0x0) break;
+          bVar1 = UnityEngine.GameObject::get_activeSelf(pUVar5,(void *)0x0);
+          if (bVar1) {
+            pvVar3 = __this->player;
+            if (pvVar3 != (void *)0x0) {
+              if (*(uint *)((int)pvVar3 + 0xc) <= uVar6) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              iVar2 = *(int *)(iVar2 + iVar6 * 4);
-              if (iVar2 != 0) {
-                uVar3 = 0;
+              pUVar5 = *(UnityEngine_GameObject **)((int)pvVar3 + iVar7 * 4);
+              if (pUVar5 != (UnityEngine_GameObject *)0x0) {
+                bVar1 = false;
                 goto LAB_002359b4;
               }
             }
             break;
           }
         }
-        iVar2 = *(int *)(param_1 + 0x10);
-        iVar6 = iVar6 + 1;
-        if (iVar2 == 0) break;
+        pvVar3 = __this->player;
+        iVar7 = iVar7 + 1;
+        if (pvVar3 == (void *)0x0) break;
       }
     }
   }

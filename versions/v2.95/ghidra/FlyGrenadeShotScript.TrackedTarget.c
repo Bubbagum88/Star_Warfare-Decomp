@@ -1,10 +1,13 @@
 // FlyGrenadeShotScript.TrackedTarget - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FlyGrenadeShotScript_TrackedTarget___ctor (FlyGrenadeShotScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xb0f14
 
-void FlyGrenadeShotScript.TrackedTarget::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlyGrenadeShotScript.TrackedTarget::_ctor
+               (FlyGrenadeShotScript_TrackedTarget *__this,void *method)
 
 {
   return;
@@ -15,23 +18,27 @@ void FlyGrenadeShotScript.TrackedTarget::_ctor(void)
 // bool FlyGrenadeShotScript_TrackedTarget__get_IsExist (FlyGrenadeShotScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xb0f1c
 
-undefined4 FlyGrenadeShotScript.TrackedTarget::get_IsExist(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool FlyGrenadeShotScript.TrackedTarget::get_IsExist
+               (FlyGrenadeShotScript_TrackedTarget *__this,void *method)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  bool bVar2;
   
-  if ((*(int *)(param_1 + 8) == 0) || (iVar1 = Enemy::get_HP(*(int *)(param_1 + 8),0), iVar1 < 1)) {
-    uVar2 = 0;
-    if ((*(int *)(param_1 + 0xc) != 0) &&
-       (iVar1 = Player::get_Hp(*(int *)(param_1 + 0xc),0), 0 < iVar1)) {
-      uVar2 = 1;
+  if ((__this->enemy == (Enemy *)0x0) ||
+     (iVar1 = Enemy::get_HP(__this->enemy,(void *)0x0), iVar1 < 1)) {
+    bVar2 = false;
+    if ((__this->remotePlayer != (RemotePlayer *)0x0) &&
+       (iVar1 = Player::get_Hp((Player *)__this->remotePlayer,(void *)0x0), 0 < iVar1)) {
+      bVar2 = true;
     }
   }
   else {
-    uVar2 = 1;
+    bVar2 = true;
   }
-  return uVar2;
+  return bVar2;
 }
 
 
@@ -39,16 +46,20 @@ undefined4 FlyGrenadeShotScript.TrackedTarget::get_IsExist(int param_1)
 // UnityEngine_Transform_o* FlyGrenadeShotScript_TrackedTarget__get_trans (FlyGrenadeShotScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xb0f4c
 
-ulonglong FlyGrenadeShotScript.TrackedTarget::get_trans(uint param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Transform *
+FlyGrenadeShotScript.TrackedTarget::get_trans
+          (FlyGrenadeShotScript_TrackedTarget *__this,void *method)
 
 {
-  if (*(int *)(param_1 + 8) != 0) {
-    return (ulonglong)*(uint *)(*(int *)(param_1 + 8) + 0xc);
+  if (__this->enemy != (Enemy *)0x0) {
+    return __this->enemy->enemyTransform;
   }
-  if (*(int *)(param_1 + 0xc) == 0) {
-    return (ulonglong)param_1 << 0x20;
+  if (__this->remotePlayer == (RemotePlayer *)0x0) {
+    return (UnityEngine_Transform *)0x0;
   }
-  return (ulonglong)*(uint *)(*(int *)(param_1 + 0xc) + 0xc);
+  return __this->remotePlayer->playerTransform;
 }
 
 
@@ -56,19 +67,22 @@ ulonglong FlyGrenadeShotScript.TrackedTarget::get_trans(uint param_1)
 // int32_t FlyGrenadeShotScript_TrackedTarget__get_ID (FlyGrenadeShotScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xb0f6c
 
-undefined4 FlyGrenadeShotScript.TrackedTarget::get_ID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int FlyGrenadeShotScript.TrackedTarget::get_ID
+              (FlyGrenadeShotScript_TrackedTarget *__this,void *method)
 
 {
-  undefined4 uVar1;
+  short sVar1;
   
-  if (*(int *)(param_1 + 8) != 0) {
-    uVar1 = Enemy::get_EnemyID(*(int *)(param_1 + 8),0);
-    return uVar1;
+  if (__this->enemy != (Enemy *)0x0) {
+    sVar1 = Enemy::get_EnemyID(__this->enemy,(void *)0x0);
+    return (int)sVar1;
   }
-  if (*(int *)(param_1 + 0xc) == 0) {
-    return 0xffffffff;
+  if (__this->remotePlayer == (RemotePlayer *)0x0) {
+    return -1;
   }
-  return *(undefined4 *)(*(int *)(param_1 + 0xc) + 0x14);
+  return __this->remotePlayer->userID;
 }
 
 

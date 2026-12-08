@@ -1,19 +1,21 @@
 // AutoStopEmitScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void AutoStopEmitScript___ctor (AutoStopEmitScript_o* __this, const MethodInfo* method);
 // RVA 0x18c200
 
-void AutoStopEmitScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AutoStopEmitScript::_ctor(AutoStopEmitScript *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = 0x40000000;
+  __this->life = 2.0;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -22,13 +24,15 @@ void AutoStopEmitScript::_ctor(int param_1)
 // void AutoStopEmitScript__Start (AutoStopEmitScript_o* __this, const MethodInfo* method);
 // RVA 0x18c20c
 
-void AutoStopEmitScript::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AutoStopEmitScript::Start(AutoStopEmitScript *__this,void *method)
 
 {
-  undefined4 uVar1;
+  float extraout_r0;
   
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  *(undefined4 *)(param_1 + 0x14) = uVar1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->createdTime = extraout_r0;
   return;
 }
 
@@ -37,32 +41,38 @@ void AutoStopEmitScript::Start(int param_1)
 // void AutoStopEmitScript__Update (AutoStopEmitScript_o* __this, const MethodInfo* method);
 // RVA 0x18c220
 
-void AutoStopEmitScript::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void AutoStopEmitScript::Update(AutoStopEmitScript *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  bool bVar1;
+  undefined4 extraout_r0;
+  UnityEngine_ParticleEmitter *pUVar2;
   undefined4 extraout_s3;
   undefined8 uVar3;
   
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  uVar3 = FloatVectorSub(CONCAT44(uVar1,uVar1),CONCAT44(extraout_s3,*(undefined4 *)(param_1 + 0x14))
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  uVar3 = FloatVectorSub(CONCAT44(extraout_r0,extraout_r0),CONCAT44(extraout_s3,__this->createdTime)
                          ,2,0x20);
-  if ((float)uVar3 <= *(float *)(param_1 + 0x10)) {
+  if ((float)uVar3 <= __this->life) {
     return;
   }
-  uVar1 = UnityEngine.Component::get_particleEmitter(param_1,0);
-  iVar2 = UnityEngine.Object::op_Inequality(0,uVar1,0,0);
-  if (iVar2 == 1) {
-    iVar2 = UnityEngine.Component::get_particleEmitter(param_1,0);
-    if (iVar2 != 0) {
+  pUVar2 = UnityEngine.Component::get_particleEmitter((UnityEngine_Component *)__this,(void *)0x0);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar2,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar2 = UnityEngine.Component::get_particleEmitter((UnityEngine_Component *)__this,(void *)0x0)
+    ;
+    if (pUVar2 != (UnityEngine_ParticleEmitter *)0x0) {
       if (pcRam0142438c == (code *)0x0) {
         pcRam0142438c =
              (code *)func_0x00e8c184("UnityEngine.ParticleEmitter::set_emit(System.Boolean)");
       }
                     /* WARNING: Could not recover jumptable at 0x004f780c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      (*pcRam0142438c)(iVar2,0);
+      (*pcRam0142438c)(pUVar2,0);
       return;
     }
     func_0x00e899f0();

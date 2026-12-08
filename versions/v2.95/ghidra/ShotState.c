@@ -1,10 +1,12 @@
 // ShotState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void ShotState___ctor (ShotState_o* __this, const MethodInfo* method);
 // RVA 0x13b794
 
-void ShotState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ShotState::_ctor(ShotState *__this,void *method)
 
 {
   return;
@@ -15,170 +17,194 @@ void ShotState::_ctor(void)
 // void ShotState__NextState (ShotState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x13b79c
 
-void ShotState::NextState(undefined4 param_1,int *param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ShotState::NextState
+               (ShotState *__this,Enemy *enemy,float deltaTime,Player *player,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  undefined4 uVar3;
-  int iVar4;
+  bool bVar3;
+  short enemyID;
+  undefined4 uVar4;
   int iVar5;
-  undefined4 uVar6;
-  undefined4 uVar7;
+  Lobby *__this_00;
+  GameApp *pGVar6;
+  GameMode *pGVar7;
+  UnityEngine_Transform *method_00;
+  EnemyStateRequest *__this_01;
+  NetworkManager *__this_02;
   uint uVar8;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
+  int iVar9;
+  float extraout_s0;
+  undefined8 extraout_var;
+  undefined1 auVar10 [12];
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 pos;
+  UnityEngine_Transform UStack_30;
   undefined4 *puStack_20;
   
   if (cRam0141d4e0 == '\0') {
-    uVar3 = func_0x00e8e7f8(0xe3);
-    *(undefined4 *)PTR_DAT_0127cac4 = uVar3;
-    uVar3 = func_0x00e8e7f8(0x1a8);
-    *(undefined4 *)PTR_DAT_0127d6f4 = uVar3;
-    uVar3 = func_0x00e8e7f8(0xc2);
-    *(undefined4 *)PTR_DAT_0127c980 = uVar3;
-    uVar3 = func_0x00e8e7f8(0xdc);
-    *(undefined4 *)PTR_DAT_0127cbe4 = uVar3;
-    uVar3 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar3;
-    uVar3 = func_0x00e8e7f8(0x102);
-    *(undefined4 *)PTR_DAT_0127cac0 = uVar3;
+    uVar4 = func_0x00e8e7f8(0xe3);
+    *(undefined4 *)PTR_DAT_0127cac4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x1a8);
+    *(undefined4 *)PTR_DAT_0127d6f4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0xc2);
+    *(undefined4 *)PTR_DAT_0127c980 = uVar4;
+    uVar4 = func_0x00e8e7f8(0xdc);
+    *(undefined4 *)PTR_DAT_0127cbe4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x102);
+    *(undefined4 *)PTR_DAT_0127cac0 = uVar4;
     cRam0141d4e0 = '\x01';
   }
-  if (param_2 != (int *)0x0) {
-    iVar4 = Enemy::get_HP(param_2,0);
-    if (iVar4 < 1) {
-      func_0x00e97d5c(&uStack_24,0x1f,param_2);
-      (*(code *)*puStack_20)(uStack_24);
+  if (enemy != (Enemy *)0x0) {
+    iVar5 = Enemy::get_HP(enemy,(void *)0x0);
+    if (iVar5 < 1) {
+      func_0x00e97d5c(&UStack_30.m_UnityRuntimeReferenceData.cachedPtr,0x1f,enemy);
+      (*(code *)*puStack_20)(UStack_30.m_UnityRuntimeReferenceData.cachedPtr);
       puVar1 = PTR_DAT_0127cac4;
       if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x14);
+      uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x14);
 LAB_0013fb42:
-      func_0x00e97d5c(&uStack_24,0xd,param_2);
-      (*(code *)*puStack_20)(uStack_24,uVar3);
+      func_0x00e97d5c(&UStack_30.m_UnityRuntimeReferenceData.cachedPtr,0xd,enemy);
+      (*(code *)*puStack_20)(UStack_30.m_UnityRuntimeReferenceData.cachedPtr,uVar4);
       return;
     }
-    Enemy::GetTransform(param_2,0);
+    Enemy::GetTransform(enemy,(void *)0x0);
     puVar2 = PTR_DAT_0127d6f4;
     puVar1 = PTR_DAT_0127c980;
     uVar8 = (uint)*(byte *)(*(int *)PTR_DAT_0127d6f4 + 0xa8);
-    if (*(byte *)(*param_2 + 0xa8) < uVar8) {
+    if (*(byte *)((int)enemy->klass + 0xa8) < uVar8) {
       return;
     }
-    if (*(int *)(*(int *)(*param_2 + 0x58) + uVar8 * 4 + -4) != *(int *)PTR_DAT_0127d6f4) {
+    if (*(int *)(*(int *)((int)enemy->klass + 0x58) + uVar8 * 4 + -4) != *(int *)PTR_DAT_0127d6f4) {
       return;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127c980 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c980 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x58);
-    func_0x00e97d5c(&uStack_24,6,param_2);
-    (*(code *)*puStack_20)(uStack_24,uVar3,8);
-    if ((char)param_2[0x8b] != '\0') {
+    uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x58);
+    func_0x00e97d5c(&UStack_30.m_UnityRuntimeReferenceData.cachedPtr,6,enemy);
+    auVar10._0_4_ =
+         (float)(*(code *)*puStack_20)(UStack_30.m_UnityRuntimeReferenceData.cachedPtr,uVar4,8);
+    auVar10._4_8_ = extraout_var;
+    if (*(char *)((int)&enemy[1].lastTarget.x + 1) != '\0') {
       if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
-        func_0x00e97f1c();
+        auVar10._0_4_ = (float)func_0x00e97f1c();
+        auVar10._4_8_ = extraout_var_00;
       }
-      iVar4 = Enemy::AnimationPlayed
-                        (param_2,*(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x58),0x3f051eb8,
-                         0);
-      if (iVar4 == 1) {
-        Dragon::Shot(param_2,0);
-        *(undefined1 *)(param_2 + 0x8b) = 0;
+      bVar3 = Enemy::AnimationPlayed
+                        (enemy,*(System_String **)(*(int *)(*(int *)puVar1 + 0x50) + 0x58),
+                         auVar10._0_4_,(void *)0x3f051eb8);
+      if (bVar3) {
+        Dragon::Shot((Dragon *)enemy,(void *)0x0);
+        *(undefined1 *)((int)&enemy[1].lastTarget.x + 1) = 0;
       }
     }
     if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
-      func_0x00e97f1c();
+      auVar10._0_4_ = (float)func_0x00e97f1c();
     }
-    iVar4 = Enemy::AnimationPlayed
-                      (param_2,*(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x58),0x3f800000,0)
-    ;
-    if (iVar4 != 1) {
+    bVar3 = Enemy::AnimationPlayed
+                      (enemy,*(System_String **)(*(int *)(*(int *)puVar1 + 0x50) + 0x58),
+                       auVar10._0_4_,(void *)0x3f800000);
+    if (!bVar3) {
       return;
     }
-    iVar4 = param_2[0xa2];
-    param_2[0xa2] = iVar4 + 1;
-    iVar5 = Dragon::get_MaxShotTimes(param_2,0);
+    iVar9 = *(int *)((int)&enemy[1].detectionRange + 1) + 1;
+    *(int *)((int)&enemy[1].detectionRange + 1) = iVar9;
+    iVar5 = Dragon::get_MaxShotTimes((Dragon *)enemy,(void *)0x0);
     puVar1 = PTR_DAT_0127cac4;
-    if (iVar5 <= iVar4 + 1) {
+    if (iVar5 <= iVar9) {
       if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4);
-      func_0x00e97d5c(&uStack_24,0xd,param_2);
-      (*(code *)*puStack_20)(uStack_24,uVar3);
-      Dragon::SetGroundIdleTimeNow(param_2,0);
-      param_2[0xa2] = 0;
-      *(undefined1 *)(param_2 + 0x8b) = 1;
+      uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4);
+      func_0x00e97d5c(&UStack_30.m_UnityRuntimeReferenceData.cachedPtr,0xd,enemy);
+      (*(code *)*puStack_20)(UStack_30.m_UnityRuntimeReferenceData.cachedPtr,uVar4);
+      Dragon::SetGroundIdleTimeNow((Dragon *)enemy,(void *)0x0);
+      *(undefined4 *)((int)&enemy[1].detectionRange + 1) = 0;
+      *(undefined1 *)((int)&enemy[1].lastTarget.x + 1) = 1;
       return;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127cbe4 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cbe4 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar4 = Lobby::GetInstance(0,0);
-    if (iVar4 != 0) {
-      iVar4 = Lobby::get_IsMasterPlayer(iVar4,0);
-      if (iVar4 == 0) {
+    __this_00 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_00 != (Lobby *)0x0) {
+      bVar3 = Lobby::get_IsMasterPlayer(__this_00,(void *)0x0);
+      if (!bVar3) {
         if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar4 = GameApp::GetInstance(0,0);
-        if ((iVar4 == 0) || (iVar4 = GameApp::GetGameMode(iVar4,0), iVar4 == 0)) goto LAB_0013fbda;
-        iVar4 = GameMode::IsSingle(iVar4,0);
+        pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((pGVar6 == (GameApp *)0x0) ||
+           (pGVar7 = GameApp::GetGameMode(pGVar6,(void *)0x0), pGVar7 == (GameMode *)0x0))
+        goto LAB_0013fbda;
+        bVar3 = GameMode::IsSingle(pGVar7,(void *)0x0);
         puVar1 = PTR_DAT_0127cac4;
-        if (iVar4 != 1) {
+        if (!bVar3) {
           if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
              (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
             func_0x00e97f1c();
           }
-          uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4);
+          uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 4);
           goto LAB_0013fb42;
         }
       }
-      iVar4 = *(int *)puVar2;
-      if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+      iVar5 = *(int *)puVar2;
+      if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x24);
-      func_0x00e97d5c(&uStack_24,0xd,param_2);
-      (*(code *)*puStack_20)(uStack_24,uVar3);
-      uVar3 = Enemy::GetRandomPlayer(param_2,0);
-      Enemy::ChangeTargetPlayer(param_2,uVar3,0);
-      func_0x00e97d5c(&uStack_24,0x18,param_2);
-      (*(code *)*puStack_20)(uStack_24);
-      Dragon::StartShot(param_2,0);
+      uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x24);
+      func_0x00e97d5c(&UStack_30.m_UnityRuntimeReferenceData.cachedPtr,0xd,enemy);
+      (*(code *)*puStack_20)(UStack_30.m_UnityRuntimeReferenceData.cachedPtr,uVar4);
+      iVar5 = Enemy::GetRandomPlayer(enemy,(void *)0x0);
+      Enemy::ChangeTargetPlayer(enemy,iVar5,(void *)0x0);
+      func_0x00e97d5c(&UStack_30.m_UnityRuntimeReferenceData.cachedPtr,0x18,enemy);
+      (*(code *)*puStack_20)(UStack_30.m_UnityRuntimeReferenceData.cachedPtr);
+      Dragon::StartShot((Dragon *)enemy,(void *)0x0);
       puVar1 = PTR_DAT_0127cb14;
       if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar4 = GameApp::GetInstance(0,0);
-      if ((iVar4 != 0) && (iVar4 = GameApp::GetGameMode(iVar4,0), iVar4 != 0)) {
-        iVar4 = GameMode::IsMultiPlayer(iVar4,0);
-        if (iVar4 != 1) {
+      pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar6 != (GameApp *)0x0) &&
+         (pGVar7 = GameApp::GetGameMode(pGVar6,(void *)0x0), pGVar7 != (GameMode *)0x0)) {
+        bVar3 = GameMode::IsMultiPlayer(pGVar7,(void *)0x0);
+        if (!bVar3) {
           return;
         }
-        uVar6 = Enemy::get_EnemyID(param_2,0);
-        iVar4 = Enemy::GetTransform(param_2,0);
-        if (iVar4 != 0) {
-          UnityEngine.Transform::get_position(&uStack_30,iVar4,0);
-          uVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cac0);
-          EnemyStateRequest::_ctor(uVar7,uVar6,0x33,uStack_30,uStack_2c,uStack_28,uVar3,0);
+        enemyID = Enemy::get_EnemyID(enemy,(void *)0x0);
+        method_00 = Enemy::GetTransform(enemy,(void *)0x0);
+        if (method_00 != (UnityEngine_Transform *)0x0) {
+          UnityEngine.Transform::get_position(&UStack_30,method_00);
+          __this_01 = (EnemyStateRequest *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cac0);
+          pos.y = (float)(int)extraout_var_01;
+          pos.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+          pos.x = extraout_s0;
+          EnemyStateRequest::_ctor
+                    (__this_01,enemyID,0x33,pos,(int)UStack_30.klass,UStack_30.monitor);
           if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) &&
              (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
             func_0x00e97f1c();
           }
-          iVar4 = GameApp::GetInstance(0,0);
-          if ((iVar4 != 0) && (iVar4 = GameApp::GetNetworkManager(iVar4,0), iVar4 != 0)) {
-            NetworkManager::SendRequest(iVar4,uVar7,0);
+          pGVar6 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+          if ((pGVar6 != (GameApp *)0x0) &&
+             (__this_02 = GameApp::GetNetworkManager(pGVar6,(void *)0x0),
+             __this_02 != (NetworkManager *)0x0)) {
+            NetworkManager::SendRequest(__this_02,__this_01,(void *)0x0);
             return;
           }
         }
@@ -195,7 +221,9 @@ LAB_0013fbda:
 // void ShotState__OnHit (ShotState_o* __this, Enemy_o* enemy, const MethodInfo* method);
 // RVA 0x13bbe0
 
-void ShotState::OnHit(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ShotState::OnHit(ShotState *__this,Enemy *enemy,void *method)
 
 {
   return;

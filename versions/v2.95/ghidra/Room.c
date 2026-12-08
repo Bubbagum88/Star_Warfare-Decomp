@@ -1,13 +1,15 @@
 // Room - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // int16_t Room__getRoomID (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a848
 
-int Room::getRoomID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+short Room::getRoomID(Room *__this,void *method)
 
 {
-  return (int)*(short *)(param_1 + 8);
+  return __this->roomID;
 }
 
 
@@ -15,23 +17,26 @@ int Room::getRoomID(int param_1)
 // void Room___ctor (Room_o* __this, uint8_t maxPlayerNum, const MethodInfo* method);
 // RVA 0x18a858
 
-void Room::_ctor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::_ctor(Room *__this,byte maxPlayerNum,void *method)
 
 {
   undefined4 uVar1;
+  void *pvVar2;
   
   if (cRam0141daec == '\0') {
     uVar1 = func_0x00e8e7f8(0x2c4);
     *(undefined4 *)PTR_DAT_0127e3bc = uVar1;
     cRam0141daec = '\x01';
   }
-  *(undefined2 *)(param_1 + 0x1c) = 300;
-  System.Object::_ctor(param_1,0);
-  *(char *)(param_1 + 0x10) = (char)param_2;
+  __this->ping = 300;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->maxPlayer = maxPlayerNum;
   uVar1 = *(undefined4 *)PTR_DAT_0127e3bc;
   func_0x00e87108(uVar1);
-  uVar1 = func_0x00e860a0(uVar1,param_2);
-  *(undefined4 *)(param_1 + 0xc) = uVar1;
+  pvVar2 = (void *)func_0x00e860a0(uVar1,maxPlayerNum);
+  __this->players = pvVar2;
   return;
 }
 
@@ -40,10 +45,12 @@ void Room::_ctor(int param_1,undefined4 param_2)
 // System_String_o* Room__getRoomName (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8b8
 
-undefined4 Room::getRoomName(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * Room::getRoomName(Room *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this->roomName;
 }
 
 
@@ -51,10 +58,12 @@ undefined4 Room::getRoomName(int param_1)
 // void Room__setRoomName (Room_o* __this, System_String_o* roomName, const MethodInfo* method);
 // RVA 0x18a8bc
 
-void Room::setRoomName(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setRoomName(Room *__this,System_String *roomName,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this->roomName = roomName;
   return;
 }
 
@@ -63,10 +72,12 @@ void Room::setRoomName(int param_1,undefined4 param_2)
 // uint8_t Room__getGameMode (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8c0
 
-undefined1 Room::getGameMode(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getGameMode(Room *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x11);
+  return __this->gameMode;
 }
 
 
@@ -74,10 +85,12 @@ undefined1 Room::getGameMode(int param_1)
 // void Room__setGameMode (Room_o* __this, uint8_t gameMode, const MethodInfo* method);
 // RVA 0x18a8c4
 
-void Room::setGameMode(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setGameMode(Room *__this,byte gameMode,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x11) = param_2;
+  __this->gameMode = gameMode;
   return;
 }
 
@@ -86,10 +99,12 @@ void Room::setGameMode(int param_1,undefined1 param_2)
 // int16_t Room__getRoomPassword (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8c8
 
-int Room::getRoomPassword(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+short Room::getRoomPassword(Room *__this,void *method)
 
 {
-  return (int)*(short *)(param_1 + 0x18);
+  return __this->passWord;
 }
 
 
@@ -97,10 +112,12 @@ int Room::getRoomPassword(int param_1)
 // void Room__setRoomPassword (Room_o* __this, int16_t password, const MethodInfo* method);
 // RVA 0x18a8d0
 
-void Room::setRoomPassword(int param_1,undefined2 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setRoomPassword(Room *__this,short password,void *method)
 
 {
-  *(undefined2 *)(param_1 + 0x18) = param_2;
+  __this->passWord = password;
   return;
 }
 
@@ -109,10 +126,12 @@ void Room::setRoomPassword(int param_1,undefined2 param_2)
 // RoomPlayer_array* Room__GetAllPlayers (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8d4
 
-undefined4 Room::GetAllPlayers(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * Room::GetAllPlayers(Room *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this->players;
 }
 
 
@@ -120,10 +139,12 @@ undefined4 Room::GetAllPlayers(int param_1)
 // void Room__setAllPlayer (Room_o* __this, RoomPlayer_array* players, const MethodInfo* method);
 // RVA 0x18a8d8
 
-void Room::setAllPlayer(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setAllPlayer(Room *__this,void *players,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this->players = players;
   return;
 }
 
@@ -132,10 +153,12 @@ void Room::setAllPlayer(int param_1,undefined4 param_2)
 // void Room__setRoomID (Room_o* __this, int16_t roomID, const MethodInfo* method);
 // RVA 0x18a8dc
 
-void Room::setRoomID(int param_1,undefined2 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setRoomID(Room *__this,short roomID,void *method)
 
 {
-  *(undefined2 *)(param_1 + 8) = param_2;
+  __this->roomID = roomID;
   return;
 }
 
@@ -144,10 +167,12 @@ void Room::setRoomID(int param_1,undefined2 param_2)
 // uint8_t Room__getMapID (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8e0
 
-undefined1 Room::getMapID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getMapID(Room *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x1b);
+  return __this->mapID;
 }
 
 
@@ -155,10 +180,12 @@ undefined1 Room::getMapID(int param_1)
 // void Room__setMapID (Room_o* __this, uint8_t mapID, const MethodInfo* method);
 // RVA 0x18a8e4
 
-void Room::setMapID(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setMapID(Room *__this,byte mapID,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1b) = param_2;
+  __this->mapID = mapID;
   return;
 }
 
@@ -167,10 +194,12 @@ void Room::setMapID(int param_1,undefined1 param_2)
 // uint8_t Room__getMaxPlayer (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8e8
 
-undefined1 Room::getMaxPlayer(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getMaxPlayer(Room *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x10);
+  return __this->maxPlayer;
 }
 
 
@@ -178,33 +207,39 @@ undefined1 Room::getMaxPlayer(int param_1)
 // uint8_t Room__getPlayerNum (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a8ec
 
-char Room::getPlayerNum(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getPlayerNum(Room *__this,void *method)
 
 {
   int iVar1;
-  int iVar2;
-  char unaff_r5;
-  uint uVar3;
+  uint uVar2;
+  void *extraout_r1;
+  void *pvVar3;
+  byte unaff_r5;
+  uint uVar4;
   
-  iVar2 = *(int *)(param_1 + 0xc);
-  if (iVar2 != 0) {
-    unaff_r5 = '\0';
-    uVar3 = 0;
+  pvVar3 = __this->players;
+  if (pvVar3 != (void *)0x0) {
+    unaff_r5 = 0;
+    uVar4 = 0;
     do {
-      if ((int)*(uint *)(iVar2 + 0xc) <= (int)uVar3) {
+      uVar2 = *(uint *)((int)pvVar3 + 0xc);
+      if ((int)uVar2 <= (int)uVar4) {
         return unaff_r5;
       }
-      if (*(uint *)(iVar2 + 0xc) <= uVar3) {
-        func_0x00e89b48();
+      if (uVar2 <= uVar4) {
+        func_0x00e89b48(uVar2,method);
         func_0x00e89944();
+        method = extraout_r1;
       }
-      iVar1 = uVar3 * 4;
-      uVar3 = uVar3 + 1;
-      if (*(int *)(iVar2 + iVar1 + 0x10) != 0) {
-        unaff_r5 = unaff_r5 + '\x01';
+      iVar1 = uVar4 * 4;
+      uVar4 = uVar4 + 1;
+      if (*(int *)((int)pvVar3 + iVar1 + 0x10) != 0) {
+        unaff_r5 = unaff_r5 + 1;
       }
-      iVar2 = *(int *)(param_1 + 0xc);
-    } while (iVar2 != 0);
+      pvVar3 = __this->players;
+    } while (pvVar3 != (void *)0x0);
   }
   func_0x00e899f0();
   return unaff_r5;
@@ -215,10 +250,12 @@ char Room::getPlayerNum(int param_1)
 // void Room__setMaxPlayer (Room_o* __this, uint8_t maxPlayer, const MethodInfo* method);
 // RVA 0x18a938
 
-void Room::setMaxPlayer(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setMaxPlayer(Room *__this,byte maxPlayer,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x10) = param_2;
+  __this->maxPlayer = maxPlayer;
   return;
 }
 
@@ -227,10 +264,12 @@ void Room::setMaxPlayer(int param_1,undefined1 param_2)
 // bool Room__isHasPassword (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a93c
 
-bool Room::isHasPassword(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool Room::isHasPassword(Room *__this,void *method)
 
 {
-  return *(char *)(param_1 + 0x1a) == '\x01';
+  return __this->hasPassword == 1;
 }
 
 
@@ -238,10 +277,12 @@ bool Room::isHasPassword(int param_1)
 // uint8_t Room__getJoinedPlayer (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a948
 
-undefined1 Room::getJoinedPlayer(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getJoinedPlayer(Room *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x12);
+  return __this->joinedPlayer;
 }
 
 
@@ -249,10 +290,12 @@ undefined1 Room::getJoinedPlayer(int param_1)
 // void Room__setJoinedPlayer (Room_o* __this, uint8_t joinedPlayer, const MethodInfo* method);
 // RVA 0x18a94c
 
-void Room::setJoinedPlayer(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setJoinedPlayer(Room *__this,byte joinedPlayer,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x12) = param_2;
+  __this->joinedPlayer = joinedPlayer;
   return;
 }
 
@@ -261,10 +304,12 @@ void Room::setJoinedPlayer(int param_1,undefined1 param_2)
 // void Room__setHasPassword (Room_o* __this, uint8_t hasPassword, const MethodInfo* method);
 // RVA 0x18a950
 
-void Room::setHasPassword(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setHasPassword(Room *__this,byte hasPassword,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1a) = param_2;
+  __this->hasPassword = hasPassword;
   return;
 }
 
@@ -273,10 +318,12 @@ void Room::setHasPassword(int param_1,undefined1 param_2)
 // int16_t Room__getPing (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a954
 
-int Room::getPing(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+short Room::getPing(Room *__this,void *method)
 
 {
-  return (int)*(short *)(param_1 + 0x1c);
+  return __this->ping;
 }
 
 
@@ -284,10 +331,12 @@ int Room::getPing(int param_1)
 // void Room__setPing (Room_o* __this, int16_t ping, const MethodInfo* method);
 // RVA 0x18a95c
 
-void Room::setPing(int param_1,undefined2 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setPing(Room *__this,short ping,void *method)
 
 {
-  *(undefined2 *)(param_1 + 0x1c) = param_2;
+  __this->ping = ping;
   return;
 }
 
@@ -296,10 +345,12 @@ void Room::setPing(int param_1,undefined2 param_2)
 // uint8_t Room__getMinJoinRankID (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a960
 
-undefined1 Room::getMinJoinRankID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getMinJoinRankID(Room *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x1e);
+  return __this->minJoinRankID;
 }
 
 
@@ -307,10 +358,12 @@ undefined1 Room::getMinJoinRankID(int param_1)
 // void Room__setMinJoinRankID (Room_o* __this, uint8_t min, const MethodInfo* method);
 // RVA 0x18a964
 
-void Room::setMinJoinRankID(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setMinJoinRankID(Room *__this,byte min,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1e) = param_2;
+  __this->minJoinRankID = min;
   return;
 }
 
@@ -319,10 +372,12 @@ void Room::setMinJoinRankID(int param_1,undefined1 param_2)
 // uint8_t Room__getMaxJoinRankID (Room_o* __this, const MethodInfo* method);
 // RVA 0x18a968
 
-undefined1 Room::getMaxJoinRankID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Room::getMaxJoinRankID(Room *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x1f);
+  return __this->maxJoinRankID;
 }
 
 
@@ -330,10 +385,12 @@ undefined1 Room::getMaxJoinRankID(int param_1)
 // void Room__setMaxJoinRankID (Room_o* __this, uint8_t max, const MethodInfo* method);
 // RVA 0x18a96c
 
-void Room::setMaxJoinRankID(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Room::setMaxJoinRankID(Room *__this,byte max,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1f) = param_2;
+  __this->maxJoinRankID = max;
   return;
 }
 

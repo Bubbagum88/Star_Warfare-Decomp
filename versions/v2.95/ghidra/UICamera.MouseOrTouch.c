@@ -1,14 +1,16 @@
 // UICamera.MouseOrTouch - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UICamera_MouseOrTouch___ctor (UICamera_MouseOrTouch_o* __this, const MethodInfo* method);
 // RVA 0x45fe0
 
-void UICamera.MouseOrTouch::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICamera.MouseOrTouch::_ctor(UICamera_MouseOrTouch *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x34) = 1;
-  *(undefined1 *)(param_1 + 0x38) = 1;
+  __this->clickNotification = 1;
+  __this->touchBegan = true;
   return;
 }
 

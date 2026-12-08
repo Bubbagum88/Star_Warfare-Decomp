@@ -1,10 +1,12 @@
 // BoneInfoScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void BoneInfoScript___ctor (BoneInfoScript_o* __this, const MethodInfo* method);
 // RVA 0x5f15c
 
-void BoneInfoScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BoneInfoScript::_ctor(BoneInfoScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void BoneInfoScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,12 +23,16 @@ void BoneInfoScript::_ctor(undefined4 param_1)
 // void BoneInfoScript__Start (BoneInfoScript_o* __this, const MethodInfo* method);
 // RVA 0x5f164
 
-void BoneInfoScript::Start(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BoneInfoScript::Start(BoneInfoScript *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
-  int iVar3;
+  UnityEngine_Transform *pUVar2;
+  System_String *name;
+  UnityEngine_GUILayer *__this_00;
+  void *pvVar3;
   int iVar4;
   
   if (cRam0141c3e0 == '\0') {
@@ -34,16 +40,22 @@ void BoneInfoScript::Start(undefined4 param_1)
     *(undefined4 *)PTR_DAT_0127ca84 = uVar1;
     cRam0141c3e0 = '\x01';
   }
-  iVar2 = UnityEngine.Component::get_transform(param_1,0);
-  uVar1 = UnityEngine.Object::get_name(param_1,0);
-  if (((iVar2 != 0) && (iVar2 = UnityEngine.Transform::Find(iVar2,uVar1,0), iVar2 != 0)) &&
-     (iVar2 = UnityEngine.Component::GetComponent<GUILayer>(iVar2,*(undefined4 *)PTR_DAT_0127ca84),
-     iVar2 != 0)) {
-    UnityEngine.SkinnedMeshRenderer::get_bones(iVar2,0);
+  pUVar2 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  name = UnityEngine.Object::get_name((UnityEngine_Object *)__this,(void *)0x0);
+  if (((pUVar2 != (UnityEngine_Transform *)0x0) &&
+      (pUVar2 = UnityEngine.Transform::Find(pUVar2,name,(void *)0x0),
+      pUVar2 != (UnityEngine_Transform *)0x0)) &&
+     (__this_00 = UnityEngine.Component::GetComponent<GUILayer>
+                            ((UnityEngine_Component *)pUVar2,*(void **)PTR_DAT_0127ca84),
+     __this_00 != (UnityEngine_GUILayer *)0x0)) {
+    UnityEngine.SkinnedMeshRenderer::get_bones
+              ((UnityEngine_SkinnedMeshRenderer *)__this_00,(void *)0x0);
     iVar4 = -1;
-    while (iVar3 = UnityEngine.SkinnedMeshRenderer::get_bones(iVar2,0), iVar3 != 0) {
+    while (pvVar3 = UnityEngine.SkinnedMeshRenderer::get_bones
+                              ((UnityEngine_SkinnedMeshRenderer *)__this_00,(void *)0x0),
+          pvVar3 != (void *)0x0) {
       iVar4 = iVar4 + 1;
-      if (*(int *)(iVar3 + 0xc) <= iVar4) {
+      if (*(int *)((int)pvVar3 + 0xc) <= iVar4) {
         return;
       }
     }
@@ -57,7 +69,9 @@ void BoneInfoScript::Start(undefined4 param_1)
 // void BoneInfoScript__Update (BoneInfoScript_o* __this, const MethodInfo* method);
 // RVA 0x5f1f4
 
-void BoneInfoScript::Update(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BoneInfoScript::Update(BoneInfoScript *__this,void *method)
 
 {
   return;

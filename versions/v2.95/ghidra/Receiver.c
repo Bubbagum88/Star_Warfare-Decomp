@@ -1,15 +1,16 @@
 // Receiver - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void Receiver___ctor (Receiver_o* __this, NetworkManager_o* networkMgr, const MethodInfo* method);
 // RVA 0x19a418
 
-void Receiver::_ctor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Receiver::_ctor(Receiver *__this,NetworkManager *networkMgr,void *method)
 
 {
   int iVar1;
-  undefined8 uStack_20;
-  undefined4 uStack_18;
+  System_DateTime SStack_20;
   
   if (cRam0141dd40 == '\x01') {
     iVar1 = *(int *)PTR_DAT_0127c1ec;
@@ -22,11 +23,11 @@ void Receiver::_ctor(int param_1,undefined4 param_2)
   if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  System.DateTime::get_Now(&uStack_20,0,0);
-  *(undefined4 *)(param_1 + 0x24) = uStack_18;
-  *(undefined8 *)(param_1 + 0x1c) = uStack_20;
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  System.DateTime::get_Now(&SStack_20,(void *)0x0,(void *)0x0);
+  (__this->lastTime).kind = SStack_20.kind;
+  (__this->lastTime).ticks._ticks = SStack_20.ticks._ticks;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->networkMgr = networkMgr;
   return;
 }
 
@@ -35,27 +36,38 @@ void Receiver::_ctor(int param_1,undefined4 param_2)
 // void Receiver__Init (Receiver_o* __this, System_IO_BinaryReader_o* br, const MethodInfo* method);
 // RVA 0x19a78c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void Receiver::Init(int param_1,undefined4 param_2)
+void Receiver::Init(Receiver *__this,System_IO_BinaryReader *br,void *method)
 
 {
   undefined *puVar1;
-  undefined *puVar2;
+  bool bVar2;
   undefined4 uVar3;
-  int iVar4;
+  System_Threading_ThreadStart *__this_00;
+  System_Threading_Thread *__this_01;
+  System_Threading_ExecutionContext *pSVar4;
   int iVar5;
-  undefined4 uVar6;
-  undefined8 uVar7;
+  System_Threading_Thread *pSVar6;
+  void *value2;
+  System_SystemException *__this_02;
+  undefined *puVar7;
+  void *method_00;
+  int iVar8;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *pvVar9;
+  ulonglong uVar10;
+  undefined8 uVar11;
   int iStack_b0;
   int iStack_ac;
   int iStack_a8;
   undefined1 auStack_a4 [4];
   undefined4 uStack_a0;
   undefined *puStack_8c;
-  int iStack_88;
+  undefined *puStack_88;
   undefined4 *puStack_84;
-  int iStack_80;
+  undefined *puStack_80;
   undefined1 *puStack_7c;
   undefined4 uStack_18;
   
@@ -68,82 +80,93 @@ void Receiver::Init(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127e814 = uVar3;
     cRam0141dd44 = '\x01';
   }
-  *(undefined1 *)(param_1 + 0xc) = 1;
-  puVar2 = PTR_DAT_0127e814;
-  puVar1 = PTR_DAT_0127df6c;
-  *(undefined1 *)(param_1 + 0x18) = 0;
-  *(undefined4 *)(param_1 + 8) = param_2;
-  uVar6 = *(undefined4 *)puVar2;
-  uVar3 = func_0x00e919f4(*(undefined4 *)puVar1);
-  System.Threading.ThreadStart::_ctor(uVar3,param_1,uVar6,0);
-  iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df70);
-  System.Threading.Thread::_ctor(iVar4,uVar3,0);
-  *(int *)(param_1 + 0x10) = iVar4;
-  if (iVar4 == 0) {
+  __this->isRunning = true;
+  puVar1 = PTR_DAT_0127e814;
+  puVar7 = PTR_DAT_0127df6c;
+  __this->isExit = false;
+  __this->br = br;
+  pvVar9 = *(void **)puVar1;
+  __this_00 = (System_Threading_ThreadStart *)func_0x00e919f4(*(undefined4 *)puVar7);
+  System.Threading.ThreadStart::_ctor(__this_00,__this,pvVar9,(void *)0x0);
+  __this_01 = (System_Threading_Thread *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df70);
+  System.Threading.Thread::_ctor(__this_01,__this_00,(void *)0x0);
+  __this->t = __this_01;
+  if (__this_01 == (System_Threading_Thread *)0x0) {
     func_0x00e899f0();
   }
-  if (cRam014271b0 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x262,0);
+  puVar7 = (undefined *)0x0;
+  pvVar9 = (void *)(uint)bRam014271b0;
+  if (pvVar9 == (void *)0x0) {
+    uVar3 = func_0x00e8e7f8(0x262);
     *(undefined4 *)PTR_DAT_0127df70 = uVar3;
     uVar3 = func_0x00e8e7f8(0x7f5);
     *(undefined4 *)PTR_DAT_01282664 = uVar3;
     uVar3 = func_0x00e8f1d0(0x174e);
+    puVar7 = PTR_DAT_01286040;
     *(undefined4 *)PTR_DAT_01286040 = uVar3;
-    cRam014271b0 = '\x01';
+    pvVar9 = (void *)0x1;
+    bRam014271b0 = 1;
   }
-  iVar5 = System.Threading.ExecutionContext::IsFlowSuppressed();
-  if (iVar5 == 0) {
-    uVar3 = System.Threading.ExecutionContext::Capture();
-    *(undefined4 *)(iVar4 + 0x9c) = uVar3;
+  bVar2 = System.Threading.ExecutionContext::IsFlowSuppressed(pvVar9,puVar7);
+  if (!bVar2) {
+    pSVar4 = System.Threading.ExecutionContext::Capture((void *)0x0,method_00);
+    __this_01->ec_to_set = pSVar4;
   }
-  puVar1 = PTR_DAT_0127df70;
-  if (((*(byte *)(*(int *)PTR_DAT_0127df70 + 0xad) & 1) != 0) &&
-     (*(int *)(*(int *)PTR_DAT_0127df70 + 0x60) == 0)) {
-    func_0x00e97f1c();
+  puVar7 = PTR_DAT_0127df70;
+  iVar5 = *(int *)PTR_DAT_0127df70;
+  uVar10 = (ulonglong)CONCAT14(*(byte *)(iVar5 + 0xad),iVar5);
+  if (((*(byte *)(iVar5 + 0xad) & 1) != 0) &&
+     (uVar10 = CONCAT44(*(int *)(iVar5 + 0x60),iVar5), *(int *)(iVar5 + 0x60) == 0)) {
+    uVar10 = func_0x00e97f1c();
   }
-  iVar5 = System.Threading.Thread::get_CurrentThread();
-  if (iVar5 != 0) {
-    if (*(int *)(iVar5 + 0xbc) != 0) {
-      if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
-        func_0x00e97f1c();
+  pSVar6 = System.Threading.Thread::get_CurrentThread((void *)uVar10,(void *)(uVar10 >> 0x20));
+  if (pSVar6 != (System_Threading_Thread *)0x0) {
+    pvVar9 = extraout_r2;
+    if (pSVar6->_principal != (void *)0x0) {
+      iVar5 = *(int *)puVar7;
+      uVar10 = (ulonglong)CONCAT14(*(byte *)(iVar5 + 0xad),iVar5);
+      if (((*(byte *)(iVar5 + 0xad) & 1) != 0) &&
+         (uVar10 = CONCAT44(*(int *)(iVar5 + 0x60),iVar5), *(int *)(iVar5 + 0x60) == 0)) {
+        uVar10 = func_0x00e97f1c();
       }
-      iVar5 = System.Threading.Thread::get_CurrentThread();
-      if (iVar5 == 0) goto LAB_00633ac8;
-      *(undefined4 *)(iVar4 + 0xbc) = *(undefined4 *)(iVar5 + 0xbc);
+      pSVar6 = System.Threading.Thread::get_CurrentThread((void *)uVar10,(void *)(uVar10 >> 0x20));
+      if (pSVar6 == (System_Threading_Thread *)0x0) goto LAB_00633ac8;
+      __this_01->_principal = pSVar6->_principal;
+      pvVar9 = extraout_r2_00;
     }
-    uVar3 = FUN_00e74f7c(iVar4,*(undefined4 *)(iVar4 + 0xb4));
-    uVar6 = System.IntPtr::op_Explicit(0,0,0);
-    iVar4 = System.IntPtr::op_Equality(0,uVar3,uVar6,0);
-    if (iVar4 != 1) {
+    pvVar9 = FUN_00e74f7c(__this_01,__this_01->threadstart,pvVar9);
+    value2 = System.IntPtr::op_Explicit((void *)0x0,0,(void *)0x0);
+    bVar2 = System.IntPtr::op_Equality((void *)0x0,pvVar9,value2,(void *)0x0);
+    if (!bVar2) {
       return;
     }
-    uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_01282664);
-    System.SystemException::_ctor(uVar3,*(undefined4 *)PTR_DAT_01286040,0);
-    func_0x0062ccc8(uVar3);
+    __this_02 = (System_SystemException *)func_0x00e919f4(*(undefined4 *)PTR_DAT_01282664);
+    System.SystemException::_ctor(__this_02,*(System_String **)PTR_DAT_01286040,(void *)0x0);
+    func_0x0062ccc8(__this_02);
   }
 LAB_00633ac8:
-  uVar7 = func_0x00e899f0();
-  iStack_ac = (int)((ulonglong)uVar7 >> 0x20);
-  iVar4 = (int)uVar7;
+  uVar11 = func_0x00e899f0();
+  iStack_ac = (int)((ulonglong)uVar11 >> 0x20);
+  iVar5 = (int)uVar11;
   puStack_84 = &uStack_18;
   puStack_7c = (undefined1 *)&iStack_b0;
-  iVar5 = *(int *)(iVar4 + 0x6c);
-  iStack_80 = (_DAT_00e75368 | 1) + 0xe752ce;
+  iVar8 = *(int *)(iVar5 + 0x6c);
   puStack_8c = PTR____gxx_personality_sj0_0127c070;
-  iStack_88 = _DAT_00e75364 + 0xe752d4;
-  iStack_a8 = iVar5;
+  puStack_88 = &UNK_012768dc;
+  puStack_80 = &UNK_00e75337;
+  iStack_a8 = iVar8;
   uStack_18 = (int)register0x00000054 + -8;
   __Unwind_SjLj_Register(auStack_a4);
-  if (iVar5 != 0) {
+  if (iVar8 != 0) {
     uStack_a0 = 1;
-    iStack_b0 = iVar4;
+    iStack_b0 = iVar5;
     FUN_00e7d40c(iStack_a8);
     func_0x008ada6c(iStack_a8);
-    iVar4 = iStack_b0;
+    iVar5 = iStack_b0;
   }
-  *(undefined4 *)(iVar4 + 0x6c) = 0;
+  *(undefined4 *)(iVar5 + 0x6c) = 0;
   uStack_a0 = 0xffffffff;
-  func_0x00e84e24(*(undefined4 *)(iVar4 + 0x1c));
+  func_0x00e84e24(*(undefined4 *)(iVar5 + 0x1c));
   if (iStack_ac != 0) {
     uStack_a0 = 2;
     FUN_00e7defc(iStack_ac);
@@ -158,45 +181,45 @@ LAB_00633ac8:
 // void Receiver__StopThread (Receiver_o* __this, const MethodInfo* method);
 // RVA 0x19af08
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void Receiver::StopThread(int param_1)
+void Receiver::StopThread(Receiver *__this,void *method)
 
 {
-  int iVar1;
+  System_Threading_Thread *pSVar1;
+  void *pvVar2;
   undefined1 auStack_a0 [8];
-  undefined4 uStack_98;
+  void *pvStack_98;
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
-  *(undefined1 *)(param_1 + 0xc) = 0;
-  iVar1 = *(int *)(param_1 + 0x10);
-  if (iVar1 == 0) {
+  __this->isRunning = false;
+  pSVar1 = __this->t;
+  if (pSVar1 == (System_Threading_Thread *)0x0) {
     return;
   }
-  uStack_98 = *(undefined4 *)(iVar1 + 0x6c);
-  func_0x00e7d4b8(uStack_98,0);
-  iStack_78 = _DAT_00e99944;
-  *(undefined4 *)(iVar1 + 0x5c) = 1;
-  iStack_78 = iStack_78 + 0xe998b8;
-  iVar1 = *(int *)(iVar1 + 0xc);
+  pvStack_98 = pSVar1->synch_cs;
+  func_0x00e7d4b8(pvStack_98,0);
+  pSVar1->interruption_requested = 1;
+  pvVar2 = pSVar1->system_thread_handle;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (_DAT_00e99948 | 1) + 0xe998d0;
+  puStack_78 = &UNK_01277810;
+  puStack_70 = &UNK_00e99913;
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = auStack_a0;
   __Unwind_SjLj_Register(auStack_94);
-  if (iVar1 != 0) {
+  if (pvVar2 != (void *)0x0) {
     uStack_90 = 1;
-    func_0x00e7e080(iVar1,&DAT_00e99d7d,0);
+    func_0x00e7e080(pvVar2,&DAT_00e99d7d,0);
   }
   uStack_90 = 0xffffffff;
-  func_0x00e7d4c0(uStack_98);
+  func_0x00e7d4c0(pvStack_98);
   __Unwind_SjLj_Unregister(auStack_94);
   return;
 }
@@ -206,9 +229,9 @@ void Receiver::StopThread(int param_1)
 // void Receiver__Close (Receiver_o* __this, const MethodInfo* method);
 // RVA 0x19af3c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void Receiver::Close(int param_1)
+void Receiver::Close(Receiver *__this,void *method)
 
 {
   char cVar1;
@@ -216,23 +239,23 @@ void Receiver::Close(int param_1)
   undefined1 auStack_b0 [8];
   undefined4 uStack_a8;
   undefined4 *puStack_a4;
-  int iStack_98;
+  Receiver *pRStack_98;
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   cVar1 = cRam0141dd50;
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = auStack_b0;
-  iStack_78 = _DAT_0019f0bc + 0x19ef76;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (_DAT_0019f0c0 | 1) + 0x19ef88;
-  iStack_98 = param_1;
+  puStack_78 = &UNK_0125a784;
+  puStack_70 = &UNK_0019f047;
+  pRStack_98 = __this;
   __Unwind_SjLj_Register(auStack_94);
   if (cVar1 == '\0') {
     uStack_90 = 0xffffffff;
@@ -240,12 +263,12 @@ void Receiver::Close(int param_1)
     *(undefined4 *)PTR_DAT_0127d290 = uVar2;
     cRam0141dd50 = '\x01';
   }
-  if (*(int *)(iStack_98 + 8) != 0) {
+  if (pRStack_98->br != (System_IO_BinaryReader *)0x0) {
     uStack_90 = 1;
     func_0x00e97d5c(&uStack_a8,6);
     uStack_90 = 2;
     (*(code *)*puStack_a4)(uStack_a8);
-    *(undefined4 *)(iStack_98 + 8) = 0;
+    pRStack_98->br = (System_IO_BinaryReader *)0x0;
   }
   __Unwind_SjLj_Unregister(auStack_94);
   return;
@@ -256,57 +279,57 @@ void Receiver::Close(int param_1)
 // void Receiver__Run (Receiver_o* __this, const MethodInfo* method);
 // RVA 0x19fc74
 
-void Receiver::Run(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Receiver::Run(Receiver *__this,void *method)
 
 {
+  System_DateTime d1;
+  System_DateTime d1_00;
+  System_DateTime d2;
   undefined *puVar1;
-  undefined4 uVar2;
-  int *piVar3;
-  int iVar4;
-  int iVar5;
+  undefined *puVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  byte responseID;
+  undefined4 uVar5;
+  NetworkManager **ppNVar6;
+  int iVar7;
+  int iVar8;
+  Response *p;
+  NetworkManager *pNVar9;
+  ReceivedPacketCache *__this_00;
+  undefined4 extraout_r0;
+  GameApp *pGVar10;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
   undefined4 extraout_r1;
-  undefined4 uVar6;
   int extraout_r1_00;
-  int extraout_r2;
-  int extraout_r2_00;
+  Response *extraout_r2;
+  Response *extraout_r2_00;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  void *method_03;
   undefined4 extraout_r3;
+  undefined4 uVar11;
   int extraout_r3_00;
-  uint uVar7;
+  uint uVar12;
   code *unaff_r6;
-  undefined8 uVar8;
-  double dVar9;
-  undefined8 uStack_174;
-  undefined4 uStack_16c;
-  undefined4 uStack_168;
-  undefined4 uStack_164;
-  undefined4 uStack_160;
-  undefined4 uStack_15c;
-  undefined4 uStack_158;
+  undefined8 uVar13;
+  System_TimeSpan __this_01;
+  System_TimeSpan __this_02;
+  System_TimeSpan __this_03;
+  System_DateTime SStack_174;
+  System_TimeSpan SStack_168;
+  System_DateTime SStack_160;
   undefined4 uStack_154;
   undefined4 uStack_150;
-  undefined4 *puStack_130;
-  undefined4 uStack_12c;
-  undefined4 uStack_128;
-  undefined4 uStack_124;
-  undefined4 uStack_120;
-  undefined4 uStack_118;
-  undefined4 uStack_114;
-  undefined4 uStack_110;
   int iStack_10c;
   undefined4 uStack_108;
-  undefined4 *puStack_104;
-  int *piStack_100;
-  undefined4 *puStack_fc;
-  undefined4 uStack_f8;
-  int *piStack_f4;
-  int iStack_f0;
-  undefined1 auStack_ec [8];
-  undefined4 uStack_e4;
-  undefined4 uStack_e0;
-  undefined4 *puStack_dc;
-  undefined4 uStack_d8;
-  undefined4 uStack_d4;
-  undefined4 uStack_d0;
+  System_TimeSpan SStack_ec;
+  System_DateTime SStack_e4;
+  System_DateTime SStack_d8;
   undefined4 uStack_cc;
   undefined4 *puStack_c8;
   undefined4 uStack_c4;
@@ -317,127 +340,126 @@ void Receiver::Run(int param_1)
   undefined4 *puStack_b0;
   undefined4 uStack_ac;
   undefined4 *puStack_a8;
-  int iStack_9c;
-  int *piStack_98;
+  Receiver *pRStack_9c;
+  NetworkManager **ppNStack_98;
   undefined1 auStack_94 [4];
   code *pcStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   puStack_74 = auStack_68 + 0x60;
-  puStack_6c = (undefined1 *)&puStack_130;
-  uVar7 = (uint)bRam0141dd48;
-  iStack_78 = iRam001a41b0 + 0x1a3cb0;
+  puStack_6c = (undefined1 *)((int)register0x00000054 + -0x130);
+  uVar12 = (uint)bRam0141dd48;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam001a41b4 | 1) + 0x1a3cc4;
-  iStack_9c = param_1;
+  puStack_78 = &UNK_0125ab08;
+  puStack_70 = &UNK_001a4043;
+  pRStack_9c = __this;
   __Unwind_SjLj_Register(auStack_94);
-  if (uVar7 == 0) {
-    uVar7 = 0xffffffff;
+  if (uVar12 == 0) {
+    uVar12 = 0xffffffff;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar2;
+    uVar5 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar5;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8e7f8(10);
-    *(undefined4 *)PTR_DAT_0127c1ec = uVar2;
+    uVar5 = func_0x00e8e7f8(10);
+    *(undefined4 *)PTR_DAT_0127c1ec = uVar5;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8e7f8(0x262);
-    *(undefined4 *)PTR_DAT_0127df70 = uVar2;
+    uVar5 = func_0x00e8e7f8(0x262);
+    *(undefined4 *)PTR_DAT_0127df70 = uVar5;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8e7f8(0x79);
+    uVar5 = func_0x00e8e7f8(0x79);
     unaff_r6 = (code *)0x1;
-    *(undefined4 *)PTR_DAT_0127c6cc = uVar2;
+    *(undefined4 *)PTR_DAT_0127c6cc = uVar5;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8f1d0(0x42a);
-    *(undefined4 *)PTR_DAT_0127ea18 = uVar2;
+    uVar5 = func_0x00e8f1d0(0x42a);
+    *(undefined4 *)PTR_DAT_0127ea18 = uVar5;
     pcStack_90 = (code *)0xffffffff;
-    uVar2 = func_0x00e8f1d0(0x42b);
+    uVar5 = func_0x00e8f1d0(0x42b);
     bRam0141dd48 = 1;
-    *(undefined4 *)PTR_DAT_0127ea1c = uVar2;
+    *(undefined4 *)PTR_DAT_0127ea1c = uVar5;
   }
-  if (*(char *)(iStack_9c + 0xc) == '\0') {
-    piVar3 = (int *)(iStack_9c + 0x14);
+  puVar4 = PTR_DAT_0127ea18;
+  puVar3 = PTR_DAT_0127df70;
+  puVar2 = PTR_DAT_0127ca38;
+  puVar1 = PTR_DAT_0127c1ec;
+  if (pRStack_9c->isRunning == false) {
+    ppNVar6 = &pRStack_9c->networkMgr;
   }
   else {
-    piStack_98 = (int *)(iStack_9c + 0x14);
-    piStack_f4 = (int *)PTR_DAT_0127df70;
-    puStack_fc = (undefined4 *)PTR_DAT_0127ca38;
-    piStack_100 = (int *)PTR_DAT_0127c1ec;
-    puStack_104 = (undefined4 *)PTR_DAT_0127ea18;
+    ppNStack_98 = &pRStack_9c->networkMgr;
     do {
-      if (*(int *)(iStack_9c + 8) == 0) {
-        if (((*(byte *)(*piStack_f4 + 0xad) & 1) != 0) && (*(int *)(*piStack_f4 + 0x60) == 0)) {
+      if (pRStack_9c->br == (System_IO_BinaryReader *)0x0) {
+        if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0))
+        {
           pcStack_90 = (code *)0x1c;
           func_0x00e97f1c();
         }
         pcStack_90 = (code *)0x1d;
-        System.Threading.Thread::Sleep(0,0x10,0);
+        System.Threading.Thread::Sleep((void *)0x0,0x10,(void *)0x0);
       }
       else {
         pcStack_90 = (code *)0x1;
         func_0x00e97d5c(&uStack_cc,0xd);
         pcStack_90 = (code *)0x2;
-        uStack_f8 = (*(code *)*puStack_c8)(uStack_cc);
-        if (*(int *)(iStack_9c + 8) == 0) {
+        responseID = (*(code *)*puStack_c8)(uStack_cc);
+        if (pRStack_9c->br == (System_IO_BinaryReader *)0x0) {
           pcStack_90 = (code *)0x3;
           func_0x00e899f0();
         }
         pcStack_90 = (code *)0x4;
         func_0x00e97d5c(&uStack_c4,0xd);
         pcStack_90 = (code *)0x5;
-        iStack_f0 = (*(code *)*puStack_c0)(uStack_c4);
-        if (iStack_f0 == 0) {
+        iVar7 = (*(code *)*puStack_c0)(uStack_c4);
+        if (iVar7 == 0) {
           uStack_108 = 0;
         }
         else {
-          uStack_108 = *puStack_fc;
+          uVar5 = *(undefined4 *)puVar2;
           pcStack_90 = (code *)0x7;
-          func_0x00e87108(uStack_108);
+          func_0x00e87108(uVar5);
           pcStack_90 = (code *)0x8;
-          uStack_108 = func_0x00e860a0(uStack_108,iStack_f0);
-          if (((*(byte *)(*piStack_100 + 0xad) & 1) != 0) && (*(int *)(*piStack_100 + 0x60) == 0)) {
+          uStack_108 = func_0x00e860a0(uVar5,iVar7);
+          if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) &&
+             (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
             pcStack_90 = (code *)0x9;
             func_0x00e97f1c();
           }
           pcStack_90 = (code *)0xa;
-          System.DateTime::get_Now(&uStack_d8,0,0);
-          uVar2 = uStack_d0;
-          uVar6 = uStack_d8;
-          uStack_114 = uStack_d4;
-          if (*(int *)(iStack_9c + 8) == 0) {
+          System.DateTime::get_Now(&SStack_d8,(void *)0x0,(void *)0x0);
+          iVar8 = SStack_d8.kind;
+          uVar5 = (undefined4)SStack_d8.ticks._ticks;
+          uVar11 = SStack_d8.ticks._ticks._4_4_;
+          if (pRStack_9c->br == (System_IO_BinaryReader *)0x0) {
             pcStack_90 = (code *)0xb;
             func_0x00e899f0();
-            uVar6 = extraout_r1;
-            uStack_114 = extraout_r3;
+            uVar5 = extraout_r1;
+            uVar11 = extraout_r3;
           }
-          uStack_118 = uVar2;
           pcStack_90 = (code *)0xc;
-          uStack_110 = uVar6;
           func_0x00e97d5c(&uStack_bc,10);
           unaff_r6 = (code *)*puStack_b8;
           pcStack_90 = (code *)0xd;
-          puStack_130 = puStack_b8;
-          iStack_10c = (*unaff_r6)(uStack_bc,uStack_108,0,iStack_f0);
+          iStack_10c = (*unaff_r6)(uStack_bc,uStack_108,0,iVar7);
           pcStack_90 = (code *)0xe;
-          System.DateTime::get_Now(&uStack_e4,0,0);
+          System.DateTime::get_Now(&SStack_e4,(void *)0x0,(void *)0x0);
           pcStack_90 = (code *)0xf;
-          puStack_130 = puStack_dc;
-          uStack_12c = uStack_110;
-          uStack_128 = uStack_114;
-          uStack_124 = uStack_118;
-          uStack_120 = 0;
-          System.DateTime::op_Subtraction(auStack_ec,0,uStack_e4,uStack_e0);
-          for (; iStack_f0 != iStack_10c; iStack_10c = iStack_10c + iVar4) {
+          d1.kind = SStack_e4.kind;
+          d1.ticks._ticks = SStack_e4.ticks._ticks;
+          d2.ticks._ticks._4_4_ = uVar11;
+          d2.ticks._ticks._0_4_ = uVar5;
+          d2.kind = iVar8;
+          System.DateTime::op_Subtraction(&SStack_ec,(void *)0x0,d1,d2,(void *)0x0);
+          for (; iVar7 != iStack_10c; iStack_10c = iStack_10c + iVar8) {
             pcStack_90 = (code *)0x13;
-            UnityEngine.Debug::Log(0,*puStack_104,0);
-            if (*(int *)(iStack_9c + 8) == 0) {
+            UnityEngine.Debug::Log((void *)0x0,*(void **)puVar4,(void *)0x0);
+            if (pRStack_9c->br == (System_IO_BinaryReader *)0x0) {
               pcStack_90 = (code *)0x10;
               func_0x00e899f0();
             }
@@ -445,106 +467,112 @@ void Receiver::Run(int param_1)
             func_0x00e97d5c(&uStack_b4,10);
             unaff_r6 = (code *)*puStack_b0;
             pcStack_90 = (code *)0x12;
-            puStack_130 = puStack_b0;
-            iVar4 = (*unaff_r6)(uStack_b4,uStack_108,iStack_10c,iStack_f0 - iStack_10c);
+            iVar8 = (*unaff_r6)(uStack_b4,uStack_108,iStack_10c,iVar7 - iStack_10c);
           }
         }
         pcStack_90 = (code *)0x14;
-        iVar4 = Response::CreateResponse(0,uStack_f8,0);
-        if (iVar4 == 0) {
+        p = Response::CreateResponse((void *)0x0,responseID,(void *)0x0);
+        if (p == (Response *)0x0) {
           pcStack_90 = (code *)0x15;
           func_0x00e899f0();
-          iVar4 = extraout_r2;
+          p = extraout_r2;
         }
-        *(char *)(iVar4 + 8) = (char)uStack_f8;
+        p->responseID = responseID;
         pcStack_90 = (code *)0x16;
-        iStack_10c = iVar4;
         func_0x00e97d5c(&uStack_ac,4);
         pcStack_90 = (code *)0x17;
         (*(code *)*puStack_a8)(uStack_ac,uStack_108);
-        iVar4 = *piStack_98;
-        if (iVar4 == 0) {
+        pNVar9 = *ppNStack_98;
+        if (pNVar9 == (NetworkManager *)0x0) {
           pcStack_90 = (code *)0x18;
-          iVar4 = func_0x00e899f0();
+          pNVar9 = (NetworkManager *)func_0x00e899f0();
         }
-        iVar5 = *(int *)(iVar4 + 0x34);
-        iVar4 = iStack_10c;
-        if (iVar5 == 0) {
+        __this_00 = pNVar9->receivedPacketCache;
+        if (__this_00 == (ReceivedPacketCache *)0x0) {
           pcStack_90 = (code *)0x19;
-          iVar5 = func_0x00e899f0();
-          iVar4 = extraout_r2_00;
+          __this_00 = (ReceivedPacketCache *)func_0x00e899f0();
+          p = extraout_r2_00;
         }
         pcStack_90 = (code *)0x1a;
-        ReceivedPacketCache::AddPacket(iVar5,iVar4);
+        ReceivedPacketCache::AddPacket(__this_00,p,p);
         pcStack_90 = (code *)0x1b;
-        updatePacket(iStack_9c,iStack_f0);
+        updatePacket(pRStack_9c,(byte)iVar7,method_00);
       }
-      piVar3 = piStack_98;
-    } while (*(char *)(iStack_9c + 0xc) != '\0');
+      ppNVar6 = ppNStack_98;
+    } while (pRStack_9c->isRunning != false);
   }
-  if (*piVar3 != 0) {
-    *(undefined1 *)(*piVar3 + 0x41) = 1;
-    *(undefined1 *)(iStack_9c + 0x18) = 1;
+  if (*ppNVar6 != (NetworkManager *)0x0) {
+    (*ppNVar6)-><IsDisconnected>k__BackingField = true;
+    pRStack_9c->isExit = true;
     __Unwind_SjLj_Unregister(auStack_94);
     return;
   }
   pcStack_90 = (code *)0xffffffff;
-  iStack_f0 = func_0x00e899f0();
+  uVar5 = func_0x00e899f0();
   pcStack_90 = (code *)0xffffffff;
-  __Unwind_SjLj_Resume(iStack_f0);
-  pcStack_90 = (code *)uVar7;
+  __Unwind_SjLj_Resume(uVar5);
+  pcStack_90 = (code *)uVar12;
   func_0x00e899f0();
   pcStack_90 = unaff_r6;
   func_0x00e899f0();
-  iVar4 = *(int *)(extraout_r3_00 + 100);
+  iVar7 = *(int *)(extraout_r3_00 + 100);
   if (cRam0141dd4c == '\0') {
-    uVar2 = func_0x00e8e7f8(10);
-    *(undefined4 *)PTR_DAT_0127c1ec = uVar2;
-    uVar2 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar2;
+    uVar5 = func_0x00e8e7f8(10);
+    *(undefined4 *)PTR_DAT_0127c1ec = uVar5;
+    uVar5 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar5;
     cRam0141dd4c = '\x01';
   }
   uStack_150 = 0;
   uStack_154 = 0;
-  *(int *)(iVar4 + 0x28) = *(int *)(iVar4 + 0x28) + 1;
+  *(int *)(iVar7 + 0x28) = *(int *)(iVar7 + 0x28) + 1;
   puVar1 = PTR_DAT_0127c1ec;
-  *(int *)(iVar4 + 0x2c) = *(int *)(iVar4 + 0x2c) + extraout_r1_00 + 2;
-  iVar5 = *(int *)puVar1;
-  if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+  *(int *)(iVar7 + 0x2c) = *(int *)(iVar7 + 0x2c) + extraout_r1_00 + 2;
+  iVar8 = *(int *)puVar1;
+  if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  System.DateTime::get_Now(&uStack_160,0,0);
+  System.DateTime::get_Now(&SStack_160,(void *)0x0,(void *)0x0);
+  d1_00.kind = SStack_160.kind;
+  d1_00.ticks._ticks = SStack_160.ticks._ticks;
   System.DateTime::op_Subtraction
-            (&uStack_168,0,uStack_160,uStack_15c,uStack_158,*(undefined4 *)(iVar4 + 0x1c),
-             *(undefined4 *)(iVar4 + 0x20),*(undefined4 *)(iVar4 + 0x24),0);
-  uStack_150 = uStack_164;
-  uStack_154 = uStack_168;
-  dVar9 = (double)System.TimeSpan::get_TotalSeconds(&uStack_154,0);
-  if (1.0 < (float)dVar9) {
+            (&SStack_168,(void *)0x0,d1_00,*(System_DateTime *)(iVar7 + 0x1c),(void *)0x0);
+  uStack_150 = SStack_168._ticks._4_4_;
+  uStack_154 = (undefined4)SStack_168._ticks;
+  __this_01._ticks._4_4_ = 0;
+  __this_01._ticks._0_4_ = &uStack_154;
+  System.TimeSpan::get_TotalSeconds(__this_01,method_01);
+  if (1.0 < (float)(double)CONCAT44(__this_01._ticks._4_4_,extraout_r0)) {
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar5 = GameApp::GetInstance(0,0);
-    uVar2 = *(undefined4 *)(iVar4 + 0x28);
-    dVar9 = (double)System.TimeSpan::get_TotalSeconds(&uStack_154,0);
-    if (iVar5 != 0) {
-      uVar8 = FixedToFP(CONCAT44(uVar2,uVar2),0,0,0,0x20);
-      *(float *)(iVar5 + 0x2c) = (float)uVar8 / (float)dVar9;
-      iVar5 = GameApp::GetInstance(0,0);
-      uVar2 = *(undefined4 *)(iVar4 + 0x2c);
-      dVar9 = (double)System.TimeSpan::get_TotalSeconds(&uStack_154,0);
-      if (iVar5 != 0) {
-        uVar8 = FixedToFP(CONCAT44(uVar2,uVar2),0,0,0,0x20);
-        *(float *)(iVar5 + 0x30) = (float)uVar8 / (float)dVar9;
-        *(undefined8 *)(iVar4 + 0x28) = 0;
-        iVar5 = *(int *)puVar1;
-        if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+    pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    uVar5 = *(undefined4 *)(iVar7 + 0x28);
+    __this_02._ticks._4_4_ = 0;
+    __this_02._ticks._0_4_ = &uStack_154;
+    System.TimeSpan::get_TotalSeconds(__this_02,method_02);
+    if (pGVar10 != (GameApp *)0x0) {
+      uVar13 = FixedToFP(CONCAT44(uVar5,uVar5),0,0,0,0x20);
+      pGVar10->AverageReceivePacket =
+           (float)uVar13 / (float)(double)CONCAT44(__this_02._ticks._4_4_,extraout_r0_00);
+      pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      uVar5 = *(undefined4 *)(iVar7 + 0x2c);
+      __this_03._ticks._4_4_ = 0;
+      __this_03._ticks._0_4_ = &uStack_154;
+      System.TimeSpan::get_TotalSeconds(__this_03,method_03);
+      if (pGVar10 != (GameApp *)0x0) {
+        uVar13 = FixedToFP(CONCAT44(uVar5,uVar5),0,0,0,0x20);
+        pGVar10->AverageReceiveByte =
+             (float)uVar13 / (float)(double)CONCAT44(__this_03._ticks._4_4_,extraout_r0_01);
+        *(undefined8 *)(iVar7 + 0x28) = 0;
+        iVar8 = *(int *)puVar1;
+        if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        System.DateTime::get_Now(&uStack_174,0,0);
-        *(undefined4 *)(iVar4 + 0x24) = uStack_16c;
-        *(undefined8 *)(iVar4 + 0x1c) = uStack_174;
+        System.DateTime::get_Now(&SStack_174,(void *)0x0,(void *)0x0);
+        *(int *)(iVar7 + 0x24) = SStack_174.kind;
+        (((System_DateTime *)(iVar7 + 0x1c))->ticks)._ticks = SStack_174.ticks._ticks;
         return;
       }
     }
@@ -559,21 +587,29 @@ void Receiver::Run(int param_1)
 // void Receiver__updatePacket (Receiver_o* __this, uint8_t length, const MethodInfo* method);
 // RVA 0x1a01b8
 
-void Receiver::updatePacket(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Receiver::updatePacket(Receiver *__this,byte length,void *method)
 
 {
+  System_DateTime d1;
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  undefined8 uVar4;
-  double dVar5;
-  undefined8 uStack_44;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
+  undefined4 extraout_r0;
+  GameApp *pGVar4;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  undefined8 uVar5;
+  System_TimeSpan __this_00;
+  System_TimeSpan __this_01;
+  System_TimeSpan __this_02;
+  System_DateTime SStack_44;
+  System_TimeSpan SStack_38;
+  System_DateTime SStack_30;
   undefined4 uStack_24;
   undefined4 uStack_20;
   
@@ -586,47 +622,56 @@ void Receiver::updatePacket(int param_1,int param_2)
   }
   uStack_20 = 0;
   uStack_24 = 0;
-  *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + 1;
+  __this->packetNum = __this->packetNum + 1;
   puVar1 = PTR_DAT_0127c1ec;
-  *(int *)(param_1 + 0x2c) = *(int *)(param_1 + 0x2c) + param_2 + 2;
+  __this->byteNum = __this->byteNum + (uint)length + 2;
   iVar3 = *(int *)puVar1;
   if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  System.DateTime::get_Now(&uStack_30,0,0);
-  System.DateTime::op_Subtraction
-            (&uStack_38,0,uStack_30,uStack_2c,uStack_28,*(undefined4 *)(param_1 + 0x1c),
-             *(undefined4 *)(param_1 + 0x20),*(undefined4 *)(param_1 + 0x24),0);
-  uStack_20 = uStack_34;
-  uStack_24 = uStack_38;
-  dVar5 = (double)System.TimeSpan::get_TotalSeconds(&uStack_24,0);
-  if ((float)dVar5 <= 1.0) {
+  System.DateTime::get_Now(&SStack_30,(void *)0x0,(void *)0x0);
+  d1.kind = SStack_30.kind;
+  d1.ticks._ticks = SStack_30.ticks._ticks;
+  System.DateTime::op_Subtraction(&SStack_38,(void *)0x0,d1,__this->lastTime,(void *)0x0);
+  uStack_20 = SStack_38._ticks._4_4_;
+  uStack_24 = (undefined4)SStack_38._ticks;
+  __this_00._ticks._4_4_ = 0;
+  __this_00._ticks._0_4_ = &uStack_24;
+  System.TimeSpan::get_TotalSeconds(__this_00,method_00);
+  if ((float)(double)CONCAT44(__this_00._ticks._4_4_,extraout_r0) <= 1.0) {
     return;
   }
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = GameApp::GetInstance(0,0);
-  uVar2 = *(undefined4 *)(param_1 + 0x28);
-  dVar5 = (double)System.TimeSpan::get_TotalSeconds(&uStack_24,0);
-  if (iVar3 != 0) {
-    uVar4 = FixedToFP(CONCAT44(uVar2,uVar2),0,0,0,0x20);
-    *(float *)(iVar3 + 0x2c) = (float)uVar4 / (float)dVar5;
-    iVar3 = GameApp::GetInstance(0,0);
-    uVar2 = *(undefined4 *)(param_1 + 0x2c);
-    dVar5 = (double)System.TimeSpan::get_TotalSeconds(&uStack_24,0);
-    if (iVar3 != 0) {
-      uVar4 = FixedToFP(CONCAT44(uVar2,uVar2),0,0,0,0x20);
-      *(float *)(iVar3 + 0x30) = (float)uVar4 / (float)dVar5;
-      *(undefined8 *)(param_1 + 0x28) = 0;
+  pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  iVar3 = __this->packetNum;
+  __this_01._ticks._4_4_ = 0;
+  __this_01._ticks._0_4_ = &uStack_24;
+  System.TimeSpan::get_TotalSeconds(__this_01,method_01);
+  if (pGVar4 != (GameApp *)0x0) {
+    uVar5 = FixedToFP(CONCAT44(iVar3,iVar3),0,0,0,0x20);
+    pGVar4->AverageReceivePacket =
+         (float)uVar5 / (float)(double)CONCAT44(__this_01._ticks._4_4_,extraout_r0_00);
+    pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    iVar3 = __this->byteNum;
+    __this_02._ticks._4_4_ = 0;
+    __this_02._ticks._0_4_ = &uStack_24;
+    System.TimeSpan::get_TotalSeconds(__this_02,method_02);
+    if (pGVar4 != (GameApp *)0x0) {
+      uVar5 = FixedToFP(CONCAT44(iVar3,iVar3),0,0,0,0x20);
+      pGVar4->AverageReceiveByte =
+           (float)uVar5 / (float)(double)CONCAT44(__this_02._ticks._4_4_,extraout_r0_01);
+      __this->packetNum = 0;
+      __this->byteNum = 0;
       iVar3 = *(int *)puVar1;
       if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      System.DateTime::get_Now(&uStack_44,0,0);
-      *(undefined4 *)(param_1 + 0x24) = uStack_3c;
-      *(undefined8 *)(param_1 + 0x1c) = uStack_44;
+      System.DateTime::get_Now(&SStack_44,(void *)0x0,(void *)0x0);
+      (__this->lastTime).kind = SStack_44.kind;
+      (__this->lastTime).ticks._ticks = SStack_44.ticks._ticks;
       return;
     }
   }

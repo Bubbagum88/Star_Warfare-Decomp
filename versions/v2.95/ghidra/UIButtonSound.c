@@ -1,20 +1,22 @@
 // UIButtonSound - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIButtonSound___ctor (UIButtonSound_o* __this, const MethodInfo* method);
 // RVA 0x2c0f8
 
-void UIButtonSound::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonSound::_ctor(UIButtonSound *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = 0x3f800000;
-  *(undefined4 *)(param_1 + 0x1c) = 0x3f800000;
+  __this->volume = 1.0;
+  __this->pitch = 1.0;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -23,37 +25,49 @@ void UIButtonSound::_ctor(int param_1)
 // void UIButtonSound__OnHover (UIButtonSound_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x2c108
 
-void UIButtonSound::OnHover(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonSound::OnHover(UIButtonSound *__this,bool isOver,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
+  bool bVar1;
+  undefined4 uVar2;
+  void *__this_00;
+  UnityEngine_AudioClip *clip;
+  float extraout_s0;
+  float extraout_s0_00;
+  float volume;
+  float extraout_s1;
+  float extraout_s1_00;
+  float pitch;
+  void *method_00;
   
   if (cRam0141be20 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x37);
-    *(undefined4 *)PTR_DAT_0127c7d4 = uVar1;
+    uVar2 = func_0x00e8e7f8(0x37);
+    *(undefined4 *)PTR_DAT_0127c7d4 = uVar2;
     cRam0141be20 = '\x01';
   }
-  iVar2 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar2 == 1) {
-    if (param_2 == 1) {
-      if (*(int *)(param_1 + 0x14) != 1) {
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (bVar1) {
+    if (isOver) {
+      if (__this->trigger != 1) {
         return;
       }
     }
-    else if (*(int *)(param_1 + 0x14) != 2) {
+    else if (__this->trigger != 2) {
       return;
     }
-    uVar3 = *(undefined4 *)(param_1 + 0x18);
-    uVar4 = *(undefined4 *)(param_1 + 0x1c);
-    uVar1 = *(undefined4 *)(param_1 + 0x10);
-    iVar2 = *(int *)PTR_DAT_0127c7d4;
-    if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
-      iVar2 = func_0x00e97f1c();
+    method_00 = (void *)__this->volume;
+    clip = __this->audioClip;
+    __this_00 = *(void **)PTR_DAT_0127c7d4;
+    volume = extraout_s0;
+    pitch = extraout_s1;
+    if (((*(byte *)((int)__this_00 + 0xad) & 1) != 0) && (*(int *)((int)__this_00 + 0x60) == 0)) {
+      __this_00 = (void *)func_0x00e97f1c();
+      volume = extraout_s0_00;
+      pitch = extraout_s1_00;
     }
-    NGUITools::PlaySound(iVar2,uVar1,uVar3,uVar4);
+    NGUITools::PlaySound(__this_00,clip,volume,pitch,method_00);
   }
   return;
 }
@@ -63,37 +77,49 @@ void UIButtonSound::OnHover(int param_1,int param_2)
 // void UIButtonSound__OnPress (UIButtonSound_o* __this, bool isPressed, const MethodInfo* method);
 // RVA 0x2c568
 
-void UIButtonSound::OnPress(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonSound::OnPress(UIButtonSound *__this,bool isPressed,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
+  bool bVar1;
+  undefined4 uVar2;
+  void *__this_00;
+  UnityEngine_AudioClip *clip;
+  float extraout_s0;
+  float extraout_s0_00;
+  float volume;
+  float extraout_s1;
+  float extraout_s1_00;
+  float pitch;
+  void *method_00;
   
   if (cRam0141be24 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x37);
-    *(undefined4 *)PTR_DAT_0127c7d4 = uVar1;
+    uVar2 = func_0x00e8e7f8(0x37);
+    *(undefined4 *)PTR_DAT_0127c7d4 = uVar2;
     cRam0141be24 = '\x01';
   }
-  iVar2 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar2 == 1) {
-    if (param_2 == 1) {
-      if (*(int *)(param_1 + 0x14) != 3) {
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (bVar1) {
+    if (isPressed) {
+      if (__this->trigger != 3) {
         return;
       }
     }
-    else if (*(int *)(param_1 + 0x14) != 4) {
+    else if (__this->trigger != 4) {
       return;
     }
-    uVar3 = *(undefined4 *)(param_1 + 0x18);
-    uVar4 = *(undefined4 *)(param_1 + 0x1c);
-    uVar1 = *(undefined4 *)(param_1 + 0x10);
-    iVar2 = *(int *)PTR_DAT_0127c7d4;
-    if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
-      iVar2 = func_0x00e97f1c();
+    method_00 = (void *)__this->volume;
+    clip = __this->audioClip;
+    __this_00 = *(void **)PTR_DAT_0127c7d4;
+    volume = extraout_s0;
+    pitch = extraout_s1;
+    if (((*(byte *)((int)__this_00 + 0xad) & 1) != 0) && (*(int *)((int)__this_00 + 0x60) == 0)) {
+      __this_00 = (void *)func_0x00e97f1c();
+      volume = extraout_s0_00;
+      pitch = extraout_s1_00;
     }
-    NGUITools::PlaySound(iVar2,uVar1,uVar3,uVar4);
+    NGUITools::PlaySound(__this_00,clip,volume,pitch,method_00);
   }
   return;
 }
@@ -103,34 +129,47 @@ void UIButtonSound::OnPress(int param_1,int param_2)
 // void UIButtonSound__OnClick (UIButtonSound_o* __this, const MethodInfo* method);
 // RVA 0x2c604
 
-void UIButtonSound::OnClick(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonSound::OnClick(UIButtonSound *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  bool bVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
+  bool bVar1;
+  undefined4 uVar2;
+  uint uVar3;
+  void *__this_00;
+  UnityEngine_AudioClip *clip;
+  float extraout_s0;
+  float extraout_s0_00;
+  float volume;
+  float extraout_s1;
+  float extraout_s1_00;
+  float pitch;
+  void *method_00;
   
   if (cRam0141be28 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x37);
-    *(undefined4 *)PTR_DAT_0127c7d4 = uVar1;
+    uVar2 = func_0x00e8e7f8(0x37);
+    *(undefined4 *)PTR_DAT_0127c7d4 = uVar2;
     cRam0141be28 = '\x01';
   }
-  iVar2 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  bVar3 = iVar2 == 1;
-  if (bVar3) {
-    iVar2 = *(int *)(param_1 + 0x14);
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  uVar3 = (uint)bVar1;
+  bVar1 = uVar3 == 1;
+  if (bVar1) {
+    uVar3 = __this->trigger;
   }
-  if (bVar3 && iVar2 == 0) {
-    uVar4 = *(undefined4 *)(param_1 + 0x18);
-    uVar5 = *(undefined4 *)(param_1 + 0x1c);
-    uVar1 = *(undefined4 *)(param_1 + 0x10);
-    iVar2 = *(int *)PTR_DAT_0127c7d4;
-    if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
-      iVar2 = func_0x00e97f1c();
+  if (bVar1 && uVar3 == 0) {
+    method_00 = (void *)__this->volume;
+    clip = __this->audioClip;
+    __this_00 = *(void **)PTR_DAT_0127c7d4;
+    volume = extraout_s0;
+    pitch = extraout_s1;
+    if (((*(byte *)((int)__this_00 + 0xad) & 1) != 0) && (*(int *)((int)__this_00 + 0x60) == 0)) {
+      __this_00 = (void *)func_0x00e97f1c();
+      volume = extraout_s0_00;
+      pitch = extraout_s1_00;
     }
-    NGUITools::PlaySound(iVar2,uVar1,uVar4,uVar5);
+    NGUITools::PlaySound(__this_00,clip,volume,pitch,method_00);
   }
   return;
 }

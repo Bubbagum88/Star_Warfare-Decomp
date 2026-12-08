@@ -1,33 +1,44 @@
 // UIButtonScale - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIButtonScale___ctor (UIButtonScale_o* __this, const MethodInfo* method);
 // RVA 0x2bc6c
 
-void UIButtonScale::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonScale::_ctor(UIButtonScale *__this,void *method)
 
 {
+  UnityEngine_Vector3 in_q0;
+  float in_s3;
+  float x;
+  float in_s4;
+  float y;
+  float in_s5;
+  float z;
   undefined4 uStack_28;
   undefined4 uStack_24;
-  undefined4 uStack_20;
+  float fStack_20;
   undefined4 uStack_1c;
   undefined4 uStack_18;
-  undefined4 uStack_14;
+  float fStack_14;
   
   uStack_18 = 0;
   uStack_1c = 0;
-  uStack_14 = 0;
-  UnityEngine.Vector3::_ctor(&uStack_1c,0x3f8ccccd,0x3f8ccccd,0x3f8ccccd,0);
-  *(undefined4 *)(param_1 + 0x1c) = uStack_14;
-  *(ulonglong *)(param_1 + 0x14) = CONCAT44(uStack_18,uStack_1c);
+  fStack_14 = 0.0;
+  UnityEngine.Vector3::_ctor(in_q0,in_s3,in_s4,in_s5,&uStack_1c);
+  (__this->hover).z = fStack_14;
+  (__this->hover).x = (float)uStack_1c;
+  (__this->hover).y = (float)uStack_18;
   uStack_24 = 0;
   uStack_28 = 0;
-  uStack_20 = 0;
-  UnityEngine.Vector3::_ctor(&uStack_28,0x3f866666,0x3f866666,0x3f866666,0);
-  *(undefined4 *)(param_1 + 0x28) = uStack_20;
-  *(ulonglong *)(param_1 + 0x20) = CONCAT44(uStack_24,uStack_28);
-  *(undefined4 *)(param_1 + 0x2c) = 0x3e4ccccd;
-  UnityEngine.MonoBehaviour::_ctor(param_1,0);
+  fStack_20 = 0.0;
+  UnityEngine.Vector3::_ctor(in_q0,x,y,z,&uStack_28);
+  (__this->pressed).z = fStack_20;
+  (__this->pressed).x = (float)uStack_28;
+  (__this->pressed).y = (float)uStack_24;
+  __this->duration = 0.2;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
   return;
 }
 
@@ -36,325 +47,410 @@ void UIButtonScale::_ctor(int param_1)
 // void UIButtonScale__Start (UIButtonScale_o* __this, const MethodInfo* method);
 // RVA 0x2bcd8
 
-uint UIButtonScale::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonScale::Start(UIButtonScale *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  uint uVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 uVar6;
-  undefined4 *puVar7;
-  undefined4 extraout_r1;
-  undefined4 *puVar8;
-  undefined4 extraout_r1_00;
-  undefined4 extraout_r2;
-  float extraout_r2_00;
-  undefined4 extraout_r3;
+  char cVar1;
+  UnityEngine_Vector3 *pUVar2;
+  void *pvVar3;
+  UIButtonScale *pUVar4;
+  bool bVar5;
+  bool bVar6;
+  UnityEngine_Transform *pUVar7;
+  UIButtonScale *pUVar8;
   undefined4 uVar9;
-  undefined4 extraout_r3_00;
-  undefined4 *unaff_r6;
-  undefined4 *puVar10;
-  undefined4 unaff_r8;
-  undefined4 unaff_r10;
-  undefined4 unaff_r11;
-  bool bVar11;
+  UnityEngine_GameObject *pUVar10;
+  uint uVar11;
+  TweenScale *pTVar12;
+  UITable *pUVar13;
+  undefined4 uVar14;
+  TweenVolume *__this_00;
+  int iVar15;
+  void *method_00;
+  void *method_01;
+  UnityEngine_Vector3 *extraout_r1;
+  void *method_02;
+  UnityEngine_GameObject *go;
+  void *method_03;
+  void *extraout_r3;
+  void *pvVar16;
+  UnityEngine_Vector3 *unaff_r6;
+  UnityEngine_Vector3 *pUVar17;
+  UnityEngine_GameObject *unaff_r8;
+  float unaff_r10;
+  float unaff_r11;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float extraout_s0_02;
+  float extraout_s0_03;
+  float extraout_s0_04;
+  float extraout_s0_05;
+  float fVar18;
+  float extraout_s0_06;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 UVar19;
+  undefined8 extraout_var_02;
+  UnityEngine_Vector3 value;
+  undefined8 extraout_var_03;
+  undefined8 extraout_var_04;
+  UnityEngine_Vector3 value_00;
+  undefined8 extraout_var_05;
+  undefined8 extraout_var_06;
+  undefined8 extraout_var_07;
+  UnityEngine_Vector3 a;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  float extraout_s5;
+  float extraout_s5_00;
+  float extraout_s5_01;
+  float fVar20;
   undefined8 unaff_d8;
-  undefined8 uVar12;
-  undefined8 uStack_10c;
-  undefined4 uStack_104;
-  undefined8 uStack_100;
-  undefined4 uStack_f8;
-  undefined4 uStack_f4;
-  undefined4 uStack_f0;
-  undefined4 uStack_ec;
-  undefined8 uStack_e8;
-  undefined4 ****ppppuStack_e0;
-  undefined4 uStack_dc;
-  undefined4 uStack_d8;
-  undefined4 uStack_d4;
-  undefined4 uStack_d0;
-  undefined4 uStack_cc;
-  undefined4 uStack_c8;
-  undefined4 auStack_c4 [3];
-  undefined4 auStack_b8 [3];
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 scale;
+  UnityEngine_Vector3 scale_00;
+  undefined1 auStack_10c [36];
+  UIButtonScale *pUStack_e8;
+  UnityEngine_Vector3 *pUStack_e4;
+  undefined1 *****pppppuStack_e0;
+  UnityEngine_AnimationCurve *pUStack_dc;
+  void *pvStack_d8;
+  UIButtonScale *pUStack_d4;
+  float fStack_d0;
+  float fStack_cc;
+  int iStack_c8;
+  UnityEngine_Vector3 UStack_c4;
+  UnityEngine_Vector3 UStack_b8;
   undefined8 uStack_ac;
-  undefined4 uStack_a4;
-  undefined4 uStack_98;
-  int ***pppiStack_94;
+  UnityEngine_GameObject *pUStack_a4;
+  void *pvStack_98;
+  undefined1 ****ppppuStack_94;
   undefined4 uStack_90;
-  undefined4 uStack_8c;
-  int iStack_88;
+  UnityEngine_Transform *pUStack_8c;
+  UITable *pUStack_88;
   undefined4 uStack_84;
-  undefined4 *puStack_80;
-  int ***pppiStack_7c;
+  UnityEngine_Vector3 *pUStack_80;
+  undefined1 ***pppuStack_7c;
   undefined4 uStack_78;
-  int iStack_74;
-  int iStack_70;
-  undefined4 *puStack_6c;
-  int **ppiStack_68;
+  uint uStack_74;
+  UIButtonScale *pUStack_70;
+  UIButtonScale *pUStack_6c;
+  undefined1 **ppuStack_68;
   undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
+  float fStack_60;
+  float fStack_5c;
+  float fStack_58;
+  float fStack_54;
   undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  int *piStack_20;
+  UnityEngine_Vector3 UStack_4c;
+  undefined1 *puStack_20;
   undefined4 uStack_1c;
-  undefined8 uStack_18;
-  uint uStack_10;
+  undefined1 auStack_18 [8];
+  undefined4 uStack_10;
   
-  if (*(byte *)(param_1 + 0x3c) != 0) {
-    return (uint)*(byte *)(param_1 + 0x3c);
+  if (__this->mStarted != false) {
+    return;
   }
-  *(undefined1 *)(param_1 + 0x3c) = 1;
-  iVar1 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar1 == 0) {
-    iVar1 = *(int *)(param_1 + 0x10);
+  __this->mStarted = true;
+  bVar5 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)__this->tweenTarget,(UnityEngine_Object *)0x0
+                     ,(void *)0x0);
+  if (bVar5) {
+    pUVar7 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+    __this->tweenTarget = pUVar7;
   }
   else {
-    iVar1 = UnityEngine.Component::get_transform(param_1,0);
-    *(int *)(param_1 + 0x10) = iVar1;
+    pUVar7 = __this->tweenTarget;
   }
-  if (iVar1 != 0) {
-    UnityEngine.Transform::get_localScale(&uStack_18,iVar1,0);
-    *(uint *)(param_1 + 0x38) = uStack_10;
-    *(undefined8 *)(param_1 + 0x30) = uStack_18;
-    return uStack_10;
+  if (pUVar7 != (UnityEngine_Transform *)0x0) {
+    UnityEngine.Transform::get_localScale((UnityEngine_Transform *)auStack_18,pUVar7);
+    (__this->mScale).z = uStack_10;
+    (__this->mScale).x = (float)auStack_18._0_4_;
+    (__this->mScale).y = (float)auStack_18._4_4_;
+    return;
   }
-  iVar1 = func_0x00e899f0();
+  pUVar8 = (UIButtonScale *)func_0x00e899f0();
+  UVar19.y = (float)(int)extraout_var;
+  UVar19.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  UVar19.x = extraout_s0;
   uStack_1c = 0x2fd2b;
-  piStack_20 = (int *)((int)register0x00000054 + -8);
+  puStack_20 = auStack_18 + 0x10;
   if (cRam0141be14 == '\0') {
-    uVar2 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
+    uVar9 = func_0x00e8e7f8(0x38);
+    UVar19.y = (float)(int)extraout_var_00;
+    UVar19.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+    UVar19.x = extraout_s0_00;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar9;
     cRam0141be14 = '\x01';
   }
-  bVar11 = *(char *)(iVar1 + 0x3c) == '\0';
-  uVar3 = 0;
-  if (!bVar11) {
-    uVar3 = (uint)*(byte *)(iVar1 + 0x3d);
+  bVar5 = pUVar8->mStarted == false;
+  cVar1 = '\0';
+  if (!bVar5) {
+    cVar1 = pUVar8->mHighlighted;
   }
-  if (bVar11 || uVar3 == 0) {
-    return uVar3;
+  if (bVar5 || cVar1 == '\0') {
+    return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(iVar1,0);
+  pUVar10 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar8,(void *)0x0);
   if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-    func_0x00e97f1c();
+    UVar19.x = (float)func_0x00e97f1c();
+    UVar19.y = (float)(int)extraout_var_01;
+    UVar19.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
   }
-  iVar4 = UICamera::IsHighlighted(0,uVar2,0);
-  uVar3 = UnityEngine.Behaviour::get_enabled(iVar1,0);
-  if (uVar3 != 1) {
-    return uVar3;
+  bVar5 = UICamera::IsHighlighted((void *)0x0,pUVar10,(void *)0x0);
+  uVar11 = (uint)bVar5;
+  bVar6 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)pUVar8,(void *)0x0);
+  if (!bVar6) {
+    return;
   }
-  if (*(char *)(iVar1 + 0x3c) == '\0') {
-    Start(iVar1);
+  if (pUVar8->mStarted == false) {
+    Start(pUVar8,method_00);
   }
-  if (*(int *)(iVar1 + 0x10) != 0) {
-    unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(iVar1 + 0x10),0);
-    uVar2 = *(undefined4 *)(iVar1 + 0x2c);
-    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar2);
-    if (iVar4 == 0) {
-      unaff_r6 = (undefined4 *)(iVar1 + 0x30);
-      puVar10 = (undefined4 *)(iVar1 + 0x38);
-      puVar7 = (undefined4 *)(iVar1 + 0x34);
+  if ((UnityEngine_Component *)pUVar8->tweenTarget != (UnityEngine_Component *)0x0) {
+    unaff_r8 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)pUVar8->tweenTarget,(void *)0x0);
+    unaff_d8._0_4_ = (void *)pUVar8->duration;
+    if (uVar11 == 0) {
+      unaff_r6 = &pUVar8->mScale;
+      pUVar17 = &pUVar8->mScale;
+      pUVar2 = &pUVar8->mScale;
+      fVar18 = extraout_s3;
     }
     else {
-      uStack_60 = *(undefined4 *)(iVar1 + 0x38);
-      uStack_5c = *(undefined4 *)(iVar1 + 0x14);
-      uStack_58 = *(undefined4 *)(iVar1 + 0x18);
-      uStack_54 = *(undefined4 *)(iVar1 + 0x1c);
-      unaff_r6 = &uStack_4c;
+      fStack_60 = (pUVar8->mScale).z;
+      fStack_5c = (pUVar8->hover).x;
+      fStack_58 = (pUVar8->hover).y;
+      fStack_54 = (pUVar8->hover).z;
+      unaff_r6 = &UStack_4c;
       uStack_50 = 0;
-      UnityEngine.Vector3::Scale
-                (unaff_r6,0,*(undefined4 *)(iVar1 + 0x30),*(undefined4 *)(iVar1 + 0x34));
-      puVar10 = &uStack_44;
-      puVar7 = &uStack_48;
+      b.y = (float)extraout_s4;
+      b.x = extraout_s3;
+      b.z = extraout_s5;
+      UVar19 = UnityEngine.Vector3::Scale(unaff_r6,UVar19,b,(void *)0x0);
+      pUVar17 = &UStack_4c;
+      pUVar2 = &UStack_4c;
+      fVar18 = extraout_s3_00;
     }
-    unaff_r11 = *puVar10;
-    unaff_r10 = *puVar7;
-    uStack_60 = unaff_r10;
-    uStack_5c = unaff_r11;
-    uVar3 = TweenScale::Begin(puVar10,unaff_r8,uVar2,*unaff_r6);
-    if (uVar3 != 0) {
-      *(undefined4 *)(uVar3 + 0x28) = 3;
-      *(char *)(iVar1 + 0x3d) = (char)iVar4;
-      return uVar3;
+    unaff_r11 = pUVar17->z;
+    unaff_r10 = pUVar2->y;
+    scale.z = fVar18;
+    scale.x = UVar19.y;
+    scale.y = UVar19.z;
+    fStack_60 = unaff_r10;
+    fStack_5c = unaff_r11;
+    pTVar12 = TweenScale::Begin(&pUVar17->z,unaff_r8,UVar19.x,scale,(void *)unaff_d8);
+    if (pTVar12 != (TweenScale *)0x0) {
+      pTVar12->method = 3;
+      pUVar8->mHighlighted = bVar5;
+      return;
     }
   }
-  iVar5 = func_0x00e899f0();
+  pUVar13 = (UITable *)func_0x00e899f0();
+  value.y = (float)(int)extraout_var_02;
+  value.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+  value.x = extraout_s0_01;
   uStack_64 = 0x2fe57;
-  uVar2 = 0x141be18;
-  iStack_70 = iVar4;
-  puStack_6c = (undefined4 *)iVar1;
-  ppiStack_68 = &piStack_20;
+  uVar9 = 0x141be18;
+  pUStack_70 = (UIButtonScale *)uVar11;
+  pUStack_6c = pUVar8;
+  ppuStack_68 = &puStack_20;
   if (cRam0141be18 == '\0') {
-    uVar6 = func_0x00e8e864(0x80000061);
-    *(undefined4 *)PTR_DAT_0127c67c = uVar6;
+    uVar14 = func_0x00e8e864(0x80000061);
+    value.y = (float)(int)extraout_var_03;
+    value.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
+    value.x = extraout_s0_02;
+    *(undefined4 *)PTR_DAT_0127c67c = uVar14;
     cRam0141be18 = '\x01';
   }
-  uVar3 = 0;
-  if ((*(char *)(iVar5 + 0x3c) == '\0') ||
-     (uVar3 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar5 + 0x10),0,0), uVar3 != 1)) {
-    return uVar3;
+  if ((*(char *)&pUVar13[1].monitor == '\0') ||
+     (bVar5 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)pUVar13->columns,
+                         (UnityEngine_Object *)0x0,(void *)0x0), !bVar5)) {
+    return;
   }
-  if (*(int *)(iVar5 + 0x10) != 0) {
-    iVar1 = UnityEngine.Component::GetComponent<GUILayer>
-                      (*(int *)(iVar5 + 0x10),*(undefined4 *)PTR_DAT_0127c67c);
-    uVar3 = UnityEngine.Object::op_Inequality(0,iVar1,0,0);
-    if (uVar3 != 1) {
-      return uVar3;
+  if ((UnityEngine_Component *)pUVar13->columns != (UnityEngine_Component *)0x0) {
+    pTVar12 = (TweenScale *)
+              UnityEngine.Component::GetComponent<GUILayer>
+                        ((UnityEngine_Component *)pUVar13->columns,*(void **)PTR_DAT_0127c67c);
+    bVar5 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pTVar12,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (!bVar5) {
+      return;
     }
-    uVar2 = 0;
-    if (iVar1 != 0) {
-      TweenScale::set_scale
-                (iVar1,*(undefined4 *)(iVar5 + 0x30),*(undefined4 *)(iVar5 + 0x34),
-                 *(undefined4 *)(iVar5 + 0x38));
-      iStack_74 = iStack_70;
-      iStack_70 = (int)puStack_6c;
-      puStack_6c = unaff_r6;
+    uVar9 = 0;
+    if (pTVar12 != (TweenScale *)0x0) {
+      TweenScale::set_scale(pTVar12,value,*(void **)&pUVar13->mStarted);
+      uStack_74 = (uint)pUStack_70;
+      pUStack_70 = pUStack_6c;
+      pUStack_6c = (UIButtonScale *)unaff_r6;
       if (pcRam01424934 == (code *)0x0) {
         pcRam01424934 =
              (code *)func_0x00e8c184("UnityEngine.Behaviour::set_enabled(System.Boolean)");
       }
                     /* WARNING: Could not recover jumptable at 0x00519840. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      uVar3 = (*pcRam01424934)(iVar1,0);
-      return uVar3;
+      (*pcRam01424934)(pTVar12,0);
+      return;
     }
   }
-  func_0x00e899f0();
+  pTVar12 = (TweenScale *)func_0x00e899f0();
+  value_00.y = (float)(int)extraout_var_04;
+  value_00.z = (float)(int)((ulonglong)extraout_var_04 >> 0x20);
+  value_00.x = extraout_s0_03;
   uStack_78 = 0x2feef;
-  iStack_88 = iVar5;
-  uStack_84 = uVar2;
-  puStack_80 = unaff_r6;
-  pppiStack_7c = &ppiStack_68;
-  iVar1 = TweenScale::get_cachedTransform();
-  if (iVar1 != 0) {
-    uStack_8c = 0;
-    uVar3 = UnityEngine.Transform::set_localScale(iVar1,extraout_r1,extraout_r2,extraout_r3);
-    return uVar3;
+  pUStack_88 = pUVar13;
+  uStack_84 = uVar9;
+  pUStack_80 = unaff_r6;
+  pppuStack_7c = &ppuStack_68;
+  pUVar7 = TweenScale::get_cachedTransform(pTVar12,method_01);
+  if (pUVar7 != (UnityEngine_Transform *)0x0) {
+    pUStack_8c = (UnityEngine_Transform *)0x0;
+    UnityEngine.Transform::set_localScale(pUVar7,value_00,method_01);
+    return;
   }
-  uVar12 = func_0x00e899f0();
-  iVar1 = (int)uVar12;
-  uStack_90 = 0x2ff19;
-  uVar2 = 0x141be1c;
+  pUVar8 = (UIButtonScale *)func_0x00e899f0();
+  a.y = (float)(int)extraout_var_05;
+  a.z = (float)(int)((ulonglong)extraout_var_05 >> 0x20);
+  a.x = extraout_s0_04;
+  uStack_90._0_1_ = true;
+  uStack_90._1_3_ = 0x2ff;
+  pvVar16 = (void *)0x141be1c;
   uStack_ac = unaff_d8;
-  uStack_a4 = unaff_r8;
-  uStack_98 = extraout_r1;
-  pppiStack_94 = (int ***)&pppiStack_7c;
+  pUStack_a4 = unaff_r8;
+  pvStack_98 = method_01;
+  ppppuStack_94 = &pppuStack_7c;
   if (cRam0141be1c == '\0') {
-    uVar6 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar6;
+    uVar9 = func_0x00e8e7f8(0x38);
+    a.y = (float)(int)extraout_var_06;
+    a.z = (float)(int)((ulonglong)extraout_var_06 >> 0x20);
+    a.x = extraout_s0_05;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar9;
     cRam0141be1c = '\x01';
   }
-  uVar3 = UnityEngine.Behaviour::get_enabled(iVar1,0);
-  if (uVar3 != 1) {
-    return uVar3;
+  bVar5 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)pUVar8,(void *)0x0);
+  if (!bVar5) {
+    return;
   }
-  if (*(char *)(iVar1 + 0x3c) == '\0') {
-    Start(iVar1);
+  if (pUVar8->mStarted == false) {
+    Start(pUVar8,method_02);
   }
-  if (*(int *)(iVar1 + 0x10) == 0) {
+  if ((UnityEngine_Component *)pUVar8->tweenTarget == (UnityEngine_Component *)0x0) {
     func_0x00e899f0();
+    pUVar17 = extraout_r1;
     goto LAB_00030034;
   }
-  unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(iVar1 + 0x10),0);
-  uVar6 = *(undefined4 *)(iVar1 + 0x2c);
-  unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar6);
-  if ((int)((ulonglong)uVar12 >> 0x20) == 0) {
-    uVar2 = UnityEngine.Component::get_gameObject(iVar1,0);
+  unaff_r8 = UnityEngine.Component::get_gameObject
+                       ((UnityEngine_Component *)pUVar8->tweenTarget,(void *)0x0);
+  unaff_d8._0_4_ = (void *)pUVar8->duration;
+  if (extraout_r1 == (UnityEngine_Vector3 *)0x0) {
+    pUVar10 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar8,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-      func_0x00e97f1c();
+      a.x = (float)func_0x00e97f1c();
+      a.y = (float)(int)extraout_var_07;
+      a.z = (float)(int)((ulonglong)extraout_var_07 >> 0x20);
     }
-    iVar4 = UICamera::IsHighlighted(0,uVar2,0);
-    if (iVar4 != 0) {
-      uStack_d0 = *(undefined4 *)(iVar1 + 0x18);
-      uStack_cc = *(undefined4 *)(iVar1 + 0x1c);
-      uStack_d4 = *(undefined4 *)(iVar1 + 0x14);
-      uVar2 = *(undefined4 *)(iVar1 + 0x30);
-      uVar9 = *(undefined4 *)(iVar1 + 0x34);
-      uStack_d8 = *(undefined4 *)(iVar1 + 0x38);
-      puVar10 = auStack_c4;
+    bVar5 = UICamera::IsHighlighted((void *)0x0,pUVar10,(void *)0x0);
+    if (bVar5) {
+      fStack_d0 = (pUVar8->hover).y;
+      fStack_cc = (pUVar8->hover).z;
+      pUStack_d4 = (UIButtonScale *)(pUVar8->hover).x;
+      pvStack_d8 = (void *)(pUVar8->mScale).z;
+      pUVar17 = &UStack_c4;
+      fVar18 = extraout_s3_02;
+      uVar9 = extraout_s4_01;
+      fVar20 = extraout_s5_01;
       goto LAB_0002ffee;
     }
-    puVar10 = (undefined4 *)(iVar1 + 0x30);
-    puVar7 = (undefined4 *)(iVar1 + 0x38);
-    puVar8 = (undefined4 *)(iVar1 + 0x34);
+    pUVar17 = &pUVar8->mScale;
+    fVar18 = extraout_s3_02;
   }
   else {
-    uStack_d0 = *(undefined4 *)(iVar1 + 0x24);
-    uStack_cc = *(undefined4 *)(iVar1 + 0x28);
-    uStack_d4 = *(undefined4 *)(iVar1 + 0x20);
-    uVar2 = *(undefined4 *)(iVar1 + 0x30);
-    uVar9 = *(undefined4 *)(iVar1 + 0x34);
-    uStack_d8 = *(undefined4 *)(iVar1 + 0x38);
-    puVar10 = auStack_b8;
+    fStack_d0 = (pUVar8->pressed).y;
+    fStack_cc = (pUVar8->pressed).z;
+    pUStack_d4 = (UIButtonScale *)(pUVar8->pressed).x;
+    pvStack_d8 = (void *)(pUVar8->mScale).z;
+    pUVar17 = &UStack_b8;
+    fVar18 = extraout_s3_01;
+    uVar9 = extraout_s4_00;
+    fVar20 = extraout_s5_00;
 LAB_0002ffee:
-    uStack_c8 = 0;
-    UnityEngine.Vector3::Scale(puVar10,0,uVar2,uVar9);
-    puVar7 = puVar10 + 2;
-    puVar8 = puVar10 + 1;
+    iStack_c8 = 0;
+    b_00.y = (float)uVar9;
+    b_00.x = fVar18;
+    b_00.z = fVar20;
+    a = UnityEngine.Vector3::Scale(pUVar17,a,b_00,(void *)0x0);
+    fVar18 = extraout_s3_03;
   }
-  uStack_d4 = *puVar7;
-  uVar12 = CONCAT44(puVar10,uStack_d4);
-  uVar2 = *puVar8;
-  uStack_d8 = uVar2;
-  uVar3 = TweenScale::Begin(puVar7,unaff_r8,uVar6,*puVar10);
-  if (uVar3 != 0) {
-    *(undefined4 *)(uVar3 + 0x28) = 3;
-    return uVar3;
+  pUVar8 = (UIButtonScale *)pUVar17->z;
+  pvVar16 = (void *)pUVar17->y;
+  scale_00.z = fVar18;
+  scale_00.x = a.y;
+  scale_00.y = a.z;
+  pvStack_d8 = pvVar16;
+  pUStack_d4 = pUVar8;
+  pTVar12 = TweenScale::Begin(&pUVar17->z,unaff_r8,a.x,scale_00,(void *)unaff_d8);
+  if (pTVar12 != (TweenScale *)0x0) {
+    pTVar12->method = 3;
+    return;
   }
 LAB_00030034:
-  func_0x00e899f0();
-  uVar9 = uStack_d4;
-  uVar6 = uStack_d8;
-  uStack_dc = 0x30039;
-  uStack_100 = unaff_d8;
-  uStack_f8 = unaff_r8;
-  uStack_f4 = unaff_r10;
-  uStack_f0 = unaff_r11;
-  uStack_ec = uVar2;
-  ppppuStack_e0 = &pppiStack_94;
-  uStack_e8 = uVar12;
-  if (cRam0141c158 == '\x01') {
-    uVar2 = *(undefined4 *)PTR_DAT_0127c87c;
-  }
-  else {
-    uVar2 = func_0x00e8e864(0x800000cb);
-    *(undefined4 *)PTR_DAT_0127c87c = uVar2;
+  fVar18 = (float)func_0x00e899f0();
+  pUVar4 = pUStack_d4;
+  pvVar3 = pvStack_d8;
+  pUStack_dc = (UnityEngine_AnimationCurve *)(TweenScale::Begin + 1);
+  auStack_10c._12_8_ = unaff_d8;
+  auStack_10c._20_4_ = unaff_r8;
+  auStack_10c._24_4_ = unaff_r10;
+  auStack_10c._28_4_ = unaff_r11;
+  auStack_10c._32_4_ = pvVar16;
+  pUStack_e8 = pUVar8;
+  pUStack_e4 = pUVar17;
+  pppppuStack_e0 = &ppppuStack_94;
+  if (cRam0141c158 != '\x01') {
+    uVar9 = func_0x00e8e864(0x800000cb);
+    *(undefined4 *)PTR_DAT_0127c87c = uVar9;
     cRam0141c158 = '\x01';
+    fVar18 = extraout_s0_06;
   }
-  uVar3 = UITweener::Begin<TweenVolume>(0,extraout_r1_00,extraout_r2_00,uVar2);
-  if (uVar3 == 0) {
-    iVar1 = func_0x00e899f0();
-    *(undefined4 *)(iVar1 + 0x18) = 0x3f800000;
-    *(undefined4 *)(iVar1 + 0x1c) = 0x3f800000;
+  __this_00 = UITweener::Begin<TweenVolume>((void *)0x0,go,fVar18,method_03);
+  if (__this_00 == (TweenVolume *)0x0) {
+    iVar15 = func_0x00e899f0();
+    *(undefined4 *)(iVar15 + 0x18) = 0x3f800000;
+    *(undefined4 *)(iVar15 + 0x1c) = 0x3f800000;
     if (pcRam014249f4 == (code *)0x0) {
       pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
     }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar3 = (*pcRam014249f4)(iVar1);
-    return uVar3;
+    (*pcRam014249f4)(iVar15);
+    return;
   }
-  TweenScale::get_scale(&uStack_10c,uVar3);
-  *(undefined4 *)(uVar3 + 0x6c) = uStack_104;
-  *(undefined8 *)(uVar3 + 100) = uStack_10c;
-  *(undefined4 *)(uVar3 + 0x70) = extraout_r3_00;
-  *(undefined4 *)(uVar3 + 0x74) = uVar6;
-  *(undefined4 *)(uVar3 + 0x78) = uVar9;
-  if (extraout_r2_00 <= 0.0) {
-    UITweener::Sample(uVar3,0x3f800000,1,0);
-    UnityEngine.Behaviour::set_enabled(uVar3,0,0);
+  UVar19 = TweenScale::get_scale((TweenScale *)auStack_10c,__this_00);
+  __this_00->mSource = (UnityEngine_AudioSource *)auStack_10c._8_4_;
+  __this_00->from = (float)auStack_10c._0_4_;
+  __this_00->to = (float)auStack_10c._4_4_;
+  __this_00[1].klass = extraout_r3;
+  __this_00[1].monitor = pvVar3;
+  __this_00[1].m_UnityRuntimeReferenceData.instanceID = (int)pUVar4;
+  if ((float)method_03 <= 0.0) {
+    UITweener::Sample((UITweener *)__this_00,UVar19.x,false,(void *)0x1);
+    UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_00,false,(void *)0x0);
   }
-  return uVar3;
+  return;
 }
 
 
@@ -362,299 +458,377 @@ LAB_00030034:
 // void UIButtonScale__OnEnable (UIButtonScale_o* __this, const MethodInfo* method);
 // RVA 0x2bd2c
 
-uint UIButtonScale::OnEnable(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonScale::OnEnable(UIButtonScale *__this,void *method)
 
 {
-  undefined4 uVar1;
-  uint uVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uVar5;
-  undefined4 *puVar6;
-  undefined4 extraout_r1;
-  undefined4 *puVar7;
-  undefined4 extraout_r1_00;
-  undefined4 extraout_r2;
-  float extraout_r2_00;
-  undefined4 extraout_r3;
-  undefined4 uVar8;
-  undefined4 extraout_r3_00;
-  undefined4 *unaff_r6;
-  undefined4 *puVar9;
-  undefined4 unaff_r8;
-  undefined4 unaff_r10;
-  undefined4 unaff_r11;
-  bool bVar10;
+  char cVar1;
+  UnityEngine_Vector3 *pUVar2;
+  void *pvVar3;
+  UIButtonScale *pUVar4;
+  bool bVar5;
+  undefined4 uVar6;
+  UnityEngine_GameObject *pUVar7;
+  uint uVar8;
+  TweenScale *pTVar9;
+  UITable *pUVar10;
+  undefined4 uVar11;
+  UnityEngine_Transform *__this_00;
+  UIButtonScale *__this_01;
+  TweenVolume *__this_02;
+  int iVar12;
+  void *method_00;
+  void *method_01;
+  UnityEngine_Vector3 *extraout_r1;
+  void *method_02;
+  UnityEngine_GameObject *go;
+  void *method_03;
+  void *extraout_r3;
+  void *pvVar13;
+  UnityEngine_Vector3 *unaff_r6;
+  UnityEngine_Vector3 *pUVar14;
+  UnityEngine_GameObject *unaff_r8;
+  float unaff_r10;
+  float unaff_r11;
+  bool bVar15;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float extraout_s0_02;
+  float extraout_s0_03;
+  float extraout_s0_04;
+  float fVar16;
+  float extraout_s0_05;
+  UnityEngine_Vector3 in_q0;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 value;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  UnityEngine_Vector3 value_00;
+  undefined8 extraout_var_04;
+  undefined8 extraout_var_05;
+  undefined8 extraout_var_06;
+  UnityEngine_Vector3 a;
+  UnityEngine_Vector3 UVar17;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  float extraout_s5;
+  float extraout_s5_00;
+  float extraout_s5_01;
+  float fVar18;
   undefined8 unaff_d8;
-  undefined8 uVar11;
-  undefined8 uStack_f4;
-  undefined4 uStack_ec;
-  undefined8 uStack_e8;
-  undefined4 uStack_e0;
-  undefined4 uStack_dc;
-  undefined4 uStack_d8;
-  undefined4 uStack_d4;
-  undefined8 uStack_d0;
-  int ***pppiStack_c8;
-  undefined4 uStack_c4;
-  undefined4 uStack_c0;
-  undefined4 uStack_bc;
-  undefined4 uStack_b8;
-  undefined4 uStack_b4;
-  undefined4 uStack_b0;
-  undefined4 auStack_ac [3];
-  undefined4 auStack_a0 [3];
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 scale;
+  UnityEngine_Vector3 scale_00;
+  undefined1 auStack_f4 [36];
+  UIButtonScale *pUStack_d0;
+  UnityEngine_Vector3 *pUStack_cc;
+  int ****ppppiStack_c8;
+  UnityEngine_AnimationCurve *pUStack_c4;
+  void *pvStack_c0;
+  UIButtonScale *pUStack_bc;
+  float fStack_b8;
+  float fStack_b4;
+  int iStack_b0;
+  UnityEngine_Vector3 UStack_ac;
+  UnityEngine_Vector3 UStack_a0;
   undefined8 uStack_94;
-  undefined4 uStack_8c;
-  undefined4 uStack_80;
+  UnityEngine_GameObject *pUStack_8c;
+  void *pvStack_80;
   int ***pppiStack_7c;
   undefined4 uStack_78;
-  undefined4 uStack_74;
-  int iStack_70;
+  UnityEngine_Transform *pUStack_74;
+  UITable *pUStack_70;
   undefined4 uStack_6c;
-  undefined4 *puStack_68;
+  UnityEngine_Vector3 *pUStack_68;
   int **ppiStack_64;
   undefined4 uStack_60;
-  int iStack_5c;
-  int iStack_58;
-  undefined4 *puStack_54;
+  uint uStack_5c;
+  UIButtonScale *pUStack_58;
+  UIButtonScale *pUStack_54;
   int *piStack_50;
   undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float fStack_3c;
   undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
+  UnityEngine_Vector3 UStack_34;
   
   if (cRam0141be14 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar1;
+    uVar6 = func_0x00e8e7f8(0x38);
+    in_q0.y = (float)(int)extraout_var;
+    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    in_q0.x = extraout_s0;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar6;
     cRam0141be14 = '\x01';
   }
-  bVar10 = *(char *)(param_1 + 0x3c) == '\0';
-  uVar2 = 0;
-  if (!bVar10) {
-    uVar2 = (uint)*(byte *)(param_1 + 0x3d);
+  bVar15 = __this->mStarted == false;
+  cVar1 = '\0';
+  if (!bVar15) {
+    cVar1 = __this->mHighlighted;
   }
-  if (bVar10 || uVar2 == 0) {
-    return uVar2;
+  if (bVar15 || cVar1 == '\0') {
+    return;
   }
-  uVar1 = UnityEngine.Component::get_gameObject(param_1,0);
+  pUVar7 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
   if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-    func_0x00e97f1c();
+    in_q0.x = (float)func_0x00e97f1c();
+    in_q0.y = (float)(int)extraout_var_00;
+    in_q0.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
   }
-  iVar3 = UICamera::IsHighlighted(0,uVar1,0);
-  uVar2 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (uVar2 != 1) {
-    return uVar2;
+  bVar15 = UICamera::IsHighlighted((void *)0x0,pUVar7,(void *)0x0);
+  uVar8 = (uint)bVar15;
+  bVar5 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar5) {
+    return;
   }
-  if (*(char *)(param_1 + 0x3c) == '\0') {
-    Start(param_1);
+  if (__this->mStarted == false) {
+    Start(__this,method_00);
   }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x10),0);
-    uVar1 = *(undefined4 *)(param_1 + 0x2c);
-    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar1);
-    if (iVar3 == 0) {
-      unaff_r6 = (undefined4 *)(param_1 + 0x30);
-      puVar9 = (undefined4 *)(param_1 + 0x38);
-      puVar6 = (undefined4 *)(param_1 + 0x34);
+  if ((UnityEngine_Component *)__this->tweenTarget != (UnityEngine_Component *)0x0) {
+    unaff_r8 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this->tweenTarget,(void *)0x0);
+    unaff_d8._0_4_ = (void *)__this->duration;
+    if (uVar8 == 0) {
+      unaff_r6 = &__this->mScale;
+      pUVar14 = &__this->mScale;
+      pUVar2 = &__this->mScale;
+      fVar16 = extraout_s3;
     }
     else {
-      uStack_48 = *(undefined4 *)(param_1 + 0x38);
-      uStack_44 = *(undefined4 *)(param_1 + 0x14);
-      uStack_40 = *(undefined4 *)(param_1 + 0x18);
-      uStack_3c = *(undefined4 *)(param_1 + 0x1c);
-      unaff_r6 = &uStack_34;
+      fStack_48 = (__this->mScale).z;
+      fStack_44 = (__this->hover).x;
+      fStack_40 = (__this->hover).y;
+      fStack_3c = (__this->hover).z;
+      unaff_r6 = &UStack_34;
       uStack_38 = 0;
-      UnityEngine.Vector3::Scale
-                (unaff_r6,0,*(undefined4 *)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x34));
-      puVar9 = &uStack_2c;
-      puVar6 = &uStack_30;
+      UVar17.y = (float)extraout_s4;
+      UVar17.x = extraout_s3;
+      UVar17.z = extraout_s5;
+      in_q0 = UnityEngine.Vector3::Scale(unaff_r6,in_q0,UVar17,(void *)0x0);
+      pUVar14 = &UStack_34;
+      pUVar2 = &UStack_34;
+      fVar16 = extraout_s3_00;
     }
-    unaff_r11 = *puVar9;
-    unaff_r10 = *puVar6;
-    uStack_48 = unaff_r10;
-    uStack_44 = unaff_r11;
-    uVar2 = TweenScale::Begin(puVar9,unaff_r8,uVar1,*unaff_r6);
-    if (uVar2 != 0) {
-      *(undefined4 *)(uVar2 + 0x28) = 3;
-      *(char *)(param_1 + 0x3d) = (char)iVar3;
-      return uVar2;
+    unaff_r11 = pUVar14->z;
+    unaff_r10 = pUVar2->y;
+    scale.z = fVar16;
+    scale.x = in_q0.y;
+    scale.y = in_q0.z;
+    fStack_48 = unaff_r10;
+    fStack_44 = unaff_r11;
+    pTVar9 = TweenScale::Begin(&pUVar14->z,unaff_r8,in_q0.x,scale,(void *)unaff_d8);
+    if (pTVar9 != (TweenScale *)0x0) {
+      pTVar9->method = 3;
+      __this->mHighlighted = bVar15;
+      return;
     }
   }
-  iVar4 = func_0x00e899f0();
+  pUVar10 = (UITable *)func_0x00e899f0();
+  value.y = (float)(int)extraout_var_01;
+  value.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  value.x = extraout_s0_00;
   uStack_4c = 0x2fe57;
-  uVar1 = 0x141be18;
-  iStack_58 = iVar3;
-  puStack_54 = (undefined4 *)param_1;
+  uVar6 = 0x141be18;
+  pUStack_58 = (UIButtonScale *)uVar8;
+  pUStack_54 = __this;
   piStack_50 = (int *)((int)register0x00000054 + -8);
   if (cRam0141be18 == '\0') {
-    uVar5 = func_0x00e8e864(0x80000061);
-    *(undefined4 *)PTR_DAT_0127c67c = uVar5;
+    uVar11 = func_0x00e8e864(0x80000061);
+    value.y = (float)(int)extraout_var_02;
+    value.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+    value.x = extraout_s0_01;
+    *(undefined4 *)PTR_DAT_0127c67c = uVar11;
     cRam0141be18 = '\x01';
   }
-  uVar2 = 0;
-  if ((*(char *)(iVar4 + 0x3c) == '\0') ||
-     (uVar2 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar4 + 0x10),0,0), uVar2 != 1)) {
-    return uVar2;
+  if ((*(char *)&pUVar10[1].monitor == '\0') ||
+     (bVar15 = UnityEngine.Object::op_Inequality
+                         ((void *)0x0,(UnityEngine_Object *)pUVar10->columns,
+                          (UnityEngine_Object *)0x0,(void *)0x0), !bVar15)) {
+    return;
   }
-  if (*(int *)(iVar4 + 0x10) != 0) {
-    iVar3 = UnityEngine.Component::GetComponent<GUILayer>
-                      (*(int *)(iVar4 + 0x10),*(undefined4 *)PTR_DAT_0127c67c);
-    uVar2 = UnityEngine.Object::op_Inequality(0,iVar3,0,0);
-    if (uVar2 != 1) {
-      return uVar2;
+  if ((UnityEngine_Component *)pUVar10->columns != (UnityEngine_Component *)0x0) {
+    pTVar9 = (TweenScale *)
+             UnityEngine.Component::GetComponent<GUILayer>
+                       ((UnityEngine_Component *)pUVar10->columns,*(void **)PTR_DAT_0127c67c);
+    bVar15 = UnityEngine.Object::op_Inequality
+                       ((void *)0x0,(UnityEngine_Object *)pTVar9,(UnityEngine_Object *)0x0,
+                        (void *)0x0);
+    if (!bVar15) {
+      return;
     }
-    uVar1 = 0;
-    if (iVar3 != 0) {
-      TweenScale::set_scale
-                (iVar3,*(undefined4 *)(iVar4 + 0x30),*(undefined4 *)(iVar4 + 0x34),
-                 *(undefined4 *)(iVar4 + 0x38));
-      iStack_5c = iStack_58;
-      iStack_58 = (int)puStack_54;
-      puStack_54 = unaff_r6;
+    uVar6 = 0;
+    if (pTVar9 != (TweenScale *)0x0) {
+      TweenScale::set_scale(pTVar9,value,*(void **)&pUVar10->mStarted);
+      uStack_5c = (uint)pUStack_58;
+      pUStack_58 = pUStack_54;
+      pUStack_54 = (UIButtonScale *)unaff_r6;
       if (pcRam01424934 == (code *)0x0) {
         pcRam01424934 =
              (code *)func_0x00e8c184("UnityEngine.Behaviour::set_enabled(System.Boolean)");
       }
                     /* WARNING: Could not recover jumptable at 0x00519840. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      uVar2 = (*pcRam01424934)(iVar3,0);
-      return uVar2;
+      (*pcRam01424934)(pTVar9,0);
+      return;
     }
   }
-  func_0x00e899f0();
+  pTVar9 = (TweenScale *)func_0x00e899f0();
+  value_00.y = (float)(int)extraout_var_03;
+  value_00.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
+  value_00.x = extraout_s0_02;
   uStack_60 = 0x2feef;
-  iStack_70 = iVar4;
-  uStack_6c = uVar1;
-  puStack_68 = unaff_r6;
+  pUStack_70 = pUVar10;
+  uStack_6c = uVar6;
+  pUStack_68 = unaff_r6;
   ppiStack_64 = &piStack_50;
-  iVar3 = TweenScale::get_cachedTransform();
-  if (iVar3 != 0) {
-    uStack_74 = 0;
-    uVar2 = UnityEngine.Transform::set_localScale(iVar3,extraout_r1,extraout_r2,extraout_r3);
-    return uVar2;
+  __this_00 = TweenScale::get_cachedTransform(pTVar9,method_01);
+  if (__this_00 != (UnityEngine_Transform *)0x0) {
+    pUStack_74 = (UnityEngine_Transform *)0x0;
+    UnityEngine.Transform::set_localScale(__this_00,value_00,method_01);
+    return;
   }
-  uVar11 = func_0x00e899f0();
-  iVar3 = (int)uVar11;
-  uStack_78 = 0x2ff19;
-  uVar1 = 0x141be1c;
+  __this_01 = (UIButtonScale *)func_0x00e899f0();
+  a.y = (float)(int)extraout_var_04;
+  a.z = (float)(int)((ulonglong)extraout_var_04 >> 0x20);
+  a.x = extraout_s0_03;
+  uStack_78._0_1_ = true;
+  uStack_78._1_3_ = 0x2ff;
+  pvVar13 = (void *)0x141be1c;
   uStack_94 = unaff_d8;
-  uStack_8c = unaff_r8;
-  uStack_80 = extraout_r1;
+  pUStack_8c = unaff_r8;
+  pvStack_80 = method_01;
   pppiStack_7c = &ppiStack_64;
   if (cRam0141be1c == '\0') {
-    uVar5 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar5;
+    uVar6 = func_0x00e8e7f8(0x38);
+    a.y = (float)(int)extraout_var_05;
+    a.z = (float)(int)((ulonglong)extraout_var_05 >> 0x20);
+    a.x = extraout_s0_04;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar6;
     cRam0141be1c = '\x01';
   }
-  uVar2 = UnityEngine.Behaviour::get_enabled(iVar3,0);
-  if (uVar2 != 1) {
-    return uVar2;
+  bVar15 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+  if (!bVar15) {
+    return;
   }
-  if (*(char *)(iVar3 + 0x3c) == '\0') {
-    Start(iVar3);
+  if (__this_01->mStarted == false) {
+    Start(__this_01,method_02);
   }
-  if (*(int *)(iVar3 + 0x10) == 0) {
+  if ((UnityEngine_Component *)__this_01->tweenTarget == (UnityEngine_Component *)0x0) {
     func_0x00e899f0();
+    pUVar14 = extraout_r1;
     goto LAB_00030034;
   }
-  unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(iVar3 + 0x10),0);
-  uVar5 = *(undefined4 *)(iVar3 + 0x2c);
-  unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar5);
-  if ((int)((ulonglong)uVar11 >> 0x20) == 0) {
-    uVar1 = UnityEngine.Component::get_gameObject(iVar3,0);
+  unaff_r8 = UnityEngine.Component::get_gameObject
+                       ((UnityEngine_Component *)__this_01->tweenTarget,(void *)0x0);
+  unaff_d8._0_4_ = (void *)__this_01->duration;
+  if (extraout_r1 == (UnityEngine_Vector3 *)0x0) {
+    pUVar7 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_01,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-      func_0x00e97f1c();
+      a.x = (float)func_0x00e97f1c();
+      a.y = (float)(int)extraout_var_06;
+      a.z = (float)(int)((ulonglong)extraout_var_06 >> 0x20);
     }
-    iVar4 = UICamera::IsHighlighted(0,uVar1,0);
-    if (iVar4 != 0) {
-      uStack_b8 = *(undefined4 *)(iVar3 + 0x18);
-      uStack_b4 = *(undefined4 *)(iVar3 + 0x1c);
-      uStack_bc = *(undefined4 *)(iVar3 + 0x14);
-      uVar1 = *(undefined4 *)(iVar3 + 0x30);
-      uVar8 = *(undefined4 *)(iVar3 + 0x34);
-      uStack_c0 = *(undefined4 *)(iVar3 + 0x38);
-      puVar9 = auStack_ac;
+    bVar15 = UICamera::IsHighlighted((void *)0x0,pUVar7,(void *)0x0);
+    if (bVar15) {
+      fStack_b8 = (__this_01->hover).y;
+      fStack_b4 = (__this_01->hover).z;
+      pUStack_bc = (UIButtonScale *)(__this_01->hover).x;
+      pvStack_c0 = (void *)(__this_01->mScale).z;
+      pUVar14 = &UStack_ac;
+      fVar16 = extraout_s3_02;
+      uVar6 = extraout_s4_01;
+      fVar18 = extraout_s5_01;
       goto LAB_0002ffee;
     }
-    puVar9 = (undefined4 *)(iVar3 + 0x30);
-    puVar6 = (undefined4 *)(iVar3 + 0x38);
-    puVar7 = (undefined4 *)(iVar3 + 0x34);
+    pUVar14 = &__this_01->mScale;
+    fVar16 = extraout_s3_02;
   }
   else {
-    uStack_b8 = *(undefined4 *)(iVar3 + 0x24);
-    uStack_b4 = *(undefined4 *)(iVar3 + 0x28);
-    uStack_bc = *(undefined4 *)(iVar3 + 0x20);
-    uVar1 = *(undefined4 *)(iVar3 + 0x30);
-    uVar8 = *(undefined4 *)(iVar3 + 0x34);
-    uStack_c0 = *(undefined4 *)(iVar3 + 0x38);
-    puVar9 = auStack_a0;
+    fStack_b8 = (__this_01->pressed).y;
+    fStack_b4 = (__this_01->pressed).z;
+    pUStack_bc = (UIButtonScale *)(__this_01->pressed).x;
+    pvStack_c0 = (void *)(__this_01->mScale).z;
+    pUVar14 = &UStack_a0;
+    fVar16 = extraout_s3_01;
+    uVar6 = extraout_s4_00;
+    fVar18 = extraout_s5_00;
 LAB_0002ffee:
-    uStack_b0 = 0;
-    UnityEngine.Vector3::Scale(puVar9,0,uVar1,uVar8);
-    puVar6 = puVar9 + 2;
-    puVar7 = puVar9 + 1;
+    iStack_b0 = 0;
+    b.y = (float)uVar6;
+    b.x = fVar16;
+    b.z = fVar18;
+    a = UnityEngine.Vector3::Scale(pUVar14,a,b,(void *)0x0);
+    fVar16 = extraout_s3_03;
   }
-  uStack_bc = *puVar6;
-  uVar11 = CONCAT44(puVar9,uStack_bc);
-  uVar1 = *puVar7;
-  uStack_c0 = uVar1;
-  uVar2 = TweenScale::Begin(puVar6,unaff_r8,uVar5,*puVar9);
-  if (uVar2 != 0) {
-    *(undefined4 *)(uVar2 + 0x28) = 3;
-    return uVar2;
+  __this_01 = (UIButtonScale *)pUVar14->z;
+  pvVar13 = (void *)pUVar14->y;
+  scale_00.z = fVar16;
+  scale_00.x = a.y;
+  scale_00.y = a.z;
+  pvStack_c0 = pvVar13;
+  pUStack_bc = __this_01;
+  pTVar9 = TweenScale::Begin(&pUVar14->z,unaff_r8,a.x,scale_00,(void *)unaff_d8);
+  if (pTVar9 != (TweenScale *)0x0) {
+    pTVar9->method = 3;
+    return;
   }
 LAB_00030034:
-  func_0x00e899f0();
-  uVar8 = uStack_bc;
-  uVar5 = uStack_c0;
-  uStack_c4 = 0x30039;
-  uStack_e8 = unaff_d8;
-  uStack_e0 = unaff_r8;
-  uStack_dc = unaff_r10;
-  uStack_d8 = unaff_r11;
-  uStack_d4 = uVar1;
-  pppiStack_c8 = (int ***)&pppiStack_7c;
-  uStack_d0 = uVar11;
-  if (cRam0141c158 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127c87c;
-  }
-  else {
-    uVar1 = func_0x00e8e864(0x800000cb);
-    *(undefined4 *)PTR_DAT_0127c87c = uVar1;
+  fVar16 = (float)func_0x00e899f0();
+  pUVar4 = pUStack_bc;
+  pvVar3 = pvStack_c0;
+  pUStack_c4 = (UnityEngine_AnimationCurve *)(TweenScale::Begin + 1);
+  auStack_f4._12_8_ = unaff_d8;
+  auStack_f4._20_4_ = unaff_r8;
+  auStack_f4._24_4_ = unaff_r10;
+  auStack_f4._28_4_ = unaff_r11;
+  auStack_f4._32_4_ = pvVar13;
+  pUStack_d0 = __this_01;
+  pUStack_cc = pUVar14;
+  ppppiStack_c8 = &pppiStack_7c;
+  if (cRam0141c158 != '\x01') {
+    uVar6 = func_0x00e8e864(0x800000cb);
+    *(undefined4 *)PTR_DAT_0127c87c = uVar6;
     cRam0141c158 = '\x01';
+    fVar16 = extraout_s0_05;
   }
-  uVar2 = UITweener::Begin<TweenVolume>(0,extraout_r1_00,extraout_r2_00,uVar1);
-  if (uVar2 == 0) {
-    iVar3 = func_0x00e899f0();
-    *(undefined4 *)(iVar3 + 0x18) = 0x3f800000;
-    *(undefined4 *)(iVar3 + 0x1c) = 0x3f800000;
+  __this_02 = UITweener::Begin<TweenVolume>((void *)0x0,go,fVar16,method_03);
+  if (__this_02 == (TweenVolume *)0x0) {
+    iVar12 = func_0x00e899f0();
+    *(undefined4 *)(iVar12 + 0x18) = 0x3f800000;
+    *(undefined4 *)(iVar12 + 0x1c) = 0x3f800000;
     if (pcRam014249f4 == (code *)0x0) {
       pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
     }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    uVar2 = (*pcRam014249f4)(iVar3);
-    return uVar2;
+    (*pcRam014249f4)(iVar12);
+    return;
   }
-  TweenScale::get_scale(&uStack_f4,uVar2);
-  *(undefined4 *)(uVar2 + 0x6c) = uStack_ec;
-  *(undefined8 *)(uVar2 + 100) = uStack_f4;
-  *(undefined4 *)(uVar2 + 0x70) = extraout_r3_00;
-  *(undefined4 *)(uVar2 + 0x74) = uVar5;
-  *(undefined4 *)(uVar2 + 0x78) = uVar8;
-  if (extraout_r2_00 <= 0.0) {
-    UITweener::Sample(uVar2,0x3f800000,1,0);
-    UnityEngine.Behaviour::set_enabled(uVar2,0,0);
+  UVar17 = TweenScale::get_scale((TweenScale *)auStack_f4,__this_02);
+  __this_02->mSource = (UnityEngine_AudioSource *)auStack_f4._8_4_;
+  __this_02->from = (float)auStack_f4._0_4_;
+  __this_02->to = (float)auStack_f4._4_4_;
+  __this_02[1].klass = extraout_r3;
+  __this_02[1].monitor = pvVar3;
+  __this_02[1].m_UnityRuntimeReferenceData.instanceID = (int)pUVar4;
+  if ((float)method_03 <= 0.0) {
+    UITweener::Sample((UITweener *)__this_02,UVar17.x,false,(void *)0x1);
+    UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_02,false,(void *)0x0);
   }
-  return uVar2;
+  return;
 }
 
 
@@ -662,280 +836,348 @@ LAB_00030034:
 // void UIButtonScale__OnHover (UIButtonScale_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x2bdac
 
-int UIButtonScale::OnHover(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonScale::OnHover(UIButtonScale *__this,bool isOver,void *method)
 
 {
-  int iVar1;
-  int *piVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 *puVar6;
-  undefined4 extraout_r1;
-  undefined4 *puVar7;
-  undefined4 extraout_r1_00;
-  undefined4 extraout_r2;
-  float extraout_r2_00;
-  undefined4 extraout_r3;
-  undefined4 uVar8;
-  undefined4 extraout_r3_00;
-  undefined4 *unaff_r6;
-  undefined4 *puVar9;
-  undefined4 unaff_r8;
-  undefined4 unaff_r10;
-  int unaff_r11;
-  undefined4 uVar10;
+  UnityEngine_Vector3 *pUVar1;
+  void *pvVar2;
+  UIButtonScale *pUVar3;
+  bool bVar4;
+  TweenScale *pTVar5;
+  UITable *pUVar6;
+  undefined4 uVar7;
+  UnityEngine_Transform *__this_00;
+  UIButtonScale *__this_01;
+  UnityEngine_GameObject *go;
+  TweenVolume *__this_02;
+  int iVar8;
+  uint uVar9;
+  void *method_00;
+  void *method_01;
+  UnityEngine_Vector3 *extraout_r1;
+  void *method_02;
+  UnityEngine_GameObject *go_00;
+  void *method_03;
+  void *extraout_r3;
+  void *pvVar10;
+  undefined4 uVar11;
+  UnityEngine_Vector3 *unaff_r6;
+  UnityEngine_Vector3 *pUVar12;
+  UnityEngine_GameObject *unaff_r8;
+  float unaff_r10;
+  float unaff_r11;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float extraout_s0_02;
+  float extraout_s0_03;
+  float fVar13;
+  float extraout_s0_04;
+  UnityEngine_Vector3 in_q0;
+  undefined8 extraout_var;
+  UnityEngine_Vector3 value;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 value_00;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  undefined8 extraout_var_04;
+  UnityEngine_Vector3 a;
+  UnityEngine_Vector3 UVar14;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  float extraout_s5;
+  float extraout_s5_00;
+  float extraout_s5_01;
+  float fVar15;
   undefined8 unaff_d8;
-  undefined8 uVar11;
-  undefined8 uStack_f4;
-  undefined4 uStack_ec;
-  undefined8 uStack_e8;
-  undefined4 uStack_e0;
-  undefined4 uStack_dc;
-  int iStack_d8;
-  undefined4 uStack_d4;
-  undefined8 uStack_d0;
-  int ***pppiStack_c8;
-  undefined4 uStack_c4;
-  undefined4 uStack_c0;
-  undefined4 uStack_bc;
-  undefined4 uStack_b8;
-  undefined4 uStack_b4;
-  undefined4 uStack_b0;
-  undefined4 auStack_ac [3];
-  undefined4 auStack_a0 [3];
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 scale;
+  UnityEngine_Vector3 scale_00;
+  undefined1 auStack_f4 [36];
+  UIButtonScale *pUStack_d0;
+  UnityEngine_Vector3 *pUStack_cc;
+  int ****ppppiStack_c8;
+  UnityEngine_AnimationCurve *pUStack_c4;
+  void *pvStack_c0;
+  UIButtonScale *pUStack_bc;
+  float fStack_b8;
+  float fStack_b4;
+  int iStack_b0;
+  UnityEngine_Vector3 UStack_ac;
+  UnityEngine_Vector3 UStack_a0;
   undefined8 uStack_94;
-  undefined4 uStack_8c;
-  undefined4 uStack_80;
+  UnityEngine_GameObject *pUStack_8c;
+  void *pvStack_80;
   int ***pppiStack_7c;
   undefined4 uStack_78;
-  undefined4 uStack_74;
-  int iStack_70;
+  UnityEngine_Transform *pUStack_74;
+  UITable *pUStack_70;
   undefined4 uStack_6c;
-  undefined4 *puStack_68;
+  UnityEngine_Vector3 *pUStack_68;
   int **ppiStack_64;
   undefined4 uStack_60;
-  int iStack_5c;
-  int iStack_58;
-  undefined4 *puStack_54;
+  uint uStack_5c;
+  UIButtonScale *pUStack_58;
+  UIButtonScale *pUStack_54;
   int *piStack_50;
   undefined4 uStack_4c;
-  undefined4 uStack_48;
-  int iStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float fStack_3c;
   undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  int iStack_2c;
+  UnityEngine_Vector3 UStack_34;
   
-  iVar1 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar1 != 1) {
-    return iVar1;
+  uVar9 = (uint)isOver;
+  bVar4 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar4) {
+    return;
   }
-  if (*(char *)(param_1 + 0x3c) == '\0') {
-    Start(param_1);
+  if (__this->mStarted == false) {
+    Start(__this,method_00);
   }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x10),0);
-    uVar10 = *(undefined4 *)(param_1 + 0x2c);
-    unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar10);
-    if (param_2 == 0) {
-      unaff_r6 = (undefined4 *)(param_1 + 0x30);
-      piVar2 = (int *)(param_1 + 0x38);
-      puVar9 = (undefined4 *)(param_1 + 0x34);
+  if ((UnityEngine_Component *)__this->tweenTarget != (UnityEngine_Component *)0x0) {
+    unaff_r8 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this->tweenTarget,(void *)0x0);
+    unaff_d8._0_4_ = (void *)__this->duration;
+    if (uVar9 == 0) {
+      unaff_r6 = &__this->mScale;
+      pUVar12 = &__this->mScale;
+      pUVar1 = &__this->mScale;
+      fVar13 = extraout_s3;
     }
     else {
-      uStack_48 = *(undefined4 *)(param_1 + 0x38);
-      iStack_44 = *(undefined4 *)(param_1 + 0x14);
-      uStack_40 = *(undefined4 *)(param_1 + 0x18);
-      uStack_3c = *(undefined4 *)(param_1 + 0x1c);
-      unaff_r6 = &uStack_34;
+      fStack_48 = (__this->mScale).z;
+      fStack_44 = (__this->hover).x;
+      fStack_40 = (__this->hover).y;
+      fStack_3c = (__this->hover).z;
+      unaff_r6 = &UStack_34;
       uStack_38 = 0;
-      UnityEngine.Vector3::Scale
-                (unaff_r6,0,*(undefined4 *)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x34));
-      piVar2 = &iStack_2c;
-      puVar9 = &uStack_30;
+      UVar14.y = (float)extraout_s4;
+      UVar14.x = extraout_s3;
+      UVar14.z = extraout_s5;
+      in_q0 = UnityEngine.Vector3::Scale(unaff_r6,in_q0,UVar14,(void *)0x0);
+      pUVar12 = &UStack_34;
+      pUVar1 = &UStack_34;
+      fVar13 = extraout_s3_00;
     }
-    unaff_r11 = *piVar2;
-    unaff_r10 = *puVar9;
-    uStack_48 = unaff_r10;
-    iStack_44 = unaff_r11;
-    iVar1 = TweenScale::Begin(piVar2,unaff_r8,uVar10,*unaff_r6);
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 0x28) = 3;
-      *(char *)(param_1 + 0x3d) = (char)param_2;
-      return iVar1;
+    unaff_r11 = pUVar12->z;
+    unaff_r10 = pUVar1->y;
+    scale.z = fVar13;
+    scale.x = in_q0.y;
+    scale.y = in_q0.z;
+    fStack_48 = unaff_r10;
+    fStack_44 = unaff_r11;
+    pTVar5 = TweenScale::Begin(&pUVar12->z,unaff_r8,in_q0.x,scale,(void *)unaff_d8);
+    if (pTVar5 != (TweenScale *)0x0) {
+      pTVar5->method = 3;
+      __this->mHighlighted = isOver;
+      return;
     }
   }
-  iVar1 = func_0x00e899f0();
+  pUVar6 = (UITable *)func_0x00e899f0();
+  value.y = (float)(int)extraout_var;
+  value.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  value.x = extraout_s0;
   uStack_4c = 0x2fe57;
-  uVar10 = 0x141be18;
-  iStack_58 = param_2;
-  puStack_54 = (undefined4 *)param_1;
+  uVar11 = 0x141be18;
+  pUStack_58 = (UIButtonScale *)uVar9;
+  pUStack_54 = __this;
   piStack_50 = (int *)((int)register0x00000054 + -8);
   if (cRam0141be18 == '\0') {
-    uVar3 = func_0x00e8e864(0x80000061);
-    *(undefined4 *)PTR_DAT_0127c67c = uVar3;
+    uVar7 = func_0x00e8e864(0x80000061);
+    value.y = (float)(int)extraout_var_00;
+    value.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+    value.x = extraout_s0_00;
+    *(undefined4 *)PTR_DAT_0127c67c = uVar7;
     cRam0141be18 = '\x01';
   }
-  iVar4 = 0;
-  if ((*(char *)(iVar1 + 0x3c) == '\0') ||
-     (iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar1 + 0x10),0,0), iVar4 != 1)) {
-    return iVar4;
+  if ((*(char *)&pUVar6[1].monitor == '\0') ||
+     (bVar4 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)pUVar6->columns,(UnityEngine_Object *)0x0
+                         ,(void *)0x0), !bVar4)) {
+    return;
   }
-  if (*(int *)(iVar1 + 0x10) != 0) {
-    iVar4 = UnityEngine.Component::GetComponent<GUILayer>
-                      (*(int *)(iVar1 + 0x10),*(undefined4 *)PTR_DAT_0127c67c);
-    iVar5 = UnityEngine.Object::op_Inequality(0,iVar4,0,0);
-    if (iVar5 != 1) {
-      return iVar5;
+  if ((UnityEngine_Component *)pUVar6->columns != (UnityEngine_Component *)0x0) {
+    pTVar5 = (TweenScale *)
+             UnityEngine.Component::GetComponent<GUILayer>
+                       ((UnityEngine_Component *)pUVar6->columns,*(void **)PTR_DAT_0127c67c);
+    bVar4 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pTVar5,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (!bVar4) {
+      return;
     }
-    uVar10 = 0;
-    if (iVar4 != 0) {
-      TweenScale::set_scale
-                (iVar4,*(undefined4 *)(iVar1 + 0x30),*(undefined4 *)(iVar1 + 0x34),
-                 *(undefined4 *)(iVar1 + 0x38));
-      iStack_5c = iStack_58;
-      iStack_58 = (int)puStack_54;
-      puStack_54 = unaff_r6;
+    uVar11 = 0;
+    if (pTVar5 != (TweenScale *)0x0) {
+      TweenScale::set_scale(pTVar5,value,*(void **)&pUVar6->mStarted);
+      uStack_5c = (uint)pUStack_58;
+      pUStack_58 = pUStack_54;
+      pUStack_54 = (UIButtonScale *)unaff_r6;
       if (pcRam01424934 == (code *)0x0) {
         pcRam01424934 =
              (code *)func_0x00e8c184("UnityEngine.Behaviour::set_enabled(System.Boolean)");
       }
                     /* WARNING: Could not recover jumptable at 0x00519840. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      iVar1 = (*pcRam01424934)(iVar4,0);
-      return iVar1;
+      (*pcRam01424934)(pTVar5,0);
+      return;
     }
   }
-  func_0x00e899f0();
+  pTVar5 = (TweenScale *)func_0x00e899f0();
+  value_00.y = (float)(int)extraout_var_01;
+  value_00.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  value_00.x = extraout_s0_01;
   uStack_60 = 0x2feef;
-  iStack_70 = iVar1;
-  uStack_6c = uVar10;
-  puStack_68 = unaff_r6;
+  pUStack_70 = pUVar6;
+  uStack_6c = uVar11;
+  pUStack_68 = unaff_r6;
   ppiStack_64 = &piStack_50;
-  iVar1 = TweenScale::get_cachedTransform();
-  if (iVar1 != 0) {
-    uStack_74 = 0;
-    iVar1 = UnityEngine.Transform::set_localScale(iVar1,extraout_r1,extraout_r2,extraout_r3);
-    return iVar1;
+  __this_00 = TweenScale::get_cachedTransform(pTVar5,method_01);
+  if (__this_00 != (UnityEngine_Transform *)0x0) {
+    pUStack_74 = (UnityEngine_Transform *)0x0;
+    UnityEngine.Transform::set_localScale(__this_00,value_00,method_01);
+    return;
   }
-  uVar11 = func_0x00e899f0();
-  iVar1 = (int)uVar11;
-  uStack_78 = 0x2ff19;
-  uVar10 = 0x141be1c;
+  __this_01 = (UIButtonScale *)func_0x00e899f0();
+  a.y = (float)(int)extraout_var_02;
+  a.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+  a.x = extraout_s0_02;
+  uStack_78._0_1_ = true;
+  uStack_78._1_3_ = 0x2ff;
+  pvVar10 = (void *)0x141be1c;
   uStack_94 = unaff_d8;
-  uStack_8c = unaff_r8;
-  uStack_80 = extraout_r1;
+  pUStack_8c = unaff_r8;
+  pvStack_80 = method_01;
   pppiStack_7c = &ppiStack_64;
   if (cRam0141be1c == '\0') {
-    uVar3 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+    uVar11 = func_0x00e8e7f8(0x38);
+    a.y = (float)(int)extraout_var_03;
+    a.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
+    a.x = extraout_s0_03;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar11;
     cRam0141be1c = '\x01';
   }
-  iVar4 = UnityEngine.Behaviour::get_enabled(iVar1,0);
-  if (iVar4 != 1) {
-    return iVar4;
+  bVar4 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+  if (!bVar4) {
+    return;
   }
-  if (*(char *)(iVar1 + 0x3c) == '\0') {
-    Start(iVar1);
+  if (__this_01->mStarted == false) {
+    Start(__this_01,method_02);
   }
-  if (*(int *)(iVar1 + 0x10) == 0) {
+  if ((UnityEngine_Component *)__this_01->tweenTarget == (UnityEngine_Component *)0x0) {
     func_0x00e899f0();
+    pUVar12 = extraout_r1;
     goto LAB_00030034;
   }
-  unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(iVar1 + 0x10),0);
-  uVar3 = *(undefined4 *)(iVar1 + 0x2c);
-  unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar3);
-  if ((int)((ulonglong)uVar11 >> 0x20) == 0) {
-    uVar10 = UnityEngine.Component::get_gameObject(iVar1,0);
+  unaff_r8 = UnityEngine.Component::get_gameObject
+                       ((UnityEngine_Component *)__this_01->tweenTarget,(void *)0x0);
+  unaff_d8._0_4_ = (void *)__this_01->duration;
+  if (extraout_r1 == (UnityEngine_Vector3 *)0x0) {
+    go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_01,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-      func_0x00e97f1c();
+      a.x = (float)func_0x00e97f1c();
+      a.y = (float)(int)extraout_var_04;
+      a.z = (float)(int)((ulonglong)extraout_var_04 >> 0x20);
     }
-    iVar4 = UICamera::IsHighlighted(0,uVar10,0);
-    if (iVar4 != 0) {
-      uStack_b8 = *(undefined4 *)(iVar1 + 0x18);
-      uStack_b4 = *(undefined4 *)(iVar1 + 0x1c);
-      uStack_bc = *(undefined4 *)(iVar1 + 0x14);
-      uVar10 = *(undefined4 *)(iVar1 + 0x30);
-      uVar8 = *(undefined4 *)(iVar1 + 0x34);
-      uStack_c0 = *(undefined4 *)(iVar1 + 0x38);
-      puVar9 = auStack_ac;
+    bVar4 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+    if (bVar4) {
+      fStack_b8 = (__this_01->hover).y;
+      fStack_b4 = (__this_01->hover).z;
+      pUStack_bc = (UIButtonScale *)(__this_01->hover).x;
+      pvStack_c0 = (void *)(__this_01->mScale).z;
+      pUVar12 = &UStack_ac;
+      fVar13 = extraout_s3_02;
+      uVar11 = extraout_s4_01;
+      fVar15 = extraout_s5_01;
       goto LAB_0002ffee;
     }
-    puVar9 = (undefined4 *)(iVar1 + 0x30);
-    puVar6 = (undefined4 *)(iVar1 + 0x38);
-    puVar7 = (undefined4 *)(iVar1 + 0x34);
+    pUVar12 = &__this_01->mScale;
+    fVar13 = extraout_s3_02;
   }
   else {
-    uStack_b8 = *(undefined4 *)(iVar1 + 0x24);
-    uStack_b4 = *(undefined4 *)(iVar1 + 0x28);
-    uStack_bc = *(undefined4 *)(iVar1 + 0x20);
-    uVar10 = *(undefined4 *)(iVar1 + 0x30);
-    uVar8 = *(undefined4 *)(iVar1 + 0x34);
-    uStack_c0 = *(undefined4 *)(iVar1 + 0x38);
-    puVar9 = auStack_a0;
+    fStack_b8 = (__this_01->pressed).y;
+    fStack_b4 = (__this_01->pressed).z;
+    pUStack_bc = (UIButtonScale *)(__this_01->pressed).x;
+    pvStack_c0 = (void *)(__this_01->mScale).z;
+    pUVar12 = &UStack_a0;
+    fVar13 = extraout_s3_01;
+    uVar11 = extraout_s4_00;
+    fVar15 = extraout_s5_00;
 LAB_0002ffee:
-    uStack_b0 = 0;
-    UnityEngine.Vector3::Scale(puVar9,0,uVar10,uVar8);
-    puVar6 = puVar9 + 2;
-    puVar7 = puVar9 + 1;
+    iStack_b0 = 0;
+    b.y = (float)uVar11;
+    b.x = fVar13;
+    b.z = fVar15;
+    a = UnityEngine.Vector3::Scale(pUVar12,a,b,(void *)0x0);
+    fVar13 = extraout_s3_03;
   }
-  uStack_bc = *puVar6;
-  uVar11 = CONCAT44(puVar9,uStack_bc);
-  uVar10 = *puVar7;
-  uStack_c0 = uVar10;
-  iVar1 = TweenScale::Begin(puVar6,unaff_r8,uVar3,*puVar9);
-  if (iVar1 != 0) {
-    *(undefined4 *)(iVar1 + 0x28) = 3;
-    return iVar1;
+  __this_01 = (UIButtonScale *)pUVar12->z;
+  pvVar10 = (void *)pUVar12->y;
+  scale_00.z = fVar13;
+  scale_00.x = a.y;
+  scale_00.y = a.z;
+  pvStack_c0 = pvVar10;
+  pUStack_bc = __this_01;
+  pTVar5 = TweenScale::Begin(&pUVar12->z,unaff_r8,a.x,scale_00,(void *)unaff_d8);
+  if (pTVar5 != (TweenScale *)0x0) {
+    pTVar5->method = 3;
+    return;
   }
 LAB_00030034:
-  func_0x00e899f0();
-  uVar8 = uStack_bc;
-  uVar3 = uStack_c0;
-  uStack_c4 = 0x30039;
-  uStack_e8 = unaff_d8;
-  uStack_e0 = unaff_r8;
-  uStack_dc = unaff_r10;
-  iStack_d8 = unaff_r11;
-  uStack_d4 = uVar10;
-  pppiStack_c8 = (int ***)&pppiStack_7c;
-  uStack_d0 = uVar11;
-  if (cRam0141c158 == '\x01') {
-    uVar10 = *(undefined4 *)PTR_DAT_0127c87c;
-  }
-  else {
-    uVar10 = func_0x00e8e864(0x800000cb);
-    *(undefined4 *)PTR_DAT_0127c87c = uVar10;
+  fVar13 = (float)func_0x00e899f0();
+  pUVar3 = pUStack_bc;
+  pvVar2 = pvStack_c0;
+  pUStack_c4 = (UnityEngine_AnimationCurve *)(TweenScale::Begin + 1);
+  auStack_f4._12_8_ = unaff_d8;
+  auStack_f4._20_4_ = unaff_r8;
+  auStack_f4._24_4_ = unaff_r10;
+  auStack_f4._28_4_ = unaff_r11;
+  auStack_f4._32_4_ = pvVar10;
+  pUStack_d0 = __this_01;
+  pUStack_cc = pUVar12;
+  ppppiStack_c8 = &pppiStack_7c;
+  if (cRam0141c158 != '\x01') {
+    uVar11 = func_0x00e8e864(0x800000cb);
+    *(undefined4 *)PTR_DAT_0127c87c = uVar11;
     cRam0141c158 = '\x01';
+    fVar13 = extraout_s0_04;
   }
-  iVar1 = UITweener::Begin<TweenVolume>(0,extraout_r1_00,extraout_r2_00,uVar10);
-  if (iVar1 == 0) {
-    iVar1 = func_0x00e899f0();
-    *(undefined4 *)(iVar1 + 0x18) = 0x3f800000;
-    *(undefined4 *)(iVar1 + 0x1c) = 0x3f800000;
+  __this_02 = UITweener::Begin<TweenVolume>((void *)0x0,go_00,fVar13,method_03);
+  if (__this_02 == (TweenVolume *)0x0) {
+    iVar8 = func_0x00e899f0();
+    *(undefined4 *)(iVar8 + 0x18) = 0x3f800000;
+    *(undefined4 *)(iVar8 + 0x1c) = 0x3f800000;
     if (pcRam014249f4 == (code *)0x0) {
       pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
     }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    iVar1 = (*pcRam014249f4)(iVar1);
-    return iVar1;
+    (*pcRam014249f4)(iVar8);
+    return;
   }
-  TweenScale::get_scale(&uStack_f4,iVar1);
-  *(undefined4 *)(iVar1 + 0x6c) = uStack_ec;
-  *(undefined8 *)(iVar1 + 100) = uStack_f4;
-  *(undefined4 *)(iVar1 + 0x70) = extraout_r3_00;
-  *(undefined4 *)(iVar1 + 0x74) = uVar3;
-  *(undefined4 *)(iVar1 + 0x78) = uVar8;
-  if (extraout_r2_00 <= 0.0) {
-    UITweener::Sample(iVar1,0x3f800000,1,0);
-    UnityEngine.Behaviour::set_enabled(iVar1,0,0);
+  UVar14 = TweenScale::get_scale((TweenScale *)auStack_f4,__this_02);
+  __this_02->mSource = (UnityEngine_AudioSource *)auStack_f4._8_4_;
+  __this_02->from = (float)auStack_f4._0_4_;
+  __this_02->to = (float)auStack_f4._4_4_;
+  __this_02[1].klass = extraout_r3;
+  __this_02[1].monitor = pvVar2;
+  __this_02[1].m_UnityRuntimeReferenceData.instanceID = (int)pUVar3;
+  if ((float)method_03 <= 0.0) {
+    UITweener::Sample((UITweener *)__this_02,UVar14.x,false,(void *)0x1);
+    UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_02,false,(void *)0x0);
   }
-  return iVar1;
+  return;
 }
 
 
@@ -943,163 +1185,213 @@ LAB_00030034:
 // void UIButtonScale__OnDisable (UIButtonScale_o* __this, const MethodInfo* method);
 // RVA 0x2be58
 
-int UIButtonScale::OnDisable(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonScale::OnDisable(UIButtonScale *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 extraout_r1;
-  undefined4 *puVar5;
-  undefined4 extraout_r1_00;
-  undefined4 extraout_r2;
-  undefined4 uVar6;
-  float extraout_r2_00;
-  undefined4 extraout_r3;
-  undefined4 uVar7;
-  undefined4 extraout_r3_00;
-  undefined4 *puVar8;
-  undefined4 unaff_r8;
+  bool bVar1;
+  undefined4 uVar2;
+  TweenScale *pTVar3;
+  UnityEngine_Transform *__this_00;
+  UIButtonScale *__this_01;
+  UnityEngine_GameObject *go;
+  float *__this_02;
+  TweenVolume *__this_03;
+  int iVar4;
+  void *method_00;
+  int extraout_r1;
+  void *method_01;
+  float *pfVar5;
+  UnityEngine_GameObject *go_00;
+  void *method_02;
+  void *extraout_r3;
+  undefined1 *__this_04;
+  UnityEngine_GameObject *unaff_r8;
+  float extraout_s0;
+  float extraout_s0_00;
+  UnityEngine_Vector3 in_q0;
+  float extraout_s0_01;
+  float extraout_s0_02;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  UnityEngine_Vector3 a;
+  float fVar6;
+  float extraout_s0_03;
+  UnityEngine_Vector3 UVar7;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  float extraout_s5;
+  float extraout_s5_00;
+  float fVar8;
   undefined8 unaff_d8;
-  undefined8 uVar9;
-  undefined8 uStack_ac;
-  undefined4 uStack_a4;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 scale;
+  undefined1 auStack_ac [8];
+  UnityEngine_AudioSource *pUStack_a4;
   undefined8 uStack_a0;
-  undefined4 uStack_98;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 auStack_64 [3];
-  undefined4 auStack_58 [3];
+  UnityEngine_GameObject *pUStack_98;
+  void *pvStack_78;
+  float fStack_74;
+  undefined1 auStack_64 [12];
+  undefined1 auStack_58 [12];
   
   if (cRam0141be18 == '\0') {
-    uVar1 = func_0x00e8e864(0x80000061);
-    *(undefined4 *)PTR_DAT_0127c67c = uVar1;
+    uVar2 = func_0x00e8e864(0x80000061);
+    in_q0.y = (float)(int)extraout_var;
+    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    in_q0.x = extraout_s0;
+    *(undefined4 *)PTR_DAT_0127c67c = uVar2;
     cRam0141be18 = '\x01';
   }
-  iVar2 = 0;
-  if ((*(char *)(param_1 + 0x3c) == '\0') ||
-     (iVar2 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0), iVar2 != 1))
-  {
-    return iVar2;
+  if ((__this->mStarted == false) ||
+     (bVar1 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->tweenTarget,
+                         (UnityEngine_Object *)0x0,(void *)0x0), !bVar1)) {
+    return;
   }
-  if (*(int *)(param_1 + 0x10) != 0) {
-    iVar2 = UnityEngine.Component::GetComponent<GUILayer>
-                      (*(int *)(param_1 + 0x10),*(undefined4 *)PTR_DAT_0127c67c);
-    iVar3 = UnityEngine.Object::op_Inequality(0,iVar2,0,0);
-    if (iVar3 != 1) {
-      return iVar3;
+  if ((UnityEngine_Component *)__this->tweenTarget != (UnityEngine_Component *)0x0) {
+    pTVar3 = (TweenScale *)
+             UnityEngine.Component::GetComponent<GUILayer>
+                       ((UnityEngine_Component *)__this->tweenTarget,*(void **)PTR_DAT_0127c67c);
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pTVar3,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (!bVar1) {
+      return;
     }
-    if (iVar2 != 0) {
-      TweenScale::set_scale
-                (iVar2,*(undefined4 *)(param_1 + 0x30),*(undefined4 *)(param_1 + 0x34),
-                 *(undefined4 *)(param_1 + 0x38));
+    if (pTVar3 != (TweenScale *)0x0) {
+      TweenScale::set_scale(pTVar3,in_q0,(void *)(__this->mScale).x);
       if (pcRam01424934 == (code *)0x0) {
         pcRam01424934 =
              (code *)func_0x00e8c184("UnityEngine.Behaviour::set_enabled(System.Boolean)");
       }
                     /* WARNING: Could not recover jumptable at 0x00519840. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-      iVar2 = (*pcRam01424934)(iVar2,0);
-      return iVar2;
+      (*pcRam01424934)(pTVar3,0);
+      return;
     }
   }
-  func_0x00e899f0();
-  iVar2 = TweenScale::get_cachedTransform();
-  if (iVar2 != 0) {
-    iVar2 = UnityEngine.Transform::set_localScale(iVar2,extraout_r1,extraout_r2,extraout_r3);
-    return iVar2;
+  pTVar3 = (TweenScale *)func_0x00e899f0();
+  UVar7.y = (float)(int)extraout_var_00;
+  UVar7.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+  UVar7.x = extraout_s0_00;
+  __this_00 = TweenScale::get_cachedTransform(pTVar3,method_00);
+  if (__this_00 != (UnityEngine_Transform *)0x0) {
+    UnityEngine.Transform::set_localScale(__this_00,UVar7,method_00);
+    return;
   }
-  uVar9 = func_0x00e899f0();
-  iVar2 = (int)uVar9;
+  __this_01 = (UIButtonScale *)func_0x00e899f0();
+  a.y = (float)(int)extraout_var_01;
+  a.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  a.x = extraout_s0_01;
   if (cRam0141be1c == '\0') {
-    uVar1 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar1;
+    uVar2 = func_0x00e8e7f8(0x38);
+    a.y = (float)(int)extraout_var_02;
+    a.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+    a.x = extraout_s0_02;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
     cRam0141be1c = '\x01';
   }
-  iVar3 = UnityEngine.Behaviour::get_enabled(iVar2,0);
-  if (iVar3 != 1) {
-    return iVar3;
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+  if (!bVar1) {
+    return;
   }
-  if (*(char *)(iVar2 + 0x3c) == '\0') {
-    Start(iVar2);
+  if (__this_01->mStarted == false) {
+    Start(__this_01,method_01);
   }
-  if (*(int *)(iVar2 + 0x10) == 0) {
+  if ((UnityEngine_Component *)__this_01->tweenTarget == (UnityEngine_Component *)0x0) {
     func_0x00e899f0();
     goto LAB_00030034;
   }
-  unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x10),0);
-  uVar1 = *(undefined4 *)(iVar2 + 0x2c);
-  unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar1);
-  if ((int)((ulonglong)uVar9 >> 0x20) == 0) {
-    uVar6 = UnityEngine.Component::get_gameObject(iVar2,0);
+  unaff_r8 = UnityEngine.Component::get_gameObject
+                       ((UnityEngine_Component *)__this_01->tweenTarget,(void *)0x0);
+  unaff_d8._0_4_ = (void *)__this_01->duration;
+  if (extraout_r1 == 0) {
+    go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_01,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-      func_0x00e97f1c();
+      a.x = (float)func_0x00e97f1c();
+      a.y = (float)(int)extraout_var_03;
+      a.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
     }
-    iVar3 = UICamera::IsHighlighted(0,uVar6,0);
-    if (iVar3 != 0) {
-      uVar6 = *(undefined4 *)(iVar2 + 0x30);
-      uVar7 = *(undefined4 *)(iVar2 + 0x34);
-      puVar8 = auStack_64;
+    bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+    if (bVar1) {
+      __this_04 = auStack_64;
+      fVar6 = extraout_s3_00;
+      uVar2 = extraout_s4_00;
+      fVar8 = extraout_s5_00;
       goto LAB_0002ffee;
     }
-    puVar8 = (undefined4 *)(iVar2 + 0x30);
-    puVar4 = (undefined4 *)(iVar2 + 0x38);
-    puVar5 = (undefined4 *)(iVar2 + 0x34);
+    __this_02 = &(__this_01->mScale).z;
+    pfVar5 = &(__this_01->mScale).y;
+    fVar6 = extraout_s3_00;
   }
   else {
-    uVar6 = *(undefined4 *)(iVar2 + 0x30);
-    uVar7 = *(undefined4 *)(iVar2 + 0x34);
-    puVar8 = auStack_58;
+    __this_04 = auStack_58;
+    fVar6 = extraout_s3;
+    uVar2 = extraout_s4;
+    fVar8 = extraout_s5;
 LAB_0002ffee:
-    UnityEngine.Vector3::Scale(puVar8,0,uVar6,uVar7);
-    puVar4 = puVar8 + 2;
-    puVar5 = puVar8 + 1;
+    b.y = (float)uVar2;
+    b.x = fVar6;
+    b.z = fVar8;
+    a = UnityEngine.Vector3::Scale(__this_04,a,b,(void *)0x0);
+    __this_02 = (float *)(__this_04 + 8);
+    pfVar5 = (float *)(__this_04 + 4);
+    fVar6 = extraout_s3_01;
   }
-  uStack_74 = *puVar4;
-  uStack_78 = *puVar5;
-  iVar2 = TweenScale::Begin(puVar4,unaff_r8,uVar1,*puVar8);
-  if (iVar2 != 0) {
-    *(undefined4 *)(iVar2 + 0x28) = 3;
-    return iVar2;
+  fStack_74 = *__this_02;
+  pvStack_78 = (void *)*pfVar5;
+  scale.z = fVar6;
+  scale.x = a.y;
+  scale.y = a.z;
+  pTVar3 = TweenScale::Begin(__this_02,unaff_r8,a.x,scale,(void *)unaff_d8);
+  if (pTVar3 != (TweenScale *)0x0) {
+    pTVar3->method = 3;
+    return;
   }
 LAB_00030034:
-  func_0x00e899f0();
+  fVar6 = (float)func_0x00e899f0();
   uStack_a0 = unaff_d8;
-  uStack_98 = unaff_r8;
-  if (cRam0141c158 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127c87c;
-  }
-  else {
-    uVar1 = func_0x00e8e864(0x800000cb);
-    *(undefined4 *)PTR_DAT_0127c87c = uVar1;
+  pUStack_98 = unaff_r8;
+  if (cRam0141c158 != '\x01') {
+    uVar2 = func_0x00e8e864(0x800000cb);
+    *(undefined4 *)PTR_DAT_0127c87c = uVar2;
     cRam0141c158 = '\x01';
+    fVar6 = extraout_s0_03;
   }
-  iVar2 = UITweener::Begin<TweenVolume>(0,extraout_r1_00,extraout_r2_00,uVar1);
-  if (iVar2 == 0) {
-    iVar2 = func_0x00e899f0();
-    *(undefined4 *)(iVar2 + 0x18) = 0x3f800000;
-    *(undefined4 *)(iVar2 + 0x1c) = 0x3f800000;
+  __this_03 = UITweener::Begin<TweenVolume>((void *)0x0,go_00,fVar6,method_02);
+  if (__this_03 == (TweenVolume *)0x0) {
+    iVar4 = func_0x00e899f0();
+    *(undefined4 *)(iVar4 + 0x18) = 0x3f800000;
+    *(undefined4 *)(iVar4 + 0x1c) = 0x3f800000;
     if (pcRam014249f4 == (code *)0x0) {
       pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
     }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    iVar2 = (*pcRam014249f4)(iVar2);
-    return iVar2;
+    (*pcRam014249f4)(iVar4);
+    return;
   }
-  TweenScale::get_scale(&uStack_ac,iVar2);
-  *(undefined4 *)(iVar2 + 0x6c) = uStack_a4;
-  *(undefined8 *)(iVar2 + 100) = uStack_ac;
-  *(undefined4 *)(iVar2 + 0x70) = extraout_r3_00;
-  *(undefined4 *)(iVar2 + 0x74) = uStack_78;
-  *(undefined4 *)(iVar2 + 0x78) = uStack_74;
-  if (extraout_r2_00 <= 0.0) {
-    UITweener::Sample(iVar2,0x3f800000,1,0);
-    UnityEngine.Behaviour::set_enabled(iVar2,0,0);
+  UVar7 = TweenScale::get_scale((TweenScale *)auStack_ac,__this_03);
+  __this_03->mSource = pUStack_a4;
+  __this_03->from = (float)auStack_ac._0_4_;
+  __this_03->to = (float)auStack_ac._4_4_;
+  __this_03[1].klass = extraout_r3;
+  __this_03[1].monitor = pvStack_78;
+  __this_03[1].m_UnityRuntimeReferenceData.instanceID = (int)fStack_74;
+  if ((float)method_02 <= 0.0) {
+    UITweener::Sample((UITweener *)__this_03,UVar7.x,false,(void *)0x1);
+    UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_03,false,(void *)0x0);
   }
-  return iVar2;
+  return;
 }
 
 
@@ -1107,118 +1399,152 @@ LAB_00030034:
 // void UIButtonScale__OnPress (UIButtonScale_o* __this, bool isPressed, const MethodInfo* method);
 // RVA 0x2bf18
 
-int UIButtonScale::OnPress(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonScale::OnPress(UIButtonScale *__this,bool isPressed,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  undefined4 extraout_r1;
-  undefined4 uVar5;
-  float extraout_r2;
-  undefined4 uVar6;
-  undefined4 extraout_r3;
-  undefined4 *puVar7;
-  undefined4 unaff_r8;
+  bool bVar1;
+  undefined4 uVar2;
+  UnityEngine_GameObject *go;
+  float *__this_00;
+  TweenScale *pTVar3;
+  TweenVolume *__this_01;
+  int iVar4;
+  void *method_00;
+  float *pfVar5;
+  UnityEngine_GameObject *go_00;
+  void *method_01;
+  void *extraout_r3;
+  undefined1 *__this_02;
+  UnityEngine_GameObject *unaff_r8;
+  float extraout_s0;
+  float fVar6;
+  float extraout_s0_00;
+  UnityEngine_Vector3 in_q0;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  UnityEngine_Vector3 UVar7;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  float extraout_s5;
+  float extraout_s5_00;
+  float fVar8;
   undefined8 unaff_d8;
-  undefined8 uStack_80;
-  undefined4 uStack_78;
+  UnityEngine_Vector3 scale;
+  undefined1 auStack_80 [8];
+  UnityEngine_AudioSource *pUStack_78;
   undefined8 uStack_74;
-  undefined4 uStack_6c;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 auStack_38 [3];
-  undefined4 auStack_2c [3];
+  UnityEngine_GameObject *pUStack_6c;
+  void *pvStack_4c;
+  float fStack_48;
+  undefined1 auStack_38 [12];
+  undefined1 auStack_2c [12];
   
   if (cRam0141be1c == '\0') {
-    uVar1 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar1;
+    uVar2 = func_0x00e8e7f8(0x38);
+    in_q0.y = (float)(int)extraout_var;
+    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    in_q0.x = extraout_s0;
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
     cRam0141be1c = '\x01';
   }
-  iVar2 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar2 != 1) {
-    return iVar2;
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar1) {
+    return;
   }
-  if (*(char *)(param_1 + 0x3c) == '\0') {
-    Start(param_1);
+  if (__this->mStarted == false) {
+    Start(__this,method_00);
   }
-  if (*(int *)(param_1 + 0x10) == 0) {
+  if ((UnityEngine_Component *)__this->tweenTarget == (UnityEngine_Component *)0x0) {
     func_0x00e899f0();
     goto LAB_00030034;
   }
-  unaff_r8 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x10),0);
-  uVar1 = *(undefined4 *)(param_1 + 0x2c);
-  unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar1);
-  if (param_2 == 0) {
-    uVar5 = UnityEngine.Component::get_gameObject(param_1,0);
+  unaff_r8 = UnityEngine.Component::get_gameObject
+                       ((UnityEngine_Component *)__this->tweenTarget,(void *)0x0);
+  unaff_d8._0_4_ = (void *)__this->duration;
+  if (isPressed) {
+    __this_02 = auStack_2c;
+    fVar6 = extraout_s3;
+    uVar2 = extraout_s4;
+    fVar8 = extraout_s5;
+LAB_0002ffee:
+    UVar7.y = (float)uVar2;
+    UVar7.x = fVar6;
+    UVar7.z = fVar8;
+    in_q0 = UnityEngine.Vector3::Scale(__this_02,in_q0,UVar7,(void *)0x0);
+    __this_00 = (float *)(__this_02 + 8);
+    pfVar5 = (float *)(__this_02 + 4);
+    fVar6 = extraout_s3_01;
+  }
+  else {
+    go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-      func_0x00e97f1c();
+      in_q0.x = (float)func_0x00e97f1c();
+      in_q0.y = (float)(int)extraout_var_00;
+      in_q0.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
     }
-    iVar2 = UICamera::IsHighlighted(0,uVar5,0);
-    if (iVar2 != 0) {
-      uVar5 = *(undefined4 *)(param_1 + 0x30);
-      uVar6 = *(undefined4 *)(param_1 + 0x34);
-      puVar7 = auStack_38;
+    bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+    if (bVar1) {
+      __this_02 = auStack_38;
+      fVar6 = extraout_s3_00;
+      uVar2 = extraout_s4_00;
+      fVar8 = extraout_s5_00;
       goto LAB_0002ffee;
     }
-    puVar7 = (undefined4 *)(param_1 + 0x30);
-    puVar3 = (undefined4 *)(param_1 + 0x38);
-    puVar4 = (undefined4 *)(param_1 + 0x34);
+    __this_00 = &(__this->mScale).z;
+    pfVar5 = &(__this->mScale).y;
+    fVar6 = extraout_s3_00;
   }
-  else {
-    uVar5 = *(undefined4 *)(param_1 + 0x30);
-    uVar6 = *(undefined4 *)(param_1 + 0x34);
-    puVar7 = auStack_2c;
-LAB_0002ffee:
-    UnityEngine.Vector3::Scale(puVar7,0,uVar5,uVar6);
-    puVar3 = puVar7 + 2;
-    puVar4 = puVar7 + 1;
-  }
-  uStack_48 = *puVar3;
-  uStack_4c = *puVar4;
-  iVar2 = TweenScale::Begin(puVar3,unaff_r8,uVar1,*puVar7);
-  if (iVar2 != 0) {
-    *(undefined4 *)(iVar2 + 0x28) = 3;
-    return iVar2;
+  fStack_48 = *__this_00;
+  pvStack_4c = (void *)*pfVar5;
+  scale.z = fVar6;
+  scale.x = in_q0.y;
+  scale.y = in_q0.z;
+  pTVar3 = TweenScale::Begin(__this_00,unaff_r8,in_q0.x,scale,(void *)unaff_d8);
+  if (pTVar3 != (TweenScale *)0x0) {
+    pTVar3->method = 3;
+    return;
   }
 LAB_00030034:
-  func_0x00e899f0();
+  fVar6 = (float)func_0x00e899f0();
   uStack_74 = unaff_d8;
-  uStack_6c = unaff_r8;
-  if (cRam0141c158 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127c87c;
-  }
-  else {
-    uVar1 = func_0x00e8e864(0x800000cb);
-    *(undefined4 *)PTR_DAT_0127c87c = uVar1;
+  pUStack_6c = unaff_r8;
+  if (cRam0141c158 != '\x01') {
+    uVar2 = func_0x00e8e864(0x800000cb);
+    *(undefined4 *)PTR_DAT_0127c87c = uVar2;
     cRam0141c158 = '\x01';
+    fVar6 = extraout_s0_00;
   }
-  iVar2 = UITweener::Begin<TweenVolume>(0,extraout_r1,extraout_r2,uVar1);
-  if (iVar2 == 0) {
-    iVar2 = func_0x00e899f0();
-    *(undefined4 *)(iVar2 + 0x18) = 0x3f800000;
-    *(undefined4 *)(iVar2 + 0x1c) = 0x3f800000;
+  __this_01 = UITweener::Begin<TweenVolume>((void *)0x0,go_00,fVar6,method_01);
+  if (__this_01 == (TweenVolume *)0x0) {
+    iVar4 = func_0x00e899f0();
+    *(undefined4 *)(iVar4 + 0x18) = 0x3f800000;
+    *(undefined4 *)(iVar4 + 0x1c) = 0x3f800000;
     if (pcRam014249f4 == (code *)0x0) {
       pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
     }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    iVar2 = (*pcRam014249f4)(iVar2);
-    return iVar2;
+    (*pcRam014249f4)(iVar4);
+    return;
   }
-  TweenScale::get_scale(&uStack_80,iVar2);
-  *(undefined4 *)(iVar2 + 0x6c) = uStack_78;
-  *(undefined8 *)(iVar2 + 100) = uStack_80;
-  *(undefined4 *)(iVar2 + 0x70) = extraout_r3;
-  *(undefined4 *)(iVar2 + 0x74) = uStack_4c;
-  *(undefined4 *)(iVar2 + 0x78) = uStack_48;
-  if (extraout_r2 <= 0.0) {
-    UITweener::Sample(iVar2,0x3f800000,1,0);
-    UnityEngine.Behaviour::set_enabled(iVar2,0,0);
+  UVar7 = TweenScale::get_scale((TweenScale *)auStack_80,__this_01);
+  __this_01->mSource = pUStack_78;
+  __this_01->from = (float)auStack_80._0_4_;
+  __this_01->to = (float)auStack_80._4_4_;
+  __this_01[1].klass = extraout_r3;
+  __this_01[1].monitor = pvStack_4c;
+  __this_01[1].m_UnityRuntimeReferenceData.instanceID = (int)fStack_48;
+  if ((float)method_01 <= 0.0) {
+    UITweener::Sample((UITweener *)__this_01,UVar7.x,false,(void *)0x1);
+    UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_01,false,(void *)0x0);
   }
-  return iVar2;
+  return;
 }
 
 

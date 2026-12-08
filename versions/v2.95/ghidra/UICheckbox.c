@@ -1,31 +1,33 @@
 // UICheckbox - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UICheckbox___ctor (UICheckbox_o* __this, const MethodInfo* method);
 // RVA 0x2d528
 
-void UICheckbox::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICheckbox::_ctor(UICheckbox *__this,void *method)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
   
   if (cRam0141be40 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127c8c0;
+    pvVar1 = *(void **)PTR_DAT_0127c8c0;
   }
   else {
-    uVar1 = func_0x00e8f1d0(0x70);
-    *(undefined4 *)PTR_DAT_0127c8c0 = uVar1;
+    pvVar1 = (void *)func_0x00e8f1d0(0x70);
+    *(void **)PTR_DAT_0127c8c0 = pvVar1;
     cRam0141be40 = '\x01';
   }
-  *(undefined1 *)(param_1 + 0x19) = 1;
-  *(undefined4 *)(param_1 + 0x28) = uVar1;
-  *(undefined1 *)(param_1 + 0x31) = 1;
+  __this->startsChecked = true;
+  __this->functionName = pvVar1;
+  __this->mChecked = true;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -34,10 +36,12 @@ void UICheckbox::_ctor(int param_1)
 // bool UICheckbox__get_isChecked (UICheckbox_o* __this, const MethodInfo* method);
 // RVA 0x2d57c
 
-undefined1 UICheckbox::get_isChecked(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UICheckbox::get_isChecked(UICheckbox *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x31);
+  return __this->mChecked;
 }
 
 
@@ -45,30 +49,59 @@ undefined1 UICheckbox::get_isChecked(int param_1)
 // void UICheckbox__set_isChecked (UICheckbox_o* __this, bool value, const MethodInfo* method);
 // RVA 0x2d584
 
-void UICheckbox::set_isChecked(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICheckbox::set_isChecked(UICheckbox *__this,bool value,void *method)
 
 {
   char cVar1;
-  undefined1 uVar2;
-  undefined *puVar3;
-  int iVar4;
+  UnityEngine_Color value_00;
+  UnityEngine_Color value_01;
+  UnityEngine_Color value_02;
+  UnityEngine_Color value_03;
+  undefined *puVar2;
+  bool bVar3;
+  bool bVar4;
   undefined4 uVar5;
-  uint uVar6;
-  int iVar7;
-  int iVar8;
-  int iVar9;
-  uint uVar10;
-  undefined4 uVar11;
-  undefined8 uVar12;
+  void *pvVar6;
+  UISprite *pUVar7;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Transform *pUVar8;
+  UIWidget *pUVar9;
+  void *method_00;
+  UICheckbox *__this_01;
+  System_String *pSVar10;
+  UnityEngine_GameObject *pUVar11;
+  int iVar12;
+  uint uVar13;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  void *in_stack_ffffffd4;
   undefined1 auStack_24 [4];
   
-  iVar4 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-  if (iVar4 == 0) {
+  bVar3 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar3) {
     cVar1 = '\0';
-    if (param_2 == 0) {
-      cVar1 = *(char *)(param_1 + 0x20);
+    if (!value) {
+      cVar1 = __this->optionCanBeNone;
     }
-    if ((param_2 == 0 && cVar1 == '\0') && (*(char *)(param_1 + 0x32) != '\0')) {
+    if ((!value && cVar1 == '\0') && (__this->mStarted != false)) {
       return;
     }
   }
@@ -83,144 +116,165 @@ void UICheckbox::set_isChecked(int param_1,uint param_2)
     cRam0141be44 = '\x01';
     *(undefined4 *)PTR_DAT_0127c6a8 = uVar5;
   }
-  uVar2 = (undefined1)param_2;
-  if (*(char *)(param_1 + 0x32) == '\0') {
-    *(undefined1 *)(param_1 + 0x31) = uVar2;
-    *(undefined1 *)(param_1 + 0x19) = uVar2;
-    iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar4 != 1) {
+  if (__this->mStarted == false) {
+    __this->mChecked = value;
+    __this->startsChecked = value;
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
       return;
     }
-    iVar4 = *(int *)(param_1 + 0x10);
-    if (iVar4 != 0) {
-      UIWidget::set_color(iVar4,*(undefined4 *)(iVar4 + 0x18),*(undefined4 *)(iVar4 + 0x1c),
-                          *(undefined4 *)(iVar4 + 0x20));
+    pUVar7 = __this->checkSprite;
+    if (pUVar7 != (UISprite *)0x0) {
+      value_00.g = (float)extraout_s1_00;
+      value_00.r = (float)extraout_s0_00;
+      value_00.b = (float)extraout_s2_00;
+      value_00.a = extraout_s3_00;
+      UIWidget::set_color((UIWidget *)pUVar7,value_00,(void *)(pUVar7->mColor).r);
       return;
     }
     goto LAB_00031868;
   }
-  if (*(byte *)(param_1 + 0x31) == param_2) {
+  if (__this->mChecked == value) {
     return;
   }
-  uVar6 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-  uVar10 = uVar6;
-  if (uVar6 == 1) {
-    uVar10 = param_2;
+  bVar4 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  bVar3 = false;
+  if (bVar4) {
+    bVar3 = value;
   }
-  if (uVar6 == 1 && uVar10 == 1) {
-    if ((*(int *)(param_1 + 0x1c) == 0) ||
-       (iVar4 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
-                          (*(int *)(param_1 + 0x1c),1,*(undefined4 *)PTR_DAT_0127c6a8), iVar4 == 0))
-    goto LAB_00031868;
-    iVar9 = *(int *)(iVar4 + 0xc);
-    if (0 < iVar9) {
-      uVar10 = 0;
+  if (bVar4 && bVar3 == true) {
+    if (((UnityEngine_Component *)__this->radioButtonRoot == (UnityEngine_Component *)0x0) ||
+       (pvVar6 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
+                           ((UnityEngine_Component *)__this->radioButtonRoot,true,
+                            *(void **)PTR_DAT_0127c6a8), pvVar6 == (void *)0x0)) goto LAB_00031868;
+    iVar12 = *(int *)((int)pvVar6 + 0xc);
+    if (0 < iVar12) {
+      uVar13 = 0;
       do {
-        if (*(uint *)(iVar4 + 0xc) <= uVar10) {
+        if (*(uint *)((int)pvVar6 + 0xc) <= uVar13) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        iVar8 = *(int *)(iVar4 + 0x10 + uVar10 * 4);
-        iVar7 = UnityEngine.Object::op_Inequality(0,iVar8,param_1,0);
-        if (iVar7 == 1) {
-          if (iVar8 == 0) goto LAB_00031868;
-          iVar7 = UnityEngine.Object::op_Equality
-                            (0,*(undefined4 *)(iVar8 + 0x1c),*(undefined4 *)(param_1 + 0x1c),0);
-          if (iVar7 == 1) {
-            Set(iVar8,0);
+        __this_01 = *(UICheckbox **)((int)pvVar6 + uVar13 * 4 + 0x10);
+        bVar3 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this_01,(UnityEngine_Object *)__this,
+                           (void *)0x0);
+        if (bVar3) {
+          if (__this_01 == (UICheckbox *)0x0) goto LAB_00031868;
+          bVar3 = UnityEngine.Object::op_Equality
+                            ((void *)0x0,(UnityEngine_Object *)__this_01->radioButtonRoot,
+                             (UnityEngine_Object *)__this->radioButtonRoot,(void *)0x0);
+          if (bVar3) {
+            Set(__this_01,false,method_00);
           }
         }
-        uVar10 = uVar10 + 1;
-      } while ((int)uVar10 < iVar9);
+        uVar13 = uVar13 + 1;
+      } while ((int)uVar13 < iVar12);
     }
   }
-  *(undefined1 *)(param_1 + 0x31) = uVar2;
-  iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar4 == 1) {
-    iVar4 = *(int *)(param_1 + 0x10);
-    if (*(char *)(param_1 + 0x18) == '\0') {
-      if (iVar4 != 0) {
-        uVar11 = UnityEngine.Component::get_gameObject(iVar4,0);
-        uVar5 = 0x3f800000;
-        if (*(char *)(param_1 + 0x31) == '\0') {
-          uVar5 = 0;
-        }
-        TweenAlpha::Begin(uVar11,uVar11,0x3e19999a,uVar5);
+  __this->mChecked = value;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,(UnityEngine_Object *)0x0
+                     ,(void *)0x0);
+  if (bVar3) {
+    pUVar7 = __this->checkSprite;
+    if (__this->instantTween == false) {
+      if (pUVar7 != (UISprite *)0x0) {
+        pUVar11 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar7,(void *)0x0)
+        ;
+        TweenAlpha::Begin(pUVar11,pUVar11,0.0,0.0,(void *)0x3e19999a);
         goto LAB_0003178a;
       }
     }
-    else if (iVar4 != 0) {
-      UIWidget::set_color(iVar4,*(undefined4 *)(iVar4 + 0x18),*(undefined4 *)(iVar4 + 0x1c),
-                          *(undefined4 *)(iVar4 + 0x20));
+    else if (pUVar7 != (UISprite *)0x0) {
+      value_01.g = (float)extraout_s1;
+      value_01.r = (float)extraout_s0;
+      value_01.b = (float)extraout_s2;
+      value_01.a = extraout_s3;
+      UIWidget::set_color((UIWidget *)pUVar7,value_01,(void *)(pUVar7->mColor).r);
       goto LAB_0003178a;
     }
   }
   else {
 LAB_0003178a:
-    puVar3 = PTR_DAT_0127c808;
-    **(int **)(*(int *)PTR_DAT_0127c808 + 0x50) = param_1;
-    if (*(int *)(param_1 + 0x2c) != 0) {
-      UICheckbox.OnStateChange::Invoke(*(int *)(param_1 + 0x2c),*(undefined1 *)(param_1 + 0x31),0);
+    puVar2 = PTR_DAT_0127c808;
+    **(undefined4 **)(*(int *)PTR_DAT_0127c808 + 0x50) = __this;
+    if (__this->onStateChange != (UICheckbox_OnStateChange *)0x0) {
+      UICheckbox.OnStateChange::Invoke(__this->onStateChange,__this->mChecked,(void *)0x0);
     }
-    iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x24),0,0);
-    if (iVar4 != 1) {
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
 LAB_0003182c:
-      **(undefined4 **)(*(int *)puVar3 + 0x50) = 0;
-      iVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x14),0,0);
-      if (iVar4 == 1) {
-        uVar5 = 0xffffffff;
-        if (param_2 != 0) {
-          uVar5 = 1;
+      **(undefined4 **)(*(int *)puVar2 + 0x50) = 0;
+      bVar3 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->checkAnimation,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar3) {
+        iVar12 = -1;
+        if (value) {
+          iVar12 = 1;
         }
-        ActiveAnimation::Play(0,*(undefined4 *)(param_1 + 0x14),0,uVar5);
+        ActiveAnimation::Play
+                  ((void *)0x0,__this->checkAnimation,(System_String *)0x0,iVar12,0,0,
+                   in_stack_ffffffd4);
       }
       return;
     }
-    uVar5 = *(undefined4 *)(param_1 + 0x28);
+    pSVar10 = __this->functionName;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar4 = System.String::IsNullOrEmpty(0,uVar5,0);
-    if (iVar4 != 0) goto LAB_0003182c;
-    iVar4 = *(int *)(param_1 + 0x24);
-    uVar11 = *(undefined4 *)(param_1 + 0x28);
-    auStack_24[0] = *(undefined1 *)(param_1 + 0x31);
-    uVar5 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
-    if (iVar4 != 0) {
-      UnityEngine.GameObject::SendMessage(iVar4,uVar11,uVar5,1);
+    bVar3 = System.String::IsNullOrEmpty((void *)0x0,pSVar10,(void *)0x0);
+    if (bVar3) goto LAB_0003182c;
+    pUVar11 = __this->eventReceiver;
+    pSVar10 = __this->functionName;
+    auStack_24[0] = __this->mChecked;
+    pvVar6 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
+    if (pUVar11 != (UnityEngine_GameObject *)0x0) {
+      UnityEngine.GameObject::SendMessage(pUVar11,pSVar10,pvVar6,1,(void *)0x0);
       goto LAB_0003182c;
     }
   }
 LAB_00031868:
-  iVar4 = func_0x00e899f0();
-  uVar5 = UnityEngine.Component::get_transform(iVar4,0);
-  *(undefined4 *)(iVar4 + 0x34) = uVar5;
-  iVar9 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar4 + 0x10),0,0);
-  if (iVar9 == 1) {
-    iVar9 = *(int *)(iVar4 + 0x10);
-    if (iVar9 == 0) goto LAB_000318d2;
-    uVar5 = 0;
-    if (*(char *)(iVar4 + 0x19) != '\0') {
-      uVar5 = 0x3f800000;
-    }
-    UIWidget::set_color(iVar9,*(undefined4 *)(iVar9 + 0x18),*(undefined4 *)(iVar9 + 0x1c),
-                        *(undefined4 *)(iVar9 + 0x20),uVar5);
+  __this_00 = (UnityEngine_Component *)func_0x00e899f0();
+  pUVar8 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
+  __this_00[3].monitor = pUVar8;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar3) {
+    pUVar9 = __this_00[1].klass;
+    if (pUVar9 == (UIWidget *)0x0) goto LAB_000318d2;
+    value_02.g = (float)extraout_s1_01;
+    value_02.r = (float)extraout_s0_01;
+    value_02.b = (float)extraout_s2_01;
+    value_02.a = extraout_s3_01;
+    UIWidget::set_color(pUVar9,value_02,(void *)(pUVar9->mColor).r);
   }
-  if (*(char *)(iVar4 + 0x30) != '\0') {
-    *(undefined1 *)(iVar4 + 0x30) = 0;
-    iVar9 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar4 + 0x1c),0,0);
-    if (iVar9 == 1) {
-      if (*(int *)(iVar4 + 0x34) == 0) {
+  if (*(char *)&__this_00[3].klass != '\0') {
+    *(undefined1 *)&__this_00[3].klass = 0;
+    bVar3 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,__this_00[1].m_UnityRuntimeReferenceData.cachedPtr,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar3) {
+      if (__this_00[3].monitor == (UnityEngine_Transform *)0x0) {
 LAB_000318d2:
-        uVar12 = func_0x00e899f0();
-        iVar4 = (int)uVar12;
-        UIWidget::set_color(iVar4,*(undefined4 *)(iVar4 + 0x18),*(undefined4 *)(iVar4 + 0x1c),
-                            *(undefined4 *)(iVar4 + 0x20),(int)((ulonglong)uVar12 >> 0x20));
+        pUVar9 = (UIWidget *)func_0x00e899f0();
+        value_03.g = (float)extraout_s1_02;
+        value_03.r = (float)extraout_s0_02;
+        value_03.b = (float)extraout_s2_02;
+        value_03.a = extraout_s3_02;
+        UIWidget::set_color(pUVar9,value_03,(void *)(pUVar9->mColor).r);
         return;
       }
-      uVar5 = UnityEngine.Transform::get_parent(*(int *)(iVar4 + 0x34),0);
-      *(undefined4 *)(iVar4 + 0x1c) = uVar5;
+      pUVar8 = UnityEngine.Transform::get_parent(__this_00[3].monitor,(void *)0x0);
+      __this_00[1].m_UnityRuntimeReferenceData.cachedPtr = pUVar8;
     }
   }
   return;
@@ -231,171 +285,219 @@ LAB_000318d2:
 // void UICheckbox__Set (UICheckbox_o* __this, bool state, const MethodInfo* method);
 // RVA 0x2d5bc
 
-void UICheckbox::Set(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICheckbox::Set(UICheckbox *__this,bool state,void *method)
 
 {
-  undefined1 uVar1;
-  undefined *puVar2;
-  undefined4 uVar3;
-  uint uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  uint uVar9;
-  undefined4 uVar10;
-  undefined8 uVar11;
+  UnityEngine_Color value;
+  UnityEngine_Color value_00;
+  UnityEngine_Color value_01;
+  UnityEngine_Color value_02;
+  undefined *puVar1;
+  bool bVar2;
+  bool bVar3;
+  undefined4 uVar4;
+  void *pvVar5;
+  UISprite *pUVar6;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Transform *pUVar7;
+  UIWidget *pUVar8;
+  void *method_00;
+  UICheckbox *__this_01;
+  System_String *pSVar9;
+  UnityEngine_GameObject *pUVar10;
+  int iVar11;
+  uint uVar12;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  void *in_stack_ffffffd4;
   undefined1 auStack_24 [4];
   
   if (cRam0141be44 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x45);
-    *(undefined4 *)PTR_DAT_0127c808 = uVar3;
-    uVar3 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar3;
-    uVar3 = func_0x00e8e7f8(2);
-    *(undefined4 *)PTR_DAT_0127c1e8 = uVar3;
-    uVar3 = func_0x00e8e864(0x80000066);
+    uVar4 = func_0x00e8e7f8(0x45);
+    *(undefined4 *)PTR_DAT_0127c808 = uVar4;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    uVar4 = func_0x00e8e7f8(2);
+    *(undefined4 *)PTR_DAT_0127c1e8 = uVar4;
+    uVar4 = func_0x00e8e864(0x80000066);
     cRam0141be44 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c6a8 = uVar3;
+    *(undefined4 *)PTR_DAT_0127c6a8 = uVar4;
   }
-  uVar1 = (undefined1)param_2;
-  if (*(char *)(param_1 + 0x32) == '\0') {
-    *(undefined1 *)(param_1 + 0x31) = uVar1;
-    *(undefined1 *)(param_1 + 0x19) = uVar1;
-    iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar5 != 1) {
+  if (__this->mStarted == false) {
+    __this->mChecked = state;
+    __this->startsChecked = state;
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
       return;
     }
-    iVar5 = *(int *)(param_1 + 0x10);
-    if (iVar5 != 0) {
-      UIWidget::set_color(iVar5,*(undefined4 *)(iVar5 + 0x18),*(undefined4 *)(iVar5 + 0x1c),
-                          *(undefined4 *)(iVar5 + 0x20));
+    pUVar6 = __this->checkSprite;
+    if (pUVar6 != (UISprite *)0x0) {
+      value.g = (float)extraout_s1_00;
+      value.r = (float)extraout_s0_00;
+      value.b = (float)extraout_s2_00;
+      value.a = extraout_s3_00;
+      UIWidget::set_color((UIWidget *)pUVar6,value,(void *)(pUVar6->mColor).r);
       return;
     }
     goto LAB_00031868;
   }
-  if (*(byte *)(param_1 + 0x31) == param_2) {
+  if (__this->mChecked == state) {
     return;
   }
-  uVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-  uVar9 = uVar4;
-  if (uVar4 == 1) {
-    uVar9 = param_2;
+  bVar2 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  bVar3 = false;
+  if (bVar2) {
+    bVar3 = state;
   }
-  if (uVar4 == 1 && uVar9 == 1) {
-    if ((*(int *)(param_1 + 0x1c) == 0) ||
-       (iVar5 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
-                          (*(int *)(param_1 + 0x1c),1,*(undefined4 *)PTR_DAT_0127c6a8), iVar5 == 0))
-    goto LAB_00031868;
-    iVar8 = *(int *)(iVar5 + 0xc);
-    if (0 < iVar8) {
-      uVar9 = 0;
+  if (bVar2 && bVar3 == true) {
+    if (((UnityEngine_Component *)__this->radioButtonRoot == (UnityEngine_Component *)0x0) ||
+       (pvVar5 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
+                           ((UnityEngine_Component *)__this->radioButtonRoot,true,
+                            *(void **)PTR_DAT_0127c6a8), pvVar5 == (void *)0x0)) goto LAB_00031868;
+    iVar11 = *(int *)((int)pvVar5 + 0xc);
+    if (0 < iVar11) {
+      uVar12 = 0;
       do {
-        if (*(uint *)(iVar5 + 0xc) <= uVar9) {
+        if (*(uint *)((int)pvVar5 + 0xc) <= uVar12) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        iVar7 = *(int *)(iVar5 + 0x10 + uVar9 * 4);
-        iVar6 = UnityEngine.Object::op_Inequality(0,iVar7,param_1,0);
-        if (iVar6 == 1) {
-          if (iVar7 == 0) goto LAB_00031868;
-          iVar6 = UnityEngine.Object::op_Equality
-                            (0,*(undefined4 *)(iVar7 + 0x1c),*(undefined4 *)(param_1 + 0x1c),0);
-          if (iVar6 == 1) {
-            Set(iVar7,0);
+        __this_01 = *(UICheckbox **)((int)pvVar5 + uVar12 * 4 + 0x10);
+        bVar3 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this_01,(UnityEngine_Object *)__this,
+                           (void *)0x0);
+        if (bVar3) {
+          if (__this_01 == (UICheckbox *)0x0) goto LAB_00031868;
+          bVar3 = UnityEngine.Object::op_Equality
+                            ((void *)0x0,(UnityEngine_Object *)__this_01->radioButtonRoot,
+                             (UnityEngine_Object *)__this->radioButtonRoot,(void *)0x0);
+          if (bVar3) {
+            Set(__this_01,false,method_00);
           }
         }
-        uVar9 = uVar9 + 1;
-      } while ((int)uVar9 < iVar8);
+        uVar12 = uVar12 + 1;
+      } while ((int)uVar12 < iVar11);
     }
   }
-  *(undefined1 *)(param_1 + 0x31) = uVar1;
-  iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar5 == 1) {
-    iVar5 = *(int *)(param_1 + 0x10);
-    if (*(char *)(param_1 + 0x18) == '\0') {
-      if (iVar5 != 0) {
-        uVar10 = UnityEngine.Component::get_gameObject(iVar5,0);
-        uVar3 = 0x3f800000;
-        if (*(char *)(param_1 + 0x31) == '\0') {
-          uVar3 = 0;
-        }
-        TweenAlpha::Begin(uVar10,uVar10,0x3e19999a,uVar3);
+  __this->mChecked = state;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,(UnityEngine_Object *)0x0
+                     ,(void *)0x0);
+  if (bVar3) {
+    pUVar6 = __this->checkSprite;
+    if (__this->instantTween == false) {
+      if (pUVar6 != (UISprite *)0x0) {
+        pUVar10 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar6,(void *)0x0)
+        ;
+        TweenAlpha::Begin(pUVar10,pUVar10,0.0,0.0,(void *)0x3e19999a);
         goto LAB_0003178a;
       }
     }
-    else if (iVar5 != 0) {
-      UIWidget::set_color(iVar5,*(undefined4 *)(iVar5 + 0x18),*(undefined4 *)(iVar5 + 0x1c),
-                          *(undefined4 *)(iVar5 + 0x20));
+    else if (pUVar6 != (UISprite *)0x0) {
+      value_00.g = (float)extraout_s1;
+      value_00.r = (float)extraout_s0;
+      value_00.b = (float)extraout_s2;
+      value_00.a = extraout_s3;
+      UIWidget::set_color((UIWidget *)pUVar6,value_00,(void *)(pUVar6->mColor).r);
       goto LAB_0003178a;
     }
   }
   else {
 LAB_0003178a:
-    puVar2 = PTR_DAT_0127c808;
-    **(int **)(*(int *)PTR_DAT_0127c808 + 0x50) = param_1;
-    if (*(int *)(param_1 + 0x2c) != 0) {
-      UICheckbox.OnStateChange::Invoke(*(int *)(param_1 + 0x2c),*(undefined1 *)(param_1 + 0x31),0);
+    puVar1 = PTR_DAT_0127c808;
+    **(undefined4 **)(*(int *)PTR_DAT_0127c808 + 0x50) = __this;
+    if (__this->onStateChange != (UICheckbox_OnStateChange *)0x0) {
+      UICheckbox.OnStateChange::Invoke(__this->onStateChange,__this->mChecked,(void *)0x0);
     }
-    iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x24),0,0);
-    if (iVar5 != 1) {
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
 LAB_0003182c:
-      **(undefined4 **)(*(int *)puVar2 + 0x50) = 0;
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x14),0,0);
-      if (iVar5 == 1) {
-        uVar3 = 0xffffffff;
-        if (param_2 != 0) {
-          uVar3 = 1;
+      **(undefined4 **)(*(int *)puVar1 + 0x50) = 0;
+      bVar3 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->checkAnimation,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar3) {
+        iVar11 = -1;
+        if (state) {
+          iVar11 = 1;
         }
-        ActiveAnimation::Play(0,*(undefined4 *)(param_1 + 0x14),0,uVar3);
+        ActiveAnimation::Play
+                  ((void *)0x0,__this->checkAnimation,(System_String *)0x0,iVar11,0,0,
+                   in_stack_ffffffd4);
       }
       return;
     }
-    uVar3 = *(undefined4 *)(param_1 + 0x28);
+    pSVar9 = __this->functionName;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar5 = System.String::IsNullOrEmpty(0,uVar3,0);
-    if (iVar5 != 0) goto LAB_0003182c;
-    iVar5 = *(int *)(param_1 + 0x24);
-    uVar10 = *(undefined4 *)(param_1 + 0x28);
-    auStack_24[0] = *(undefined1 *)(param_1 + 0x31);
-    uVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
-    if (iVar5 != 0) {
-      UnityEngine.GameObject::SendMessage(iVar5,uVar10,uVar3,1);
+    bVar3 = System.String::IsNullOrEmpty((void *)0x0,pSVar9,(void *)0x0);
+    if (bVar3) goto LAB_0003182c;
+    pUVar10 = __this->eventReceiver;
+    pSVar9 = __this->functionName;
+    auStack_24[0] = __this->mChecked;
+    pvVar5 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
+    if (pUVar10 != (UnityEngine_GameObject *)0x0) {
+      UnityEngine.GameObject::SendMessage(pUVar10,pSVar9,pvVar5,1,(void *)0x0);
       goto LAB_0003182c;
     }
   }
 LAB_00031868:
-  iVar5 = func_0x00e899f0();
-  uVar3 = UnityEngine.Component::get_transform(iVar5,0);
-  *(undefined4 *)(iVar5 + 0x34) = uVar3;
-  iVar8 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar5 + 0x10),0,0);
-  if (iVar8 == 1) {
-    iVar8 = *(int *)(iVar5 + 0x10);
-    if (iVar8 == 0) goto LAB_000318d2;
-    uVar3 = 0;
-    if (*(char *)(iVar5 + 0x19) != '\0') {
-      uVar3 = 0x3f800000;
-    }
-    UIWidget::set_color(iVar8,*(undefined4 *)(iVar8 + 0x18),*(undefined4 *)(iVar8 + 0x1c),
-                        *(undefined4 *)(iVar8 + 0x20),uVar3);
+  __this_00 = (UnityEngine_Component *)func_0x00e899f0();
+  pUVar7 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
+  __this_00[3].monitor = pUVar7;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar3) {
+    pUVar8 = __this_00[1].klass;
+    if (pUVar8 == (UIWidget *)0x0) goto LAB_000318d2;
+    value_01.g = (float)extraout_s1_01;
+    value_01.r = (float)extraout_s0_01;
+    value_01.b = (float)extraout_s2_01;
+    value_01.a = extraout_s3_01;
+    UIWidget::set_color(pUVar8,value_01,(void *)(pUVar8->mColor).r);
   }
-  if (*(char *)(iVar5 + 0x30) != '\0') {
-    *(undefined1 *)(iVar5 + 0x30) = 0;
-    iVar8 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar5 + 0x1c),0,0);
-    if (iVar8 == 1) {
-      if (*(int *)(iVar5 + 0x34) == 0) {
+  if (*(char *)&__this_00[3].klass != '\0') {
+    *(undefined1 *)&__this_00[3].klass = 0;
+    bVar3 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,__this_00[1].m_UnityRuntimeReferenceData.cachedPtr,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar3) {
+      if (__this_00[3].monitor == (UnityEngine_Transform *)0x0) {
 LAB_000318d2:
-        uVar11 = func_0x00e899f0();
-        iVar5 = (int)uVar11;
-        UIWidget::set_color(iVar5,*(undefined4 *)(iVar5 + 0x18),*(undefined4 *)(iVar5 + 0x1c),
-                            *(undefined4 *)(iVar5 + 0x20),(int)((ulonglong)uVar11 >> 0x20));
+        pUVar8 = (UIWidget *)func_0x00e899f0();
+        value_02.g = (float)extraout_s1_02;
+        value_02.r = (float)extraout_s0_02;
+        value_02.b = (float)extraout_s2_02;
+        value_02.a = extraout_s3_02;
+        UIWidget::set_color(pUVar8,value_02,(void *)(pUVar8->mColor).r);
         return;
       }
-      uVar3 = UnityEngine.Transform::get_parent(*(int *)(iVar5 + 0x34),0);
-      *(undefined4 *)(iVar5 + 0x1c) = uVar3;
+      pUVar7 = UnityEngine.Transform::get_parent(__this_00[3].monitor,(void *)0x0);
+      __this_00[1].m_UnityRuntimeReferenceData.cachedPtr = pUVar7;
     }
   }
   return;
@@ -406,40 +508,48 @@ LAB_000318d2:
 // void UICheckbox__Awake (UICheckbox_o* __this, const MethodInfo* method);
 // RVA 0x2d86c
 
-void UICheckbox::Awake(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICheckbox::Awake(UICheckbox *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined8 uVar3;
+  bool bVar1;
+  UnityEngine_Transform *pUVar2;
+  UISprite *__this_00;
+  UIWidget *__this_01;
+  float extraout_s0;
+  UnityEngine_Color in_q0;
+  undefined1 extraout_var [12];
+  UnityEngine_Color value;
   
-  uVar1 = UnityEngine.Component::get_transform(param_1,0);
-  *(undefined4 *)(param_1 + 0x34) = uVar1;
-  iVar2 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar2 == 1) {
-    iVar2 = *(int *)(param_1 + 0x10);
-    if (iVar2 == 0) goto LAB_000318d2;
-    uVar1 = 0;
-    if (*(char *)(param_1 + 0x19) != '\0') {
-      uVar1 = 0x3f800000;
-    }
-    UIWidget::set_color(iVar2,*(undefined4 *)(iVar2 + 0x18),*(undefined4 *)(iVar2 + 0x1c),
-                        *(undefined4 *)(iVar2 + 0x20),uVar1);
+  pUVar2 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->mTrans = pUVar2;
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,(UnityEngine_Object *)0x0
+                     ,(void *)0x0);
+  if (bVar1) {
+    __this_00 = __this->checkSprite;
+    if (__this_00 == (UISprite *)0x0) goto LAB_000318d2;
+    UIWidget::set_color((UIWidget *)__this_00,in_q0,(void *)(__this_00->mColor).r);
   }
-  if (*(char *)(param_1 + 0x30) != '\0') {
-    *(undefined1 *)(param_1 + 0x30) = 0;
-    iVar2 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-    if (iVar2 == 1) {
-      if (*(int *)(param_1 + 0x34) == 0) {
+  if (__this->option != false) {
+    __this->option = false;
+    bVar1 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar1) {
+      if (__this->mTrans == (UnityEngine_Transform *)0x0) {
 LAB_000318d2:
-        uVar3 = func_0x00e899f0();
-        iVar2 = (int)uVar3;
-        UIWidget::set_color(iVar2,*(undefined4 *)(iVar2 + 0x18),*(undefined4 *)(iVar2 + 0x1c),
-                            *(undefined4 *)(iVar2 + 0x20),(int)((ulonglong)uVar3 >> 0x20));
+        __this_01 = (UIWidget *)func_0x00e899f0();
+        value.g = (float)extraout_var._0_4_;
+        value.b = (float)extraout_var._4_4_;
+        value.a = (float)extraout_var._8_4_;
+        value.r = extraout_s0;
+        UIWidget::set_color(__this_01,value,(void *)(__this_01->mColor).r);
         return;
       }
-      uVar1 = UnityEngine.Transform::get_parent(*(int *)(param_1 + 0x34),0);
-      *(undefined4 *)(param_1 + 0x1c) = uVar1;
+      pUVar2 = UnityEngine.Transform::get_parent(__this->mTrans,(void *)0x0);
+      __this->radioButtonRoot = pUVar2;
     }
   }
   return;
@@ -450,180 +560,230 @@ LAB_000318d2:
 // void UICheckbox__Start (UICheckbox_o* __this, const MethodInfo* method);
 // RVA 0x2d8f4
 
-void UICheckbox::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICheckbox::Start(UICheckbox *__this,void *method)
 
 {
+  UnityEngine_Color value;
+  UnityEngine_Color value_00;
+  UnityEngine_Color value_01;
+  UnityEngine_Color value_02;
   byte bVar1;
   undefined *puVar2;
-  uint uVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 uVar6;
-  uint uVar7;
-  int iVar8;
-  int iVar9;
-  uint uVar10;
-  undefined4 uVar11;
-  undefined8 uVar12;
+  bool bVar3;
+  bool bVar4;
+  undefined4 uVar5;
+  void *pvVar6;
+  UISprite *pUVar7;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Transform *pUVar8;
+  UIWidget *pUVar9;
+  UnityEngine_GameObject *pUVar10;
+  void *method_00;
+  UICheckbox *__this_01;
+  System_String *pSVar11;
+  int iVar12;
+  uint uVar13;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  void *in_stack_ffffffd4;
   undefined1 auStack_24 [4];
   
-  iVar5 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x24),0,0);
-  if (iVar5 == 1) {
-    uVar6 = UnityEngine.Component::get_gameObject(param_1,0);
-    *(undefined4 *)(param_1 + 0x24) = uVar6;
+  bVar4 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar4) {
+    pUVar10 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+    __this->eventReceiver = pUVar10;
   }
-  bVar1 = *(byte *)(param_1 + 0x19);
-  uVar7 = (uint)bVar1;
-  *(byte *)(param_1 + 0x31) = bVar1 ^ 1;
-  *(undefined1 *)(param_1 + 0x32) = 1;
+  bVar4 = __this->startsChecked;
+  __this->mChecked = (bool)(bVar4 ^ 1);
+  __this->mStarted = true;
   if (cRam0141be44 == '\0') {
-    uVar6 = func_0x00e8e7f8(0x45);
-    *(undefined4 *)PTR_DAT_0127c808 = uVar6;
-    uVar6 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar6;
-    uVar6 = func_0x00e8e7f8(2);
-    *(undefined4 *)PTR_DAT_0127c1e8 = uVar6;
-    uVar6 = func_0x00e8e864(0x80000066);
+    uVar5 = func_0x00e8e7f8(0x45);
+    *(undefined4 *)PTR_DAT_0127c808 = uVar5;
+    uVar5 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
+    uVar5 = func_0x00e8e7f8(2);
+    *(undefined4 *)PTR_DAT_0127c1e8 = uVar5;
+    uVar5 = func_0x00e8e864(0x80000066);
     cRam0141be44 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c6a8 = uVar6;
+    *(undefined4 *)PTR_DAT_0127c6a8 = uVar5;
   }
-  if (*(char *)(param_1 + 0x32) == '\0') {
-    *(byte *)(param_1 + 0x31) = bVar1;
-    *(byte *)(param_1 + 0x19) = bVar1;
-    iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar5 != 1) {
+  if (__this->mStarted == false) {
+    __this->mChecked = bVar4;
+    __this->startsChecked = bVar4;
+    bVar4 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar4) {
       return;
     }
-    iVar5 = *(int *)(param_1 + 0x10);
-    if (iVar5 != 0) {
-      UIWidget::set_color(iVar5,*(undefined4 *)(iVar5 + 0x18),*(undefined4 *)(iVar5 + 0x1c),
-                          *(undefined4 *)(iVar5 + 0x20));
+    pUVar7 = __this->checkSprite;
+    if (pUVar7 != (UISprite *)0x0) {
+      value.g = (float)extraout_s1_00;
+      value.r = (float)extraout_s0_00;
+      value.b = (float)extraout_s2_00;
+      value.a = extraout_s3_00;
+      UIWidget::set_color((UIWidget *)pUVar7,value,(void *)(pUVar7->mColor).r);
       return;
     }
     goto LAB_00031868;
   }
-  if (*(byte *)(param_1 + 0x31) == uVar7) {
+  if (__this->mChecked == bVar4) {
     return;
   }
-  uVar3 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-  uVar10 = uVar3;
-  if (uVar3 == 1) {
-    uVar10 = uVar7;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  bVar1 = 0;
+  if (bVar3) {
+    bVar1 = bVar4;
   }
-  if (uVar3 == 1 && uVar10 == 1) {
-    if ((*(int *)(param_1 + 0x1c) == 0) ||
-       (iVar5 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
-                          (*(int *)(param_1 + 0x1c),1,*(undefined4 *)PTR_DAT_0127c6a8), iVar5 == 0))
-    goto LAB_00031868;
-    iVar9 = *(int *)(iVar5 + 0xc);
-    if (0 < iVar9) {
-      uVar10 = 0;
+  if (bVar3 && bVar1 == 1) {
+    if (((UnityEngine_Component *)__this->radioButtonRoot == (UnityEngine_Component *)0x0) ||
+       (pvVar6 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
+                           ((UnityEngine_Component *)__this->radioButtonRoot,true,
+                            *(void **)PTR_DAT_0127c6a8), pvVar6 == (void *)0x0)) goto LAB_00031868;
+    iVar12 = *(int *)((int)pvVar6 + 0xc);
+    if (0 < iVar12) {
+      uVar13 = 0;
       do {
-        if (*(uint *)(iVar5 + 0xc) <= uVar10) {
+        if (*(uint *)((int)pvVar6 + 0xc) <= uVar13) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        iVar8 = *(int *)(iVar5 + 0x10 + uVar10 * 4);
-        iVar4 = UnityEngine.Object::op_Inequality(0,iVar8,param_1,0);
-        if (iVar4 == 1) {
-          if (iVar8 == 0) goto LAB_00031868;
-          iVar4 = UnityEngine.Object::op_Equality
-                            (0,*(undefined4 *)(iVar8 + 0x1c),*(undefined4 *)(param_1 + 0x1c),0);
-          if (iVar4 == 1) {
-            Set(iVar8,0);
+        __this_01 = *(UICheckbox **)((int)pvVar6 + uVar13 * 4 + 0x10);
+        bVar3 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this_01,(UnityEngine_Object *)__this,
+                           (void *)0x0);
+        if (bVar3) {
+          if (__this_01 == (UICheckbox *)0x0) goto LAB_00031868;
+          bVar3 = UnityEngine.Object::op_Equality
+                            ((void *)0x0,(UnityEngine_Object *)__this_01->radioButtonRoot,
+                             (UnityEngine_Object *)__this->radioButtonRoot,(void *)0x0);
+          if (bVar3) {
+            Set(__this_01,false,method_00);
           }
         }
-        uVar10 = uVar10 + 1;
-      } while ((int)uVar10 < iVar9);
+        uVar13 = uVar13 + 1;
+      } while ((int)uVar13 < iVar12);
     }
   }
-  *(byte *)(param_1 + 0x31) = bVar1;
-  iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar5 == 1) {
-    iVar5 = *(int *)(param_1 + 0x10);
-    if (*(char *)(param_1 + 0x18) == '\0') {
-      if (iVar5 != 0) {
-        uVar11 = UnityEngine.Component::get_gameObject(iVar5,0);
-        uVar6 = 0x3f800000;
-        if (*(char *)(param_1 + 0x31) == '\0') {
-          uVar6 = 0;
-        }
-        TweenAlpha::Begin(uVar11,uVar11,0x3e19999a,uVar6);
+  __this->mChecked = bVar4;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,(UnityEngine_Object *)0x0
+                     ,(void *)0x0);
+  if (bVar3) {
+    pUVar7 = __this->checkSprite;
+    if (__this->instantTween == false) {
+      if (pUVar7 != (UISprite *)0x0) {
+        pUVar10 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar7,(void *)0x0)
+        ;
+        TweenAlpha::Begin(pUVar10,pUVar10,0.0,0.0,(void *)0x3e19999a);
         goto LAB_0003178a;
       }
     }
-    else if (iVar5 != 0) {
-      UIWidget::set_color(iVar5,*(undefined4 *)(iVar5 + 0x18),*(undefined4 *)(iVar5 + 0x1c),
-                          *(undefined4 *)(iVar5 + 0x20));
+    else if (pUVar7 != (UISprite *)0x0) {
+      value_00.g = (float)extraout_s1;
+      value_00.r = (float)extraout_s0;
+      value_00.b = (float)extraout_s2;
+      value_00.a = extraout_s3;
+      UIWidget::set_color((UIWidget *)pUVar7,value_00,(void *)(pUVar7->mColor).r);
       goto LAB_0003178a;
     }
   }
   else {
 LAB_0003178a:
     puVar2 = PTR_DAT_0127c808;
-    **(int **)(*(int *)PTR_DAT_0127c808 + 0x50) = param_1;
-    if (*(int *)(param_1 + 0x2c) != 0) {
-      UICheckbox.OnStateChange::Invoke(*(int *)(param_1 + 0x2c),*(undefined1 *)(param_1 + 0x31),0);
+    **(undefined4 **)(*(int *)PTR_DAT_0127c808 + 0x50) = __this;
+    if (__this->onStateChange != (UICheckbox_OnStateChange *)0x0) {
+      UICheckbox.OnStateChange::Invoke(__this->onStateChange,__this->mChecked,(void *)0x0);
     }
-    iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x24),0,0);
-    if (iVar5 != 1) {
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
 LAB_0003182c:
       **(undefined4 **)(*(int *)puVar2 + 0x50) = 0;
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x14),0,0);
-      if (iVar5 == 1) {
-        uVar6 = 0xffffffff;
-        if (uVar7 != 0) {
-          uVar6 = 1;
+      bVar3 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->checkAnimation,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar3) {
+        iVar12 = -1;
+        if (bVar4 != false) {
+          iVar12 = 1;
         }
-        ActiveAnimation::Play(0,*(undefined4 *)(param_1 + 0x14),0,uVar6);
+        ActiveAnimation::Play
+                  ((void *)0x0,__this->checkAnimation,(System_String *)0x0,iVar12,0,0,
+                   in_stack_ffffffd4);
       }
       return;
     }
-    uVar6 = *(undefined4 *)(param_1 + 0x28);
+    pSVar11 = __this->functionName;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar5 = System.String::IsNullOrEmpty(0,uVar6,0);
-    if (iVar5 != 0) goto LAB_0003182c;
-    iVar5 = *(int *)(param_1 + 0x24);
-    uVar11 = *(undefined4 *)(param_1 + 0x28);
-    auStack_24[0] = *(undefined1 *)(param_1 + 0x31);
-    uVar6 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
-    if (iVar5 != 0) {
-      UnityEngine.GameObject::SendMessage(iVar5,uVar11,uVar6,1);
+    bVar3 = System.String::IsNullOrEmpty((void *)0x0,pSVar11,(void *)0x0);
+    if (bVar3) goto LAB_0003182c;
+    pUVar10 = __this->eventReceiver;
+    pSVar11 = __this->functionName;
+    auStack_24[0] = __this->mChecked;
+    pvVar6 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
+    if (pUVar10 != (UnityEngine_GameObject *)0x0) {
+      UnityEngine.GameObject::SendMessage(pUVar10,pSVar11,pvVar6,1,(void *)0x0);
       goto LAB_0003182c;
     }
   }
 LAB_00031868:
-  iVar5 = func_0x00e899f0();
-  uVar6 = UnityEngine.Component::get_transform(iVar5,0);
-  *(undefined4 *)(iVar5 + 0x34) = uVar6;
-  iVar9 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar5 + 0x10),0,0);
-  if (iVar9 == 1) {
-    iVar9 = *(int *)(iVar5 + 0x10);
-    if (iVar9 == 0) goto LAB_000318d2;
-    uVar6 = 0;
-    if (*(char *)(iVar5 + 0x19) != '\0') {
-      uVar6 = 0x3f800000;
-    }
-    UIWidget::set_color(iVar9,*(undefined4 *)(iVar9 + 0x18),*(undefined4 *)(iVar9 + 0x1c),
-                        *(undefined4 *)(iVar9 + 0x20),uVar6);
+  __this_00 = (UnityEngine_Component *)func_0x00e899f0();
+  pUVar8 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
+  __this_00[3].monitor = pUVar8;
+  bVar4 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar4) {
+    pUVar9 = __this_00[1].klass;
+    if (pUVar9 == (UIWidget *)0x0) goto LAB_000318d2;
+    value_01.g = (float)extraout_s1_01;
+    value_01.r = (float)extraout_s0_01;
+    value_01.b = (float)extraout_s2_01;
+    value_01.a = extraout_s3_01;
+    UIWidget::set_color(pUVar9,value_01,(void *)(pUVar9->mColor).r);
   }
-  if (*(char *)(iVar5 + 0x30) != '\0') {
-    *(undefined1 *)(iVar5 + 0x30) = 0;
-    iVar9 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar5 + 0x1c),0,0);
-    if (iVar9 == 1) {
-      if (*(int *)(iVar5 + 0x34) == 0) {
+  if (*(char *)&__this_00[3].klass != '\0') {
+    *(undefined1 *)&__this_00[3].klass = 0;
+    bVar4 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,__this_00[1].m_UnityRuntimeReferenceData.cachedPtr,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar4) {
+      if (__this_00[3].monitor == (UnityEngine_Transform *)0x0) {
 LAB_000318d2:
-        uVar12 = func_0x00e899f0();
-        iVar5 = (int)uVar12;
-        UIWidget::set_color(iVar5,*(undefined4 *)(iVar5 + 0x18),*(undefined4 *)(iVar5 + 0x1c),
-                            *(undefined4 *)(iVar5 + 0x20),(int)((ulonglong)uVar12 >> 0x20));
+        pUVar9 = (UIWidget *)func_0x00e899f0();
+        value_02.g = (float)extraout_s1_02;
+        value_02.r = (float)extraout_s0_02;
+        value_02.b = (float)extraout_s2_02;
+        value_02.a = extraout_s3_02;
+        UIWidget::set_color(pUVar9,value_02,(void *)(pUVar9->mColor).r);
         return;
       }
-      uVar6 = UnityEngine.Transform::get_parent(*(int *)(iVar5 + 0x34),0);
-      *(undefined4 *)(iVar5 + 0x1c) = uVar6;
+      pUVar8 = UnityEngine.Transform::get_parent(__this_00[3].monitor,(void *)0x0);
+      __this_00[1].m_UnityRuntimeReferenceData.cachedPtr = pUVar8;
     }
   }
   return;
@@ -634,188 +794,233 @@ LAB_000318d2:
 // void UICheckbox__OnClick (UICheckbox_o* __this, const MethodInfo* method);
 // RVA 0x2d930
 
-void UICheckbox::OnClick(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UICheckbox::OnClick(UICheckbox *__this,void *method)
 
 {
   char cVar1;
+  UnityEngine_Color value;
+  UnityEngine_Color value_00;
+  UnityEngine_Color value_01;
+  UnityEngine_Color value_02;
   undefined *puVar2;
-  undefined4 uVar3;
-  uint uVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
-  uint uVar9;
-  uint uVar10;
-  undefined4 uVar11;
-  bool bVar12;
-  undefined8 uVar13;
+  bool bVar3;
+  undefined4 uVar4;
+  void *pvVar5;
+  UISprite *pUVar6;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Transform *pUVar7;
+  UIWidget *pUVar8;
+  void *method_00;
+  UICheckbox *__this_01;
+  System_String *pSVar9;
+  UnityEngine_GameObject *pUVar10;
+  int iVar11;
+  uint uVar12;
+  bool bVar13;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  void *in_stack_ffffffd4;
   undefined1 auStack_24 [4];
   
-  iVar6 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar6 != 1) {
+  bVar3 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar3) {
     return;
   }
-  bVar12 = *(char *)(param_1 + 0x31) == '\0';
-  uVar9 = (uint)bVar12;
-  iVar6 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-  if (iVar6 == 0) {
+  bVar13 = __this->mChecked == false;
+  bVar3 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar3) {
     cVar1 = '\0';
-    if (uVar9 == 0) {
-      cVar1 = *(char *)(param_1 + 0x20);
+    if (!bVar13) {
+      cVar1 = __this->optionCanBeNone;
     }
-    if ((uVar9 == 0 && cVar1 == '\0') && (*(char *)(param_1 + 0x32) != '\0')) {
+    if ((!bVar13 && cVar1 == '\0') && (__this->mStarted != false)) {
       return;
     }
   }
   if (cRam0141be44 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x45);
-    *(undefined4 *)PTR_DAT_0127c808 = uVar3;
-    uVar3 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar3;
-    uVar3 = func_0x00e8e7f8(2);
-    *(undefined4 *)PTR_DAT_0127c1e8 = uVar3;
-    uVar3 = func_0x00e8e864(0x80000066);
+    uVar4 = func_0x00e8e7f8(0x45);
+    *(undefined4 *)PTR_DAT_0127c808 = uVar4;
+    uVar4 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar4;
+    uVar4 = func_0x00e8e7f8(2);
+    *(undefined4 *)PTR_DAT_0127c1e8 = uVar4;
+    uVar4 = func_0x00e8e864(0x80000066);
     cRam0141be44 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c6a8 = uVar3;
+    *(undefined4 *)PTR_DAT_0127c6a8 = uVar4;
   }
-  if (*(char *)(param_1 + 0x32) == '\0') {
-    *(bool *)(param_1 + 0x31) = bVar12;
-    *(bool *)(param_1 + 0x19) = bVar12;
-    iVar6 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar6 != 1) {
+  if (__this->mStarted == false) {
+    __this->mChecked = bVar13;
+    __this->startsChecked = bVar13;
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
       return;
     }
-    iVar6 = *(int *)(param_1 + 0x10);
-    if (iVar6 != 0) {
-      UIWidget::set_color(iVar6,*(undefined4 *)(iVar6 + 0x18),*(undefined4 *)(iVar6 + 0x1c),
-                          *(undefined4 *)(iVar6 + 0x20));
+    pUVar6 = __this->checkSprite;
+    if (pUVar6 != (UISprite *)0x0) {
+      value.g = (float)extraout_s1_00;
+      value.r = (float)extraout_s0_00;
+      value.b = (float)extraout_s2_00;
+      value.a = extraout_s3_00;
+      UIWidget::set_color((UIWidget *)pUVar6,value,(void *)(pUVar6->mColor).r);
       return;
     }
     goto LAB_00031868;
   }
-  if (*(byte *)(param_1 + 0x31) == uVar9) {
+  if (__this->mChecked == bVar13) {
     return;
   }
-  uVar4 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x1c),0,0);
-  uVar10 = uVar4;
-  if (uVar4 == 1) {
-    uVar10 = uVar9;
-  }
-  if (uVar4 == 1 && uVar10 == 1) {
-    if ((*(int *)(param_1 + 0x1c) == 0) ||
-       (iVar6 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
-                          (*(int *)(param_1 + 0x1c),1,*(undefined4 *)PTR_DAT_0127c6a8), iVar6 == 0))
-    goto LAB_00031868;
-    iVar8 = *(int *)(iVar6 + 0xc);
-    if (0 < iVar8) {
-      uVar10 = 0;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->radioButtonRoot,
+                     (UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar3 && (bVar3 && bVar13)) {
+    if (((UnityEngine_Component *)__this->radioButtonRoot == (UnityEngine_Component *)0x0) ||
+       (pvVar5 = UnityEngine.Component::GetComponentsInChildren<UIPanel>
+                           ((UnityEngine_Component *)__this->radioButtonRoot,true,
+                            *(void **)PTR_DAT_0127c6a8), pvVar5 == (void *)0x0)) goto LAB_00031868;
+    iVar11 = *(int *)((int)pvVar5 + 0xc);
+    if (0 < iVar11) {
+      uVar12 = 0;
       do {
-        if (*(uint *)(iVar6 + 0xc) <= uVar10) {
+        if (*(uint *)((int)pvVar5 + 0xc) <= uVar12) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        iVar7 = *(int *)(iVar6 + 0x10 + uVar10 * 4);
-        iVar5 = UnityEngine.Object::op_Inequality(0,iVar7,param_1,0);
-        if (iVar5 == 1) {
-          if (iVar7 == 0) goto LAB_00031868;
-          iVar5 = UnityEngine.Object::op_Equality
-                            (0,*(undefined4 *)(iVar7 + 0x1c),*(undefined4 *)(param_1 + 0x1c),0);
-          if (iVar5 == 1) {
-            Set(iVar7,0);
+        __this_01 = *(UICheckbox **)((int)pvVar5 + uVar12 * 4 + 0x10);
+        bVar3 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this_01,(UnityEngine_Object *)__this,
+                           (void *)0x0);
+        if (bVar3) {
+          if (__this_01 == (UICheckbox *)0x0) goto LAB_00031868;
+          bVar3 = UnityEngine.Object::op_Equality
+                            ((void *)0x0,(UnityEngine_Object *)__this_01->radioButtonRoot,
+                             (UnityEngine_Object *)__this->radioButtonRoot,(void *)0x0);
+          if (bVar3) {
+            Set(__this_01,false,method_00);
           }
         }
-        uVar10 = uVar10 + 1;
-      } while ((int)uVar10 < iVar8);
+        uVar12 = uVar12 + 1;
+      } while ((int)uVar12 < iVar11);
     }
   }
-  *(bool *)(param_1 + 0x31) = bVar12;
-  iVar6 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-  if (iVar6 == 1) {
-    iVar6 = *(int *)(param_1 + 0x10);
-    if (*(char *)(param_1 + 0x18) == '\0') {
-      if (iVar6 != 0) {
-        uVar11 = UnityEngine.Component::get_gameObject(iVar6,0);
-        uVar3 = 0x3f800000;
-        if (*(char *)(param_1 + 0x31) == '\0') {
-          uVar3 = 0;
-        }
-        TweenAlpha::Begin(uVar11,uVar11,0x3e19999a,uVar3);
+  __this->mChecked = bVar13;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this->checkSprite,(UnityEngine_Object *)0x0
+                     ,(void *)0x0);
+  if (bVar3) {
+    pUVar6 = __this->checkSprite;
+    if (__this->instantTween == false) {
+      if (pUVar6 != (UISprite *)0x0) {
+        pUVar10 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar6,(void *)0x0)
+        ;
+        TweenAlpha::Begin(pUVar10,pUVar10,0.0,0.0,(void *)0x3e19999a);
         goto LAB_0003178a;
       }
     }
-    else if (iVar6 != 0) {
-      UIWidget::set_color(iVar6,*(undefined4 *)(iVar6 + 0x18),*(undefined4 *)(iVar6 + 0x1c),
-                          *(undefined4 *)(iVar6 + 0x20));
+    else if (pUVar6 != (UISprite *)0x0) {
+      value_00.g = (float)extraout_s1;
+      value_00.r = (float)extraout_s0;
+      value_00.b = (float)extraout_s2;
+      value_00.a = extraout_s3;
+      UIWidget::set_color((UIWidget *)pUVar6,value_00,(void *)(pUVar6->mColor).r);
       goto LAB_0003178a;
     }
   }
   else {
 LAB_0003178a:
     puVar2 = PTR_DAT_0127c808;
-    **(int **)(*(int *)PTR_DAT_0127c808 + 0x50) = param_1;
-    if (*(int *)(param_1 + 0x2c) != 0) {
-      UICheckbox.OnStateChange::Invoke(*(int *)(param_1 + 0x2c),*(undefined1 *)(param_1 + 0x31),0);
+    **(undefined4 **)(*(int *)PTR_DAT_0127c808 + 0x50) = __this;
+    if (__this->onStateChange != (UICheckbox_OnStateChange *)0x0) {
+      UICheckbox.OnStateChange::Invoke(__this->onStateChange,__this->mChecked,(void *)0x0);
     }
-    iVar6 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x24),0,0);
-    if (iVar6 != 1) {
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar3) {
 LAB_0003182c:
       **(undefined4 **)(*(int *)puVar2 + 0x50) = 0;
-      iVar6 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x14),0,0);
-      if (iVar6 == 1) {
-        uVar3 = 0xffffffff;
-        if (uVar9 != 0) {
-          uVar3 = 1;
+      bVar3 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->checkAnimation,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar3) {
+        iVar11 = -1;
+        if (bVar13) {
+          iVar11 = 1;
         }
-        ActiveAnimation::Play(0,*(undefined4 *)(param_1 + 0x14),0,uVar3);
+        ActiveAnimation::Play
+                  ((void *)0x0,__this->checkAnimation,(System_String *)0x0,iVar11,0,0,
+                   in_stack_ffffffd4);
       }
       return;
     }
-    uVar3 = *(undefined4 *)(param_1 + 0x28);
+    pSVar9 = __this->functionName;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar6 = System.String::IsNullOrEmpty(0,uVar3,0);
-    if (iVar6 != 0) goto LAB_0003182c;
-    iVar6 = *(int *)(param_1 + 0x24);
-    uVar11 = *(undefined4 *)(param_1 + 0x28);
-    auStack_24[0] = *(undefined1 *)(param_1 + 0x31);
-    uVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
-    if (iVar6 != 0) {
-      UnityEngine.GameObject::SendMessage(iVar6,uVar11,uVar3,1);
+    bVar3 = System.String::IsNullOrEmpty((void *)0x0,pSVar9,(void *)0x0);
+    if (bVar3) goto LAB_0003182c;
+    pUVar10 = __this->eventReceiver;
+    pSVar9 = __this->functionName;
+    auStack_24[0] = __this->mChecked;
+    pvVar5 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c1e8,auStack_24);
+    if (pUVar10 != (UnityEngine_GameObject *)0x0) {
+      UnityEngine.GameObject::SendMessage(pUVar10,pSVar9,pvVar5,1,(void *)0x0);
       goto LAB_0003182c;
     }
   }
 LAB_00031868:
-  iVar6 = func_0x00e899f0();
-  uVar3 = UnityEngine.Component::get_transform(iVar6,0);
-  *(undefined4 *)(iVar6 + 0x34) = uVar3;
-  iVar8 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar6 + 0x10),0,0);
-  if (iVar8 == 1) {
-    iVar8 = *(int *)(iVar6 + 0x10);
-    if (iVar8 == 0) goto LAB_000318d2;
-    uVar3 = 0;
-    if (*(char *)(iVar6 + 0x19) != '\0') {
-      uVar3 = 0x3f800000;
-    }
-    UIWidget::set_color(iVar8,*(undefined4 *)(iVar8 + 0x18),*(undefined4 *)(iVar8 + 0x1c),
-                        *(undefined4 *)(iVar8 + 0x20),uVar3);
+  __this_00 = (UnityEngine_Component *)func_0x00e899f0();
+  pUVar7 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
+  __this_00[3].monitor = pUVar7;
+  bVar3 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,__this_00[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar3) {
+    pUVar8 = __this_00[1].klass;
+    if (pUVar8 == (UIWidget *)0x0) goto LAB_000318d2;
+    value_01.g = (float)extraout_s1_01;
+    value_01.r = (float)extraout_s0_01;
+    value_01.b = (float)extraout_s2_01;
+    value_01.a = extraout_s3_01;
+    UIWidget::set_color(pUVar8,value_01,(void *)(pUVar8->mColor).r);
   }
-  if (*(char *)(iVar6 + 0x30) != '\0') {
-    *(undefined1 *)(iVar6 + 0x30) = 0;
-    iVar8 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar6 + 0x1c),0,0);
-    if (iVar8 == 1) {
-      if (*(int *)(iVar6 + 0x34) == 0) {
+  if (*(char *)&__this_00[3].klass != '\0') {
+    *(undefined1 *)&__this_00[3].klass = 0;
+    bVar3 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,__this_00[1].m_UnityRuntimeReferenceData.cachedPtr,
+                       (UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar3) {
+      if (__this_00[3].monitor == (UnityEngine_Transform *)0x0) {
 LAB_000318d2:
-        uVar13 = func_0x00e899f0();
-        iVar6 = (int)uVar13;
-        UIWidget::set_color(iVar6,*(undefined4 *)(iVar6 + 0x18),*(undefined4 *)(iVar6 + 0x1c),
-                            *(undefined4 *)(iVar6 + 0x20),(int)((ulonglong)uVar13 >> 0x20));
+        pUVar8 = (UIWidget *)func_0x00e899f0();
+        value_02.g = (float)extraout_s1_02;
+        value_02.r = (float)extraout_s0_02;
+        value_02.b = (float)extraout_s2_02;
+        value_02.a = extraout_s3_02;
+        UIWidget::set_color(pUVar8,value_02,(void *)(pUVar8->mColor).r);
         return;
       }
-      uVar3 = UnityEngine.Transform::get_parent(*(int *)(iVar6 + 0x34),0);
-      *(undefined4 *)(iVar6 + 0x1c) = uVar3;
+      pUVar7 = UnityEngine.Transform::get_parent(__this_00[3].monitor,(void *)0x0);
+      __this_00[1].m_UnityRuntimeReferenceData.cachedPtr = pUVar7;
     }
   }
   return;

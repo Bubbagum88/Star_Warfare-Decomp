@@ -1,13 +1,17 @@
 // SendPacketCache - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SendPacketCache___ctor (SendPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19e138
 
-int SendPacketCache::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SendPacketCache::_ctor(SendPacketCache *__this,void *method)
 
 {
   undefined4 uVar1;
+  SynQueue *__this_00;
+  void *method_00;
   
   if (cRam0141ddbc == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e888;
@@ -15,12 +19,13 @@ int SendPacketCache::_ctor(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x301);
     *(undefined4 *)PTR_DAT_0127e888 = uVar1;
+    method = (void *)0x1;
     cRam0141ddbc = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  SynQueue::_ctor(uVar1,10000);
-  *(undefined4 *)(param_1 + 8) = uVar1;
-  return param_1;
+  __this_00 = (SynQueue *)func_0x00e919f4(uVar1,method);
+  SynQueue::_ctor(__this_00,10000,method_00);
+  __this->synQueue = __this_00;
+  return;
 }
 
 
@@ -28,73 +33,75 @@ int SendPacketCache::_ctor(int param_1)
 // void SendPacketCache__AddPacket (SendPacketCache_o* __this, Il2CppObject* p, const MethodInfo* method);
 // RVA 0x19e634
 
-undefined4 SendPacketCache::AddPacket(int param_1,undefined4 *param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SendPacketCache::AddPacket(SendPacketCache *__this,void *p,void *method)
 
 {
   int iVar1;
-  int iVar2;
+  SynQueue *pSVar2;
   int iVar3;
-  undefined4 uVar4;
-  int *piVar5;
+  int *piVar4;
+  int iVar5;
   uint uVar6;
   uint uVar7;
   undefined8 uVar8;
   
-  iVar2 = *(int *)(param_1 + 8);
-  if (iVar2 == 0) {
+  pSVar2 = __this->synQueue;
+  if (pSVar2 == (SynQueue *)0x0) {
     uVar8 = func_0x00e899f0();
-    param_2 = (undefined4 *)((ulonglong)uVar8 >> 0x20);
-    iVar2 = (int)uVar8;
+    p = (void *)((ulonglong)uVar8 >> 0x20);
+    pSVar2 = (SynQueue *)uVar8;
   }
-  piVar5 = *(int **)(iVar2 + 0x10);
-  if (piVar5 == (int *)0x0) {
+  piVar4 = pSVar2->elements;
+  if (piVar4 == (int *)0x0) {
     func_0x00e899f0();
   }
   else {
-    uVar7 = *(uint *)(iVar2 + 8);
-    uVar6 = piVar5[3];
+    uVar7 = pSVar2->tail;
+    uVar6 = piVar4[3];
     iVar3 = ___modsi3(uVar7 + 1,uVar6);
-    if (iVar3 == *(int *)(iVar2 + 0xc)) {
-      return 0;
+    if (iVar3 == pSVar2->head) {
+      return;
     }
     if (uVar6 <= uVar7) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    if ((param_2 != (undefined4 *)0x0) &&
-       (iVar3 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),*param_2), iVar3 == 0))
+    if ((p != (undefined4 *)0x0) &&
+       (iVar3 = func_0x00e87760(*(undefined4 *)(*piVar4 + 0x18),*(undefined4 *)p), iVar3 == 0))
     goto LAB_001a3bfe;
-    piVar5[uVar7 + 4] = (int)param_2;
-    if (*(int *)(iVar2 + 0x10) != 0) {
-      uVar4 = ___modsi3(*(int *)(iVar2 + 8) + 1,*(undefined4 *)(*(int *)(iVar2 + 0x10) + 0xc));
-      *(undefined4 *)(iVar2 + 8) = uVar4;
-      return 1;
+    piVar4[uVar7 + 4] = (int)p;
+    if (pSVar2->elements != (void *)0x0) {
+      iVar3 = ___modsi3(pSVar2->tail + 1,*(undefined4 *)((int)pSVar2->elements + 0xc));
+      pSVar2->tail = iVar3;
+      return;
     }
   }
   func_0x00e899f0();
 LAB_001a3bfe:
   func_0x00e89c8c();
-  iVar2 = func_0x00199dc4();
-  iVar3 = *(int *)(iVar2 + 0x10);
-  if (iVar3 != 0) {
+  iVar3 = func_0x00199dc4();
+  iVar5 = *(int *)(iVar3 + 0x10);
+  if (iVar5 != 0) {
     uVar6 = 0;
     do {
-      if ((int)*(uint *)(iVar3 + 0xc) <= (int)uVar6) goto LAB_001a3c40;
-      if (*(uint *)(iVar3 + 0xc) <= uVar6) {
+      if ((int)*(uint *)(iVar5 + 0xc) <= (int)uVar6) goto LAB_001a3c40;
+      if (*(uint *)(iVar5 + 0xc) <= uVar6) {
         func_0x00e89b48();
         func_0x00e89944();
       }
       iVar1 = uVar6 * 4;
       uVar6 = uVar6 + 1;
-      *(undefined4 *)(iVar3 + iVar1 + 0x10) = 0;
-      iVar3 = *(int *)(iVar2 + 0x10);
-    } while (iVar3 != 0);
+      *(undefined4 *)(iVar5 + iVar1 + 0x10) = 0;
+      iVar5 = *(int *)(iVar3 + 0x10);
+    } while (iVar5 != 0);
   }
   func_0x00e899f0();
 LAB_001a3c40:
-  *(undefined4 *)(iVar2 + 8) = 1;
-  *(undefined4 *)(iVar2 + 0xc) = 0;
-  return 1;
+  *(undefined4 *)(iVar3 + 8) = 1;
+  *(undefined4 *)(iVar3 + 0xc) = 0;
+  return;
 }
 
 
@@ -102,94 +109,105 @@ LAB_001a3c40:
 // bool SendPacketCache__isEmpty (SendPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19e9c8
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * SendPacketCache::isEmpty(int param_1,int param_2)
+bool SendPacketCache::isEmpty(SendPacketCache *__this,void *method)
 
 {
   bool bVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int *piVar4;
-  int iVar5;
-  undefined8 uVar6;
+  SynQueue *pSVar2;
+  int iVar3;
+  undefined4 uVar4;
+  void *pvVar5;
+  undefined *method_00;
+  void *method_01;
+  int iVar6;
+  int *piVar7;
+  undefined8 uVar8;
   undefined1 auStack_c0 [4];
   int iStack_bc;
   undefined1 auStack_b8 [4];
   undefined1 auStack_b4 [4];
   undefined4 uStack_b0;
   undefined *puStack_9c;
-  int iStack_98;
+  undefined *puStack_98;
   int ***pppiStack_94;
-  int iStack_90;
+  undefined *puStack_90;
   undefined1 *puStack_8c;
   int **ppiStack_28;
   undefined4 uStack_24;
   int *piStack_18;
   int iStack_14;
   
-  iVar2 = *(int *)(param_1 + 8);
-  if (iVar2 != 0) {
-    param_2 = *(int *)(iVar2 + 0x10);
+  pSVar2 = __this->synQueue;
+  if (pSVar2 != (SynQueue *)0x0) {
+    method = pSVar2->elements;
   }
-  if (iVar2 != 0 && param_2 != 0) {
-    iVar5 = *(int *)(iVar2 + 8);
-    iVar2 = ___modsi3(*(int *)(iVar2 + 0xc) + 1,*(undefined4 *)(param_2 + 0xc));
-    return (int *)(uint)(iVar2 == iVar5);
+  if (pSVar2 != (SynQueue *)0x0 && method != (void *)0x0) {
+    iVar6 = pSVar2->tail;
+    iVar3 = ___modsi3(pSVar2->head + 1,*(undefined4 *)((int)method + 0xc));
+    return iVar3 == iVar6;
   }
-  iVar2 = func_0x00e899f0();
+  uVar8 = func_0x00e899f0();
+  method_00 = (undefined *)((ulonglong)uVar8 >> 0x20);
   iStack_14 = 0x1a29f5;
   piStack_18 = (int *)((int)register0x00000054 + -8);
   if (cRam0141ddc0 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x2f2);
-    *(undefined4 *)PTR_DAT_0127e81c = uVar3;
+    uVar4 = func_0x00e8e7f8(0x2f2);
+    method_00 = PTR_DAT_0127e81c;
+    *(undefined4 *)PTR_DAT_0127e81c = uVar4;
     cRam0141ddc0 = '\x01';
   }
-  if ((*(int *)(iVar2 + 8) != 0) && (piVar4 = (int *)SynQueue::poll(), *(int *)(iVar2 + 8) != 0)) {
-    SynQueue::getDelta();
-    return piVar4;
+  pSVar2 = *(SynQueue **)((int)uVar8 + 8);
+  if (pSVar2 != (SynQueue *)0x0) {
+    pvVar5 = SynQueue::poll(pSVar2,method_00);
+    pSVar2 = *(SynQueue **)((int)uVar8 + 8);
+    if (pSVar2 != (SynQueue *)0x0) {
+      SynQueue::getDelta(pSVar2,method_01);
+      return SUB41(pvVar5,0);
+    }
   }
-  uVar6 = func_0x00e899f0();
-  iVar2 = (int)((ulonglong)uVar6 >> 0x20);
-  piVar4 = (int *)uVar6;
+  uVar8 = func_0x00e899f0();
+  iVar3 = (int)((ulonglong)uVar8 >> 0x20);
+  piVar7 = (int *)uVar8;
   uStack_24 = 0x1a2a3d;
   pppiStack_94 = &ppiStack_28;
   puStack_8c = auStack_c0;
-  iStack_98 = _DAT_001a2b78 + 0x1a2a6e;
   puStack_9c = PTR____gxx_personality_sj0_0127c070;
-  iStack_90 = (_DAT_001a2b7c | 1) + 0x1a2a82;
+  puStack_98 = &UNK_0125aa7c;
+  puStack_90 = &UNK_001a2b23;
   ppiStack_28 = &piStack_18;
   __Unwind_SjLj_Register(auStack_b4);
-  if (piVar4 != (int *)0x0) {
-    iVar5 = *piVar4;
-    if (((uint)*(byte *)(iVar2 + 0xa8) <= (uint)*(byte *)(iVar5 + 0xa8)) &&
-       (*(int *)(*(int *)(iVar5 + 0x58) + (uint)*(byte *)(iVar2 + 0xa8) * 4 + -4) == iVar2))
+  if (piVar7 != (int *)0x0) {
+    iVar6 = *piVar7;
+    if (((uint)*(byte *)(iVar3 + 0xa8) <= (uint)*(byte *)(iVar6 + 0xa8)) &&
+       (*(int *)(*(int *)(iVar6 + 0x58) + (uint)*(byte *)(iVar3 + 0xa8) * 4 + -4) == iVar3))
     goto LAB_001a2ae0;
     uStack_b0 = 0xffffffff;
-    func_0x00e89e94(&iStack_bc,*(undefined4 *)(iVar5 + 0x18),iVar2);
+    func_0x00e89e94(&iStack_bc,*(undefined4 *)(iVar6 + 0x18),iVar3);
     uStack_b0 = 1;
     func_0x00e89b0c(iStack_bc);
     uStack_b0 = 2;
     func_0x00e89944();
     if ((undefined *)(iStack_bc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar4 = (int *)(iStack_bc + -4);
+      piVar7 = (int *)(iStack_bc + -4);
       DataMemoryBarrier(0x1b);
       do {
-        ExclusiveAccess(piVar4);
-        iVar2 = *piVar4;
-        bVar1 = (bool)hasExclusiveAccess(piVar4);
+        ExclusiveAccess(piVar7);
+        iVar3 = *piVar7;
+        bVar1 = (bool)hasExclusiveAccess(piVar7);
       } while (!bVar1);
-      *piVar4 = iVar2 + -1;
+      *piVar7 = iVar3 + -1;
       DataMemoryBarrier(0x1b);
-      if (iVar2 < 1) {
+      if (iVar3 < 1) {
         __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_bc + -0xc),auStack_b8);
       }
     }
   }
-  piVar4 = (int *)0x0;
+  piVar7 = (int *)0x0;
 LAB_001a2ae0:
   __Unwind_SjLj_Unregister(auStack_b4);
-  return piVar4;
+  return SUB41(piVar7,0);
 }
 
 
@@ -197,53 +215,58 @@ LAB_001a2ae0:
 // Il2CppObject* SendPacketCache__SendPacket (SendPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19e9f4
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * SendPacketCache::SendPacket(int param_1)
+void * SendPacketCache::SendPacket(SendPacketCache *__this,void *method)
 
 {
   bool bVar1;
   undefined4 uVar2;
-  int *piVar3;
+  void *pvVar3;
   int iVar4;
+  void *method_00;
   int iVar5;
-  undefined8 uVar6;
+  int *piVar6;
+  undefined8 uVar7;
   undefined1 auStack_b0 [4];
   int iStack_ac;
   undefined1 auStack_a8 [4];
   undefined1 auStack_a4 [4];
   undefined4 uStack_a0;
   undefined *puStack_8c;
-  int iStack_88;
+  undefined *puStack_88;
   int **ppiStack_84;
-  int iStack_80;
+  undefined *puStack_80;
   undefined1 *puStack_7c;
   int *piStack_18;
   int iStack_14;
   
   if (cRam0141ddc0 == '\0') {
     uVar2 = func_0x00e8e7f8(0x2f2);
+    method = PTR_DAT_0127e81c;
     *(undefined4 *)PTR_DAT_0127e81c = uVar2;
     cRam0141ddc0 = '\x01';
   }
-  if ((*(int *)(param_1 + 8) != 0) && (piVar3 = (int *)SynQueue::poll(), *(int *)(param_1 + 8) != 0)
-     ) {
-    SynQueue::getDelta();
-    return piVar3;
+  if (__this->synQueue != (SynQueue *)0x0) {
+    pvVar3 = SynQueue::poll(__this->synQueue,method);
+    if (__this->synQueue != (SynQueue *)0x0) {
+      SynQueue::getDelta(__this->synQueue,method_00);
+      return pvVar3;
+    }
   }
-  uVar6 = func_0x00e899f0();
-  iVar5 = (int)((ulonglong)uVar6 >> 0x20);
-  piVar3 = (int *)uVar6;
+  uVar7 = func_0x00e899f0();
+  iVar5 = (int)((ulonglong)uVar7 >> 0x20);
+  piVar6 = (int *)uVar7;
   iStack_14 = 0x1a2a3d;
   ppiStack_84 = &piStack_18;
   puStack_7c = auStack_b0;
-  iStack_88 = _DAT_001a2b78 + 0x1a2a6e;
   puStack_8c = PTR____gxx_personality_sj0_0127c070;
-  iStack_80 = (_DAT_001a2b7c | 1) + 0x1a2a82;
+  puStack_88 = &UNK_0125aa7c;
+  puStack_80 = &UNK_001a2b23;
   piStack_18 = (int *)((int)register0x00000054 + -8);
   __Unwind_SjLj_Register(auStack_a4);
-  if (piVar3 != (int *)0x0) {
-    iVar4 = *piVar3;
+  if (piVar6 != (int *)0x0) {
+    iVar4 = *piVar6;
     if (((uint)*(byte *)(iVar5 + 0xa8) <= (uint)*(byte *)(iVar4 + 0xa8)) &&
        (*(int *)(*(int *)(iVar4 + 0x58) + (uint)*(byte *)(iVar5 + 0xa8) * 4 + -4) == iVar5))
     goto LAB_001a2ae0;
@@ -254,24 +277,24 @@ int * SendPacketCache::SendPacket(int param_1)
     uStack_a0 = 2;
     func_0x00e89944();
     if ((undefined *)(iStack_ac + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar3 = (int *)(iStack_ac + -4);
+      piVar6 = (int *)(iStack_ac + -4);
       DataMemoryBarrier(0x1b);
       do {
-        ExclusiveAccess(piVar3);
-        iVar5 = *piVar3;
-        bVar1 = (bool)hasExclusiveAccess(piVar3);
+        ExclusiveAccess(piVar6);
+        iVar5 = *piVar6;
+        bVar1 = (bool)hasExclusiveAccess(piVar6);
       } while (!bVar1);
-      *piVar3 = iVar5 + -1;
+      *piVar6 = iVar5 + -1;
       DataMemoryBarrier(0x1b);
       if (iVar5 < 1) {
         __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_ac + -0xc),auStack_a8);
       }
     }
   }
-  piVar3 = (int *)0x0;
+  piVar6 = (int *)0x0;
 LAB_001a2ae0:
   __Unwind_SjLj_Unregister(auStack_a4);
-  return piVar3;
+  return piVar6;
 }
 
 
@@ -279,37 +302,43 @@ LAB_001a2ae0:
 // void SendPacketCache__Clear (SendPacketCache_o* __this, const MethodInfo* method);
 // RVA 0x19f958
 
-void SendPacketCache::Clear(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SendPacketCache::Clear(SendPacketCache *__this,void *method)
 
 {
   int iVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
+  SynQueue *pSVar2;
+  uint uVar3;
+  void *extraout_r1;
+  void *pvVar4;
+  uint uVar5;
   
-  iVar2 = *(int *)(param_1 + 8);
-  if (iVar2 == 0) {
+  pSVar2 = __this->synQueue;
+  if (pSVar2 == (SynQueue *)0x0) {
     return;
   }
-  iVar3 = *(int *)(iVar2 + 0x10);
-  if (iVar3 != 0) {
-    uVar4 = 0;
+  pvVar4 = pSVar2->elements;
+  if (pvVar4 != (void *)0x0) {
+    uVar5 = 0;
     do {
-      if ((int)*(uint *)(iVar3 + 0xc) <= (int)uVar4) goto LAB_001a3c40;
-      if (*(uint *)(iVar3 + 0xc) <= uVar4) {
-        func_0x00e89b48();
+      uVar3 = *(uint *)((int)pvVar4 + 0xc);
+      if ((int)uVar3 <= (int)uVar5) goto LAB_001a3c40;
+      if (uVar3 <= uVar5) {
+        func_0x00e89b48(uVar3,method);
         func_0x00e89944();
+        method = extraout_r1;
       }
-      iVar1 = uVar4 * 4;
-      uVar4 = uVar4 + 1;
-      *(undefined4 *)(iVar3 + iVar1 + 0x10) = 0;
-      iVar3 = *(int *)(iVar2 + 0x10);
-    } while (iVar3 != 0);
+      iVar1 = uVar5 * 4;
+      uVar5 = uVar5 + 1;
+      *(undefined4 *)((int)pvVar4 + iVar1 + 0x10) = 0;
+      pvVar4 = pSVar2->elements;
+    } while (pvVar4 != (void *)0x0);
   }
   func_0x00e899f0();
 LAB_001a3c40:
-  *(undefined4 *)(iVar2 + 8) = 1;
-  *(undefined4 *)(iVar2 + 0xc) = 0;
+  pSVar2->tail = 1;
+  pSVar2->head = 0;
   return;
 }
 

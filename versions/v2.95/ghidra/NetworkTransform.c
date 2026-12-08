@@ -1,23 +1,28 @@
 // NetworkTransform - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void NetworkTransform___ctor (NetworkTransform_o* __this, UnityEngine_Vector3_o pos, float angle, int32_t timeStamp, bool run, const MethodInfo* method);
 // RVA 0x66e18
 
-undefined4
-NetworkTransform::_ctor
-          (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5,
-          undefined4 param_6,undefined1 param_7)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetworkTransform::_ctor
+               (NetworkTransform *__this,UnityEngine_Vector3 pos,float angle,int timeStamp,bool run,
+               void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = param_2;
-  *(undefined4 *)(param_1 + 0xc) = param_3;
-  *(undefined4 *)(param_1 + 0x10) = param_4;
-  *(undefined4 *)(param_1 + 0x14) = param_5;
-  *(undefined4 *)(param_1 + 0x18) = param_6;
-  *(undefined1 *)(param_1 + 0x1c) = param_7;
-  return param_5;
+  float in_stack_00000000;
+  int in_stack_00000004;
+  bool in_stack_00000008;
+  
+  System.Object::_ctor(__this,(void *)0x0);
+  (__this-><Pos>k__BackingField).x = (float)timeStamp;
+  (__this-><Pos>k__BackingField).y = (float)(uint)run;
+  (__this-><Pos>k__BackingField).z = (float)method;
+  __this-><Angle>k__BackingField = in_stack_00000000;
+  __this-><TimeStamp>k__BackingField = in_stack_00000004;
+  __this-><Run>k__BackingField = in_stack_00000008;
+  return;
 }
 
 
@@ -25,15 +30,19 @@ NetworkTransform::_ctor
 // UnityEngine_Vector3_o NetworkTransform__get_Pos (NetworkTransform_o* __this, const MethodInfo* method);
 // RVA 0x6f348
 
-void NetworkTransform::get_Pos(undefined8 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector3 NetworkTransform::get_Pos(NetworkTransform *__this,void *method)
 
 {
+  UnityEngine_Vector3 in_q0;
   undefined8 uVar1;
   
-  uVar1 = *(undefined8 *)(param_2 + 8);
-  *(undefined4 *)(param_1 + 1) = *(undefined4 *)(param_2 + 0x10);
-  *param_1 = uVar1;
-  return;
+  uVar1 = *(undefined8 *)((int)method + 8);
+  (__this-><Pos>k__BackingField).x = *(float *)((int)method + 0x10);
+  __this->klass = (void *)(int)uVar1;
+  __this->monitor = (void *)(int)((ulonglong)uVar1 >> 0x20);
+  return in_q0;
 }
 
 
@@ -41,10 +50,14 @@ void NetworkTransform::get_Pos(undefined8 *param_1,int param_2)
 // float NetworkTransform__get_Angle (NetworkTransform_o* __this, const MethodInfo* method);
 // RVA 0x6f358
 
-undefined4 NetworkTransform::get_Angle(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float NetworkTransform::get_Angle(NetworkTransform *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -52,12 +65,17 @@ undefined4 NetworkTransform::get_Angle(int param_1)
 // void NetworkTransform__set_Pos (NetworkTransform_o* __this, UnityEngine_Vector3_o value, const MethodInfo* method);
 // RVA 0x6f35c
 
-void NetworkTransform::set_Pos(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetworkTransform::set_Pos(NetworkTransform *__this,UnityEngine_Vector3 value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
-  *(undefined4 *)(param_1 + 0xc) = param_3;
-  *(undefined4 *)(param_1 + 0x10) = param_4;
+  float in_r2;
+  float in_r3;
+  
+  (__this-><Pos>k__BackingField).x = (float)method;
+  (__this-><Pos>k__BackingField).y = in_r2;
+  (__this-><Pos>k__BackingField).z = in_r3;
   return;
 }
 
@@ -66,10 +84,12 @@ void NetworkTransform::set_Pos(int param_1,undefined4 param_2,undefined4 param_3
 // void NetworkTransform__set_Angle (NetworkTransform_o* __this, float value, const MethodInfo* method);
 // RVA 0x6f368
 
-void NetworkTransform::set_Angle(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetworkTransform::set_Angle(NetworkTransform *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this-><Angle>k__BackingField = (float)method;
   return;
 }
 
@@ -78,10 +98,12 @@ void NetworkTransform::set_Angle(int param_1,undefined4 param_2)
 // void NetworkTransform__set_TimeStamp (NetworkTransform_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x70438
 
-void NetworkTransform::set_TimeStamp(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetworkTransform::set_TimeStamp(NetworkTransform *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
+  __this-><TimeStamp>k__BackingField = value;
   return;
 }
 
@@ -90,10 +112,12 @@ void NetworkTransform::set_TimeStamp(int param_1,undefined4 param_2)
 // void NetworkTransform__set_Run (NetworkTransform_o* __this, bool value, const MethodInfo* method);
 // RVA 0x7043c
 
-void NetworkTransform::set_Run(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetworkTransform::set_Run(NetworkTransform *__this,bool value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1c) = param_2;
+  __this-><Run>k__BackingField = value;
   return;
 }
 
@@ -102,10 +126,12 @@ void NetworkTransform::set_Run(int param_1,undefined1 param_2)
 // int32_t NetworkTransform__get_TimeStamp (NetworkTransform_o* __this, const MethodInfo* method);
 // RVA 0x70440
 
-undefined4 NetworkTransform::get_TimeStamp(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int NetworkTransform::get_TimeStamp(NetworkTransform *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x18);
+  return __this-><TimeStamp>k__BackingField;
 }
 
 
@@ -113,10 +139,12 @@ undefined4 NetworkTransform::get_TimeStamp(int param_1)
 // bool NetworkTransform__get_Run (NetworkTransform_o* __this, const MethodInfo* method);
 // RVA 0x70444
 
-undefined1 NetworkTransform::get_Run(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool NetworkTransform::get_Run(NetworkTransform *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x1c);
+  return __this-><Run>k__BackingField;
 }
 
 

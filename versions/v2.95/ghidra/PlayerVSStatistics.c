@@ -1,13 +1,15 @@
 // PlayerVSStatistics - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PlayerVSStatistics___ctor (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x71a24
 
-void PlayerVSStatistics::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::_ctor(PlayerVSStatistics *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = 0x40400000;
+  __this->COMBO_INTERVAL = 3.0;
   return;
 }
 
@@ -16,18 +18,20 @@ void PlayerVSStatistics::_ctor(int param_1)
 // void PlayerVSStatistics__UpdateCombo (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x733e4
 
-void PlayerVSStatistics::UpdateCombo(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::UpdateCombo(PlayerVSStatistics *__this,void *method)
 
 {
-  undefined4 uVar1;
+  undefined4 extraout_r0;
   undefined4 extraout_s1;
-  undefined8 uVar2;
+  undefined8 uVar1;
   
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  uVar2 = FloatVectorSub(CONCAT44(uVar1,uVar1),CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 8)),2,
-                         0x20);
-  if (*(float *)(param_1 + 0xc) < (float)uVar2) {
-    *(undefined4 *)(param_1 + 0x24) = 0;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  uVar1 = FloatVectorSub(CONCAT44(extraout_r0,extraout_r0),
+                         CONCAT44(extraout_s1,__this->lastKillTime),2,0x20);
+  if (__this->COMBO_INTERVAL < (float)uVar1) {
+    __this-><Combo>k__BackingField = 0;
   }
   return;
 }
@@ -37,10 +41,12 @@ void PlayerVSStatistics::UpdateCombo(int param_1)
 // int32_t PlayerVSStatistics__get_Kills (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79150
 
-undefined4 PlayerVSStatistics::get_Kills(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_Kills(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this-><Kills>k__BackingField;
 }
 
 
@@ -48,10 +54,12 @@ undefined4 PlayerVSStatistics::get_Kills(int param_1)
 // int32_t PlayerVSStatistics__get_Death (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79154
 
-undefined4 PlayerVSStatistics::get_Death(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_Death(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this-><Death>k__BackingField;
 }
 
 
@@ -59,10 +67,12 @@ undefined4 PlayerVSStatistics::get_Death(int param_1)
 // int32_t PlayerVSStatistics__get_Assist (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79158
 
-undefined4 PlayerVSStatistics::get_Assist(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_Assist(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x18);
+  return __this-><Assist>k__BackingField;
 }
 
 
@@ -70,10 +80,12 @@ undefined4 PlayerVSStatistics::get_Assist(int param_1)
 // int32_t PlayerVSStatistics__get_Score (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7915c
 
-undefined4 PlayerVSStatistics::get_Score(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_Score(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x1c);
+  return __this-><Score>k__BackingField;
 }
 
 
@@ -81,10 +93,12 @@ undefined4 PlayerVSStatistics::get_Score(int param_1)
 // int32_t PlayerVSStatistics__get_Bonus (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79160
 
-undefined4 PlayerVSStatistics::get_Bonus(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_Bonus(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x20);
+  return __this-><Bonus>k__BackingField;
 }
 
 
@@ -92,10 +106,12 @@ undefined4 PlayerVSStatistics::get_Bonus(int param_1)
 // int32_t PlayerVSStatistics__get_CashReward (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79164
 
-undefined4 PlayerVSStatistics::get_CashReward(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_CashReward(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x30);
+  return __this-><CashReward>k__BackingField;
 }
 
 
@@ -103,10 +119,12 @@ undefined4 PlayerVSStatistics::get_CashReward(int param_1)
 // int32_t PlayerVSStatistics__get_SecureFlags (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79168
 
-undefined4 PlayerVSStatistics::get_SecureFlags(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_SecureFlags(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x34);
+  return __this-><SecureFlags>k__BackingField;
 }
 
 
@@ -114,10 +132,12 @@ undefined4 PlayerVSStatistics::get_SecureFlags(int param_1)
 // int32_t PlayerVSStatistics__get_AssistFlags (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7916c
 
-undefined4 PlayerVSStatistics::get_AssistFlags(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_AssistFlags(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x38);
+  return __this-><AssistFlags>k__BackingField;
 }
 
 
@@ -125,10 +145,12 @@ undefined4 PlayerVSStatistics::get_AssistFlags(int param_1)
 // int32_t PlayerVSStatistics__get_VIPAssist (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79170
 
-undefined4 PlayerVSStatistics::get_VIPAssist(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_VIPAssist(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x3c);
+  return __this-><VIPAssist>k__BackingField;
 }
 
 
@@ -136,10 +158,12 @@ undefined4 PlayerVSStatistics::get_VIPAssist(int param_1)
 // int32_t PlayerVSStatistics__get_CMIGiftHit (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x79174
 
-undefined4 PlayerVSStatistics::get_CMIGiftHit(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_CMIGiftHit(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x40);
+  return __this-><CMIGiftHit>k__BackingField;
 }
 
 
@@ -147,10 +171,12 @@ undefined4 PlayerVSStatistics::get_CMIGiftHit(int param_1)
 // void PlayerVSStatistics__set_Kills (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a114
 
-void PlayerVSStatistics::set_Kills(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_Kills(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this-><Kills>k__BackingField = value;
   return;
 }
 
@@ -159,10 +185,12 @@ void PlayerVSStatistics::set_Kills(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_Death (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a118
 
-void PlayerVSStatistics::set_Death(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_Death(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this-><Death>k__BackingField = value;
   return;
 }
 
@@ -171,10 +199,12 @@ void PlayerVSStatistics::set_Death(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_Assist (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a11c
 
-void PlayerVSStatistics::set_Assist(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_Assist(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
+  __this-><Assist>k__BackingField = value;
   return;
 }
 
@@ -183,10 +213,12 @@ void PlayerVSStatistics::set_Assist(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_Score (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a120
 
-void PlayerVSStatistics::set_Score(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_Score(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x1c) = param_2;
+  __this-><Score>k__BackingField = value;
   return;
 }
 
@@ -195,10 +227,12 @@ void PlayerVSStatistics::set_Score(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_Bonus (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a124
 
-void PlayerVSStatistics::set_Bonus(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_Bonus(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x20) = param_2;
+  __this-><Bonus>k__BackingField = value;
   return;
 }
 
@@ -207,10 +241,12 @@ void PlayerVSStatistics::set_Bonus(int param_1,undefined4 param_2)
 // int32_t PlayerVSStatistics__get_Combo (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a128
 
-undefined4 PlayerVSStatistics::get_Combo(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_Combo(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x24);
+  return __this-><Combo>k__BackingField;
 }
 
 
@@ -218,10 +254,12 @@ undefined4 PlayerVSStatistics::get_Combo(int param_1)
 // void PlayerVSStatistics__set_Combo (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a12c
 
-void PlayerVSStatistics::set_Combo(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_Combo(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x24) = param_2;
+  __this-><Combo>k__BackingField = value;
   return;
 }
 
@@ -230,10 +268,12 @@ void PlayerVSStatistics::set_Combo(int param_1,undefined4 param_2)
 // int32_t PlayerVSStatistics__get_TotalCombo (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a130
 
-undefined4 PlayerVSStatistics::get_TotalCombo(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_TotalCombo(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x28);
+  return __this-><TotalCombo>k__BackingField;
 }
 
 
@@ -241,10 +281,12 @@ undefined4 PlayerVSStatistics::get_TotalCombo(int param_1)
 // void PlayerVSStatistics__set_TotalCombo (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a134
 
-void PlayerVSStatistics::set_TotalCombo(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_TotalCombo(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x28) = param_2;
+  __this-><TotalCombo>k__BackingField = value;
   return;
 }
 
@@ -253,10 +295,12 @@ void PlayerVSStatistics::set_TotalCombo(int param_1,undefined4 param_2)
 // int32_t PlayerVSStatistics__get_PlayerHit (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a138
 
-undefined4 PlayerVSStatistics::get_PlayerHit(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int PlayerVSStatistics::get_PlayerHit(PlayerVSStatistics *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x2c);
+  return __this-><PlayerHit>k__BackingField;
 }
 
 
@@ -264,10 +308,12 @@ undefined4 PlayerVSStatistics::get_PlayerHit(int param_1)
 // void PlayerVSStatistics__set_PlayerHit (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a13c
 
-void PlayerVSStatistics::set_PlayerHit(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_PlayerHit(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x2c) = param_2;
+  __this-><PlayerHit>k__BackingField = value;
   return;
 }
 
@@ -276,10 +322,12 @@ void PlayerVSStatistics::set_PlayerHit(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_CashReward (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a140
 
-void PlayerVSStatistics::set_CashReward(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_CashReward(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x30) = param_2;
+  __this-><CashReward>k__BackingField = value;
   return;
 }
 
@@ -288,10 +336,12 @@ void PlayerVSStatistics::set_CashReward(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_SecureFlags (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a144
 
-void PlayerVSStatistics::set_SecureFlags(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_SecureFlags(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x34) = param_2;
+  __this-><SecureFlags>k__BackingField = value;
   return;
 }
 
@@ -300,10 +350,12 @@ void PlayerVSStatistics::set_SecureFlags(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_AssistFlags (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a148
 
-void PlayerVSStatistics::set_AssistFlags(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_AssistFlags(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x38) = param_2;
+  __this-><AssistFlags>k__BackingField = value;
   return;
 }
 
@@ -312,10 +364,12 @@ void PlayerVSStatistics::set_AssistFlags(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_VIPAssist (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a14c
 
-void PlayerVSStatistics::set_VIPAssist(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_VIPAssist(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x3c) = param_2;
+  __this-><VIPAssist>k__BackingField = value;
   return;
 }
 
@@ -324,10 +378,12 @@ void PlayerVSStatistics::set_VIPAssist(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__set_CMIGiftHit (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x7a150
 
-void PlayerVSStatistics::set_CMIGiftHit(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::set_CMIGiftHit(PlayerVSStatistics *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x40) = param_2;
+  __this-><CMIGiftHit>k__BackingField = value;
   return;
 }
 
@@ -336,15 +392,17 @@ void PlayerVSStatistics::set_CMIGiftHit(int param_1,undefined4 param_2)
 // void PlayerVSStatistics__MakeCombo (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a154
 
-void PlayerVSStatistics::MakeCombo(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::MakeCombo(PlayerVSStatistics *__this,void *method)
 
 {
-  undefined4 uVar1;
+  float extraout_r0;
   
-  *(int *)(param_1 + 0x24) = *(int *)(param_1 + 0x24) + 1;
-  *(int *)(param_1 + 0x28) = *(int *)(param_1 + 0x28) + 1;
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  *(undefined4 *)(param_1 + 8) = uVar1;
+  __this-><Combo>k__BackingField = __this-><Combo>k__BackingField + 1;
+  __this-><TotalCombo>k__BackingField = __this-><TotalCombo>k__BackingField + 1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastKillTime = extraout_r0;
   return;
 }
 
@@ -353,14 +411,16 @@ void PlayerVSStatistics::MakeCombo(int param_1)
 // void PlayerVSStatistics__AddKillScore (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a174
 
-int PlayerVSStatistics::AddKillScore(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::AddKillScore(PlayerVSStatistics *__this,void *method)
 
 {
   undefined *puVar1;
   int iVar2;
-  int iVar3;
-  undefined4 uVar4;
-  undefined8 uVar5;
+  GameApp *pGVar3;
+  GameMode *pGVar4;
+  int iVar5;
   
   if (cRam0141c5bc == '\x01') {
     iVar2 = *(int *)PTR_DAT_0127cb14;
@@ -373,95 +433,89 @@ int PlayerVSStatistics::AddKillScore(int param_1)
   if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar5 = GameApp::GetInstance(0,0);
-  uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20);
-  if (((int)uVar5 != 0) &&
-     (uVar5 = GameApp::GetGameMode((int)uVar5,0), uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20),
-     (int)uVar5 != 0)) {
-    iVar2 = GameMode::get_ModePlay((int)uVar5,0);
+  pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar3 != (GameApp *)0x0) &&
+     (pGVar4 = GameApp::GetGameMode(pGVar3,(void *)0x0), pGVar4 != (GameMode *)0x0)) {
+    iVar2 = GameMode::get_ModePlay(pGVar4,(void *)0x0);
     puVar1 = PTR_DAT_0127cb14;
     if (iVar2 == 3) {
-      iVar2 = *(int *)(param_1 + 0x1c) + 0x32;
+      iVar2 = __this-><Score>k__BackingField + 0x32;
 LAB_0007e232:
-      *(int *)(param_1 + 0x1c) = iVar2;
-      return iVar2;
+      __this-><Score>k__BackingField = iVar2;
+      return;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar5 = GameApp::GetInstance(0,0);
-    uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20);
-    if (((int)uVar5 != 0) &&
-       (uVar5 = GameApp::GetGameMode((int)uVar5,0), uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20),
-       (int)uVar5 != 0)) {
-      iVar2 = GameMode::get_ModePlay((int)uVar5,0);
+    pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar3 != (GameApp *)0x0) &&
+       (pGVar4 = GameApp::GetGameMode(pGVar3,(void *)0x0), pGVar4 != (GameMode *)0x0)) {
+      iVar2 = GameMode::get_ModePlay(pGVar4,(void *)0x0);
       if (iVar2 == 4) {
-        iVar2 = *(int *)(param_1 + 0x1c) + 0x28;
+        iVar2 = __this-><Score>k__BackingField + 0x28;
         goto LAB_0007e232;
       }
       iVar2 = *(int *)puVar1;
       if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar5 = GameApp::GetInstance(0,0);
-      uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20);
-      if (((int)uVar5 != 0) &&
-         (uVar5 = GameApp::GetGameMode((int)uVar5,0), uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20)
-         , (int)uVar5 != 0)) {
-        iVar2 = GameMode::get_ModePlay((int)uVar5,0);
+      pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if ((pGVar3 != (GameApp *)0x0) &&
+         (pGVar4 = GameApp::GetGameMode(pGVar3,(void *)0x0), pGVar4 != (GameMode *)0x0)) {
+        iVar2 = GameMode::get_ModePlay(pGVar4,(void *)0x0);
         if (iVar2 == 5) {
-          return 5;
+          return;
         }
         iVar2 = *(int *)puVar1;
         if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar5 = GameApp::GetInstance(0,0);
-        uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20);
-        if (((int)uVar5 != 0) &&
-           (uVar5 = GameApp::GetGameMode((int)uVar5,0),
-           uVar4 = (undefined4)((ulonglong)uVar5 >> 0x20), (int)uVar5 != 0)) {
-          return *(int *)((int)uVar5 + 0xc);
+        pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if ((pGVar3 != (GameApp *)0x0) &&
+           (pGVar4 = GameApp::GetGameMode(pGVar3,(void *)0x0), pGVar4 != (GameMode *)0x0)) {
+          return;
         }
       }
     }
   }
-  iVar2 = func_0x00e899f0(0,uVar4);
+  iVar2 = func_0x00e899f0();
   if (cRam0141c5c0 == '\x01') {
-    iVar3 = *(int *)PTR_DAT_0127cb14;
+    iVar5 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar3 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar3;
+    iVar5 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar5;
     cRam0141c5c0 = '\x01';
   }
-  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+  if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = GameApp::GetInstance(0,0);
-  if ((iVar3 == 0) || (iVar3 = GameApp::GetGameMode(iVar3,0), iVar3 == 0)) {
+  pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar3 == (GameApp *)0x0) ||
+     (pGVar4 = GameApp::GetGameMode(pGVar3,(void *)0x0), pGVar4 == (GameMode *)0x0)) {
 LAB_0007e35a:
     iVar2 = func_0x00e899f0();
     *(int *)(iVar2 + 0x1c) = *(int *)(iVar2 + 0x1c) + 0x96;
-    return iVar2;
+    return;
   }
-  iVar3 = GameMode::get_ModePlay(iVar3,0);
-  if (iVar3 != 5) {
+  iVar5 = GameMode::get_ModePlay(pGVar4,(void *)0x0);
+  if (iVar5 != 5) {
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar3 = GameApp::GetInstance(0,0);
-    if ((iVar3 == 0) || (iVar3 = GameApp::GetGameMode(iVar3,0), iVar3 == 0)) goto LAB_0007e35a;
-    iVar3 = GameMode::get_ModePlay(iVar3,0);
-    if (iVar3 != 6) {
-      return iVar3;
+    pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar3 == (GameApp *)0x0) ||
+       (pGVar4 = GameApp::GetGameMode(pGVar3,(void *)0x0), pGVar4 == (GameMode *)0x0))
+    goto LAB_0007e35a;
+    iVar5 = GameMode::get_ModePlay(pGVar4,(void *)0x0);
+    if (iVar5 != 6) {
+      return;
     }
   }
-  iVar3 = *(int *)(iVar2 + 0x1c) + 100;
-  *(int *)(iVar2 + 0x1c) = iVar3;
-  return iVar3;
+  *(int *)(iVar2 + 0x1c) = *(int *)(iVar2 + 0x1c) + 100;
+  return;
 }
 
 
@@ -469,10 +523,14 @@ LAB_0007e35a:
 // void PlayerVSStatistics__AddSecureFlagScore (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a2a4
 
-void PlayerVSStatistics::AddSecureFlagScore(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::AddSecureFlagScore(PlayerVSStatistics *__this,void *method)
 
 {
   int iVar1;
+  GameApp *pGVar2;
+  GameMode *pGVar3;
   
   if (cRam0141c5c0 == '\x01') {
     iVar1 = *(int *)PTR_DAT_0127cb14;
@@ -485,27 +543,30 @@ void PlayerVSStatistics::AddSecureFlagScore(int param_1)
   if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar1 = GameApp::GetInstance(0,0);
-  if ((iVar1 == 0) || (iVar1 = GameApp::GetGameMode(iVar1,0), iVar1 == 0)) {
+  pGVar2 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar2 == (GameApp *)0x0) ||
+     (pGVar3 = GameApp::GetGameMode(pGVar2,(void *)0x0), pGVar3 == (GameMode *)0x0)) {
 LAB_0007e35a:
     iVar1 = func_0x00e899f0();
     *(int *)(iVar1 + 0x1c) = *(int *)(iVar1 + 0x1c) + 0x96;
     return;
   }
-  iVar1 = GameMode::get_ModePlay(iVar1,0);
+  iVar1 = GameMode::get_ModePlay(pGVar3,(void *)0x0);
   if (iVar1 != 5) {
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    iVar1 = GameApp::GetInstance(0,0);
-    if ((iVar1 == 0) || (iVar1 = GameApp::GetGameMode(iVar1,0), iVar1 == 0)) goto LAB_0007e35a;
-    iVar1 = GameMode::get_ModePlay(iVar1,0);
+    pGVar2 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar2 == (GameApp *)0x0) ||
+       (pGVar3 = GameApp::GetGameMode(pGVar2,(void *)0x0), pGVar3 == (GameMode *)0x0))
+    goto LAB_0007e35a;
+    iVar1 = GameMode::get_ModePlay(pGVar3,(void *)0x0);
     if (iVar1 != 6) {
       return;
     }
   }
-  *(int *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + 100;
+  __this-><Score>k__BackingField = __this-><Score>k__BackingField + 100;
   return;
 }
 
@@ -514,10 +575,12 @@ LAB_0007e35a:
 // void PlayerVSStatistics__AddKillVIPScore (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a360
 
-void PlayerVSStatistics::AddKillVIPScore(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::AddKillVIPScore(PlayerVSStatistics *__this,void *method)
 
 {
-  *(int *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + 0x96;
+  __this-><Score>k__BackingField = __this-><Score>k__BackingField + 0x96;
   return;
 }
 
@@ -526,10 +589,12 @@ void PlayerVSStatistics::AddKillVIPScore(int param_1)
 // void PlayerVSStatistics__AddSecureVIPScore (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a368
 
-void PlayerVSStatistics::AddSecureVIPScore(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::AddSecureVIPScore(PlayerVSStatistics *__this,void *method)
 
 {
-  *(int *)(param_1 + 0x1c) = *(int *)(param_1 + 0x1c) + 100;
+  __this-><Score>k__BackingField = __this-><Score>k__BackingField + 100;
   return;
 }
 
@@ -538,10 +603,12 @@ void PlayerVSStatistics::AddSecureVIPScore(int param_1)
 // void PlayerVSStatistics__AddHitItemScore (PlayerVSStatistics_o* __this, int32_t score, const MethodInfo* method);
 // RVA 0x7a370
 
-void PlayerVSStatistics::AddHitItemScore(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::AddHitItemScore(PlayerVSStatistics *__this,int score,void *method)
 
 {
-  *(int *)(param_1 + 0x1c) = param_2 + *(int *)(param_1 + 0x1c);
+  __this-><Score>k__BackingField = score + __this-><Score>k__BackingField;
   return;
 }
 
@@ -550,15 +617,21 @@ void PlayerVSStatistics::AddHitItemScore(int param_1,int param_2)
 // void PlayerVSStatistics__UpdateCashReward (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a378
 
-void PlayerVSStatistics::UpdateCashReward(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::UpdateCashReward(PlayerVSStatistics *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined4 uVar3;
-  int iVar4;
-  int *piVar5;
+  GameApp *__this_00;
+  GameWorld *__this_01;
+  PVPRewardInfo *pPVar4;
+  int *args;
+  int iVar5;
   undefined4 *puVar6;
+  System_String *message;
   int iVar7;
   int iVar8;
   int extraout_r2;
@@ -566,9 +639,9 @@ void PlayerVSStatistics::UpdateCashReward(int param_1)
   int iVar10;
   undefined8 uVar11;
   undefined8 uVar12;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  int iStack_28;
+  int iStack_24;
+  int iStack_20;
   
   if (cRam0141c5c4 == '\0') {
     uVar3 = func_0x00e8e7f8(0xcd);
@@ -589,100 +662,101 @@ void PlayerVSStatistics::UpdateCashReward(int param_1)
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar4 = GameApp::GetInstance(0,0);
-  if (((iVar4 == 0) || (iVar4 = GameApp::GetGameWorld(iVar4,0), iVar4 == 0)) ||
-     (iVar4 = GameWorld::get_PVPReward(iVar4,0), puVar1 = PTR_DAT_0127c370, iVar4 == 0)) {
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (((__this_00 == (GameApp *)0x0) ||
+      (__this_01 = GameApp::GetGameWorld(__this_00,(void *)0x0), __this_01 == (GameWorld *)0x0)) ||
+     (pPVar4 = GameWorld::get_PVPReward(__this_01,(void *)0x0), puVar1 = PTR_DAT_0127c370,
+     pPVar4 == (PVPRewardInfo *)0x0)) {
 LAB_0007e612:
     func_0x00e899f0();
   }
   else {
-    *(int *)(param_1 + 0x30) =
-         (*(int *)(param_1 + 0x2c) + *(int *)(param_1 + 0x40)) * *(int *)(iVar4 + 0xc) +
-         *(int *)(param_1 + 0x10) * *(int *)(iVar4 + 8);
+    __this-><CashReward>k__BackingField =
+         (__this-><PlayerHit>k__BackingField + __this-><CMIGiftHit>k__BackingField) *
+         pPVar4->cashPerAssist + __this-><Kills>k__BackingField * pPVar4->cashPerKill;
     uVar3 = *(undefined4 *)puVar1;
     func_0x00e87108(uVar3);
-    piVar5 = (int *)func_0x00e860a0(uVar3,6);
-    if (piVar5 == (int *)0x0) goto LAB_0007e612;
-    if (piVar5[3] == 0) {
+    args = (int *)func_0x00e860a0(uVar3,6);
+    if (args == (int *)0x0) goto LAB_0007e612;
+    if (args[3] == 0) {
       func_0x00e89b48();
       func_0x00e89944();
     }
     puVar1 = PTR_DAT_0127d0c4;
     if (*(undefined4 **)PTR_DAT_0127d0c4 == (undefined4 *)0x0) {
-      iVar4 = 0;
+      iVar5 = 0;
 LAB_0007e4ce:
-      piVar5[4] = iVar4;
+      args[4] = iVar5;
       puVar1 = PTR_DAT_0127c318;
-      uStack_20 = *(undefined4 *)(param_1 + 0x30);
-      puVar6 = (undefined4 *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&uStack_20);
-      if ((uint)piVar5[3] < 2) {
+      iStack_20 = __this-><CashReward>k__BackingField;
+      puVar6 = (undefined4 *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStack_20);
+      if ((uint)args[3] < 2) {
         func_0x00e89b48();
         func_0x00e89944();
       }
       if ((puVar6 == (undefined4 *)0x0) ||
-         (iVar4 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),*puVar6), iVar4 != 0)) {
-        piVar5[5] = (int)puVar6;
-        if ((uint)piVar5[3] < 3) {
+         (iVar5 = func_0x00e87760(*(undefined4 *)(*args + 0x18),*puVar6), iVar5 != 0)) {
+        args[5] = (int)puVar6;
+        if ((uint)args[3] < 3) {
           func_0x00e89b48();
           func_0x00e89944();
         }
         puVar2 = PTR_DAT_0127c93c;
         if (*(undefined4 **)PTR_DAT_0127c93c == (undefined4 *)0x0) {
-          iVar4 = 0;
+          iVar5 = 0;
         }
         else {
-          iVar4 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),**(undefined4 **)PTR_DAT_0127c93c)
-          ;
-          if (iVar4 != 1) goto LAB_0007e616;
-          iVar4 = *(int *)puVar2;
+          iVar5 = func_0x00e87760(*(undefined4 *)(*args + 0x18),**(undefined4 **)PTR_DAT_0127c93c);
+          if (iVar5 != 1) goto LAB_0007e616;
+          iVar5 = *(int *)puVar2;
         }
-        piVar5[6] = iVar4;
-        uStack_24 = *(undefined4 *)(param_1 + 0x10);
-        puVar6 = (undefined4 *)func_0x00e91990(*(undefined4 *)puVar1,&uStack_24);
-        if ((uint)piVar5[3] < 4) {
+        args[6] = iVar5;
+        iStack_24 = __this-><Kills>k__BackingField;
+        puVar6 = (undefined4 *)func_0x00e91990(*(undefined4 *)puVar1,&iStack_24);
+        if ((uint)args[3] < 4) {
           func_0x00e89b48();
           func_0x00e89944();
         }
         if ((puVar6 == (undefined4 *)0x0) ||
-           (iVar4 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),*puVar6), iVar4 != 0)) {
-          piVar5[7] = (int)puVar6;
-          if ((uint)piVar5[3] < 5) {
+           (iVar5 = func_0x00e87760(*(undefined4 *)(*args + 0x18),*puVar6), iVar5 != 0)) {
+          args[7] = (int)puVar6;
+          if ((uint)args[3] < 5) {
             func_0x00e89b48();
             func_0x00e89944();
           }
           if (*(undefined4 **)puVar2 == (undefined4 *)0x0) {
-            iVar4 = 0;
+            iVar5 = 0;
           }
           else {
-            iVar4 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),**(undefined4 **)puVar2);
-            if (iVar4 != 1) goto LAB_0007e616;
-            iVar4 = *(int *)puVar2;
+            iVar5 = func_0x00e87760(*(undefined4 *)(*args + 0x18),**(undefined4 **)puVar2);
+            if (iVar5 != 1) goto LAB_0007e616;
+            iVar5 = *(int *)puVar2;
           }
-          piVar5[8] = iVar4;
-          uStack_28 = *(undefined4 *)(param_1 + 0x2c);
-          puVar6 = (undefined4 *)func_0x00e91990(*(undefined4 *)puVar1,&uStack_28);
-          if ((uint)piVar5[3] < 6) {
+          args[8] = iVar5;
+          iStack_28 = __this-><PlayerHit>k__BackingField;
+          puVar6 = (undefined4 *)func_0x00e91990(*(undefined4 *)puVar1,&iStack_28);
+          if ((uint)args[3] < 6) {
             func_0x00e89b48();
             func_0x00e89944();
           }
           if ((puVar6 == (undefined4 *)0x0) ||
-             (iVar4 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),*puVar6), iVar4 != 0)) {
-            piVar5[9] = (int)puVar6;
+             (iVar5 = func_0x00e87760(*(undefined4 *)(*args + 0x18),*puVar6), iVar5 != 0)) {
+            args[9] = (int)puVar6;
             if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
                (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
               func_0x00e97f1c();
             }
-            uVar3 = System.String::Concat(0,piVar5,0);
-            UnityEngine.Debug::Log(0,uVar3,0);
+            message = System.String::Concat((void *)0x0,args,(void *)0x0);
+            UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
             return;
           }
         }
       }
     }
     else {
-      iVar4 = func_0x00e87760(*(undefined4 *)(*piVar5 + 0x18),**(undefined4 **)PTR_DAT_0127d0c4);
-      if (iVar4 == 1) {
-        iVar4 = *(int *)puVar1;
+      iVar5 = func_0x00e87760(*(undefined4 *)(*args + 0x18),**(undefined4 **)PTR_DAT_0127d0c4);
+      if (iVar5 == 1) {
+        iVar5 = *(int *)puVar1;
         goto LAB_0007e4ce;
       }
     }
@@ -692,30 +766,30 @@ LAB_0007e616:
   uVar12 = func_0x00047c54();
   iVar7 = (int)uVar12;
   iVar10 = *(int *)(iVar7 + 0x14);
-  iVar4 = iVar10;
+  iVar5 = iVar10;
   if (iVar10 == 0) {
-    iVar4 = 1;
+    iVar5 = 1;
   }
   switch((int)((ulonglong)uVar12 >> 0x20)) {
   case 3:
     iVar8 = *(int *)(iVar7 + 0x10);
-    uVar12 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
+    uVar12 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
     uVar11 = FixedToFP(CONCAT44(iVar8,iVar8),0,0,0,0x20);
     uVar12 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar12 >> 0x20),(float)uVar11 / (float)uVar12
                                      ),0x41a0000041a00000,2,0x20);
     uVar12 = FPToFixed(uVar12,0,0,3,0x20);
-    iVar4 = iVar8 * 0xc + iVar10 * 6 + (int)uVar12;
+    iVar5 = iVar8 * 0xc + iVar10 * 6 + (int)uVar12;
     goto code_r0x0007e7a6;
   case 4:
     iVar8 = *(int *)(iVar7 + 0x10);
-    uVar12 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
-    iVar4 = 5;
+    uVar12 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
+    iVar5 = 5;
     iVar9 = *(int *)(iVar7 + 0x18);
     uVar11 = FixedToFP(CONCAT44(iVar8,iVar8),0,0,0,0x20);
     if (extraout_r2 != 0) {
-      iVar4 = 10;
+      iVar5 = 10;
     }
-    iVar4 = iVar4 + iVar10 * 5 + iVar8 * 10;
+    iVar5 = iVar5 + iVar10 * 5 + iVar8 * 10;
     uVar12 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar12 >> 0x20),(float)uVar11 / (float)uVar12
                                      ),0x4160000041600000,2,0x20);
     uVar12 = FPToFixed(uVar12,0,0,3,0x20);
@@ -723,13 +797,13 @@ LAB_0007e616:
     goto code_r0x0007e71c;
   case 5:
     iVar8 = *(int *)(iVar7 + 0x10);
-    uVar12 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
-    iVar4 = 5;
+    uVar12 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
+    iVar5 = 5;
     uVar11 = FixedToFP(CONCAT44(iVar8,iVar8),0,0,0,0x20);
     if (extraout_r2 != 0) {
-      iVar4 = 10;
+      iVar5 = 10;
     }
-    iVar4 = iVar8 * 0x32 + iVar10 * 5 + iVar4 + *(int *)(iVar7 + 0x18) * 0x10;
+    iVar5 = iVar8 * 0x32 + iVar10 * 5 + iVar5 + *(int *)(iVar7 + 0x18) * 0x10;
     uVar12 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar12 >> 0x20),(float)uVar11 / (float)uVar12
                                      ),0x4160000041600000,2,0x20);
     uVar12 = FPToFixed(uVar12,0,0,3,0x20);
@@ -737,9 +811,9 @@ LAB_0007e616:
     break;
   case 6:
     iVar8 = *(int *)(iVar7 + 0x10);
-    uVar12 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
+    uVar12 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
     uVar11 = FixedToFP(CONCAT44(iVar8,iVar8),0,0,0,0x20);
-    iVar4 = iVar8 * 0x32 + *(int *)(iVar7 + 0x18) * 0x14 + iVar10 * 6;
+    iVar5 = iVar8 * 0x32 + *(int *)(iVar7 + 0x18) * 0x14 + iVar10 * 6;
     uVar12 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar12 >> 0x20),(float)uVar11 / (float)uVar12
                                      ),0x41a0000041a00000,2,0x20);
     uVar12 = FPToFixed(uVar12,0,0,3,0x20);
@@ -752,27 +826,27 @@ LAB_0007e616:
   case 9:
 code_r0x0007e662:
     iVar8 = *(int *)(iVar7 + 0x10);
-    uVar12 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
-    iVar4 = 5;
+    uVar12 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
+    iVar5 = 5;
     iVar9 = *(int *)(iVar7 + 0x18);
     uVar11 = FixedToFP(CONCAT44(iVar8,iVar8),0,0,0,0x20);
     if (extraout_r2 != 0) {
-      iVar4 = 10;
+      iVar5 = 10;
     }
-    iVar4 = iVar10 * 5 + iVar4 + iVar8 * 10;
+    iVar5 = iVar10 * 5 + iVar5 + iVar8 * 10;
     uVar12 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar12 >> 0x20),(float)uVar11 / (float)uVar12
                                      ),0x4160000041600000,2,0x20);
     uVar12 = FPToFixed(uVar12,0,0,3,0x20);
     iVar10 = (int)uVar12;
 code_r0x0007e71c:
-    iVar4 = iVar4 + iVar9 * 8;
+    iVar5 = iVar5 + iVar9 * 8;
     break;
   default:
     return;
   }
-  iVar4 = iVar4 + iVar10;
+  iVar5 = iVar5 + iVar10;
 code_r0x0007e7a6:
-  *(int *)(iVar7 + 0x20) = iVar4;
+  *(int *)(iVar7 + 0x20) = iVar5;
   return;
 }
 
@@ -781,7 +855,9 @@ code_r0x0007e7a6:
 // void PlayerVSStatistics__CalculateBonus (PlayerVSStatistics_o* __this, int32_t mode, bool win, const MethodInfo* method);
 // RVA 0x7a620
 
-void PlayerVSStatistics::CalculateBonus(int param_1,undefined4 param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::CalculateBonus(PlayerVSStatistics *__this,int mode,bool win,void *method)
 
 {
   int iVar1;
@@ -791,14 +867,14 @@ void PlayerVSStatistics::CalculateBonus(int param_1,undefined4 param_2,int param
   undefined8 uVar5;
   undefined8 uVar6;
   
-  iVar3 = *(int *)(param_1 + 0x14);
+  iVar3 = __this-><Death>k__BackingField;
   iVar4 = iVar3;
   if (iVar3 == 0) {
     iVar4 = 1;
   }
-  switch(param_2) {
+  switch(mode) {
   case 3:
-    iVar1 = *(int *)(param_1 + 0x10);
+    iVar1 = __this-><Kills>k__BackingField;
     uVar5 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
     uVar6 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
     uVar5 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar5 >> 0x20),(float)uVar6 / (float)uVar5),
@@ -807,12 +883,12 @@ void PlayerVSStatistics::CalculateBonus(int param_1,undefined4 param_2,int param
     iVar4 = iVar1 * 0xc + iVar3 * 6 + (int)uVar5;
     goto code_r0x0007e7a6;
   case 4:
-    iVar1 = *(int *)(param_1 + 0x10);
+    iVar1 = __this-><Kills>k__BackingField;
     uVar5 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
     iVar4 = 5;
-    iVar2 = *(int *)(param_1 + 0x18);
+    iVar2 = __this-><Assist>k__BackingField;
     uVar6 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
-    if (param_3 != 0) {
+    if (win) {
       iVar4 = 10;
     }
     iVar4 = iVar4 + iVar3 * 5 + iVar1 * 10;
@@ -822,24 +898,24 @@ void PlayerVSStatistics::CalculateBonus(int param_1,undefined4 param_2,int param
     iVar3 = (int)uVar5;
     goto code_r0x0007e71c;
   case 5:
-    iVar1 = *(int *)(param_1 + 0x10);
+    iVar1 = __this-><Kills>k__BackingField;
     uVar5 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
     iVar4 = 5;
     uVar6 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
-    if (param_3 != 0) {
+    if (win) {
       iVar4 = 10;
     }
-    iVar4 = iVar1 * 0x32 + iVar3 * 5 + iVar4 + *(int *)(param_1 + 0x18) * 0x10;
+    iVar4 = iVar1 * 0x32 + iVar3 * 5 + iVar4 + __this-><Assist>k__BackingField * 0x10;
     uVar5 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar5 >> 0x20),(float)uVar6 / (float)uVar5),
                             0x4160000041600000,2,0x20);
     uVar5 = FPToFixed(uVar5,0,0,3,0x20);
     iVar3 = (int)uVar5;
     break;
   case 6:
-    iVar1 = *(int *)(param_1 + 0x10);
+    iVar1 = __this-><Kills>k__BackingField;
     uVar5 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
     uVar6 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
-    iVar4 = iVar1 * 0x32 + *(int *)(param_1 + 0x18) * 0x14 + iVar3 * 6;
+    iVar4 = iVar1 * 0x32 + __this-><Assist>k__BackingField * 0x14 + iVar3 * 6;
     uVar5 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar5 >> 0x20),(float)uVar6 / (float)uVar5),
                             0x41a0000041a00000,2,0x20);
     uVar5 = FPToFixed(uVar5,0,0,3,0x20);
@@ -851,12 +927,12 @@ void PlayerVSStatistics::CalculateBonus(int param_1,undefined4 param_2,int param
     goto code_r0x0007e662;
   case 9:
 code_r0x0007e662:
-    iVar1 = *(int *)(param_1 + 0x10);
+    iVar1 = __this-><Kills>k__BackingField;
     uVar5 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
     iVar4 = 5;
-    iVar2 = *(int *)(param_1 + 0x18);
+    iVar2 = __this-><Assist>k__BackingField;
     uVar6 = FixedToFP(CONCAT44(iVar1,iVar1),0,0,0,0x20);
-    if (param_3 != 0) {
+    if (win) {
       iVar4 = 10;
     }
     iVar4 = iVar3 * 5 + iVar4 + iVar1 * 10;
@@ -872,7 +948,7 @@ code_r0x0007e71c:
   }
   iVar4 = iVar4 + iVar3;
 code_r0x0007e7a6:
-  *(int *)(param_1 + 0x20) = iVar4;
+  __this-><Bonus>k__BackingField = iVar4;
   return;
 }
 
@@ -881,29 +957,31 @@ code_r0x0007e7a6:
 // void PlayerVSStatistics__ClearAll (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x7a7ac
 
-void PlayerVSStatistics::ClearAll(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerVSStatistics::ClearAll(PlayerVSStatistics *__this,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
+  int iVar1;
+  int iVar2;
+  int iVar3;
   
-  uVar1 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uVar2 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uVar3 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  *(undefined4 *)(param_1 + 0x40) = 0;
-  *(undefined4 *)(param_1 + 0x30) = 0;
-  *(undefined4 *)(param_1 + 0x34) = uVar1;
-  *(undefined4 *)(param_1 + 0x38) = uVar2;
-  *(undefined4 *)(param_1 + 0x3c) = uVar3;
-  *(undefined4 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x24) = uVar1;
-  *(undefined4 *)(param_1 + 0x28) = uVar2;
-  *(undefined4 *)(param_1 + 0x2c) = uVar3;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = uVar1;
-  *(undefined4 *)(param_1 + 0x18) = uVar2;
-  *(undefined4 *)(param_1 + 0x1c) = uVar3;
+  iVar1 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  iVar2 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  iVar3 = *(int *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  __this-><CMIGiftHit>k__BackingField = 0;
+  __this-><CashReward>k__BackingField = 0;
+  __this-><SecureFlags>k__BackingField = iVar1;
+  __this-><AssistFlags>k__BackingField = iVar2;
+  __this-><VIPAssist>k__BackingField = iVar3;
+  __this-><Bonus>k__BackingField = 0;
+  __this-><Combo>k__BackingField = iVar1;
+  __this-><TotalCombo>k__BackingField = iVar2;
+  __this-><PlayerHit>k__BackingField = iVar3;
+  __this-><Kills>k__BackingField = 0;
+  __this-><Death>k__BackingField = iVar1;
+  __this-><Assist>k__BackingField = iVar2;
+  __this-><Score>k__BackingField = iVar3;
   return;
 }
 

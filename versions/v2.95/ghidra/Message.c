@@ -1,10 +1,12 @@
 // Message - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void Message___ctor (Message_o* __this, const MethodInfo* method);
 // RVA 0x1a035c
 
-void Message::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Message::_ctor(Message *__this,void *method)
 
 {
   return;
@@ -15,22 +17,20 @@ void Message::_ctor(void)
 // void Message___ctor (Message_o* __this, uint8_t _class, System_Byte_array* content, const MethodInfo* method);
 // RVA 0x1a0364
 
-undefined4 Message::_ctor(int param_1,undefined1 param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Message::_ctor(Message *__this,byte _class,void *content,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  
-  System.Object::_ctor(param_1,0);
-  *(undefined1 *)(param_1 + 8) = param_2;
-  if (param_3 == 0) {
-    iVar2 = func_0x00e899f0();
-    return *(undefined4 *)(iVar2 + 0xc);
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->_class = _class;
+  if (content == (void *)0x0) {
+    func_0x00e899f0();
+    return;
   }
-  uVar1 = *(undefined4 *)(param_3 + 0xc);
-  *(char *)(param_1 + 9) = (char)uVar1;
-  *(int *)(param_1 + 0xc) = param_3;
-  return uVar1;
+  __this->_size = (byte)*(undefined4 *)((int)content + 0xc);
+  __this->_content = content;
+  return;
 }
 
 
@@ -38,10 +38,12 @@ undefined4 Message::_ctor(int param_1,undefined1 param_2,int param_3)
 // System_Byte_array* Message__get_Content (Message_o* __this, const MethodInfo* method);
 // RVA 0x1a0388
 
-undefined4 Message::get_Content(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * Message::get_Content(Message *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this->_content;
 }
 
 
@@ -49,10 +51,12 @@ undefined4 Message::get_Content(int param_1)
 // void Message__set_Content (Message_o* __this, System_Byte_array* value, const MethodInfo* method);
 // RVA 0x1a038c
 
-void Message::set_Content(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Message::set_Content(Message *__this,void *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this->_content = value;
   return;
 }
 
@@ -61,10 +65,12 @@ void Message::set_Content(int param_1,undefined4 param_2)
 // uint8_t Message__get_Size (Message_o* __this, const MethodInfo* method);
 // RVA 0x1a0390
 
-undefined1 Message::get_Size(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Message::get_Size(Message *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 9);
+  return __this->_size;
 }
 
 
@@ -72,10 +78,12 @@ undefined1 Message::get_Size(int param_1)
 // void Message__set_Size (Message_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x1a0394
 
-void Message::set_Size(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Message::set_Size(Message *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 9) = param_2;
+  __this->_size = value;
   return;
 }
 
@@ -84,10 +92,12 @@ void Message::set_Size(int param_1,undefined1 param_2)
 // uint8_t Message__get_Class (Message_o* __this, const MethodInfo* method);
 // RVA 0x1a0398
 
-undefined1 Message::get_Class(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Message::get_Class(Message *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 8);
+  return __this->_class;
 }
 
 
@@ -95,10 +105,12 @@ undefined1 Message::get_Class(int param_1)
 // void Message__set_Class (Message_o* __this, uint8_t value, const MethodInfo* method);
 // RVA 0x1a039c
 
-void Message::set_Class(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Message::set_Class(Message *__this,byte value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 8) = param_2;
+  __this->_class = value;
   return;
 }
 
@@ -125,17 +137,18 @@ void Message::set_Class(int param_1,undefined1 param_2)
 /* WARNING: Removing unreachable block (ram,0x001a487e) */
 /* WARNING: Removing unreachable block (ram,0x001a48b0) */
 /* WARNING: Removing unreachable block (ram,0x001a48ca) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 Message::ToBytes(int param_1)
+void * Message::ToBytes(Message *__this,void *method)
 
 {
   char cVar1;
-  int iVar2;
+  Message *pMVar2;
   undefined4 uVar3;
   undefined1 auStack_e0 [8];
   uint uStack_d8;
-  int iStack_d4;
-  int iStack_d0;
+  Message *pMStack_d4;
+  System_IO_BinaryWriter *pSStack_d0;
   undefined4 uStack_cc;
   undefined4 *puStack_c8;
   undefined4 uStack_c4;
@@ -148,24 +161,24 @@ undefined4 Message::ToBytes(int param_1)
   undefined4 *puStack_a8;
   undefined4 uStack_a4;
   undefined4 *puStack_a0;
-  int iStack_9c;
-  undefined4 uStack_98;
+  System_IO_MemoryStream *pSStack_9c;
+  void *pvStack_98;
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   cVar1 = cRam0141dd54;
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = auStack_e0;
-  iStack_78 = iRam001a462c + 0x1a43d8;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam001a4630 | 1) + 0x1a43f0;
-  iStack_d4 = param_1;
+  puStack_78 = &UNK_0125ab58;
+  puStack_70 = &UNK_001a4539;
+  pMStack_d4 = __this;
   __Unwind_SjLj_Register(auStack_94);
   if (cVar1 == '\0') {
     uStack_90 = 0xffffffff;
@@ -180,69 +193,69 @@ undefined4 Message::ToBytes(int param_1)
     cRam0141dd54 = '\x01';
   }
   uStack_90 = 0xffffffff;
-  iStack_9c = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
+  pSStack_9c = (System_IO_MemoryStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
   uStack_90 = 0xffffffff;
-  System.IO.MemoryStream::_ctor(iStack_9c,0);
-  uStack_98 = 0;
+  System.IO.MemoryStream::_ctor(pSStack_9c,(void *)0x0);
+  pvStack_98 = (void *)0x0;
   uStack_90 = 1;
-  iStack_d0 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
-  uStack_98 = 0;
+  pSStack_d0 = (System_IO_BinaryWriter *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
+  pvStack_98 = (void *)0x0;
   uStack_90 = 2;
-  System.IO.BinaryWriter::_ctor(iStack_d0,iStack_9c,0);
-  if (iStack_d0 == 0) {
-    uStack_98 = 0;
+  System.IO.BinaryWriter::_ctor(pSStack_d0,(System_IO_Stream *)pSStack_9c,(void *)0x0);
+  if (pSStack_d0 == (System_IO_BinaryWriter *)0x0) {
+    pvStack_98 = (void *)0x0;
     uStack_90 = 3;
     func_0x00e899f0();
   }
-  uStack_d8 = (uint)*(byte *)(iStack_d4 + 8);
-  uStack_98 = 0;
+  uStack_d8 = (uint)pMStack_d4->_class;
+  pvStack_98 = (void *)0x0;
   uStack_90 = 4;
   func_0x00e97d5c(&uStack_cc,9);
-  uStack_98 = 0;
+  pvStack_98 = (void *)0x0;
   uStack_90 = 5;
   (*(code *)*puStack_c8)(uStack_cc,uStack_d8);
-  uStack_d8 = (uint)*(byte *)(iStack_d4 + 9);
-  uStack_98 = 0;
+  uStack_d8 = (uint)pMStack_d4->_size;
+  pvStack_98 = (void *)0x0;
   uStack_90 = 6;
-  func_0x00e97d5c(&uStack_c4,9,iStack_d0);
-  uStack_98 = 0;
+  func_0x00e97d5c(&uStack_c4,9,pSStack_d0);
+  pvStack_98 = (void *)0x0;
   uStack_90 = 7;
   (*(code *)*puStack_c0)(uStack_c4,uStack_d8);
-  if (*(char *)(iStack_d4 + 9) != '\0') {
-    iStack_d4 = *(int *)(iStack_d4 + 0xc);
-    uStack_98 = 0;
+  if (pMStack_d4->_size != 0) {
+    pMStack_d4 = pMStack_d4->_content;
+    pvStack_98 = (void *)0x0;
     uStack_90 = 8;
-    func_0x00e97d5c(&uStack_bc,10,iStack_d0);
-    uStack_98 = 0;
+    func_0x00e97d5c(&uStack_bc,10,pSStack_d0);
+    pvStack_98 = (void *)0x0;
     uStack_90 = 9;
-    (*(code *)*puStack_b8)(uStack_bc,iStack_d4);
+    (*(code *)*puStack_b8)(uStack_bc,pMStack_d4);
   }
-  if (iStack_9c == 0) {
-    uStack_98 = 0;
+  if (pSStack_9c == (System_IO_MemoryStream *)0x0) {
+    pvStack_98 = (void *)0x0;
     uStack_90 = 10;
     func_0x00e899f0();
   }
-  uStack_98 = 0;
+  pvStack_98 = (void *)0x0;
   uStack_90 = 0xb;
-  func_0x00e97d5c(&uStack_b4,0x1c,iStack_9c);
-  uStack_98 = 0;
+  func_0x00e97d5c(&uStack_b4,0x1c,pSStack_9c);
+  pvStack_98 = (void *)0x0;
   uStack_90 = 0xc;
-  iStack_d4 = (*(code *)*puStack_b0)(uStack_b4);
+  pMStack_d4 = (Message *)(*(code *)*puStack_b0)(uStack_b4);
   uStack_90 = 0xd;
-  uStack_98 = iStack_d4;
-  func_0x00e97d5c(&uStack_ac,5,iStack_d0);
-  uStack_98 = iStack_d4;
+  pvStack_98 = pMStack_d4;
+  func_0x00e97d5c(&uStack_ac,5,pSStack_d0);
+  pvStack_98 = pMStack_d4;
   uStack_90 = 0xe;
   (*(code *)*puStack_a8)(uStack_ac);
-  iVar2 = iStack_d4;
-  if (iStack_9c != 0) {
+  pMVar2 = pMStack_d4;
+  if (pSStack_9c != (System_IO_MemoryStream *)0x0) {
     uStack_90 = 0xffffffff;
-    func_0x00e97d9c(&uStack_a4,0,*(undefined4 *)PTR_DAT_0127c314,iStack_9c);
+    func_0x00e97d9c(&uStack_a4,0,*(undefined4 *)PTR_DAT_0127c314,pSStack_9c);
     uStack_90 = 0xffffffff;
     (*(code *)*puStack_a0)(uStack_a4);
   }
   __Unwind_SjLj_Unregister(auStack_94);
-  return iVar2;
+  return pMVar2;
 }
 
 
@@ -254,17 +267,20 @@ undefined4 Message::ToBytes(int param_1)
 /* WARNING: Removing unreachable block (ram,0x001a487e) */
 /* WARNING: Removing unreachable block (ram,0x001a48b0) */
 /* WARNING: Removing unreachable block (ram,0x001a48ca) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int Message::FromBytes(undefined4 param_1,undefined4 param_2)
+Message * Message::FromBytes(void *__this,void *Buffer,void *method)
 
 {
   char cVar1;
-  undefined1 uVar2;
-  undefined4 uVar3;
-  int iVar4;
+  Message *pMVar2;
+  byte bVar3;
+  undefined4 uVar4;
+  int iVar5;
+  void *pvVar6;
   undefined1 auStack_d0 [4];
   int iStack_cc;
-  int iStack_c8;
+  System_IO_BinaryReader *pSStack_c8;
   undefined4 uStack_c4;
   undefined4 *puStack_c0;
   undefined4 uStack_bc;
@@ -275,90 +291,90 @@ int Message::FromBytes(undefined4 param_1,undefined4 param_2)
   undefined4 *puStack_a8;
   undefined4 uStack_a4;
   undefined4 *puStack_a0;
-  int iStack_9c;
-  int iStack_98;
+  Message *pMStack_9c;
+  System_IO_MemoryStream *pSStack_98;
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   cVar1 = cRam0141dd58;
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = auStack_d0;
-  iStack_78 = iRam001a4894 + 0x1a466c;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam001a4898 | 1) + 0x1a4684;
+  puStack_78 = &UNK_0125ab80;
+  puStack_70 = &UNK_001a478f;
   __Unwind_SjLj_Register(auStack_94);
   if (cVar1 == '\0') {
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x302);
-    *(undefined4 *)PTR_DAT_0127e7f8 = uVar3;
+    uVar4 = func_0x00e8e7f8(0x302);
+    *(undefined4 *)PTR_DAT_0127e7f8 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar3;
+    uVar4 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(0x156);
-    *(undefined4 *)PTR_DAT_0127d680 = uVar3;
+    uVar4 = func_0x00e8e7f8(0x156);
+    *(undefined4 *)PTR_DAT_0127d680 = uVar4;
     uStack_90 = 0xffffffff;
-    uVar3 = func_0x00e8e7f8(7);
-    *(undefined4 *)PTR_DAT_0127c314 = uVar3;
+    uVar4 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar4;
     cRam0141dd58 = '\x01';
   }
   uStack_90 = 0xffffffff;
-  iStack_9c = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e7f8);
+  pMStack_9c = (Message *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e7f8);
   uStack_90 = 0xffffffff;
-  System.Object::_ctor(iStack_9c,0);
+  System.Object::_ctor(pMStack_9c,(void *)0x0);
   uStack_90 = 0xffffffff;
-  iStack_98 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
+  pSStack_98 = (System_IO_MemoryStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
   uStack_90 = 0xffffffff;
-  System.IO.MemoryStream::_ctor(iStack_98,param_2,0);
+  System.IO.MemoryStream::_ctor(pSStack_98,Buffer,(void *)0x0);
   uStack_90 = 1;
-  iStack_c8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d680);
+  pSStack_c8 = (System_IO_BinaryReader *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d680);
   uStack_90 = 2;
-  System.IO.BinaryReader::_ctor(iStack_c8,iStack_98,0);
-  if (iStack_c8 == 0) {
+  System.IO.BinaryReader::_ctor(pSStack_c8,(System_IO_Stream *)pSStack_98,(void *)0x0);
+  if (pSStack_c8 == (System_IO_BinaryReader *)0x0) {
     uStack_90 = 3;
     func_0x00e899f0();
   }
   uStack_90 = 4;
   func_0x00e97d5c(&uStack_c4,0xd);
   uStack_90 = 5;
-  uVar2 = (*(code *)*puStack_c0)(uStack_c4);
-  if (iStack_9c == 0) {
+  bVar3 = (*(code *)*puStack_c0)(uStack_c4);
+  if (pMStack_9c == (Message *)0x0) {
     uStack_90 = 6;
-    uVar2 = func_0x00e899f0();
+    bVar3 = func_0x00e899f0();
   }
-  *(undefined1 *)(iStack_9c + 8) = uVar2;
+  pMStack_9c->_class = bVar3;
   uStack_90 = 7;
-  func_0x00e97d5c(&uStack_bc,0xd,iStack_c8);
+  func_0x00e97d5c(&uStack_bc,0xd,pSStack_c8);
   uStack_90 = 8;
-  iVar4 = (*(code *)*puStack_b8)(uStack_bc);
-  *(char *)(iStack_9c + 9) = (char)iVar4;
-  if (iVar4 != 0) {
+  iVar5 = (*(code *)*puStack_b8)(uStack_bc);
+  pMStack_9c->_size = (byte)iVar5;
+  if (iVar5 != 0) {
     uStack_90 = 9;
-    iStack_cc = iVar4;
-    func_0x00e97d5c(&uStack_b4,0xe,iStack_c8);
+    iStack_cc = iVar5;
+    func_0x00e97d5c(&uStack_b4,0xe,pSStack_c8);
     uStack_90 = 10;
-    uVar3 = (*(code *)*puStack_b0)(uStack_b4,iStack_cc);
-    *(undefined4 *)(iStack_9c + 0xc) = uVar3;
+    pvVar6 = (void *)(*(code *)*puStack_b0)(uStack_b4,iStack_cc);
+    pMStack_9c->_content = pvVar6;
   }
   uStack_90 = 0xb;
-  func_0x00e97d5c(&uStack_ac,6,iStack_c8);
+  func_0x00e97d5c(&uStack_ac,6,pSStack_c8);
   uStack_90 = 0xc;
   (*(code *)*puStack_a8)(uStack_ac);
-  if (iStack_98 != 0) {
+  if (pSStack_98 != (System_IO_MemoryStream *)0x0) {
     uStack_90 = 0xffffffff;
-    func_0x00e97d9c(&uStack_a4,0,*(undefined4 *)PTR_DAT_0127c314,iStack_98);
+    func_0x00e97d9c(&uStack_a4,0,*(undefined4 *)PTR_DAT_0127c314,pSStack_98);
     uStack_90 = 0xffffffff;
     (*(code *)*puStack_a0)(uStack_a4);
   }
-  iVar4 = iStack_9c;
+  pMVar2 = pMStack_9c;
   __Unwind_SjLj_Unregister(auStack_94);
-  return iVar4;
+  return pMVar2;
 }
 
 

@@ -1,10 +1,12 @@
 // VSMath - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void VSMath___ctor (VSMath_o* __this, const MethodInfo* method);
 // RVA 0x188ae0
 
-void VSMath::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSMath::_ctor(VSMath *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void VSMath::_ctor(void)
 // void VSMath___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x188ae8
 
-void VSMath::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSMath::_cctor(void *__this,void *method)
 
 {
   int iVar1;
@@ -58,11 +62,14 @@ void VSMath::_cctor(void)
 // float VSMath__GetDamageInVS (Il2CppObject* __this, float damage, const MethodInfo* method);
 // RVA 0x188bb8
 
-undefined4 VSMath::GetDamageInVS(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSMath::GetDamageInVS(void *__this,float damage,void *method)
 
 {
   int iVar1;
   undefined4 uVar2;
+  float extraout_s0;
   undefined8 uVar3;
   
   if (cRam0141da98 == '\x01') {
@@ -72,14 +79,15 @@ undefined4 VSMath::GetDamageInVS(undefined4 param_1,undefined4 param_2)
     iVar1 = func_0x00e8e7f8(0xdd);
     *(int *)PTR_DAT_0127cd10 = iVar1;
     cRam0141da98 = '\x01';
+    damage = extraout_s0;
   }
   if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
-    func_0x00e97f1c();
+    damage = (float)func_0x00e97f1c();
     iVar1 = *(int *)PTR_DAT_0127cd10;
   }
-  uVar2 = _powf(param_2,*(undefined4 *)(*(int *)(iVar1 + 0x50) + 4));
+  uVar2 = _powf(damage,method,*(undefined4 *)(*(int *)(iVar1 + 0x50) + 4));
   uVar3 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x4120000041200000,2,0x20);
-  return (int)uVar3;
+  return (float)uVar3;
 }
 
 
@@ -87,9 +95,9 @@ undefined4 VSMath::GetDamageInVS(undefined4 param_1,undefined4 param_2)
 // int32_t VSMath__GetHpInVS (Il2CppObject* __this, int32_t hp, const MethodInfo* method);
 // RVA 0x188c34
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 VSMath::GetHpInVS(undefined4 param_1,undefined4 param_2)
+int VSMath::GetHpInVS(void *__this,int hp,void *method)
 
 {
   int iVar1;
@@ -109,10 +117,10 @@ undefined4 VSMath::GetHpInVS(undefined4 param_1,undefined4 param_2)
     func_0x00e97f1c();
     iVar1 = *(int *)PTR_DAT_0127cd10;
   }
-  uVar3 = FixedToFP(CONCAT44(param_2,param_2),0,0,0,0x20);
+  uVar3 = FixedToFP(CONCAT44(hp,hp),0,0,0,0x20);
   uVar2 = _powf((int)uVar3,**(undefined4 **)(iVar1 + 0x50));
   uVar3 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,2,0x20);
-  uVar3 = FloatVectorAdd(uVar3,CONCAT44(extraout_s1,_UNK_0018ccc8),2);
+  uVar3 = FloatVectorAdd(uVar3,CONCAT44(extraout_s1,0x43960000),2);
   uVar3 = FPToFixed(uVar3,0,0,3,0x20);
   return (int)uVar3;
 }
@@ -122,10 +130,12 @@ undefined4 VSMath::GetHpInVS(undefined4 param_1,undefined4 param_2)
 // float VSMath__GetRecoverInVS (Il2CppObject* __this, float recover, const MethodInfo* method);
 // RVA 0x188ccc
 
-float VSMath::GetRecoverInVS(undefined4 param_1,float param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSMath::GetRecoverInVS(void *__this,float recover,void *method)
 
 {
-  return param_2 / 12.0;
+  return (float)method / 12.0;
 }
 
 
@@ -133,13 +143,15 @@ float VSMath::GetRecoverInVS(undefined4 param_1,float param_2)
 // float VSMath__GetAutoRecoverInVS (Il2CppObject* __this, float autoRecover, const MethodInfo* method);
 // RVA 0x188ce0
 
-undefined4 VSMath::GetAutoRecoverInVS(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSMath::GetAutoRecoverInVS(void *__this,float autoRecover,void *method)
 
 {
   undefined8 uVar1;
   
-  uVar1 = FloatVectorMult(CONCAT44(param_2,param_2),0x3e0000003e000000,2,0x20);
-  return (int)uVar1;
+  uVar1 = FloatVectorMult(CONCAT44(method,method),0x3e0000003e000000,2,0x20);
+  return (float)uVar1;
 }
 
 
@@ -147,13 +159,15 @@ undefined4 VSMath::GetAutoRecoverInVS(undefined4 param_1,undefined4 param_2)
 // float VSMath__GetKillRecoverInVS (Il2CppObject* __this, float killRecover, const MethodInfo* method);
 // RVA 0x188cf4
 
-undefined4 VSMath::GetKillRecoverInVS(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSMath::GetKillRecoverInVS(void *__this,float killRecover,void *method)
 
 {
   undefined8 uVar1;
   
-  uVar1 = FloatVectorMult(CONCAT44(param_2,param_2),0x4080000040800000,2,0x20);
-  return (int)uVar1;
+  uVar1 = FloatVectorMult(CONCAT44(method,method),0x4080000040800000,2,0x20);
+  return (float)uVar1;
 }
 
 
@@ -161,17 +175,16 @@ undefined4 VSMath::GetKillRecoverInVS(undefined4 param_1,undefined4 param_2)
 // float VSMath__GetExplodeRadiusInVS (Il2CppObject* __this, float radius, const MethodInfo* method);
 // RVA 0x188d08
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 VSMath::GetExplodeRadiusInVS(undefined4 param_1,undefined4 param_2)
+float VSMath::GetExplodeRadiusInVS(void *__this,float radius,void *method)
 
 {
-  undefined8 in_d0;
+  undefined4 in_s1;
   undefined8 uVar1;
   
-  uVar1 = FloatVectorMult(CONCAT44(param_2,param_2),
-                          CONCAT44((int)((ulonglong)in_d0 >> 0x20),_UNK_0018cd1c),2,0x20);
-  return (int)uVar1;
+  uVar1 = FloatVectorMult(CONCAT44(method,method),CONCAT44(in_s1,0x3f2b851f),2,0x20);
+  return (float)uVar1;
 }
 
 
@@ -179,13 +192,15 @@ undefined4 VSMath::GetExplodeRadiusInVS(undefined4 param_1,undefined4 param_2)
 // float VSMath__GetFlyGrenadeRadiusInVS (Il2CppObject* __this, float radius, const MethodInfo* method);
 // RVA 0x188d20
 
-undefined4 VSMath::GetFlyGrenadeRadiusInVS(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float VSMath::GetFlyGrenadeRadiusInVS(void *__this,float radius,void *method)
 
 {
   undefined8 uVar1;
   
-  uVar1 = FloatVectorMult(CONCAT44(param_2,param_2),0x3f0000003f000000,2,0x20);
-  return (int)uVar1;
+  uVar1 = FloatVectorMult(CONCAT44(method,method),0x3f0000003f000000,2,0x20);
+  return (float)uVar1;
 }
 
 

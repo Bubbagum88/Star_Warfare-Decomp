@@ -1,43 +1,46 @@
 // MithrilRewardsScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void MithrilRewardsScript__ChangeValue (MithrilRewardsScript_o* __this, int32_t a, int32_t b, System_Char_array** randomCode, const MethodInfo* method);
 // RVA 0x196e30
 
-void MithrilRewardsScript::ChangeValue(undefined4 param_1,uint param_2,uint param_3,int *param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::ChangeValue
+               (MithrilRewardsScript *__this,int a,int b,void *randomCode,void *method)
 
 {
   undefined2 uVar1;
   int iVar2;
   
-  iVar2 = *param_4;
+  iVar2 = *(int *)randomCode;
   if (iVar2 != 0) {
-    if (*(uint *)(iVar2 + 0xc) <= param_2) {
+    if (*(uint *)(iVar2 + 0xc) <= (uint)a) {
       func_0x00e89b48();
       func_0x00e89944();
-      iVar2 = *param_4;
+      iVar2 = *(int *)randomCode;
       if (iVar2 == 0) goto LAB_0019aeb6;
     }
-    uVar1 = *(undefined2 *)(iVar2 + param_2 * 2 + 0x10);
-    if (*(uint *)(iVar2 + 0xc) <= param_3) {
+    uVar1 = *(undefined2 *)(iVar2 + a * 2 + 0x10);
+    if (*(uint *)(iVar2 + 0xc) <= (uint)b) {
       func_0x00e89b48();
       func_0x00e89944();
-      iVar2 = *param_4;
+      iVar2 = *(int *)randomCode;
     }
     if (iVar2 != 0) {
-      if (*(uint *)(iVar2 + 0xc) <= param_2) {
+      if (*(uint *)(iVar2 + 0xc) <= (uint)a) {
         func_0x00e89b48();
         func_0x00e89944();
-        iVar2 = *param_4;
+        iVar2 = *(int *)randomCode;
       }
-      *(undefined2 *)(iVar2 + 0x10 + param_2 * 2) = *(undefined2 *)(iVar2 + 0x10 + param_3 * 2);
+      *(undefined2 *)(iVar2 + 0x10 + a * 2) = *(undefined2 *)(iVar2 + 0x10 + b * 2);
       if (iVar2 != 0) {
-        if (*(uint *)(iVar2 + 0xc) <= param_3) {
+        if (*(uint *)(iVar2 + 0xc) <= (uint)b) {
           func_0x00e89b48();
           func_0x00e89944();
-          iVar2 = *param_4;
+          iVar2 = *(int *)randomCode;
         }
-        *(undefined2 *)(iVar2 + param_3 * 2 + 0x10) = uVar1;
+        *(undefined2 *)(iVar2 + b * 2 + 0x10) = uVar1;
         return;
       }
     }
@@ -53,7 +56,9 @@ LAB_0019aeb6:
 // void MithrilRewardsScript___ctor (MithrilRewardsScript_o* __this, const MethodInfo* method);
 // RVA 0x196f14
 
-void MithrilRewardsScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::_ctor(MithrilRewardsScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -61,7 +66,7 @@ void MithrilRewardsScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -70,7 +75,9 @@ void MithrilRewardsScript::_ctor(undefined4 param_1)
 // void MithrilRewardsScript___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x196f1c
 
-void MithrilRewardsScript::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::_cctor(void *__this,void *method)
 
 {
   int iVar1;
@@ -92,7 +99,9 @@ void MithrilRewardsScript::_cctor(void)
 // void MithrilRewardsScript__Start (MithrilRewardsScript_o* __this, const MethodInfo* method);
 // RVA 0x196f64
 
-void MithrilRewardsScript::Start(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::Start(MithrilRewardsScript *__this,void *method)
 
 {
   if (puRam0141dc50 == (undefined *)0x0) {
@@ -108,43 +117,47 @@ void MithrilRewardsScript::Start(void)
 
 /* WARNING: Removing unreachable block (ram,0x0015989a) */
 /* WARNING: Removing unreachable block (ram,0x001598a2) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined * MithrilRewardsScript::Update(void)
+void MithrilRewardsScript::Update(MithrilRewardsScript *__this,void *method)
 
 {
   undefined *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  undefined4 *puVar4;
-  int iVar5;
-  uint uVar6;
-  undefined4 *puVar7;
-  undefined4 uVar8;
-  int iVar9;
-  undefined4 *puVar10;
+  undefined *puVar2;
+  char cVar3;
+  bool bVar4;
+  System_IO_FileStream *stream;
+  void *md5;
+  System_IO_BinaryReader *pSVar5;
+  undefined *iapName;
+  void *pvVar6;
+  System_String *pSVar7;
+  GameApp *pGVar8;
+  UserState *pUVar9;
+  undefined4 uVar10;
   int iVar11;
-  undefined *puVar12;
-  undefined1 *puVar13;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  uint extraout_r1_01;
+  IAPManager *pIVar12;
+  undefined *puVar13;
   undefined *puVar14;
-  undefined4 extraout_r1_02;
-  undefined4 extraout_r1_03;
-  undefined4 extraout_r1_04;
-  undefined4 uVar15;
-  int extraout_r2;
-  undefined8 *puVar16;
-  undefined4 *unaff_r5;
-  code *pcVar17;
-  undefined4 uVar18;
-  code *unaff_r6;
-  undefined4 *******pppppppuVar19;
-  undefined *puVar20;
-  undefined4 *unaff_r8;
-  undefined4 *unaff_r10;
-  undefined4 *unaff_r11;
-  undefined4 **ppuVar21;
+  void *method_00;
+  System_String *s;
+  System_String *s_00;
+  System_String *s_01;
+  System_String *pSVar15;
+  System_String *pSVar16;
+  void *method_01;
+  System_IO_FileStream *pSVar17;
+  undefined8 *puVar18;
+  NetworkManager *pNVar19;
+  undefined *unaff_r5;
+  code *pcVar20;
+  System_IO_BinaryWriter *unaff_r6;
+  undefined4 ******ppppppuVar21;
+  System_Text_Encoding *pSVar22;
+  undefined4 unaff_r8;
+  System_String *unaff_r10;
+  undefined *unaff_r11;
+  undefined1 *puVar23;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
@@ -153,771 +166,153 @@ undefined * MithrilRewardsScript::Update(void)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
-  longlong lVar22;
-  ulonglong uVar23;
-  ulonglong uVar24;
-  undefined8 uVar25;
-  undefined4 *puStack_40;
-  code *pcStack_38;
-  undefined4 *puStack_34;
-  undefined4 *puStack_30;
-  undefined4 *puStack_2c;
-  undefined4 *******pppppppuStack_28;
+  undefined *puStack_40;
+  undefined4 uStack_38;
+  undefined4 *puVar24;
+  undefined *puStack_2c;
+  undefined4 ******ppppppuStack_28;
   undefined4 uStack_24;
   
   if (cRam0141dca0 == '\0') {
-    uVar8 = func_0x00e8e7f8(0x2db);
-    *(undefined4 *)PTR_DAT_0127e7fc = uVar8;
-    uVar8 = func_0x00e8e7f8(0x287);
-    *(undefined4 *)PTR_DAT_0127e228 = uVar8;
+    uVar10 = func_0x00e8e7f8(0x2db);
+    *(undefined4 *)PTR_DAT_0127e7fc = uVar10;
+    uVar10 = func_0x00e8e7f8(0x287);
+    *(undefined4 *)PTR_DAT_0127e228 = uVar10;
     cRam0141dca0 = '\x01';
   }
-  puVar7 = (undefined4 *)PTR_DAT_0127e7fc;
-  iVar9 = *(int *)PTR_DAT_0127e7fc;
-  if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+  puVar14 = PTR_DAT_0127e7fc;
+  iVar11 = *(int *)PTR_DAT_0127e7fc;
+  if (((*(byte *)(iVar11 + 0xad) & 1) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar9 = *puVar7;
+    iVar11 = *(int *)puVar14;
   }
-  if (*(char *)(*(int *)(iVar9 + 0x50) + 1) == '\0') {
-    return (undefined *)0x0;
+  if (*(char *)(*(int *)(iVar11 + 0x50) + 1) == '\0') {
+    return;
   }
   if (((*(byte *)(*(int *)PTR_DAT_0127e228 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127e228 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar25 = IAPManager::GetInstance(0,0);
-  iVar9 = (int)uVar25;
-  if (iVar9 != 0) {
-    puVar14 = (undefined *)0x0;
-    uVar6 = (uint)bRam0141d87c;
-    if (uVar6 == 0) {
-      uVar8 = func_0x00e8e7f8(0x285);
-      *(undefined4 *)PTR_DAT_0127e22c = uVar8;
-      uVar8 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-      uVar8 = func_0x00e8e7f8(0xcd);
-      *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
-      uVar8 = func_0x00e8e864(0x8000017e);
-      *(undefined4 *)PTR_DAT_0127e3c4 = uVar8;
-      uVar6 = func_0x00e8f1d0(0x37d);
-      puVar14 = PTR_DAT_0127e600;
-      bRam0141d87c = 1;
-      *(uint *)PTR_DAT_0127e600 = uVar6;
+  pIVar12 = IAPManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pIVar12 != (IAPManager *)0x0) {
+    if (cRam0141d87c == '\0') {
+      uVar10 = func_0x00e8e7f8(0x285);
+      *(undefined4 *)PTR_DAT_0127e22c = uVar10;
+      uVar10 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar10;
+      uVar10 = func_0x00e8e7f8(0xcd);
+      *(undefined4 *)PTR_DAT_0127cb14 = uVar10;
+      uVar10 = func_0x00e8e864(0x8000017e);
+      *(undefined4 *)PTR_DAT_0127e3c4 = uVar10;
+      uVar10 = func_0x00e8f1d0(0x37d);
+      cRam0141d87c = '\x01';
+      *(undefined4 *)PTR_DAT_0127e600 = uVar10;
     }
-    puVar1 = PTR_DAT_0127e600;
-    puVar20 = PTR_DAT_0127cb14;
-    puVar12 = PTR_DAT_0127c380;
-    uVar23 = CONCAT44(puVar14,uVar6);
-    if (*(int *)(iVar9 + 8) != 0) {
-      puStack_30 = (undefined4 *)PTR_DAT_0127e3c4;
-      puStack_34 = (undefined4 *)PTR_DAT_0127e22c;
+    puVar2 = PTR_DAT_0127e600;
+    puVar13 = PTR_DAT_0127e3c4;
+    puVar1 = PTR_DAT_0127cb14;
+    puVar14 = PTR_DAT_0127c380;
+    if (pIVar12->m_iaps != (void *)0x0) {
+      puVar24 = (undefined4 *)PTR_DAT_0127e22c;
       while( true ) {
-        func_0x00e97d5c(&pppppppuStack_28,4);
-        uVar23 = (**(code **)uStack_24)(pppppppuStack_28);
-        if ((int)(undefined *)uVar23 < 1) {
-          return (undefined *)uVar23;
+        func_0x00e97d5c(&ppppppuStack_28,4);
+        iVar11 = (**(code **)uStack_24)(ppppppuStack_28);
+        if (iVar11 < 1) {
+          return;
         }
-        uVar23 = uVar23 & 0xffffffff00000000;
-        if (*(int *)(iVar9 + 8) == 0) break;
-        puVar7 = (undefined4 *)
-                 System.Collections.Generic.Stack<IAPName>::Pop(*(int *)(iVar9 + 8),*puStack_30);
-        puStack_2c = puVar7;
-        uVar8 = func_0x00e91990(*puStack_34,&puStack_2c);
-        if (((*(byte *)(*(int *)puVar12 + 0xad) & 1) != 0) &&
-           (*(int *)(*(int *)puVar12 + 0x60) == 0)) {
+        if (pIVar12->m_iaps == (void *)0x0) break;
+        iapName = (undefined *)
+                  System.Collections.Generic.Stack<IAPName>::Pop(pIVar12->m_iaps,*(void **)puVar13);
+        puStack_2c = iapName;
+        pvVar6 = (void *)func_0x00e91990(*puVar24,&puStack_2c);
+        if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) &&
+           (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar8 = System.String::Concat(0,*(undefined4 *)puVar1,uVar8,0);
-        UnityEngine.Debug::Log(0,uVar8,0);
-        if (((*(byte *)(*(int *)puVar20 + 0xad) & 1) != 0) &&
-           (*(int *)(*(int *)puVar20 + 0x60) == 0)) {
+        pSVar7 = System.String::Concat((void *)0x0,*(void **)puVar2,pvVar6,(void *)0x0);
+        UnityEngine.Debug::Log((void *)0x0,pSVar7,(void *)0x0);
+        if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
+        {
           func_0x00e97f1c();
         }
-        uVar24 = GameApp::GetInstance(0,0);
-        uVar23 = uVar24 & 0xffffffff00000000;
-        if ((int)uVar24 == 0) break;
-        uVar24 = GameApp::GetUserState((int)uVar24,0);
-        uVar23 = uVar24 & 0xffffffff00000000;
-        if (((int)uVar24 == 0) ||
-           (uVar23 = UserState::DeliverIAPItem((int)uVar24,puVar7), *(int *)(iVar9 + 8) == 0))
-        break;
+        pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+        if (((pGVar8 == (GameApp *)0x0) ||
+            (pUVar9 = GameApp::GetUserState(pGVar8,(void *)0x0), pUVar9 == (UserState *)0x0)) ||
+           (UserState::DeliverIAPItem(pUVar9,(int)iapName,method_01), pIVar12->m_iaps == (void *)0x0
+           )) break;
       }
     }
-    puVar14 = (undefined *)func_0x00e899f0((int)uVar23,(int)(uVar23 >> 0x20));
-    return puVar14;
+    func_0x00e899f0();
+    return;
   }
-  func_0x00e899f0(0,(int)((ulonglong)uVar25 >> 0x20));
+  func_0x00e899f0();
   if (cRam0141dca4 == '\0') {
-    uVar8 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
+    uVar10 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar10;
     cRam0141dca4 = '\x01';
   }
-  uVar8 = System.Int32::Parse(0,extraout_r1_02,0);
-  puVar10 = (undefined4 *)UnityEngine.Mathf::Clamp(0,uVar8,0,300);
-  puVar14 = PTR_DAT_0127cb14;
+  iVar11 = System.Int32::Parse((void *)0x0,s,(void *)0x0);
+  puVar13 = (undefined *)UnityEngine.Mathf::Clamp((void *)0x0,iVar11,0,300,(void *)0x0);
+  puVar1 = PTR_DAT_0127cb14;
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar25 = GameApp::GetInstance(0,0);
-  uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-  if ((int)uVar25 == 0) {
+  pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar8 == (GameApp *)0x0) {
 LAB_0019b11c:
-    func_0x00e899f0(0,uVar8);
+    func_0x00e899f0();
     uStack_24 = RewardCash + 1;
-    puStack_2c = (undefined4 *)puVar14;
-    pppppppuVar19 = &pppppppuStack_28;
-    puStack_30 = puVar10;
-    pppppppuStack_28 = (undefined4 *******)((int)register0x00000054 + -0x14);
+    puStack_2c = puVar1;
+    ppppppuVar21 = &ppppppuStack_28;
+    ppppppuStack_28 = (undefined4 ******)((int)register0x00000054 + -0x14);
     if (cRam0141dca8 == '\0') {
-      uVar8 = func_0x00e8e7f8(0xcd);
-      *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
+      uVar10 = func_0x00e8e7f8(0xcd);
+      *(undefined4 *)PTR_DAT_0127cb14 = uVar10;
       cRam0141dca8 = '\x01';
     }
-    uVar8 = System.Int32::Parse(0,extraout_r1_03,0);
-    puStack_34 = (undefined4 *)0x0;
-    puVar7 = (undefined4 *)UnityEngine.Mathf::Clamp(0,uVar8,0,0xbb9);
-    if ((undefined *)0xbb7 < (undefined *)((int)puVar7 + -1)) {
-      return (undefined *)((int)puVar7 + -1);
+    iVar11 = System.Int32::Parse((void *)0x0,s_00,(void *)0x0);
+    puVar14 = (undefined *)UnityEngine.Mathf::Clamp((void *)0x0,iVar11,0,0xbb9,(void *)0x0);
+    if ((undefined *)0xbb7 < puVar14 + -1) {
+      return;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar25 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    if ((int)uVar25 != 0) {
-      uVar25 = GameApp::GetUserState((int)uVar25,0);
-      uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-      if ((int)uVar25 != 0) {
-        UserState::AddCash((int)uVar25,puVar7,0);
-        uVar25 = GameApp::GetInstance(0,0);
-        uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-        puVar4 = (undefined4 *)uVar25;
-        if (puVar4 != (undefined4 *)0x0) {
-          ppuVar21 = (undefined4 **)((int)register0x00000054 + -0x20);
-          puVar7 = puStack_30;
-          unaff_r5 = puStack_2c;
-          pppppppuVar19 = pppppppuStack_28;
-          pcStack_38 = uStack_24;
-          goto code_r0x00159070;
-        }
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar8 != (GameApp *)0x0) &&
+       (pUVar9 = GameApp::GetUserState(pGVar8,(void *)0x0), pUVar9 != (UserState *)0x0)) {
+      UserState::AddCash(pUVar9,(int)puVar14,(void *)0x0);
+      pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar8 != (GameApp *)0x0) {
+        puVar23 = (undefined1 *)((int)register0x00000054 + -0x20);
+        puVar14 = puVar13;
+        unaff_r5 = puStack_2c;
+        ppppppuVar21 = ppppppuStack_28;
+        uStack_38 = uStack_24;
+        goto code_r0x00159070;
       }
     }
-    func_0x00e899f0(0,uVar8);
-    pcStack_38 = (code *)0x19b1d3;
-    puStack_40 = (undefined4 *)0x0;
+    func_0x00e899f0();
+    uStack_38 = (code *)0x19b1d3;
+    puStack_40 = (undefined *)0x0;
     if (cRam0141dcac == '\0') {
-      uVar8 = func_0x00e8e7f8(0xcd);
-      *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
+      uVar10 = func_0x00e8e7f8(0xcd);
+      *(undefined4 *)PTR_DAT_0127cb14 = uVar10;
       cRam0141dcac = '\x01';
     }
-    uVar8 = System.Int32::Parse(0,extraout_r1_04,0);
-    uVar3 = UnityEngine.Mathf::Clamp(0,uVar8,0,3);
+    iVar11 = System.Int32::Parse((void *)0x0,s_01,(void *)0x0);
+    iVar11 = UnityEngine.Mathf::Clamp((void *)0x0,iVar11,0,3,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar25 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    if ((int)uVar25 == 0) {
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar8 == (GameApp *)0x0) ||
+       (pUVar9 = GameApp::GetUserState(pGVar8,(void *)0x0), pUVar9 == (UserState *)0x0)) {
 LAB_0019b272:
-      func_0x00e899f0(0,uVar8);
-      if (cRam0141dcb0 == '\x01') {
-        iVar9 = *(int *)PTR_DAT_0127e7fc;
-      }
-      else {
-        iVar9 = func_0x00e8e7f8(0x2db);
-        *(int *)PTR_DAT_0127e7fc = iVar9;
-        cRam0141dcb0 = '\x01';
-      }
-      if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
-        func_0x00e97f1c();
-        iVar9 = *(int *)PTR_DAT_0127e7fc;
-      }
-      puVar13 = *(undefined1 **)(iVar9 + 0x50);
-      *puVar13 = 1;
-      return puVar13;
-    }
-    uVar25 = GameApp::GetUserState((int)uVar25,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    if ((int)uVar25 == 0) goto LAB_0019b272;
-    UserState::SetRewardStatus((int)uVar25,uVar3,0);
-    uVar25 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    puVar4 = (undefined4 *)uVar25;
-    if (puVar4 == (undefined4 *)0x0) goto LAB_0019b272;
-    ppuVar21 = &puStack_34;
-    unaff_r5 = puStack_40;
-  }
-  else {
-    iVar9 = GameApp::isGameStart((int)uVar25,0);
-    iVar11 = *(int *)puVar14;
-    if (iVar9 != 1) {
-      if (((*(ushort *)(iVar11 + 0xac) & 0x100) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      uVar25 = GameApp::GetInstance(0,0);
-      uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-      puVar12 = (undefined *)uVar25;
-      if (puVar12 != (undefined *)0x0) {
-        *(undefined4 **)(puVar12 + 0x3c) = puVar10;
-        return puVar12;
-      }
-      goto LAB_0019b11c;
-    }
-    if (((*(ushort *)(iVar11 + 0xac) & 0x100) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    uVar25 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    if ((int)uVar25 == 0) goto LAB_0019b11c;
-    uVar25 = GameApp::GetUserState((int)uVar25,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    if ((int)uVar25 == 0) goto LAB_0019b11c;
-    UserState::AddMithril((int)uVar25,puVar10,0);
-    uVar25 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar25 >> 0x20);
-    puVar4 = (undefined4 *)uVar25;
-    if (puVar4 == (undefined4 *)0x0) goto LAB_0019b11c;
-    ppuVar21 = (undefined4 **)((int)register0x00000054 + -0xc);
-    pppppppuVar19 = (undefined4 *******)((int)register0x00000054 + -8);
-    pcStack_38 = (code *)0x19b017;
-  }
-code_r0x00159070:
-  puVar14 = (undefined *)0x0;
-  ppuVar21[-1] = (undefined4 *)pcStack_38;
-  ppuVar21[-2] = pppppppuVar19;
-  ppuVar21[-3] = (undefined4 *)unaff_r6;
-  ppuVar21[-4] = unaff_r5;
-  ppuVar21[-5] = puVar7;
-  ppuVar21[-6] = unaff_r11;
-  ppuVar21[-7] = unaff_r10;
-  ppuVar21[-8] = unaff_r8;
-  puVar7 = (undefined4 *)0x141d78c;
-  if (cRam0141d78c == '\0') {
-    unaff_r5 = (undefined4 *)0x1;
-    uVar8 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-    uVar8 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar8;
-    uVar8 = func_0x00e8e7f8(0x265);
-    *(undefined4 *)PTR_DAT_0127ddf4 = uVar8;
-    uVar8 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar8;
-    uVar8 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar8;
-    uVar8 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar8;
-    uVar8 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar8;
-    uVar8 = func_0x00e8f1d0(0x2ab);
-    puVar14 = PTR_DAT_0127e080;
-    cRam0141d78c = '\x01';
-    *(undefined4 *)PTR_DAT_0127e080 = uVar8;
-  }
-  lVar22 = ZEXT48(puVar14) << 0x20;
-  if (puVar4[7] != 0) {
-    if (*(char *)(puVar4[7] + 0x20) == '\0') {
-      return (undefined *)0x0;
-    }
-    uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
-    unaff_r11 = (undefined4 *)PTR_DAT_0127c380;
-    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
-       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    unaff_r5 = (undefined4 *)PTR_DAT_0127c93c;
-    unaff_r10 = (undefined4 *)System.String::Concat(0,uVar8,*(undefined4 *)PTR_DAT_0127c93c,0);
-    iVar9 = UnityEngine.Application::get_platform(0,0);
-    if (iVar9 == 0xb) {
-      uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
-      if (((*(byte *)(*unaff_r11 + 0xad) & 1) != 0) && (*(int *)(*unaff_r11 + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      unaff_r10 = (undefined4 *)System.String::Concat(0,uVar8,*unaff_r5,0);
-    }
-    iVar9 = System.IO.Directory::Exists(0,unaff_r10,0);
-    if (iVar9 == 0) {
-      System.IO.Directory::CreateDirectory(0,unaff_r10,0);
-    }
-    puVar7 = (undefined4 *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
-    System.IO.MemoryStream::_ctor(puVar7,0);
-    unaff_r6 = (code *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
-    System.IO.BinaryWriter::_ctor(unaff_r6,puVar7,0);
-    lVar22 = (ulonglong)extraout_r1 << 0x20;
-    if ((puVar4[7] != 0) &&
-       (lVar22 = UserState::SaveData(puVar4[7],unaff_r6,0), puVar7 != (undefined4 *)0x0)) {
-      func_0x00e97d5c(ppuVar21 + -10,0x1c,puVar7);
-      unaff_r5 = (undefined4 *)(*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-      func_0x00e97d5c(ppuVar21 + -10,0xc,puVar7);
-      lVar22 = (*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-      if (unaff_r6 != (code *)0x0) {
-        func_0x00e97d5c(ppuVar21 + -10,5,unaff_r6);
-        (*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-        iVar9 = puVar4[7];
-        ppuVar21[-0xb] = puVar4;
-        lVar22 = (ulonglong)extraout_r1_00 << 0x20;
-        if (iVar9 != 0) {
-          puVar4 = (undefined4 *)UserState::CryptBuffer(iVar9,unaff_r5,0);
-          if (((*(byte *)(*unaff_r11 + 0xad) & 1) != 0) && (*(int *)(*unaff_r11 + 0x60) == 0)) {
-            func_0x00e97f1c();
-          }
-          uVar8 = System.String::Concat(0,unaff_r10,*(undefined4 *)PTR_DAT_0127e078,0);
-          lVar22 = System.IO.File::Open(0,uVar8,2,0);
-          puVar7 = (undefined4 *)lVar22;
-          if (puVar4 != (undefined4 *)0x0 && puVar7 != (undefined4 *)0x0) {
-            uVar8 = puVar4[3];
-            func_0x00e97d5c(ppuVar21 + -10,0x14,puVar7);
-            pcVar17 = (code *)*ppuVar21[-9];
-            ppuVar21[-0xc] = ppuVar21[-9];
-            (*pcVar17)(ppuVar21[-10],puVar4,0,uVar8);
-            func_0x00e97d5c(ppuVar21 + -10,0xf,puVar7);
-            (*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-            func_0x00e97d5c(ppuVar21 + -10,0xc,puVar7);
-            (*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-            uVar8 = puVar4[3];
-            unaff_r5 = *(undefined4 **)PTR_DAT_0127ca38;
-            func_0x00e87108(unaff_r5);
-            puVar7 = (undefined4 *)func_0x00e860a0(unaff_r5,uVar8);
-            func_0x00e97d5c(ppuVar21 + -10,9,puVar4);
-            unaff_r6 = (code *)*ppuVar21[-9];
-            (*unaff_r6)(ppuVar21[-10],puVar7,0);
-            lVar22 = (ulonglong)extraout_r1_01 << 0x20;
-            if (ppuVar21[-0xb][7] != 0) {
-              unaff_r6 = (code *)UserState::CryptMD5Buffer(ppuVar21[-0xb][7],puVar7,0);
-              uVar8 = System.String::Concat(0,unaff_r10,*(undefined4 *)PTR_DAT_0127e07c,0);
-              lVar22 = System.IO.File::Open(0,uVar8,2,0);
-              puVar7 = (undefined4 *)lVar22;
-              if (unaff_r6 != (code *)0x0 && puVar7 != (undefined4 *)0x0) {
-                uVar8 = *(undefined4 *)(unaff_r6 + 0xc);
-                func_0x00e97d5c(ppuVar21 + -10,0x14,puVar7);
-                pcVar17 = (code *)*ppuVar21[-9];
-                ppuVar21[-0xc] = ppuVar21[-9];
-                (*pcVar17)(ppuVar21[-10],unaff_r6,0,uVar8);
-                func_0x00e97d5c(ppuVar21 + -10,0xf,puVar7);
-                (*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-                func_0x00e97d5c(ppuVar21 + -10,0xc,puVar7);
-                (*(code *)*ppuVar21[-9])(ppuVar21[-10]);
-                puVar14 = (undefined *)UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e080,0);
-                return puVar14;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  uVar8 = func_0x00e899f0((int)lVar22,(int)((ulonglong)lVar22 >> 0x20));
-  ppuVar21[-0xd] = (undefined4 *)(GameApp::Load + 1);
-  ppuVar21[-0xe] = ppuVar21 + -2;
-  ppuVar21[-0xf] = (undefined4 *)unaff_r6;
-  ppuVar21[-0x10] = unaff_r5;
-  ppuVar21[-0x11] = puVar7;
-  ppuVar21[-0x12] = unaff_r11;
-  ppuVar21[-0x13] = unaff_r10;
-  ppuVar21[-0x14] = puVar4;
-  puVar16 = (undefined8 *)((uint)(ppuVar21 + -0x24) & 0xfffffff0);
-  *puVar16 = unaff_d8;
-  puVar16[1] = unaff_d9;
-  puVar16[2] = unaff_d10;
-  puVar16[3] = unaff_d11;
-  puVar16[4] = unaff_d12;
-  puVar16[5] = unaff_d13;
-  puVar16[6] = unaff_d14;
-  puVar16[7] = unaff_d15;
-  iVar9 = iRam00159a2c;
-  *(undefined4 *)((int)puVar16 - 0x4c) = uVar8;
-  cVar2 = cRam0141d790;
-  uVar6 = uRam00159a30;
-  *(undefined **)((int)puVar16 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
-  *(int *)(puVar16 + -3) = iVar9 + 0x159434;
-  *(undefined4 ***)((int)puVar16 - 0x14) = ppuVar21 + -0xe;
-  *(undefined8 **)((int)puVar16 - 0xc) = puVar16 + -0xc;
-  *(uint *)(puVar16 + -2) = (uVar6 | 1) + 0x159448;
-  __Unwind_SjLj_Register((int)puVar16 - 0x34);
-  if (cVar2 == '\0') {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0x156);
-    *(undefined4 *)PTR_DAT_0127d680 = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0x79);
-    *(undefined4 *)PTR_DAT_0127c6cc = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2ac);
-    *(undefined4 *)PTR_DAT_0127e084 = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2ad);
-    *(undefined4 *)PTR_DAT_0127e088 = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2ae);
-    *(undefined4 *)PTR_DAT_0127e08c = uVar8;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2af);
-    cRam0141d790 = '\x01';
-    *(undefined4 *)PTR_DAT_0127e090 = uVar8;
-  }
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
-  puVar14 = PTR_DAT_0127c380;
-  if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
-     (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    func_0x00e97f1c();
-  }
-  puVar12 = PTR_DAT_0127c93c;
-  uVar15 = *(undefined4 *)PTR_DAT_0127c93c;
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  uVar8 = System.String::Concat(0,uVar8,uVar15,0);
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  iVar9 = UnityEngine.Application::get_platform(0,0);
-  if (iVar9 == 0xb) {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
-    if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      func_0x00e97f1c();
-    }
-    uVar15 = *(undefined4 *)puVar12;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar8 = System.String::Concat(0,uVar8,uVar15,0);
-  }
-  if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    func_0x00e97f1c();
-  }
-  puVar12 = PTR_DAT_0127e078;
-  uVar15 = *(undefined4 *)PTR_DAT_0127e078;
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  uVar15 = System.String::Concat(0,uVar8,uVar15,0);
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  iVar9 = System.IO.File::Exists(0,uVar15,0);
-  if (iVar9 == 1) {
-    if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      func_0x00e97f1c();
-    }
-    puVar20 = PTR_DAT_0127e07c;
-    uVar15 = *(undefined4 *)PTR_DAT_0127e07c;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar15 = System.String::Concat(0,uVar8,uVar15,0);
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    iVar9 = System.IO.File::Exists(0,uVar15,0);
-    if (iVar9 == 1) {
-      if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0))
-      {
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-        func_0x00e97f1c();
-      }
-      uVar15 = *(undefined4 *)puVar12;
-      uVar18 = 0xffffffff;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar15 = System.String::Concat(0,uVar8,uVar15,0);
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      iVar9 = System.IO.File::Open(0,uVar15,3,0);
-      uVar15 = *(undefined4 *)puVar20;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar15 = System.String::Concat(0,uVar8,uVar15,0);
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      iVar11 = System.IO.File::Open(0,uVar15,3,0);
-      iVar5 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-      if (iVar5 != 0) {
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-        uVar18 = UserState::GetBytesFromStream(iVar5,iVar9,0);
-        iVar5 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-        if (iVar5 == 0) {
-LAB_001599f6:
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          func_0x00e899f0();
-        }
-        else {
-          uVar8 = 0xffffffff;
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          uVar15 = UserState::GetBytesFromStream(iVar5,iVar11,0);
-          iVar5 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-          if (iVar5 != 0) {
-            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-            iVar5 = UserState::VerifyMD5(iVar5,uVar18,uVar15,0);
-            if (iVar5 != 1) {
-              puVar14 = (undefined *)0x2;
-              goto LAB_0015990c;
-            }
-            iVar5 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-            if (iVar5 != 0) {
-              puVar20 = (undefined *)0xffffffff;
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              uVar18 = UserState::DecryptBuffer(iVar5,uVar18,0);
-              if (iVar9 == 0) goto LAB_00159a0c;
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              func_0x00e97d5c((int)puVar16 - 0x54,0xc,iVar9);
-              uVar15 = *(undefined4 *)((int)puVar16 - 0x54);
-              pcVar17 = (code *)**(undefined4 **)(puVar16 + -10);
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              (*pcVar17)(uVar15);
-              if (iVar11 != 0) {
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                func_0x00e97d5c((int)puVar16 - 0x54,0xc,iVar11);
-                uVar8 = *(undefined4 *)((int)puVar16 - 0x54);
-                pcVar17 = (code *)**(undefined4 **)(puVar16 + -10);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                (*pcVar17)(uVar8);
-                uVar8 = *(undefined4 *)PTR_DAT_0127d7f0;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar8 = func_0x00e919f4(uVar8);
-                *(undefined4 *)(puVar16 + -9) = uVar8;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar8 = 0;
-                System.IO.MemoryStream::_ctor(*(undefined4 *)(puVar16 + -9),uVar18,0);
-                uVar15 = *(undefined4 *)PTR_DAT_0127d680;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar15 = func_0x00e919f4(uVar15);
-                *(undefined4 *)((int)puVar16 - 0x44) = uVar15;
-                uVar15 = *(undefined4 *)((int)puVar16 - 0x44);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                System.IO.BinaryReader::_ctor(uVar15,*(undefined4 *)(puVar16 + -9),0);
-                *(undefined4 *)(puVar16 + -7) = 0;
-                uVar15 = *(undefined4 *)PTR_DAT_0127e084;
-                *(undefined4 *)(puVar16 + -6) = 1;
-                UnityEngine.Debug::Log(0,uVar15,0);
-                iVar9 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-                if (iVar9 == 0) {
-                  *(undefined4 *)(puVar16 + -7) = 0;
-                  *(undefined4 *)(puVar16 + -6) = 2;
-                  iVar9 = func_0x00e899f0();
-                }
-                uVar15 = *(undefined4 *)((int)puVar16 - 0x44);
-                *(undefined4 *)(puVar16 + -7) = 0;
-                *(undefined4 *)(puVar16 + -6) = 3;
-                uVar15 = UserState::LoadData(iVar9,uVar15,0);
-                *(undefined4 *)(puVar16 + -7) = uVar15;
-                uVar18 = *(undefined4 *)PTR_DAT_0127e088;
-                *(undefined4 *)(puVar16 + -6) = 4;
-                *(undefined4 *)((int)puVar16 - 0x5c) = 0;
-                *(undefined4 *)(puVar16 + -0xb) = uVar15;
-                UnityEngine.Debug::Log(0,uVar18,0);
-                puVar20 = *(undefined **)(puVar16 + -0xb);
-                uVar18 = 0;
-                if (*(int *)((int)puVar16 - 0x44) != 0) {
-                  uVar15 = *(undefined4 *)((int)puVar16 - 0x44);
-                  uVar8 = 0xffffffff;
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  func_0x00e97d5c((int)puVar16 - 0x54,6,uVar15);
-                  uVar15 = *(undefined4 *)((int)puVar16 - 0x54);
-                  pcVar17 = (code *)**(undefined4 **)(puVar16 + -10);
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  (*pcVar17)(uVar15);
-                  if (*(int *)(puVar16 + -9) == 0) goto LAB_00159a00;
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  func_0x00e97d5c((int)puVar16 - 0x54,0xc,*(undefined4 *)(puVar16 + -9));
-                  uVar15 = *(undefined4 *)((int)puVar16 - 0x54);
-                  pcVar17 = (code *)**(undefined4 **)(puVar16 + -10);
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  (*pcVar17)(uVar15);
-                  iVar9 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-                  if (iVar9 != 0 && puVar20 != (undefined *)0x0) {
-                    uVar8 = *(undefined4 *)(iVar9 + 8);
-                    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                    puVar14 = (undefined *)0x0;
-                    iVar9 = System.String::Equals(puVar20,uVar8,0);
-                    if (iVar9 == 0) {
-                      puVar14 = (undefined *)0x0;
-                      uVar8 = *(undefined4 *)PTR_DAT_0127e08c;
-                      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                      UnityEngine.Debug::Log(0,uVar8,0);
-                      uVar8 = *(undefined4 *)((int)puVar16 - 0x4c);
-                      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                      GameApp::Save(uVar8);
-                      uVar8 = *(undefined4 *)PTR_DAT_0127e090;
-                      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                      UnityEngine.Debug::Log(0,uVar8,0);
-                    }
-                    goto LAB_0015990c;
-                  }
-                }
-              }
-            }
-            goto LAB_001599f6;
-          }
-        }
-LAB_00159a00:
-        *(undefined4 *)(puVar16 + -6) = uVar8;
-        func_0x00e899f0();
-      }
-      *(undefined4 *)(puVar16 + -6) = uVar18;
       func_0x00e899f0();
-LAB_00159a0c:
-      *(undefined **)(puVar16 + -6) = puVar20;
-      func_0x00e899f0();
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      func_0x0014db34(*(undefined4 *)((int)puVar16 - 0x5c));
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      __Unwind_SjLj_Resume();
-      return (undefined *)(extraout_r2 << 4);
-    }
-  }
-  puVar14 = (undefined *)0x3;
-LAB_0015990c:
-  __Unwind_SjLj_Unregister((int)puVar16 - 0x34);
-  return puVar14;
-}
-
-
-
-// void MithrilRewardsScript__RewardMithril (MithrilRewardsScript_o* __this, System_String_o* msg, const MethodInfo* method);
-// RVA 0x197018
-
-/* WARNING: Removing unreachable block (ram,0x0015989a) */
-/* WARNING: Removing unreachable block (ram,0x001598a2) */
-/* WARNING: Type propagation algorithm not settling */
-/* WARNING: Restarted to delay deadcode elimination for space: stack */
-
-undefined1 * MithrilRewardsScript::RewardMithril(undefined4 param_1,undefined4 param_2)
-
-{
-  uint uVar1;
-  undefined *puVar2;
-  char cVar3;
-  undefined1 uVar4;
-  undefined4 ****ppppuVar5;
-  undefined4 *****pppppuVar6;
-  undefined1 *puVar7;
-  int iVar8;
-  undefined4 uVar9;
-  undefined4 *****pppppuVar10;
-  int iVar11;
-  int iVar12;
-  undefined *puVar13;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  uint extraout_r1_01;
-  undefined4 extraout_r1_02;
-  undefined4 extraout_r1_03;
-  undefined4 uVar14;
-  code *pcVar15;
-  int extraout_r2;
-  undefined8 *puVar16;
-  undefined4 *****unaff_r4;
-  undefined4 *****unaff_r5;
-  undefined4 ****ppppuVar17;
-  undefined4 uVar18;
-  undefined4 *****unaff_r6;
-  undefined4 *******unaff_r7;
-  undefined *puVar19;
-  undefined4 *****unaff_r8;
-  undefined4 *****unaff_r10;
-  undefined4 *****unaff_r11;
-  undefined4 *****unaff_lr;
-  undefined8 unaff_d8;
-  undefined8 unaff_d9;
-  undefined8 unaff_d10;
-  undefined8 unaff_d11;
-  undefined8 unaff_d12;
-  undefined8 unaff_d13;
-  undefined8 unaff_d14;
-  undefined8 unaff_d15;
-  longlong lVar20;
-  undefined8 uVar21;
-  undefined4 *****pppppuStack_34;
-  undefined4 *****pppppuStack_2c;
-  undefined4 uStack_28;
-  undefined4 *****pppppuStack_24;
-  undefined4 *****pppppuStack_20;
-  undefined4 *******pppppppuStack_1c;
-  undefined4 *****pppppuStack_18;
-  undefined4 ******ppppppuStack_14;
-  
-  if (cRam0141dca4 == '\0') {
-    uVar9 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar9;
-    cRam0141dca4 = '\x01';
-  }
-  uVar9 = System.Int32::Parse(0,param_2,0);
-  ppppppuStack_14 = (undefined4 ******)0x0;
-  pppppuVar10 = (undefined4 *****)UnityEngine.Mathf::Clamp(0,uVar9,0,300);
-  puVar13 = PTR_DAT_0127cb14;
-  if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-     (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-    func_0x00e97f1c();
-  }
-  uVar21 = GameApp::GetInstance(0,0);
-  uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-  if ((int)uVar21 == 0) {
-LAB_0019b11c:
-    func_0x00e899f0(0,uVar9);
-    pppppuStack_18 = (undefined4 *****)(RewardCash + 1);
-    pppppuStack_20 = (undefined4 *****)puVar13;
-    unaff_r7 = &pppppppuStack_1c;
-    pppppuStack_24 = pppppuVar10;
-    pppppppuStack_1c = (undefined4 *******)((int)register0x00000054 + -8);
-    if (cRam0141dca8 == '\0') {
-      uVar9 = func_0x00e8e7f8(0xcd);
-      *(undefined4 *)PTR_DAT_0127cb14 = uVar9;
-      cRam0141dca8 = '\x01';
-    }
-    uVar9 = System.Int32::Parse(0,extraout_r1_02,0);
-    uStack_28 = 0;
-    unaff_r4 = (undefined4 *****)UnityEngine.Mathf::Clamp(0,uVar9,0,0xbb9);
-    if ((undefined1 *)0xbb7 < (undefined1 *)((int)unaff_r4 - 1U)) {
-      return (undefined1 *)((int)unaff_r4 - 1U);
-    }
-    if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-       (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    uVar21 = GameApp::GetInstance(0,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    if ((int)uVar21 != 0) {
-      uVar21 = GameApp::GetUserState((int)uVar21,0);
-      uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-      if ((int)uVar21 != 0) {
-        UserState::AddCash((int)uVar21,unaff_r4,0);
-        uVar21 = GameApp::GetInstance(0,0);
-        uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-        pppppuVar6 = (undefined4 *****)uVar21;
-        if (pppppuVar6 != (undefined4 *****)0x0) {
-          register0x00000054 = (BADSPACEBASE *)&ppppppuStack_14;
-          unaff_r4 = pppppuStack_24;
-          unaff_r5 = pppppuStack_20;
-          unaff_r7 = pppppppuStack_1c;
-          unaff_lr = pppppuStack_18;
-          goto code_r0x00159070;
-        }
-      }
-    }
-    func_0x00e899f0(0,uVar9);
-    pppppuStack_2c = (undefined4 *****)0x19b1d3;
-    pppppuStack_34 = (undefined4 *****)0x0;
-    if (cRam0141dcac == '\0') {
-      uVar9 = func_0x00e8e7f8(0xcd);
-      *(undefined4 *)PTR_DAT_0127cb14 = uVar9;
-      cRam0141dcac = '\x01';
-    }
-    uVar9 = System.Int32::Parse(0,extraout_r1_03,0);
-    uVar4 = UnityEngine.Mathf::Clamp(0,uVar9,0,3);
-    if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
-       (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
-      func_0x00e97f1c();
-    }
-    uVar21 = GameApp::GetInstance(0,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    if ((int)uVar21 == 0) {
-LAB_0019b272:
-      func_0x00e899f0(0,uVar9);
       if (cRam0141dcb0 == '\x01') {
         iVar11 = *(int *)PTR_DAT_0127e7fc;
       }
@@ -930,195 +325,164 @@ LAB_0019b272:
         func_0x00e97f1c();
         iVar11 = *(int *)PTR_DAT_0127e7fc;
       }
-      puVar7 = *(undefined1 **)(iVar11 + 0x50);
-      *puVar7 = 1;
-      return puVar7;
+      **(undefined1 **)(iVar11 + 0x50) = 1;
+      return;
     }
-    uVar21 = GameApp::GetUserState((int)uVar21,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    if ((int)uVar21 == 0) goto LAB_0019b272;
-    UserState::SetRewardStatus((int)uVar21,uVar4,0);
-    uVar21 = GameApp::GetInstance(0,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    pppppuVar6 = (undefined4 *****)uVar21;
-    if (pppppuVar6 == (undefined4 *****)0x0) goto LAB_0019b272;
-    register0x00000054 = (BADSPACEBASE *)&uStack_28;
-    unaff_r5 = pppppuStack_34;
-    unaff_lr = pppppuStack_2c;
+    UserState::SetRewardStatus(pUVar9,(byte)iVar11,(void *)0x0);
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar8 == (GameApp *)0x0) goto LAB_0019b272;
+    puVar23 = (undefined1 *)((int)register0x00000054 + -0x34);
+    unaff_r5 = puStack_40;
   }
   else {
-    iVar11 = GameApp::isGameStart((int)uVar21,0);
-    iVar12 = *(int *)puVar13;
-    if (iVar11 != 1) {
-      if (((*(ushort *)(iVar12 + 0xac) & 0x100) != 0) && (*(int *)(iVar12 + 0x60) == 0)) {
+    bVar4 = GameApp::isGameStart(pGVar8,(void *)0x0);
+    iVar11 = *(int *)puVar1;
+    if (!bVar4) {
+      if (((*(ushort *)(iVar11 + 0xac) & 0x100) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar21 = GameApp::GetInstance(0,0);
-      uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-      puVar7 = (undefined1 *)uVar21;
-      if (puVar7 != (undefined1 *)0x0) {
-        *(undefined4 ******)(puVar7 + 0x3c) = pppppuVar10;
-        return puVar7;
+      pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar8 != (GameApp *)0x0) {
+        pGVar8->MithrilFromTapjoy = (int)puVar13;
+        return;
       }
       goto LAB_0019b11c;
     }
-    if (((*(ushort *)(iVar12 + 0xac) & 0x100) != 0) && (*(int *)(iVar12 + 0x60) == 0)) {
+    if (((*(ushort *)(iVar11 + 0xac) & 0x100) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar21 = GameApp::GetInstance(0,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    if ((int)uVar21 == 0) goto LAB_0019b11c;
-    uVar21 = GameApp::GetUserState((int)uVar21,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    if ((int)uVar21 == 0) goto LAB_0019b11c;
-    UserState::AddMithril((int)uVar21,pppppuVar10,0);
-    uVar21 = GameApp::GetInstance(0,0);
-    uVar9 = (undefined4)((ulonglong)uVar21 >> 0x20);
-    pppppuVar6 = (undefined4 *****)uVar21;
-    if (pppppuVar6 == (undefined4 *****)0x0) goto LAB_0019b11c;
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar8 == (GameApp *)0x0) ||
+       (pUVar9 = GameApp::GetUserState(pGVar8,(void *)0x0), pUVar9 == (UserState *)0x0))
+    goto LAB_0019b11c;
+    UserState::AddMithril(pUVar9,(int)puVar13,(void *)0x0);
+    pGVar8 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar8 == (GameApp *)0x0) goto LAB_0019b11c;
+    puVar23 = (undefined1 *)((int)register0x00000054 + -0xc);
+    ppppppuVar21 = (undefined4 ******)((int)register0x00000054 + -8);
+    uStack_38 = (code *)0x19b017;
   }
 code_r0x00159070:
-  puVar13 = (undefined *)0x0;
-  *(undefined4 ******)((int)register0x00000054 + -4) = unaff_lr;
-  *(undefined4 ********)((int)register0x00000054 + -8) = unaff_r7;
-  *(undefined4 ******)((int)register0x00000054 + -0xc) = unaff_r6;
-  *(undefined4 ******)((int)register0x00000054 + -0x10) = unaff_r5;
-  *(undefined4 ******)((int)register0x00000054 + -0x14) = unaff_r4;
-  *(undefined4 ******)((int)register0x00000054 + -0x18) = unaff_r11;
-  *(undefined4 ******)((int)register0x00000054 + -0x1c) = unaff_r10;
-  *(undefined4 ******)((int)register0x00000054 + -0x20) = unaff_r8;
-  pppppuVar10 = (undefined4 *****)&cRam0141d78c;
+  *(code **)(puVar23 + -4) = uStack_38;
+  *(undefined4 *******)(puVar23 + -8) = ppppppuVar21;
+  *(System_IO_BinaryWriter **)(puVar23 + -0xc) = unaff_r6;
+  *(undefined **)(puVar23 + -0x10) = unaff_r5;
+  *(undefined **)(puVar23 + -0x14) = puVar14;
+  *(undefined **)(puVar23 + -0x18) = unaff_r11;
+  *(System_String **)(puVar23 + -0x1c) = unaff_r10;
+  *(undefined4 *)(puVar23 + -0x20) = unaff_r8;
+  pSVar17 = (System_IO_FileStream *)0x141d78c;
   if (cRam0141d78c == '\0') {
-    unaff_r5 = (undefined4 *****)0x1;
-    uVar9 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar9;
-    uVar9 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar9;
-    uVar9 = func_0x00e8e7f8(0x265);
-    *(undefined4 *)PTR_DAT_0127ddf4 = uVar9;
-    uVar9 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar9;
-    uVar9 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar9;
-    uVar9 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar9;
-    uVar9 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar9;
-    uVar9 = func_0x00e8f1d0(0x2ab);
-    puVar13 = PTR_DAT_0127e080;
+    unaff_r5 = (undefined *)0x1;
+    uVar10 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar10;
+    uVar10 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar10;
+    uVar10 = func_0x00e8e7f8(0x265);
+    *(undefined4 *)PTR_DAT_0127ddf4 = uVar10;
+    uVar10 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar10;
+    uVar10 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar10;
+    uVar10 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar10;
+    uVar10 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar10;
+    uVar10 = func_0x00e8f1d0(0x2ab);
     cRam0141d78c = '\x01';
-    *(undefined4 *)PTR_DAT_0127e080 = uVar9;
+    *(undefined4 *)PTR_DAT_0127e080 = uVar10;
   }
-  lVar20 = ZEXT48(puVar13) << 0x20;
-  if (pppppuVar6[7] != (undefined4 ****)0x0) {
-    if (*(char *)(pppppuVar6[7] + 8) == '\0') {
-      return (undefined1 *)0x0;
+  if (pGVar8->userState != (UserState *)0x0) {
+    if (pGVar8->userState->bInit == false) {
+      return;
     }
-    uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-    unaff_r11 = (undefined4 *****)PTR_DAT_0127c380;
+    pSVar7 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    unaff_r11 = PTR_DAT_0127c380;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    unaff_r5 = (undefined4 *****)PTR_DAT_0127c93c;
-    unaff_r10 = (undefined4 *****)System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127c93c,0);
-    iVar11 = UnityEngine.Application::get_platform(0,0);
+    unaff_r5 = PTR_DAT_0127c93c;
+    unaff_r10 = System.String::Concat
+                          ((void *)0x0,pSVar7,*(System_String **)PTR_DAT_0127c93c,(void *)0x0);
+    iVar11 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
     if (iVar11 == 0xb) {
-      uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-      if (((*(byte *)((int)*unaff_r11 + 0xad) & 1) != 0) && (*(int *)((int)*unaff_r11 + 0x60) == 0))
-      {
+      pSVar7 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+      if (((*(byte *)(*(int *)unaff_r11 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)unaff_r11 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r10 = (undefined4 *****)System.String::Concat(0,uVar9,*unaff_r5,0);
+      unaff_r10 = System.String::Concat((void *)0x0,pSVar7,*(System_String **)unaff_r5,(void *)0x0);
     }
-    iVar11 = System.IO.Directory::Exists(0,unaff_r10,0);
-    if (iVar11 == 0) {
-      System.IO.Directory::CreateDirectory(0,unaff_r10,0);
+    bVar4 = System.IO.Directory::Exists((void *)0x0,unaff_r10,(void *)0x0);
+    if (!bVar4) {
+      System.IO.Directory::CreateDirectory((void *)0x0,unaff_r10,(void *)0x0);
     }
-    pppppuVar10 = (undefined4 *****)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
-    System.IO.MemoryStream::_ctor(pppppuVar10,0);
-    unaff_r6 = (undefined4 *****)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
-    System.IO.BinaryWriter::_ctor(unaff_r6,pppppuVar10,0);
-    lVar20 = (ulonglong)extraout_r1 << 0x20;
-    if ((pppppuVar6[7] != (undefined4 ****)0x0) &&
-       (lVar20 = UserState::SaveData(pppppuVar6[7],unaff_r6,0), pppppuVar10 != (undefined4 *****)0x0
-       )) {
-      func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0x1c,pppppuVar10);
-      unaff_r5 = (undefined4 *****)
-                 (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                           (*(undefined4 ******)((int)register0x00000054 + -0x28));
-      func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0xc,pppppuVar10);
-      lVar20 = (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                         (*(undefined4 ******)((int)register0x00000054 + -0x28));
-      if (unaff_r6 != (undefined4 *****)0x0) {
-        func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),5,unaff_r6);
-        (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                  (*(undefined4 ******)((int)register0x00000054 + -0x28));
-        ppppuVar5 = pppppuVar6[7];
-        *(undefined4 ******)((int)register0x00000054 + -0x2c) = pppppuVar6;
-        lVar20 = (ulonglong)extraout_r1_00 << 0x20;
-        if (ppppuVar5 != (undefined4 ****)0x0) {
-          pppppuVar6 = (undefined4 *****)UserState::CryptBuffer(ppppuVar5,unaff_r5,0);
-          if (((*(byte *)((int)*unaff_r11 + 0xad) & 1) != 0) &&
-             (*(int *)((int)*unaff_r11 + 0x60) == 0)) {
+    pSVar17 = (System_IO_FileStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
+    System.IO.MemoryStream::_ctor((System_IO_MemoryStream *)pSVar17,(void *)0x0);
+    unaff_r6 = (System_IO_BinaryWriter *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
+    System.IO.BinaryWriter::_ctor(unaff_r6,(System_IO_Stream *)pSVar17,(void *)0x0);
+    if ((pGVar8->userState != (UserState *)0x0) &&
+       (UserState::SaveData(pGVar8->userState,unaff_r6,(void *)0x0),
+       pSVar17 != (System_IO_FileStream *)0x0)) {
+      func_0x00e97d5c((int)puVar23 + -0x28,0x1c,pSVar17);
+      unaff_r5 = (undefined *)
+                 (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+      func_0x00e97d5c((int)puVar23 + -0x28,0xc,pSVar17);
+      (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+      if (unaff_r6 != (System_IO_BinaryWriter *)0x0) {
+        func_0x00e97d5c((int)puVar23 + -0x28,5,unaff_r6);
+        (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+        pUVar9 = pGVar8->userState;
+        *(GameApp **)(puVar23 + -0x2c) = pGVar8;
+        if (pUVar9 != (UserState *)0x0) {
+          pGVar8 = UserState::CryptBuffer(pUVar9,unaff_r5,(void *)0x0);
+          if (((*(byte *)(*(int *)unaff_r11 + 0xad) & 1) != 0) &&
+             (*(int *)(*(int *)unaff_r11 + 0x60) == 0)) {
             func_0x00e97f1c();
           }
-          uVar9 = System.String::Concat(0,unaff_r10,*(undefined4 *)PTR_DAT_0127e078,0);
-          lVar20 = System.IO.File::Open(0,uVar9,2,0);
-          pppppuVar10 = (undefined4 *****)lVar20;
-          if (pppppuVar6 != (undefined4 *****)0x0 && pppppuVar10 != (undefined4 *****)0x0) {
-            ppppuVar5 = pppppuVar6[3];
-            func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0x14,pppppuVar10);
-            ppppuVar17 = **(undefined4 ******)((int)register0x00000054 + -0x24);
-            *(undefined4 ******)((int)register0x00000054 + -0x30) =
-                 *(undefined4 ******)((int)register0x00000054 + -0x24);
-            (*(code *)ppppuVar17)
-                      (*(undefined4 ******)((int)register0x00000054 + -0x28),pppppuVar6,0,ppppuVar5)
-            ;
-            func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0xf,pppppuVar10);
-            (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                      (*(undefined4 ******)((int)register0x00000054 + -0x28));
-            func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0xc,pppppuVar10);
-            (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                      (*(undefined4 ******)((int)register0x00000054 + -0x28));
-            ppppuVar5 = pppppuVar6[3];
-            unaff_r5 = *(undefined4 ******)PTR_DAT_0127ca38;
+          pSVar7 = System.String::Concat
+                             ((void *)0x0,unaff_r10,*(System_String **)PTR_DAT_0127e078,(void *)0x0)
+          ;
+          pSVar17 = System.IO.File::Open((void *)0x0,pSVar7,2,(void *)0x0);
+          if (pGVar8 != (GameApp *)0x0 && pSVar17 != (System_IO_FileStream *)0x0) {
+            pNVar19 = pGVar8->networkMgr;
+            func_0x00e97d5c((int)puVar23 + -0x28,0x14,pSVar17);
+            pcVar20 = (code *)**(undefined4 **)(puVar23 + -0x24);
+            *(undefined4 **)(puVar23 + -0x30) = *(undefined4 **)(puVar23 + -0x24);
+            (*pcVar20)(*(undefined4 *)(puVar23 + -0x28),pGVar8,0,pNVar19);
+            func_0x00e97d5c((int)puVar23 + -0x28,0xf,pSVar17);
+            (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+            func_0x00e97d5c((int)puVar23 + -0x28,0xc,pSVar17);
+            (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+            pNVar19 = pGVar8->networkMgr;
+            unaff_r5 = *(undefined **)PTR_DAT_0127ca38;
             func_0x00e87108(unaff_r5);
-            pppppuVar10 = (undefined4 *****)func_0x00e860a0(unaff_r5,ppppuVar5);
-            func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),9,pppppuVar6);
-            unaff_r6 = (undefined4 *****)**(undefined4 ******)((int)register0x00000054 + -0x24);
-            (*(code *)unaff_r6)(*(undefined4 ******)((int)register0x00000054 + -0x28),pppppuVar10,0)
-            ;
-            lVar20 = (ulonglong)extraout_r1_01 << 0x20;
-            if ((*(undefined4 ******)((int)register0x00000054 + -0x2c))[7] != (undefined4 ****)0x0)
-            {
-              unaff_r6 = (undefined4 *****)
-                         UserState::CryptMD5Buffer
-                                   ((*(undefined4 ******)((int)register0x00000054 + -0x2c))[7],
-                                    pppppuVar10,0);
-              uVar9 = System.String::Concat(0,unaff_r10,*(undefined4 *)PTR_DAT_0127e07c,0);
-              lVar20 = System.IO.File::Open(0,uVar9,2,0);
-              pppppuVar10 = (undefined4 *****)lVar20;
-              if (unaff_r6 != (undefined4 *****)0x0 && pppppuVar10 != (undefined4 *****)0x0) {
-                ppppuVar17 = unaff_r6[3];
-                func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0x14,
-                                pppppuVar10);
-                ppppuVar5 = **(undefined4 ******)((int)register0x00000054 + -0x24);
-                *(undefined4 ******)((int)register0x00000054 + -0x30) =
-                     *(undefined4 ******)((int)register0x00000054 + -0x24);
-                (*(code *)ppppuVar5)
-                          (*(undefined4 ******)((int)register0x00000054 + -0x28),unaff_r6,0,
-                           ppppuVar17);
-                func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0xf,pppppuVar10
-                               );
-                (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                          (*(undefined4 ******)((int)register0x00000054 + -0x28));
-                func_0x00e97d5c((undefined4 ******)((int)register0x00000054 + -0x28),0xc,pppppuVar10
-                               );
-                (*(code *)**(undefined4 ******)((int)register0x00000054 + -0x24))
-                          (*(undefined4 ******)((int)register0x00000054 + -0x28));
-                puVar7 = (undefined1 *)UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e080,0);
-                return puVar7;
+            pSVar17 = (System_IO_FileStream *)func_0x00e860a0(unaff_r5,pNVar19);
+            func_0x00e97d5c((int)puVar23 + -0x28,9,pGVar8);
+            unaff_r6 = (System_IO_BinaryWriter *)**(undefined4 **)(puVar23 + -0x24);
+            (*(code *)unaff_r6)(*(undefined4 *)(puVar23 + -0x28),pSVar17,0);
+            if (*(UserState **)(*(int *)(puVar23 + -0x2c) + 0x1c) != (UserState *)0x0) {
+              unaff_r6 = UserState::CryptMD5Buffer
+                                   (*(UserState **)(*(int *)(puVar23 + -0x2c) + 0x1c),pSVar17,
+                                    (void *)0x0);
+              pSVar7 = System.String::Concat
+                                 ((void *)0x0,unaff_r10,*(System_String **)PTR_DAT_0127e07c,
+                                  (void *)0x0);
+              pSVar17 = System.IO.File::Open((void *)0x0,pSVar7,2,(void *)0x0);
+              if (unaff_r6 != (System_IO_BinaryWriter *)0x0 &&
+                  pSVar17 != (System_IO_FileStream *)0x0) {
+                pSVar22 = unaff_r6->m_encoding;
+                func_0x00e97d5c((int)puVar23 + -0x28,0x14,pSVar17);
+                pcVar20 = (code *)**(undefined4 **)(puVar23 + -0x24);
+                *(undefined4 **)(puVar23 + -0x30) = *(undefined4 **)(puVar23 + -0x24);
+                (*pcVar20)(*(undefined4 *)(puVar23 + -0x28),unaff_r6,0,pSVar22);
+                func_0x00e97d5c((int)puVar23 + -0x28,0xf,pSVar17);
+                (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+                func_0x00e97d5c((int)puVar23 + -0x28,0xc,pSVar17);
+                (*(code *)**(undefined4 **)(puVar23 + -0x24))(*(undefined4 *)(puVar23 + -0x28));
+                UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e080,(void *)0x0);
+                return;
               }
             }
           }
@@ -1126,317 +490,312 @@ code_r0x00159070:
       }
     }
   }
-  uVar9 = func_0x00e899f0((int)lVar20,(int)((ulonglong)lVar20 >> 0x20));
-  *(code **)((int)register0x00000054 + -0x34) = GameApp::Load + 1;
-  *(undefined4 *******)((int)register0x00000054 + -0x38) =
-       (undefined4 ******)((int)register0x00000054 + -8);
-  *(undefined4 ******)((int)register0x00000054 + -0x3c) = unaff_r6;
-  *(undefined4 ******)((int)register0x00000054 + -0x40) = unaff_r5;
-  *(undefined4 ******)((int)register0x00000054 + -0x44) = pppppuVar10;
-  *(undefined4 ******)((int)register0x00000054 + -0x48) = unaff_r11;
-  *(undefined4 ******)((int)register0x00000054 + -0x4c) = unaff_r10;
-  *(undefined4 ******)((int)register0x00000054 + -0x50) = pppppuVar6;
-  puVar16 = (undefined8 *)((uint)((int)register0x00000054 + -0x90) & 0xfffffff0);
-  *puVar16 = unaff_d8;
-  puVar16[1] = unaff_d9;
-  puVar16[2] = unaff_d10;
-  puVar16[3] = unaff_d11;
-  puVar16[4] = unaff_d12;
-  puVar16[5] = unaff_d13;
-  puVar16[6] = unaff_d14;
-  puVar16[7] = unaff_d15;
-  iVar11 = iRam00159a2c;
-  *(undefined4 *)((int)puVar16 - 0x4c) = uVar9;
+  uVar10 = func_0x00e899f0();
+  *(undefined4 *)(puVar23 + -0x34) = 0x1593f9;
+  *(int *)(puVar23 + -0x38) = (int)puVar23 + -8;
+  *(System_IO_BinaryWriter **)(puVar23 + -0x3c) = unaff_r6;
+  *(undefined **)(puVar23 + -0x40) = unaff_r5;
+  *(System_IO_FileStream **)(puVar23 + -0x44) = pSVar17;
+  *(undefined **)(puVar23 + -0x48) = unaff_r11;
+  *(System_String **)(puVar23 + -0x4c) = unaff_r10;
+  *(GameApp **)(puVar23 + -0x50) = pGVar8;
+  puVar18 = (undefined8 *)((int)puVar23 - 0x90U & 0xfffffff0);
+  *puVar18 = unaff_d8;
+  puVar18[1] = unaff_d9;
+  puVar18[2] = unaff_d10;
+  puVar18[3] = unaff_d11;
+  puVar18[4] = unaff_d12;
+  puVar18[5] = unaff_d13;
+  puVar18[6] = unaff_d14;
+  puVar18[7] = unaff_d15;
+  *(undefined4 *)((int)puVar18 - 0x4c) = uVar10;
   cVar3 = cRam0141d790;
-  uVar1 = uRam00159a30;
-  *(undefined **)((int)puVar16 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
-  *(int *)(puVar16 + -3) = iVar11 + 0x159434;
-  *(undefined4 *******)((int)puVar16 - 0x14) = (undefined4 ******)((int)register0x00000054 + -0x38);
-  *(undefined8 **)((int)puVar16 - 0xc) = puVar16 + -0xc;
-  *(uint *)(puVar16 + -2) = (uVar1 | 1) + 0x159448;
-  __Unwind_SjLj_Register((int)puVar16 - 0x34);
+  *(undefined **)((int)puVar18 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
+  *(undefined **)(puVar18 + -3) = &UNK_0125a2fc;
+  *(int *)((int)puVar18 - 0x14) = (int)puVar23 + -0x38;
+  *(undefined8 **)((int)puVar18 - 0xc) = puVar18 + -0xc;
+  *(undefined **)(puVar18 + -2) = &UNK_0015994f;
+  __Unwind_SjLj_Register((int)puVar18 - 0x34);
   if (cVar3 == '\0') {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8e7f8(0x156);
-    *(undefined4 *)PTR_DAT_0127d680 = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8e7f8(0x79);
-    *(undefined4 *)PTR_DAT_0127c6cc = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2ac);
-    *(undefined4 *)PTR_DAT_0127e084 = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2ad);
-    *(undefined4 *)PTR_DAT_0127e088 = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2ae);
-    *(undefined4 *)PTR_DAT_0127e08c = uVar9;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2af);
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8e7f8(0x156);
+    *(undefined4 *)PTR_DAT_0127d680 = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8e7f8(0x79);
+    *(undefined4 *)PTR_DAT_0127c6cc = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x2ac);
+    *(undefined4 *)PTR_DAT_0127e084 = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x2ad);
+    *(undefined4 *)PTR_DAT_0127e088 = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x2ae);
+    *(undefined4 *)PTR_DAT_0127e08c = uVar10;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    uVar10 = func_0x00e8f1d0(0x2af);
     cRam0141d790 = '\x01';
-    *(undefined4 *)PTR_DAT_0127e090 = uVar9;
+    *(undefined4 *)PTR_DAT_0127e090 = uVar10;
   }
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-  puVar13 = PTR_DAT_0127c380;
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar7 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+  puVar14 = PTR_DAT_0127c380;
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
     func_0x00e97f1c();
   }
-  puVar2 = PTR_DAT_0127c93c;
-  uVar14 = *(undefined4 *)PTR_DAT_0127c93c;
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  uVar9 = System.String::Concat(0,uVar9,uVar14,0);
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  iVar11 = UnityEngine.Application::get_platform(0,0);
+  puVar1 = PTR_DAT_0127c93c;
+  pSVar15 = *(System_String **)PTR_DAT_0127c93c;
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar7 = System.String::Concat((void *)0x0,pSVar7,pSVar15,(void *)0x0);
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  iVar11 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
   if (iVar11 == 0xb) {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-    if (((*(byte *)(*(int *)puVar13 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar13 + 0x60) == 0)) {
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    pSVar7 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
+      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
       func_0x00e97f1c();
     }
-    uVar14 = *(undefined4 *)puVar2;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar9 = System.String::Concat(0,uVar9,uVar14,0);
+    pSVar15 = *(System_String **)puVar1;
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    pSVar7 = System.String::Concat((void *)0x0,pSVar7,pSVar15,(void *)0x0);
   }
-  if (((*(byte *)(*(int *)puVar13 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar13 + 0x60) == 0)) {
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
     func_0x00e97f1c();
   }
-  puVar2 = PTR_DAT_0127e078;
-  uVar14 = *(undefined4 *)PTR_DAT_0127e078;
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  uVar14 = System.String::Concat(0,uVar9,uVar14,0);
-  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-  iVar11 = System.IO.File::Exists(0,uVar14,0);
-  if (iVar11 == 1) {
-    if (((*(byte *)(*(int *)puVar13 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar13 + 0x60) == 0)) {
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      func_0x00e97f1c();
-    }
-    puVar19 = PTR_DAT_0127e07c;
-    uVar14 = *(undefined4 *)PTR_DAT_0127e07c;
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    uVar14 = System.String::Concat(0,uVar9,uVar14,0);
-    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-    iVar11 = System.IO.File::Exists(0,uVar14,0);
-    if (iVar11 == 1) {
-      if (((*(byte *)(*(int *)puVar13 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar13 + 0x60) == 0))
-      {
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-        func_0x00e97f1c();
-      }
-      uVar14 = *(undefined4 *)puVar2;
-      uVar18 = 0xffffffff;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar14 = System.String::Concat(0,uVar9,uVar14,0);
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      iVar11 = System.IO.File::Open(0,uVar14,3,0);
-      uVar14 = *(undefined4 *)puVar19;
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      uVar14 = System.String::Concat(0,uVar9,uVar14,0);
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      iVar12 = System.IO.File::Open(0,uVar14,3,0);
-      iVar8 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-      if (iVar8 != 0) {
-        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-        uVar18 = UserState::GetBytesFromStream(iVar8,iVar11,0);
-        iVar8 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-        if (iVar8 == 0) {
+  puVar1 = PTR_DAT_0127e078;
+  pSVar15 = *(System_String **)PTR_DAT_0127e078;
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar15 = System.String::Concat((void *)0x0,pSVar7,pSVar15,(void *)0x0);
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  bVar4 = System.IO.File::Exists((void *)0x0,pSVar15,(void *)0x0);
+  if (!bVar4) {
+LAB_0015990c:
+    __Unwind_SjLj_Unregister((int)puVar18 - 0x34);
+    return;
+  }
+  if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar15 = (System_String *)PTR_DAT_0127e07c;
+  pSVar16 = *(System_String **)PTR_DAT_0127e07c;
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar16 = System.String::Concat((void *)0x0,pSVar7,pSVar16,(void *)0x0);
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  bVar4 = System.IO.File::Exists((void *)0x0,pSVar16,(void *)0x0);
+  if (!bVar4) goto LAB_0015990c;
+  if (((*(byte *)(*(int *)puVar14 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar14 + 0x60) == 0)) {
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar16 = *(System_String **)puVar1;
+  pvVar6 = (void *)0xffffffff;
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar16 = System.String::Concat((void *)0x0,pSVar7,pSVar16,(void *)0x0);
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar17 = System.IO.File::Open((void *)0x0,pSVar16,3,(void *)0x0);
+  pSVar16 = pSVar15->klass;
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  pSVar16 = System.String::Concat((void *)0x0,pSVar7,pSVar16,(void *)0x0);
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  stream = System.IO.File::Open((void *)0x0,pSVar16,3,(void *)0x0);
+  pUVar9 = *(UserState **)(*(int *)((int)puVar18 - 0x4c) + 0x1c);
+  if (pUVar9 != (UserState *)0x0) {
+    *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+    pvVar6 = UserState::GetBytesFromStream(pUVar9,(System_IO_Stream *)pSVar17,(void *)0x0);
+    pUVar9 = *(UserState **)(*(int *)((int)puVar18 - 0x4c) + 0x1c);
+    if (pUVar9 == (UserState *)0x0) {
 LAB_001599f6:
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          func_0x00e899f0();
-        }
-        else {
-          uVar9 = 0xffffffff;
-          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-          uVar14 = UserState::GetBytesFromStream(iVar8,iVar12,0);
-          iVar8 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-          if (iVar8 != 0) {
-            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-            iVar8 = UserState::VerifyMD5(iVar8,uVar18,uVar14,0);
-            if (iVar8 != 1) {
-              puVar7 = (undefined1 *)0x2;
-              goto LAB_0015990c;
+      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+      func_0x00e899f0();
+    }
+    else {
+      pSVar7 = (System_String *)0xffffffff;
+      *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+      md5 = UserState::GetBytesFromStream(pUVar9,(System_IO_Stream *)stream,(void *)0x0);
+      pUVar9 = *(UserState **)(*(int *)((int)puVar18 - 0x4c) + 0x1c);
+      if (pUVar9 != (UserState *)0x0) {
+        *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+        bVar4 = UserState::VerifyMD5(pUVar9,pvVar6,md5,(void *)0x0);
+        if (!bVar4) goto LAB_0015990c;
+        pUVar9 = *(UserState **)(*(int *)((int)puVar18 - 0x4c) + 0x1c);
+        if (pUVar9 != (UserState *)0x0) {
+          pSVar15 = (System_String *)0xffffffff;
+          *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+          pvVar6 = UserState::DecryptBuffer(pUVar9,pvVar6,(void *)0x0);
+          if (pSVar17 == (System_IO_FileStream *)0x0) goto LAB_00159a0c;
+          *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+          func_0x00e97d5c((int)puVar18 - 0x54,0xc,pSVar17);
+          uVar10 = *(undefined4 *)((int)puVar18 - 0x54);
+          pcVar20 = (code *)**(undefined4 **)(puVar18 + -10);
+          *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+          (*pcVar20)(uVar10);
+          if (stream != (System_IO_FileStream *)0x0) {
+            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            func_0x00e97d5c((int)puVar18 - 0x54,0xc,stream);
+            uVar10 = *(undefined4 *)((int)puVar18 - 0x54);
+            pcVar20 = (code *)**(undefined4 **)(puVar18 + -10);
+            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            (*pcVar20)(uVar10);
+            uVar10 = *(undefined4 *)PTR_DAT_0127d7f0;
+            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            uVar10 = func_0x00e919f4(uVar10);
+            *(undefined4 *)(puVar18 + -9) = uVar10;
+            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            pSVar7 = (System_String *)0x0;
+            System.IO.MemoryStream::_ctor
+                      (*(System_IO_MemoryStream **)(puVar18 + -9),pvVar6,(void *)0x0);
+            uVar10 = *(undefined4 *)PTR_DAT_0127d680;
+            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            uVar10 = func_0x00e919f4(uVar10);
+            *(undefined4 *)((int)puVar18 - 0x44) = uVar10;
+            pSVar5 = *(System_IO_BinaryReader **)((int)puVar18 - 0x44);
+            *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+            System.IO.BinaryReader::_ctor(pSVar5,*(System_IO_Stream **)(puVar18 + -9),(void *)0x0);
+            *(undefined4 *)(puVar18 + -7) = 0;
+            pvVar6 = *(void **)PTR_DAT_0127e084;
+            *(undefined4 *)(puVar18 + -6) = 1;
+            UnityEngine.Debug::Log((void *)0x0,pvVar6,(void *)0x0);
+            pUVar9 = *(UserState **)(*(int *)((int)puVar18 - 0x4c) + 0x1c);
+            if (pUVar9 == (UserState *)0x0) {
+              *(undefined4 *)(puVar18 + -7) = 0;
+              *(undefined4 *)(puVar18 + -6) = 2;
+              pUVar9 = (UserState *)func_0x00e899f0();
             }
-            iVar8 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-            if (iVar8 != 0) {
-              puVar19 = (undefined *)0xffffffff;
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              uVar18 = UserState::DecryptBuffer(iVar8,uVar18,0);
-              if (iVar11 == 0) goto LAB_00159a0c;
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              func_0x00e97d5c((int)puVar16 - 0x54,0xc,iVar11);
-              uVar14 = *(undefined4 *)((int)puVar16 - 0x54);
-              pcVar15 = (code *)**(undefined4 **)(puVar16 + -10);
-              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-              (*pcVar15)(uVar14);
-              if (iVar12 != 0) {
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                func_0x00e97d5c((int)puVar16 - 0x54,0xc,iVar12);
-                uVar9 = *(undefined4 *)((int)puVar16 - 0x54);
-                pcVar15 = (code *)**(undefined4 **)(puVar16 + -10);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                (*pcVar15)(uVar9);
-                uVar9 = *(undefined4 *)PTR_DAT_0127d7f0;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar9 = func_0x00e919f4(uVar9);
-                *(undefined4 *)(puVar16 + -9) = uVar9;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar9 = 0;
-                System.IO.MemoryStream::_ctor(*(undefined4 *)(puVar16 + -9),uVar18,0);
-                uVar14 = *(undefined4 *)PTR_DAT_0127d680;
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                uVar14 = func_0x00e919f4(uVar14);
-                *(undefined4 *)((int)puVar16 - 0x44) = uVar14;
-                uVar14 = *(undefined4 *)((int)puVar16 - 0x44);
-                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                System.IO.BinaryReader::_ctor(uVar14,*(undefined4 *)(puVar16 + -9),0);
-                *(undefined4 *)(puVar16 + -7) = 0;
-                uVar14 = *(undefined4 *)PTR_DAT_0127e084;
-                *(undefined4 *)(puVar16 + -6) = 1;
-                UnityEngine.Debug::Log(0,uVar14,0);
-                iVar11 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-                if (iVar11 == 0) {
-                  *(undefined4 *)(puVar16 + -7) = 0;
-                  *(undefined4 *)(puVar16 + -6) = 2;
-                  iVar11 = func_0x00e899f0();
+            pSVar5 = *(System_IO_BinaryReader **)((int)puVar18 - 0x44);
+            *(undefined4 *)(puVar18 + -7) = 0;
+            *(undefined4 *)(puVar18 + -6) = 3;
+            pSVar15 = UserState::LoadData(pUVar9,pSVar5,(void *)0x0);
+            *(System_String **)(puVar18 + -7) = pSVar15;
+            pvVar6 = *(void **)PTR_DAT_0127e088;
+            *(undefined4 *)(puVar18 + -6) = 4;
+            *(undefined4 *)((int)puVar18 - 0x5c) = 0;
+            *(System_String **)(puVar18 + -0xb) = pSVar15;
+            UnityEngine.Debug::Log((void *)0x0,pvVar6,(void *)0x0);
+            pSVar15 = *(System_String **)(puVar18 + -0xb);
+            pvVar6 = (void *)0x0;
+            if (*(int *)((int)puVar18 - 0x44) != 0) {
+              uVar10 = *(undefined4 *)((int)puVar18 - 0x44);
+              pSVar7 = (System_String *)0xffffffff;
+              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar18 - 0x54,6,uVar10);
+              uVar10 = *(undefined4 *)((int)puVar18 - 0x54);
+              pcVar20 = (code *)**(undefined4 **)(puVar18 + -10);
+              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+              (*pcVar20)(uVar10);
+              if (*(int *)(puVar18 + -9) == 0) goto LAB_00159a00;
+              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar18 - 0x54,0xc,*(undefined4 *)(puVar18 + -9));
+              uVar10 = *(undefined4 *)((int)puVar18 - 0x54);
+              pcVar20 = (code *)**(undefined4 **)(puVar18 + -10);
+              *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+              (*pcVar20)(uVar10);
+              iVar11 = *(int *)(*(int *)((int)puVar18 - 0x4c) + 0x1c);
+              if (iVar11 != 0 && pSVar15 != (System_String *)0x0) {
+                pSVar7 = *(System_String **)(iVar11 + 8);
+                *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+                bVar4 = System.String::Equals(pSVar15,pSVar7,(void *)0x0);
+                if (!bVar4) {
+                  pvVar6 = *(void **)PTR_DAT_0127e08c;
+                  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,pvVar6,(void *)0x0);
+                  pGVar8 = *(GameApp **)((int)puVar18 - 0x4c);
+                  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+                  GameApp::Save(pGVar8,method_00);
+                  pvVar6 = *(void **)PTR_DAT_0127e090;
+                  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,pvVar6,(void *)0x0);
                 }
-                uVar14 = *(undefined4 *)((int)puVar16 - 0x44);
-                *(undefined4 *)(puVar16 + -7) = 0;
-                *(undefined4 *)(puVar16 + -6) = 3;
-                uVar14 = UserState::LoadData(iVar11,uVar14,0);
-                *(undefined4 *)(puVar16 + -7) = uVar14;
-                uVar18 = *(undefined4 *)PTR_DAT_0127e088;
-                *(undefined4 *)(puVar16 + -6) = 4;
-                *(undefined4 *)((int)puVar16 - 0x5c) = 0;
-                *(undefined4 *)(puVar16 + -0xb) = uVar14;
-                UnityEngine.Debug::Log(0,uVar18,0);
-                puVar19 = *(undefined **)(puVar16 + -0xb);
-                uVar18 = 0;
-                if (*(int *)((int)puVar16 - 0x44) != 0) {
-                  uVar14 = *(undefined4 *)((int)puVar16 - 0x44);
-                  uVar9 = 0xffffffff;
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  func_0x00e97d5c((int)puVar16 - 0x54,6,uVar14);
-                  uVar14 = *(undefined4 *)((int)puVar16 - 0x54);
-                  pcVar15 = (code *)**(undefined4 **)(puVar16 + -10);
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  (*pcVar15)(uVar14);
-                  if (*(int *)(puVar16 + -9) == 0) goto LAB_00159a00;
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  func_0x00e97d5c((int)puVar16 - 0x54,0xc,*(undefined4 *)(puVar16 + -9));
-                  uVar14 = *(undefined4 *)((int)puVar16 - 0x54);
-                  pcVar15 = (code *)**(undefined4 **)(puVar16 + -10);
-                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                  (*pcVar15)(uVar14);
-                  iVar11 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
-                  if (iVar11 != 0 && puVar19 != (undefined *)0x0) {
-                    uVar9 = *(undefined4 *)(iVar11 + 8);
-                    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                    puVar7 = (undefined1 *)0x0;
-                    iVar11 = System.String::Equals(puVar19,uVar9,0);
-                    if (iVar11 == 0) {
-                      puVar7 = (undefined1 *)0x0;
-                      uVar9 = *(undefined4 *)PTR_DAT_0127e08c;
-                      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                      UnityEngine.Debug::Log(0,uVar9,0);
-                      uVar9 = *(undefined4 *)((int)puVar16 - 0x4c);
-                      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                      GameApp::Save(uVar9);
-                      uVar9 = *(undefined4 *)PTR_DAT_0127e090;
-                      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-                      UnityEngine.Debug::Log(0,uVar9,0);
-                    }
-                    goto LAB_0015990c;
-                  }
-                }
+                goto LAB_0015990c;
               }
             }
-            goto LAB_001599f6;
           }
         }
-LAB_00159a00:
-        *(undefined4 *)(puVar16 + -6) = uVar9;
-        func_0x00e899f0();
+        goto LAB_001599f6;
       }
-      *(undefined4 *)(puVar16 + -6) = uVar18;
-      func_0x00e899f0();
-LAB_00159a0c:
-      *(undefined **)(puVar16 + -6) = puVar19;
-      func_0x00e899f0();
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      func_0x0014db34(*(undefined4 *)((int)puVar16 - 0x5c));
-      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
-      __Unwind_SjLj_Resume();
-      return (undefined1 *)(extraout_r2 << 4);
     }
+LAB_00159a00:
+    *(System_String **)(puVar18 + -6) = pSVar7;
+    func_0x00e899f0();
   }
-  puVar7 = (undefined1 *)0x3;
-LAB_0015990c:
-  __Unwind_SjLj_Unregister((int)puVar16 - 0x34);
-  return puVar7;
+  *(void **)(puVar18 + -6) = pvVar6;
+  func_0x00e899f0();
+LAB_00159a0c:
+  *(System_String **)(puVar18 + -6) = pSVar15;
+  func_0x00e899f0();
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  func_0x0014db34(*(undefined4 *)((int)puVar18 - 0x5c));
+  *(undefined4 *)(puVar18 + -6) = 0xffffffff;
+  __Unwind_SjLj_Resume();
+  return;
 }
 
 
 
-// void MithrilRewardsScript__RewardCash (MithrilRewardsScript_o* __this, System_String_o* msg, const MethodInfo* method);
-// RVA 0x197120
+// void MithrilRewardsScript__RewardMithril (MithrilRewardsScript_o* __this, System_String_o* msg, const MethodInfo* method);
+// RVA 0x197018
 
 /* WARNING: Removing unreachable block (ram,0x0015989a) */
 /* WARNING: Removing unreachable block (ram,0x001598a2) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined1 * MithrilRewardsScript::RewardCash(undefined4 param_1,undefined4 param_2)
+void MithrilRewardsScript::RewardMithril
+               (MithrilRewardsScript *__this,System_String *msg,void *method)
 
 {
-  uint uVar1;
+  undefined1 *puVar1;
   undefined *puVar2;
-  char cVar3;
-  undefined1 uVar4;
-  int iVar5;
-  undefined1 *puVar6;
-  int iVar7;
+  undefined *puVar3;
+  char cVar4;
+  bool bVar5;
+  System_String *pSVar6;
+  System_IO_FileStream *stream;
+  void *md5;
+  System_IO_BinaryReader *pSVar7;
   undefined4 uVar8;
   int iVar9;
-  undefined *puVar10;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  uint extraout_r1_01;
-  undefined4 extraout_r1_02;
-  undefined4 uVar11;
-  int extraout_r2;
-  char *pcVar12;
-  undefined8 *puVar13;
+  GameApp *pGVar10;
+  int iVar11;
+  UserState *pUVar12;
+  void *method_00;
+  System_String *s;
+  System_String *s_00;
+  System_String *pSVar13;
+  System_String *pSVar14;
+  System_IO_FileStream *pSVar15;
+  undefined8 *puVar16;
   int unaff_r4;
+  NetworkManager *pNVar17;
   undefined *unaff_r5;
-  code *pcVar14;
-  undefined4 uVar15;
-  code *unaff_r6;
-  int unaff_r7;
-  undefined *puVar16;
-  int unaff_r8;
-  int unaff_r10;
+  code *pcVar18;
+  void *pvVar19;
+  System_IO_BinaryWriter *unaff_r6;
+  undefined1 *unaff_r7;
+  System_Text_Encoding *pSVar20;
+  undefined4 unaff_r8;
+  System_String *unaff_r10;
   undefined *unaff_r11;
-  int *piVar17;
-  int unaff_lr;
+  undefined4 unaff_lr;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
@@ -1445,55 +804,76 @@ undefined1 * MithrilRewardsScript::RewardCash(undefined4 param_1,undefined4 para
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
-  longlong lVar18;
-  undefined8 uVar19;
-  int iStack_24;
-  undefined *puStack_20;
-  int iStack_1c;
-  int iStack_18;
-  undefined4 uStack_14;
+  undefined *puStack_34;
+  undefined4 uStack_2c;
+  undefined1 auStack_1c [4];
+  undefined4 uStack_18;
   
-  if (cRam0141dca8 == '\0') {
+  puVar1 = auStack_1c;
+  if (cRam0141dca4 == '\0') {
     uVar8 = func_0x00e8e7f8(0xcd);
     *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
-    cRam0141dca8 = '\x01';
+    cRam0141dca4 = '\x01';
   }
-  uVar8 = System.Int32::Parse(0,param_2,0);
-  uStack_14 = 0;
-  iVar9 = UnityEngine.Mathf::Clamp(0,uVar8,0,0xbb9);
-  if ((undefined1 *)0xbb7 < (undefined1 *)(iVar9 - 1U)) {
-    return (undefined1 *)(iVar9 - 1U);
-  }
+  iVar9 = System.Int32::Parse((void *)0x0,msg,(void *)0x0);
+  iVar9 = UnityEngine.Mathf::Clamp((void *)0x0,iVar9,0,300,(void *)0x0);
+  puStack_34 = PTR_DAT_0127cb14;
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar19 = GameApp::GetInstance(0,0);
-  uVar8 = (undefined4)((ulonglong)uVar19 >> 0x20);
-  if ((int)uVar19 == 0) {
-LAB_0019b1ce:
-    func_0x00e899f0(0,uVar8);
-    iStack_18 = 0x19b1d3;
-    puStack_20 = (undefined *)0x0;
-    piVar17 = &iStack_24;
-    iStack_24 = iVar9;
-    iStack_1c = (int)register0x00000054 + -8;
+  pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar10 == (GameApp *)0x0) {
+LAB_0019b11c:
+    func_0x00e899f0();
+    uStack_18 = 0x19b121;
+    unaff_r7 = auStack_1c;
+    if (cRam0141dca8 == '\0') {
+      uVar8 = func_0x00e8e7f8(0xcd);
+      *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
+      cRam0141dca8 = '\x01';
+    }
+    iVar11 = System.Int32::Parse((void *)0x0,s,(void *)0x0);
+    unaff_r4 = UnityEngine.Mathf::Clamp((void *)0x0,iVar11,0,0xbb9,(void *)0x0);
+    if (2999 < unaff_r4 - 1U) {
+      return;
+    }
+    if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar10 != (GameApp *)0x0) &&
+       (pUVar12 = GameApp::GetUserState(pGVar10,(void *)0x0), pUVar12 != (UserState *)0x0)) {
+      UserState::AddCash(pUVar12,unaff_r4,(void *)0x0);
+      pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar10 != (GameApp *)0x0) {
+        register0x00000054 = (BADSPACEBASE *)(auStack_1c + 8);
+        unaff_r4 = iVar9;
+        unaff_r7 = puVar1 + 0x14;
+        unaff_lr = uStack_18;
+        goto code_r0x00159070;
+      }
+    }
+    func_0x00e899f0();
+    uStack_2c = 0x19b1d3;
+    puStack_34 = (undefined *)0x0;
     if (cRam0141dcac == '\0') {
       uVar8 = func_0x00e8e7f8(0xcd);
       *(undefined4 *)PTR_DAT_0127cb14 = uVar8;
       cRam0141dcac = '\x01';
     }
-    uVar8 = System.Int32::Parse(0,extraout_r1_02,0);
-    uVar4 = UnityEngine.Mathf::Clamp(0,uVar8,0,3);
+    iVar9 = System.Int32::Parse((void *)0x0,s_00,(void *)0x0);
+    iVar9 = UnityEngine.Mathf::Clamp((void *)0x0,iVar9,0,3,(void *)0x0);
     if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar19 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar19 >> 0x20);
-    if ((int)uVar19 == 0) {
+    pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar10 == (GameApp *)0x0) ||
+       (pUVar12 = GameApp::GetUserState(pGVar10,(void *)0x0), pUVar12 == (UserState *)0x0)) {
 LAB_0019b272:
-      func_0x00e899f0(0,uVar8);
+      func_0x00e899f0();
       if (cRam0141dcb0 == '\x01') {
         iVar9 = *(int *)PTR_DAT_0127e7fc;
       }
@@ -1506,46 +886,53 @@ LAB_0019b272:
         func_0x00e97f1c();
         iVar9 = *(int *)PTR_DAT_0127e7fc;
       }
-      puVar6 = *(undefined1 **)(iVar9 + 0x50);
-      *puVar6 = 1;
-      return puVar6;
+      **(undefined1 **)(iVar9 + 0x50) = 1;
+      return;
     }
-    uVar19 = GameApp::GetUserState((int)uVar19,0);
-    uVar8 = (undefined4)((ulonglong)uVar19 >> 0x20);
-    if ((int)uVar19 == 0) goto LAB_0019b272;
-    UserState::SetRewardStatus((int)uVar19,uVar4,0);
-    uVar19 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar19 >> 0x20);
-    iVar5 = (int)uVar19;
-    if (iVar5 == 0) goto LAB_0019b272;
-    unaff_r4 = iStack_24;
-    unaff_r5 = puStack_20;
-    unaff_r7 = iStack_1c;
-    unaff_lr = iStack_18;
+    UserState::SetRewardStatus(pUVar12,(byte)iVar9,(void *)0x0);
+    pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar10 == (GameApp *)0x0) goto LAB_0019b272;
+    register0x00000054 = (BADSPACEBASE *)(auStack_1c + -0xc);
+    unaff_lr = uStack_2c;
   }
   else {
-    uVar19 = GameApp::GetUserState((int)uVar19,0);
-    uVar8 = (undefined4)((ulonglong)uVar19 >> 0x20);
-    if ((int)uVar19 == 0) goto LAB_0019b1ce;
-    UserState::AddCash((int)uVar19,iVar9,0);
-    uVar19 = GameApp::GetInstance(0,0);
-    uVar8 = (undefined4)((ulonglong)uVar19 >> 0x20);
-    iVar5 = (int)uVar19;
-    if (iVar5 == 0) goto LAB_0019b1ce;
-    piVar17 = (int *)((int)register0x00000054 + -0x10);
+    bVar5 = GameApp::isGameStart(pGVar10,(void *)0x0);
+    iVar11 = *(int *)puStack_34;
+    if (!bVar5) {
+      if (((*(ushort *)(iVar11 + 0xac) & 0x100) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar10 != (GameApp *)0x0) {
+        pGVar10->MithrilFromTapjoy = iVar9;
+        return;
+      }
+      goto LAB_0019b11c;
+    }
+    if (((*(ushort *)(iVar11 + 0xac) & 0x100) != 0) && (*(int *)(iVar11 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar10 == (GameApp *)0x0) ||
+       (pUVar12 = GameApp::GetUserState(pGVar10,(void *)0x0), pUVar12 == (UserState *)0x0))
+    goto LAB_0019b11c;
+    UserState::AddMithril(pUVar12,iVar9,(void *)0x0);
+    pGVar10 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar10 == (GameApp *)0x0) goto LAB_0019b11c;
+    puStack_34 = unaff_r5;
   }
-  puVar10 = (undefined *)0x0;
-  piVar17[3] = unaff_lr;
-  piVar17[2] = unaff_r7;
-  piVar17[1] = (int)unaff_r6;
-  *piVar17 = (int)unaff_r5;
-  piVar17[-1] = unaff_r4;
-  piVar17[-2] = (int)unaff_r11;
-  piVar17[-3] = unaff_r10;
-  piVar17[-4] = unaff_r8;
-  pcVar12 = &cRam0141d78c;
+code_r0x00159070:
+  *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
+  *(undefined1 **)((int)register0x00000054 + -8) = unaff_r7;
+  *(System_IO_BinaryWriter **)((int)register0x00000054 + -0xc) = unaff_r6;
+  *(undefined **)((int)register0x00000054 + -0x10) = puStack_34;
+  *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
+  *(undefined **)((int)register0x00000054 + -0x18) = unaff_r11;
+  *(System_String **)((int)register0x00000054 + -0x1c) = unaff_r10;
+  *(undefined4 *)((int)register0x00000054 + -0x20) = unaff_r8;
+  pSVar15 = (System_IO_FileStream *)&cRam0141d78c;
   if (cRam0141d78c == '\0') {
-    unaff_r5 = (undefined *)0x1;
+    puStack_34 = (undefined *)0x1;
     uVar8 = func_0x00e8e7f8(1);
     *(undefined4 *)PTR_DAT_0127c380 = uVar8;
     uVar8 = func_0x00e8e7f8(0x155);
@@ -1561,97 +948,621 @@ LAB_0019b272:
     uVar8 = func_0x00e8f1d0(0x2aa);
     *(undefined4 *)PTR_DAT_0127e07c = uVar8;
     uVar8 = func_0x00e8f1d0(0x2ab);
-    puVar10 = PTR_DAT_0127e080;
     cRam0141d78c = '\x01';
     *(undefined4 *)PTR_DAT_0127e080 = uVar8;
   }
-  lVar18 = ZEXT48(puVar10) << 0x20;
-  if (*(int *)(iVar5 + 0x1c) != 0) {
-    if (*(char *)(*(int *)(iVar5 + 0x1c) + 0x20) == '\0') {
-      return (undefined1 *)0x0;
+  if (pGVar10->userState != (UserState *)0x0) {
+    if (pGVar10->userState->bInit == false) {
+      return;
     }
-    uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
+    pSVar6 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    unaff_r11 = PTR_DAT_0127c380;
+    if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    puStack_34 = PTR_DAT_0127c93c;
+    unaff_r10 = System.String::Concat
+                          ((void *)0x0,pSVar6,*(System_String **)PTR_DAT_0127c93c,(void *)0x0);
+    iVar9 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+    if (iVar9 == 0xb) {
+      pSVar6 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+      if (((*(byte *)(*(int *)unaff_r11 + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)unaff_r11 + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      unaff_r10 = System.String::Concat
+                            ((void *)0x0,pSVar6,*(System_String **)puStack_34,(void *)0x0);
+    }
+    bVar5 = System.IO.Directory::Exists((void *)0x0,unaff_r10,(void *)0x0);
+    if (!bVar5) {
+      System.IO.Directory::CreateDirectory((void *)0x0,unaff_r10,(void *)0x0);
+    }
+    pSVar15 = (System_IO_FileStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
+    System.IO.MemoryStream::_ctor((System_IO_MemoryStream *)pSVar15,(void *)0x0);
+    unaff_r6 = (System_IO_BinaryWriter *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
+    System.IO.BinaryWriter::_ctor(unaff_r6,(System_IO_Stream *)pSVar15,(void *)0x0);
+    if ((pGVar10->userState != (UserState *)0x0) &&
+       (UserState::SaveData(pGVar10->userState,unaff_r6,(void *)0x0),
+       pSVar15 != (System_IO_FileStream *)0x0)) {
+      func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0x1c,pSVar15);
+      puStack_34 = (undefined *)
+                   (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                             (*(undefined4 *)((int)register0x00000054 + -0x28));
+      func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0xc,pSVar15);
+      (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                (*(undefined4 *)((int)register0x00000054 + -0x28));
+      if (unaff_r6 != (System_IO_BinaryWriter *)0x0) {
+        func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),5,unaff_r6);
+        (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                  (*(undefined4 *)((int)register0x00000054 + -0x28));
+        pUVar12 = pGVar10->userState;
+        *(GameApp **)((int)register0x00000054 + -0x2c) = pGVar10;
+        if (pUVar12 != (UserState *)0x0) {
+          pGVar10 = UserState::CryptBuffer(pUVar12,puStack_34,(void *)0x0);
+          if (((*(byte *)(*(int *)unaff_r11 + 0xad) & 1) != 0) &&
+             (*(int *)(*(int *)unaff_r11 + 0x60) == 0)) {
+            func_0x00e97f1c();
+          }
+          pSVar6 = System.String::Concat
+                             ((void *)0x0,unaff_r10,*(System_String **)PTR_DAT_0127e078,(void *)0x0)
+          ;
+          pSVar15 = System.IO.File::Open((void *)0x0,pSVar6,2,(void *)0x0);
+          if (pGVar10 != (GameApp *)0x0 && pSVar15 != (System_IO_FileStream *)0x0) {
+            pNVar17 = pGVar10->networkMgr;
+            func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0x14,pSVar15);
+            pcVar18 = (code *)**(undefined4 **)((int)register0x00000054 + -0x24);
+            *(undefined4 **)((int)register0x00000054 + -0x30) =
+                 *(undefined4 **)((int)register0x00000054 + -0x24);
+            (*pcVar18)(*(undefined4 *)((int)register0x00000054 + -0x28),pGVar10,0,pNVar17);
+            func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0xf,pSVar15);
+            (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                      (*(undefined4 *)((int)register0x00000054 + -0x28));
+            func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0xc,pSVar15);
+            (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                      (*(undefined4 *)((int)register0x00000054 + -0x28));
+            pNVar17 = pGVar10->networkMgr;
+            puStack_34 = *(undefined **)PTR_DAT_0127ca38;
+            func_0x00e87108(puStack_34);
+            pSVar15 = (System_IO_FileStream *)func_0x00e860a0(puStack_34,pNVar17);
+            func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),9,pGVar10);
+            unaff_r6 = (System_IO_BinaryWriter *)**(undefined4 **)((int)register0x00000054 + -0x24);
+            (*(code *)unaff_r6)(*(undefined4 *)((int)register0x00000054 + -0x28),pSVar15,0);
+            if (*(UserState **)(*(int *)((int)register0x00000054 + -0x2c) + 0x1c) !=
+                (UserState *)0x0) {
+              unaff_r6 = UserState::CryptMD5Buffer
+                                   (*(UserState **)
+                                     (*(int *)((int)register0x00000054 + -0x2c) + 0x1c),pSVar15,
+                                    (void *)0x0);
+              pSVar6 = System.String::Concat
+                                 ((void *)0x0,unaff_r10,*(System_String **)PTR_DAT_0127e07c,
+                                  (void *)0x0);
+              pSVar15 = System.IO.File::Open((void *)0x0,pSVar6,2,(void *)0x0);
+              if (unaff_r6 != (System_IO_BinaryWriter *)0x0 &&
+                  pSVar15 != (System_IO_FileStream *)0x0) {
+                pSVar20 = unaff_r6->m_encoding;
+                func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0x14,pSVar15);
+                pcVar18 = (code *)**(undefined4 **)((int)register0x00000054 + -0x24);
+                *(undefined4 **)((int)register0x00000054 + -0x30) =
+                     *(undefined4 **)((int)register0x00000054 + -0x24);
+                (*pcVar18)(*(undefined4 *)((int)register0x00000054 + -0x28),unaff_r6,0,pSVar20);
+                func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0xf,pSVar15);
+                (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                          (*(undefined4 *)((int)register0x00000054 + -0x28));
+                func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x28),0xc,pSVar15);
+                (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                          (*(undefined4 *)((int)register0x00000054 + -0x28));
+                UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e080,(void *)0x0);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  uVar8 = func_0x00e899f0();
+  *(undefined4 *)((int)register0x00000054 + -0x34) = 0x1593f9;
+  *(undefined1 **)((int)register0x00000054 + -0x38) = (undefined1 *)((int)register0x00000054 + -8);
+  *(System_IO_BinaryWriter **)((int)register0x00000054 + -0x3c) = unaff_r6;
+  *(undefined **)((int)register0x00000054 + -0x40) = puStack_34;
+  *(System_IO_FileStream **)((int)register0x00000054 + -0x44) = pSVar15;
+  *(undefined **)((int)register0x00000054 + -0x48) = unaff_r11;
+  *(System_String **)((int)register0x00000054 + -0x4c) = unaff_r10;
+  *(GameApp **)((int)register0x00000054 + -0x50) = pGVar10;
+  puVar16 = (undefined8 *)((uint)((int)register0x00000054 + -0x90) & 0xfffffff0);
+  *puVar16 = unaff_d8;
+  puVar16[1] = unaff_d9;
+  puVar16[2] = unaff_d10;
+  puVar16[3] = unaff_d11;
+  puVar16[4] = unaff_d12;
+  puVar16[5] = unaff_d13;
+  puVar16[6] = unaff_d14;
+  puVar16[7] = unaff_d15;
+  *(undefined4 *)((int)puVar16 - 0x4c) = uVar8;
+  cVar4 = cRam0141d790;
+  *(undefined **)((int)puVar16 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
+  *(undefined **)(puVar16 + -3) = &UNK_0125a2fc;
+  *(undefined1 **)((int)puVar16 - 0x14) = (undefined1 *)((int)register0x00000054 + -0x38);
+  *(undefined8 **)((int)puVar16 - 0xc) = puVar16 + -0xc;
+  *(undefined **)(puVar16 + -2) = &UNK_0015994f;
+  __Unwind_SjLj_Register((int)puVar16 - 0x34);
+  if (cVar4 == '\0') {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8e7f8(0x156);
+    *(undefined4 *)PTR_DAT_0127d680 = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8e7f8(0x79);
+    *(undefined4 *)PTR_DAT_0127c6cc = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x2ac);
+    *(undefined4 *)PTR_DAT_0127e084 = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x2ad);
+    *(undefined4 *)PTR_DAT_0127e088 = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x2ae);
+    *(undefined4 *)PTR_DAT_0127e08c = uVar8;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    uVar8 = func_0x00e8f1d0(0x2af);
+    cRam0141d790 = '\x01';
+    *(undefined4 *)PTR_DAT_0127e090 = uVar8;
+  }
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar6 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+  puVar2 = PTR_DAT_0127c380;
+  if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+     (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  puVar3 = PTR_DAT_0127c93c;
+  pSVar13 = *(System_String **)PTR_DAT_0127c93c;
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar6 = System.String::Concat((void *)0x0,pSVar6,pSVar13,(void *)0x0);
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  iVar9 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+  if (iVar9 == 0xb) {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    pSVar6 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+      func_0x00e97f1c();
+    }
+    pSVar13 = *(System_String **)puVar3;
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    pSVar6 = System.String::Concat((void *)0x0,pSVar6,pSVar13,(void *)0x0);
+  }
+  if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  puVar3 = PTR_DAT_0127e078;
+  pSVar13 = *(System_String **)PTR_DAT_0127e078;
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar13 = System.String::Concat((void *)0x0,pSVar6,pSVar13,(void *)0x0);
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  bVar5 = System.IO.File::Exists((void *)0x0,pSVar13,(void *)0x0);
+  if (!bVar5) {
+LAB_0015990c:
+    __Unwind_SjLj_Unregister((int)puVar16 - 0x34);
+    return;
+  }
+  if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar13 = (System_String *)PTR_DAT_0127e07c;
+  pSVar14 = *(System_String **)PTR_DAT_0127e07c;
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar14 = System.String::Concat((void *)0x0,pSVar6,pSVar14,(void *)0x0);
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  bVar5 = System.IO.File::Exists((void *)0x0,pSVar14,(void *)0x0);
+  if (!bVar5) goto LAB_0015990c;
+  if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar14 = *(System_String **)puVar3;
+  pvVar19 = (void *)0xffffffff;
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar14 = System.String::Concat((void *)0x0,pSVar6,pSVar14,(void *)0x0);
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar15 = System.IO.File::Open((void *)0x0,pSVar14,3,(void *)0x0);
+  pSVar14 = pSVar13->klass;
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  pSVar14 = System.String::Concat((void *)0x0,pSVar6,pSVar14,(void *)0x0);
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  stream = System.IO.File::Open((void *)0x0,pSVar14,3,(void *)0x0);
+  pUVar12 = *(UserState **)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
+  if (pUVar12 != (UserState *)0x0) {
+    *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+    pvVar19 = UserState::GetBytesFromStream(pUVar12,(System_IO_Stream *)pSVar15,(void *)0x0);
+    pUVar12 = *(UserState **)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
+    if (pUVar12 == (UserState *)0x0) {
+LAB_001599f6:
+      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+      func_0x00e899f0();
+    }
+    else {
+      pSVar6 = (System_String *)0xffffffff;
+      *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+      md5 = UserState::GetBytesFromStream(pUVar12,(System_IO_Stream *)stream,(void *)0x0);
+      pUVar12 = *(UserState **)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
+      if (pUVar12 != (UserState *)0x0) {
+        *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+        bVar5 = UserState::VerifyMD5(pUVar12,pvVar19,md5,(void *)0x0);
+        if (!bVar5) goto LAB_0015990c;
+        pUVar12 = *(UserState **)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
+        if (pUVar12 != (UserState *)0x0) {
+          pSVar13 = (System_String *)0xffffffff;
+          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+          pvVar19 = UserState::DecryptBuffer(pUVar12,pvVar19,(void *)0x0);
+          if (pSVar15 == (System_IO_FileStream *)0x0) goto LAB_00159a0c;
+          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+          func_0x00e97d5c((int)puVar16 - 0x54,0xc,pSVar15);
+          uVar8 = *(undefined4 *)((int)puVar16 - 0x54);
+          pcVar18 = (code *)**(undefined4 **)(puVar16 + -10);
+          *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+          (*pcVar18)(uVar8);
+          if (stream != (System_IO_FileStream *)0x0) {
+            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            func_0x00e97d5c((int)puVar16 - 0x54,0xc,stream);
+            uVar8 = *(undefined4 *)((int)puVar16 - 0x54);
+            pcVar18 = (code *)**(undefined4 **)(puVar16 + -10);
+            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            (*pcVar18)(uVar8);
+            uVar8 = *(undefined4 *)PTR_DAT_0127d7f0;
+            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            uVar8 = func_0x00e919f4(uVar8);
+            *(undefined4 *)(puVar16 + -9) = uVar8;
+            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            pSVar6 = (System_String *)0x0;
+            System.IO.MemoryStream::_ctor
+                      (*(System_IO_MemoryStream **)(puVar16 + -9),pvVar19,(void *)0x0);
+            uVar8 = *(undefined4 *)PTR_DAT_0127d680;
+            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            uVar8 = func_0x00e919f4(uVar8);
+            *(undefined4 *)((int)puVar16 - 0x44) = uVar8;
+            pSVar7 = *(System_IO_BinaryReader **)((int)puVar16 - 0x44);
+            *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+            System.IO.BinaryReader::_ctor(pSVar7,*(System_IO_Stream **)(puVar16 + -9),(void *)0x0);
+            *(undefined4 *)(puVar16 + -7) = 0;
+            pvVar19 = *(void **)PTR_DAT_0127e084;
+            *(undefined4 *)(puVar16 + -6) = 1;
+            UnityEngine.Debug::Log((void *)0x0,pvVar19,(void *)0x0);
+            pUVar12 = *(UserState **)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
+            if (pUVar12 == (UserState *)0x0) {
+              *(undefined4 *)(puVar16 + -7) = 0;
+              *(undefined4 *)(puVar16 + -6) = 2;
+              pUVar12 = (UserState *)func_0x00e899f0();
+            }
+            pSVar7 = *(System_IO_BinaryReader **)((int)puVar16 - 0x44);
+            *(undefined4 *)(puVar16 + -7) = 0;
+            *(undefined4 *)(puVar16 + -6) = 3;
+            pSVar13 = UserState::LoadData(pUVar12,pSVar7,(void *)0x0);
+            *(System_String **)(puVar16 + -7) = pSVar13;
+            pvVar19 = *(void **)PTR_DAT_0127e088;
+            *(undefined4 *)(puVar16 + -6) = 4;
+            *(undefined4 *)((int)puVar16 - 0x5c) = 0;
+            *(System_String **)(puVar16 + -0xb) = pSVar13;
+            UnityEngine.Debug::Log((void *)0x0,pvVar19,(void *)0x0);
+            pSVar13 = *(System_String **)(puVar16 + -0xb);
+            pvVar19 = (void *)0x0;
+            if (*(int *)((int)puVar16 - 0x44) != 0) {
+              uVar8 = *(undefined4 *)((int)puVar16 - 0x44);
+              pSVar6 = (System_String *)0xffffffff;
+              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar16 - 0x54,6,uVar8);
+              uVar8 = *(undefined4 *)((int)puVar16 - 0x54);
+              pcVar18 = (code *)**(undefined4 **)(puVar16 + -10);
+              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+              (*pcVar18)(uVar8);
+              if (*(int *)(puVar16 + -9) == 0) goto LAB_00159a00;
+              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar16 - 0x54,0xc,*(undefined4 *)(puVar16 + -9));
+              uVar8 = *(undefined4 *)((int)puVar16 - 0x54);
+              pcVar18 = (code *)**(undefined4 **)(puVar16 + -10);
+              *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+              (*pcVar18)(uVar8);
+              iVar9 = *(int *)(*(int *)((int)puVar16 - 0x4c) + 0x1c);
+              if (iVar9 != 0 && pSVar13 != (System_String *)0x0) {
+                pSVar6 = *(System_String **)(iVar9 + 8);
+                *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+                bVar5 = System.String::Equals(pSVar13,pSVar6,(void *)0x0);
+                if (!bVar5) {
+                  pvVar19 = *(void **)PTR_DAT_0127e08c;
+                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,pvVar19,(void *)0x0);
+                  pGVar10 = *(GameApp **)((int)puVar16 - 0x4c);
+                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+                  GameApp::Save(pGVar10,method_00);
+                  pvVar19 = *(void **)PTR_DAT_0127e090;
+                  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,pvVar19,(void *)0x0);
+                }
+                goto LAB_0015990c;
+              }
+            }
+          }
+        }
+        goto LAB_001599f6;
+      }
+    }
+LAB_00159a00:
+    *(System_String **)(puVar16 + -6) = pSVar6;
+    func_0x00e899f0();
+  }
+  *(void **)(puVar16 + -6) = pvVar19;
+  func_0x00e899f0();
+LAB_00159a0c:
+  *(System_String **)(puVar16 + -6) = pSVar13;
+  func_0x00e899f0();
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  func_0x0014db34(*(undefined4 *)((int)puVar16 - 0x5c));
+  *(undefined4 *)(puVar16 + -6) = 0xffffffff;
+  __Unwind_SjLj_Resume();
+  return;
+}
+
+
+
+// void MithrilRewardsScript__RewardCash (MithrilRewardsScript_o* __this, System_String_o* msg, const MethodInfo* method);
+// RVA 0x197120
+
+/* WARNING: Removing unreachable block (ram,0x0015989a) */
+/* WARNING: Removing unreachable block (ram,0x001598a2) */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::RewardCash(MithrilRewardsScript *__this,System_String *msg,void *method)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  bool bVar4;
+  System_String *pSVar5;
+  System_IO_FileStream *stream;
+  void *md5;
+  System_IO_BinaryReader *pSVar6;
+  undefined4 uVar7;
+  int iVar8;
+  GameApp *pGVar9;
+  UserState *pUVar10;
+  void *method_00;
+  System_String *s;
+  System_String *pSVar11;
+  System_String *pSVar12;
+  System_IO_FileStream *pSVar13;
+  undefined8 *puVar14;
+  int unaff_r4;
+  NetworkManager *pNVar15;
+  undefined *unaff_r5;
+  code *pcVar16;
+  void *pvVar17;
+  System_IO_BinaryWriter *unaff_r6;
+  int unaff_r7;
+  System_Text_Encoding *pSVar18;
+  int unaff_r8;
+  System_String *unaff_r10;
+  undefined *unaff_r11;
+  int *piVar19;
+  int unaff_lr;
+  undefined8 unaff_d8;
+  undefined8 unaff_d9;
+  undefined8 unaff_d10;
+  undefined8 unaff_d11;
+  undefined8 unaff_d12;
+  undefined8 unaff_d13;
+  undefined8 unaff_d14;
+  undefined8 unaff_d15;
+  int iStack_24;
+  undefined *puStack_20;
+  int iStack_1c;
+  undefined4 uStack_18;
+  
+  iStack_1c = (int)register0x00000054 + -8;
+  if (cRam0141dca8 == '\0') {
+    uVar7 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar7;
+    cRam0141dca8 = '\x01';
+  }
+  iVar8 = System.Int32::Parse((void *)0x0,msg,(void *)0x0);
+  iStack_24 = UnityEngine.Mathf::Clamp((void *)0x0,iVar8,0,0xbb9,(void *)0x0);
+  if (2999 < iStack_24 - 1U) {
+    return;
+  }
+  if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
+     (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  pGVar9 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar9 == (GameApp *)0x0) ||
+     (pUVar10 = GameApp::GetUserState(pGVar9,(void *)0x0), pUVar10 == (UserState *)0x0)) {
+LAB_0019b1ce:
+    func_0x00e899f0();
+    uStack_18 = 0x19b1d3;
+    puStack_20 = (undefined *)0x0;
+    piVar19 = &iStack_24;
+    if (cRam0141dcac == '\0') {
+      uVar7 = func_0x00e8e7f8(0xcd);
+      *(undefined4 *)PTR_DAT_0127cb14 = uVar7;
+      cRam0141dcac = '\x01';
+    }
+    iVar8 = System.Int32::Parse((void *)0x0,s,(void *)0x0);
+    iVar8 = UnityEngine.Mathf::Clamp((void *)0x0,iVar8,0,3,(void *)0x0);
+    if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
+       (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
+      func_0x00e97f1c();
+    }
+    pGVar9 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if ((pGVar9 == (GameApp *)0x0) ||
+       (pUVar10 = GameApp::GetUserState(pGVar9,(void *)0x0), pUVar10 == (UserState *)0x0)) {
+LAB_0019b272:
+      func_0x00e899f0();
+      if (cRam0141dcb0 == '\x01') {
+        iVar8 = *(int *)PTR_DAT_0127e7fc;
+      }
+      else {
+        iVar8 = func_0x00e8e7f8(0x2db);
+        *(int *)PTR_DAT_0127e7fc = iVar8;
+        cRam0141dcb0 = '\x01';
+      }
+      if (((*(byte *)(iVar8 + 0xad) & 1) != 0) && (*(int *)(iVar8 + 0x60) == 0)) {
+        func_0x00e97f1c();
+        iVar8 = *(int *)PTR_DAT_0127e7fc;
+      }
+      **(undefined1 **)(iVar8 + 0x50) = 1;
+      return;
+    }
+    UserState::SetRewardStatus(pUVar10,(byte)iVar8,(void *)0x0);
+    pGVar9 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar9 == (GameApp *)0x0) goto LAB_0019b272;
+    unaff_r4 = iStack_24;
+    unaff_r5 = puStack_20;
+    unaff_r7 = iStack_1c;
+    unaff_lr = uStack_18;
+  }
+  else {
+    UserState::AddCash(pUVar10,iStack_24,(void *)0x0);
+    pGVar9 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar9 == (GameApp *)0x0) goto LAB_0019b1ce;
+    piVar19 = (int *)((int)register0x00000054 + -0x10);
+  }
+  piVar19[3] = unaff_lr;
+  piVar19[2] = unaff_r7;
+  piVar19[1] = (int)unaff_r6;
+  *piVar19 = (int)unaff_r5;
+  piVar19[-1] = unaff_r4;
+  piVar19[-2] = (int)unaff_r11;
+  piVar19[-3] = (int)unaff_r10;
+  piVar19[-4] = unaff_r8;
+  pSVar13 = (System_IO_FileStream *)&cRam0141d78c;
+  if (cRam0141d78c == '\0') {
+    unaff_r5 = (undefined *)0x1;
+    uVar7 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar7;
+    uVar7 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar7;
+    uVar7 = func_0x00e8e7f8(0x265);
+    *(undefined4 *)PTR_DAT_0127ddf4 = uVar7;
+    uVar7 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar7;
+    uVar7 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar7;
+    uVar7 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar7;
+    uVar7 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar7;
+    uVar7 = func_0x00e8f1d0(0x2ab);
+    cRam0141d78c = '\x01';
+    *(undefined4 *)PTR_DAT_0127e080 = uVar7;
+  }
+  if (pGVar9->userState != (UserState *)0x0) {
+    if (pGVar9->userState->bInit == false) {
+      return;
+    }
+    pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
     unaff_r11 = PTR_DAT_0127c380;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
     unaff_r5 = PTR_DAT_0127c93c;
-    unaff_r10 = System.String::Concat(0,uVar8,*(undefined4 *)PTR_DAT_0127c93c,0);
-    iVar9 = UnityEngine.Application::get_platform(0,0);
-    if (iVar9 == 0xb) {
-      uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
+    unaff_r10 = System.String::Concat
+                          ((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127c93c,(void *)0x0);
+    iVar8 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+    if (iVar8 == 0xb) {
+      pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
       if (((*(byte *)(*(int *)unaff_r11 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)unaff_r11 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r10 = System.String::Concat(0,uVar8,*(undefined4 *)unaff_r5,0);
+      unaff_r10 = System.String::Concat((void *)0x0,pSVar5,*(System_String **)unaff_r5,(void *)0x0);
     }
-    iVar9 = System.IO.Directory::Exists(0,unaff_r10,0);
-    if (iVar9 == 0) {
-      System.IO.Directory::CreateDirectory(0,unaff_r10,0);
+    bVar4 = System.IO.Directory::Exists((void *)0x0,unaff_r10,(void *)0x0);
+    if (!bVar4) {
+      System.IO.Directory::CreateDirectory((void *)0x0,unaff_r10,(void *)0x0);
     }
-    pcVar12 = (char *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
-    System.IO.MemoryStream::_ctor(pcVar12,0);
-    unaff_r6 = (code *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
-    System.IO.BinaryWriter::_ctor(unaff_r6,pcVar12,0);
-    lVar18 = (ulonglong)extraout_r1 << 0x20;
-    if ((*(int *)(iVar5 + 0x1c) != 0) &&
-       (lVar18 = UserState::SaveData(*(int *)(iVar5 + 0x1c),unaff_r6,0), pcVar12 != (char *)0x0)) {
-      func_0x00e97d5c(piVar17 + -6,0x1c,pcVar12);
-      unaff_r5 = (undefined *)(**(code **)piVar17[-5])(piVar17[-6]);
-      func_0x00e97d5c(piVar17 + -6,0xc,pcVar12);
-      lVar18 = (**(code **)piVar17[-5])(piVar17[-6]);
-      if (unaff_r6 != (code *)0x0) {
-        func_0x00e97d5c(piVar17 + -6,5,unaff_r6);
-        (**(code **)piVar17[-5])(piVar17[-6]);
-        iVar9 = *(int *)(iVar5 + 0x1c);
-        piVar17[-7] = iVar5;
-        lVar18 = (ulonglong)extraout_r1_00 << 0x20;
-        if (iVar9 != 0) {
-          iVar5 = UserState::CryptBuffer(iVar9,unaff_r5,0);
+    pSVar13 = (System_IO_FileStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
+    System.IO.MemoryStream::_ctor((System_IO_MemoryStream *)pSVar13,(void *)0x0);
+    unaff_r6 = (System_IO_BinaryWriter *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
+    System.IO.BinaryWriter::_ctor(unaff_r6,(System_IO_Stream *)pSVar13,(void *)0x0);
+    if ((pGVar9->userState != (UserState *)0x0) &&
+       (UserState::SaveData(pGVar9->userState,unaff_r6,(void *)0x0),
+       pSVar13 != (System_IO_FileStream *)0x0)) {
+      func_0x00e97d5c(piVar19 + -6,0x1c,pSVar13);
+      unaff_r5 = (undefined *)(**(code **)piVar19[-5])(piVar19[-6]);
+      func_0x00e97d5c(piVar19 + -6,0xc,pSVar13);
+      (**(code **)piVar19[-5])(piVar19[-6]);
+      if (unaff_r6 != (System_IO_BinaryWriter *)0x0) {
+        func_0x00e97d5c(piVar19 + -6,5,unaff_r6);
+        (**(code **)piVar19[-5])(piVar19[-6]);
+        pUVar10 = pGVar9->userState;
+        piVar19[-7] = (int)pGVar9;
+        if (pUVar10 != (UserState *)0x0) {
+          pGVar9 = UserState::CryptBuffer(pUVar10,unaff_r5,(void *)0x0);
           if (((*(byte *)(*(int *)unaff_r11 + 0xad) & 1) != 0) &&
              (*(int *)(*(int *)unaff_r11 + 0x60) == 0)) {
             func_0x00e97f1c();
           }
-          uVar8 = System.String::Concat(0,unaff_r10,*(undefined4 *)PTR_DAT_0127e078,0);
-          lVar18 = System.IO.File::Open(0,uVar8,2,0);
-          pcVar12 = (char *)lVar18;
-          if (iVar5 != 0 && pcVar12 != (char *)0x0) {
-            uVar8 = *(undefined4 *)(iVar5 + 0xc);
-            func_0x00e97d5c(piVar17 + -6,0x14,pcVar12);
-            pcVar14 = *(code **)piVar17[-5];
-            piVar17[-8] = (int)piVar17[-5];
-            (*pcVar14)(piVar17[-6],iVar5,0,uVar8);
-            func_0x00e97d5c(piVar17 + -6,0xf,pcVar12);
-            (**(code **)piVar17[-5])(piVar17[-6]);
-            func_0x00e97d5c(piVar17 + -6,0xc,pcVar12);
-            (**(code **)piVar17[-5])(piVar17[-6]);
-            uVar8 = *(undefined4 *)(iVar5 + 0xc);
+          pSVar5 = System.String::Concat
+                             ((void *)0x0,unaff_r10,*(System_String **)PTR_DAT_0127e078,(void *)0x0)
+          ;
+          pSVar13 = System.IO.File::Open((void *)0x0,pSVar5,2,(void *)0x0);
+          if (pGVar9 != (GameApp *)0x0 && pSVar13 != (System_IO_FileStream *)0x0) {
+            pNVar15 = pGVar9->networkMgr;
+            func_0x00e97d5c(piVar19 + -6,0x14,pSVar13);
+            pcVar16 = *(code **)piVar19[-5];
+            piVar19[-8] = (int)piVar19[-5];
+            (*pcVar16)(piVar19[-6],pGVar9,0,pNVar15);
+            func_0x00e97d5c(piVar19 + -6,0xf,pSVar13);
+            (**(code **)piVar19[-5])(piVar19[-6]);
+            func_0x00e97d5c(piVar19 + -6,0xc,pSVar13);
+            (**(code **)piVar19[-5])(piVar19[-6]);
+            pNVar15 = pGVar9->networkMgr;
             unaff_r5 = *(undefined **)PTR_DAT_0127ca38;
             func_0x00e87108(unaff_r5);
-            pcVar12 = (char *)func_0x00e860a0(unaff_r5,uVar8);
-            func_0x00e97d5c(piVar17 + -6,9,iVar5);
-            unaff_r6 = *(code **)piVar17[-5];
-            (*unaff_r6)(piVar17[-6],pcVar12,0);
-            lVar18 = (ulonglong)extraout_r1_01 << 0x20;
-            if (*(int *)(piVar17[-7] + 0x1c) != 0) {
-              unaff_r6 = (code *)UserState::CryptMD5Buffer(*(int *)(piVar17[-7] + 0x1c),pcVar12,0);
-              uVar8 = System.String::Concat(0,unaff_r10,*(undefined4 *)PTR_DAT_0127e07c,0);
-              lVar18 = System.IO.File::Open(0,uVar8,2,0);
-              pcVar12 = (char *)lVar18;
-              if (unaff_r6 != (code *)0x0 && pcVar12 != (char *)0x0) {
-                uVar8 = *(undefined4 *)(unaff_r6 + 0xc);
-                func_0x00e97d5c(piVar17 + -6,0x14,pcVar12);
-                pcVar14 = *(code **)piVar17[-5];
-                piVar17[-8] = (int)piVar17[-5];
-                (*pcVar14)(piVar17[-6],unaff_r6,0,uVar8);
-                func_0x00e97d5c(piVar17 + -6,0xf,pcVar12);
-                (**(code **)piVar17[-5])(piVar17[-6]);
-                func_0x00e97d5c(piVar17 + -6,0xc,pcVar12);
-                (**(code **)piVar17[-5])(piVar17[-6]);
-                puVar6 = (undefined1 *)UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e080,0);
-                return puVar6;
+            pSVar13 = (System_IO_FileStream *)func_0x00e860a0(unaff_r5,pNVar15);
+            func_0x00e97d5c(piVar19 + -6,9,pGVar9);
+            unaff_r6 = *(System_IO_BinaryWriter **)piVar19[-5];
+            (*(code *)unaff_r6)(piVar19[-6],pSVar13,0);
+            if (*(UserState **)(piVar19[-7] + 0x1c) != (UserState *)0x0) {
+              unaff_r6 = UserState::CryptMD5Buffer
+                                   (*(UserState **)(piVar19[-7] + 0x1c),pSVar13,(void *)0x0);
+              pSVar5 = System.String::Concat
+                                 ((void *)0x0,unaff_r10,*(System_String **)PTR_DAT_0127e07c,
+                                  (void *)0x0);
+              pSVar13 = System.IO.File::Open((void *)0x0,pSVar5,2,(void *)0x0);
+              if (unaff_r6 != (System_IO_BinaryWriter *)0x0 &&
+                  pSVar13 != (System_IO_FileStream *)0x0) {
+                pSVar18 = unaff_r6->m_encoding;
+                func_0x00e97d5c(piVar19 + -6,0x14,pSVar13);
+                pcVar16 = *(code **)piVar19[-5];
+                piVar19[-8] = (int)piVar19[-5];
+                (*pcVar16)(piVar19[-6],unaff_r6,0,pSVar18);
+                func_0x00e97d5c(piVar19 + -6,0xf,pSVar13);
+                (**(code **)piVar19[-5])(piVar19[-6]);
+                func_0x00e97d5c(piVar19 + -6,0xc,pSVar13);
+                (**(code **)piVar19[-5])(piVar19[-6]);
+                UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e080,(void *)0x0);
+                return;
               }
             }
           }
@@ -1659,272 +1570,263 @@ LAB_0019b272:
       }
     }
   }
-  uVar8 = func_0x00e899f0((int)lVar18,(int)((ulonglong)lVar18 >> 0x20));
-  piVar17[-9] = 0x1593f9;
-  piVar17[-10] = (int)(piVar17 + 2);
-  piVar17[-0xb] = (int)unaff_r6;
-  piVar17[-0xc] = (int)unaff_r5;
-  piVar17[-0xd] = (int)pcVar12;
-  piVar17[-0xe] = (int)unaff_r11;
-  piVar17[-0xf] = unaff_r10;
-  piVar17[-0x10] = iVar5;
-  puVar13 = (undefined8 *)((uint)(piVar17 + -0x20) & 0xfffffff0);
-  *puVar13 = unaff_d8;
-  puVar13[1] = unaff_d9;
-  puVar13[2] = unaff_d10;
-  puVar13[3] = unaff_d11;
-  puVar13[4] = unaff_d12;
-  puVar13[5] = unaff_d13;
-  puVar13[6] = unaff_d14;
-  puVar13[7] = unaff_d15;
-  iVar9 = iRam00159a2c;
-  *(undefined4 *)((int)puVar13 - 0x4c) = uVar8;
+  uVar7 = func_0x00e899f0();
+  piVar19[-9] = 0x1593f9;
+  piVar19[-10] = (int)(piVar19 + 2);
+  piVar19[-0xb] = (int)unaff_r6;
+  piVar19[-0xc] = (int)unaff_r5;
+  piVar19[-0xd] = (int)pSVar13;
+  piVar19[-0xe] = (int)unaff_r11;
+  piVar19[-0xf] = (int)unaff_r10;
+  piVar19[-0x10] = (int)pGVar9;
+  puVar14 = (undefined8 *)((uint)(piVar19 + -0x20) & 0xfffffff0);
+  *puVar14 = unaff_d8;
+  puVar14[1] = unaff_d9;
+  puVar14[2] = unaff_d10;
+  puVar14[3] = unaff_d11;
+  puVar14[4] = unaff_d12;
+  puVar14[5] = unaff_d13;
+  puVar14[6] = unaff_d14;
+  puVar14[7] = unaff_d15;
+  *(undefined4 *)((int)puVar14 - 0x4c) = uVar7;
   cVar3 = cRam0141d790;
-  uVar1 = uRam00159a30;
-  *(undefined **)((int)puVar13 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
-  *(int *)(puVar13 + -3) = iVar9 + 0x159434;
-  *(int **)((int)puVar13 - 0x14) = piVar17 + -10;
-  *(undefined8 **)((int)puVar13 - 0xc) = puVar13 + -0xc;
-  *(uint *)(puVar13 + -2) = (uVar1 | 1) + 0x159448;
-  __Unwind_SjLj_Register((int)puVar13 - 0x34);
+  *(undefined **)((int)puVar14 - 0x1c) = PTR____gxx_personality_sj0_0127c070;
+  *(undefined **)(puVar14 + -3) = &UNK_0125a2fc;
+  *(int **)((int)puVar14 - 0x14) = piVar19 + -10;
+  *(undefined8 **)((int)puVar14 - 0xc) = puVar14 + -0xc;
+  *(undefined **)(puVar14 + -2) = &UNK_0015994f;
+  __Unwind_SjLj_Register((int)puVar14 - 0x34);
   if (cVar3 == '\0') {
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0x156);
-    *(undefined4 *)PTR_DAT_0127d680 = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8e7f8(0x79);
-    *(undefined4 *)PTR_DAT_0127c6cc = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2ac);
-    *(undefined4 *)PTR_DAT_0127e084 = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2ad);
-    *(undefined4 *)PTR_DAT_0127e088 = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2ae);
-    *(undefined4 *)PTR_DAT_0127e08c = uVar8;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = func_0x00e8f1d0(0x2af);
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8e7f8(0x156);
+    *(undefined4 *)PTR_DAT_0127d680 = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8e7f8(0x79);
+    *(undefined4 *)PTR_DAT_0127c6cc = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x2ac);
+    *(undefined4 *)PTR_DAT_0127e084 = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x2ad);
+    *(undefined4 *)PTR_DAT_0127e088 = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x2ae);
+    *(undefined4 *)PTR_DAT_0127e08c = uVar7;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    uVar7 = func_0x00e8f1d0(0x2af);
     cRam0141d790 = '\x01';
-    *(undefined4 *)PTR_DAT_0127e090 = uVar8;
+    *(undefined4 *)PTR_DAT_0127e090 = uVar7;
   }
-  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-  uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
-  puVar10 = PTR_DAT_0127c380;
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+  puVar1 = PTR_DAT_0127c380;
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
     func_0x00e97f1c();
   }
   puVar2 = PTR_DAT_0127c93c;
-  uVar11 = *(undefined4 *)PTR_DAT_0127c93c;
-  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-  uVar8 = System.String::Concat(0,uVar8,uVar11,0);
-  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-  iVar9 = UnityEngine.Application::get_platform(0,0);
-  if (iVar9 == 0xb) {
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = UnityEngine.Application::get_persistentDataPath(0,0);
-    if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0)) {
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
+  pSVar11 = *(System_String **)PTR_DAT_0127c93c;
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar5 = System.String::Concat((void *)0x0,pSVar5,pSVar11,(void *)0x0);
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  iVar8 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+  if (iVar8 == 0xb) {
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+      *(undefined4 *)(puVar14 + -6) = 0xffffffff;
       func_0x00e97f1c();
     }
-    uVar11 = *(undefined4 *)puVar2;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar8 = System.String::Concat(0,uVar8,uVar11,0);
+    pSVar11 = *(System_String **)puVar2;
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    pSVar5 = System.String::Concat((void *)0x0,pSVar5,pSVar11,(void *)0x0);
   }
-  if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0)) {
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
+  if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
     func_0x00e97f1c();
   }
   puVar2 = PTR_DAT_0127e078;
-  uVar11 = *(undefined4 *)PTR_DAT_0127e078;
-  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-  uVar11 = System.String::Concat(0,uVar8,uVar11,0);
-  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-  iVar9 = System.IO.File::Exists(0,uVar11,0);
-  if (iVar9 == 1) {
-    if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0)) {
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      func_0x00e97f1c();
-    }
-    puVar16 = PTR_DAT_0127e07c;
-    uVar11 = *(undefined4 *)PTR_DAT_0127e07c;
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    uVar11 = System.String::Concat(0,uVar8,uVar11,0);
-    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-    iVar9 = System.IO.File::Exists(0,uVar11,0);
-    if (iVar9 == 1) {
-      if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0))
-      {
-        *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-        func_0x00e97f1c();
-      }
-      uVar11 = *(undefined4 *)puVar2;
-      uVar15 = 0xffffffff;
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      uVar11 = System.String::Concat(0,uVar8,uVar11,0);
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      iVar9 = System.IO.File::Open(0,uVar11,3,0);
-      uVar11 = *(undefined4 *)puVar16;
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      uVar11 = System.String::Concat(0,uVar8,uVar11,0);
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      iVar5 = System.IO.File::Open(0,uVar11,3,0);
-      iVar7 = *(int *)(*(int *)((int)puVar13 - 0x4c) + 0x1c);
-      if (iVar7 != 0) {
-        *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-        uVar15 = UserState::GetBytesFromStream(iVar7,iVar9,0);
-        iVar7 = *(int *)(*(int *)((int)puVar13 - 0x4c) + 0x1c);
-        if (iVar7 == 0) {
+  pSVar11 = *(System_String **)PTR_DAT_0127e078;
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar11 = System.String::Concat((void *)0x0,pSVar5,pSVar11,(void *)0x0);
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  bVar4 = System.IO.File::Exists((void *)0x0,pSVar11,(void *)0x0);
+  if (!bVar4) {
+LAB_0015990c:
+    __Unwind_SjLj_Unregister((int)puVar14 - 0x34);
+    return;
+  }
+  if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar11 = (System_String *)PTR_DAT_0127e07c;
+  pSVar12 = *(System_String **)PTR_DAT_0127e07c;
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar12 = System.String::Concat((void *)0x0,pSVar5,pSVar12,(void *)0x0);
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  bVar4 = System.IO.File::Exists((void *)0x0,pSVar12,(void *)0x0);
+  if (!bVar4) goto LAB_0015990c;
+  if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar12 = *(System_String **)puVar2;
+  pvVar17 = (void *)0xffffffff;
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar12 = System.String::Concat((void *)0x0,pSVar5,pSVar12,(void *)0x0);
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar13 = System.IO.File::Open((void *)0x0,pSVar12,3,(void *)0x0);
+  pSVar12 = pSVar11->klass;
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  pSVar12 = System.String::Concat((void *)0x0,pSVar5,pSVar12,(void *)0x0);
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  stream = System.IO.File::Open((void *)0x0,pSVar12,3,(void *)0x0);
+  pUVar10 = *(UserState **)(*(int *)((int)puVar14 - 0x4c) + 0x1c);
+  if (pUVar10 != (UserState *)0x0) {
+    *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+    pvVar17 = UserState::GetBytesFromStream(pUVar10,(System_IO_Stream *)pSVar13,(void *)0x0);
+    pUVar10 = *(UserState **)(*(int *)((int)puVar14 - 0x4c) + 0x1c);
+    if (pUVar10 == (UserState *)0x0) {
 LAB_001599f6:
-          *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-          func_0x00e899f0();
-        }
-        else {
-          uVar8 = 0xffffffff;
-          *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-          uVar11 = UserState::GetBytesFromStream(iVar7,iVar5,0);
-          iVar7 = *(int *)(*(int *)((int)puVar13 - 0x4c) + 0x1c);
-          if (iVar7 != 0) {
-            *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-            iVar7 = UserState::VerifyMD5(iVar7,uVar15,uVar11,0);
-            if (iVar7 != 1) {
-              puVar6 = (undefined1 *)0x2;
-              goto LAB_0015990c;
+      *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+      func_0x00e899f0();
+    }
+    else {
+      pSVar5 = (System_String *)0xffffffff;
+      *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+      md5 = UserState::GetBytesFromStream(pUVar10,(System_IO_Stream *)stream,(void *)0x0);
+      pUVar10 = *(UserState **)(*(int *)((int)puVar14 - 0x4c) + 0x1c);
+      if (pUVar10 != (UserState *)0x0) {
+        *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+        bVar4 = UserState::VerifyMD5(pUVar10,pvVar17,md5,(void *)0x0);
+        if (!bVar4) goto LAB_0015990c;
+        pUVar10 = *(UserState **)(*(int *)((int)puVar14 - 0x4c) + 0x1c);
+        if (pUVar10 != (UserState *)0x0) {
+          pSVar11 = (System_String *)0xffffffff;
+          *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+          pvVar17 = UserState::DecryptBuffer(pUVar10,pvVar17,(void *)0x0);
+          if (pSVar13 == (System_IO_FileStream *)0x0) goto LAB_00159a0c;
+          *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+          func_0x00e97d5c((int)puVar14 - 0x54,0xc,pSVar13);
+          uVar7 = *(undefined4 *)((int)puVar14 - 0x54);
+          pcVar16 = (code *)**(undefined4 **)(puVar14 + -10);
+          *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+          (*pcVar16)(uVar7);
+          if (stream != (System_IO_FileStream *)0x0) {
+            *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+            func_0x00e97d5c((int)puVar14 - 0x54,0xc,stream);
+            uVar7 = *(undefined4 *)((int)puVar14 - 0x54);
+            pcVar16 = (code *)**(undefined4 **)(puVar14 + -10);
+            *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+            (*pcVar16)(uVar7);
+            uVar7 = *(undefined4 *)PTR_DAT_0127d7f0;
+            *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+            uVar7 = func_0x00e919f4(uVar7);
+            *(undefined4 *)(puVar14 + -9) = uVar7;
+            *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+            pSVar5 = (System_String *)0x0;
+            System.IO.MemoryStream::_ctor
+                      (*(System_IO_MemoryStream **)(puVar14 + -9),pvVar17,(void *)0x0);
+            uVar7 = *(undefined4 *)PTR_DAT_0127d680;
+            *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+            uVar7 = func_0x00e919f4(uVar7);
+            *(undefined4 *)((int)puVar14 - 0x44) = uVar7;
+            pSVar6 = *(System_IO_BinaryReader **)((int)puVar14 - 0x44);
+            *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+            System.IO.BinaryReader::_ctor(pSVar6,*(System_IO_Stream **)(puVar14 + -9),(void *)0x0);
+            *(undefined4 *)(puVar14 + -7) = 0;
+            pvVar17 = *(void **)PTR_DAT_0127e084;
+            *(undefined4 *)(puVar14 + -6) = 1;
+            UnityEngine.Debug::Log((void *)0x0,pvVar17,(void *)0x0);
+            pUVar10 = *(UserState **)(*(int *)((int)puVar14 - 0x4c) + 0x1c);
+            if (pUVar10 == (UserState *)0x0) {
+              *(undefined4 *)(puVar14 + -7) = 0;
+              *(undefined4 *)(puVar14 + -6) = 2;
+              pUVar10 = (UserState *)func_0x00e899f0();
             }
-            iVar7 = *(int *)(*(int *)((int)puVar13 - 0x4c) + 0x1c);
-            if (iVar7 != 0) {
-              puVar16 = (undefined *)0xffffffff;
-              *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-              uVar15 = UserState::DecryptBuffer(iVar7,uVar15,0);
-              if (iVar9 == 0) goto LAB_00159a0c;
-              *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-              func_0x00e97d5c((int)puVar13 - 0x54,0xc,iVar9);
-              uVar11 = *(undefined4 *)((int)puVar13 - 0x54);
-              pcVar14 = (code *)**(undefined4 **)(puVar13 + -10);
-              *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-              (*pcVar14)(uVar11);
-              if (iVar5 != 0) {
-                *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                func_0x00e97d5c((int)puVar13 - 0x54,0xc,iVar5);
-                uVar8 = *(undefined4 *)((int)puVar13 - 0x54);
-                pcVar14 = (code *)**(undefined4 **)(puVar13 + -10);
-                *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                (*pcVar14)(uVar8);
-                uVar8 = *(undefined4 *)PTR_DAT_0127d7f0;
-                *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                uVar8 = func_0x00e919f4(uVar8);
-                *(undefined4 *)(puVar13 + -9) = uVar8;
-                *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                uVar8 = 0;
-                System.IO.MemoryStream::_ctor(*(undefined4 *)(puVar13 + -9),uVar15,0);
-                uVar11 = *(undefined4 *)PTR_DAT_0127d680;
-                *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                uVar11 = func_0x00e919f4(uVar11);
-                *(undefined4 *)((int)puVar13 - 0x44) = uVar11;
-                uVar11 = *(undefined4 *)((int)puVar13 - 0x44);
-                *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                System.IO.BinaryReader::_ctor(uVar11,*(undefined4 *)(puVar13 + -9),0);
-                *(undefined4 *)(puVar13 + -7) = 0;
-                uVar11 = *(undefined4 *)PTR_DAT_0127e084;
-                *(undefined4 *)(puVar13 + -6) = 1;
-                UnityEngine.Debug::Log(0,uVar11,0);
-                iVar9 = *(int *)(*(int *)((int)puVar13 - 0x4c) + 0x1c);
-                if (iVar9 == 0) {
-                  *(undefined4 *)(puVar13 + -7) = 0;
-                  *(undefined4 *)(puVar13 + -6) = 2;
-                  iVar9 = func_0x00e899f0();
+            pSVar6 = *(System_IO_BinaryReader **)((int)puVar14 - 0x44);
+            *(undefined4 *)(puVar14 + -7) = 0;
+            *(undefined4 *)(puVar14 + -6) = 3;
+            pSVar11 = UserState::LoadData(pUVar10,pSVar6,(void *)0x0);
+            *(System_String **)(puVar14 + -7) = pSVar11;
+            pvVar17 = *(void **)PTR_DAT_0127e088;
+            *(undefined4 *)(puVar14 + -6) = 4;
+            *(undefined4 *)((int)puVar14 - 0x5c) = 0;
+            *(System_String **)(puVar14 + -0xb) = pSVar11;
+            UnityEngine.Debug::Log((void *)0x0,pvVar17,(void *)0x0);
+            pSVar11 = *(System_String **)(puVar14 + -0xb);
+            pvVar17 = (void *)0x0;
+            if (*(int *)((int)puVar14 - 0x44) != 0) {
+              uVar7 = *(undefined4 *)((int)puVar14 - 0x44);
+              pSVar5 = (System_String *)0xffffffff;
+              *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar14 - 0x54,6,uVar7);
+              uVar7 = *(undefined4 *)((int)puVar14 - 0x54);
+              pcVar16 = (code *)**(undefined4 **)(puVar14 + -10);
+              *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+              (*pcVar16)(uVar7);
+              if (*(int *)(puVar14 + -9) == 0) goto LAB_00159a00;
+              *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+              func_0x00e97d5c((int)puVar14 - 0x54,0xc,*(undefined4 *)(puVar14 + -9));
+              uVar7 = *(undefined4 *)((int)puVar14 - 0x54);
+              pcVar16 = (code *)**(undefined4 **)(puVar14 + -10);
+              *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+              (*pcVar16)(uVar7);
+              iVar8 = *(int *)(*(int *)((int)puVar14 - 0x4c) + 0x1c);
+              if (iVar8 != 0 && pSVar11 != (System_String *)0x0) {
+                pSVar5 = *(System_String **)(iVar8 + 8);
+                *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+                bVar4 = System.String::Equals(pSVar11,pSVar5,(void *)0x0);
+                if (!bVar4) {
+                  pvVar17 = *(void **)PTR_DAT_0127e08c;
+                  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,pvVar17,(void *)0x0);
+                  pGVar9 = *(GameApp **)((int)puVar14 - 0x4c);
+                  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+                  GameApp::Save(pGVar9,method_00);
+                  pvVar17 = *(void **)PTR_DAT_0127e090;
+                  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,pvVar17,(void *)0x0);
                 }
-                uVar11 = *(undefined4 *)((int)puVar13 - 0x44);
-                *(undefined4 *)(puVar13 + -7) = 0;
-                *(undefined4 *)(puVar13 + -6) = 3;
-                uVar11 = UserState::LoadData(iVar9,uVar11,0);
-                *(undefined4 *)(puVar13 + -7) = uVar11;
-                uVar15 = *(undefined4 *)PTR_DAT_0127e088;
-                *(undefined4 *)(puVar13 + -6) = 4;
-                *(undefined4 *)((int)puVar13 - 0x5c) = 0;
-                *(undefined4 *)(puVar13 + -0xb) = uVar11;
-                UnityEngine.Debug::Log(0,uVar15,0);
-                puVar16 = *(undefined **)(puVar13 + -0xb);
-                uVar15 = 0;
-                if (*(int *)((int)puVar13 - 0x44) != 0) {
-                  uVar11 = *(undefined4 *)((int)puVar13 - 0x44);
-                  uVar8 = 0xffffffff;
-                  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                  func_0x00e97d5c((int)puVar13 - 0x54,6,uVar11);
-                  uVar11 = *(undefined4 *)((int)puVar13 - 0x54);
-                  pcVar14 = (code *)**(undefined4 **)(puVar13 + -10);
-                  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                  (*pcVar14)(uVar11);
-                  if (*(int *)(puVar13 + -9) == 0) goto LAB_00159a00;
-                  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                  func_0x00e97d5c((int)puVar13 - 0x54,0xc,*(undefined4 *)(puVar13 + -9));
-                  uVar11 = *(undefined4 *)((int)puVar13 - 0x54);
-                  pcVar14 = (code *)**(undefined4 **)(puVar13 + -10);
-                  *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                  (*pcVar14)(uVar11);
-                  iVar9 = *(int *)(*(int *)((int)puVar13 - 0x4c) + 0x1c);
-                  if (iVar9 != 0 && puVar16 != (undefined *)0x0) {
-                    uVar8 = *(undefined4 *)(iVar9 + 8);
-                    *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                    puVar6 = (undefined1 *)0x0;
-                    iVar9 = System.String::Equals(puVar16,uVar8,0);
-                    if (iVar9 == 0) {
-                      puVar6 = (undefined1 *)0x0;
-                      uVar8 = *(undefined4 *)PTR_DAT_0127e08c;
-                      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                      UnityEngine.Debug::Log(0,uVar8,0);
-                      uVar8 = *(undefined4 *)((int)puVar13 - 0x4c);
-                      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                      GameApp::Save(uVar8);
-                      uVar8 = *(undefined4 *)PTR_DAT_0127e090;
-                      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-                      UnityEngine.Debug::Log(0,uVar8,0);
-                    }
-                    goto LAB_0015990c;
-                  }
-                }
+                goto LAB_0015990c;
               }
             }
-            goto LAB_001599f6;
           }
         }
-LAB_00159a00:
-        *(undefined4 *)(puVar13 + -6) = uVar8;
-        func_0x00e899f0();
+        goto LAB_001599f6;
       }
-      *(undefined4 *)(puVar13 + -6) = uVar15;
-      func_0x00e899f0();
-LAB_00159a0c:
-      *(undefined **)(puVar13 + -6) = puVar16;
-      func_0x00e899f0();
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      func_0x0014db34(*(undefined4 *)((int)puVar13 - 0x5c));
-      *(undefined4 *)(puVar13 + -6) = 0xffffffff;
-      __Unwind_SjLj_Resume();
-      return (undefined1 *)(extraout_r2 << 4);
     }
+LAB_00159a00:
+    *(System_String **)(puVar14 + -6) = pSVar5;
+    func_0x00e899f0();
   }
-  puVar6 = (undefined1 *)0x3;
-LAB_0015990c:
-  __Unwind_SjLj_Unregister((int)puVar13 - 0x34);
-  return puVar6;
+  *(void **)(puVar14 + -6) = pvVar17;
+  func_0x00e899f0();
+LAB_00159a0c:
+  *(System_String **)(puVar14 + -6) = pSVar11;
+  func_0x00e899f0();
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  func_0x0014db34(*(undefined4 *)((int)puVar14 - 0x5c));
+  *(undefined4 *)(puVar14 + -6) = 0xffffffff;
+  __Unwind_SjLj_Resume();
+  return;
 }
 
 
@@ -1935,195 +1837,189 @@ LAB_0015990c:
 /* WARNING: Removing unreachable block (ram,0x0015989a) */
 /* WARNING: Removing unreachable block (ram,0x001598a2) */
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined1 * MithrilRewardsScript::SetRewardStatus(undefined4 param_1,undefined4 param_2)
+void MithrilRewardsScript::SetRewardStatus
+               (MithrilRewardsScript *__this,System_String *msg,void *method)
 
 {
   undefined *puVar1;
-  char cVar2;
-  undefined1 uVar3;
-  int iVar4;
-  int iVar5;
-  undefined4 uVar6;
-  int iVar7;
-  undefined1 *puVar8;
-  undefined4 uVar9;
-  uint extraout_r1;
-  uint extraout_r1_00;
-  uint extraout_r1_01;
-  undefined *puVar10;
-  int extraout_r2;
+  undefined *puVar2;
+  char cVar3;
+  bool bVar4;
+  System_String *pSVar5;
+  System_IO_MemoryStream *__this_00;
+  System_IO_BinaryWriter *__this_01;
+  void *pvVar6;
+  System_String *pSVar7;
+  System_IO_FileStream *pSVar8;
+  void *pvVar9;
+  System_String *pSVar10;
+  System_IO_FileStream *stream;
   undefined4 uVar11;
-  undefined *puVar12;
-  longlong lVar13;
-  undefined8 uVar14;
-  undefined1 auStack_f0 [4];
-  undefined4 uStack_ec;
-  undefined *puStack_e8;
-  undefined4 uStack_e4;
-  undefined4 *puStack_e0;
-  int iStack_dc;
-  int iStack_d8;
-  int iStack_d4;
-  undefined *puStack_c8;
-  undefined1 auStack_c4 [4];
-  undefined *puStack_c0;
-  undefined *puStack_ac;
-  int iStack_a8;
-  int **ppiStack_a4;
-  int iStack_a0;
-  undefined1 *puStack_9c;
-  int *piStack_38;
-  undefined4 uStack_34;
-  undefined4 *puStack_30;
-  int iStack_2c;
-  undefined4 uStack_28;
-  undefined4 *puStack_24;
+  int iVar12;
+  GameApp *pGVar13;
+  UserState *pUVar14;
+  void *method_00;
+  undefined4 uVar15;
+  undefined1 auStackY_f0 [4];
+  undefined4 uStackY_ec;
+  System_String *pSStackY_e8;
+  undefined4 uStackY_e4;
+  undefined4 *puStackY_e0;
+  GameApp *pGStackY_dc;
+  System_IO_MemoryStream *pSStackY_d8;
+  System_IO_BinaryReader *pSStackY_d4;
+  System_String *pSStackY_c8;
+  undefined1 auStackY_c4 [4];
+  System_String *pSStackY_c0;
+  undefined *puStackY_ac;
+  undefined *puStackY_a8;
+  int **ppiStackY_a4;
+  undefined *puStackY_a0;
+  undefined1 *puStackY_9c;
+  int *piStackY_38;
+  undefined4 uStackY_34;
+  undefined4 *puStackY_30;
+  GameApp *pGStackY_2c;
+  undefined4 uStackY_28;
+  undefined4 *puStackY_24;
   
   if (cRam0141dcac == '\0') {
-    uVar9 = func_0x00e8e7f8(0xcd);
-    *(undefined4 *)PTR_DAT_0127cb14 = uVar9;
+    uVar11 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar11;
     cRam0141dcac = '\x01';
   }
-  uVar9 = System.Int32::Parse(0,param_2,0);
-  uVar3 = UnityEngine.Mathf::Clamp(0,uVar9,0,3);
+  iVar12 = System.Int32::Parse((void *)0x0,msg,(void *)0x0);
+  iVar12 = UnityEngine.Mathf::Clamp((void *)0x0,iVar12,0,3,(void *)0x0);
   if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar14 = GameApp::GetInstance(0,0);
-  uVar9 = (undefined4)((ulonglong)uVar14 >> 0x20);
-  if ((int)uVar14 == 0) {
+  pGVar13 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if ((pGVar13 == (GameApp *)0x0) ||
+     (pUVar14 = GameApp::GetUserState(pGVar13,(void *)0x0), pUVar14 == (UserState *)0x0)) {
 LAB_0019b272:
-    func_0x00e899f0(0,uVar9);
+    func_0x00e899f0();
     if (cRam0141dcb0 == '\x01') {
-      iVar7 = *(int *)PTR_DAT_0127e7fc;
+      iVar12 = *(int *)PTR_DAT_0127e7fc;
     }
     else {
-      iVar7 = func_0x00e8e7f8(0x2db);
-      *(int *)PTR_DAT_0127e7fc = iVar7;
+      iVar12 = func_0x00e8e7f8(0x2db);
+      *(int *)PTR_DAT_0127e7fc = iVar12;
       cRam0141dcb0 = '\x01';
     }
-    if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
+    if (((*(byte *)(iVar12 + 0xad) & 1) != 0) && (*(int *)(iVar12 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar7 = *(int *)PTR_DAT_0127e7fc;
+      iVar12 = *(int *)PTR_DAT_0127e7fc;
     }
-    puVar8 = *(undefined1 **)(iVar7 + 0x50);
-    *puVar8 = 1;
-    return puVar8;
+    **(undefined1 **)(iVar12 + 0x50) = 1;
+    return;
   }
-  uVar14 = GameApp::GetUserState((int)uVar14,0);
-  uVar9 = (undefined4)((ulonglong)uVar14 >> 0x20);
-  if ((int)uVar14 == 0) goto LAB_0019b272;
-  UserState::SetRewardStatus((int)uVar14,uVar3,0);
-  uVar14 = GameApp::GetInstance(0,0);
-  uVar9 = (undefined4)((ulonglong)uVar14 >> 0x20);
-  iVar7 = (int)uVar14;
-  if (iVar7 == 0) goto LAB_0019b272;
-  puVar10 = (undefined *)0x0;
+  UserState::SetRewardStatus(pUVar14,(byte)iVar12,(void *)0x0);
+  pGVar13 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar13 == (GameApp *)0x0) goto LAB_0019b272;
   if (cRam0141d78c == '\0') {
-    uVar9 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar9;
-    uVar9 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar9;
-    uVar9 = func_0x00e8e7f8(0x265);
-    *(undefined4 *)PTR_DAT_0127ddf4 = uVar9;
-    uVar9 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar9;
-    uVar9 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar9;
-    uVar9 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar9;
-    uVar9 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar9;
-    uVar9 = func_0x00e8f1d0(0x2ab);
-    puVar10 = PTR_DAT_0127e080;
+    uVar11 = func_0x00e8e7f8(1,0);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x265);
+    *(undefined4 *)PTR_DAT_0127ddf4 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar11;
+    uVar11 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar11;
+    uVar11 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar11;
+    uVar11 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar11;
+    uVar11 = func_0x00e8f1d0(0x2ab);
     cRam0141d78c = '\x01';
-    *(undefined4 *)PTR_DAT_0127e080 = uVar9;
+    *(undefined4 *)PTR_DAT_0127e080 = uVar11;
   }
-  lVar13 = ZEXT48(puVar10) << 0x20;
-  if (*(int *)(iVar7 + 0x1c) != 0) {
-    if (*(char *)(*(int *)(iVar7 + 0x1c) + 0x20) == '\0') {
-      return (undefined1 *)0x0;
+  if (pGVar13->userState != (UserState *)0x0) {
+    if (pGVar13->userState->bInit == false) {
+      return;
     }
-    uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-    puVar10 = PTR_DAT_0127c380;
+    pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    puVar1 = PTR_DAT_0127c380;
     if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    puVar1 = PTR_DAT_0127c93c;
-    uVar9 = System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127c93c,0);
-    iVar4 = UnityEngine.Application::get_platform(0,0);
-    if (iVar4 == 0xb) {
-      uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-      iVar4 = *(int *)puVar10;
-      if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+    puVar2 = PTR_DAT_0127c93c;
+    pSVar5 = System.String::Concat
+                       ((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127c93c,(void *)0x0);
+    iVar12 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+    if (iVar12 == 0xb) {
+      pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+      iVar12 = *(int *)puVar1;
+      if (((*(byte *)(iVar12 + 0xad) & 1) != 0) && (*(int *)(iVar12 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar9 = System.String::Concat(0,uVar9,*(undefined4 *)puVar1,0);
+      pSVar5 = System.String::Concat((void *)0x0,pSVar5,*(System_String **)puVar2,(void *)0x0);
     }
-    iVar4 = System.IO.Directory::Exists(0,uVar9,0);
-    if (iVar4 == 0) {
-      System.IO.Directory::CreateDirectory(0,uVar9,0);
+    bVar4 = System.IO.Directory::Exists((void *)0x0,pSVar5,(void *)0x0);
+    if (!bVar4) {
+      System.IO.Directory::CreateDirectory((void *)0x0,pSVar5,(void *)0x0);
     }
-    iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
-    System.IO.MemoryStream::_ctor(iVar4,0);
-    iVar5 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
-    System.IO.BinaryWriter::_ctor(iVar5,iVar4,0);
-    lVar13 = (ulonglong)extraout_r1 << 0x20;
-    if ((*(int *)(iVar7 + 0x1c) != 0) &&
-       (lVar13 = UserState::SaveData(*(int *)(iVar7 + 0x1c),iVar5,0), iVar4 != 0)) {
-      func_0x00e97d5c(&uStack_28,0x1c,iVar4);
-      uVar6 = (*(code *)*puStack_24)(uStack_28);
-      func_0x00e97d5c(&uStack_28,0xc,iVar4);
-      lVar13 = (*(code *)*puStack_24)(uStack_28);
-      if (iVar5 != 0) {
-        func_0x00e97d5c(&uStack_28,5,iVar5);
-        (*(code *)*puStack_24)(uStack_28);
-        lVar13 = (ulonglong)extraout_r1_00 << 0x20;
-        iStack_2c = iVar7;
-        if (*(int *)(iVar7 + 0x1c) != 0) {
-          iVar7 = UserState::CryptBuffer(*(int *)(iVar7 + 0x1c),uVar6,0);
-          iVar4 = *(int *)puVar10;
-          if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+    __this_00 = (System_IO_MemoryStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
+    System.IO.MemoryStream::_ctor(__this_00,(void *)0x0);
+    __this_01 = (System_IO_BinaryWriter *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ddf4);
+    System.IO.BinaryWriter::_ctor(__this_01,(System_IO_Stream *)__this_00,(void *)0x0);
+    if ((pGVar13->userState != (UserState *)0x0) &&
+       (UserState::SaveData(pGVar13->userState,__this_01,(void *)0x0),
+       __this_00 != (System_IO_MemoryStream *)0x0)) {
+      func_0x00e97d5c(&uStackY_28,0x1c,__this_00);
+      pvVar6 = (void *)(*(code *)*puStackY_24)(uStackY_28);
+      func_0x00e97d5c(&uStackY_28,0xc,__this_00);
+      (*(code *)*puStackY_24)(uStackY_28);
+      if (__this_01 != (System_IO_BinaryWriter *)0x0) {
+        func_0x00e97d5c(&uStackY_28,5,__this_01);
+        (*(code *)*puStackY_24)(uStackY_28);
+        pGStackY_2c = pGVar13;
+        if (pGVar13->userState != (UserState *)0x0) {
+          pvVar6 = UserState::CryptBuffer(pGVar13->userState,pvVar6,(void *)0x0);
+          iVar12 = *(int *)puVar1;
+          if (((*(byte *)(iVar12 + 0xad) & 1) != 0) && (*(int *)(iVar12 + 0x60) == 0)) {
             func_0x00e97f1c();
           }
-          uVar6 = System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127e078,0);
-          lVar13 = System.IO.File::Open(0,uVar6,2,0);
-          iVar4 = (int)lVar13;
-          if (iVar7 != 0 && iVar4 != 0) {
-            uVar6 = *(undefined4 *)(iVar7 + 0xc);
-            func_0x00e97d5c(&uStack_28,0x14,iVar4);
-            puStack_30 = puStack_24;
-            (*(code *)*puStack_24)(uStack_28,iVar7,0,uVar6);
-            func_0x00e97d5c(&uStack_28,0xf,iVar4);
-            (*(code *)*puStack_24)(uStack_28);
-            func_0x00e97d5c(&uStack_28,0xc,iVar4);
-            (*(code *)*puStack_24)(uStack_28);
-            uVar6 = *(undefined4 *)(iVar7 + 0xc);
-            uVar11 = *(undefined4 *)PTR_DAT_0127ca38;
-            func_0x00e87108(uVar11);
-            uVar6 = func_0x00e860a0(uVar11,uVar6);
-            func_0x00e97d5c(&uStack_28,9,iVar7);
-            (*(code *)*puStack_24)(uStack_28,uVar6,0);
-            lVar13 = (ulonglong)extraout_r1_01 << 0x20;
-            if (*(int *)(iStack_2c + 0x1c) != 0) {
-              iVar7 = UserState::CryptMD5Buffer(*(int *)(iStack_2c + 0x1c),uVar6,0);
-              uVar9 = System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127e07c,0);
-              lVar13 = System.IO.File::Open(0,uVar9,2,0);
-              iVar4 = (int)lVar13;
-              if (iVar7 != 0 && iVar4 != 0) {
-                uVar9 = *(undefined4 *)(iVar7 + 0xc);
-                func_0x00e97d5c(&uStack_28,0x14,iVar4);
-                puStack_30 = puStack_24;
-                (*(code *)*puStack_24)(uStack_28,iVar7,0,uVar9);
-                func_0x00e97d5c(&uStack_28,0xf,iVar4);
-                (*(code *)*puStack_24)(uStack_28);
-                func_0x00e97d5c(&uStack_28,0xc,iVar4);
-                (*(code *)*puStack_24)(uStack_28);
-                puVar8 = (undefined1 *)UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e080,0);
-                return puVar8;
+          pSVar7 = System.String::Concat
+                             ((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127e078,(void *)0x0);
+          pSVar8 = System.IO.File::Open((void *)0x0,pSVar7,2,(void *)0x0);
+          if (pvVar6 != (void *)0x0 && pSVar8 != (System_IO_FileStream *)0x0) {
+            uVar11 = *(undefined4 *)((int)pvVar6 + 0xc);
+            func_0x00e97d5c(&uStackY_28,0x14,pSVar8);
+            puStackY_30 = puStackY_24;
+            (*(code *)*puStackY_24)(uStackY_28,pvVar6,0,uVar11);
+            func_0x00e97d5c(&uStackY_28,0xf,pSVar8);
+            (*(code *)*puStackY_24)(uStackY_28);
+            func_0x00e97d5c(&uStackY_28,0xc,pSVar8);
+            (*(code *)*puStackY_24)(uStackY_28);
+            uVar11 = *(undefined4 *)((int)pvVar6 + 0xc);
+            uVar15 = *(undefined4 *)PTR_DAT_0127ca38;
+            func_0x00e87108(uVar15);
+            pvVar9 = (void *)func_0x00e860a0(uVar15,uVar11);
+            func_0x00e97d5c(&uStackY_28,9,pvVar6);
+            (*(code *)*puStackY_24)(uStackY_28,pvVar9,0);
+            if (pGStackY_2c->userState != (UserState *)0x0) {
+              pvVar6 = UserState::CryptMD5Buffer(pGStackY_2c->userState,pvVar9,(void *)0x0);
+              pSVar5 = System.String::Concat
+                                 ((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127e07c,(void *)0x0
+                                 );
+              pSVar8 = System.IO.File::Open((void *)0x0,pSVar5,2,(void *)0x0);
+              if (pvVar6 != (void *)0x0 && pSVar8 != (System_IO_FileStream *)0x0) {
+                uVar11 = *(undefined4 *)((int)pvVar6 + 0xc);
+                func_0x00e97d5c(&uStackY_28,0x14,pSVar8);
+                puStackY_30 = puStackY_24;
+                (*(code *)*puStackY_24)(uStackY_28,pvVar6,0,uVar11);
+                func_0x00e97d5c(&uStackY_28,0xf,pSVar8);
+                (*(code *)*puStackY_24)(uStackY_28);
+                func_0x00e97d5c(&uStackY_28,0xc,pSVar8);
+                (*(code *)*puStackY_24)(uStackY_28);
+                UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e080,(void *)0x0);
+                return;
               }
             }
           }
@@ -2131,222 +2027,220 @@ LAB_0019b272:
       }
     }
   }
-  iStack_dc = func_0x00e899f0((int)lVar13,(int)((ulonglong)lVar13 >> 0x20));
-  cVar2 = cRam0141d790;
-  uStack_34 = 0x1593f9;
-  ppiStack_a4 = &piStack_38;
-  puStack_9c = auStack_f0;
-  iStack_a8 = iRam00159a2c + 0x159434;
-  puStack_ac = PTR____gxx_personality_sj0_0127c070;
-  iStack_a0 = (uRam00159a30 | 1) + 0x159448;
-  piStack_38 = (int *)((int)register0x00000054 + -8);
-  __Unwind_SjLj_Register(auStack_c4);
-  if (cVar2 == '\0') {
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8e7f8(0x155);
-    *(undefined4 *)PTR_DAT_0127d7f0 = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8e7f8(0x156);
-    *(undefined4 *)PTR_DAT_0127d680 = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8e7f8(0x79);
-    *(undefined4 *)PTR_DAT_0127c6cc = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x8f);
-    *(undefined4 *)PTR_DAT_0127c93c = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2a9);
-    *(undefined4 *)PTR_DAT_0127e078 = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2aa);
-    *(undefined4 *)PTR_DAT_0127e07c = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2ac);
-    *(undefined4 *)PTR_DAT_0127e084 = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2ad);
-    *(undefined4 *)PTR_DAT_0127e088 = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2ae);
-    *(undefined4 *)PTR_DAT_0127e08c = uVar9;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = func_0x00e8f1d0(0x2af);
+  pGStackY_dc = (GameApp *)func_0x00e899f0();
+  cVar3 = cRam0141d790;
+  uStackY_34 = 0x1593f9;
+  ppiStackY_a4 = &piStackY_38;
+  puStackY_9c = auStackY_f0;
+  puStackY_ac = PTR____gxx_personality_sj0_0127c070;
+  puStackY_a8 = &UNK_0125a2fc;
+  puStackY_a0 = &UNK_0015994f;
+  piStackY_38 = (int *)((int)register0x00000054 + -8);
+  __Unwind_SjLj_Register(auStackY_c4);
+  if (cVar3 == '\0') {
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(0x155);
+    *(undefined4 *)PTR_DAT_0127d7f0 = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(0x156);
+    *(undefined4 *)PTR_DAT_0127d680 = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(0x79);
+    *(undefined4 *)PTR_DAT_0127c6cc = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x8f);
+    *(undefined4 *)PTR_DAT_0127c93c = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x2a9);
+    *(undefined4 *)PTR_DAT_0127e078 = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x2aa);
+    *(undefined4 *)PTR_DAT_0127e07c = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x2ac);
+    *(undefined4 *)PTR_DAT_0127e084 = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x2ad);
+    *(undefined4 *)PTR_DAT_0127e088 = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x2ae);
+    *(undefined4 *)PTR_DAT_0127e08c = uVar11;
+    pSStackY_c0 = (System_String *)0xffffffff;
+    uVar11 = func_0x00e8f1d0(0x2af);
     cRam0141d790 = '\x01';
-    *(undefined4 *)PTR_DAT_0127e090 = uVar9;
+    *(undefined4 *)PTR_DAT_0127e090 = uVar11;
   }
-  puStack_c0 = (undefined *)0xffffffff;
-  uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-  puVar10 = PTR_DAT_0127c380;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+  puVar1 = PTR_DAT_0127c380;
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-    puStack_c0 = (undefined *)0xffffffff;
+    pSStackY_c0 = (System_String *)0xffffffff;
     func_0x00e97f1c();
   }
-  puVar1 = PTR_DAT_0127c93c;
-  puStack_c0 = (undefined *)0xffffffff;
-  uVar9 = System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127c93c,0);
-  puStack_c0 = (undefined *)0xffffffff;
-  iVar7 = UnityEngine.Application::get_platform(0,0);
-  if (iVar7 == 0xb) {
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = UnityEngine.Application::get_persistentDataPath(0,0);
-    if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0)) {
-      puStack_c0 = (undefined *)0xffffffff;
+  puVar2 = PTR_DAT_0127c93c;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar5 = System.String::Concat((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127c93c,(void *)0x0)
+  ;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  iVar12 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+  if (iVar12 == 0xb) {
+    pSStackY_c0 = (System_String *)0xffffffff;
+    pSVar5 = UnityEngine.Application::get_persistentDataPath((void *)0x0,(void *)0x0);
+    if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+      pSStackY_c0 = (System_String *)0xffffffff;
       func_0x00e97f1c();
     }
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar9 = System.String::Concat(0,uVar9,*(undefined4 *)puVar1,0);
+    pSStackY_c0 = (System_String *)0xffffffff;
+    pSVar5 = System.String::Concat((void *)0x0,pSVar5,*(System_String **)puVar2,(void *)0x0);
   }
-  if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0)) {
-    puStack_c0 = (undefined *)0xffffffff;
+  if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+    pSStackY_c0 = (System_String *)0xffffffff;
     func_0x00e97f1c();
   }
-  puVar1 = PTR_DAT_0127e078;
-  puStack_c0 = (undefined *)0xffffffff;
-  uVar6 = System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127e078,0);
-  puStack_c0 = (undefined *)0xffffffff;
-  iVar7 = System.IO.File::Exists(0,uVar6,0);
-  if (iVar7 == 1) {
-    if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0)) {
-      puStack_c0 = (undefined *)0xffffffff;
-      func_0x00e97f1c();
-    }
-    puVar12 = PTR_DAT_0127e07c;
-    puStack_c0 = (undefined *)0xffffffff;
-    uVar6 = System.String::Concat(0,uVar9,*(undefined4 *)PTR_DAT_0127e07c,0);
-    puStack_c0 = (undefined *)0xffffffff;
-    iVar7 = System.IO.File::Exists(0,uVar6,0);
-    if (iVar7 == 1) {
-      if (((*(byte *)(*(int *)puVar10 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar10 + 0x60) == 0))
-      {
-        puStack_c0 = (undefined *)0xffffffff;
-        func_0x00e97f1c();
-      }
-      uVar11 = 0xffffffff;
-      puStack_c0 = (undefined *)0xffffffff;
-      uVar6 = System.String::Concat(0,uVar9,*(undefined4 *)puVar1,0);
-      puStack_c0 = (undefined *)0xffffffff;
-      iVar7 = System.IO.File::Open(0,uVar6,3,0);
-      puStack_c0 = (undefined *)0xffffffff;
-      uVar6 = System.String::Concat(0,uVar9,*(undefined4 *)puVar12,0);
-      puStack_c0 = (undefined *)0xffffffff;
-      iVar4 = System.IO.File::Open(0,uVar6,3,0);
-      if (*(int *)(iStack_dc + 0x1c) != 0) {
-        puStack_c0 = (undefined *)0xffffffff;
-        uVar11 = UserState::GetBytesFromStream(*(int *)(iStack_dc + 0x1c),iVar7,0);
-        if (*(int *)(iStack_dc + 0x1c) == 0) {
+  puVar2 = PTR_DAT_0127e078;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar7 = System.String::Concat((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127e078,(void *)0x0)
+  ;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  bVar4 = System.IO.File::Exists((void *)0x0,pSVar7,(void *)0x0);
+  if (!bVar4) {
+LAB_0015990c:
+    __Unwind_SjLj_Unregister(auStackY_c4);
+    return;
+  }
+  if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+    pSStackY_c0 = (System_String *)0xffffffff;
+    func_0x00e97f1c();
+  }
+  pSVar7 = (System_String *)PTR_DAT_0127e07c;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar10 = System.String::Concat
+                      ((void *)0x0,pSVar5,*(System_String **)PTR_DAT_0127e07c,(void *)0x0);
+  pSStackY_c0 = (System_String *)0xffffffff;
+  bVar4 = System.IO.File::Exists((void *)0x0,pSVar10,(void *)0x0);
+  if (!bVar4) goto LAB_0015990c;
+  if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0)) {
+    pSStackY_c0 = (System_String *)0xffffffff;
+    func_0x00e97f1c();
+  }
+  pvVar6 = (void *)0xffffffff;
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar10 = System.String::Concat((void *)0x0,pSVar5,*(System_String **)puVar2,(void *)0x0);
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar8 = System.IO.File::Open((void *)0x0,pSVar10,3,(void *)0x0);
+  pSStackY_c0 = (System_String *)0xffffffff;
+  pSVar10 = System.String::Concat((void *)0x0,pSVar5,pSVar7->klass,(void *)0x0);
+  pSStackY_c0 = (System_String *)0xffffffff;
+  stream = System.IO.File::Open((void *)0x0,pSVar10,3,(void *)0x0);
+  if (pGStackY_dc->userState != (UserState *)0x0) {
+    pSStackY_c0 = (System_String *)0xffffffff;
+    pvVar6 = UserState::GetBytesFromStream
+                       (pGStackY_dc->userState,(System_IO_Stream *)pSVar8,(void *)0x0);
+    if (pGStackY_dc->userState == (UserState *)0x0) {
 LAB_001599f6:
-          puStack_c0 = (undefined *)0xffffffff;
-          func_0x00e899f0();
-        }
-        else {
-          uVar9 = 0xffffffff;
-          puStack_c0 = (undefined *)0xffffffff;
-          uVar6 = UserState::GetBytesFromStream(*(int *)(iStack_dc + 0x1c),iVar4,0);
-          if (*(int *)(iStack_dc + 0x1c) != 0) {
-            puStack_c0 = (undefined *)0xffffffff;
-            iVar5 = UserState::VerifyMD5(*(int *)(iStack_dc + 0x1c),uVar11,uVar6,0);
-            if (iVar5 != 1) {
-              puVar8 = (undefined1 *)0x2;
-              goto LAB_0015990c;
+      pSStackY_c0 = (System_String *)0xffffffff;
+      func_0x00e899f0();
+    }
+    else {
+      pSVar5 = (System_String *)0xffffffff;
+      pSStackY_c0 = (System_String *)0xffffffff;
+      pvVar9 = UserState::GetBytesFromStream
+                         (pGStackY_dc->userState,(System_IO_Stream *)stream,(void *)0x0);
+      if (pGStackY_dc->userState != (UserState *)0x0) {
+        pSStackY_c0 = (System_String *)0xffffffff;
+        bVar4 = UserState::VerifyMD5(pGStackY_dc->userState,pvVar6,pvVar9,(void *)0x0);
+        if (!bVar4) goto LAB_0015990c;
+        if (pGStackY_dc->userState != (UserState *)0x0) {
+          pSVar7 = (System_String *)0xffffffff;
+          pSStackY_c0 = (System_String *)0xffffffff;
+          pvVar6 = UserState::DecryptBuffer(pGStackY_dc->userState,pvVar6,(void *)0x0);
+          if (pSVar8 == (System_IO_FileStream *)0x0) goto LAB_00159a0c;
+          pSStackY_c0 = (System_String *)0xffffffff;
+          func_0x00e97d5c(&uStackY_e4,0xc,pSVar8);
+          pSStackY_c0 = (System_String *)0xffffffff;
+          (*(code *)*puStackY_e0)(uStackY_e4);
+          if (stream != (System_IO_FileStream *)0x0) {
+            pSStackY_c0 = (System_String *)0xffffffff;
+            func_0x00e97d5c(&uStackY_e4,0xc,stream);
+            pSStackY_c0 = (System_String *)0xffffffff;
+            (*(code *)*puStackY_e0)(uStackY_e4);
+            pSStackY_c0 = (System_String *)0xffffffff;
+            pSStackY_d8 = (System_IO_MemoryStream *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0)
+            ;
+            pSStackY_c0 = (System_String *)0xffffffff;
+            pSVar5 = (System_String *)0x0;
+            System.IO.MemoryStream::_ctor(pSStackY_d8,pvVar6,(void *)0x0);
+            pSStackY_c0 = (System_String *)0xffffffff;
+            pSStackY_d4 = (System_IO_BinaryReader *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d680)
+            ;
+            pSStackY_c0 = (System_String *)0xffffffff;
+            System.IO.BinaryReader::_ctor(pSStackY_d4,(System_IO_Stream *)pSStackY_d8,(void *)0x0);
+            pSStackY_c8 = (System_String *)0x0;
+            pSStackY_c0 = (System_String *)0x1;
+            UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e084,(void *)0x0);
+            pUVar14 = pGStackY_dc->userState;
+            if (pUVar14 == (UserState *)0x0) {
+              pSStackY_c8 = (System_String *)0x0;
+              pSStackY_c0 = (System_String *)0x2;
+              pUVar14 = (UserState *)func_0x00e899f0();
             }
-            if (*(int *)(iStack_dc + 0x1c) != 0) {
-              puVar12 = (undefined *)0xffffffff;
-              puStack_c0 = (undefined *)0xffffffff;
-              uVar11 = UserState::DecryptBuffer(*(int *)(iStack_dc + 0x1c),uVar11,0);
-              if (iVar7 == 0) goto LAB_00159a0c;
-              puStack_c0 = (undefined *)0xffffffff;
-              func_0x00e97d5c(&uStack_e4,0xc,iVar7);
-              puStack_c0 = (undefined *)0xffffffff;
-              (*(code *)*puStack_e0)(uStack_e4);
-              if (iVar4 != 0) {
-                puStack_c0 = (undefined *)0xffffffff;
-                func_0x00e97d5c(&uStack_e4,0xc,iVar4);
-                puStack_c0 = (undefined *)0xffffffff;
-                (*(code *)*puStack_e0)(uStack_e4);
-                puStack_c0 = (undefined *)0xffffffff;
-                iStack_d8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d7f0);
-                puStack_c0 = (undefined *)0xffffffff;
-                uVar9 = 0;
-                System.IO.MemoryStream::_ctor(iStack_d8,uVar11,0);
-                puStack_c0 = (undefined *)0xffffffff;
-                iStack_d4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d680);
-                puStack_c0 = (undefined *)0xffffffff;
-                System.IO.BinaryReader::_ctor(iStack_d4,iStack_d8,0);
-                puStack_c8 = (undefined *)0x0;
-                puStack_c0 = (undefined *)0x1;
-                UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e084,0);
-                iVar7 = *(int *)(iStack_dc + 0x1c);
-                if (iVar7 == 0) {
-                  puStack_c8 = (undefined *)0x0;
-                  puStack_c0 = (undefined *)0x2;
-                  iVar7 = func_0x00e899f0();
+            pSStackY_c8 = (System_String *)0x0;
+            pSStackY_c0 = (System_String *)0x3;
+            pSStackY_e8 = UserState::LoadData(pUVar14,pSStackY_d4,(void *)0x0);
+            pSStackY_c0 = (System_String *)0x4;
+            uStackY_ec = 0;
+            pSStackY_c8 = pSStackY_e8;
+            UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e088,(void *)0x0);
+            pSVar7 = pSStackY_e8;
+            pvVar6 = (void *)0x0;
+            if (pSStackY_d4 != (System_IO_BinaryReader *)0x0) {
+              pSVar5 = (System_String *)0xffffffff;
+              pSStackY_c0 = (System_String *)0xffffffff;
+              func_0x00e97d5c(&uStackY_e4,6,pSStackY_d4);
+              pSStackY_c0 = (System_String *)0xffffffff;
+              (*(code *)*puStackY_e0)(uStackY_e4);
+              if (pSStackY_d8 == (System_IO_MemoryStream *)0x0) goto LAB_00159a00;
+              pSStackY_c0 = (System_String *)0xffffffff;
+              func_0x00e97d5c(&uStackY_e4,0xc,pSStackY_d8);
+              pSStackY_c0 = (System_String *)0xffffffff;
+              (*(code *)*puStackY_e0)(uStackY_e4);
+              if (pGStackY_dc->userState != (UserState *)0x0 && pSVar7 != (System_String *)0x0) {
+                pSStackY_c0 = (System_String *)0xffffffff;
+                bVar4 = System.String::Equals(pSVar7,pGStackY_dc->userState->version,(void *)0x0);
+                if (!bVar4) {
+                  pSStackY_c0 = (System_String *)0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e08c,(void *)0x0);
+                  pSStackY_c0 = (System_String *)0xffffffff;
+                  GameApp::Save(pGStackY_dc,method_00);
+                  pSStackY_c0 = (System_String *)0xffffffff;
+                  UnityEngine.Debug::Log((void *)0x0,*(void **)PTR_DAT_0127e090,(void *)0x0);
                 }
-                puStack_c8 = (undefined *)0x0;
-                puStack_c0 = (undefined *)0x3;
-                puStack_e8 = (undefined *)UserState::LoadData(iVar7,iStack_d4,0);
-                puStack_c0 = (undefined *)0x4;
-                uStack_ec = 0;
-                puStack_c8 = puStack_e8;
-                UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e088,0);
-                puVar12 = puStack_e8;
-                uVar11 = 0;
-                if (iStack_d4 != 0) {
-                  uVar9 = 0xffffffff;
-                  puStack_c0 = (undefined *)0xffffffff;
-                  func_0x00e97d5c(&uStack_e4,6,iStack_d4);
-                  puStack_c0 = (undefined *)0xffffffff;
-                  (*(code *)*puStack_e0)(uStack_e4);
-                  if (iStack_d8 == 0) goto LAB_00159a00;
-                  puStack_c0 = (undefined *)0xffffffff;
-                  func_0x00e97d5c(&uStack_e4,0xc,iStack_d8);
-                  puStack_c0 = (undefined *)0xffffffff;
-                  (*(code *)*puStack_e0)(uStack_e4);
-                  if (*(int *)(iStack_dc + 0x1c) != 0 && puVar12 != (undefined *)0x0) {
-                    puStack_c0 = (undefined *)0xffffffff;
-                    puVar8 = (undefined1 *)0x0;
-                    iVar7 = System.String::Equals
-                                      (puVar12,*(undefined4 *)(*(int *)(iStack_dc + 0x1c) + 8),0);
-                    if (iVar7 == 0) {
-                      puVar8 = (undefined1 *)0x0;
-                      puStack_c0 = (undefined *)0xffffffff;
-                      UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e08c,0);
-                      puStack_c0 = (undefined *)0xffffffff;
-                      GameApp::Save(iStack_dc);
-                      puStack_c0 = (undefined *)0xffffffff;
-                      UnityEngine.Debug::Log(0,*(undefined4 *)PTR_DAT_0127e090,0);
-                    }
-                    goto LAB_0015990c;
-                  }
-                }
+                goto LAB_0015990c;
               }
             }
-            goto LAB_001599f6;
           }
         }
-LAB_00159a00:
-        puStack_c0 = (undefined *)uVar9;
-        func_0x00e899f0();
+        goto LAB_001599f6;
       }
-      puStack_c0 = (undefined *)uVar11;
-      func_0x00e899f0();
-LAB_00159a0c:
-      puStack_c0 = puVar12;
-      func_0x00e899f0();
-      puStack_c0 = (undefined *)0xffffffff;
-      func_0x0014db34(uStack_ec);
-      puStack_c0 = (undefined *)0xffffffff;
-      __Unwind_SjLj_Resume();
-      return (undefined1 *)(extraout_r2 << 4);
     }
+LAB_00159a00:
+    pSStackY_c0 = pSVar5;
+    func_0x00e899f0();
   }
-  puVar8 = (undefined1 *)0x3;
-LAB_0015990c:
-  __Unwind_SjLj_Unregister(auStack_c4);
-  return puVar8;
+  pSStackY_c0 = pvVar6;
+  func_0x00e899f0();
+LAB_00159a0c:
+  pSStackY_c0 = pSVar7;
+  func_0x00e899f0();
+  pSStackY_c0 = (System_String *)0xffffffff;
+  func_0x0014db34(uStackY_ec);
+  pSStackY_c0 = (System_String *)0xffffffff;
+  __Unwind_SjLj_Resume();
+  return;
 }
 
 
@@ -2354,7 +2248,9 @@ LAB_0015990c:
 // void MithrilRewardsScript__ShowDownloadIcon (MithrilRewardsScript_o* __this, const MethodInfo* method);
 // RVA 0x197278
 
-void MithrilRewardsScript::ShowDownloadIcon(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::ShowDownloadIcon(MithrilRewardsScript *__this,void *method)
 
 {
   int iVar1;
@@ -2380,7 +2276,9 @@ void MithrilRewardsScript::ShowDownloadIcon(void)
 // void MithrilRewardsScript__HideDownloadIcon (MithrilRewardsScript_o* __this, const MethodInfo* method);
 // RVA 0x1972e0
 
-void MithrilRewardsScript::HideDownloadIcon(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::HideDownloadIcon(MithrilRewardsScript *__this,void *method)
 
 {
   int iVar1;
@@ -2406,83 +2304,93 @@ void MithrilRewardsScript::HideDownloadIcon(void)
 // void MithrilRewardsScript__GetReward (MithrilRewardsScript_o* __this, const MethodInfo* method);
 // RVA 0x197348
 
-void MithrilRewardsScript::GetReward(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::GetReward(MithrilRewardsScript *__this,void *method)
 
 {
-  undefined4 uVar1;
-  uint uVar2;
+  char cVar1;
+  bool bVar2;
+  GameApp *__this_00;
   undefined4 uVar3;
+  HttpRequestThread *__this_01;
+  System_Threading_ThreadStart *__this_02;
+  System_Threading_Thread *__this_03;
   int iVar4;
-  int iVar5;
-  undefined4 uVar6;
-  bool bVar7;
-  undefined8 uVar8;
+  GameApp *pGVar5;
+  undefined *method_00;
+  void *method_01;
+  void *pvVar6;
+  undefined8 uVar7;
   
   if (cRam0141dcb8 == '\x01') {
-    iVar5 = *(int *)PTR_DAT_0127cb14;
+    iVar4 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar5 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar5;
+    iVar4 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar4;
     cRam0141dcb8 = '\x01';
   }
-  if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+  if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar8 = GameApp::GetInstance(0,0);
-  uVar1 = (undefined4)((ulonglong)uVar8 >> 0x20);
-  if ((int)uVar8 != 0) {
-    *(undefined1 *)((int)uVar8 + 0x34) = 0;
-    uVar8 = GameApp::GetInstance(0,0);
-    uVar1 = (undefined4)((ulonglong)uVar8 >> 0x20);
-    iVar5 = (int)uVar8;
-    if (iVar5 != 0) {
-      if (cRam0141d774 == '\0') {
-        uVar1 = func_0x00e8e7f8(0x260);
-        *(undefined4 *)PTR_DAT_0127decc = uVar1;
-        uVar1 = func_0x00e8e7f8(0x261);
-        *(undefined4 *)PTR_DAT_0127df6c = uVar1;
-        uVar1 = func_0x00e8e7f8(0x262);
-        *(undefined4 *)PTR_DAT_0127df70 = uVar1;
-        uVar1 = func_0x00e8e864(0x171);
-        *(undefined4 *)PTR_DAT_0127dec8 = uVar1;
-        cRam0141d774 = '\x01';
+  pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar5 != (GameApp *)0x0) {
+    pGVar5->httpRequestSent = false;
+    pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar5 != (GameApp *)0x0) {
+      method_00 = (undefined *)0x0;
+      __this_00 = (GameApp *)(uint)bRam0141d774;
+      if (__this_00 == (GameApp *)0x0) {
+        uVar3 = func_0x00e8e7f8(0x260);
+        *(undefined4 *)PTR_DAT_0127decc = uVar3;
+        uVar3 = func_0x00e8e7f8(0x261);
+        *(undefined4 *)PTR_DAT_0127df6c = uVar3;
+        uVar3 = func_0x00e8e7f8(0x262);
+        *(undefined4 *)PTR_DAT_0127df70 = uVar3;
+        uVar3 = func_0x00e8e864(0x171);
+        method_00 = PTR_DAT_0127dec8;
+        *(undefined4 *)PTR_DAT_0127dec8 = uVar3;
+        __this_00 = (GameApp *)0x1;
+        bRam0141d774 = 1;
       }
-      uVar2 = GameApp::IsConnectedToInternet();
-      bVar7 = uVar2 == 1;
-      if (bVar7) {
-        uVar2 = (uint)*(byte *)(iVar5 + 0x34);
+      bVar2 = GameApp::IsConnectedToInternet(__this_00,method_00);
+      cVar1 = '\0';
+      if (bVar2) {
+        cVar1 = pGVar5->httpRequestSent;
       }
-      if (bVar7 && uVar2 == 0) {
-        uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127decc);
-        HttpRequestThread::_ctor(uVar1,0);
-        uVar6 = *(undefined4 *)PTR_DAT_0127dec8;
-        uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df6c);
-        System.Threading.ThreadStart::_ctor(uVar3,uVar1,uVar6,0);
-        iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df70);
-        System.Threading.Thread::_ctor(iVar4,uVar3,0);
-        if (iVar4 == 0) {
-          iVar5 = func_0x00e899f0();
-          *(undefined4 *)(iVar5 + 8) = 0;
+      if (bVar2 && cVar1 == '\0') {
+        __this_01 = (HttpRequestThread *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127decc);
+        HttpRequestThread::_ctor(__this_01,(void *)0x0);
+        pvVar6 = *(void **)PTR_DAT_0127dec8;
+        __this_02 = (System_Threading_ThreadStart *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df6c)
+        ;
+        System.Threading.ThreadStart::_ctor(__this_02,__this_01,pvVar6,(void *)0x0);
+        __this_03 = (System_Threading_Thread *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df70);
+        System.Threading.Thread::_ctor(__this_03,__this_02,(void *)0x0);
+        if (__this_03 == (System_Threading_Thread *)0x0) {
+          iVar4 = func_0x00e899f0();
+          *(undefined4 *)(iVar4 + 8) = 0;
           return;
         }
-        System.Threading.Thread::Start(iVar4,0);
-        *(undefined1 *)(iVar5 + 0x34) = 1;
+        System.Threading.Thread::Start(__this_03,(void *)0x0);
+        pGVar5->httpRequestSent = true;
       }
       return;
     }
   }
-  uVar8 = func_0x00e899f0(0,uVar1);
+  uVar7 = func_0x00e899f0();
   if (cRam0141dcbc == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127eae0;
+    pvVar6 = *(void **)PTR_DAT_0127eae0;
   }
   else {
-    uVar1 = func_0x00e8f1d0(0x3e6);
-    *(undefined4 *)PTR_DAT_0127eae0 = uVar1;
+    pvVar6 = (void *)func_0x00e8f1d0(0x3e6);
+    *(void **)PTR_DAT_0127eae0 = pvVar6;
     cRam0141dcbc = '\x01';
   }
-  UnityEngine.Debug::Log(0,uVar1,0);
-  uVar1 = GetIAPValidation((int)uVar8,(int)((ulonglong)uVar8 >> 0x20));
+  UnityEngine.Debug::Log((void *)0x0,pvVar6,(void *)0x0);
+  pvVar6 = GetIAPValidation((MithrilRewardsScript *)uVar7,
+                            (System_String *)((ulonglong)uVar7 >> 0x20),method_01);
   if (pcRam01424a00 == (code *)0x0) {
     pcRam01424a00 =
          (code *)func_0x00e8c184(
@@ -2491,7 +2399,7 @@ void MithrilRewardsScript::GetReward(void)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b37c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam01424a00)((int)uVar8,uVar1);
+  (*pcRam01424a00)((MithrilRewardsScript *)uVar7,pvVar6);
   return;
 }
 
@@ -2500,21 +2408,25 @@ void MithrilRewardsScript::GetReward(void)
 // void MithrilRewardsScript__StartIAPValidation (MithrilRewardsScript_o* __this, System_String_o* base64, const MethodInfo* method);
 // RVA 0x1973c4
 
-void MithrilRewardsScript::StartIAPValidation(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::StartIAPValidation
+               (MithrilRewardsScript *__this,System_String *base64,void *method)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
+  void *method_00;
   
   if (cRam0141dcbc == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127eae0;
+    pvVar1 = *(void **)PTR_DAT_0127eae0;
   }
   else {
-    uVar1 = func_0x00e8f1d0(0x3e6);
-    *(undefined4 *)PTR_DAT_0127eae0 = uVar1;
+    pvVar1 = (void *)func_0x00e8f1d0(0x3e6);
+    *(void **)PTR_DAT_0127eae0 = pvVar1;
     cRam0141dcbc = '\x01';
   }
-  UnityEngine.Debug::Log(0,uVar1,0);
-  uVar1 = GetIAPValidation(param_1,param_2);
+  UnityEngine.Debug::Log((void *)0x0,pvVar1,(void *)0x0);
+  pvVar1 = GetIAPValidation(__this,base64,method_00);
   if (pcRam01424a00 == (code *)0x0) {
     pcRam01424a00 =
          (code *)func_0x00e8c184(
@@ -2523,7 +2435,7 @@ void MithrilRewardsScript::StartIAPValidation(undefined4 param_1,undefined4 para
   }
                     /* WARNING: Could not recover jumptable at 0x0051b37c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam01424a00)(param_1,uVar1);
+  (*pcRam01424a00)(__this,pvVar1);
   return;
 }
 
@@ -2532,13 +2444,18 @@ void MithrilRewardsScript::StartIAPValidation(undefined4 param_1,undefined4 para
 // System_Collections_IEnumerator_o* MithrilRewardsScript__GetIAPValidation (MithrilRewardsScript_o* __this, System_String_o* base64, const MethodInfo* method);
 // RVA 0x197428
 
-void MithrilRewardsScript::GetIAPValidation(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * MithrilRewardsScript::GetIAPValidation
+                 (MithrilRewardsScript *__this,System_String *base64,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
-  int iVar3;
-  undefined4 extraout_r1;
+  void *pvVar3;
+  int iVar4;
+  int iVar5;
+  System_String *id;
   
   if (cRam0141dcc4 == '\x01') {
     uVar2 = *(undefined4 *)PTR_DAT_0127e8a0;
@@ -2548,29 +2465,30 @@ void MithrilRewardsScript::GetIAPValidation(undefined4 param_1,undefined4 param_
     *(undefined4 *)PTR_DAT_0127e8a0 = uVar2;
     cRam0141dcc4 = '\x01';
   }
-  iVar3 = func_0x00e919f4(uVar2);
-  uVar2 = System.Object::_ctor(iVar3,0);
-  if (iVar3 != 0) {
-    *(undefined4 *)(iVar3 + 0x20) = param_2;
-    *(undefined4 *)(iVar3 + 0x54) = param_2;
-    *(undefined4 *)(iVar3 + 0x58) = param_1;
-    return;
+  pvVar3 = (void *)func_0x00e919f4(uVar2);
+  System.Object::_ctor(pvVar3,(void *)0x0);
+  if (pvVar3 != (void *)0x0) {
+    *(System_String **)((int)pvVar3 + 0x20) = base64;
+    *(System_String **)((int)pvVar3 + 0x54) = base64;
+    *(MithrilRewardsScript **)((int)pvVar3 + 0x58) = __this;
+    return pvVar3;
   }
-  func_0x00e899f0(uVar2);
+  func_0x00e899f0();
   if (cRam0141dcc0 == '\0') {
     uVar2 = func_0x00e8e7f8(0x2db);
     *(undefined4 *)PTR_DAT_0127e7fc = uVar2;
     cRam0141dcc0 = '\x01';
   }
-  uVar2 = Shop::GetIAPName(0,extraout_r1,0);
+  iVar4 = Shop::GetIAPName((void *)0x0,id,(void *)0x0);
   puVar1 = PTR_DAT_0127e7fc;
-  iVar3 = *(int *)PTR_DAT_0127e7fc;
-  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+  iVar5 = *(int *)PTR_DAT_0127e7fc;
+  if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar3 = *(int *)puVar1;
+    iVar5 = *(int *)puVar1;
   }
-  *(undefined4 *)(*(int *)(iVar3 + 0x50) + 4) = uVar2;
-  return;
+  pvVar3 = *(void **)(iVar5 + 0x50);
+  *(int *)((int)pvVar3 + 4) = iVar4;
+  return pvVar3;
 }
 
 
@@ -2578,26 +2496,30 @@ void MithrilRewardsScript::GetIAPValidation(undefined4 param_1,undefined4 param_
 // void MithrilRewardsScript__SetIAPIdentity (MithrilRewardsScript_o* __this, System_String_o* id, const MethodInfo* method);
 // RVA 0x197498
 
-void MithrilRewardsScript::SetIAPIdentity(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MithrilRewardsScript::SetIAPIdentity
+               (MithrilRewardsScript *__this,System_String *id,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
+  int iVar4;
   
   if (cRam0141dcc0 == '\0') {
     uVar2 = func_0x00e8e7f8(0x2db);
     *(undefined4 *)PTR_DAT_0127e7fc = uVar2;
     cRam0141dcc0 = '\x01';
   }
-  uVar2 = Shop::GetIAPName(0,param_2,0);
+  iVar3 = Shop::GetIAPName((void *)0x0,id,(void *)0x0);
   puVar1 = PTR_DAT_0127e7fc;
-  iVar3 = *(int *)PTR_DAT_0127e7fc;
-  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+  iVar4 = *(int *)PTR_DAT_0127e7fc;
+  if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar3 = *(int *)puVar1;
+    iVar4 = *(int *)puVar1;
   }
-  *(undefined4 *)(*(int *)(iVar3 + 0x50) + 4) = uVar2;
+  *(int *)(*(int *)(iVar4 + 0x50) + 4) = iVar3;
   return;
 }
 

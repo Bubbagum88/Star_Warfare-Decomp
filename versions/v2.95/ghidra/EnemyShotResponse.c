@@ -1,10 +1,12 @@
 // EnemyShotResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void EnemyShotResponse___ctor (EnemyShotResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b0974
 
-void EnemyShotResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemyShotResponse::_ctor(EnemyShotResponse *__this,void *method)
 
 {
   return;
@@ -15,217 +17,72 @@ void EnemyShotResponse::_ctor(void)
 // void EnemyShotResponse__ReadData (EnemyShotResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1b097c
 
-void EnemyShotResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemyShotResponse::ReadData(EnemyShotResponse *__this,void *data,void *method)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined1 uVar4;
-  undefined2 uVar5;
-  undefined4 uVar6;
-  int iVar7;
-  undefined **ppuVar8;
-  int *piVar9;
-  int *piVar10;
-  int iVar11;
-  uint uVar12;
-  undefined4 *puVar13;
-  undefined8 uVar14;
-  undefined8 uVar15;
-  undefined8 uVar16;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
+  byte bVar2;
+  short sVar3;
+  undefined4 uVar4;
+  BytesBuffer *__this_00;
+  int iVar5;
+  undefined **ppuVar6;
+  UnityEngine_Object *pUVar7;
+  UnityEngine_Object *pUVar8;
+  UnityEngine_SpriteRenderer *pUVar9;
+  System_String *path;
+  void *pvVar10;
+  int *piVar11;
+  undefined4 *puVar12;
+  UnityEngine_Vector3 forward;
+  undefined1 auVar13 [16];
+  undefined1 auVar14 [16];
+  undefined1 auVar15 [16];
+  undefined1 auVar16 [16];
+  UnityEngine_Quaternion UVar17;
+  undefined8 uVar18;
+  undefined8 extraout_d2;
+  undefined4 extraout_s6;
+  UnityEngine_Quaternion rotation;
+  undefined1 auStack_70 [16];
+  undefined1 auStack_60 [12];
   undefined4 uStack_54;
   undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
+  int iStack_4c;
+  void *pvStack_48;
   undefined4 uStack_44;
   undefined4 uStack_40;
   
   if (cRam0141e090 == '\x01') {
-    uVar6 = *(undefined4 *)PTR_DAT_0127e77c;
+    uVar4 = *(undefined4 *)PTR_DAT_0127e77c;
   }
   else {
-    uVar6 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar6;
+    uVar4 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar4;
     cRam0141e090 = '\x01';
   }
-  iVar7 = func_0x00e919f4(uVar6);
-  BytesBuffer::_ctor(iVar7,param_2,0);
-  if (iVar7 != 0) {
-    uVar4 = BytesBuffer::ReadByte(iVar7,0);
-    *(undefined1 *)(param_1 + 9) = uVar4;
-    uVar5 = BytesBuffer::ReadShort(iVar7,0);
-    *(undefined2 *)(param_1 + 10) = uVar5;
-    uVar5 = BytesBuffer::ReadShort(iVar7,0);
-    *(undefined2 *)(param_1 + 0xc) = uVar5;
-    uVar5 = BytesBuffer::ReadShort(iVar7,0);
-    *(undefined2 *)(param_1 + 0xe) = uVar5;
-    uVar5 = BytesBuffer::ReadShort(iVar7,0);
-    *(undefined2 *)(param_1 + 0x10) = uVar5;
-    uVar5 = BytesBuffer::ReadShort(iVar7,0);
-    *(undefined2 *)(param_1 + 0x12) = uVar5;
-    uVar5 = BytesBuffer::ReadShort(iVar7,0);
-    *(undefined2 *)(param_1 + 0x14) = uVar5;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar4);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 != (BytesBuffer *)0x0) {
+    bVar2 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->m_enemyType = bVar2;
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->m_x = sVar3;
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->m_y = sVar3;
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->m_z = sVar3;
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->m_sx = sVar3;
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->m_sy = sVar3;
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->m_sz = sVar3;
     return;
   }
-  iVar7 = func_0x00e899f0();
-  if (cRam0141e094 == '\0') {
-    uVar6 = func_0x00e8e7f8(0x5a);
-    *(undefined4 *)PTR_DAT_0127c750 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x21d);
-    *(undefined4 *)PTR_DAT_0127dc64 = uVar6;
-    uVar6 = func_0x00e8e7f8(0x204);
-    *(undefined4 *)PTR_DAT_0127dc1c = uVar6;
-    uVar6 = func_0x00e8e7f8(0x206);
-    *(undefined4 *)PTR_DAT_0127dc20 = uVar6;
-    uVar6 = func_0x00e8e864(0x8000013b);
-    *(undefined4 *)PTR_DAT_0127d790 = uVar6;
-    uVar6 = func_0x00e8f1d0(0x261);
-    *(undefined4 *)PTR_DAT_0127dd88 = uVar6;
-    uVar6 = func_0x00e8f1d0(0x247);
-    *(undefined4 *)PTR_DAT_0127dd20 = uVar6;
-    uVar6 = func_0x00e8f1d0(0x249);
-    *(undefined4 *)PTR_DAT_0127dd28 = uVar6;
-    uVar6 = func_0x00e8f1d0(0x1f2);
-    *(undefined4 *)PTR_DAT_0127da64 = uVar6;
-    cRam0141e094 = '\x01';
-  }
-  uStack_44 = 0;
-  uStack_48 = 0;
-  uStack_50 = 0;
-  uStack_54 = 0;
-  uStack_40 = 0;
-  uStack_4c = 0;
-  uVar14 = FixedToFP(CONCAT44((int)*(short *)(iVar7 + 10),(int)*(short *)(iVar7 + 10)),0,0,0,0x20);
-  uVar16 = FixedToFP(CONCAT44((int)*(short *)(iVar7 + 0xe),(int)*(short *)(iVar7 + 0xe)),0,0,0,0x20)
-  ;
-  uVar15 = FixedToFP(CONCAT44((int)*(short *)(iVar7 + 0xc),(int)*(short *)(iVar7 + 0xc)),0,0,0,0x20)
-  ;
-  UnityEngine.Vector3::_ctor
-            (&uStack_48,(float)uVar14 / 10.0,(float)uVar15 / 10.0,(float)uVar16 / 10.0,0);
-  uVar14 = FixedToFP(CONCAT44((int)*(short *)(iVar7 + 0x10),(int)*(short *)(iVar7 + 0x10)),0,0,0,
-                     0x20);
-  uVar16 = FixedToFP(CONCAT44((int)*(short *)(iVar7 + 0x14),(int)*(short *)(iVar7 + 0x14)),0,0,0,
-                     0x20);
-  uVar15 = FixedToFP(CONCAT44((int)*(short *)(iVar7 + 0x12),(int)*(short *)(iVar7 + 0x12)),0,0,0,
-                     0x20);
-  UnityEngine.Vector3::_ctor
-            (&uStack_54,(float)uVar14 / 10.0,(float)uVar15 / 10.0,(float)uVar16 / 10.0,0);
-  cVar1 = *(char *)(iVar7 + 9);
-  uVar6 = *(undefined4 *)PTR_DAT_0127dd88;
-  if (cVar1 != '\x02') {
-    if (cVar1 == '\x05') {
-      ppuVar8 = &PTR_DAT_0127dd28;
-    }
-    else {
-      if (cVar1 != '\x06') {
-        if (cVar1 == '\n') {
-          uVar6 = *(undefined4 *)PTR_DAT_0127da64;
-        }
-        goto LAB_001b4bf0;
-      }
-      ppuVar8 = &PTR_DAT_0127dd20;
-    }
-    uVar6 = *(undefined4 *)*ppuVar8;
-  }
-LAB_001b4bf0:
-  piVar9 = (int *)UnityEngine.Resources::Load(0,uVar6,0);
-  uVar3 = uStack_40;
-  uVar2 = uStack_44;
-  uVar6 = uStack_48;
-  piVar10 = (int *)0x0;
-  if (piVar9 != (int *)0x0) {
-    if (*piVar9 != *(int *)PTR_DAT_0127c750) {
-      piVar9 = (int *)0x0;
-    }
-    piVar10 = piVar9;
-  }
-  UnityEngine.Vector3::op_UnaryNegation(&uStack_60,0,uStack_54,uStack_50,uStack_4c,0);
-  UnityEngine.Quaternion::LookRotation(&uStack_70,0,uStack_60,uStack_5c,uStack_58,0);
-  piVar10 = (int *)UnityEngine.Object::Instantiate
-                             (0,piVar10,uVar6,uVar2,uVar3,uStack_70,uStack_6c,uStack_68,uStack_64,0)
-  ;
-  if (piVar10 == (int *)0x0) {
-LAB_001b4d10:
-    func_0x00e899f0();
-    return;
-  }
-  if (((*piVar10 != *(int *)PTR_DAT_0127c750) || (piVar10 == (int *)0x0)) ||
-     (iVar11 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                         (piVar10,*(undefined4 *)PTR_DAT_0127d790), iVar11 == 0)) goto LAB_001b4d10;
-  uVar12 = (uint)*(byte *)(iVar7 + 9);
-  *(uint *)(iVar11 + 0x30) = uVar12;
-  if (uVar12 == 6) {
-    *(undefined4 *)(iVar11 + 0x28) = 0;
-    uVar6 = 1;
-    piVar10 = (int *)PTR_DAT_0127dc1c;
-  }
-  else {
-    if (uVar12 != 5) {
-      if (uVar12 == 2) {
-        *(undefined4 *)(iVar11 + 0x28) = 1;
-        *(undefined4 *)(iVar11 + 0x2c) = 0;
-        *(undefined4 *)(iVar11 + 0x20) = **(undefined4 **)(*(int *)PTR_DAT_0127dc64 + 0x50);
-      }
-      goto LAB_001b4cf8;
-    }
-    *(undefined4 *)(iVar11 + 0x28) = 1;
-    uVar6 = 2;
-    piVar10 = (int *)PTR_DAT_0127dc20;
-  }
-  *(undefined4 *)(iVar11 + 0x2c) = uVar6;
-  puVar13 = *(undefined4 **)(*piVar10 + 0x50);
-  *(undefined4 *)(iVar11 + 0x20) = *puVar13;
-  *(undefined4 *)(iVar11 + 0x24) = puVar13[1];
-  *(undefined4 *)(iVar11 + 0x1c) = puVar13[2];
-LAB_001b4cf8:
-  *(undefined4 *)(iVar11 + 0x18) = uStack_4c;
-  *(ulonglong *)(iVar11 + 0x10) = CONCAT44(uStack_50,uStack_54);
-  return;
-}
-
-
-
-// void EnemyShotResponse__ProcessLogic (EnemyShotResponse_o* __this, const MethodInfo* method);
-// RVA 0x1b0a1c
-
-void EnemyShotResponse::ProcessLogic(int param_1)
-
-{
-  char cVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined **ppuVar5;
-  int *piVar6;
-  int *piVar7;
-  int iVar8;
-  uint uVar9;
-  undefined4 *puVar10;
-  undefined8 uVar11;
-  undefined8 uVar12;
-  undefined8 uVar13;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  
+  iVar5 = func_0x00e899f0();
   if (cRam0141e094 == '\0') {
     uVar4 = func_0x00e8e7f8(0x5a);
     *(undefined4 *)PTR_DAT_0127c750 = uVar4;
@@ -247,97 +104,261 @@ void EnemyShotResponse::ProcessLogic(int param_1)
     *(undefined4 *)PTR_DAT_0127da64 = uVar4;
     cRam0141e094 = '\x01';
   }
-  uStack_30 = 0;
-  uStack_34 = 0;
-  uStack_3c = 0;
+  uStack_44 = 0;
+  pvStack_48 = (void *)0x0;
+  uStack_50 = 0;
+  uStack_54 = 0;
   uStack_40 = 0;
-  uStack_2c = 0;
-  uStack_38 = 0;
-  uVar11 = FixedToFP(CONCAT44((int)*(short *)(param_1 + 10),(int)*(short *)(param_1 + 10)),0,0,0,
-                     0x20);
-  uVar13 = FixedToFP(CONCAT44((int)*(short *)(param_1 + 0xe),(int)*(short *)(param_1 + 0xe)),0,0,0,
-                     0x20);
-  uVar12 = FixedToFP(CONCAT44((int)*(short *)(param_1 + 0xc),(int)*(short *)(param_1 + 0xc)),0,0,0,
-                     0x20);
+  iStack_4c = 0;
+  auVar13._0_8_ =
+       FixedToFP(CONCAT44((int)*(short *)(iVar5 + 10),(int)*(short *)(iVar5 + 10)),0,0,0,0x20);
+  uVar18 = FixedToFP(CONCAT44((int)*(short *)(iVar5 + 0xe),(int)*(short *)(iVar5 + 0xe)),0,0,0,0x20)
+  ;
+  auVar13._8_8_ =
+       FixedToFP(CONCAT44((int)*(short *)(iVar5 + 0xc),(int)*(short *)(iVar5 + 0xc)),0,0,0,0x20);
+  auVar14._4_12_ = auVar13._4_12_;
+  auVar14._0_4_ = (float)auVar13._0_8_ / 10.0;
   UnityEngine.Vector3::_ctor
-            (&uStack_34,(float)uVar11 / 10.0,(float)uVar12 / 10.0,(float)uVar13 / 10.0,0);
-  uVar11 = FixedToFP(CONCAT44((int)*(short *)(param_1 + 0x10),(int)*(short *)(param_1 + 0x10)),0,0,0
-                     ,0x20);
-  uVar13 = FixedToFP(CONCAT44((int)*(short *)(param_1 + 0x14),(int)*(short *)(param_1 + 0x14)),0,0,0
-                     ,0x20);
-  uVar12 = FixedToFP(CONCAT44((int)*(short *)(param_1 + 0x12),(int)*(short *)(param_1 + 0x12)),0,0,0
-                     ,0x20);
+            (auVar14._0_12_,(float)((ulonglong)auVar13._8_8_ >> 0x20),(float)uVar18 / 10.0,
+             (float)((ulonglong)uVar18 >> 0x20),&pvStack_48);
+  auVar15._0_8_ =
+       FixedToFP(CONCAT44((int)*(short *)(iVar5 + 0x10),(int)*(short *)(iVar5 + 0x10)),0,0,0,0x20);
+  uVar18 = FixedToFP(CONCAT44((int)*(short *)(iVar5 + 0x14),(int)*(short *)(iVar5 + 0x14)),0,0,0,
+                     0x20);
+  auVar15._8_8_ =
+       FixedToFP(CONCAT44((int)*(short *)(iVar5 + 0x12),(int)*(short *)(iVar5 + 0x12)),0,0,0,0x20);
+  auVar16._4_12_ = auVar15._4_12_;
+  auVar16._0_4_ = (float)auVar15._0_8_ / 10.0;
   UnityEngine.Vector3::_ctor
-            (&uStack_40,(float)uVar11 / 10.0,(float)uVar12 / 10.0,(float)uVar13 / 10.0,0);
-  cVar1 = *(char *)(param_1 + 9);
-  uVar4 = *(undefined4 *)PTR_DAT_0127dd88;
+            (auVar16._0_12_,(float)((ulonglong)auVar15._8_8_ >> 0x20),(float)uVar18 / 10.0,
+             (float)((ulonglong)uVar18 >> 0x20),&uStack_54);
+  cVar1 = *(char *)(iVar5 + 9);
+  path = *(System_String **)PTR_DAT_0127dd88;
   if (cVar1 != '\x02') {
     if (cVar1 == '\x05') {
-      ppuVar5 = &PTR_DAT_0127dd28;
+      ppuVar6 = &PTR_DAT_0127dd28;
     }
     else {
       if (cVar1 != '\x06') {
         if (cVar1 == '\n') {
-          uVar4 = *(undefined4 *)PTR_DAT_0127da64;
+          path = *(System_String **)PTR_DAT_0127da64;
         }
         goto LAB_001b4bf0;
       }
-      ppuVar5 = &PTR_DAT_0127dd20;
+      ppuVar6 = &PTR_DAT_0127dd20;
     }
-    uVar4 = *(undefined4 *)*ppuVar5;
+    path = *(System_String **)*ppuVar6;
   }
 LAB_001b4bf0:
-  piVar6 = (int *)UnityEngine.Resources::Load(0,uVar4,0);
-  uVar3 = uStack_2c;
-  uVar2 = uStack_30;
-  uVar4 = uStack_34;
-  piVar7 = (int *)0x0;
-  if (piVar6 != (int *)0x0) {
-    if (*piVar6 != *(int *)PTR_DAT_0127c750) {
-      piVar6 = (int *)0x0;
+  pUVar7 = UnityEngine.Resources::Load((void *)0x0,path,(void *)0x0);
+  pvVar10 = pvStack_48;
+  pUVar8 = (UnityEngine_Object *)0x0;
+  if (pUVar7 != (UnityEngine_Object *)0x0) {
+    if (pUVar7->klass != *(void **)PTR_DAT_0127c750) {
+      pUVar7 = (UnityEngine_Object *)0x0;
     }
-    piVar7 = piVar6;
+    pUVar8 = pUVar7;
   }
-  UnityEngine.Vector3::op_UnaryNegation(&uStack_4c,0,uStack_40,uStack_3c,uStack_38,0);
-  UnityEngine.Quaternion::LookRotation(&uStack_5c,0,uStack_4c,uStack_48,uStack_44,0);
-  piVar7 = (int *)UnityEngine.Object::Instantiate
-                            (0,piVar7,uVar4,uVar2,uVar3,uStack_5c,uStack_58,uStack_54,uStack_50,0);
-  if (piVar7 == (int *)0x0) {
-LAB_001b4d10:
+  forward = UnityEngine.Vector3::op_UnaryNegation(auStack_60,auVar16._0_12_,(void *)0x0);
+  UVar17 = UnityEngine.Quaternion::LookRotation(auStack_70,forward,(void *)0x0);
+  rotation.x = UVar17.w;
+  rotation.y = (undefined4)extraout_d2;
+  rotation.z = (undefined4)((ulonglong)extraout_d2 >> 0x20);
+  rotation.w = (float)extraout_s6;
+  pUVar8 = UnityEngine.Object::Instantiate((void *)0x0,pUVar8,UVar17._0_12_,rotation,pvVar10);
+  if ((((pUVar8 == (UnityEngine_Object *)0x0) || (pUVar8->klass != *(void **)PTR_DAT_0127c750)) ||
+      (pUVar8 == (UnityEngine_Object *)0x0)) ||
+     (pUVar9 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                         ((UnityEngine_GameObject *)pUVar8,*(void **)PTR_DAT_0127d790),
+     pUVar9 == (UnityEngine_SpriteRenderer *)0x0)) {
     func_0x00e899f0();
     return;
   }
-  if (((*piVar7 != *(int *)PTR_DAT_0127c750) || (piVar7 == (int *)0x0)) ||
-     (iVar8 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                        (piVar7,*(undefined4 *)PTR_DAT_0127d790), iVar8 == 0)) goto LAB_001b4d10;
-  uVar9 = (uint)*(byte *)(param_1 + 9);
-  *(uint *)(iVar8 + 0x30) = uVar9;
-  if (uVar9 == 6) {
-    *(undefined4 *)(iVar8 + 0x28) = 0;
-    uVar4 = 1;
-    piVar7 = (int *)PTR_DAT_0127dc1c;
+  pvVar10 = (void *)(uint)*(byte *)(iVar5 + 9);
+  pUVar9[3].klass = pvVar10;
+  if (pvVar10 == (void *)0x6) {
+    pUVar9[2].m_UnityRuntimeReferenceData.instanceID = 0;
+    pvVar10 = (void *)0x1;
+    piVar11 = (int *)PTR_DAT_0127dc1c;
   }
   else {
-    if (uVar9 != 5) {
-      if (uVar9 == 2) {
-        *(undefined4 *)(iVar8 + 0x28) = 1;
-        *(undefined4 *)(iVar8 + 0x2c) = 0;
-        *(undefined4 *)(iVar8 + 0x20) = **(undefined4 **)(*(int *)PTR_DAT_0127dc64 + 0x50);
+    if (pvVar10 != (void *)0x5) {
+      if (pvVar10 == (void *)0x2) {
+        pUVar9[2].m_UnityRuntimeReferenceData.instanceID = 1;
+        pUVar9[2].m_UnityRuntimeReferenceData.cachedPtr = (void *)0x0;
+        pUVar9[2].klass = (void *)**(undefined4 **)(*(int *)PTR_DAT_0127dc64 + 0x50);
       }
       goto LAB_001b4cf8;
     }
-    *(undefined4 *)(iVar8 + 0x28) = 1;
-    uVar4 = 2;
-    piVar7 = (int *)PTR_DAT_0127dc20;
+    pUVar9[2].m_UnityRuntimeReferenceData.instanceID = 1;
+    pvVar10 = (void *)0x2;
+    piVar11 = (int *)PTR_DAT_0127dc20;
   }
-  *(undefined4 *)(iVar8 + 0x2c) = uVar4;
-  puVar10 = *(undefined4 **)(*piVar7 + 0x50);
-  *(undefined4 *)(iVar8 + 0x20) = *puVar10;
-  *(undefined4 *)(iVar8 + 0x24) = puVar10[1];
-  *(undefined4 *)(iVar8 + 0x1c) = puVar10[2];
+  pUVar9[2].m_UnityRuntimeReferenceData.cachedPtr = pvVar10;
+  puVar12 = *(undefined4 **)(*piVar11 + 0x50);
+  pUVar9[2].klass = (void *)*puVar12;
+  pUVar9[2].monitor = (void *)puVar12[1];
+  pUVar9[1].m_UnityRuntimeReferenceData.cachedPtr = (void *)puVar12[2];
 LAB_001b4cf8:
-  *(undefined4 *)(iVar8 + 0x18) = uStack_38;
-  *(ulonglong *)(iVar8 + 0x10) = CONCAT44(uStack_3c,uStack_40);
+  pUVar9[1].m_UnityRuntimeReferenceData.instanceID = iStack_4c;
+  pUVar9[1].klass = (void *)uStack_54;
+  pUVar9[1].monitor = (void *)uStack_50;
+  return;
+}
+
+
+
+// void EnemyShotResponse__ProcessLogic (EnemyShotResponse_o* __this, const MethodInfo* method);
+// RVA 0x1b0a1c
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemyShotResponse::ProcessLogic(EnemyShotResponse *__this,void *method)
+
+{
+  byte bVar1;
+  undefined4 uVar2;
+  undefined **ppuVar3;
+  UnityEngine_Object *pUVar4;
+  UnityEngine_Object *pUVar5;
+  UnityEngine_SpriteRenderer *pUVar6;
+  System_String *path;
+  void *pvVar7;
+  int *piVar8;
+  undefined4 *puVar9;
+  UnityEngine_Vector3 forward;
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 auVar12 [16];
+  undefined1 auVar13 [16];
+  UnityEngine_Quaternion UVar14;
+  undefined8 uVar15;
+  undefined8 extraout_d2;
+  undefined4 extraout_s6;
+  UnityEngine_Quaternion rotation;
+  undefined1 auStack_5c [16];
+  undefined1 auStack_4c [12];
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  int iStack_38;
+  void *pvStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  
+  if (cRam0141e094 == '\0') {
+    uVar2 = func_0x00e8e7f8(0x5a);
+    *(undefined4 *)PTR_DAT_0127c750 = uVar2;
+    uVar2 = func_0x00e8e7f8(0x21d);
+    *(undefined4 *)PTR_DAT_0127dc64 = uVar2;
+    uVar2 = func_0x00e8e7f8(0x204);
+    *(undefined4 *)PTR_DAT_0127dc1c = uVar2;
+    uVar2 = func_0x00e8e7f8(0x206);
+    *(undefined4 *)PTR_DAT_0127dc20 = uVar2;
+    uVar2 = func_0x00e8e864(0x8000013b);
+    *(undefined4 *)PTR_DAT_0127d790 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x261);
+    *(undefined4 *)PTR_DAT_0127dd88 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x247);
+    *(undefined4 *)PTR_DAT_0127dd20 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x249);
+    *(undefined4 *)PTR_DAT_0127dd28 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x1f2);
+    *(undefined4 *)PTR_DAT_0127da64 = uVar2;
+    cRam0141e094 = '\x01';
+  }
+  uStack_30 = 0;
+  pvStack_34 = (void *)0x0;
+  uStack_3c = 0;
+  uStack_40 = 0;
+  uStack_2c = 0;
+  iStack_38 = 0;
+  auVar10._0_8_ = FixedToFP(CONCAT44((int)__this->m_x,(int)__this->m_x),0,0,0,0x20);
+  uVar15 = FixedToFP(CONCAT44((int)__this->m_z,(int)__this->m_z),0,0,0,0x20);
+  auVar10._8_8_ = FixedToFP(CONCAT44((int)__this->m_y,(int)__this->m_y),0,0,0,0x20);
+  auVar11._4_12_ = auVar10._4_12_;
+  auVar11._0_4_ = (float)auVar10._0_8_ / 10.0;
+  UnityEngine.Vector3::_ctor
+            (auVar11._0_12_,(float)((ulonglong)auVar10._8_8_ >> 0x20),(float)uVar15 / 10.0,
+             (float)((ulonglong)uVar15 >> 0x20),&pvStack_34);
+  auVar12._0_8_ = FixedToFP(CONCAT44((int)__this->m_sx,(int)__this->m_sx),0,0,0,0x20);
+  uVar15 = FixedToFP(CONCAT44((int)__this->m_sz,(int)__this->m_sz),0,0,0,0x20);
+  auVar12._8_8_ = FixedToFP(CONCAT44((int)__this->m_sy,(int)__this->m_sy),0,0,0,0x20);
+  auVar13._4_12_ = auVar12._4_12_;
+  auVar13._0_4_ = (float)auVar12._0_8_ / 10.0;
+  UnityEngine.Vector3::_ctor
+            (auVar13._0_12_,(float)((ulonglong)auVar12._8_8_ >> 0x20),(float)uVar15 / 10.0,
+             (float)((ulonglong)uVar15 >> 0x20),&uStack_40);
+  bVar1 = __this->m_enemyType;
+  path = *(System_String **)PTR_DAT_0127dd88;
+  if (bVar1 != 2) {
+    if (bVar1 == 5) {
+      ppuVar3 = &PTR_DAT_0127dd28;
+    }
+    else {
+      if (bVar1 != 6) {
+        if (bVar1 == 10) {
+          path = *(System_String **)PTR_DAT_0127da64;
+        }
+        goto LAB_001b4bf0;
+      }
+      ppuVar3 = &PTR_DAT_0127dd20;
+    }
+    path = *(System_String **)*ppuVar3;
+  }
+LAB_001b4bf0:
+  pUVar4 = UnityEngine.Resources::Load((void *)0x0,path,(void *)0x0);
+  pvVar7 = pvStack_34;
+  pUVar5 = (UnityEngine_Object *)0x0;
+  if (pUVar4 != (UnityEngine_Object *)0x0) {
+    if (pUVar4->klass != *(void **)PTR_DAT_0127c750) {
+      pUVar4 = (UnityEngine_Object *)0x0;
+    }
+    pUVar5 = pUVar4;
+  }
+  forward = UnityEngine.Vector3::op_UnaryNegation(auStack_4c,auVar13._0_12_,(void *)0x0);
+  UVar14 = UnityEngine.Quaternion::LookRotation(auStack_5c,forward,(void *)0x0);
+  rotation.x = UVar14.w;
+  rotation.y = (undefined4)extraout_d2;
+  rotation.z = (undefined4)((ulonglong)extraout_d2 >> 0x20);
+  rotation.w = (float)extraout_s6;
+  pUVar5 = UnityEngine.Object::Instantiate((void *)0x0,pUVar5,UVar14._0_12_,rotation,pvVar7);
+  if ((((pUVar5 == (UnityEngine_Object *)0x0) || (pUVar5->klass != *(void **)PTR_DAT_0127c750)) ||
+      (pUVar5 == (UnityEngine_Object *)0x0)) ||
+     (pUVar6 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                         ((UnityEngine_GameObject *)pUVar5,*(void **)PTR_DAT_0127d790),
+     pUVar6 == (UnityEngine_SpriteRenderer *)0x0)) {
+    func_0x00e899f0();
+    return;
+  }
+  pvVar7 = (void *)(uint)__this->m_enemyType;
+  pUVar6[3].klass = pvVar7;
+  if (pvVar7 == (void *)0x6) {
+    pUVar6[2].m_UnityRuntimeReferenceData.instanceID = 0;
+    pvVar7 = (void *)0x1;
+    piVar8 = (int *)PTR_DAT_0127dc1c;
+  }
+  else {
+    if (pvVar7 != (void *)0x5) {
+      if (pvVar7 == (void *)0x2) {
+        pUVar6[2].m_UnityRuntimeReferenceData.instanceID = 1;
+        pUVar6[2].m_UnityRuntimeReferenceData.cachedPtr = (void *)0x0;
+        pUVar6[2].klass = (void *)**(undefined4 **)(*(int *)PTR_DAT_0127dc64 + 0x50);
+      }
+      goto LAB_001b4cf8;
+    }
+    pUVar6[2].m_UnityRuntimeReferenceData.instanceID = 1;
+    pvVar7 = (void *)0x2;
+    piVar8 = (int *)PTR_DAT_0127dc20;
+  }
+  pUVar6[2].m_UnityRuntimeReferenceData.cachedPtr = pvVar7;
+  puVar9 = *(undefined4 **)(*piVar8 + 0x50);
+  pUVar6[2].klass = (void *)*puVar9;
+  pUVar6[2].monitor = (void *)puVar9[1];
+  pUVar6[1].m_UnityRuntimeReferenceData.cachedPtr = (void *)puVar9[2];
+LAB_001b4cf8:
+  pUVar6[1].m_UnityRuntimeReferenceData.instanceID = iStack_38;
+  pUVar6[1].klass = (void *)uStack_40;
+  pUVar6[1].monitor = (void *)uStack_3c;
   return;
 }
 

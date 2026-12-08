@@ -1,13 +1,30 @@
 // UIAtlas.Sprite - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIAtlas_Sprite___ctor (UIAtlas_Sprite_o* __this, const MethodInfo* method);
 // RVA 0x44c20
 
-void UIAtlas.Sprite::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIAtlas.Sprite::_ctor(UIAtlas_Sprite *__this,void *method)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
+  float extraout_s0;
+  UnityEngine_Rect in_q0;
+  undefined1 extraout_var [12];
+  float in_s4;
+  float extraout_s4;
+  float left;
+  float in_s5;
+  float extraout_s5;
+  float top;
+  float in_s6;
+  float extraout_s6;
+  float width;
+  float in_s7;
+  float extraout_s7;
+  float height;
   undefined4 uVar2;
   undefined4 uVar3;
   undefined4 uVar4;
@@ -22,33 +39,45 @@ void UIAtlas.Sprite::_ctor(int param_1)
   undefined4 uStack_34;
   
   if (cRam0141c178 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127cd34;
+    pvVar1 = *(void **)PTR_DAT_0127cd34;
   }
   else {
-    uVar1 = func_0x00e8f1d0(0x9d);
-    *(undefined4 *)PTR_DAT_0127cd34 = uVar1;
+    pvVar1 = (void *)func_0x00e8f1d0(0x9d);
+    in_q0.m_YMin = (float)extraout_var._0_4_;
+    in_q0.m_Width = (float)extraout_var._4_4_;
+    in_q0.m_Height = (float)extraout_var._8_4_;
+    in_q0.m_XMin = extraout_s0;
+    *(void **)PTR_DAT_0127cd34 = pvVar1;
     cRam0141c178 = '\x01';
+    in_s4 = extraout_s4;
+    in_s5 = extraout_s5;
+    in_s6 = extraout_s6;
+    in_s7 = extraout_s7;
   }
   uVar2 = 0;
   uVar3 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
   uVar4 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
   uVar5 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  *(undefined4 *)(param_1 + 8) = uVar1;
+  __this->name = pvVar1;
   uStack_40 = 0;
   uStack_3c = uVar3;
   uStack_38 = uVar4;
   uStack_34 = uVar5;
-  UnityEngine.Rect::_ctor(&uStack_40,0,0,0x3f800000,0x3f800000,0);
-  *(ulonglong *)(param_1 + 0xc) = CONCAT44(uStack_3c,uStack_40);
-  *(ulonglong *)(param_1 + 0x14) = CONCAT44(uStack_34,uStack_38);
+  UnityEngine.Rect::_ctor(in_q0,in_s4,in_s5,in_s6,in_s7,&uStack_40);
+  (__this->outer).m_XMin = (float)uStack_40;
+  (__this->outer).m_YMin = (float)uStack_3c;
+  (__this->outer).m_Width = (float)uStack_38;
+  (__this->outer).m_Height = (float)uStack_34;
   uStack_50 = uVar2;
   uStack_4c = uVar3;
   uStack_48 = uVar4;
   uStack_44 = uVar5;
-  UnityEngine.Rect::_ctor(&uStack_50,0,0,0x3f800000,0x3f800000,0);
-  *(ulonglong *)(param_1 + 0x1c) = CONCAT44(uStack_4c,uStack_50);
-  *(ulonglong *)(param_1 + 0x24) = CONCAT44(uStack_44,uStack_48);
-  System.Object::_ctor(param_1,0);
+  UnityEngine.Rect::_ctor(in_q0,left,top,width,height,&uStack_50);
+  (__this->inner).m_XMin = (float)uStack_50;
+  (__this->inner).m_YMin = (float)uStack_4c;
+  (__this->inner).m_Width = (float)uStack_48;
+  (__this->inner).m_Height = (float)uStack_44;
+  System.Object::_ctor(__this,(void *)0x0);
   return;
 }
 
@@ -57,12 +86,14 @@ void UIAtlas.Sprite::_ctor(int param_1)
 // bool UIAtlas_Sprite__get_hasPadding (UIAtlas_Sprite_o* __this, const MethodInfo* method);
 // RVA 0x44ce4
 
-bool UIAtlas.Sprite::get_hasPadding(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UIAtlas.Sprite::get_hasPadding(UIAtlas_Sprite *__this,void *method)
 
 {
-  if (((*(float *)(param_1 + 0x30) == 0.0) && (*(float *)(param_1 + 0x34) == 0.0)) &&
-     (*(float *)(param_1 + 0x38) == 0.0)) {
-    return *(float *)(param_1 + 0x3c) != 0.0;
+  if (((__this->paddingLeft == 0.0) && (__this->paddingRight == 0.0)) && (__this->paddingTop == 0.0)
+     ) {
+    return __this->paddingBottom != 0.0;
   }
   return true;
 }

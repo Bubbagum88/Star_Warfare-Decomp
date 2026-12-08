@@ -1,13 +1,16 @@
 // BMFont - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void BMFont___ctor (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a084
 
-int BMFont::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::_ctor(BMFont *__this,void *method)
 
 {
   undefined4 uVar1;
+  void *pvVar2;
   
   if (cRam0141bfbc == '\0') {
     uVar1 = func_0x00e8e7f8(0x69);
@@ -17,17 +20,18 @@ int BMFont::_ctor(int param_1)
     uVar1 = func_0x00e8e864(0x80000095);
     *(undefined4 *)PTR_DAT_0127c778 = uVar1;
     uVar1 = func_0x00e8e864(0x80000096);
+    method = PTR_DAT_0127c6b8;
     *(undefined4 *)PTR_DAT_0127c6b8 = uVar1;
     cRam0141bfbc = '\x01';
   }
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c790);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar1,*(undefined4 *)PTR_DAT_0127c778);
-  *(undefined4 *)(param_1 + 0x1c) = uVar1;
-  uVar1 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c6c0);
+  pvVar2 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c790,method);
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar2,*(void **)PTR_DAT_0127c778);
+  __this->mSaved = pvVar2;
+  pvVar2 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c6c0);
   System.Collections.Generic.Dictionary<int,_GUILayoutUtility.LayoutCache>::_ctor
-            (uVar1,*(undefined4 *)PTR_DAT_0127c6b8);
-  *(undefined4 *)(param_1 + 0x20) = uVar1;
-  return param_1;
+            (pvVar2,*(void **)PTR_DAT_0127c6b8);
+  __this->mDict = pvVar2;
+  return;
 }
 
 
@@ -35,20 +39,22 @@ int BMFont::_ctor(int param_1)
 // bool BMFont__get_isValid (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a154
 
-uint BMFont::get_isValid(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool BMFont::get_isValid(BMFont *__this,void *method)
 
 {
   int iVar1;
   undefined4 uStack_10;
   undefined4 *puStack_c;
   
-  if (*(int *)(param_1 + 0x1c) == 0) {
+  if (__this->mSaved == (void *)0x0) {
     iVar1 = func_0x00e899f0();
-    return *(uint *)(iVar1 + 8);
+    return SUB41(*(undefined4 *)(iVar1 + 8),0);
   }
   func_0x00e97d5c(&uStack_10,0x14);
   iVar1 = (*(code *)*puStack_c)(uStack_10);
-  return (uint)(0 < iVar1);
+  return 0 < iVar1;
 }
 
 
@@ -56,10 +62,12 @@ uint BMFont::get_isValid(int param_1)
 // int32_t BMFont__get_charSize (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a180
 
-undefined4 BMFont::get_charSize(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMFont::get_charSize(BMFont *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this->mSize;
 }
 
 
@@ -67,10 +75,12 @@ undefined4 BMFont::get_charSize(int param_1)
 // void BMFont__set_charSize (BMFont_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x3a184
 
-void BMFont::set_charSize(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::set_charSize(BMFont *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this->mSize = value;
   return;
 }
 
@@ -79,10 +89,12 @@ void BMFont::set_charSize(int param_1,undefined4 param_2)
 // int32_t BMFont__get_baseOffset (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a188
 
-undefined4 BMFont::get_baseOffset(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMFont::get_baseOffset(BMFont *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this->mBase;
 }
 
 
@@ -90,10 +102,12 @@ undefined4 BMFont::get_baseOffset(int param_1)
 // void BMFont__set_baseOffset (BMFont_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x3a18c
 
-void BMFont::set_baseOffset(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::set_baseOffset(BMFont *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this->mBase = value;
   return;
 }
 
@@ -102,10 +116,12 @@ void BMFont::set_baseOffset(int param_1,undefined4 param_2)
 // int32_t BMFont__get_texWidth (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a190
 
-undefined4 BMFont::get_texWidth(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMFont::get_texWidth(BMFont *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this->mWidth;
 }
 
 
@@ -113,10 +129,12 @@ undefined4 BMFont::get_texWidth(int param_1)
 // void BMFont__set_texWidth (BMFont_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x3a194
 
-void BMFont::set_texWidth(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::set_texWidth(BMFont *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this->mWidth = value;
   return;
 }
 
@@ -125,10 +143,12 @@ void BMFont::set_texWidth(int param_1,undefined4 param_2)
 // int32_t BMFont__get_texHeight (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a198
 
-undefined4 BMFont::get_texHeight(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMFont::get_texHeight(BMFont *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this->mHeight;
 }
 
 
@@ -136,10 +156,12 @@ undefined4 BMFont::get_texHeight(int param_1)
 // void BMFont__set_texHeight (BMFont_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x3a19c
 
-void BMFont::set_texHeight(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::set_texHeight(BMFont *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this->mHeight = value;
   return;
 }
 
@@ -148,27 +170,29 @@ void BMFont::set_texHeight(int param_1,undefined4 param_2)
 // int32_t BMFont__get_glyphCount (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a1a0
 
-undefined4 BMFont::get_glyphCount(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int BMFont::get_glyphCount(BMFont *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  bool bVar1;
+  int iVar2;
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  iVar1 = get_isValid();
-  if (iVar1 == 1) {
-    if (*(int *)(param_1 + 0x1c) == 0) {
-      iVar1 = func_0x00e899f0();
-      return *(undefined4 *)(iVar1 + 0x18);
+  bVar1 = get_isValid(__this,method);
+  if (bVar1) {
+    if (__this->mSaved == (void *)0x0) {
+      iVar2 = func_0x00e899f0();
+      return *(int *)(iVar2 + 0x18);
     }
     func_0x00e97d5c(&uStack_14,0x14);
-    uVar2 = (*(code *)*puStack_10)(uStack_14);
+    iVar2 = (*(code *)*puStack_10)(uStack_14);
   }
   else {
-    uVar2 = 0;
+    iVar2 = 0;
   }
-  return uVar2;
+  return iVar2;
 }
 
 
@@ -176,10 +200,12 @@ undefined4 BMFont::get_glyphCount(int param_1)
 // System_String_o* BMFont__get_spriteName (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a1d0
 
-undefined4 BMFont::get_spriteName(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * BMFont::get_spriteName(BMFont *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x18);
+  return __this->mSpriteName;
 }
 
 
@@ -187,10 +213,12 @@ undefined4 BMFont::get_spriteName(int param_1)
 // void BMFont__set_spriteName (BMFont_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x3a1d4
 
-void BMFont::set_spriteName(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::set_spriteName(BMFont *__this,System_String *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
+  __this->mSpriteName = value;
   return;
 }
 
@@ -199,84 +227,89 @@ void BMFont::set_spriteName(int param_1,undefined4 param_2)
 // BMGlyph_o* BMFont__GetGlyph (BMFont_o* __this, int32_t index, bool createIfMissing, const MethodInfo* method);
 // RVA 0x3a1d8
 
-int BMFont::GetGlyph(int param_1,undefined4 param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+BMGlyph * BMFont::GetGlyph(BMFont *__this,int index,bool createIfMissing,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  uint uVar1;
+  undefined4 uVar2;
   int iVar3;
-  int extraout_r2;
   int iVar4;
-  int extraout_r2_00;
-  int iVar5;
-  int iStack_2c;
+  uint uVar5;
+  BMGlyph *pBVar6;
+  void *extraout_r2;
+  void *pvVar7;
+  void *extraout_r2_00;
+  int iVar8;
+  BMGlyph *pBStack_2c;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
   if (cRam0141bfc0 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x68);
-    *(undefined4 *)PTR_DAT_0127c5c4 = uVar1;
+    uVar2 = func_0x00e8e7f8(0x68);
+    *(undefined4 *)PTR_DAT_0127c5c4 = uVar2;
     cRam0141bfc0 = '\x01';
   }
-  iStack_2c = 0;
-  if (*(int *)(param_1 + 0x20) != 0) {
+  pBStack_2c = (BMGlyph *)0x0;
+  if (__this->mDict != (void *)0x0) {
     func_0x00e97d5c(&uStack_28,10);
-    iVar2 = (*(code *)*puStack_24)(uStack_28);
-    if (iVar2 == 0) {
-      if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0003e31c;
+    iVar3 = (*(code *)*puStack_24)(uStack_28);
+    if (iVar3 == 0) {
+      if (__this->mSaved == (void *)0x0) goto LAB_0003e31c;
       func_0x00e97d5c(&uStack_28,0x14);
-      iVar2 = (*(code *)*puStack_24)(uStack_28);
-      if (0 < iVar2) {
-        iVar5 = 0;
+      iVar3 = (*(code *)*puStack_24)(uStack_28);
+      if (0 < iVar3) {
+        iVar8 = 0;
         do {
-          if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0003e31c;
+          if (__this->mSaved == (void *)0x0) goto LAB_0003e31c;
           func_0x00e97d5c(&uStack_28,0x1f);
-          iVar3 = (*(code *)*puStack_24)(uStack_28,iVar5);
-          iVar4 = extraout_r2;
-          if (iVar3 != 0) {
-            iVar4 = *(int *)(param_1 + 0x20);
+          iVar4 = (*(code *)*puStack_24)(uStack_28,iVar8);
+          pvVar7 = extraout_r2;
+          if (iVar4 != 0) {
+            pvVar7 = __this->mDict;
           }
-          if (iVar3 == 0 || iVar4 == 0) goto LAB_0003e31c;
-          uVar1 = *(undefined4 *)(iVar3 + 8);
+          if (iVar4 == 0 || pvVar7 == (void *)0x0) goto LAB_0003e31c;
+          uVar2 = *(undefined4 *)(iVar4 + 8);
           func_0x00e97d5c(&uStack_28,0x12);
-          (*(code *)*puStack_24)(uStack_28,uVar1,iVar3);
-          iVar5 = iVar5 + 1;
-        } while (iVar5 < iVar2);
+          (*(code *)*puStack_24)(uStack_28,uVar2,iVar4);
+          iVar8 = iVar8 + 1;
+        } while (iVar8 < iVar3);
       }
     }
-    if (*(int *)(param_1 + 0x20) != 0) {
+    if (__this->mDict != (void *)0x0) {
       func_0x00e97d5c(&uStack_28,0x27);
-      iVar5 = (*(code *)*puStack_24)(uStack_28,param_2,&iStack_2c);
-      iVar2 = iVar5;
-      if (iVar5 == 0) {
-        iVar2 = param_3;
+      uVar5 = (*(code *)*puStack_24)(uStack_28,index,&pBStack_2c);
+      uVar1 = uVar5;
+      if (uVar5 == 0) {
+        uVar1 = (uint)createIfMissing;
       }
-      if (iVar5 != 0 || iVar2 != 1) {
-        return iStack_2c;
+      if (uVar5 != 0 || uVar1 != 1) {
+        return pBStack_2c;
       }
-      iVar5 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c5c4);
-      System.Object::_ctor(iVar5,0);
-      iVar2 = extraout_r2_00;
-      if (iVar5 != 0) {
-        *(undefined4 *)(iVar5 + 8) = param_2;
-        iVar2 = *(int *)(param_1 + 0x1c);
+      pBVar6 = (BMGlyph *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c5c4);
+      System.Object::_ctor(pBVar6,(void *)0x0);
+      pvVar7 = extraout_r2_00;
+      if (pBVar6 != (BMGlyph *)0x0) {
+        pBVar6->index = index;
+        pvVar7 = __this->mSaved;
       }
-      iStack_2c = iVar5;
-      if (iVar5 != 0 && iVar2 != 0) {
+      pBStack_2c = pBVar6;
+      if (pBVar6 != (BMGlyph *)0x0 && pvVar7 != (void *)0x0) {
         func_0x00e97d5c(&uStack_28,0x16);
-        (*(code *)*puStack_24)(uStack_28,iVar5);
-        iVar2 = iStack_2c;
-        if (*(int *)(param_1 + 0x20) != 0) {
+        (*(code *)*puStack_24)(uStack_28,pBVar6);
+        pBVar6 = pBStack_2c;
+        if (__this->mDict != (void *)0x0) {
           func_0x00e97d5c(&uStack_28,0x12);
-          (*(code *)*puStack_24)(uStack_28,param_2,iVar2);
-          return iStack_2c;
+          (*(code *)*puStack_24)(uStack_28,index,pBVar6);
+          return pBStack_2c;
         }
       }
     }
   }
 LAB_0003e31c:
-  iVar2 = func_0x00e899f0();
-  return iVar2;
+  pBVar6 = (BMGlyph *)func_0x00e899f0();
+  return pBVar6;
 }
 
 
@@ -284,18 +317,21 @@ LAB_0003e31c:
 // BMGlyph_o* BMFont__GetGlyph (BMFont_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0x3a328
 
-int BMFont::GetGlyph(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+BMGlyph * BMFont::GetGlyph(BMFont *__this,int index,void *method)
 
 {
   undefined4 uVar1;
   int iVar2;
   int iVar3;
-  int extraout_r2;
-  int iVar4;
-  int extraout_r2_00;
-  int iVar5;
+  BMGlyph *pBVar4;
+  void *extraout_r2;
+  void *pvVar5;
+  void *extraout_r2_00;
+  int iVar6;
   int iStack_34;
-  int iStack_2c;
+  BMGlyph *pBStack_2c;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
@@ -305,65 +341,65 @@ int BMFont::GetGlyph(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127c5c4 = uVar1;
     cRam0141bfc0 = '\x01';
   }
-  iStack_2c = 0;
-  if (*(int *)(param_1 + 0x20) != 0) {
+  pBStack_2c = (BMGlyph *)0x0;
+  if (__this->mDict != (void *)0x0) {
     func_0x00e97d5c(&uStack_28,10);
     iVar2 = (*(code *)*puStack_24)(uStack_28);
     if (iVar2 == 0) {
-      if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0003e31c;
+      if (__this->mSaved == (void *)0x0) goto LAB_0003e31c;
       func_0x00e97d5c(&uStack_28,0x14);
       iVar2 = (*(code *)*puStack_24)(uStack_28);
       if (0 < iVar2) {
-        iVar5 = 0;
+        iVar6 = 0;
         do {
-          if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0003e31c;
+          if (__this->mSaved == (void *)0x0) goto LAB_0003e31c;
           func_0x00e97d5c(&uStack_28,0x1f);
-          iVar3 = (*(code *)*puStack_24)(uStack_28,iVar5);
-          iVar4 = extraout_r2;
+          iVar3 = (*(code *)*puStack_24)(uStack_28,iVar6);
+          pvVar5 = extraout_r2;
           if (iVar3 != 0) {
-            iVar4 = *(int *)(param_1 + 0x20);
+            pvVar5 = __this->mDict;
           }
-          if (iVar3 == 0 || iVar4 == 0) goto LAB_0003e31c;
+          if (iVar3 == 0 || pvVar5 == (void *)0x0) goto LAB_0003e31c;
           uVar1 = *(undefined4 *)(iVar3 + 8);
           func_0x00e97d5c(&uStack_28,0x12);
           (*(code *)*puStack_24)(uStack_28,uVar1,iVar3);
-          iVar5 = iVar5 + 1;
-        } while (iVar5 < iVar2);
+          iVar6 = iVar6 + 1;
+        } while (iVar6 < iVar2);
       }
     }
-    if (*(int *)(param_1 + 0x20) != 0) {
+    if (__this->mDict != (void *)0x0) {
       func_0x00e97d5c(&uStack_28,0x27);
-      iVar5 = (*(code *)*puStack_24)(uStack_28,param_2,&iStack_2c);
-      iVar2 = iVar5;
-      if (iVar5 == 0) {
+      iVar6 = (*(code *)*puStack_24)(uStack_28,index,&pBStack_2c);
+      iVar2 = iVar6;
+      if (iVar6 == 0) {
         iVar2 = iStack_34;
       }
-      if (iVar5 != 0 || iVar2 != 1) {
-        return iStack_2c;
+      if (iVar6 != 0 || iVar2 != 1) {
+        return pBStack_2c;
       }
-      iVar5 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c5c4);
-      System.Object::_ctor(iVar5,0);
-      iVar2 = extraout_r2_00;
-      if (iVar5 != 0) {
-        *(undefined4 *)(iVar5 + 8) = param_2;
-        iVar2 = *(int *)(param_1 + 0x1c);
+      pBVar4 = (BMGlyph *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c5c4);
+      System.Object::_ctor(pBVar4,(void *)0x0);
+      pvVar5 = extraout_r2_00;
+      if (pBVar4 != (BMGlyph *)0x0) {
+        pBVar4->index = index;
+        pvVar5 = __this->mSaved;
       }
-      iStack_2c = iVar5;
-      if (iVar5 != 0 && iVar2 != 0) {
+      pBStack_2c = pBVar4;
+      if (pBVar4 != (BMGlyph *)0x0 && pvVar5 != (void *)0x0) {
         func_0x00e97d5c(&uStack_28,0x16);
-        (*(code *)*puStack_24)(uStack_28,iVar5);
-        iVar2 = iStack_2c;
-        if (*(int *)(param_1 + 0x20) != 0) {
+        (*(code *)*puStack_24)(uStack_28,pBVar4);
+        pBVar4 = pBStack_2c;
+        if (__this->mDict != (void *)0x0) {
           func_0x00e97d5c(&uStack_28,0x12);
-          (*(code *)*puStack_24)(uStack_28,param_2,iVar2);
-          return iStack_2c;
+          (*(code *)*puStack_24)(uStack_28,index,pBVar4);
+          return pBStack_2c;
         }
       }
     }
   }
 LAB_0003e31c:
-  iVar2 = func_0x00e899f0();
-  return iVar2;
+  pBVar4 = (BMGlyph *)func_0x00e899f0();
+  return pBVar4;
 }
 
 
@@ -371,84 +407,94 @@ LAB_0003e31c:
 // void BMFont__Clear (BMFont_o* __this, const MethodInfo* method);
 // RVA 0x3a330
 
-void BMFont::Clear(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::Clear(BMFont *__this,void *method)
 
 {
-  int iVar1;
+  bool bVar1;
+  BMFont *__this_00;
   int iVar2;
-  undefined4 extraout_r2;
-  int extraout_r2_00;
-  undefined4 extraout_r3;
-  int extraout_r3_00;
+  BMGlyph *__this_01;
+  void *method_00;
   int iVar3;
+  int yMin;
+  int extraout_r2;
+  int xMax;
+  int extraout_r3;
   int iVar4;
   int iVar5;
   int iVar6;
   int iVar7;
-  undefined8 uVar8;
-  int iStack_48;
+  int iVar8;
+  undefined8 uVar9;
+  int in_stack_ffffffb8;
+  void *in_stack_ffffffbc;
   undefined4 uStack_3c;
   undefined4 *puStack_38;
   int iStack_14;
   undefined4 *puStack_10;
   
-  if (*(int *)(param_1 + 0x20) != 0) {
+  uVar9 = CONCAT44(method,__this);
+  if (__this->mDict != (void *)0x0) {
     func_0x00e97d5c(&iStack_14,0x1f);
-    (*(code *)*puStack_10)(iStack_14);
-    if (*(int *)(param_1 + 0x1c) != 0) {
+    uVar9 = (*(code *)*puStack_10)(iStack_14);
+    if (__this->mSaved != (void *)0x0) {
       func_0x00e97d5c(&iStack_14,0x17);
       (*(code *)*puStack_10)(iStack_14);
       return;
     }
   }
-  uVar8 = func_0x00e899f0();
-  iVar1 = get_isValid();
-  if (iVar1 == 1) {
-    if (*(int *)((int)uVar8 + 0x1c) == 0) {
+  uVar9 = func_0x00e899f0((int)uVar9,(int)((ulonglong)uVar9 >> 0x20));
+  method_00 = (void *)((ulonglong)uVar9 >> 0x20);
+  __this_00 = (BMFont *)uVar9;
+  bVar1 = get_isValid(__this_00,method_00);
+  if (bVar1) {
+    if (__this_00->mSaved == (void *)0x0) {
 LAB_0003e3d8:
-      uVar8 = func_0x00e899f0();
-      iVar2 = (int)((ulonglong)uVar8 >> 0x20);
-      iVar5 = (int)uVar8;
-      iVar4 = *(int *)(iVar5 + 0x14);
-      iVar3 = *(int *)(iVar5 + 0xc);
-      iVar6 = *(int *)(iVar5 + 0x10);
-      iVar7 = *(int *)(iVar5 + 0x18);
-      iVar1 = iVar4;
-      if (iVar3 < iVar2) {
-        *(int *)(iVar5 + 0xc) = iVar2;
-        iVar1 = iVar4 - (iVar2 - iVar3);
-        *(int *)(iVar5 + 0x14) = iVar1;
-        *(int *)(iVar5 + 0x1c) = (iVar2 - iVar3) + *(int *)(iVar5 + 0x1c);
+      uVar9 = func_0x00e899f0();
+      iVar3 = (int)((ulonglong)uVar9 >> 0x20);
+      iVar6 = (int)uVar9;
+      iVar5 = *(int *)(iVar6 + 0x14);
+      iVar4 = *(int *)(iVar6 + 0xc);
+      iVar7 = *(int *)(iVar6 + 0x10);
+      iVar8 = *(int *)(iVar6 + 0x18);
+      iVar2 = iVar5;
+      if (iVar4 < iVar3) {
+        *(int *)(iVar6 + 0xc) = iVar3;
+        iVar2 = iVar5 - (iVar3 - iVar4);
+        *(int *)(iVar6 + 0x14) = iVar2;
+        *(int *)(iVar6 + 0x1c) = (iVar3 - iVar4) + *(int *)(iVar6 + 0x1c);
       }
-      iVar2 = iVar7;
-      if (iVar6 < extraout_r2_00) {
-        *(int *)(iVar5 + 0x10) = extraout_r2_00;
-        iVar2 = iVar7 - (extraout_r2_00 - iVar6);
-        *(int *)(iVar5 + 0x18) = iVar2;
-        *(int *)(iVar5 + 0x20) = (extraout_r2_00 - iVar6) + *(int *)(iVar5 + 0x20);
+      iVar3 = iVar8;
+      if (iVar7 < extraout_r2) {
+        *(int *)(iVar6 + 0x10) = extraout_r2;
+        iVar3 = iVar8 - (extraout_r2 - iVar7);
+        *(int *)(iVar6 + 0x18) = iVar3;
+        *(int *)(iVar6 + 0x20) = (extraout_r2 - iVar7) + *(int *)(iVar6 + 0x20);
       }
-      if (extraout_r3_00 < iVar3 + iVar4) {
-        *(int *)(iVar5 + 0x14) = (extraout_r3_00 - (iVar3 + iVar4)) + iVar1;
+      if (extraout_r3 < iVar4 + iVar5) {
+        *(int *)(iVar6 + 0x14) = (extraout_r3 - (iVar4 + iVar5)) + iVar2;
       }
-      if (iStack_48 < iVar7 + iVar6) {
-        *(int *)(iVar5 + 0x18) = iVar2 + (iStack_48 - (iVar7 + iVar6));
+      if (in_stack_ffffffb8 < iVar8 + iVar7) {
+        *(int *)(iVar6 + 0x18) = iVar3 + (in_stack_ffffffb8 - (iVar8 + iVar7));
       }
       return;
     }
     func_0x00e97d5c(&uStack_3c,0x14);
-    iVar1 = (*(code *)*puStack_38)(uStack_3c);
-    if (0 < iVar1) {
-      iVar5 = 0;
+    iVar2 = (*(code *)*puStack_38)(uStack_3c);
+    if (0 < iVar2) {
+      iVar6 = 0;
       do {
-        if (*(int *)((int)uVar8 + 0x1c) == 0) goto LAB_0003e3d8;
+        if (__this_00->mSaved == (void *)0x0) goto LAB_0003e3d8;
         func_0x00e97d5c(&uStack_3c,0x1f);
-        iVar2 = (*(code *)*puStack_38)(uStack_3c,iVar5);
-        if (iVar2 != 0) {
-          iStack_48 = iStack_14;
-          BMGlyph::Trim(iVar2,(int)((ulonglong)uVar8 >> 0x20),extraout_r2,extraout_r3);
+        __this_01 = (BMGlyph *)(*(code *)*puStack_38)(uStack_3c,iVar6);
+        if (__this_01 != (BMGlyph *)0x0) {
+          in_stack_ffffffb8 = iStack_14;
+          BMGlyph::Trim(__this_01,(int)method_00,yMin,xMax,iStack_14,in_stack_ffffffbc);
         }
-        iVar5 = iVar5 + 1;
-      } while (iVar5 < iVar1);
+        iVar6 = iVar6 + 1;
+      } while (iVar6 < iVar2);
     }
   }
   return;
@@ -459,70 +505,75 @@ LAB_0003e3d8:
 // void BMFont__Trim (BMFont_o* __this, int32_t xMin, int32_t yMin, int32_t xMax, int32_t yMax, const MethodInfo* method);
 // RVA 0x3a368
 
-void BMFont::Trim(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,int param_5)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BMFont::Trim(BMFont *__this,int xMin,int yMin,int xMax,int yMax,void *method)
 
 {
-  int iVar1;
+  bool bVar1;
   int iVar2;
+  BMGlyph *__this_00;
+  int iVar3;
   int extraout_r2;
   int extraout_r3;
-  int iVar3;
   int iVar4;
   int iVar5;
   int iVar6;
   int iVar7;
-  undefined8 uVar8;
-  int iStack_34;
+  int iVar8;
+  undefined8 uVar9;
+  int in_stack_ffffffcc;
+  void *in_stack_ffffffd0;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
-  iVar1 = get_isValid();
-  if (iVar1 == 1) {
-    if (*(int *)(param_1 + 0x1c) == 0) {
+  bVar1 = get_isValid(__this,(void *)xMin);
+  if (bVar1) {
+    if (__this->mSaved == (void *)0x0) {
 LAB_0003e3d8:
-      uVar8 = func_0x00e899f0();
-      iVar2 = (int)((ulonglong)uVar8 >> 0x20);
-      iVar5 = (int)uVar8;
-      iVar4 = *(int *)(iVar5 + 0x14);
-      iVar3 = *(int *)(iVar5 + 0xc);
-      iVar6 = *(int *)(iVar5 + 0x10);
-      iVar7 = *(int *)(iVar5 + 0x18);
-      iVar1 = iVar4;
-      if (iVar3 < iVar2) {
-        *(int *)(iVar5 + 0xc) = iVar2;
-        iVar1 = iVar4 - (iVar2 - iVar3);
-        *(int *)(iVar5 + 0x14) = iVar1;
-        *(int *)(iVar5 + 0x1c) = (iVar2 - iVar3) + *(int *)(iVar5 + 0x1c);
+      uVar9 = func_0x00e899f0();
+      iVar3 = (int)((ulonglong)uVar9 >> 0x20);
+      iVar6 = (int)uVar9;
+      iVar5 = *(int *)(iVar6 + 0x14);
+      iVar4 = *(int *)(iVar6 + 0xc);
+      iVar7 = *(int *)(iVar6 + 0x10);
+      iVar8 = *(int *)(iVar6 + 0x18);
+      iVar2 = iVar5;
+      if (iVar4 < iVar3) {
+        *(int *)(iVar6 + 0xc) = iVar3;
+        iVar2 = iVar5 - (iVar3 - iVar4);
+        *(int *)(iVar6 + 0x14) = iVar2;
+        *(int *)(iVar6 + 0x1c) = (iVar3 - iVar4) + *(int *)(iVar6 + 0x1c);
       }
-      iVar2 = iVar7;
-      if (iVar6 < extraout_r2) {
-        *(int *)(iVar5 + 0x10) = extraout_r2;
-        iVar2 = iVar7 - (extraout_r2 - iVar6);
-        *(int *)(iVar5 + 0x18) = iVar2;
-        *(int *)(iVar5 + 0x20) = (extraout_r2 - iVar6) + *(int *)(iVar5 + 0x20);
+      iVar3 = iVar8;
+      if (iVar7 < extraout_r2) {
+        *(int *)(iVar6 + 0x10) = extraout_r2;
+        iVar3 = iVar8 - (extraout_r2 - iVar7);
+        *(int *)(iVar6 + 0x18) = iVar3;
+        *(int *)(iVar6 + 0x20) = (extraout_r2 - iVar7) + *(int *)(iVar6 + 0x20);
       }
-      if (extraout_r3 < iVar3 + iVar4) {
-        *(int *)(iVar5 + 0x14) = (extraout_r3 - (iVar3 + iVar4)) + iVar1;
+      if (extraout_r3 < iVar4 + iVar5) {
+        *(int *)(iVar6 + 0x14) = (extraout_r3 - (iVar4 + iVar5)) + iVar2;
       }
-      if (iStack_34 < iVar7 + iVar6) {
-        *(int *)(iVar5 + 0x18) = iVar2 + (iStack_34 - (iVar7 + iVar6));
+      if (in_stack_ffffffcc < iVar8 + iVar7) {
+        *(int *)(iVar6 + 0x18) = iVar3 + (in_stack_ffffffcc - (iVar8 + iVar7));
       }
       return;
     }
     func_0x00e97d5c(&uStack_28,0x14);
-    iVar1 = (*(code *)*puStack_24)(uStack_28);
-    if (0 < iVar1) {
-      iVar5 = 0;
+    iVar2 = (*(code *)*puStack_24)(uStack_28);
+    if (0 < iVar2) {
+      iVar6 = 0;
       do {
-        if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0003e3d8;
+        if (__this->mSaved == (void *)0x0) goto LAB_0003e3d8;
         func_0x00e97d5c(&uStack_28,0x1f);
-        iVar2 = (*(code *)*puStack_24)(uStack_28,iVar5);
-        if (iVar2 != 0) {
-          iStack_34 = param_5;
-          BMGlyph::Trim(iVar2,param_2,param_3,param_4);
+        __this_00 = (BMGlyph *)(*(code *)*puStack_24)(uStack_28,iVar6);
+        if (__this_00 != (BMGlyph *)0x0) {
+          in_stack_ffffffcc = yMax;
+          BMGlyph::Trim(__this_00,xMin,yMin,xMax,yMax,in_stack_ffffffd0);
         }
-        iVar5 = iVar5 + 1;
-      } while (iVar5 < iVar1);
+        iVar6 = iVar6 + 1;
+      } while (iVar6 < iVar2);
     }
   }
   return;

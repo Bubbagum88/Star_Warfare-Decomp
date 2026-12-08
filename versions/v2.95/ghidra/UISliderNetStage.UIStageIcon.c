@@ -1,15 +1,18 @@
 // UISliderNetStage.UIStageIcon - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UISliderNetStage_UIStageIcon___ctor (UISliderNetStage_UIStageIcon_o* __this, const MethodInfo* method);
 // RVA 0x8f168
 
-void UISliderNetStage.UIStageIcon::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderNetStage.UIStageIcon::_ctor(UISliderNetStage_UIStageIcon *__this,void *method)
 
 {
   undefined4 uVar1;
+  System_Collections_ArrayList *__this_00;
   
-  *(undefined4 *)(param_1 + 0x4c) = 0xffffffff;
+  __this->m_TouchFingerId = -1;
   if (cRam0141c68c == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127c98c;
   }
@@ -18,12 +21,12 @@ void UISliderNetStage.UIStageIcon::_ctor(int param_1)
     *(undefined4 *)PTR_DAT_0127c98c = uVar1;
     cRam0141c68c = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  System.Collections.ArrayList::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x34) = uVar1;
-  UIControl::_ctor(param_1,0);
-  UIControl::set_Visible(param_1,0,0);
-  *(undefined1 *)(param_1 + 0x21) = 0;
+  __this_00 = (System_Collections_ArrayList *)func_0x00e919f4(uVar1);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
   return;
 }
 
@@ -32,14 +35,18 @@ void UISliderNetStage.UIStageIcon::_ctor(int param_1)
 // bool UISliderNetStage_UIStageIcon__HandleInput (UISliderNetStage_UIStageIcon_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x8f174
 
-undefined4
-UISliderNetStage.UIStageIcon::HandleInput
-          (int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UISliderNetStage.UIStageIcon::HandleInput
+               (UISliderNetStage_UIStageIcon *__this,UITouchInner touch,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int in_stack_00000010;
+  undefined1 extraout_r0;
+  undefined1 uVar1;
+  undefined4 uVar2;
+  int iVar3;
+  UIPanelX *__this_00;
+  undefined8 uVar4;
   undefined4 uStack_44;
   undefined4 *puStack_40;
   undefined4 uStack_3c;
@@ -51,44 +58,46 @@ UISliderNetStage.UIStageIcon::HandleInput
   undefined4 uStack_24;
   
   if (cRam0141c730 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar1;
+    uVar2 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar2;
     cRam0141c730 = '\x01';
   }
-  if (in_stack_00000010 == 3) {
-    if (param_2 == *(int *)(param_1 + 0x4c)) {
-      func_0x00e97d5c(&uStack_28,4,param_1);
-      iVar2 = (*(code *)*uStack_24)(uStack_28,param_3,param_4);
-      if (iVar2 == 1) {
-        if (*(int *)(param_1 + 8) != 0) {
+  if (touch.phase == 3) {
+    if (touch.fingerId == __this->m_TouchFingerId) {
+      func_0x00e97d5c(&uStack_28,4,__this);
+      iVar3 = (*(code *)*uStack_24)(uStack_28);
+      if (iVar3 == 1) {
+        if (__this->m_Parent != (void *)0x0) {
           func_0x00e97d9c(&uStack_28,1,*(undefined4 *)PTR_DAT_0127d394);
           uStack_30 = 0;
           puStack_2c = uStack_24;
-          (*(code *)*uStack_24)(uStack_28,param_1,0,0);
-          *(undefined4 *)(param_1 + 0x4c) = 0xffffffff;
-          return 1;
+          (*(code *)*uStack_24)(uStack_28,__this,0,0);
+          __this->m_TouchFingerId = -1;
+          return true;
         }
-        iVar2 = func_0x00e899f0();
+        uVar4 = func_0x00e899f0();
+        __this_00 = (UIPanelX *)uVar4;
         uStack_34 = 0x9322b;
         uStack_3c = 0x141c730;
         iStack_38 = (int)register0x00000054 + -8;
-        uVar1 = UIPanelX::Destory();
-        if (*(int *)(iVar2 + 0x44) != 0) {
+        UIPanelX::Destory(__this_00,(void *)((ulonglong)uVar4 >> 0x20));
+        uVar1 = extraout_r0;
+        if (__this_00[1].m_Parent != (void *)0x0) {
           func_0x00e97d5c(&uStack_44,7);
           uVar1 = (*(code *)*puStack_40)(uStack_44);
         }
-        if (*(int *)(iVar2 + 0x3c) != 0) {
+        if (__this_00[1].klass != (void *)0x0) {
           func_0x00e97d5c(&uStack_44,7);
           uVar1 = (*(code *)*puStack_40)(uStack_44);
         }
-        return uVar1;
+        return (bool)uVar1;
       }
     }
   }
-  else if (in_stack_00000010 == 0) {
-    *(int *)(param_1 + 0x4c) = param_2;
+  else if (touch.phase == 0) {
+    __this->m_TouchFingerId = touch.fingerId;
   }
-  return 0;
+  return false;
 }
 
 
@@ -96,18 +105,20 @@ UISliderNetStage.UIStageIcon::HandleInput
 // void UISliderNetStage_UIStageIcon__Destory (UISliderNetStage_UIStageIcon_o* __this, const MethodInfo* method);
 // RVA 0x8f22c
 
-void UISliderNetStage.UIStageIcon::Destory(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderNetStage.UIStageIcon::Destory(UISliderNetStage_UIStageIcon *__this,void *method)
 
 {
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  UIPanelX::Destory();
-  if (*(int *)(param_1 + 0x44) != 0) {
+  UIPanelX::Destory((UIPanelX *)__this,method);
+  if (__this->m_background != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x3c) != 0) {
+  if (__this->m_Lock != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
@@ -119,24 +130,24 @@ void UISliderNetStage.UIStageIcon::Destory(int param_1)
 // void UISliderNetStage_UIStageIcon__SetParentEx (UISliderNetStage_UIStageIcon_o* __this, UIContainer_o* parent, const MethodInfo* method);
 // RVA 0x8f264
 
-void UISliderNetStage.UIStageIcon::SetParentEx(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderNetStage.UIStageIcon::SetParentEx
+               (UISliderNetStage_UIStageIcon *__this,void *parent,void *method)
 
 {
-  undefined4 extraout_r3;
   undefined8 uVar1;
-  undefined1 auStackY_98 [128];
   
-  if (*(int *)(param_1 + 0x44) != 0) {
-    UIControl::SetParent(*(int *)(param_1 + 0x44),param_2,0);
-    if (*(int *)(param_1 + 0x3c) != 0) {
-      UIControl::SetParent(*(int *)(param_1 + 0x3c),param_2,0);
-      *(undefined4 *)(param_1 + 8) = param_2;
+  if (__this->m_background != (UIImage *)0x0) {
+    UIControl::SetParent((UIControl *)__this->m_background,parent,(void *)0x0);
+    if (__this->m_Lock != (UIImage *)0x0) {
+      UIControl::SetParent((UIControl *)__this->m_Lock,parent,(void *)0x0);
+      __this->m_Parent = parent;
       return;
     }
   }
   uVar1 = func_0x00e899f0();
-  UIControl::get_Rect((int)uVar1,(int)((ulonglong)uVar1 >> 0x20),0,extraout_r3,auStackY_98 + 0x90,
-                      0x93297);
+  UIControl::get_Rect((UIControl *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
   return;
 }
 
@@ -145,11 +156,16 @@ void UISliderNetStage.UIStageIcon::SetParentEx(int param_1,undefined4 param_2)
 // UnityEngine_Rect_o UISliderNetStage_UIStageIcon__get_Rect (UISliderNetStage_UIStageIcon_o* __this, const MethodInfo* method);
 // RVA 0x8f298
 
-void UISliderNetStage.UIStageIcon::get_Rect(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect
+UISliderNetStage.UIStageIcon::get_Rect(UISliderNetStage_UIStageIcon *__this,void *method)
 
 {
-  UIControl::get_Rect(param_1,param_2,0);
-  return;
+  UnityEngine_Rect UVar1;
+  
+  UVar1 = UIControl::get_Rect((UIControl *)__this,method);
+  return UVar1;
 }
 
 
@@ -157,40 +173,41 @@ void UISliderNetStage.UIStageIcon::get_Rect(undefined4 param_1,undefined4 param_
 // void UISliderNetStage_UIStageIcon__set_Rect (UISliderNetStage_UIStageIcon_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0x8f2a4
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UISliderNetStage.UIStageIcon::set_Rect
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5)
+               (UISliderNetStage_UIStageIcon *__this,UnityEngine_Rect value,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
+  System_Collections_ArrayList *__this_00;
   int iVar3;
+  UIControl *__this_01;
   undefined4 uVar4;
+  void *pvVar5;
+  undefined8 uVar6;
   undefined4 uStack_3c;
   undefined4 *puStack_38;
-  int iStack_34;
+  UISliderNetStage_UIStageIcon *pUStack_34;
   int iStack_30;
   undefined4 uStack_2c;
-  undefined4 uStack_28;
   undefined4 uStack_24;
   
-  uStack_28 = param_5;
   uStack_24 = 0;
-  UIControl::set_Rect();
-  if (*(int *)(param_1 + 0x3c) != 0) {
-    uStack_28 = param_5;
+  UIControl::set_Rect((UIControl *)__this,value,method);
+  if (__this->m_Lock != (UIImage *)0x0) {
     uStack_24 = 0;
-    UIImage::set_Rect(*(int *)(param_1 + 0x3c),param_2,param_3,param_4);
-    if (*(int *)(param_1 + 0x44) != 0) {
-      uStack_28 = param_5;
+    UIImage::set_Rect(__this->m_Lock,value,method);
+    if (__this->m_background != (UIImage *)0x0) {
       uStack_24 = 0;
-      UIImage::set_Rect(*(int *)(param_1 + 0x44),param_2,param_3,param_4);
+      UIImage::set_Rect(__this->m_background,value,method);
       return;
     }
   }
   iVar3 = func_0x00e899f0();
   uStack_2c = 0x932fb;
-  iStack_34 = param_1;
+  pUStack_34 = __this;
   iStack_30 = (int)register0x00000054 + -8;
   if (*(int *)(iVar3 + 0x44) != 0) {
     func_0x00e97d5c(&uStack_3c,5);
@@ -203,7 +220,7 @@ void UISliderNetStage.UIStageIcon::set_Rect
     return;
   }
 LAB_00093336:
-  iVar3 = func_0x00e899f0();
+  __this_01 = (UIControl *)func_0x00e899f0();
   if (cRam0141c734 == '\0') {
     uVar4 = func_0x00e8e7f8(0x47a);
     *(undefined4 *)PTR_DAT_0127d340 = uVar4;
@@ -214,16 +231,16 @@ LAB_00093336:
     cRam0141c734 = '\x01';
   }
   puVar2 = PTR_DAT_0127d340;
-  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d340);
+  pvVar5 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d340);
   puVar1 = PTR_DAT_0127d300;
-  System.Collections.Generic.List<Cookie>::_ctor(uVar4,*(undefined4 *)PTR_DAT_0127d300);
-  *(undefined4 *)(iVar3 + 0x3c) = uVar4;
-  uVar4 = func_0x00e919f4(*(undefined4 *)puVar2);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar4,*(undefined4 *)puVar1);
-  *(undefined4 *)(iVar3 + 0x40) = uVar4;
-  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3b0);
-  UIScroller::_ctor();
-  *(undefined4 *)(iVar3 + 0x44) = uVar4;
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar5,*(void **)PTR_DAT_0127d300);
+  __this_01[1].m_Parent = pvVar5;
+  pvVar5 = (void *)func_0x00e919f4(*(undefined4 *)puVar2);
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar5,*(void **)puVar1);
+  __this_01[1].m_Id = (int)pvVar5;
+  uVar6 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3b0);
+  UIScroller::_ctor((UIScroller *)uVar6,(void *)((ulonglong)uVar6 >> 0x20));
+  __this_01[1].m_Rect.m_XMin = (float)(UIScroller *)uVar6;
   if (cRam0141c68c == '\x01') {
     uVar4 = *(undefined4 *)PTR_DAT_0127c98c;
   }
@@ -232,12 +249,12 @@ LAB_00093336:
     *(undefined4 *)PTR_DAT_0127c98c = uVar4;
     cRam0141c68c = '\x01';
   }
-  uVar4 = func_0x00e919f4(uVar4);
-  System.Collections.ArrayList::_ctor(uVar4,0);
-  *(undefined4 *)(iVar3 + 0x34) = uVar4;
-  UIControl::_ctor(iVar3,0);
-  UIControl::set_Visible(iVar3,0,0);
-  *(undefined1 *)(iVar3 + 0x21) = 0;
+  __this_00 = (System_Collections_ArrayList *)func_0x00e919f4(uVar4);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this_01[1].klass = __this_00;
+  UIControl::_ctor(__this_01,(void *)0x0);
+  UIControl::set_Visible(__this_01,false,(void *)0x0);
+  __this_01->m_Enable = false;
   return;
 }
 
@@ -246,34 +263,38 @@ LAB_00093336:
 // void UISliderNetStage_UIStageIcon__Draw (UISliderNetStage_UIStageIcon_o* __this, const MethodInfo* method);
 // RVA 0x8f2fc
 
-void UISliderNetStage.UIStageIcon::Draw(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderNetStage.UIStageIcon::Draw(UISliderNetStage_UIStageIcon *__this,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  int iVar3;
+  System_Collections_ArrayList *__this_00;
+  UISliderNetStage_UIStageIcon *pUVar3;
+  UIControl *__this_01;
   undefined4 uVar4;
-  undefined4 extraout_r3;
-  undefined4 unaff_r5;
-  int iVar5;
-  undefined4 uVar6;
+  void *pvVar5;
+  void *extraout_r1;
+  undefined8 uVar6;
   undefined4 uStack_14;
-  undefined4 uStack_10;
+  undefined4 *puStack_10;
   
-  iVar5 = (int)register0x00000054 + -8;
-  if (*(int *)(param_1 + 0x44) != 0) {
+  pUVar3 = __this;
+  if (__this->m_background != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,5);
-    (*(code *)*uStack_10)(uStack_14);
-    if (*(char *)(param_1 + 0x40) != '\0') {
-      if (*(int *)(param_1 + 0x3c) == 0) goto LAB_00093336;
+    (*(code *)*puStack_10)(uStack_14);
+    pUVar3 = (UISliderNetStage_UIStageIcon *)(uint)__this->m_bLock;
+    if (pUVar3 != (UISliderNetStage_UIStageIcon *)0x0) {
+      method = extraout_r1;
+      if (__this->m_Lock == (UIImage *)0x0) goto LAB_00093336;
       func_0x00e97d5c(&uStack_14,5);
-      (*(code *)*uStack_10)(uStack_14);
+      (*(code *)*puStack_10)(uStack_14);
     }
     return;
   }
 LAB_00093336:
-  iVar3 = func_0x00e899f0();
-  uVar6 = 0x9333b;
+  __this_01 = (UIControl *)func_0x00e899f0(pUVar3,method);
   if (cRam0141c734 == '\0') {
     uVar4 = func_0x00e8e7f8(0x47a);
     *(undefined4 *)PTR_DAT_0127d340 = uVar4;
@@ -284,16 +305,16 @@ LAB_00093336:
     cRam0141c734 = '\x01';
   }
   puVar2 = PTR_DAT_0127d340;
-  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d340);
+  pvVar5 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d340);
   puVar1 = PTR_DAT_0127d300;
-  System.Collections.Generic.List<Cookie>::_ctor(uVar4,*(undefined4 *)PTR_DAT_0127d300);
-  *(undefined4 *)(iVar3 + 0x3c) = uVar4;
-  uVar4 = func_0x00e919f4(*(undefined4 *)puVar2);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar4,*(undefined4 *)puVar1);
-  *(undefined4 *)(iVar3 + 0x40) = uVar4;
-  uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3b0);
-  UIScroller::_ctor();
-  *(undefined4 *)(iVar3 + 0x44) = uVar4;
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar5,*(void **)PTR_DAT_0127d300);
+  __this_01[1].m_Parent = pvVar5;
+  pvVar5 = (void *)func_0x00e919f4(*(undefined4 *)puVar2);
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar5,*(void **)puVar1);
+  __this_01[1].m_Id = (int)pvVar5;
+  uVar6 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3b0);
+  UIScroller::_ctor((UIScroller *)uVar6,(void *)((ulonglong)uVar6 >> 0x20));
+  __this_01[1].m_Rect.m_XMin = (float)(UIScroller *)uVar6;
   if (cRam0141c68c == '\x01') {
     uVar4 = *(undefined4 *)PTR_DAT_0127c98c;
   }
@@ -302,12 +323,12 @@ LAB_00093336:
     *(undefined4 *)PTR_DAT_0127c98c = uVar4;
     cRam0141c68c = '\x01';
   }
-  uVar4 = func_0x00e919f4(uVar4);
-  System.Collections.ArrayList::_ctor(uVar4,0);
-  *(undefined4 *)(iVar3 + 0x34) = uVar4;
-  UIControl::_ctor(iVar3,0);
-  UIControl::set_Visible(iVar3,0,0,extraout_r3,param_1,unaff_r5,iVar5,uVar6);
-  *(undefined1 *)(iVar3 + 0x21) = 0;
+  __this_00 = (System_Collections_ArrayList *)func_0x00e919f4(uVar4);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this_01[1].klass = __this_00;
+  UIControl::_ctor(__this_01,(void *)0x0);
+  UIControl::set_Visible(__this_01,false,(void *)0x0);
+  __this_01->m_Enable = false;
   return;
 }
 

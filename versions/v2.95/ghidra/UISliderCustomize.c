@@ -1,18 +1,17 @@
 // UISliderCustomize - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UISliderCustomize___ctor (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x8b394
 
-void UISliderCustomize::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::_ctor(UISliderCustomize *__this,void *method)
 
 {
+  System_Collections_ArrayList *__this_00;
   undefined4 uVar1;
-  undefined4 extraout_r3;
-  undefined4 unaff_r4;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
-  undefined4 unaff_lr;
+  undefined8 uVar2;
   
   if (cRam0141c6f0 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127d3b0;
@@ -20,12 +19,13 @@ void UISliderCustomize::_ctor(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x3c6);
     *(undefined4 *)PTR_DAT_0127d3b0 = uVar1;
+    method = (void *)0x1;
     cRam0141c6f0 = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  UIScroller::_ctor();
-  *(undefined4 *)(param_1 + 0x50) = uVar1;
-  *(undefined4 *)(param_1 + 0x68) = 0x3f000000;
+  uVar2 = func_0x00e919f4(uVar1,method);
+  UIScroller::_ctor((UIScroller *)uVar2,(void *)((ulonglong)uVar2 >> 0x20));
+  __this->m_scroller = (UIScroller *)uVar2;
+  __this->sliderWidthFactor = 0.5;
   if (cRam0141c68c == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127c98c;
   }
@@ -34,12 +34,12 @@ void UISliderCustomize::_ctor(int param_1)
     *(undefined4 *)PTR_DAT_0127c98c = uVar1;
     cRam0141c68c = '\x01';
   }
-  uVar1 = func_0x00e919f4(uVar1);
-  System.Collections.ArrayList::_ctor(uVar1,0);
-  *(undefined4 *)(param_1 + 0x34) = uVar1;
-  UIControl::_ctor(param_1,0);
-  UIControl::set_Visible(param_1,0,0,extraout_r3,unaff_r4,unaff_r5,unaff_r7,unaff_lr);
-  *(undefined1 *)(param_1 + 0x21) = 0;
+  __this_00 = (System_Collections_ArrayList *)func_0x00e919f4(uVar1);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
   return;
 }
 
@@ -48,46 +48,41 @@ void UISliderCustomize::_ctor(int param_1)
 // void UISliderCustomize__Create (UISliderCustomize_o* __this, UnitUI_o* ui, UISliderCustomize_UISliderStruct_o* sliderStruct, const MethodInfo* method);
 // RVA 0x8b3f0
 
-void UISliderCustomize::Create(int param_1,undefined4 param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::Create
+               (UISliderCustomize *__this,UnitUI *ui,UISliderCustomize_UISliderStruct *sliderStruct,
+               void *method)
 
 {
   undefined *puVar1;
+  UIControl *__this_00;
   undefined4 uVar2;
-  int iVar3;
-  undefined8 uVar4;
-  undefined4 uStack_a8;
-  undefined4 *puStack_a4;
-  int iStack_a0;
-  int iStack_9c;
-  int **ppiStack_98;
-  undefined4 uStack_94;
-  undefined4 uStack_90;
-  undefined4 *puStack_8c;
-  int *piStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  int iStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  int iStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
+  UIImage *pUVar3;
+  float extraout_r0;
+  int iVar4;
+  UIMarquee_UINumIcon *__this_01;
+  void *method_00;
+  UnityEngine_Rect UVar5;
+  undefined8 uVar6;
+  undefined4 uStackY_a8;
+  undefined4 *puStackY_a4;
+  UISliderCustomize *pUStackY_a0;
+  UIImage *pUStackY_9c;
+  void ***pppvStackY_98;
+  undefined4 uStackY_94;
+  undefined4 uStackY_90;
+  undefined4 *puStackY_8c;
+  void **ppvStackY_88;
+  undefined4 uStackY_84;
+  undefined1 auStack_78 [32];
+  void *apvStack_58 [4];
+  void *apvStack_48 [4];
+  void *pvStack_38;
+  void *pvStack_34;
+  void *pvStack_30;
+  float fStack_2c;
+  float fStack_28;
   undefined4 *puStack_24;
   
   if (cRam0141c6f4 == '\0') {
@@ -96,75 +91,67 @@ void UISliderCustomize::Create(int param_1,undefined4 param_2,int param_3)
     cRam0141c6f4 = '\x01';
   }
   puVar1 = PTR_DAT_0127d3a0;
-  uStack_34 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_2c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  iStack_38 = 0;
-  *(int *)(param_1 + 100) = param_3;
-  iVar3 = func_0x00e919f4(*(undefined4 *)puVar1);
-  UIImage::_ctor(iVar3,0);
-  *(int *)(param_1 + 0x54) = iVar3;
-  if (param_3 != 0 && iVar3 != 0) {
-    uStack_80 = 0;
-    UIImage::AddObject(iVar3,param_2,*(undefined1 *)(param_3 + 8),*(undefined1 *)(param_3 + 9));
-    iVar3 = *(int *)(param_1 + 0x54);
-    if (iVar3 != 0) {
-      UIImage::GetObjectRect(&uStack_48,iVar3,0);
-      uStack_80 = uStack_3c;
-      uStack_7c = 0;
-      UIImage::set_Rect(iVar3,uStack_48,uStack_44,uStack_40);
-      if (*(int *)(param_1 + 0x54) != 0) {
-        UIControl::SetParent(*(int *)(param_1 + 0x54),param_1,0);
-        iVar3 = func_0x00e919f4(*(undefined4 *)puVar1);
-        UIImage::_ctor(iVar3,0);
-        *(int *)(param_1 + 0x58) = iVar3;
-        if (iVar3 != 0) {
-          uStack_80 = 0;
-          UIImage::AddObject(iVar3,param_2,*(undefined1 *)(param_3 + 10),
-                             *(undefined1 *)(param_3 + 0xb));
-          iVar3 = *(int *)(param_1 + 0x58);
-          if (iVar3 != 0) {
-            UIImage::GetObjectRect(&uStack_58,iVar3,0);
-            uStack_80 = uStack_4c;
-            uStack_7c = 0;
-            UIImage::set_Rect(iVar3,uStack_58,uStack_54,uStack_50);
-            if (*(int *)(param_1 + 0x58) != 0) {
-              UIControl::SetParent(*(int *)(param_1 + 0x58),param_1,0);
-              iVar3 = func_0x00e919f4(*(undefined4 *)puVar1);
-              UIImage::_ctor(iVar3,0);
-              *(int *)(param_1 + 0x5c) = iVar3;
-              if (iVar3 != 0) {
-                uStack_80 = 0;
-                UIImage::AddObject(iVar3,param_2,*(undefined1 *)(param_3 + 0xc),
-                                   *(undefined1 *)(param_3 + 0xd));
-                param_3 = *(int *)(param_1 + 0x5c);
-                if (param_3 != 0) {
-                  UIImage::GetObjectRect(&uStack_68,param_3,0);
-                  uStack_80 = uStack_5c;
-                  uStack_7c = 0;
-                  UIImage::set_Rect(param_3,uStack_68,uStack_64,uStack_60);
-                  if (*(int *)(param_1 + 0x5c) != 0) {
-                    UIControl::SetParent(*(int *)(param_1 + 0x5c),param_1,0);
-                    uVar2 = *(undefined4 *)(param_1 + 0x54);
-                    func_0x00e97d5c(&uStack_28,0xf,param_1);
-                    (*(code *)*puStack_24)(uStack_28,uVar2);
-                    uVar2 = *(undefined4 *)(param_1 + 0x58);
-                    func_0x00e97d5c(&uStack_28,0xf,param_1);
-                    (*(code *)*puStack_24)(uStack_28,uVar2);
-                    param_3 = *(int *)(param_1 + 0x5c);
-                    func_0x00e97d5c(&uStack_28,0xf,param_1);
-                    (*(code *)*puStack_24)(uStack_28,param_3);
-                    if (*(int *)(param_1 + 0x5c) != 0) {
-                      UIImage::get_Rect(&iStack_78,*(int *)(param_1 + 0x5c),0);
-                      iStack_38 = iStack_78;
-                      uStack_34 = uStack_74;
-                      uStack_30 = uStack_70;
-                      uStack_2c = uStack_6c;
-                      uVar2 = UnityEngine.Rect::get_x(&iStack_38,0);
-                      *(undefined4 *)(param_1 + 0x60) = uVar2;
-                      *(int *)(param_1 + 0x38) = param_1;
-                      UIControl::set_Visible(param_1,1,0);
-                      UIControl::set_Enable(param_1,1,0);
+  pvStack_34 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  pvStack_30 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fStack_2c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  pvStack_38 = (void *)0x0;
+  __this->m_sliderStruct = sliderStruct;
+  pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar1);
+  UIImage::_ctor(pUVar3,(void *)0x0);
+  __this->sliderScaleBGImg = pUVar3;
+  if (sliderStruct != (UISliderCustomize_UISliderStruct *)0x0 && pUVar3 != (UIImage *)0x0) {
+    UIImage::AddObject(pUVar3,ui,(uint)sliderStruct->m_bgFrame,(uint)sliderStruct->m_bgModule,
+                       (void *)0x0);
+    pUVar3 = __this->sliderScaleBGImg;
+    if (pUVar3 != (UIImage *)0x0) {
+      UVar5 = UIImage::GetObjectRect((UIImage *)apvStack_48,pUVar3);
+      UIImage::set_Rect(pUVar3,UVar5,apvStack_48[0]);
+      if (__this->sliderScaleBGImg != (UIImage *)0x0) {
+        UIControl::SetParent((UIControl *)__this->sliderScaleBGImg,__this,(void *)0x0);
+        pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar1);
+        UIImage::_ctor(pUVar3,(void *)0x0);
+        __this->sliderScaleFGImg = pUVar3;
+        if (pUVar3 != (UIImage *)0x0) {
+          UIImage::AddObject(pUVar3,ui,(uint)sliderStruct->m_fgFrame,(uint)sliderStruct->m_fgModule,
+                             (void *)0x0);
+          pUVar3 = __this->sliderScaleFGImg;
+          if (pUVar3 != (UIImage *)0x0) {
+            UVar5 = UIImage::GetObjectRect((UIImage *)apvStack_58,pUVar3);
+            UIImage::set_Rect(pUVar3,UVar5,apvStack_58[0]);
+            if (__this->sliderScaleFGImg != (UIImage *)0x0) {
+              UIControl::SetParent((UIControl *)__this->sliderScaleFGImg,__this,(void *)0x0);
+              pUVar3 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar1);
+              UIImage::_ctor(pUVar3,(void *)0x0);
+              __this->sliderImg = pUVar3;
+              if (pUVar3 != (UIImage *)0x0) {
+                UIImage::AddObject(pUVar3,ui,(uint)sliderStruct->m_sliderFrame,
+                                   (uint)sliderStruct->m_sliderModule,(void *)0x0);
+                sliderStruct = (UISliderCustomize_UISliderStruct *)__this->sliderImg;
+                if ((UIImage *)sliderStruct != (UIImage *)0x0) {
+                  UVar5 = UIImage::GetObjectRect((UIImage *)(auStack_78 + 0x10),sliderStruct);
+                  UIImage::set_Rect((UIImage *)sliderStruct,UVar5,(void *)auStack_78._16_4_);
+                  if (__this->sliderImg != (UIImage *)0x0) {
+                    UIControl::SetParent((UIControl *)__this->sliderImg,__this,(void *)0x0);
+                    pUVar3 = __this->sliderScaleBGImg;
+                    func_0x00e97d5c(&fStack_28,0xf,__this);
+                    (*(code *)*puStack_24)(fStack_28,pUVar3);
+                    pUVar3 = __this->sliderScaleFGImg;
+                    func_0x00e97d5c(&fStack_28,0xf,__this);
+                    (*(code *)*puStack_24)(fStack_28,pUVar3);
+                    sliderStruct = (UISliderCustomize_UISliderStruct *)__this->sliderImg;
+                    func_0x00e97d5c(&fStack_28,0xf,__this);
+                    (*(code *)*puStack_24)(fStack_28,sliderStruct);
+                    if (__this->sliderImg != (UIImage *)0x0) {
+                      UVar5 = UIImage::get_Rect((UIImage *)auStack_78,__this->sliderImg);
+                      pvStack_38 = (void *)auStack_78._0_4_;
+                      pvStack_34 = (void *)auStack_78._4_4_;
+                      pvStack_30 = (void *)auStack_78._8_4_;
+                      fStack_2c = (float)auStack_78._12_4_;
+                      UnityEngine.Rect::get_x(UVar5,&pvStack_38);
+                      __this->sliderPos = extraout_r0;
+                      __this->m_UIHandler = __this;
+                      UIControl::set_Visible((UIControl *)__this,true,(void *)0x0);
+                      UIControl::set_Enable((UIControl *)__this,true,(void *)0x0);
                       return;
                     }
                   }
@@ -176,31 +163,32 @@ void UISliderCustomize::Create(int param_1,undefined4 param_2,int param_3)
       }
     }
   }
-  iVar3 = func_0x00e899f0();
-  *(undefined4 *)(iVar3 + 0x50) = 0;
-  *(undefined4 *)(iVar3 + 100) = 0;
-  uStack_84 = 0x8f5e7;
-  ppiStack_98 = &piStack_88;
-  piStack_88 = (int *)((int)register0x00000054 + -8);
-  if (*(int *)(iVar3 + 0x34) != 0) {
-    func_0x00e97d5c(&uStack_90,0x1f);
-    (*(code *)*puStack_8c)(uStack_90);
+  iVar4 = func_0x00e899f0();
+  *(undefined4 *)(iVar4 + 0x50) = 0;
+  *(undefined4 *)(iVar4 + 100) = 0;
+  uStackY_84 = 0x8f5e7;
+  pppvStackY_98 = &ppvStackY_88;
+  ppvStackY_88 = apvStack_48 + 0x10;
+  if (*(int *)(iVar4 + 0x34) != 0) {
+    func_0x00e97d5c(&uStackY_90,0x1f);
+    (*(code *)*puStackY_8c)(uStackY_90);
     return;
   }
-  uVar4 = func_0x00e899f0();
-  iVar3 = (int)((ulonglong)uVar4 >> 0x20);
-  uStack_94 = 0x8927f;
-  iStack_a0 = param_1;
-  iStack_9c = param_3;
-  if ((iVar3 == 0) ||
-     (UIMarquee.UINumIcon::SetParentEx(iVar3,(int)uVar4), *(int *)((int)uVar4 + 0x3c) == 0)) {
-    iVar3 = func_0x00e899f0();
-    UIControl::set_Visible(iVar3,1,0);
-    *(undefined1 *)(iVar3 + 0x21) = 1;
+  uVar6 = func_0x00e899f0();
+  __this_01 = (UIMarquee_UINumIcon *)((ulonglong)uVar6 >> 0x20);
+  uStackY_94 = 0x8927f;
+  pUStackY_a0 = __this;
+  pUStackY_9c = (UIImage *)sliderStruct;
+  if ((__this_01 == (UIMarquee_UINumIcon *)0x0) ||
+     (UIMarquee.UINumIcon::SetParentEx(__this_01,(void *)uVar6,method_00),
+     *(int *)((int)(void *)uVar6 + 0x3c) == 0)) {
+    __this_00 = (UIControl *)func_0x00e899f0();
+    UIControl::set_Visible(__this_00,true,(void *)0x0);
+    __this_00->m_Enable = true;
     return;
   }
-  func_0x00e97d5c(&uStack_a8,0x16);
-  (*(code *)*puStack_a4)(uStack_a8,iVar3);
+  func_0x00e97d5c(&uStackY_a8,0x16);
+  (*(code *)*puStackY_a4)(uStackY_a8,__this_01);
   return;
 }
 
@@ -209,36 +197,40 @@ void UISliderCustomize::Create(int param_1,undefined4 param_2,int param_3)
 // void UISliderCustomize__Clear (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x8b5e8
 
-void UISliderCustomize::Clear(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::Clear(UISliderCustomize *__this,void *method)
 
 {
-  int iVar1;
-  undefined8 uVar2;
+  UIControl *__this_00;
+  UIMarquee_UINumIcon *__this_01;
+  void *method_00;
+  undefined8 uVar1;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   undefined4 uStack_10;
   undefined4 *puStack_c;
   
-  *(undefined4 *)(param_1 + 0x50) = 0;
-  *(undefined4 *)(param_1 + 100) = 0;
-  if (*(int *)(param_1 + 0x34) != 0) {
+  __this->m_scroller = (UIScroller *)0x0;
+  __this->m_sliderStruct = (UISliderCustomize_UISliderStruct *)0x0;
+  if (__this->m_Controls != (System_Collections_ArrayList *)0x0) {
     func_0x00e97d5c(&uStack_10,0x1f);
     (*(code *)*puStack_c)(uStack_10);
     return;
   }
-  uVar2 = func_0x00e899f0();
-  iVar1 = (int)((ulonglong)uVar2 >> 0x20);
-  if (iVar1 != 0) {
-    UIMarquee.UINumIcon::SetParentEx(iVar1,(int)uVar2);
-    if (*(int *)((int)uVar2 + 0x3c) != 0) {
+  uVar1 = func_0x00e899f0();
+  __this_01 = (UIMarquee_UINumIcon *)((ulonglong)uVar1 >> 0x20);
+  if (__this_01 != (UIMarquee_UINumIcon *)0x0) {
+    UIMarquee.UINumIcon::SetParentEx(__this_01,(void *)uVar1,method_00);
+    if (*(int *)((int)(void *)uVar1 + 0x3c) != 0) {
       func_0x00e97d5c(&uStack_28,0x16);
-      (*(code *)*puStack_24)(uStack_28,iVar1);
+      (*(code *)*puStack_24)(uStack_28,__this_01);
       return;
     }
   }
-  iVar1 = func_0x00e899f0();
-  UIControl::set_Visible(iVar1,1,0);
-  *(undefined1 *)(iVar1 + 0x21) = 1;
+  __this_00 = (UIControl *)func_0x00e899f0();
+  UIControl::set_Visible(__this_00,true,(void *)0x0);
+  __this_00->m_Enable = true;
   return;
 }
 
@@ -247,65 +239,78 @@ void UISliderCustomize::Clear(int param_1)
 // void UISliderCustomize__SetScroller (UISliderCustomize_o* __this, float min, float max, float spacing, float beginOffset, UnityEngine_Rect_o rct, const MethodInfo* method);
 // RVA 0x8b5f4
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UISliderCustomize::SetScroller
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+               (UISliderCustomize *__this,float min,float max,float spacing,float beginOffset,
+               UnityEngine_Rect rct,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined8 uVar3;
-  undefined8 uVar4;
+  UnityEngine_Rect value;
+  undefined8 uVar1;
+  undefined8 uVar2;
+  UIScroller *pUVar3;
+  int iVar4;
+  undefined4 uVar5;
+  float in_r2;
+  float in_r3;
+  float value_00;
+  float min_00;
+  float max_00;
   undefined8 in_d16;
-  undefined8 uVar5;
+  undefined8 uVar6;
+  float in_stack_00000000;
+  void *in_stack_00000004;
   
-  iVar1 = *(int *)(param_1 + 0x50);
-  if (iVar1 != 0) {
-    *(undefined1 *)(iVar1 + 0x74) = 0;
-    *(undefined4 *)(iVar1 + 0x78) = param_5;
-    *(undefined4 *)(iVar1 + 0x4c) = 0;
-    *(undefined4 *)(iVar1 + 0x58) = 0;
-    *(undefined4 *)(iVar1 + 0x50) = param_2;
-    *(undefined4 *)(iVar1 + 0x54) = param_3;
-    *(undefined4 *)(iVar1 + 0x70) = param_4;
-    UIControl::set_Rect(param_5,iVar1,param_6,param_7,param_8);
-    iVar1 = *(int *)(param_1 + 0x50);
-    if (iVar1 != 0) {
-      *(undefined1 *)(iVar1 + 0x88) = 1;
-      *(undefined1 *)(iVar1 + 0x7c) = 0;
-      *(int *)(iVar1 + 8) = param_1;
+  pUVar3 = __this->m_scroller;
+  if (pUVar3 != (UIScroller *)0x0) {
+    pUVar3->m_Loop = false;
+    pUVar3->m_beginOffsetPos = in_stack_00000000;
+    pUVar3->m_Dir = 0;
+    pUVar3->m_ScrollerPos = 0.0;
+    pUVar3->m_minPos = (float)method;
+    pUVar3->m_maxPos = in_r2;
+    pUVar3->m_Spacing = in_r3;
+    value.m_YMin = max;
+    value.m_XMin = in_stack_00000000;
+    value.m_Width = in_r3;
+    value.m_Height = in_r3;
+    UIControl::set_Rect((UIControl *)pUVar3,value,in_stack_00000004);
+    pUVar3 = __this->m_scroller;
+    if (pUVar3 != (UIScroller *)0x0) {
+      pUVar3->m_bQuickMoved = true;
+      pUVar3->m_NegativeDir = false;
+      pUVar3->m_Parent = __this;
       return;
     }
   }
-  uVar5 = func_0x00e899f0();
-  iVar1 = *(int *)((int)uVar5 + 0x50);
-  if (iVar1 != 0) {
-    *(int *)(iVar1 + 0x80) = (int)((ulonglong)uVar5 >> 0x20);
+  uVar6 = func_0x00e899f0();
+  iVar4 = *(int *)((int)uVar6 + 0x50);
+  if (iVar4 != 0) {
+    *(int *)(iVar4 + 0x80) = (int)((ulonglong)uVar6 >> 0x20);
     return;
   }
-  iVar1 = func_0x00e899f0();
-  if (*(int *)(iVar1 + 0x50) != 0) {
+  iVar4 = func_0x00e899f0();
+  if (*(int *)(iVar4 + 0x50) != 0) {
     return;
   }
-  iVar1 = func_0x00e899f0(0);
-  iVar1 = *(int *)(iVar1 + 0x50);
-  if (iVar1 != 0) {
+  iVar4 = func_0x00e899f0(0);
+  if (*(int *)(iVar4 + 0x50) != 0) {
     UnityEngine.Mathf::Clamp
-              (0,*(undefined4 *)(iVar1 + 0x58),*(undefined4 *)(iVar1 + 0x50),
-               *(undefined4 *)(iVar1 + 0x54));
+              ((void *)0x0,value_00,min_00,max_00,*(void **)(*(int *)(iVar4 + 0x50) + 0x58));
     return;
   }
-  uVar5 = func_0x00e899f0();
-  uVar2 = (undefined4)((ulonglong)uVar5 >> 0x20);
-  iVar1 = *(int *)((int)uVar5 + 0x50);
-  if (iVar1 != 0) {
-    in_d16 = CONCAT44(uVar2,uVar2);
+  uVar6 = func_0x00e899f0();
+  uVar5 = (undefined4)((ulonglong)uVar6 >> 0x20);
+  iVar4 = *(int *)((int)uVar6 + 0x50);
+  if (iVar4 != 0) {
+    in_d16 = CONCAT44(uVar5,uVar5);
   }
-  uVar3 = FPToFixed(in_d16,0,0,3,0x20);
-  uVar4 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar3 >> 0x20),*(undefined4 *)(iVar1 + 0x70)),
+  uVar1 = FPToFixed(in_d16,0,0,3,0x20);
+  uVar2 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar1 >> 0x20),*(undefined4 *)(iVar4 + 0x70)),
                           in_d16,2,0x20);
-  *(int *)(iVar1 + 0x58) = (int)uVar4;
-  *(int *)((int)uVar5 + 0x4c) = (int)uVar3;
+  *(int *)(iVar4 + 0x58) = (int)uVar2;
+  *(int *)((int)uVar6 + 0x4c) = (int)uVar1;
   return;
 }
 
@@ -314,18 +319,23 @@ void UISliderCustomize::SetScroller
 // void UISliderCustomize__SetScrollerMinSpeed (UISliderCustomize_o* __this, int32_t min, const MethodInfo* method);
 // RVA 0x8b67c
 
-void UISliderCustomize::SetScrollerMinSpeed(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::SetScrollerMinSpeed(UISliderCustomize *__this,int min,void *method)
 
 {
   int iVar1;
   undefined4 uVar2;
+  float value;
+  float min_00;
   undefined8 uVar3;
   undefined8 uVar4;
+  float max;
   undefined8 in_d16;
   undefined8 uVar5;
   
-  if (*(int *)(param_1 + 0x50) != 0) {
-    *(undefined4 *)(*(int *)(param_1 + 0x50) + 0x80) = param_2;
+  if (__this->m_scroller != (UIScroller *)0x0) {
+    __this->m_scroller->m_MinSpeed = min;
     return;
   }
   iVar1 = func_0x00e899f0();
@@ -333,11 +343,9 @@ void UISliderCustomize::SetScrollerMinSpeed(int param_1,undefined4 param_2)
     return;
   }
   iVar1 = func_0x00e899f0(0);
-  iVar1 = *(int *)(iVar1 + 0x50);
-  if (iVar1 != 0) {
-    UnityEngine.Mathf::Clamp
-              (0,*(undefined4 *)(iVar1 + 0x58),*(undefined4 *)(iVar1 + 0x50),
-               *(undefined4 *)(iVar1 + 0x54),0);
+  if (*(int *)(iVar1 + 0x50) != 0) {
+    UnityEngine.Mathf::Clamp((void *)0x0,value,min_00,max,*(void **)(*(int *)(iVar1 + 0x50) + 0x58))
+    ;
     return;
   }
   uVar5 = func_0x00e899f0();
@@ -359,26 +367,29 @@ void UISliderCustomize::SetScrollerMinSpeed(int param_1,undefined4 param_2)
 // bool UISliderCustomize__GetScrollerMoving (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x8b690
 
-void UISliderCustomize::GetScrollerMoving(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UISliderCustomize::GetScrollerMoving(UISliderCustomize *__this,void *method)
 
 {
+  undefined1 extraout_r0;
   int iVar1;
   undefined4 uVar2;
+  float value;
+  float min;
   undefined8 uVar3;
   undefined8 uVar4;
+  float max;
   undefined8 in_d16;
   undefined8 uVar5;
   
-  if (*(int *)(param_1 + 0x50) != 0) {
-    return;
+  if (__this->m_scroller != (UIScroller *)0x0) {
+    return __this->m_scroller->m_Moving;
   }
-  iVar1 = func_0x00e899f0(0);
-  iVar1 = *(int *)(iVar1 + 0x50);
-  if (iVar1 != 0) {
-    UnityEngine.Mathf::Clamp
-              (0,*(undefined4 *)(iVar1 + 0x58),*(undefined4 *)(iVar1 + 0x50),
-               *(undefined4 *)(iVar1 + 0x54),0);
-    return;
+  iVar1 = func_0x00e899f0();
+  if (*(int *)(iVar1 + 0x50) != 0) {
+    UnityEngine.Mathf::Clamp((void *)0x0,value,min,max,*(void **)(*(int *)(iVar1 + 0x50) + 0x58));
+    return (bool)extraout_r0;
   }
   uVar5 = func_0x00e899f0();
   uVar2 = (undefined4)((ulonglong)uVar5 >> 0x20);
@@ -391,7 +402,7 @@ void UISliderCustomize::GetScrollerMoving(int param_1)
                           in_d16,2,0x20);
   *(int *)(iVar1 + 0x58) = (int)uVar4;
   *(int *)((int)uVar5 + 0x4c) = (int)uVar3;
-  return;
+  return SUB81(uVar5,0);
 }
 
 
@@ -399,35 +410,39 @@ void UISliderCustomize::GetScrollerMoving(int param_1)
 // float UISliderCustomize__GetScrollerPos (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x8b6a4
 
-void UISliderCustomize::GetScrollerPos(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UISliderCustomize::GetScrollerPos(UISliderCustomize *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined8 uVar3;
+  undefined4 uVar1;
+  int iVar2;
+  float fVar3;
+  undefined8 in_d0;
   undefined8 uVar4;
-  undefined8 in_d16;
   undefined8 uVar5;
+  float in_s2;
+  undefined8 in_d16;
+  undefined8 uVar6;
   
-  iVar1 = *(int *)(param_1 + 0x50);
-  if (iVar1 != 0) {
-    UnityEngine.Mathf::Clamp
-              (0,*(undefined4 *)(iVar1 + 0x58),*(undefined4 *)(iVar1 + 0x50),
-               *(undefined4 *)(iVar1 + 0x54),0);
-    return;
+  if (__this->m_scroller != (UIScroller *)0x0) {
+    fVar3 = UnityEngine.Mathf::Clamp
+                      ((void *)0x0,(float)in_d0,(float)((ulonglong)in_d0 >> 0x20),in_s2,
+                       (void *)__this->m_scroller->m_ScrollerPos);
+    return fVar3;
   }
-  uVar5 = func_0x00e899f0();
-  uVar2 = (undefined4)((ulonglong)uVar5 >> 0x20);
-  iVar1 = *(int *)((int)uVar5 + 0x50);
-  if (iVar1 != 0) {
-    in_d16 = CONCAT44(uVar2,uVar2);
+  uVar6 = func_0x00e899f0();
+  uVar1 = (undefined4)((ulonglong)uVar6 >> 0x20);
+  iVar2 = *(int *)((int)uVar6 + 0x50);
+  if (iVar2 != 0) {
+    in_d16 = CONCAT44(uVar1,uVar1);
   }
-  uVar3 = FPToFixed(in_d16,0,0,3,0x20);
-  uVar4 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar3 >> 0x20),*(undefined4 *)(iVar1 + 0x70)),
+  uVar4 = FPToFixed(in_d16,0,0,3,0x20);
+  uVar5 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar4 >> 0x20),*(undefined4 *)(iVar2 + 0x70)),
                           in_d16,2,0x20);
-  *(int *)(iVar1 + 0x58) = (int)uVar4;
-  *(int *)((int)uVar5 + 0x4c) = (int)uVar3;
-  return;
+  *(float *)(iVar2 + 0x58) = (float)uVar5;
+  *(int *)((int)uVar6 + 0x4c) = (int)uVar4;
+  return (float)uVar5;
 }
 
 
@@ -435,23 +450,25 @@ void UISliderCustomize::GetScrollerPos(int param_1)
 // void UISliderCustomize__SetSelection (UISliderCustomize_o* __this, float index, const MethodInfo* method);
 // RVA 0x8b6c8
 
-void UISliderCustomize::SetSelection(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::SetSelection(UISliderCustomize *__this,float index,void *method)
 
 {
-  int iVar1;
+  UIScroller *pUVar1;
   undefined8 uVar2;
   undefined8 uVar3;
   undefined8 in_d16;
   
-  iVar1 = *(int *)(param_1 + 0x50);
-  if (iVar1 != 0) {
-    in_d16 = CONCAT44(param_2,param_2);
+  pUVar1 = __this->m_scroller;
+  if (pUVar1 != (UIScroller *)0x0) {
+    in_d16 = CONCAT44(method,method);
   }
   uVar2 = FPToFixed(in_d16,0,0,3,0x20);
-  uVar3 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar2 >> 0x20),*(undefined4 *)(iVar1 + 0x70)),
-                          in_d16,2,0x20);
-  *(int *)(iVar1 + 0x58) = (int)uVar3;
-  *(int *)(param_1 + 0x4c) = (int)uVar2;
+  uVar3 = FloatVectorMult(CONCAT44((int)((ulonglong)uVar2 >> 0x20),pUVar1->m_Spacing),in_d16,2,0x20)
+  ;
+  pUVar1->m_ScrollerPos = (float)uVar3;
+  __this->m_selectIndex = (int)uVar2;
   return;
 }
 
@@ -460,24 +477,36 @@ void UISliderCustomize::SetSelection(int param_1,undefined4 param_2)
 // void UISliderCustomize__SetClipRect (UISliderCustomize_o* __this, float x, float y, float width, float height, const MethodInfo* method);
 // RVA 0x8b6f8
 
-void UISliderCustomize::SetClipRect(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::SetClipRect
+               (UISliderCustomize *__this,float x,float y,float width,float height,void *method)
 
 {
+  UnityEngine_Rect __this_00;
+  float in_s4;
+  float in_s5;
+  float in_s6;
+  float in_s7;
   undefined4 in_stack_00000000;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  uStack_1c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_18 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_14 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  uStack_20 = 0;
-  UnityEngine.Rect::_ctor(in_stack_00000000,&uStack_20);
-  *(undefined4 *)(param_1 + 0x3c) = uStack_20;
-  *(undefined4 *)(param_1 + 0x40) = uStack_1c;
-  *(undefined4 *)(param_1 + 0x44) = uStack_18;
-  *(undefined4 *)(param_1 + 0x48) = uStack_14;
+  fStack_1c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  fStack_18 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fStack_14 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  fStack_20 = 0.0;
+  __this_00.m_YMin = y;
+  __this_00.m_XMin = (float)in_stack_00000000;
+  __this_00.m_Width = width;
+  __this_00.m_Height = height;
+  UnityEngine.Rect::_ctor(__this_00,in_s4,in_s5,in_s6,in_s7,&fStack_20);
+  (__this->m_showRect).m_XMin = fStack_20;
+  (__this->m_showRect).m_YMin = fStack_1c;
+  (__this->m_showRect).m_Width = fStack_18;
+  (__this->m_showRect).m_Height = fStack_14;
   return;
 }
 
@@ -486,10 +515,12 @@ void UISliderCustomize::SetClipRect(int param_1)
 // void UISliderCustomize__SetWidthFactor (UISliderCustomize_o* __this, float factor, const MethodInfo* method);
 // RVA 0x8b730
 
-void UISliderCustomize::SetWidthFactor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::SetWidthFactor(UISliderCustomize *__this,float factor,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x68) = param_2;
+  __this->sliderWidthFactor = (float)method;
   return;
 }
 
@@ -499,16 +530,21 @@ void UISliderCustomize::SetWidthFactor(int param_1,undefined4 param_2)
 // RVA 0x8b734
 
 /* WARNING: Removing unreachable block (ram,0x000887b0) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-undefined4 UISliderCustomize::Draw(int param_1)
+void UISliderCustomize::Draw(UIPanelX *__this,void *method)
 
 {
-  undefined *puVar1;
-  char cVar2;
+  char cVar1;
+  bool bVar2;
   undefined4 uVar3;
   int iVar4;
-  int extraout_r2;
-  int extraout_r2_00;
+  UIControl *__this_00;
+  UnityEngine_GUILayoutEntry *pUVar5;
+  undefined *extraout_r1;
+  undefined *puVar6;
+  void *method_00;
+  UIControl *extraout_r2;
   undefined4 unaff_r8;
   int extraout_r12;
   undefined4 *puStack_1a0;
@@ -525,18 +561,18 @@ undefined4 UISliderCustomize::Draw(int param_1)
   undefined4 *puStack_174;
   undefined4 uStack_170;
   undefined4 *puStack_16c;
-  int iStack_168;
+  UIPanelX *pUStack_168;
   undefined1 auStack_164 [4];
   undefined4 uStack_160;
   undefined *puStack_14c;
-  int iStack_148;
+  undefined *puStack_148;
   undefined1 **ppuStack_144;
-  int iStack_140;
+  undefined *puStack_140;
   undefined1 *puStack_13c;
   undefined1 *puStack_d8;
   undefined4 uStack_d4;
   undefined1 auStack_d0 [12];
-  int iStack_c4;
+  UIControl *pUStack_c4;
   undefined4 *puStack_c0;
   undefined4 *puStack_bc;
   undefined4 uStack_b8;
@@ -551,20 +587,20 @@ undefined4 UISliderCustomize::Draw(int param_1)
   undefined1 auStack_94 [4];
   undefined4 uStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
-  cVar2 = cRam0141c690;
+  cVar1 = cRam0141c690;
   puStack_6c = auStack_d0;
-  iStack_78 = iRam000887fc + 0x885e4;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (uRam00088800 | 1) + 0x885fc;
+  puStack_78 = &UNK_012580f0;
+  puStack_70 = &UNK_00088745;
   puStack_74 = auStack_68 + 0x60;
   func_0x00e0bfbc(auStack_94);
-  if (cVar2 == '\0') {
+  if (cVar1 == '\0') {
     uStack_90 = 0xffffffff;
     uVar3 = func_0x00e8e7f8(0x65);
     *(undefined4 *)PTR_DAT_0127c754 = uVar3;
@@ -577,28 +613,29 @@ undefined4 UISliderCustomize::Draw(int param_1)
     cRam0141c690 = '\x01';
   }
   uStack_90 = 0xffffffff;
-  UIControl::Draw(param_1,0);
+  UIControl::Draw((UIControl *)__this,(void *)0x0);
   uStack_90 = 0xffffffff;
-  iVar4 = UIControl::get_Visible(param_1,0);
-  if (iVar4 == 1) {
-    if (*(int *)(param_1 + 0x34) == 0) {
+  bVar2 = UIControl::get_Visible((UIControl *)__this,(void *)0x0);
+  if (bVar2) {
+    if (__this->m_Controls == (System_Collections_ArrayList *)0x0) {
       uStack_90 = 0xffffffff;
       func_0x00e899f0();
       uStack_90 = 0xffffffff;
       func_0x00e0bfa0();
       uStack_90 = 0xffffffff;
       iVar4 = func_0x00085808(unaff_r8);
-      cVar2 = cRam0141c65c;
-      iStack_168 = (iVar4 - extraout_r12 * extraout_r12) * 0x20;
+      cVar1 = cRam0141c65c;
+      pUStack_168 = (UIPanelX *)((iVar4 - extraout_r12 * extraout_r12) * 0x20);
       uStack_d4 = 0x887fb;
       ppuStack_144 = &puStack_d8;
       puStack_13c = (undefined1 *)&puStack_1a0;
-      iStack_148 = iRam00088aac + 0x8883e;
       puStack_14c = PTR____gxx_personality_sj0_0127c070;
-      iStack_140 = (uRam00088ab0 | 1) + 0x88850;
+      puStack_148 = &UNK_01258110;
+      puStack_140 = &UNK_0008897b;
       puStack_d8 = auStack_68 + 0x60;
       func_0x00e0bfbc(auStack_164);
-      if (cVar2 == '\0') {
+      puVar6 = extraout_r1;
+      if (cVar1 == '\0') {
         uStack_160 = 0xffffffff;
         uVar3 = func_0x00e8e7f8(0x46e);
         *(undefined4 *)PTR_DAT_0127d1d8 = uVar3;
@@ -613,6 +650,7 @@ undefined4 UISliderCustomize::Draw(int param_1)
         *(undefined4 *)PTR_DAT_0127d18c = uVar3;
         uStack_160 = 0xffffffff;
         uVar3 = func_0x00e8e864(0x80000270);
+        puVar6 = PTR_DAT_0127d140;
         *(undefined4 *)PTR_DAT_0127d140 = uVar3;
         cRam0141c65c = '\x01';
       }
@@ -621,38 +659,38 @@ undefined4 UISliderCustomize::Draw(int param_1)
       uStack_17c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
       uStack_188 = 0;
       uStack_160 = 0xffffffff;
-      UIPanelX::Destory(iStack_168);
-      if (*(int *)(iStack_168 + 0x4c) == 0) {
+      UIPanelX::Destory(pUStack_168,puVar6);
+      method_00 = (void *)pUStack_168[1].m_Rect.m_XMin;
+      if (method_00 == (void *)0x0) {
 LAB_00088a24:
-        if (*(int *)(iStack_168 + 0x50) != 0) {
+        if (pUStack_168[1].m_Rect.m_YMin != 0.0) {
           uStack_160 = 0xffffffff;
           func_0x00e97d5c(&uStack_170,7);
           uStack_160 = 0xffffffff;
           (*(code *)*puStack_16c)(uStack_170);
         }
-        if (*(int *)(iStack_168 + 0x54) != 0) {
+        if (pUStack_168[1].m_Rect.m_Width != 0.0) {
           uStack_160 = 0xffffffff;
           func_0x00e97d5c(&uStack_170,7);
           uStack_160 = 0xffffffff;
           (*(code *)*puStack_16c)(uStack_170);
         }
-        uVar3 = func_0x00e0bfa4(auStack_164);
-        return uVar3;
+        func_0x00e0bfa4(auStack_164);
+        return;
       }
       uStack_160 = 0xffffffff;
-      System.Collections.Generic.List<Cookie>::GetEnumerator
-                (&uStack_188,*(int *)(iStack_168 + 0x4c),*(undefined4 *)PTR_DAT_0127d2ac);
+      System.Collections.Generic.List<Cookie>::GetEnumerator(&uStack_188,method_00);
       puStack_19c = (undefined4 *)PTR_DAT_0127d140;
       puStack_1a0 = (undefined4 *)PTR_DAT_0127d18c;
       while( true ) {
         uStack_160 = 3;
-        iVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          (&uStack_188,*puStack_19c);
-        if (iVar4 != 1) break;
+        bVar2 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                          (&uStack_188,(void *)*puStack_19c);
+        if (!bVar2) break;
         uStack_160 = 4;
-        iVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          (&uStack_188,*puStack_1a0);
-        if (iVar4 != 0) {
+        pUVar5 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                           (&uStack_188,(void *)*puStack_1a0);
+        if (pUVar5 != (UnityEngine_GUILayoutEntry *)0x0) {
           uStack_160 = 1;
           func_0x00e97d5c(&uStack_178,7);
           uStack_160 = 2;
@@ -676,7 +714,7 @@ LAB_00088a24:
         func_0x00e97d9c(&uStack_170,0,*(undefined4 *)PTR_DAT_0127c314);
         uStack_160 = 0xffffffff;
         (*(code *)*puStack_16c)(uStack_170);
-        if (*(int *)(iStack_168 + 0x4c) != 0) {
+        if (pUStack_168[1].m_Rect.m_XMin != 0.0) {
           uStack_160 = 0xffffffff;
           func_0x00e97d5c(&uStack_170,0x17);
           uStack_160 = 0xffffffff;
@@ -688,7 +726,7 @@ LAB_00088a24:
       func_0x00e899f0();
       uStack_160 = 0xffffffff;
       func_0x00e0bfa0();
-      return *(undefined4 *)(extraout_r2_00 + 0x11c);
+      return;
     }
     uStack_90 = 0xffffffff;
     func_0x00e97d5c(&uStack_a0,0x2b);
@@ -707,25 +745,25 @@ LAB_00088a24:
       func_0x00e97d9c(&uStack_a8,1,*puStack_bc,iStack_98);
       uStack_90 = 10;
       iVar4 = (*(code *)*puStack_a4)(uStack_a8);
-      puVar1 = PTR_DAT_0127c314;
+      puVar6 = PTR_DAT_0127c314;
       if (iVar4 == 0) break;
       uStack_90 = 1;
       func_0x00e97d9c(&uStack_b8,0,*puStack_bc,iStack_98);
       uStack_90 = 2;
       uVar3 = (*(code *)*puStack_b4)(uStack_b8);
       uStack_90 = 3;
-      iVar4 = func_0x0008a690(uVar3,*puStack_c0);
-      if (iVar4 == 0) {
+      __this_00 = (UIControl *)func_0x0008a690(uVar3,*puStack_c0);
+      if (__this_00 == (UIControl *)0x0) {
         uStack_90 = 4;
         func_0x00e899f0();
-        iVar4 = extraout_r2;
+        __this_00 = extraout_r2;
       }
       uStack_90 = 5;
-      iStack_c4 = iVar4;
-      iVar4 = UIControl::get_Visible(iVar4,0);
-      if (iVar4 != 0) {
+      pUStack_c4 = __this_00;
+      bVar2 = UIControl::get_Visible(__this_00,(void *)0x0);
+      if (bVar2) {
         uStack_90 = 6;
-        func_0x00e97d5c(&uStack_b0,5,iStack_c4);
+        func_0x00e97d5c(&uStack_b0,5,pUStack_c4);
         uStack_90 = 7;
         (*(code *)*puStack_ac)(uStack_b0);
       }
@@ -734,13 +772,13 @@ LAB_00088a24:
     iVar4 = func_0x00e91ac4(iStack_98,*(undefined4 *)PTR_DAT_0127c314);
     if (iVar4 != 0) {
       uStack_90 = 0xffffffff;
-      func_0x00e97d9c(&uStack_a0,0,*(undefined4 *)puVar1);
+      func_0x00e97d9c(&uStack_a0,0,*(undefined4 *)puVar6);
       uStack_90 = 0xffffffff;
       (*(code *)*puStack_9c)(uStack_a0);
     }
   }
-  uVar3 = func_0x00e0bfa4(auStack_94);
-  return uVar3;
+  func_0x00e0bfa4(auStack_94);
+  return;
 }
 
 
@@ -748,22 +786,24 @@ LAB_00088a24:
 // void UISliderCustomize__Destory (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x8b738
 
-void UISliderCustomize::Destory(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::Destory(UISliderCustomize *__this,void *method)
 
 {
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  UIPanelX::Destory();
-  if (*(int *)(param_1 + 0x54) != 0) {
+  UIPanelX::Destory((UIPanelX *)__this,method);
+  if (__this->sliderScaleBGImg != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x58) != 0) {
+  if (__this->sliderScaleFGImg != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
-  if (*(int *)(param_1 + 0x5c) != 0) {
+  if (__this->sliderImg != (UIImage *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
@@ -775,232 +815,278 @@ void UISliderCustomize::Destory(int param_1)
 // void UISliderCustomize__Update (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x8b784
 
-void UISliderCustomize::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderCustomize::Update(UISliderCustomize *__this,void *method)
 
 {
+  UITouchInner touch;
   undefined *puVar1;
-  undefined *puVar2;
+  float extraout_r0;
+  UIImage *extraout_r0_00;
+  float extraout_r0_01;
+  UIImage *extraout_r0_02;
+  undefined4 extraout_r0_03;
+  undefined4 extraout_r0_04;
+  float extraout_r0_05;
+  UIImage *extraout_r0_06;
+  UIPanelX *pUVar2;
   int iVar3;
-  longlong *plVar4;
-  longlong *plVar5;
-  int iVar6;
-  undefined4 uVar7;
-  int extraout_r1;
+  undefined4 uVar4;
+  int iVar5;
+  UIImage *pUVar6;
+  UIControl *__this_00;
+  undefined *puVar7;
   undefined4 extraout_r2;
   int extraout_r2_00;
   undefined4 extraout_r3;
   undefined4 extraout_r3_00;
-  code *pcVar8;
-  undefined4 unaff_r8;
-  undefined4 unaff_r10;
-  longlong *plVar9;
-  undefined4 extraout_s0;
-  undefined4 extraout_s0_00;
-  undefined4 uVar10;
-  undefined8 uVar11;
-  uint uVar12;
-  undefined4 uVar13;
-  undefined4 uVar14;
+  UIImage *__this_01;
+  int iVar8;
+  code *pcVar9;
+  float unaff_r8;
+  UnityEngine_Rect *method_00;
+  float fVar10;
+  undefined1 extraout_var [12];
+  UnityEngine_Rect UVar11;
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_02;
+  float left;
+  float left_00;
+  float top;
+  float top_00;
+  float width;
+  float width_00;
+  float height;
+  float height_00;
+  void *pvVar12;
+  float fVar13;
+  void *pvVar14;
+  float fVar15;
+  float fVar16;
   undefined8 unaff_d10;
-  undefined8 uVar15;
-  undefined4 uVar16;
   undefined8 unaff_d11;
+  undefined8 uVar17;
+  undefined8 uVar18;
   undefined4 uStack_21c;
   undefined4 *puStack_218;
-  undefined4 uStack_214;
-  uint uStack_210;
-  undefined4 uStack_208;
-  int iStack_204;
-  longlong *plStack_200;
+  void *pvStack_214;
+  float fStack_210;
+  UIPanelX *pUStack_204;
+  UIImage *pUStack_200;
   undefined4 uStack_1fc;
   undefined1 **ppuStack_1f8;
   undefined4 uStack_1f4;
-  undefined4 uStack_1f0;
-  undefined4 uStack_1ec;
-  undefined4 uStack_1e8;
-  undefined4 uStack_1e4;
-  undefined4 uStack_1e0;
-  undefined4 *puStack_1dc;
+  undefined4 in_stack_fffffe10;
   undefined4 uStack_1d8;
   undefined4 *puStack_1d4;
-  undefined4 uStack_1d0;
-  undefined4 uStack_1cc;
-  longlong *plStack_1c8;
-  int iStack_1c4;
-  longlong *plStack_1c0;
-  longlong *plStack_1bc;
+  float fStack_1d0;
+  UnityEngine_Rect *pUStack_1c8;
+  UISliderCustomize *pUStack_1c4;
+  UIImage *pUStack_1c0;
+  UIImage *pUStack_1bc;
   undefined1 *puStack_1b8;
   undefined4 uStack_1b4;
-  undefined4 uStack_1b0;
+  float fStack_1b0;
   undefined4 uStack_1ac;
   undefined4 uStack_1a8;
   undefined4 uStack_1a4;
   undefined4 uStack_1a0;
-  int iStack_19c;
-  undefined4 uStack_198;
-  uint uStack_194;
-  undefined4 uStack_190;
-  undefined4 uStack_18c;
-  longlong lStack_188;
-  undefined8 uStack_180;
-  longlong lStack_178;
-  undefined8 uStack_170;
-  longlong lStack_168;
-  undefined8 uStack_160;
-  longlong lStack_158;
-  undefined8 uStack_150;
-  longlong lStack_148;
-  undefined8 uStack_140;
-  longlong lStack_138;
-  undefined8 uStack_130;
-  undefined4 uStack_128;
-  uint uStack_124;
-  undefined4 uStack_120;
-  undefined4 uStack_11c;
-  longlong lStack_118;
-  undefined8 uStack_110;
-  longlong lStack_108;
-  undefined8 uStack_100;
-  longlong lStack_f8;
-  undefined8 uStack_f0;
-  longlong lStack_e8;
-  undefined8 uStack_e0;
+  UIImage *pUStack_19c;
+  void *pvStack_198;
+  float fStack_194;
+  void *pvStack_190;
+  float fStack_18c;
+  undefined1 auStack_188 [32];
+  undefined1 auStack_168 [32];
+  undefined1 auStack_148 [32];
+  void *pvStack_128;
+  float fStack_124;
+  void *pvStack_120;
+  float fStack_11c;
+  undefined1 auStack_118 [32];
+  undefined1 auStack_f8 [24];
+  void *pvStack_e0;
+  float fStack_dc;
   longlong lStack_d8;
-  undefined8 uStack_d0;
+  void *pvStack_d0;
+  float fStack_cc;
   longlong lStack_c8;
-  undefined8 uStack_c0;
+  void *pvStack_c0;
+  float fStack_bc;
   longlong lStack_b8;
-  undefined8 uStack_b0;
+  void *pvStack_b0;
+  float fStack_ac;
   longlong lStack_a8;
-  undefined8 uStack_a0;
-  longlong lStack_98;
-  undefined8 uStack_90;
-  longlong lStack_88;
-  undefined8 uStack_80;
-  longlong lStack_78;
-  undefined8 uStack_70;
-  longlong lStack_68;
-  undefined8 uStack_60;
-  undefined4 uStack_58;
+  void *pvStack_a0;
+  float fStack_9c;
+  UIImage UStack_98;
+  float fStack_5c;
+  float fStack_58;
   undefined4 *puStack_54;
   undefined1 auStack_50 [16];
   
-  uVar7 = 0;
-  uVar12 = *(uint *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uVar10 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uVar13 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  plVar4 = &lStack_68;
-  plVar5 = &lStack_78;
-  plVar9 = &lStack_88;
-  lStack_98 = (ulonglong)uVar12 << 0x20;
-  uStack_90 = CONCAT44(uVar13,uVar10);
-  lStack_a8 = (ulonglong)uVar12 << 0x20;
-  uStack_a0 = CONCAT44(uVar13,uVar10);
-  lStack_b8 = (ulonglong)uVar12 << 0x20;
-  uStack_b0 = CONCAT44(uVar13,uVar10);
-  lStack_c8 = (ulonglong)uVar12 << 0x20;
-  uStack_c0 = CONCAT44(uVar13,uVar10);
-  lStack_d8 = (ulonglong)uVar12 << 0x20;
-  uStack_d0 = CONCAT44(uVar13,uVar10);
-  lStack_68 = (ulonglong)uVar12 << 0x20;
-  uStack_60 = CONCAT44(uVar13,uVar10);
-  lStack_78 = (ulonglong)uVar12 << 0x20;
-  uStack_70 = CONCAT44(uVar13,uVar10);
-  lStack_88 = (ulonglong)uVar12 << 0x20;
-  uStack_80 = CONCAT44(uVar13,uVar10);
-  lStack_e8 = (ulonglong)uVar12 << 0x20;
-  uStack_e0 = CONCAT44(uVar13,uVar10);
-  if (*(int *)(param_1 + 0x50) != 0) {
-    func_0x00e97d5c(&uStack_58,6);
-    (*(code *)*puStack_54)(uStack_58);
-    iVar3 = *(int *)(param_1 + 0x50);
-    if (iVar3 != 0) {
-      iStack_19c = *(int *)(param_1 + 0x5c);
-      uVar14 = *(undefined4 *)(param_1 + 0x60);
-      uStack_1b0 = 0;
-      unaff_r8 = UnityEngine.Mathf::Clamp
-                           (0,*(undefined4 *)(iVar3 + 0x58),*(undefined4 *)(iVar3 + 0x50),
-                            *(undefined4 *)(iVar3 + 0x54));
-      if (*(int *)(param_1 + 0x5c) != 0) {
-        UIImage::get_Rect(&lStack_f8,*(int *)(param_1 + 0x5c),0);
-        lStack_68 = lStack_f8;
-        uStack_60 = uStack_f0;
-        unaff_r10 = UnityEngine.Rect::get_y(plVar4,0);
-        if (*(int *)(param_1 + 0x5c) != 0) {
-          UIImage::get_Rect(&lStack_108,*(int *)(param_1 + 0x5c),0);
-          lStack_78 = lStack_108;
-          uStack_70 = uStack_100;
-          plVar4 = (longlong *)UnityEngine.Rect::get_width(plVar5,0);
-          if (*(int *)(param_1 + 0x5c) != 0) {
-            plVar5 = &lStack_118;
-            UIImage::get_Rect(plVar5,*(int *)(param_1 + 0x5c),0);
-            uVar15 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d10 >> 0x20),uVar14),
-                                    CONCAT44(unaff_r8,unaff_r8),2);
-            lStack_88 = lStack_118;
-            uStack_80 = uStack_110;
-            uStack_1b0 = UnityEngine.Rect::get_height(plVar9,0);
+  pvVar12 = (void *)0x0;
+  fVar13 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  pvVar14 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fVar15 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  pUVar6 = (UIImage *)&UStack_98.m_ClipRect.m_Height;
+  __this_01 = (UIImage *)&UStack_98.m_Visible;
+  method_00 = &UStack_98.m_Rect;
+  UStack_98._0_8_ = (ulonglong)(uint)fVar13 << 0x20;
+  UStack_98.m_Id = (int)fVar15;
+  UStack_98.m_Parent = pvVar14;
+  lStack_a8 = (ulonglong)(uint)fVar13 << 0x20;
+  fStack_9c = fVar15;
+  pvStack_a0 = pvVar14;
+  lStack_b8 = (ulonglong)(uint)fVar13 << 0x20;
+  fStack_ac = fVar15;
+  pvStack_b0 = pvVar14;
+  lStack_c8 = (ulonglong)(uint)fVar13 << 0x20;
+  fStack_bc = fVar15;
+  pvStack_c0 = pvVar14;
+  lStack_d8 = (ulonglong)(uint)fVar13 << 0x20;
+  fStack_cc = fVar15;
+  pvStack_d0 = pvVar14;
+  UStack_98._48_8_ = (ulonglong)(uint)fVar13 << 0x20;
+  fStack_5c = fVar15;
+  UStack_98.m_TouchFingerId = (int)pvVar14;
+  UStack_98._32_8_ = (ulonglong)(uint)fVar13 << 0x20;
+  UStack_98.m_ClipRect.m_Width = fVar15;
+  UStack_98.m_ClipRect.m_YMin = (float)pvVar14;
+  UStack_98.m_Rect._0_8_ = (ulonglong)(uint)fVar13 << 0x20;
+  UStack_98.m_Rect.m_Height = fVar15;
+  UStack_98.m_Rect.m_Width = (float)pvVar14;
+  auStack_f8._16_8_ = (ulonglong)(uint)fVar13 << 0x20;
+  fStack_dc = fVar15;
+  pvStack_e0 = pvVar14;
+  if (__this->m_scroller != (UIScroller *)0x0) {
+    func_0x00e97d5c(&fStack_58,6);
+    fVar10 = (float)(*(code *)*puStack_54)(fStack_58);
+    if (__this->m_scroller != (UIScroller *)0x0) {
+      pUStack_19c = __this->sliderImg;
+      fVar16 = __this->sliderPos;
+      fStack_1b0 = 0.0;
+      UnityEngine.Mathf::Clamp
+                ((void *)0x0,fVar10,extraout_var._0_4_,extraout_var._4_4_,
+                 (void *)__this->m_scroller->m_ScrollerPos);
+      unaff_r8 = extraout_r0;
+      if (__this->sliderImg != (UIImage *)0x0) {
+        UVar11 = UIImage::get_Rect((UIImage *)auStack_f8,__this->sliderImg);
+        UStack_98.m_ClipRect.m_Height = (float)auStack_f8._0_4_;
+        UStack_98.m_SpriteSet = (void *)auStack_f8._4_4_;
+        UStack_98.m_TouchFingerId = auStack_f8._8_4_;
+        fStack_5c = (float)auStack_f8._12_4_;
+        UnityEngine.Rect::get_y(UVar11,pUVar6);
+        unaff_r8 = extraout_r0;
+        if (__this->sliderImg != (UIImage *)0x0) {
+          UVar11 = UIImage::get_Rect((UIImage *)(auStack_118 + 0x10),__this->sliderImg);
+          UStack_98.m_Visible = (bool)auStack_118[0x10];
+          UStack_98.m_Enable = (bool)auStack_118[0x11];
+          UStack_98.m_Clip = (bool)auStack_118[0x12];
+          UStack_98._35_1_ = auStack_118[0x13];
+          UStack_98.m_ClipRect.m_XMin = (float)auStack_118._20_4_;
+          UStack_98.m_ClipRect.m_YMin = (float)auStack_118._24_4_;
+          UStack_98.m_ClipRect.m_Width = (float)auStack_118._28_4_;
+          UnityEngine.Rect::get_width(UVar11,__this_01);
+          pUVar6 = extraout_r0_00;
+          unaff_r8 = extraout_r0;
+          if (__this->sliderImg != (UIImage *)0x0) {
+            __this_01 = (UIImage *)auStack_118;
+            UVar11 = UIImage::get_Rect(__this_01,__this->sliderImg);
+            FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d10 >> 0x20),fVar16),
+                           CONCAT44(extraout_r0,extraout_r0),2);
+            UStack_98.m_Rect.m_XMin = (float)auStack_118._0_4_;
+            UStack_98.m_Rect.m_YMin = (float)auStack_118._4_4_;
+            UStack_98.m_Rect.m_Width = (float)auStack_118._8_4_;
+            UStack_98.m_Rect.m_Height = (float)auStack_118._12_4_;
+            UVar11.m_XMin = UnityEngine.Rect::get_height(UVar11,method_00);
+            UVar11.m_YMin = (float)extraout_var_00._0_4_;
+            UVar11.m_Width = (float)extraout_var_00._4_4_;
+            UVar11.m_Height = (float)extraout_var_00._8_4_;
             uStack_1ac = 0;
-            uStack_128 = uVar7;
-            uStack_124 = uVar12;
-            uStack_120 = uVar10;
-            uStack_11c = uVar13;
-            UnityEngine.Rect::_ctor(&uStack_128,(int)uVar15,unaff_r10,plVar4);
-            uVar14 = uStack_11c;
-            if (iStack_19c != 0) {
-              uStack_1b0 = uStack_11c;
+            fStack_1b0 = extraout_r0_01;
+            pvStack_128 = pvVar12;
+            fStack_124 = fVar13;
+            pvStack_120 = pvVar14;
+            fStack_11c = fVar15;
+            UnityEngine.Rect::_ctor(UVar11,left,top,width,height,&pvStack_128);
+            fVar10 = fStack_11c;
+            unaff_r8 = extraout_r0;
+            if (pUStack_19c != (UIImage *)0x0) {
+              fStack_1b0 = fStack_11c;
               uStack_1ac = 0;
-              UIImage::set_Rect(iStack_19c,uStack_128,uStack_124,uStack_120);
-              plVar4 = &lStack_98;
-              unaff_r8 = uVar14;
-              if (*(int *)(param_1 + 0x5c) != 0) {
-                UIImage::get_Rect(&lStack_138,*(int *)(param_1 + 0x5c),0);
-                lStack_98 = lStack_138;
-                uStack_90 = uStack_130;
-                plVar5 = (longlong *)UnityEngine.Rect::get_x(plVar4,0);
-                if (*(int *)(param_1 + 0x5c) != 0) {
-                  plVar4 = &lStack_148;
-                  UIImage::get_Rect(plVar4,*(int *)(param_1 + 0x5c),0);
-                  lStack_a8 = lStack_148;
-                  uStack_a0 = uStack_140;
-                  uVar14 = UnityEngine.Rect::get_width(&lStack_a8,0);
-                  if (*(int *)(param_1 + 0x58) != 0) {
-                    uVar16 = *(undefined4 *)(param_1 + 0x68);
-                    UIImage::get_Rect(&lStack_158,*(int *)(param_1 + 0x58),0);
-                    uVar15 = FloatVectorMult(CONCAT44(uVar14,uVar14),
-                                             CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),uVar16),2,
+              UIImage::set_Rect(pUStack_19c,UVar11,pvStack_128);
+              pUVar6 = &UStack_98;
+              unaff_r8 = fVar10;
+              if (__this->sliderImg != (UIImage *)0x0) {
+                UVar11 = UIImage::get_Rect((UIImage *)(auStack_148 + 0x10),__this->sliderImg);
+                UStack_98.klass = (void *)auStack_148._16_4_;
+                UStack_98.monitor = (void *)auStack_148._20_4_;
+                UStack_98.m_Parent = (void *)auStack_148._24_4_;
+                UStack_98.m_Id = auStack_148._28_4_;
+                UnityEngine.Rect::get_x(UVar11,pUVar6);
+                __this_01 = extraout_r0_02;
+                if (__this->sliderImg != (UIImage *)0x0) {
+                  pUVar6 = (UIImage *)auStack_148;
+                  UVar11 = UIImage::get_Rect(pUVar6,__this->sliderImg);
+                  lStack_a8 = auStack_148._0_8_;
+                  pvStack_a0 = (void *)auStack_148._8_4_;
+                  fStack_9c = (float)auStack_148._12_4_;
+                  UnityEngine.Rect::get_width(UVar11,&lStack_a8);
+                  if (__this->sliderScaleFGImg != (UIImage *)0x0) {
+                    fVar10 = __this->sliderWidthFactor;
+                    UVar11 = UIImage::get_Rect((UIImage *)(auStack_168 + 0x10),
+                                               __this->sliderScaleFGImg);
+                    uVar17 = FloatVectorMult(CONCAT44(extraout_r0_03,extraout_r0_03),
+                                             CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),fVar10),2,
                                              0x20);
-                    uVar15 = FloatVectorAdd(CONCAT44(plVar5,plVar5),uVar15,2);
-                    lStack_b8 = lStack_158;
-                    uStack_b0 = uStack_150;
-                    uVar14 = UnityEngine.Rect::get_x(&lStack_b8,0);
-                    plVar5 = *(longlong **)(param_1 + 0x58);
-                    if (plVar5 != (longlong *)0x0) {
-                      plVar4 = &lStack_168;
-                      UIImage::get_Rect(plVar4,plVar5,0);
-                      lStack_c8 = lStack_168;
-                      uStack_c0 = uStack_160;
-                      unaff_r8 = UnityEngine.Rect::get_x(&lStack_c8,0);
-                      if (*(int *)(param_1 + 0x58) != 0) {
-                        plVar9 = (longlong *)0x0;
-                        UIImage::get_Rect(&lStack_178,*(int *)(param_1 + 0x58),0);
-                        lStack_d8 = lStack_178;
-                        uStack_d0 = uStack_170;
-                        plVar4 = (longlong *)UnityEngine.Rect::get_y(&lStack_d8,0);
-                        if (*(int *)(param_1 + 0x58) != 0) {
-                          uVar15 = FloatVectorSub(uVar15,CONCAT44(uVar14,uVar14),2,0x20);
-                          UIImage::get_Rect(&lStack_188,*(int *)(param_1 + 0x58),0);
-                          lStack_e8 = lStack_188;
-                          uStack_e0 = uStack_180;
-                          uStack_1b0 = UnityEngine.Rect::get_height(&lStack_e8,0);
+                    uVar17 = FloatVectorAdd(CONCAT44(extraout_r0_02,extraout_r0_02),uVar17,2);
+                    lStack_b8 = auStack_168._16_8_;
+                    pvStack_b0 = (void *)auStack_168._24_4_;
+                    fStack_ac = (float)auStack_168._28_4_;
+                    UnityEngine.Rect::get_x(UVar11,&lStack_b8);
+                    __this_01 = __this->sliderScaleFGImg;
+                    if (__this_01 != (UIImage *)0x0) {
+                      pUVar6 = (UIImage *)auStack_168;
+                      UVar11 = UIImage::get_Rect(pUVar6,__this_01);
+                      lStack_c8 = auStack_168._0_8_;
+                      pvStack_c0 = (void *)auStack_168._8_4_;
+                      fStack_bc = (float)auStack_168._12_4_;
+                      UnityEngine.Rect::get_x(UVar11,&lStack_c8);
+                      unaff_r8 = extraout_r0_05;
+                      if (__this->sliderScaleFGImg != (UIImage *)0x0) {
+                        method_00 = (UnityEngine_Rect *)0x0;
+                        UVar11 = UIImage::get_Rect((UIImage *)(auStack_188 + 0x10),
+                                                   __this->sliderScaleFGImg);
+                        lStack_d8 = auStack_188._16_8_;
+                        pvStack_d0 = (void *)auStack_188._24_4_;
+                        fStack_cc = (float)auStack_188._28_4_;
+                        UnityEngine.Rect::get_y(UVar11,&lStack_d8);
+                        pUVar6 = extraout_r0_06;
+                        if (__this->sliderScaleFGImg != (UIImage *)0x0) {
+                          FloatVectorSub(uVar17,CONCAT44(extraout_r0_04,extraout_r0_04),2,0x20);
+                          UVar11 = UIImage::get_Rect((UIImage *)auStack_188,__this->sliderScaleFGImg
+                                                    );
+                          auStack_f8._16_8_ = auStack_188._0_8_;
+                          pvStack_e0 = (void *)auStack_188._8_4_;
+                          fStack_dc = (float)auStack_188._12_4_;
+                          __this_02.m_XMin = UnityEngine.Rect::get_height(UVar11,auStack_f8 + 0x10);
+                          __this_02.m_YMin = (float)extraout_var_01._0_4_;
+                          __this_02.m_Width = (float)extraout_var_01._4_4_;
+                          __this_02.m_Height = (float)extraout_var_01._8_4_;
                           uStack_1ac = 0;
-                          uStack_198 = uVar7;
-                          uStack_194 = uVar12;
-                          uStack_190 = uVar10;
-                          uStack_18c = uVar13;
-                          UnityEngine.Rect::_ctor(&uStack_198,unaff_r8,plVar4,(int)uVar15);
-                          uStack_1b0 = uStack_18c;
+                          pvStack_198 = pvVar12;
+                          fStack_194 = fVar13;
+                          pvStack_190 = pvVar14;
+                          fStack_18c = fVar15;
+                          UnityEngine.Rect::_ctor
+                                    (__this_02,left_00,top_00,width_00,height_00,&pvStack_198);
+                          fStack_1b0 = fStack_18c;
                           uStack_1ac = 0;
-                          UIControlVisible::SetClip(plVar5,uStack_198,uStack_194,uStack_190);
+                          UIControlVisible::SetClip
+                                    ((UIControlVisible *)__this_01,__this_02,pvStack_198);
                           return;
                         }
                       }
@@ -1014,74 +1100,67 @@ void UISliderCustomize::Update(int param_1)
       }
     }
   }
-  uVar15 = func_0x00e899f0();
-  uVar10 = uStack_1b0;
-  uVar13 = (undefined4)((ulonglong)uVar15 >> 0x20);
-  iVar3 = (int)uVar15;
+  uVar17 = func_0x00e899f0();
+  fVar15 = fStack_1b0;
+  uVar4 = (undefined4)((ulonglong)uVar17 >> 0x20);
+  pUVar2 = (UIPanelX *)uVar17;
   uStack_1b4 = 0x8f9f3;
-  uStack_1d0 = unaff_r8;
-  uStack_1cc = unaff_r10;
-  plStack_1c8 = plVar9;
-  iStack_1c4 = param_1;
-  plStack_1c0 = plVar5;
-  plStack_1bc = plVar4;
+  fStack_1d0 = unaff_r8;
+  pUStack_1c8 = method_00;
+  pUStack_1c4 = __this;
+  pUStack_1c0 = __this_01;
+  pUStack_1bc = pUVar6;
   puStack_1b8 = auStack_50 + 0x48;
-  if (*(int *)(iVar3 + 0x50) != 0) {
+  if (pUVar2[1].m_Rect.m_YMin != 0.0) {
     func_0x00e97d5c(&uStack_1d8,8);
-    uStack_1f0 = uVar10;
-    uStack_1ec = uStack_1ac;
-    uStack_1e8 = uStack_1a8;
-    uStack_1e4 = uStack_1a4;
-    uStack_1e0 = uStack_1a0;
-    puStack_1dc = puStack_1d4;
-    (*(code *)*puStack_1d4)(uStack_1d8,uVar13,extraout_r2,extraout_r3);
-    uStack_1f0 = uVar10;
-    uStack_1ec = uStack_1ac;
-    uStack_1e8 = uStack_1a8;
-    uStack_1e4 = uStack_1a4;
-    uStack_1e0 = uStack_1a0;
-    UIPanelX::HandleInput(iVar3,uVar13,extraout_r2,extraout_r3);
+    (*(code *)*puStack_1d4)(uStack_1d8,uVar4,extraout_r2,extraout_r3);
+    touch.deltaPosition.y = (float)uStack_1ac;
+    touch.deltaPosition.x = fVar15;
+    touch.deltaTime = (float)uStack_1a8;
+    touch.tapCount = uStack_1a4;
+    touch.phase = uStack_1a0;
+    touch.position.x = (float)extraout_r2;
+    touch.fingerId = uVar4;
+    touch.position.y = (float)extraout_r3;
+    UIPanelX::HandleInput(pUVar2,touch,puStack_1d4);
     return;
   }
-  iVar6 = func_0x00e899f0();
+  uVar18 = func_0x00e899f0();
+  __this_00 = (UIControl *)((ulonglong)uVar18 >> 0x20);
+  iVar3 = (int)uVar18;
   uStack_1f4 = 0x8fa67;
-  uVar10 = extraout_s0;
-  uStack_214 = uVar7;
-  uStack_210 = uVar12;
-  uStack_208 = unaff_r10;
-  plStack_200 = plVar5;
+  pvStack_214 = pvVar12;
+  fStack_210 = fVar13;
+  pUStack_200 = __this_01;
   ppuStack_1f8 = &puStack_1b8;
   if (cRam0141c6f8 == '\0') {
-    iStack_204 = iVar3;
-    uStack_1fc = uVar13;
-    uVar7 = func_0x00e8e7f8(0x150);
-    uVar15 = CONCAT44(uStack_1fc,iStack_204);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar7;
+    pUStack_204 = pUVar2;
+    uStack_1fc = uVar4;
+    uVar4 = func_0x00e8e7f8(0x150);
+    uVar17 = CONCAT44(uStack_1fc,pUStack_204);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar4;
     cRam0141c6f8 = '\x01';
-    uVar10 = extraout_s0_00;
   }
-  uStack_1fc = (undefined4)((ulonglong)uVar15 >> 0x20);
-  iStack_204 = (int)uVar15;
-  if (extraout_r1 != *(int *)(iVar6 + 0x50)) {
-    if (extraout_r1 == 0) goto LAB_0008fb64;
-    iVar3 = *(int *)(iVar6 + 8);
-    uVar7 = UIControl::get_Id(extraout_r1,0);
-    uVar15 = CONCAT44(uStack_1fc,iStack_204);
-    if (iVar3 == 0) goto LAB_0008fb64;
-    func_0x00e97d9c(&uStack_21c,1,*(undefined4 *)PTR_DAT_0127d394,iVar3);
-    uVar15 = FixedToFP(CONCAT44(uVar7,uVar7),0,0,0,0x20);
-    pcVar8 = (code *)*puStack_218;
-    uVar7 = (undefined4)uVar15;
-    uVar10 = uVar7;
+  uStack_1fc = (undefined4)((ulonglong)uVar17 >> 0x20);
+  pUStack_204 = (UIPanelX *)uVar17;
+  if (__this_00 != *(UIControl **)(iVar3 + 0x50)) {
+    if (__this_00 == (UIControl *)0x0) goto LAB_0008fb64;
+    iVar8 = *(int *)(iVar3 + 8);
+    iVar5 = UIControl::get_Id(__this_00,(void *)0x0);
+    uVar17 = CONCAT44(uStack_1fc,pUStack_204);
+    if (iVar8 == 0) goto LAB_0008fb64;
+    func_0x00e97d9c(&uStack_21c,1,*(undefined4 *)PTR_DAT_0127d394,iVar8);
+    uVar17 = FixedToFP(CONCAT44(iVar5,iVar5),0,0,0,0x20);
+    pcVar9 = (code *)*puStack_218;
+    uVar4 = (undefined4)uVar17;
     goto LAB_0008fb56;
   }
   if (extraout_r2_00 == 3) {
-    uVar11 = FPToFixed(CONCAT44(extraout_r3_00,extraout_r3_00),0,0,3,0x20);
-    uVar10 = (undefined4)uVar11;
-    *(undefined4 *)(iVar6 + 0x4c) = uVar10;
-    if (*(int *)(iVar6 + 8) == 0) {
-      uVar10 = func_0x00e899f0();
-      uVar15 = CONCAT44(uStack_1fc,iStack_204);
+    uVar18 = FPToFixed(CONCAT44(extraout_r3_00,extraout_r3_00),0,0,3,0x20);
+    *(int *)(iVar3 + 0x4c) = (int)uVar18;
+    if (*(int *)(iVar3 + 8) == 0) {
+      func_0x00e899f0();
+      uVar17 = CONCAT44(uStack_1fc,pUStack_204);
       goto LAB_0008fb20;
     }
   }
@@ -1090,52 +1169,55 @@ LAB_0008fb20:
     if (extraout_r2_00 != 4) {
       return;
     }
-    if (*(int *)(iVar6 + 8) == 0) {
+    if (*(int *)(iVar3 + 8) == 0) {
 LAB_0008fb64:
-      uStack_1fc = (undefined4)((ulonglong)uVar15 >> 0x20);
-      iStack_204 = (int)uVar15;
-      iVar3 = func_0x00e899f0();
+      uStack_1fc = (undefined4)((ulonglong)uVar17 >> 0x20);
+      pUStack_204 = (UIPanelX *)uVar17;
+      uVar17 = func_0x00e899f0();
+      puVar7 = (undefined *)((ulonglong)uVar17 >> 0x20);
+      pUVar2 = (UIPanelX *)uVar17;
       if (cRam0141c6fc == '\0') {
-        uVar7 = func_0x00e8e7f8(0x3c7);
-        *(undefined4 *)PTR_DAT_0127d3a8 = uVar7;
-        uVar7 = func_0x00e8e7f8(0x147);
-        *(undefined4 *)PTR_DAT_0127d3a0 = uVar7;
-        uVar7 = func_0x00e8e7f8(0x392);
-        *(undefined4 *)PTR_DAT_0127d3ac = uVar7;
+        uVar4 = func_0x00e8e7f8(0x3c7);
+        *(undefined4 *)PTR_DAT_0127d3a8 = uVar4;
+        uVar4 = func_0x00e8e7f8(0x147);
+        *(undefined4 *)PTR_DAT_0127d3a0 = uVar4;
+        uVar4 = func_0x00e8e7f8(0x392);
+        puVar7 = PTR_DAT_0127d3ac;
+        *(undefined4 *)PTR_DAT_0127d3ac = uVar4;
         cRam0141c6fc = '\x01';
       }
-      *(undefined4 *)(iVar3 + 0x80) = 0xffffffff;
-      UIPanelX::_ctor(iVar3);
-      uVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
-      UINumericButton::_ctor();
-      *(undefined4 *)(iVar3 + 0x40) = uVar7;
-      puVar1 = PTR_DAT_0127d3a0;
-      uVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-      UIImage::_ctor(uVar7,0);
-      *(undefined4 *)(iVar3 + 0x3c) = uVar7;
-      puVar2 = PTR_DAT_0127d3ac;
-      uVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar3 + 0x44) = uVar7;
-      uVar7 = func_0x00e919f4(*(undefined4 *)puVar2);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar3 + 0x48) = uVar7;
-      uVar7 = func_0x00e919f4(*(undefined4 *)puVar2);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar3 + 0x4c) = uVar7;
-      uVar7 = func_0x00e919f4(*(undefined4 *)puVar1);
-      UIImage::_ctor(uVar7,0);
-      *(undefined4 *)(iVar3 + 0x50) = uVar7;
+      pUVar2[2].m_Parent = (void *)0xffffffff;
+      UIPanelX::_ctor(pUVar2,puVar7);
+      uVar17 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
+      UINumericButton::_ctor((UINumericButton *)uVar17,(void *)((ulonglong)uVar17 >> 0x20));
+      pUVar2[1].monitor = (UINumericButton *)uVar17;
+      puVar7 = PTR_DAT_0127d3a0;
+      pUVar6 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+      UIImage::_ctor(pUVar6,(void *)0x0);
+      pUVar2[1].klass = pUVar6;
+      puVar1 = PTR_DAT_0127d3ac;
+      uVar17 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
+      UINumeric::_ctor((UINumeric *)uVar17,(void *)((ulonglong)uVar17 >> 0x20));
+      pUVar2[1].m_Parent = (UINumeric *)uVar17;
+      uVar17 = func_0x00e919f4(*(undefined4 *)puVar1);
+      UINumeric::_ctor((UINumeric *)uVar17,(void *)((ulonglong)uVar17 >> 0x20));
+      pUVar2[1].m_Id = (int)(UINumeric *)uVar17;
+      uVar17 = func_0x00e919f4(*(undefined4 *)puVar1);
+      UINumeric::_ctor((UINumeric *)uVar17,(void *)((ulonglong)uVar17 >> 0x20));
+      pUVar2[1].m_Rect.m_XMin = (float)(UINumeric *)uVar17;
+      pUVar6 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar7);
+      UIImage::_ctor(pUVar6,(void *)0x0);
+      pUVar2[1].m_Rect.m_YMin = (float)pUVar6;
       return;
     }
   }
-  uStack_1fc = (undefined4)((ulonglong)uVar15 >> 0x20);
-  iStack_204 = (int)uVar15;
-  uVar10 = func_0x00e97d9c(uVar10,&uStack_21c,1,*(undefined4 *)PTR_DAT_0127d394);
-  pcVar8 = (code *)*puStack_218;
-  uVar7 = extraout_r3_00;
+  uStack_1fc = (undefined4)((ulonglong)uVar17 >> 0x20);
+  pUStack_204 = (UIPanelX *)uVar17;
+  func_0x00e97d9c(&uStack_21c,1,*(undefined4 *)PTR_DAT_0127d394);
+  pcVar9 = (code *)*puStack_218;
+  uVar4 = extraout_r3_00;
 LAB_0008fb56:
-  (*pcVar8)(uVar10,uStack_21c,iVar6,0,uVar7,uStack_1f0,puStack_218);
+  (*pcVar9)(uStack_21c,iVar3,0,uVar4,in_stack_fffffe10,puStack_218);
   return;
 }
 
@@ -1144,112 +1226,135 @@ LAB_0008fb56:
 // bool UISliderCustomize__HandleInput (UISliderCustomize_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x8b9f4
 
-void UISliderCustomize::HandleInput
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UISliderCustomize::HandleInput(UISliderCustomize *__this,UITouchInner touch,void *method)
 
 {
+  UITouchInner touch_00;
   undefined *puVar1;
-  undefined *puVar2;
-  int iVar3;
-  undefined4 uVar4;
-  int extraout_r1;
+  bool bVar2;
+  undefined1 uVar3;
+  undefined1 extraout_r0;
+  int iVar4;
+  undefined4 uVar5;
+  UIControl *pUVar6;
+  int iVar7;
+  UIPanelX *__this_00;
+  UIImage *pUVar8;
+  UIControl *__this_01;
+  undefined *puVar9;
   int extraout_r2;
   undefined4 extraout_r3;
-  int iVar5;
-  code *pcVar6;
+  int iVar10;
+  code *pcVar11;
   undefined4 extraout_s0;
   undefined4 extraout_s0_00;
-  undefined4 uVar7;
-  undefined8 uVar8;
+  undefined4 extraout_s0_01;
+  undefined4 uVar12;
+  undefined8 uVar13;
   undefined4 uStack_6c;
   undefined4 *puStack_68;
-  undefined4 uStack_40;
+  undefined4 in_stack_ffffffc0;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
-  if (*(int *)(param_1 + 0x50) != 0) {
+  if (__this->m_scroller != (UIScroller *)0x0) {
     func_0x00e97d5c(&uStack_28,8);
-    (*(code *)*puStack_24)(uStack_28,param_2,param_3,param_4);
-    UIPanelX::HandleInput(param_1,param_2,param_3,param_4);
-    return;
+    (*(code *)*puStack_24)(uStack_28);
+    touch_00.position.x = touch.position.x;
+    touch_00.fingerId = touch.fingerId;
+    touch_00.position.y = touch.position.y;
+    touch_00.deltaPosition.x = (float)touch.deltaPosition.x;
+    touch_00.deltaPosition.y = (float)touch.deltaPosition.y;
+    touch_00.deltaTime = touch.deltaTime;
+    touch_00.tapCount = touch.tapCount;
+    touch_00.phase = touch.phase;
+    bVar2 = UIPanelX::HandleInput((UIPanelX *)__this,touch_00,puStack_24);
+    return bVar2;
   }
-  iVar3 = func_0x00e899f0();
-  uVar4 = extraout_s0;
+  iVar4 = func_0x00e899f0();
+  uVar5 = extraout_s0;
   if (cRam0141c6f8 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar4;
+    uVar5 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar5;
     cRam0141c6f8 = '\x01';
-    uVar4 = extraout_s0_00;
+    uVar5 = extraout_s0_00;
   }
-  if (extraout_r1 != *(int *)(iVar3 + 0x50)) {
-    if (extraout_r1 == 0) goto LAB_0008fb64;
-    iVar5 = *(int *)(iVar3 + 8);
-    uVar4 = UIControl::get_Id(extraout_r1,0);
-    if (iVar5 == 0) goto LAB_0008fb64;
-    func_0x00e97d9c(&uStack_6c,1,*(undefined4 *)PTR_DAT_0127d394,iVar5);
-    uVar8 = FixedToFP(CONCAT44(uVar4,uVar4),0,0,0,0x20);
-    pcVar6 = (code *)*puStack_68;
-    uVar4 = (undefined4)uVar8;
-    uVar7 = uVar4;
+  pUVar6 = *(UIControl **)(iVar4 + 0x50);
+  if (__this_01 != pUVar6) {
+    if (__this_01 == (UIControl *)0x0) goto LAB_0008fb64;
+    iVar10 = *(int *)(iVar4 + 8);
+    iVar7 = UIControl::get_Id(__this_01,(void *)0x0);
+    if (iVar10 == 0) goto LAB_0008fb64;
+    func_0x00e97d9c(&uStack_6c,1,*(undefined4 *)PTR_DAT_0127d394,iVar10);
+    uVar13 = FixedToFP(CONCAT44(iVar7,iVar7),0,0,0,0x20);
+    pcVar11 = (code *)*puStack_68;
+    uVar5 = (undefined4)uVar13;
+    uVar12 = uVar5;
     goto LAB_0008fb56;
   }
   if (extraout_r2 == 3) {
-    uVar8 = FPToFixed(CONCAT44(extraout_r3,extraout_r3),0,0,3,0x20);
-    uVar4 = (undefined4)uVar8;
-    *(undefined4 *)(iVar3 + 0x4c) = uVar4;
-    if (*(int *)(iVar3 + 8) == 0) {
-      uVar4 = func_0x00e899f0();
+    uVar13 = FPToFixed(CONCAT44(extraout_r3,extraout_r3),0,0,3,0x20);
+    uVar5 = (undefined4)uVar13;
+    *(undefined4 *)(iVar4 + 0x4c) = uVar5;
+    if (*(int *)(iVar4 + 8) == 0) {
+      pUVar6 = (UIControl *)func_0x00e899f0();
+      uVar5 = extraout_s0_01;
       goto LAB_0008fb20;
     }
   }
   else {
 LAB_0008fb20:
     if (extraout_r2 != 4) {
-      return;
+      return (bool)(char)pUVar6;
     }
-    if (*(int *)(iVar3 + 8) == 0) {
+    if (*(int *)(iVar4 + 8) == 0) {
 LAB_0008fb64:
-      iVar3 = func_0x00e899f0();
+      uVar13 = func_0x00e899f0();
+      puVar9 = (undefined *)((ulonglong)uVar13 >> 0x20);
+      __this_00 = (UIPanelX *)uVar13;
       if (cRam0141c6fc == '\0') {
-        uVar4 = func_0x00e8e7f8(0x3c7);
-        *(undefined4 *)PTR_DAT_0127d3a8 = uVar4;
-        uVar4 = func_0x00e8e7f8(0x147);
-        *(undefined4 *)PTR_DAT_0127d3a0 = uVar4;
-        uVar4 = func_0x00e8e7f8(0x392);
-        *(undefined4 *)PTR_DAT_0127d3ac = uVar4;
+        uVar5 = func_0x00e8e7f8(0x3c7);
+        *(undefined4 *)PTR_DAT_0127d3a8 = uVar5;
+        uVar5 = func_0x00e8e7f8(0x147);
+        *(undefined4 *)PTR_DAT_0127d3a0 = uVar5;
+        uVar5 = func_0x00e8e7f8(0x392);
+        puVar9 = PTR_DAT_0127d3ac;
+        *(undefined4 *)PTR_DAT_0127d3ac = uVar5;
         cRam0141c6fc = '\x01';
       }
-      *(undefined4 *)(iVar3 + 0x80) = 0xffffffff;
-      UIPanelX::_ctor(iVar3);
-      uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
-      UINumericButton::_ctor();
-      *(undefined4 *)(iVar3 + 0x40) = uVar4;
-      puVar1 = PTR_DAT_0127d3a0;
-      uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-      UIImage::_ctor(uVar4,0);
-      *(undefined4 *)(iVar3 + 0x3c) = uVar4;
-      puVar2 = PTR_DAT_0127d3ac;
-      uVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar3 + 0x44) = uVar4;
-      uVar4 = func_0x00e919f4(*(undefined4 *)puVar2);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar3 + 0x48) = uVar4;
-      uVar4 = func_0x00e919f4(*(undefined4 *)puVar2);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar3 + 0x4c) = uVar4;
-      uVar4 = func_0x00e919f4(*(undefined4 *)puVar1);
-      UIImage::_ctor(uVar4,0);
-      *(undefined4 *)(iVar3 + 0x50) = uVar4;
-      return;
+      __this_00[2].m_Parent = (void *)0xffffffff;
+      UIPanelX::_ctor(__this_00,puVar9);
+      uVar13 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
+      UINumericButton::_ctor((UINumericButton *)uVar13,(void *)((ulonglong)uVar13 >> 0x20));
+      __this_00[1].monitor = (UINumericButton *)uVar13;
+      puVar9 = PTR_DAT_0127d3a0;
+      pUVar8 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+      UIImage::_ctor(pUVar8,(void *)0x0);
+      __this_00[1].klass = pUVar8;
+      puVar1 = PTR_DAT_0127d3ac;
+      uVar13 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
+      UINumeric::_ctor((UINumeric *)uVar13,(void *)((ulonglong)uVar13 >> 0x20));
+      __this_00[1].m_Parent = (UINumeric *)uVar13;
+      uVar13 = func_0x00e919f4(*(undefined4 *)puVar1);
+      UINumeric::_ctor((UINumeric *)uVar13,(void *)((ulonglong)uVar13 >> 0x20));
+      __this_00[1].m_Id = (int)(UINumeric *)uVar13;
+      uVar13 = func_0x00e919f4(*(undefined4 *)puVar1);
+      UINumeric::_ctor((UINumeric *)uVar13,(void *)((ulonglong)uVar13 >> 0x20));
+      __this_00[1].m_Rect.m_XMin = (float)(UINumeric *)uVar13;
+      pUVar8 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar9);
+      UIImage::_ctor(pUVar8,(void *)0x0);
+      __this_00[1].m_Rect.m_YMin = (float)pUVar8;
+      return (bool)extraout_r0;
     }
   }
-  uVar7 = func_0x00e97d9c(uVar4,&uStack_6c,1,*(undefined4 *)PTR_DAT_0127d394);
-  pcVar6 = (code *)*puStack_68;
-  uVar4 = extraout_r3;
+  uVar12 = func_0x00e97d9c(uVar5,&uStack_6c,1,*(undefined4 *)PTR_DAT_0127d394);
+  pcVar11 = (code *)*puStack_68;
+  uVar5 = extraout_r3;
 LAB_0008fb56:
-  (*pcVar6)(uVar7,uStack_6c,iVar3,0,uVar4,uStack_40,puStack_68);
-  return;
+  uVar3 = (*pcVar11)(uVar12,uStack_6c,iVar4,0,uVar5,in_stack_ffffffc0,puStack_68);
+  return (bool)uVar3;
 }
 
 
@@ -1257,90 +1362,103 @@ LAB_0008fb56:
 // void UISliderCustomize__HandleEvent (UISliderCustomize_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x8ba68
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UISliderCustomize::HandleEvent
-               (int param_1,int param_2,int param_3,undefined4 param_4,undefined4 param_5)
+               (UISliderCustomize *__this,UIControl *control,int command,float wparam,float lparam,
+               void *method)
 
 {
   undefined *puVar1;
-  undefined *puVar2;
-  undefined4 uVar3;
-  int iVar4;
-  code *pcVar5;
-  undefined8 uVar6;
+  undefined4 uVar2;
+  int iVar3;
+  UIPanelX *__this_00;
+  UIImage *pUVar4;
+  undefined *puVar5;
+  void *pvVar6;
+  code *pcVar7;
+  float extraout_s0;
+  undefined8 uVar8;
+  undefined4 in_stack_00000000;
   undefined4 uStack_2c;
   undefined4 *puStack_28;
   
   if (cRam0141c6f8 == '\0') {
-    uVar3 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar3;
+    uVar2 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar2;
     cRam0141c6f8 = '\x01';
+    wparam = extraout_s0;
   }
-  if (param_2 != *(int *)(param_1 + 0x50)) {
-    if (param_2 == 0) goto LAB_0008fb64;
-    iVar4 = *(int *)(param_1 + 8);
-    uVar3 = UIControl::get_Id(param_2,0);
-    if (iVar4 == 0) goto LAB_0008fb64;
-    func_0x00e97d9c(&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394,iVar4);
-    uVar6 = FixedToFP(CONCAT44(uVar3,uVar3),0,0,0,0x20);
-    pcVar5 = (code *)*puStack_28;
-    param_4 = (undefined4)uVar6;
-    uVar3 = param_4;
+  if ((UIScroller *)control != __this->m_scroller) {
+    if (control == (UIControl *)0x0) goto LAB_0008fb64;
+    pvVar6 = __this->m_Parent;
+    iVar3 = UIControl::get_Id(control,(void *)0x0);
+    if (pvVar6 == (void *)0x0) goto LAB_0008fb64;
+    func_0x00e97d9c(&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394,pvVar6);
+    uVar8 = FixedToFP(CONCAT44(iVar3,iVar3),0,0,0,0x20);
+    pcVar7 = (code *)*puStack_28;
+    method = (void *)uVar8;
+    pvVar6 = method;
     goto LAB_0008fb56;
   }
-  if (param_3 == 3) {
-    uVar6 = FPToFixed(CONCAT44(param_4,param_4),0,0,3,0x20);
-    *(int *)(param_1 + 0x4c) = (int)uVar6;
-    if (*(int *)(param_1 + 8) == 0) {
-      func_0x00e899f0();
+  if (command == 3) {
+    uVar8 = FPToFixed(CONCAT44(method,method),0,0,3,0x20);
+    wparam = (float)uVar8;
+    __this->m_selectIndex = (int)wparam;
+    if (__this->m_Parent == (void *)0x0) {
+      wparam = (float)func_0x00e899f0();
       goto LAB_0008fb20;
     }
   }
   else {
 LAB_0008fb20:
-    if (param_3 != 4) {
+    if (command != 4) {
       return;
     }
-    if (*(int *)(param_1 + 8) == 0) {
+    if (__this->m_Parent == (void *)0x0) {
 LAB_0008fb64:
-      iVar4 = func_0x00e899f0();
+      uVar8 = func_0x00e899f0();
+      puVar5 = (undefined *)((ulonglong)uVar8 >> 0x20);
+      __this_00 = (UIPanelX *)uVar8;
       if (cRam0141c6fc == '\0') {
-        uVar3 = func_0x00e8e7f8(0x3c7);
-        *(undefined4 *)PTR_DAT_0127d3a8 = uVar3;
-        uVar3 = func_0x00e8e7f8(0x147);
-        *(undefined4 *)PTR_DAT_0127d3a0 = uVar3;
-        uVar3 = func_0x00e8e7f8(0x392);
-        *(undefined4 *)PTR_DAT_0127d3ac = uVar3;
+        uVar2 = func_0x00e8e7f8(0x3c7);
+        *(undefined4 *)PTR_DAT_0127d3a8 = uVar2;
+        uVar2 = func_0x00e8e7f8(0x147);
+        *(undefined4 *)PTR_DAT_0127d3a0 = uVar2;
+        uVar2 = func_0x00e8e7f8(0x392);
+        puVar5 = PTR_DAT_0127d3ac;
+        *(undefined4 *)PTR_DAT_0127d3ac = uVar2;
         cRam0141c6fc = '\x01';
       }
-      *(undefined4 *)(iVar4 + 0x80) = 0xffffffff;
-      UIPanelX::_ctor(iVar4);
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
-      UINumericButton::_ctor();
-      *(undefined4 *)(iVar4 + 0x40) = uVar3;
-      puVar1 = PTR_DAT_0127d3a0;
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-      UIImage::_ctor(uVar3,0);
-      *(undefined4 *)(iVar4 + 0x3c) = uVar3;
-      puVar2 = PTR_DAT_0127d3ac;
-      uVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar4 + 0x44) = uVar3;
-      uVar3 = func_0x00e919f4(*(undefined4 *)puVar2);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar4 + 0x48) = uVar3;
-      uVar3 = func_0x00e919f4(*(undefined4 *)puVar2);
-      UINumeric::_ctor();
-      *(undefined4 *)(iVar4 + 0x4c) = uVar3;
-      uVar3 = func_0x00e919f4(*(undefined4 *)puVar1);
-      UIImage::_ctor(uVar3,0);
-      *(undefined4 *)(iVar4 + 0x50) = uVar3;
+      __this_00[2].m_Parent = (void *)0xffffffff;
+      UIPanelX::_ctor(__this_00,puVar5);
+      uVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a8);
+      UINumericButton::_ctor((UINumericButton *)uVar8,(void *)((ulonglong)uVar8 >> 0x20));
+      __this_00[1].monitor = (UINumericButton *)uVar8;
+      puVar5 = PTR_DAT_0127d3a0;
+      pUVar4 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+      UIImage::_ctor(pUVar4,(void *)0x0);
+      __this_00[1].klass = pUVar4;
+      puVar1 = PTR_DAT_0127d3ac;
+      uVar8 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
+      UINumeric::_ctor((UINumeric *)uVar8,(void *)((ulonglong)uVar8 >> 0x20));
+      __this_00[1].m_Parent = (UINumeric *)uVar8;
+      uVar8 = func_0x00e919f4(*(undefined4 *)puVar1);
+      UINumeric::_ctor((UINumeric *)uVar8,(void *)((ulonglong)uVar8 >> 0x20));
+      __this_00[1].m_Id = (int)(UINumeric *)uVar8;
+      uVar8 = func_0x00e919f4(*(undefined4 *)puVar1);
+      UINumeric::_ctor((UINumeric *)uVar8,(void *)((ulonglong)uVar8 >> 0x20));
+      __this_00[1].m_Rect.m_XMin = (float)(UINumeric *)uVar8;
+      pUVar4 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar5);
+      UIImage::_ctor(pUVar4,(void *)0x0);
+      __this_00[1].m_Rect.m_YMin = (float)pUVar4;
       return;
     }
   }
-  uVar3 = func_0x00e97d9c(&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394);
-  pcVar5 = (code *)*puStack_28;
+  pvVar6 = (void *)func_0x00e97d9c(wparam,&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394);
+  pcVar7 = (code *)*puStack_28;
 LAB_0008fb56:
-  (*pcVar5)(uVar3,uStack_2c,param_1,0,param_4,param_5,puStack_28);
+  (*pcVar7)(pvVar6,uStack_2c,__this,0,method,in_stack_00000000,puStack_28);
   return;
 }
 

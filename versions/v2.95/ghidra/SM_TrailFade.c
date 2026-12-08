@@ -1,21 +1,23 @@
 // SM_TrailFade - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SM_TrailFade___ctor (SM_TrailFade_o* __this, const MethodInfo* method);
 // RVA 0x28e40
 
-void SM_TrailFade::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SM_TrailFade::_ctor(SM_TrailFade *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = 0x3dcccccd;
-  *(undefined4 *)(param_1 + 0x14) = 0x3dcccccd;
-  *(undefined4 *)(param_1 + 0x18) = 0x3dcccccd;
+  __this->fadeInTime = 0.1;
+  __this->stayTime = 0.1;
+  __this->fadeOutTime = 0.1;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -24,29 +26,83 @@ void SM_TrailFade::_ctor(int param_1)
 // void SM_TrailFade__Start (SM_TrailFade_o* __this, const MethodInfo* method);
 // RVA 0x28e58
 
-void SM_TrailFade::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SM_TrailFade::Start(SM_TrailFade *__this,void *method)
 
 {
+  UnityEngine_Color __this_00;
+  UnityEngine_Color __this_01;
+  UnityEngine_Color color;
+  UnityEngine_Color __this_02;
+  UnityEngine_Color color_00;
+  UnityEngine_Color __this_03;
+  UnityEngine_Color color_01;
+  UnityEngine_Color color_02;
   undefined4 uVar1;
-  int iVar2;
+  UnityEngine_Material *pUVar2;
   int iVar3;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  System_String *pSVar4;
   int unaff_r4;
-  code *pcVar4;
-  char *pcVar5;
-  undefined4 ****ppppuVar6;
-  undefined4 *puVar7;
-  float fVar8;
-  undefined8 uVar9;
+  int iVar5;
+  code *pcVar6;
+  char *pcVar7;
+  undefined4 ****ppppuVar8;
+  undefined4 *puVar9;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
   float fVar10;
-  undefined4 extraout_s3;
-  undefined4 extraout_s3_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s0_03;
+  undefined4 extraout_s0_04;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s1_04;
+  undefined4 extraout_s1_05;
+  undefined4 extraout_s1_06;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  float fVar11;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 extraout_s2_03;
+  undefined4 extraout_s2_04;
+  undefined4 extraout_s2_05;
+  undefined4 extraout_s2_06;
+  float extraout_s3;
+  float extraout_s3_00;
   undefined4 extraout_s3_01;
-  uint extraout_s5;
-  uint extraout_s5_00;
-  uint uVar12;
-  longlong lVar11;
-  uint extraout_s5_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  undefined4 extraout_s3_04;
+  float extraout_s3_05;
+  float extraout_s3_06;
+  undefined4 extraout_s3_07;
+  float extraout_s3_08;
+  float extraout_s3_09;
+  undefined8 extraout_d2;
+  undefined8 extraout_d2_00;
+  undefined8 extraout_d2_01;
+  undefined8 extraout_d2_02;
+  undefined8 uVar12;
+  undefined8 extraout_d2_03;
+  undefined8 extraout_d2_04;
   undefined4 uVar13;
+  undefined8 extraout_d2_05;
+  float b;
+  float b_00;
+  float b_01;
+  float b_02;
+  float a;
+  float a_00;
+  float a_01;
+  float a_02;
   undefined8 unaff_d8;
   undefined4 uVar14;
   undefined1 auStack_a0 [20];
@@ -56,160 +112,204 @@ void SM_TrailFade::Start(int param_1)
   undefined4 uStack_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
-  undefined4 uStack_30;
+  void *pvStack_30;
   undefined4 uStack_2c;
   undefined4 uStack_28;
   undefined4 **ppuStack_24;
   
-  puVar7 = &uStack_3c;
-  pcVar4 = (code *)0x141bdbc;
+  puVar9 = &uStack_3c;
+  pcVar6 = (code *)0x141bdbc;
   if (cRam0141bdbc == '\0') {
     uVar1 = func_0x00e8f1d0(0x69);
     *(undefined4 *)PTR_DAT_0127c8a4 = uVar1;
     cRam0141bdbc = '\x01';
   }
-  if (*(int *)(param_1 + 0x1c) != 0) {
-    iVar2 = UnityEngine.Renderer::get_material(*(int *)(param_1 + 0x1c),0);
+  if ((UnityEngine_Renderer *)__this->thisTrail != (UnityEngine_Renderer *)0x0) {
+    pUVar2 = UnityEngine.Renderer::get_material
+                       ((UnityEngine_Renderer *)__this->thisTrail,(void *)0x0);
     uStack_2c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     uStack_28 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     ppuStack_24 = *(undefined4 ***)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    uStack_30 = 0;
+    pvStack_30 = (void *)0x0;
     uStack_3c = 0x3f800000;
     uStack_38 = 0;
-    UnityEngine.Color::_ctor(&uStack_30,0x3f000000,0x3f000000,0x3f000000);
-    pcVar4 = (code *)0x0;
-    if (iVar2 != 0) {
+    __this_00.g = (float)extraout_s1;
+    __this_00.r = (float)extraout_s0;
+    __this_00.b = (float)extraout_s2;
+    __this_00.a = extraout_s3;
+    UnityEngine.Color::_ctor
+              (__this_00,(float)extraout_d2,(float)((ulonglong)extraout_d2 >> 0x20),b,a,&pvStack_30)
+    ;
+    pcVar6 = (code *)0x0;
+    if (pUVar2 != (UnityEngine_Material *)0x0) {
       uStack_3c = uStack_28;
       uStack_38 = ppuStack_24;
       uStack_34 = 0;
-      UnityEngine.Material::SetColor(iVar2,*(undefined4 *)PTR_DAT_0127c8a4,uStack_30,uStack_2c);
-      fVar10 = fRam0002cf28;
-      fVar8 = *(float *)(param_1 + 0x10);
-      if ((double)*(float *)(param_1 + 0x10) < dRam0002cf20) {
-        *(undefined4 *)(param_1 + 0x10) = 0x3c23d70a;
-        fVar8 = fVar10;
+      color_02.g = (float)extraout_s1_00;
+      color_02.r = (float)extraout_s0_00;
+      color_02.b = (float)extraout_s2_00;
+      color_02.a = extraout_s3_00;
+      UnityEngine.Material::SetColor(pUVar2,*(System_String **)PTR_DAT_0127c8a4,color_02,pvStack_30)
+      ;
+      fVar10 = __this->fadeInTime;
+      if (fVar10 < 0.01) {
+        fVar10 = 0.01;
+        __this->fadeInTime = 0.01;
       }
-      *(float *)(param_1 + 0x28) = *(float *)(param_1 + 0x20) / fVar8;
+      __this->percent = __this->timeElapsed / fVar10;
       return;
     }
   }
   func_0x00e899f0();
-  iVar3 = (*pcVar4)();
-  iVar2 = unaff_r4;
-  ppppuVar6 = apppuStack_8c;
+  iVar3 = (*pcVar6)();
+  iVar5 = unaff_r4;
+  ppppuVar8 = apppuStack_8c;
   if (SBORROW4((int)(apppuStack_8c + 0x21),0x84)) {
     uStack_40 = 0x2cf25;
-    ppppuVar6 = &ppppuStack_44;
-    puVar7 = (undefined4 *)auStack_a0;
-    pcVar4 = (code *)&UNK_0000ee78;
-    iVar2 = iVar3;
+    ppppuVar8 = &ppppuStack_44;
+    puVar9 = (undefined4 *)auStack_a0;
+    pcVar6 = (code *)&UNK_0000ee78;
+    iVar5 = iVar3;
     ppppuStack_44 = apppuStack_8c;
   }
-  pcVar5 = (char *)(((uint)pcVar4 & 0xffff | 0x13e0000) + 0x2cf48);
-  if (*pcVar5 == '\0') {
+  pcVar7 = (char *)(((uint)pcVar6 & 0xffff | 0x13e0000) + 0x2cf48);
+  if (*pcVar7 == '\0') {
     uVar1 = func_0x00e8f1d0(0x69,*(undefined1 *)(unaff_r4 + 0xb));
     *(undefined4 *)PTR_DAT_0127c8a4 = uVar1;
-    *pcVar5 = '\x01';
+    *pcVar7 = '\x01';
   }
   uVar14 = (undefined4)((ulonglong)unaff_d8 >> 0x20);
-  uVar13 = *(undefined4 *)(iVar2 + 0x20);
-  uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-  uVar9 = FloatVectorAdd(CONCAT44(uVar14,uVar13),CONCAT44(uVar1,uVar1),2);
-  fVar8 = (float)uVar9;
-  *(float *)(iVar2 + 0x20) = fVar8;
-  fVar10 = *(float *)(iVar2 + 0x10);
-  uVar9 = CONCAT44(extraout_s3,fVar10);
-  uVar12 = extraout_s5;
-  if (fVar8 <= fVar10) {
-    fVar8 = fVar8 / fVar10;
-    *(float *)(iVar2 + 0x28) = fVar8;
-    if (*(int *)(iVar2 + 0x1c) == 0) goto LAB_0002d140;
-    iVar3 = UnityEngine.Renderer::get_material(*(int *)(iVar2 + 0x1c),0);
-    uVar1 = *(undefined4 *)(iVar2 + 0x28);
-    puVar7[1] = 0;
-    puVar7[0xb] = 0;
-    puVar7[0xc] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-    puVar7[0xd] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-    puVar7[0xe] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    *puVar7 = uVar1;
-    fVar8 = (float)UnityEngine.Color::_ctor(uVar1,puVar7 + 0xb,0x3f000000,0x3f000000,0x3f000000);
-    if (iVar3 == 0) goto LAB_0002d140;
-    pcVar5 = (char *)puVar7[0xe];
-    *puVar7 = puVar7[0xd];
-    puVar7[1] = pcVar5;
-    uVar1 = *(undefined4 *)PTR_DAT_0127c8a4;
-    puVar7[2] = 0;
-    UnityEngine.Material::SetColor(iVar3,uVar1,puVar7[0xb],puVar7[0xc]);
-    uVar9 = CONCAT44(extraout_s3_00,*(undefined4 *)(iVar2 + 0x10));
-    fVar8 = *(float *)(iVar2 + 0x20);
-    uVar12 = extraout_s5_00;
+  uVar1 = *(undefined4 *)(iVar5 + 0x20);
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  uVar12 = FloatVectorAdd(CONCAT44(uVar14,uVar1),CONCAT44(extraout_r0,extraout_r0),2);
+  fVar10 = (float)uVar12;
+  *(float *)(iVar5 + 0x20) = fVar10;
+  fVar11 = *(float *)(iVar5 + 0x10);
+  uVar1 = extraout_s3_01;
+  uVar12 = extraout_d2_00;
+  if (fVar10 <= fVar11) {
+    *(float *)(iVar5 + 0x28) = fVar10 / fVar11;
+    if (*(UnityEngine_Renderer **)(iVar5 + 0x1c) == (UnityEngine_Renderer *)0x0) goto LAB_0002d140;
+    pUVar2 = UnityEngine.Renderer::get_material
+                       (*(UnityEngine_Renderer **)(iVar5 + 0x1c),(void *)0x0);
+    uVar1 = *(undefined4 *)(iVar5 + 0x28);
+    puVar9[1] = 0;
+    puVar9[0xb] = 0;
+    puVar9[0xc] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    puVar9[0xd] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    puVar9[0xe] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    *puVar9 = uVar1;
+    __this_01.g = (float)extraout_s1_01;
+    __this_01.r = (float)uVar1;
+    __this_01.b = (float)extraout_s2_01;
+    __this_01.a = extraout_s3_02;
+    UnityEngine.Color::_ctor
+              (__this_01,(float)extraout_d2_01,(float)((ulonglong)extraout_d2_01 >> 0x20),b_00,a_00,
+               puVar9 + 0xb);
+    if (pUVar2 == (UnityEngine_Material *)0x0) goto LAB_0002d140;
+    pcVar7 = (char *)puVar9[0xe];
+    *puVar9 = puVar9[0xd];
+    puVar9[1] = pcVar7;
+    pSVar4 = *(System_String **)PTR_DAT_0127c8a4;
+    puVar9[2] = 0;
+    color.g = (float)extraout_s1_02;
+    color.r = (float)extraout_s0_01;
+    color.b = (float)extraout_s2_02;
+    color.a = extraout_s3_03;
+    UnityEngine.Material::SetColor(pUVar2,pSVar4,color,(void *)puVar9[0xb]);
+    fVar11 = *(float *)(iVar5 + 0x10);
+    fVar10 = *(float *)(iVar5 + 0x20);
+    uVar1 = extraout_s3_04;
+    uVar12 = extraout_d2_02;
   }
-  lVar11 = (ulonglong)uVar12 << 0x20;
-  if (((float)uVar9 < fVar8) &&
-     (lVar11 = FloatVectorAdd(uVar9,CONCAT44(uVar12,*(undefined4 *)(iVar2 + 0x14)),2),
-     fVar8 < (float)lVar11)) {
-    if (*(int *)(iVar2 + 0x1c) == 0) goto LAB_0002d140;
-    iVar3 = UnityEngine.Renderer::get_material(*(int *)(iVar2 + 0x1c),0);
-    puVar7[7] = 0;
-    puVar7[8] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-    puVar7[9] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-    puVar7[10] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    *puVar7 = 0x3f800000;
-    puVar7[1] = 0;
-    fVar8 = (float)UnityEngine.Color::_ctor(puVar7 + 7,0x3f000000,0x3f000000,0x3f000000);
-    if (iVar3 == 0) goto LAB_0002d140;
-    pcVar5 = (char *)puVar7[10];
-    *puVar7 = puVar7[9];
-    puVar7[1] = pcVar5;
-    uVar1 = *(undefined4 *)PTR_DAT_0127c8a4;
-    puVar7[2] = 0;
-    UnityEngine.Material::SetColor(iVar3,uVar1,puVar7[7],puVar7[8]);
-    lVar11 = (ulonglong)extraout_s5_01 << 0x20;
-    uVar9 = CONCAT44(extraout_s3_01,*(undefined4 *)(iVar2 + 0x10));
-    fVar8 = *(float *)(iVar2 + 0x20);
+  if ((fVar11 < fVar10) &&
+     (uVar12 = FloatVectorAdd(CONCAT44(uVar1,fVar11),
+                              CONCAT44((int)((ulonglong)uVar12 >> 0x20),
+                                       *(undefined4 *)(iVar5 + 0x14)),2), fVar10 < (float)uVar12)) {
+    if (*(UnityEngine_Renderer **)(iVar5 + 0x1c) == (UnityEngine_Renderer *)0x0) goto LAB_0002d140;
+    pUVar2 = UnityEngine.Renderer::get_material
+                       (*(UnityEngine_Renderer **)(iVar5 + 0x1c),(void *)0x0);
+    puVar9[7] = 0;
+    puVar9[8] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    puVar9[9] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    puVar9[10] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    *puVar9 = 0x3f800000;
+    puVar9[1] = 0;
+    __this_02.g = (float)extraout_s1_03;
+    __this_02.r = (float)extraout_s0_02;
+    __this_02.b = (float)extraout_s2_03;
+    __this_02.a = extraout_s3_05;
+    UnityEngine.Color::_ctor
+              (__this_02,(float)extraout_d2_03,(float)((ulonglong)extraout_d2_03 >> 0x20),b_01,a_01,
+               puVar9 + 7);
+    if (pUVar2 == (UnityEngine_Material *)0x0) goto LAB_0002d140;
+    pcVar7 = (char *)puVar9[10];
+    *puVar9 = puVar9[9];
+    puVar9[1] = pcVar7;
+    pSVar4 = *(System_String **)PTR_DAT_0127c8a4;
+    puVar9[2] = 0;
+    color_00.g = (float)extraout_s1_04;
+    color_00.r = (float)extraout_s0_03;
+    color_00.b = (float)extraout_s2_04;
+    color_00.a = extraout_s3_06;
+    UnityEngine.Material::SetColor(pUVar2,pSVar4,color_00,(void *)puVar9[7]);
+    fVar11 = *(float *)(iVar5 + 0x10);
+    fVar10 = *(float *)(iVar5 + 0x20);
+    uVar1 = extraout_s3_07;
+    uVar12 = extraout_d2_04;
   }
-  uVar1 = (undefined4)((ulonglong)lVar11 >> 0x20);
-  uVar9 = FloatVectorAdd(uVar9,CONCAT44(uVar1,*(undefined4 *)(iVar2 + 0x14)),2);
-  if ((fVar8 < (float)uVar9) ||
-     (uVar9 = FloatVectorAdd(uVar9,CONCAT44(uVar1,*(undefined4 *)(iVar2 + 0x18)),2),
-     (float)uVar9 <= fVar8)) {
+  uVar13 = (undefined4)((ulonglong)uVar12 >> 0x20);
+  uVar12 = FloatVectorAdd(CONCAT44(uVar1,fVar11),CONCAT44(uVar13,*(undefined4 *)(iVar5 + 0x14)),2);
+  if ((fVar10 < (float)uVar12) ||
+     (uVar12 = FloatVectorAdd(uVar12,CONCAT44(uVar13,*(undefined4 *)(iVar5 + 0x18)),2),
+     (float)uVar12 <= fVar10)) {
     return;
   }
-  uVar13 = *(undefined4 *)(iVar2 + 0x24);
-  uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-  uVar9 = FloatVectorAdd(CONCAT44(uVar14,uVar13),CONCAT44(uVar1,uVar1),2);
-  *(float *)(iVar2 + 0x24) = (float)uVar9;
-  uVar9 = FloatVectorSub(0x3f8000003f800000,
-                         CONCAT44((int)((ulonglong)uVar9 >> 0x20),
-                                  (float)uVar9 / *(float *)(iVar2 + 0x18)),2,0x20);
-  fVar8 = (float)uVar9;
-  *(float *)(iVar2 + 0x28) = fVar8;
-  if (*(int *)(iVar2 + 0x1c) != 0) {
-    iVar3 = UnityEngine.Renderer::get_material(*(int *)(iVar2 + 0x1c),0);
-    uVar1 = *(undefined4 *)(iVar2 + 0x28);
-    puVar7[1] = 0;
-    puVar7[3] = 0;
-    puVar7[4] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-    puVar7[5] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-    puVar7[6] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    *puVar7 = uVar1;
-    fVar8 = (float)UnityEngine.Color::_ctor(uVar1,puVar7 + 3,0x3f000000,0x3f000000,0x3f000000);
-    pcVar5 = (char *)0x0;
-    if (iVar3 != 0) {
-      *puVar7 = puVar7[5];
-      puVar7[1] = puVar7[6];
-      uVar1 = *(undefined4 *)PTR_DAT_0127c8a4;
-      puVar7[2] = 0;
-      UnityEngine.Material::SetColor(iVar3,uVar1,puVar7[3],puVar7[4]);
+  uVar1 = *(undefined4 *)(iVar5 + 0x24);
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  uVar12 = FloatVectorAdd(CONCAT44(uVar14,uVar1),CONCAT44(extraout_r0_00,extraout_r0_00),2);
+  *(float *)(iVar5 + 0x24) = (float)uVar12;
+  uVar12 = FloatVectorSub(0x3f8000003f800000,
+                          CONCAT44((int)((ulonglong)uVar12 >> 0x20),
+                                   (float)uVar12 / *(float *)(iVar5 + 0x18)),2,0x20);
+  *(int *)(iVar5 + 0x28) = (int)uVar12;
+  if (*(UnityEngine_Renderer **)(iVar5 + 0x1c) != (UnityEngine_Renderer *)0x0) {
+    pUVar2 = UnityEngine.Renderer::get_material
+                       (*(UnityEngine_Renderer **)(iVar5 + 0x1c),(void *)0x0);
+    uVar1 = *(undefined4 *)(iVar5 + 0x28);
+    puVar9[1] = 0;
+    puVar9[3] = 0;
+    puVar9[4] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+    puVar9[5] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+    puVar9[6] = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+    *puVar9 = uVar1;
+    __this_03.g = (float)extraout_s1_05;
+    __this_03.r = (float)uVar1;
+    __this_03.b = (float)extraout_s2_05;
+    __this_03.a = extraout_s3_08;
+    UnityEngine.Color::_ctor
+              (__this_03,(float)extraout_d2_05,(float)((ulonglong)extraout_d2_05 >> 0x20),b_02,a_02,
+               puVar9 + 3);
+    pcVar7 = (char *)0x0;
+    if (pUVar2 != (UnityEngine_Material *)0x0) {
+      *puVar9 = puVar9[5];
+      puVar9[1] = puVar9[6];
+      pSVar4 = *(System_String **)PTR_DAT_0127c8a4;
+      puVar9[2] = 0;
+      color_01.g = (float)extraout_s1_06;
+      color_01.r = (float)extraout_s0_04;
+      color_01.b = (float)extraout_s2_06;
+      color_01.a = extraout_s3_09;
+      UnityEngine.Material::SetColor(pUVar2,pSVar4,color_01,(void *)puVar9[3]);
       return;
     }
   }
 LAB_0002d140:
-  uVar1 = func_0x00e899f0(fVar8);
-  puVar7[-1] = 0x2d145;
-  puVar7[-2] = ppppuVar6;
-  puVar7[-3] = pcVar5;
-  puVar7[-4] = iVar2;
+  uVar1 = func_0x00e899f0();
+  puVar9[-1] = 0x2d145;
+  puVar9[-2] = ppppuVar8;
+  puVar9[-3] = pcVar7;
+  puVar9[-4] = iVar5;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
@@ -224,34 +324,73 @@ LAB_0002d140:
 // void SM_TrailFade__Update (SM_TrailFade_o* __this, const MethodInfo* method);
 // RVA 0x28f2c
 
-void SM_TrailFade::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SM_TrailFade::Update(SM_TrailFade *__this,void *method)
 
 {
+  UnityEngine_Color __this_00;
+  UnityEngine_Color color;
+  UnityEngine_Color __this_01;
+  UnityEngine_Color color_00;
+  UnityEngine_Color __this_02;
+  UnityEngine_Color color_01;
   undefined4 uVar1;
-  int iVar2;
+  undefined4 extraout_r0;
+  UnityEngine_Material *pUVar2;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s1_04;
   float fVar3;
-  undefined8 uVar4;
-  float fVar5;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 extraout_s2_03;
+  undefined4 extraout_s2_04;
   undefined4 extraout_s3;
-  undefined4 extraout_s3_00;
-  undefined4 extraout_s3_01;
-  uint extraout_s5;
-  uint extraout_s5_00;
-  uint uVar7;
-  longlong lVar6;
-  uint extraout_s5_01;
-  undefined4 uVar8;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  undefined4 extraout_s3_02;
+  float extraout_s3_03;
+  float extraout_s3_04;
+  undefined4 extraout_s3_05;
+  float extraout_s3_06;
+  float extraout_s3_07;
+  undefined8 extraout_d2;
+  undefined8 extraout_d2_00;
+  undefined8 extraout_d2_01;
+  undefined8 uVar4;
+  undefined8 extraout_d2_02;
+  undefined8 extraout_d2_03;
+  undefined4 uVar5;
+  undefined8 extraout_d2_04;
+  float b;
+  float b_00;
+  float b_01;
+  float a;
+  float a_00;
+  float a_01;
+  float fVar6;
   undefined8 unaff_d8;
-  undefined4 uVar9;
-  undefined4 uStack_58;
+  undefined4 uVar7;
+  void *pvStack_58;
   undefined4 uStack_54;
   undefined4 uStack_50;
   undefined4 uStack_4c;
-  undefined4 uStack_48;
+  void *pvStack_48;
   undefined4 uStack_44;
   undefined4 uStack_40;
   undefined4 uStack_3c;
-  undefined4 uStack_38;
+  void *pvStack_38;
   undefined4 uStack_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
@@ -261,86 +400,111 @@ void SM_TrailFade::Update(int param_1)
     *(undefined4 *)PTR_DAT_0127c8a4 = uVar1;
     cRam0141bdc0 = '\x01';
   }
-  uVar9 = (undefined4)((ulonglong)unaff_d8 >> 0x20);
-  uVar8 = *(undefined4 *)(param_1 + 0x20);
-  uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-  uVar4 = FloatVectorAdd(CONCAT44(uVar9,uVar8),CONCAT44(uVar1,uVar1),2);
-  fVar3 = (float)uVar4;
-  *(float *)(param_1 + 0x20) = fVar3;
-  fVar5 = *(float *)(param_1 + 0x10);
-  uVar4 = CONCAT44(extraout_s3,fVar5);
-  uVar7 = extraout_s5;
-  if (fVar3 <= fVar5) {
-    fVar3 = fVar3 / fVar5;
-    *(float *)(param_1 + 0x28) = fVar3;
-    if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0002d140;
-    iVar2 = UnityEngine.Renderer::get_material(*(int *)(param_1 + 0x1c),0);
+  uVar7 = (undefined4)((ulonglong)unaff_d8 >> 0x20);
+  fVar6 = __this->timeElapsed;
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  uVar4 = FloatVectorAdd(CONCAT44(uVar7,fVar6),CONCAT44(extraout_r0,extraout_r0),2);
+  fVar6 = (float)uVar4;
+  __this->timeElapsed = fVar6;
+  fVar3 = __this->fadeInTime;
+  uVar1 = extraout_s3;
+  uVar4 = extraout_d2;
+  if (fVar6 <= fVar3) {
+    __this->percent = fVar6 / fVar3;
+    if ((UnityEngine_Renderer *)__this->thisTrail == (UnityEngine_Renderer *)0x0) goto LAB_0002d140;
+    pUVar2 = UnityEngine.Renderer::get_material
+                       ((UnityEngine_Renderer *)__this->thisTrail,(void *)0x0);
     uStack_34 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     uStack_30 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     uStack_2c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    uStack_38 = 0;
-    fVar3 = (float)UnityEngine.Color::_ctor
-                             (*(undefined4 *)(param_1 + 0x28),&uStack_38,0x3f000000,0x3f000000,
-                              0x3f000000,*(undefined4 *)(param_1 + 0x28),0);
-    if (iVar2 == 0) goto LAB_0002d140;
-    UnityEngine.Material::SetColor
-              (iVar2,*(undefined4 *)PTR_DAT_0127c8a4,uStack_38,uStack_34,uStack_30,uStack_2c,0);
-    uVar4 = CONCAT44(extraout_s3_00,*(undefined4 *)(param_1 + 0x10));
-    fVar3 = *(float *)(param_1 + 0x20);
-    uVar7 = extraout_s5_00;
+    pvStack_38 = (void *)0x0;
+    __this_00.g = (float)extraout_s1;
+    __this_00.r = __this->percent;
+    __this_00.b = (float)extraout_s2;
+    __this_00.a = extraout_s3_00;
+    UnityEngine.Color::_ctor
+              (__this_00,(float)extraout_d2_00,(float)((ulonglong)extraout_d2_00 >> 0x20),b,a,
+               &pvStack_38);
+    if (pUVar2 == (UnityEngine_Material *)0x0) goto LAB_0002d140;
+    color.g = (float)extraout_s1_00;
+    color.r = (float)extraout_s0;
+    color.b = (float)extraout_s2_00;
+    color.a = extraout_s3_01;
+    UnityEngine.Material::SetColor(pUVar2,*(System_String **)PTR_DAT_0127c8a4,color,pvStack_38);
+    fVar3 = __this->fadeInTime;
+    fVar6 = __this->timeElapsed;
+    uVar1 = extraout_s3_02;
+    uVar4 = extraout_d2_01;
   }
-  lVar6 = (ulonglong)uVar7 << 0x20;
-  if (((float)uVar4 < fVar3) &&
-     (lVar6 = FloatVectorAdd(uVar4,CONCAT44(uVar7,*(undefined4 *)(param_1 + 0x14)),2),
-     fVar3 < (float)lVar6)) {
-    if (*(int *)(param_1 + 0x1c) == 0) goto LAB_0002d140;
-    iVar2 = UnityEngine.Renderer::get_material(*(int *)(param_1 + 0x1c),0);
+  if ((fVar3 < fVar6) &&
+     (uVar4 = FloatVectorAdd(CONCAT44(uVar1,fVar3),
+                             CONCAT44((int)((ulonglong)uVar4 >> 0x20),__this->stayTime),2),
+     fVar6 < (float)uVar4)) {
+    if ((UnityEngine_Renderer *)__this->thisTrail == (UnityEngine_Renderer *)0x0) goto LAB_0002d140;
+    pUVar2 = UnityEngine.Renderer::get_material
+                       ((UnityEngine_Renderer *)__this->thisTrail,(void *)0x0);
     uStack_44 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     uStack_40 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     uStack_3c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    uStack_48 = 0;
-    fVar3 = (float)UnityEngine.Color::_ctor
-                             (&uStack_48,0x3f000000,0x3f000000,0x3f000000,0x3f800000,0);
-    if (iVar2 == 0) goto LAB_0002d140;
-    UnityEngine.Material::SetColor
-              (iVar2,*(undefined4 *)PTR_DAT_0127c8a4,uStack_48,uStack_44,uStack_40,uStack_3c,0);
-    lVar6 = (ulonglong)extraout_s5_01 << 0x20;
-    uVar4 = CONCAT44(extraout_s3_01,*(undefined4 *)(param_1 + 0x10));
-    fVar3 = *(float *)(param_1 + 0x20);
+    pvStack_48 = (void *)0x0;
+    __this_01.g = (float)extraout_s1_01;
+    __this_01.r = (float)extraout_s0_00;
+    __this_01.b = (float)extraout_s2_01;
+    __this_01.a = extraout_s3_03;
+    UnityEngine.Color::_ctor
+              (__this_01,(float)extraout_d2_02,(float)((ulonglong)extraout_d2_02 >> 0x20),b_00,a_00,
+               &pvStack_48);
+    if (pUVar2 == (UnityEngine_Material *)0x0) goto LAB_0002d140;
+    color_00.g = (float)extraout_s1_02;
+    color_00.r = (float)extraout_s0_01;
+    color_00.b = (float)extraout_s2_02;
+    color_00.a = extraout_s3_04;
+    UnityEngine.Material::SetColor(pUVar2,*(System_String **)PTR_DAT_0127c8a4,color_00,pvStack_48);
+    fVar3 = __this->fadeInTime;
+    fVar6 = __this->timeElapsed;
+    uVar1 = extraout_s3_05;
+    uVar4 = extraout_d2_03;
   }
-  uVar1 = (undefined4)((ulonglong)lVar6 >> 0x20);
-  uVar4 = FloatVectorAdd(uVar4,CONCAT44(uVar1,*(undefined4 *)(param_1 + 0x14)),2);
-  if ((fVar3 < (float)uVar4) ||
-     (uVar4 = FloatVectorAdd(uVar4,CONCAT44(uVar1,*(undefined4 *)(param_1 + 0x18)),2),
-     (float)uVar4 <= fVar3)) {
+  uVar5 = (undefined4)((ulonglong)uVar4 >> 0x20);
+  uVar4 = FloatVectorAdd(CONCAT44(uVar1,fVar3),CONCAT44(uVar5,__this->stayTime),2);
+  if ((fVar6 < (float)uVar4) ||
+     (uVar4 = FloatVectorAdd(uVar4,CONCAT44(uVar5,__this->fadeOutTime),2), (float)uVar4 <= fVar6)) {
     return;
   }
-  uVar8 = *(undefined4 *)(param_1 + 0x24);
-  uVar1 = UnityEngine.Time::get_deltaTime(0,0);
-  uVar4 = FloatVectorAdd(CONCAT44(uVar9,uVar8),CONCAT44(uVar1,uVar1),2);
-  *(float *)(param_1 + 0x24) = (float)uVar4;
+  fVar6 = __this->timeElapsedLast;
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  uVar4 = FloatVectorAdd(CONCAT44(uVar7,fVar6),CONCAT44(extraout_r0_00,extraout_r0_00),2);
+  __this->timeElapsedLast = (float)uVar4;
   uVar4 = FloatVectorSub(0x3f8000003f800000,
-                         CONCAT44((int)((ulonglong)uVar4 >> 0x20),
-                                  (float)uVar4 / *(float *)(param_1 + 0x18)),2,0x20);
-  fVar3 = (float)uVar4;
-  *(float *)(param_1 + 0x28) = fVar3;
-  if (*(int *)(param_1 + 0x1c) != 0) {
-    iVar2 = UnityEngine.Renderer::get_material(*(int *)(param_1 + 0x1c),0);
+                         CONCAT44((int)((ulonglong)uVar4 >> 0x20),(float)uVar4 / __this->fadeOutTime
+                                 ),2,0x20);
+  __this->percent = (float)uVar4;
+  if ((UnityEngine_Renderer *)__this->thisTrail != (UnityEngine_Renderer *)0x0) {
+    pUVar2 = UnityEngine.Renderer::get_material
+                       ((UnityEngine_Renderer *)__this->thisTrail,(void *)0x0);
     uStack_54 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
     uStack_50 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
     uStack_4c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-    uStack_58 = 0;
-    fVar3 = (float)UnityEngine.Color::_ctor
-                             (*(undefined4 *)(param_1 + 0x28),&uStack_58,0x3f000000,0x3f000000,
-                              0x3f000000,*(undefined4 *)(param_1 + 0x28),0);
-    if (iVar2 != 0) {
-      UnityEngine.Material::SetColor
-                (iVar2,*(undefined4 *)PTR_DAT_0127c8a4,uStack_58,uStack_54,uStack_50,uStack_4c,0);
+    pvStack_58 = (void *)0x0;
+    __this_02.g = (float)extraout_s1_03;
+    __this_02.r = __this->percent;
+    __this_02.b = (float)extraout_s2_03;
+    __this_02.a = extraout_s3_06;
+    UnityEngine.Color::_ctor
+              (__this_02,(float)extraout_d2_04,(float)((ulonglong)extraout_d2_04 >> 0x20),b_01,a_01,
+               &pvStack_58);
+    if (pUVar2 != (UnityEngine_Material *)0x0) {
+      color_01.g = (float)extraout_s1_04;
+      color_01.r = (float)extraout_s0_02;
+      color_01.b = (float)extraout_s2_04;
+      color_01.a = extraout_s3_07;
+      UnityEngine.Material::SetColor(pUVar2,*(System_String **)PTR_DAT_0127c8a4,color_01,pvStack_58)
+      ;
       return;
     }
   }
 LAB_0002d140:
-  uVar1 = func_0x00e899f0(fVar3);
+  uVar1 = func_0x00e899f0();
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }

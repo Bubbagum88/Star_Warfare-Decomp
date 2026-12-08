@@ -1,21 +1,33 @@
 // UIButtonBase - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIButtonBase__SetHoverSprite (UIButtonBase_o* __this, UnityEngine_Material_o* material, UnityEngine_Rect_o texture_rect, const MethodInfo* method);
 // RVA 0xea82c
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UIButtonBase::SetHoverSprite
-               (undefined4 param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6)
+               (UIButtonBase *__this,UnityEngine_Material *material,UnityEngine_Rect texture_rect,
+               void *method)
 
 {
+  UnityEngine_Rect texture_rect_00;
+  undefined8 extraout_d0;
+  undefined4 extraout_s2;
+  float extraout_s3;
+  UnityEngine_Vector2 center_deta;
   undefined4 uStack_20;
   undefined4 uStack_1c;
   
   uStack_1c = 0;
   uStack_20 = 0;
-  UnityEngine.Vector2::_ctor(&uStack_20,0,0,0);
-  SetHoverSprite(param_1,param_2,param_3,param_4,param_5,param_6,uStack_20,uStack_1c);
+  UnityEngine.Vector2::_ctor
+            (texture_rect._0_8_,texture_rect.m_Width,texture_rect.m_Height,&uStack_20);
+  texture_rect_00.m_Width = (float)extraout_s2;
+  texture_rect_00.m_XMin = (float)(int)extraout_d0;
+  texture_rect_00.m_YMin = (float)(int)((ulonglong)extraout_d0 >> 0x20);
+  texture_rect_00.m_Height = extraout_s3;
+  SetHoverSprite(__this,material,texture_rect_00,center_deta,method);
   return;
 }
 
@@ -24,46 +36,81 @@ void UIButtonBase::SetHoverSprite
 // void UIButtonBase__SetRotate (UIButtonBase_o* __this, float rotate, const MethodInfo* method);
 // RVA 0xeba40
 
-undefined4 * UIButtonBase::SetRotate(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetRotate(UIButtonBase *__this,float rotate,void *method)
 
 {
   undefined8 *puVar1;
+  UnityEngine_Rect rct2;
   uint uVar2;
   undefined4 uVar3;
-  undefined4 *puVar4;
-  int iVar5;
+  int iVar4;
+  uint uVar5;
   int iVar6;
-  undefined8 *puVar7;
-  undefined4 *puVar8;
-  undefined4 uVar9;
+  int iVar7;
+  undefined8 *puVar8;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  UISpriteSet *__this_00;
+  void *pvVar9;
+  undefined4 uVar10;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
   undefined8 *extraout_r2;
-  uint unaff_r4;
-  uint uVar10;
-  undefined8 *puVar11;
-  undefined4 *puVar12;
+  void *unaff_r4;
+  uint uVar11;
+  undefined8 *puVar12;
   undefined4 unaff_r5;
-  uint uVar13;
-  undefined *puVar14;
-  undefined4 uVar15;
-  int unaff_r6;
-  int iVar16;
-  undefined *puVar17;
+  undefined *puVar13;
+  void *unaff_r6;
+  void *pvVar14;
+  undefined *puVar15;
   int unaff_r7;
-  uint *puVar18;
+  undefined4 *puVar16;
+  uint *puVar17;
   uint unaff_r8;
-  undefined4 uVar19;
+  undefined4 uVar18;
   uint unaff_r10;
   uint unaff_r11;
+  uint *puVar19;
   uint *puVar20;
-  uint *puVar21;
   undefined4 unaff_lr;
-  uint uVar22;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 uVar23;
-  undefined4 extraout_s3;
+  uint uVar21;
+  float extraout_s0;
+  undefined1 extraout_var [12];
+  undefined1 auVar22 [16];
+  undefined1 auVar23 [16];
+  UnityEngine_Rect __this_01;
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_01 [12];
+  undefined1 auVar24 [16];
+  UnityEngine_Rect __this_03;
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_05 [12];
+  UnityEngine_Rect __this_07;
+  float left;
+  float value;
+  float value_00;
+  float value_01;
+  float value_02;
+  undefined4 extraout_s4;
+  float top;
+  undefined4 extraout_s5;
+  float width;
+  undefined4 extraout_s6;
+  float height;
+  float extraout_s7;
   undefined8 unaff_d8;
-  undefined4 uVar24;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
   undefined8 unaff_d11;
@@ -73,38 +120,38 @@ undefined4 * UIButtonBase::SetRotate(int param_1,uint param_2)
   undefined8 uVar27;
   undefined4 uStack_14;
   
-  UIControlVisible::SetSpriteRotation(param_1,0,param_2);
-  UIControlVisible::SetSpriteRotation(param_1,1,param_2);
-  iVar16 = *(int *)(param_1 + 0x34);
-  if (iVar16 == 0) {
+  UIControlVisible::SetSpriteRotation((UIControlVisible *)__this,0,rotate,method);
+  UIControlVisible::SetSpriteRotation((UIControlVisible *)__this,1,rotate,method);
+  pvVar14 = __this->m_SpriteSet;
+  if (pvVar14 == (void *)0x0) {
 LAB_000fd06e:
     unaff_lr = 0xfd073;
     uVar26 = func_0x00e899f0();
     uVar2 = (uint)uVar26;
-    uVar13 = (uint)((ulonglong)uVar26 >> 0x20);
-    uStack_14 = param_2;
+    pvVar9 = (void *)((ulonglong)uVar26 >> 0x20);
+    uStack_14 = method;
     unaff_r5 = 2;
-    unaff_r6 = iVar16;
+    unaff_r6 = pvVar14;
     unaff_r7 = (int)register0x00000054 + -8;
     register0x00000054 = (BADSPACEBASE *)&uStack_14;
   }
   else {
     uStack_14 = unaff_r4;
-    if (*(uint *)(iVar16 + 0xc) < 3) {
+    if (*(uint *)((int)pvVar14 + 0xc) < 3) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar2 = *(uint *)(iVar16 + 0x18);
-    uVar13 = param_2;
+    uVar2 = *(uint *)((int)pvVar14 + 0x18);
+    pvVar9 = method;
     if (uVar2 == 0) goto LAB_000fd06e;
   }
   *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
   *(int *)((int)register0x00000054 + -8) = unaff_r7;
-  *(int *)((int)register0x00000054 + -0xc) = unaff_r6;
+  *(void **)((int)register0x00000054 + -0xc) = unaff_r6;
   *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
-  *(uint *)((int)register0x00000054 + -0x14) = uStack_14;
+  *(void **)((int)register0x00000054 + -0x14) = uStack_14;
   *(undefined8 *)((int)register0x00000054 + -0x1c) = unaff_d8;
-  puVar17 = (undefined *)0x141ceb0;
+  puVar15 = (undefined *)0x141ceb0;
   if (cRam0141ceb0 == '\0') {
     uVar3 = func_0x00e8e7f8(0x14f);
     *(undefined4 *)PTR_DAT_0127d8b4 = uVar3;
@@ -114,130 +161,131 @@ LAB_000fd06e:
     func_0x00e97d5c((undefined4 *)((int)register0x00000054 + -0x24),0x15);
     uVar2 = (*(code *)**(undefined4 **)((int)register0x00000054 + -0x20))
                       (*(undefined4 *)((int)register0x00000054 + -0x24),0);
-    puVar17 = PTR_DAT_0127d8b4;
-    iVar16 = func_0x000ee34c(uVar2,*(undefined4 *)PTR_DAT_0127d8b4);
-    if (iVar16 != 0) {
-      puVar4 = (undefined4 *)func_0x000ee34c(uVar2,*(undefined4 *)puVar17);
-      puVar4[10] = uVar13;
-      *(undefined1 *)(puVar4 + 0x19) = 1;
-      return puVar4;
+    puVar15 = PTR_DAT_0127d8b4;
+    iVar4 = func_0x000ee34c(uVar2,*(undefined4 *)PTR_DAT_0127d8b4);
+    if (iVar4 != 0) {
+      iVar4 = func_0x000ee34c(uVar2,*(undefined4 *)puVar15);
+      *(void **)(iVar4 + 0x28) = pvVar9;
+      *(undefined1 *)(iVar4 + 100) = 1;
+      return;
     }
   }
   uVar26 = func_0x00e899f0();
-  uVar10 = (uint)((ulonglong)uVar26 >> 0x20);
+  uVar11 = (uint)((ulonglong)uVar26 >> 0x20);
   *(undefined4 *)((int)register0x00000054 + -0x28) = 0xfd0ff;
   *(undefined4 **)((int)register0x00000054 + -0x2c) = (undefined4 *)((int)register0x00000054 + -8);
   *(uint *)((int)register0x00000054 + -0x30) = uVar2;
-  puVar20 = (uint *)((int)register0x00000054 + -0x34);
-  *puVar20 = uVar13;
-  puVar4 = (undefined4 *)((int)register0x00000054 + -0x2c);
-  uVar13 = *(uint *)((int)uVar26 + 0x34);
-  if (uVar13 == 0) {
+  puVar19 = (uint *)((int)register0x00000054 + -0x34);
+  *puVar19 = (uint)pvVar9;
+  puVar16 = (undefined4 *)((int)register0x00000054 + -0x2c);
+  uVar2 = *(uint *)((int)uVar26 + 0x34);
+  if (uVar2 == 0) {
 LAB_000fd12a:
-    uVar22 = 0xfd12f;
-    uVar2 = func_0x00e899f0();
+    uVar21 = 0xfd12f;
+    uVar5 = func_0x00e899f0();
   }
   else {
-    if (*(uint *)(uVar13 + 0xc) <= uVar10) {
+    if (*(uint *)(uVar2 + 0xc) <= uVar11) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar2 = *(uint *)(uVar13 + uVar10 * 4 + 0x10);
-    if (uVar2 == 0) goto LAB_000fd12a;
-    uVar10 = *puVar20;
-    uVar13 = *(uint *)((int)register0x00000054 + -0x30);
-    puVar4 = *(undefined4 **)((int)register0x00000054 + -0x2c);
-    uVar22 = *(uint *)((int)register0x00000054 + -0x28);
-    puVar20 = (uint *)((int)register0x00000054 + -0x24);
+    uVar5 = *(uint *)(uVar2 + uVar11 * 4 + 0x10);
+    if (uVar5 == 0) goto LAB_000fd12a;
+    uVar11 = *puVar19;
+    uVar2 = *(uint *)((int)register0x00000054 + -0x30);
+    puVar16 = *(undefined4 **)((int)register0x00000054 + -0x2c);
+    uVar21 = *(uint *)((int)register0x00000054 + -0x28);
+    puVar19 = (uint *)((int)register0x00000054 + -0x24);
   }
-  puVar20[-1] = uVar22;
-  puVar20[-2] = (uint)puVar4;
-  puVar20[-3] = uVar13;
-  puVar20[-4] = uVar10;
-  puVar14 = (undefined *)0x141ceb4;
+  puVar19[-1] = uVar21;
+  puVar19[-2] = (uint)puVar16;
+  puVar19[-3] = uVar2;
+  puVar19[-4] = uVar11;
+  puVar13 = (undefined *)0x141ceb4;
   if (cRam0141ceb4 == '\0') {
     uVar3 = func_0x00e8e7f8(0x14f);
     *(undefined4 *)PTR_DAT_0127d8b4 = uVar3;
     cRam0141ceb4 = '\x01';
   }
-  if (*(int *)(uVar2 + 8) != 0) {
-    func_0x00e97d5c(puVar20 + -6,0x15);
-    uVar2 = (**(code **)puVar20[-5])(puVar20[-6],0);
-    puVar14 = PTR_DAT_0127d8b4;
-    iVar16 = func_0x000ee34c(uVar2,*(undefined4 *)PTR_DAT_0127d8b4);
-    if (iVar16 != 0) {
-      iVar16 = func_0x000ee34c(uVar2,*(undefined4 *)puVar14);
-      return *(undefined4 **)(iVar16 + 0x28);
+  if (*(int *)(uVar5 + 8) != 0) {
+    func_0x00e97d5c(puVar19 + -6,0x15);
+    uVar5 = (**(code **)puVar19[-5])(puVar19[-6],0);
+    puVar13 = PTR_DAT_0127d8b4;
+    iVar4 = func_0x000ee34c(uVar5,*(undefined4 *)PTR_DAT_0127d8b4);
+    if (iVar4 != 0) {
+      func_0x000ee34c(uVar5,*(undefined4 *)puVar13);
+      return;
     }
   }
   uVar26 = func_0x00e899f0();
-  uVar13 = (uint)((ulonglong)uVar26 >> 0x20);
-  puVar20[-7] = 0xfd1a1;
-  puVar20[-8] = (uint)(puVar20 + -2);
-  puVar20[-9] = (uint)puVar14;
-  puVar21 = puVar20 + -10;
-  *puVar21 = uVar2;
-  puVar18 = puVar20 + -8;
-  uVar2 = *(uint *)((int)uVar26 + 0x34);
-  if (uVar2 != 0) {
-    if (*(uint *)(uVar2 + 0xc) <= uVar13) {
+  uVar2 = (uint)((ulonglong)uVar26 >> 0x20);
+  puVar19[-7] = 0xfd1a1;
+  puVar19[-8] = (uint)(puVar19 + -2);
+  puVar19[-9] = (uint)puVar13;
+  puVar20 = puVar19 + -10;
+  *puVar20 = uVar5;
+  puVar17 = puVar19 + -8;
+  uVar11 = *(uint *)((int)uVar26 + 0x34);
+  if (uVar11 != 0) {
+    if (*(uint *)(uVar11 + 0xc) <= uVar2) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    iVar16 = *(int *)(uVar2 + uVar13 * 4 + 0x10);
-    if (iVar16 != 0) {
-      uVar13 = *puVar21;
-      uVar2 = puVar20[-9];
-      puVar18 = (uint *)puVar20[-8];
-      uVar10 = puVar20[-7];
-      puVar21 = puVar20 + -6;
+    iVar4 = *(int *)(uVar11 + uVar2 * 4 + 0x10);
+    if (iVar4 != 0) {
+      uVar2 = *puVar20;
+      uVar11 = puVar19[-9];
+      puVar17 = (uint *)puVar19[-8];
+      uVar5 = puVar19[-7];
+      puVar20 = puVar19 + -6;
       goto UISpriteSet_FreeSprites;
     }
   }
-  uVar10 = 0xfd1cf;
-  iVar16 = func_0x00e899f0();
+  uVar5 = 0xfd1cf;
+  iVar4 = func_0x00e899f0();
 UISpriteSet_FreeSprites:
-  puVar21[-1] = uVar10;
-  puVar21[-2] = (uint)puVar18;
-  if (*(int *)(iVar16 + 8) != 0) {
-    func_0x00e97d5c(puVar21 + -4,0x1f);
-    puVar4 = (undefined4 *)(**(code **)puVar21[-3])(puVar21[-4]);
-    return puVar4;
+  puVar20[-1] = uVar5;
+  puVar20[-2] = (uint)puVar17;
+  if (*(int *)(iVar4 + 8) != 0) {
+    func_0x00e97d5c(puVar20 + -4,0x1f);
+    (**(code **)puVar20[-3])(puVar20[-4]);
+    return;
   }
   uVar26 = func_0x00e899f0();
-  puVar21[-5] = 0xfd1f3;
-  puVar21[-6] = (uint)(puVar21 + -2);
-  puVar21[-7] = (uint)puVar17;
-  puVar21[-8] = uVar2;
-  puVar21[-9] = uVar13;
-  uVar13 = *(uint *)((int)((ulonglong)uVar26 >> 0x20) + 0x34);
-  if (uVar13 != 0) {
-    if (*(undefined8 **)(uVar13 + 0xc) <= extraout_r2) {
+  puVar20[-5] = 0xfd1f3;
+  puVar20[-6] = (uint)(puVar20 + -2);
+  puVar20[-7] = (uint)puVar15;
+  puVar20[-8] = uVar11;
+  puVar20[-9] = uVar2;
+  uVar2 = *(uint *)((int)((ulonglong)uVar26 >> 0x20) + 0x34);
+  if (uVar2 != 0) {
+    if (*(undefined8 **)(uVar2 + 0xc) <= extraout_r2) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    if (*(int *)(uVar13 + (int)extraout_r2 * 4 + 0x10) != 0) {
-      puVar4 = (undefined4 *)UISpriteSet::GetCenter((uint)uVar26);
-      return puVar4;
+    pvVar14 = *(void **)(uVar2 + (int)extraout_r2 * 4 + 0x10);
+    if (pvVar14 != (void *)0x0) {
+      UISpriteSet::GetCenter((UISpriteSet *)uVar26,pvVar14);
+      return;
     }
   }
   uVar27 = func_0x00e899f0();
-  iVar16 = (int)((ulonglong)uVar27 >> 0x20);
-  puVar4 = (undefined4 *)uVar27;
-  puVar21[-10] = 0xfd223;
-  puVar21[-0xb] = (uint)(puVar21 + -6);
-  puVar21[-0xc] = uVar13;
-  puVar21[-0xd] = (uint)extraout_r2;
-  puVar21[-0xe] = (uint)uVar26;
-  puVar21[-0xf] = unaff_r11;
-  puVar21[-0x10] = unaff_r10;
-  puVar21[-0x11] = unaff_r8;
-  puVar11 = (undefined8 *)((uint)(puVar21 + -0x1b) & 0xfffffff0);
-  *puVar11 = unaff_d8;
-  puVar11[1] = unaff_d9;
-  puVar11[2] = unaff_d10;
-  puVar11[3] = unaff_d11;
-  puVar11[4] = unaff_d12;
+  iVar4 = (int)((ulonglong)uVar27 >> 0x20);
+  puVar16 = (undefined4 *)uVar27;
+  puVar20[-10] = 0xfd223;
+  puVar20[-0xb] = (uint)(puVar20 + -6);
+  puVar20[-0xc] = uVar2;
+  puVar20[-0xd] = (uint)extraout_r2;
+  puVar20[-0xe] = (uint)(UISpriteSet *)uVar26;
+  puVar20[-0xf] = unaff_r11;
+  puVar20[-0x10] = unaff_r10;
+  puVar20[-0x11] = unaff_r8;
+  puVar12 = (undefined8 *)((uint)(puVar20 + -0x1b) & 0xfffffff0);
+  *puVar12 = unaff_d8;
+  puVar12[1] = unaff_d9;
+  puVar12[2] = unaff_d10;
+  puVar12[3] = unaff_d11;
+  puVar12[4] = unaff_d12;
   if (cRam0141ce9c == '\0') {
     uVar3 = func_0x00e8e7f8(0x14f);
     *(undefined4 *)PTR_DAT_0127d8b4 = uVar3;
@@ -245,180 +293,209 @@ UISpriteSet_FreeSprites:
     *(undefined4 *)PTR_DAT_0127cc74 = uVar3;
     cRam0141ce9c = '\x01';
   }
-  *(undefined4 *)(puVar11 + -3) = 0;
-  *(undefined4 *)((int)puVar11 - 0x14) =
+  *(undefined4 *)(puVar12 + -3) = 0;
+  *(undefined4 *)((int)puVar12 - 0x14) =
        *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(puVar11 + -2) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)((int)puVar11 - 0xc) =
+  *(undefined4 *)(puVar12 + -2) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  *(undefined4 *)((int)puVar12 - 0xc) =
        *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  *(undefined4 *)(puVar11 + -5) = 0;
-  *(undefined4 *)((int)puVar11 - 0x24) =
+  *(undefined4 *)(puVar12 + -5) = 0;
+  *(undefined4 *)((int)puVar12 - 0x24) =
        *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  *(undefined4 *)(puVar11 + -4) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  *(undefined4 *)((int)puVar11 - 0x1c) =
+  *(undefined4 *)(puVar12 + -4) = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  *(undefined4 *)((int)puVar12 - 0x1c) =
        *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  iVar6 = 0x141ce9c;
-  puVar7 = extraout_r2;
-  if (*(int *)(iVar16 + 8) != 0) {
-    func_0x00e97d5c(puVar11 + -1,0x17);
-    iVar5 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1));
-    if (iVar5 < 1) {
-      puVar4 = (undefined4 *)UnityEngine.Vector2::get_zero(puVar4,0,0);
-      return puVar4;
+  iVar7 = 0x141ce9c;
+  puVar8 = extraout_r2;
+  if (*(int *)(iVar4 + 8) != 0) {
+    func_0x00e97d5c(puVar12 + -1,0x17);
+    iVar6 = (*(code *)**(undefined4 **)((int)puVar12 - 4))(*(undefined4 *)(puVar12 + -1));
+    if (iVar6 < 1) {
+      UnityEngine.Vector2::get_zero(puVar16,(void *)0x0);
+      return;
     }
-    puVar7 = extraout_r2;
-    if (*(int *)(iVar16 + 8) != 0) {
-      func_0x00e97d5c(puVar11 + -1,0x15);
-      iVar6 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1),0);
-      puVar7 = (undefined8 *)PTR_DAT_0127d8b4;
-      iVar5 = func_0x000ee34c(iVar6,*(undefined4 *)PTR_DAT_0127d8b4);
-      if ((iVar5 != 0) &&
-         (iVar5 = func_0x000ee34c(iVar6,*(undefined4 *)puVar7), *(int *)(iVar16 + 8) != 0)) {
-        uVar24 = *(undefined4 *)(iVar5 + 0x14);
-        uVar26 = CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),uVar24);
-        uVar3 = *(undefined4 *)(iVar5 + 0x18);
-        func_0x00e97d5c(puVar11 + -1,0x15);
+    puVar8 = extraout_r2;
+    if (*(int *)(iVar4 + 8) != 0) {
+      func_0x00e97d5c(puVar12 + -1,0x15);
+      iVar7 = (*(code *)**(undefined4 **)((int)puVar12 - 4))(*(undefined4 *)(puVar12 + -1),0);
+      puVar8 = (undefined8 *)PTR_DAT_0127d8b4;
+      iVar6 = func_0x000ee34c(iVar7,*(undefined4 *)PTR_DAT_0127d8b4);
+      if ((iVar6 != 0) &&
+         (iVar6 = func_0x000ee34c(iVar7,*(undefined4 *)puVar8), *(int *)(iVar4 + 8) != 0)) {
+        uVar26 = CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),*(undefined4 *)(iVar6 + 0x14));
+        uVar3 = *(undefined4 *)(iVar6 + 0x18);
+        func_0x00e97d5c(puVar12 + -1,0x15);
         unaff_r8 = 0;
-        iVar6 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1),0);
-        iVar5 = func_0x000ee34c(iVar6,*(undefined4 *)puVar7);
-        if (iVar5 != 0) {
-          uVar9 = *(undefined4 *)puVar7;
-          *(undefined8 **)((int)puVar11 - 0x3c) = puVar7;
-          iVar6 = func_0x000ee34c(iVar6,uVar9);
-          uVar9 = *(undefined4 *)(iVar6 + 0x1c);
-          uVar23 = *(undefined4 *)(iVar6 + 0x20);
-          *(undefined4 *)((int)puVar11 - 0x6c) = 0;
-          uVar27 = FloatVectorMult(uVar26,0x3f0000003f000000,2,0x20);
-          *(undefined4 *)(puVar11 + -0xe) = uVar3;
-          uVar25 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar3),
+        iVar7 = (*(code *)**(undefined4 **)((int)puVar12 - 4))(*(undefined4 *)(puVar12 + -1),0);
+        iVar6 = func_0x000ee34c(iVar7,*(undefined4 *)puVar8);
+        if (iVar6 != 0) {
+          uVar10 = *(undefined4 *)puVar8;
+          *(undefined8 **)((int)puVar12 - 0x3c) = puVar8;
+          iVar7 = func_0x000ee34c(iVar7,uVar10);
+          auVar22._0_4_ = *(undefined4 *)(iVar7 + 0x1c);
+          auVar22._4_12_ = extraout_var;
+          auVar23._12_4_ = extraout_var._8_4_;
+          auVar23._0_8_ = auVar22._0_8_;
+          auVar23._8_4_ = *(undefined4 *)(iVar7 + 0x20);
+          *(undefined4 *)((int)puVar12 - 0x6c) = 0;
+          uVar25 = FloatVectorMult(uVar26,0x3f0000003f000000,2,0x20);
+          *(undefined4 *)(puVar12 + -0xe) = uVar3;
+          uVar27 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar3),
                                    0x3f0000003f000000,2,0x20);
-          uVar27 = FloatVectorSub(CONCAT44(extraout_s1,uVar9),uVar27,2,0x20);
-          uVar25 = FloatVectorSub(CONCAT44(extraout_s3,uVar23),uVar25,2,0x20);
-          UnityEngine.Rect::_ctor((int)uVar27,puVar11 + -3,(int)uVar27,(int)uVar25,uVar24);
+          __this_01._0_8_ = FloatVectorSub(auVar23._0_8_,uVar25,2,0x20);
+          __this_01._8_8_ = FloatVectorSub(auVar23._8_8_,uVar27,2,0x20);
+          UnityEngine.Rect::_ctor(__this_01,left,top,width,height,puVar12 + -3);
           if ((*(byte *)(*(int *)PTR_DAT_0127cc74 + 0xac) & 1) == 0) {
-            *(undefined4 *)(puVar11 + -5) = 0;
+            *(undefined4 *)(puVar12 + -5) = 0;
           }
           else {
-            _memset(puVar11 + -5,0,*(int *)(*(int *)PTR_DAT_0127cc74 + 0x78) + -8);
+            _memset(puVar12 + -5,0,*(int *)(*(int *)PTR_DAT_0127cc74 + 0x78) + -8);
           }
-          iVar6 = *(int *)(iVar16 + 8);
-          *(undefined4 **)(puVar11 + -8) = puVar4;
-          if (iVar6 != 0) {
-            puVar1 = puVar11 + -1;
+          iVar7 = *(int *)(iVar4 + 8);
+          *(undefined4 **)(puVar12 + -8) = puVar16;
+          if (iVar7 != 0) {
+            puVar1 = puVar12 + -1;
             unaff_r8 = 1;
             do {
               func_0x00e97d5c(puVar1,0x17);
-              iVar6 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1));
-              if (iVar6 <= (int)unaff_r8) goto LAB_000fd4cc;
-              iVar6 = iVar16;
-              puVar7 = puVar1;
-              if (*(int *)(iVar16 + 8) == 0) goto LAB_000fd538;
+              iVar7 = (*(code *)**(undefined4 **)((int)puVar12 - 4))(*(undefined4 *)(puVar12 + -1));
+              __this_02.m_YMin = (float)extraout_var_00._0_4_;
+              __this_02.m_Width = (float)extraout_var_00._4_4_;
+              __this_02.m_Height = (float)extraout_var_00._8_4_;
+              __this_02.m_XMin = extraout_s0;
+              if (iVar7 <= (int)unaff_r8) goto LAB_000fd4cc;
+              iVar7 = iVar4;
+              puVar8 = puVar1;
+              if (*(int *)(iVar4 + 8) == 0) goto LAB_000fd538;
               func_0x00e97d5c(puVar1,0x15);
-              uVar3 = (*(code *)**(undefined4 **)((int)puVar11 - 4))
-                                (*(undefined4 *)(puVar11 + -1),unaff_r8);
-              puVar4 = *(undefined4 **)((int)puVar11 - 0x3c);
-              iVar5 = func_0x000ee34c(uVar3,*puVar4);
-              if ((iVar5 == 0) ||
-                 (iVar5 = func_0x000ee34c(uVar3,*puVar4), *(int *)(iVar16 + 8) == 0))
+              uVar3 = (*(code *)**(undefined4 **)((int)puVar12 - 4))
+                                (*(undefined4 *)(puVar12 + -1),unaff_r8);
+              puVar16 = *(undefined4 **)((int)puVar12 - 0x3c);
+              iVar6 = func_0x000ee34c(uVar3,*puVar16);
+              if ((iVar6 == 0) ||
+                 (iVar6 = func_0x000ee34c(uVar3,*puVar16), *(int *)(iVar4 + 8) == 0))
               goto LAB_000fd538;
-              uVar24 = *(undefined4 *)(iVar5 + 0x14);
-              unaff_d10 = CONCAT44((int)((ulonglong)unaff_d10 >> 0x20),uVar24);
-              uVar3 = *(undefined4 *)(iVar5 + 0x18);
-              uVar26 = CONCAT44((int)((ulonglong)uVar26 >> 0x20),uVar3);
-              func_0x00e97d5c(puVar1,0x15);
-              puVar7 = (undefined8 *)
-                       (*(code *)**(undefined4 **)((int)puVar11 - 4))
-                                 (*(undefined4 *)(puVar11 + -1),unaff_r8);
-              iVar5 = func_0x000ee34c(puVar7,*puVar4);
-              if (iVar5 == 0) goto LAB_000fd538;
-              iVar6 = func_0x000ee34c(puVar7,*puVar4);
-              uVar27 = FloatVectorMult(unaff_d10,0x3f0000003f000000,2,0x20);
-              puVar7 = puVar11 + -5;
-              unaff_d11 = CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),*(undefined4 *)(iVar6 + 0x20)
+              unaff_d10 = CONCAT44((int)((ulonglong)unaff_d10 >> 0x20),*(undefined4 *)(iVar6 + 0x14)
                                   );
-              uVar27 = FloatVectorSub(CONCAT44(extraout_s1_00,*(undefined4 *)(iVar6 + 0x1c)),uVar27,
-                                      2,0x20);
-              UnityEngine.Rect::set_x(puVar7,(int)uVar27,0);
+              uVar26 = CONCAT44((int)((ulonglong)uVar26 >> 0x20),*(undefined4 *)(iVar6 + 0x18));
+              func_0x00e97d5c(puVar1,0x15);
+              puVar8 = (undefined8 *)
+                       (*(code *)**(undefined4 **)((int)puVar12 - 4))
+                                 (*(undefined4 *)(puVar12 + -1),unaff_r8);
+              iVar6 = func_0x000ee34c(puVar8,*puVar16);
+              if (iVar6 == 0) goto LAB_000fd538;
+              iVar7 = func_0x000ee34c(puVar8,*puVar16);
+              uVar27 = FloatVectorMult(unaff_d10,0x3f0000003f000000,2,0x20);
+              auVar24._0_4_ = *(undefined4 *)(iVar7 + 0x1c);
+              auVar24._4_12_ = extraout_var_01;
+              puVar8 = puVar12 + -5;
+              unaff_d11 = CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),*(undefined4 *)(iVar7 + 0x20)
+                                  );
+              __this_03._8_8_ = extraout_var_01._4_8_;
+              __this_03._0_8_ = FloatVectorSub(auVar24._0_8_,uVar27,2,0x20);
+              UnityEngine.Rect::set_x(__this_03,value,puVar8);
               uVar27 = FloatVectorMult(uVar26,0x3f0000003f000000,2,0x20);
-              uVar27 = FloatVectorSub(unaff_d11,uVar27,2,0x20);
-              UnityEngine.Rect::set_y(puVar7,(int)uVar27,0);
-              UnityEngine.Rect::set_width(puVar7,uVar24,0);
-              UnityEngine.Rect::set_height(puVar7,uVar3,0);
-              uVar23 = *(undefined4 *)(puVar11 + -4);
-              uVar24 = *(undefined4 *)(puVar11 + -3);
-              uVar9 = *(undefined4 *)((int)puVar11 - 0x14);
-              uVar3 = *(undefined4 *)((int)puVar11 - 0xc);
-              uVar15 = *(undefined4 *)(puVar11 + -5);
-              puVar4 = *(undefined4 **)((int)puVar11 - 0x24);
-              uVar19 = *(undefined4 *)((int)puVar11 - 0x1c);
-              *(undefined4 *)(puVar11 + -0xe) = *(undefined4 *)(puVar11 + -2);
-              *(undefined4 *)((int)puVar11 - 0x6c) = uVar3;
-              *(undefined4 *)(puVar11 + -0xd) = uVar15;
-              *(undefined4 **)((int)puVar11 - 100) = puVar4;
-              *(undefined4 *)(puVar11 + -0xc) = uVar23;
-              *(undefined4 *)((int)puVar11 - 0x5c) = uVar19;
-              UISpriteSet::UnionRect(puVar11 + -7,uVar3,uVar24,uVar9);
+              __this_04._8_8_ = __this_03._8_8_;
+              __this_04._0_8_ = FloatVectorSub(unaff_d11,uVar27,2,0x20);
+              UnityEngine.Rect::set_y(__this_04,value_00,puVar8);
+              UnityEngine.Rect::set_width(__this_04,value_01,puVar8);
+              UnityEngine.Rect::set_height(__this_04,value_02,puVar8);
+              uVar3 = *(undefined4 *)(puVar12 + -4);
+              pvVar14 = *(void **)((int)puVar12 - 0xc);
+              uVar10 = *(undefined4 *)(puVar12 + -5);
+              puVar16 = *(undefined4 **)((int)puVar12 - 0x24);
+              uVar18 = *(undefined4 *)((int)puVar12 - 0x1c);
+              *(undefined4 *)(puVar12 + -0xe) = *(undefined4 *)(puVar12 + -2);
+              *(void **)((int)puVar12 - 0x6c) = pvVar14;
+              *(undefined4 *)(puVar12 + -0xd) = uVar10;
+              *(undefined4 **)((int)puVar12 - 100) = puVar16;
+              *(undefined4 *)(puVar12 + -0xc) = uVar3;
+              *(undefined4 *)((int)puVar12 - 0x5c) = uVar18;
+              rct2.m_YMin = (float)extraout_s5;
+              rct2.m_XMin = (float)extraout_s4;
+              rct2.m_Width = (float)extraout_s6;
+              rct2.m_Height = extraout_s7;
+              UISpriteSet::UnionRect((UISpriteSet *)(puVar12 + -7),__this_04,rct2,pvVar14);
               unaff_r8 = unaff_r8 + 1;
-              puVar11[-3] = puVar11[-7];
-              puVar11[-2] = puVar11[-6];
-            } while (*(int *)(iVar16 + 8) != 0);
+              puVar12[-3] = puVar12[-7];
+              puVar12[-2] = puVar12[-6];
+            } while (*(int *)(iVar4 + 8) != 0);
           }
-          func_0x00e899f0();
+          __this_02.m_XMin = (float)func_0x00e899f0();
+          __this_02.m_YMin = (float)extraout_var_02._0_4_;
+          __this_02.m_Width = (float)extraout_var_02._4_4_;
+          __this_02.m_Height = (float)extraout_var_02._8_4_;
 LAB_000fd4cc:
-          puVar7 = puVar11 + -3;
-          uVar3 = UnityEngine.Rect::get_x(puVar7,0);
-          uVar24 = UnityEngine.Rect::get_width(puVar7,0);
-          uVar26 = FloatVectorMult(CONCAT44(uVar24,uVar24),0x3f0000003f000000,2,0x20);
-          uVar24 = UnityEngine.Rect::get_y(puVar7,0);
-          uVar9 = UnityEngine.Rect::get_height(puVar7,0);
-          puVar4 = *(undefined4 **)(puVar11 + -8);
-          uVar27 = FloatVectorMult(CONCAT44(uVar9,uVar9),0x3f0000003f000000,2,0x20);
-          uVar26 = FloatVectorAdd(CONCAT44(uVar3,uVar3),uVar26,2);
-          uVar27 = FloatVectorAdd(CONCAT44(uVar24,uVar24),uVar27,2);
-          *puVar4 = (int)uVar26;
-          puVar4[1] = (int)uVar27;
-          return puVar4;
+          puVar8 = puVar12 + -3;
+          __this_05.m_XMin = UnityEngine.Rect::get_x(__this_02,puVar8);
+          __this_05.m_YMin = (float)extraout_var_03._0_4_;
+          __this_05.m_Width = (float)extraout_var_03._4_4_;
+          __this_05.m_Height = (float)extraout_var_03._8_4_;
+          __this_06.m_XMin = UnityEngine.Rect::get_width(__this_05,puVar8);
+          __this_06.m_YMin = (float)extraout_var_04._0_4_;
+          __this_06.m_Width = (float)extraout_var_04._4_4_;
+          __this_06.m_Height = (float)extraout_var_04._8_4_;
+          uVar26 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20
+                                  );
+          __this_07.m_XMin = UnityEngine.Rect::get_y(__this_06,puVar8);
+          __this_07.m_YMin = (float)extraout_var_05._0_4_;
+          __this_07.m_Width = (float)extraout_var_05._4_4_;
+          __this_07.m_Height = (float)extraout_var_05._8_4_;
+          UnityEngine.Rect::get_height(__this_07,puVar8);
+          puVar16 = *(undefined4 **)(puVar12 + -8);
+          uVar27 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20
+                                  );
+          uVar26 = FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar26,2);
+          uVar27 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar27,2);
+          *puVar16 = (int)uVar26;
+          puVar16[1] = (int)uVar27;
+          return;
         }
       }
     }
   }
 LAB_000fd538:
-  puVar8 = (undefined4 *)func_0x00e899f0();
-  *(undefined4 *)((int)puVar11 - 0x74) = 0xfd53d;
-  *(uint **)(puVar11 + -0xf) = puVar21 + -0xb;
-  *(undefined4 **)((int)puVar11 - 0x7c) = puVar4;
-  *(undefined8 **)(puVar11 + -0x10) = puVar7;
-  *(int *)((int)puVar11 - 0x84) = iVar6;
-  *(uint *)(puVar11 + -0x11) = unaff_r8;
-  iVar16 = puVar8[0xd];
-  if (iVar16 != 0) {
+  uVar26 = func_0x00e899f0();
+  pvVar14 = (void *)((ulonglong)uVar26 >> 0x20);
+  iVar4 = (int)uVar26;
+  *(undefined4 *)((int)puVar12 - 0x74) = 0xfd53d;
+  *(uint **)(puVar12 + -0xf) = puVar20 + -0xb;
+  *(undefined4 **)((int)puVar12 - 0x7c) = puVar16;
+  *(undefined8 **)(puVar12 + -0x10) = puVar8;
+  *(int *)((int)puVar12 - 0x84) = iVar7;
+  *(uint *)(puVar12 + -0x11) = unaff_r8;
+  iVar7 = *(int *)(iVar4 + 0x34);
+  if (iVar7 != 0) {
     iVar6 = 4;
     do {
-      puVar4 = *(undefined4 **)(iVar16 + 0xc);
-      puVar12 = (undefined4 *)(iVar6 - 4);
-      if ((int)puVar4 <= (int)puVar12) {
-        return puVar4;
+      uVar2 = iVar6 - 4;
+      if ((int)*(uint *)(iVar7 + 0xc) <= (int)uVar2) {
+        return;
       }
-      if (puVar4 <= puVar12) {
+      if (*(uint *)(iVar7 + 0xc) <= uVar2) {
         func_0x00e89b48();
         func_0x00e89944();
+        pvVar14 = extraout_r1;
       }
-      if (*(int *)(iVar16 + iVar6 * 4) != 0) {
-        iVar16 = puVar8[0xd];
-        if (iVar16 == 0) break;
-        if (*(undefined4 **)(iVar16 + 0xc) <= puVar12) {
+      if (*(int *)(iVar7 + iVar6 * 4) != 0) {
+        iVar7 = *(int *)(iVar4 + 0x34);
+        if (iVar7 == 0) break;
+        if (*(uint *)(iVar7 + 0xc) <= uVar2) {
           func_0x00e89b48();
           func_0x00e89944();
+          pvVar14 = extraout_r1_00;
         }
-        if (*(int *)(iVar16 + iVar6 * 4) == 0) break;
-        UISpriteSet::Destory();
+        __this_00 = *(UISpriteSet **)(iVar7 + iVar6 * 4);
+        if (__this_00 == (UISpriteSet *)0x0) break;
+        UISpriteSet::Destory(__this_00,pvVar14);
+        pvVar14 = extraout_r1_01;
       }
-      iVar16 = puVar8[0xd];
+      iVar7 = *(int *)(iVar4 + 0x34);
       iVar6 = iVar6 + 1;
-    } while (iVar16 != 0);
-    puVar8 = (undefined4 *)func_0x00e899f0();
+    } while (iVar7 != 0);
+    func_0x00e899f0();
   }
-  return puVar8;
+  return;
 }
 
 
@@ -426,76 +503,115 @@ LAB_000fd538:
 // float UIButtonBase__GetRotate (UIButtonBase_o* __this, const MethodInfo* method);
 // RVA 0xec118
 
-undefined4 * UIButtonBase::GetRotate(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIButtonBase::GetRotate(UIButtonBase *__this,void *method)
 
 {
   undefined8 *puVar1;
+  UnityEngine_Rect rct2;
   uint uVar2;
   undefined4 uVar3;
-  undefined4 *puVar4;
+  int iVar4;
   int iVar5;
   int iVar6;
   undefined8 *puVar7;
-  undefined4 *puVar8;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  float *pfVar8;
+  UISpriteSet *__this_00;
   uint uVar9;
   undefined4 uVar10;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
   undefined8 *extraout_r2;
   uint unaff_r4;
   undefined8 *puVar11;
-  undefined4 *puVar12;
-  int unaff_r5;
-  int iVar13;
-  undefined *puVar14;
-  undefined4 uVar15;
+  void *unaff_r5;
+  void *pvVar12;
+  undefined *puVar13;
   uint unaff_r6;
+  undefined4 *__this_01;
   undefined1 *unaff_r7;
-  undefined1 *puVar16;
+  undefined1 *puVar14;
   uint unaff_r8;
-  undefined4 uVar17;
+  undefined4 uVar15;
   uint unaff_r10;
   uint unaff_r11;
   undefined4 unaff_lr;
-  uint uVar18;
-  uint *puVar19;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 uVar20;
-  undefined4 extraout_s3;
+  uint uVar16;
+  uint *puVar17;
+  float fVar18;
+  float extraout_s0;
+  float extraout_s0_00;
+  UnityEngine_Vector2 UVar19;
+  undefined1 extraout_var [12];
+  undefined1 auVar20 [16];
+  undefined1 auVar21 [16];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_01 [12];
+  undefined1 auVar22 [16];
+  UnityEngine_Rect __this_04;
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_05 [12];
+  UnityEngine_Rect __this_08;
+  float left;
+  float value;
+  float value_00;
+  float value_01;
+  float value_02;
+  undefined4 extraout_s4;
+  float top;
+  undefined4 extraout_s5;
+  float width;
+  undefined4 extraout_s6;
+  float height;
+  float extraout_s7;
   undefined8 unaff_d8;
-  undefined4 uVar21;
   undefined8 unaff_d9;
   undefined8 unaff_d10;
   undefined8 unaff_d11;
   undefined8 unaff_d12;
-  undefined8 uVar22;
   undefined8 uVar23;
   undefined8 uVar24;
+  undefined8 uVar25;
   undefined1 auStack_90 [128];
   
-  uVar9 = *(uint *)(param_1 + 0x38);
-  iVar13 = *(int *)(param_1 + 0x34);
-  if (iVar13 == 0) {
+  uVar9 = __this->m_State;
+  pvVar12 = __this->m_SpriteSet;
+  if (pvVar12 == (void *)0x0) {
 LAB_000fd12a:
     unaff_lr = 0xfd12f;
     uVar2 = func_0x00e899f0();
     unaff_r4 = uVar9;
-    unaff_r5 = iVar13;
+    unaff_r5 = pvVar12;
     unaff_r7 = auStack_90 + 0x88;
     register0x00000054 = (BADSPACEBASE *)(auStack_90 + 0x80);
   }
   else {
-    if (*(uint *)(iVar13 + 0xc) <= uVar9) {
+    if (*(uint *)((int)pvVar12 + 0xc) <= uVar9) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar2 = *(uint *)(iVar13 + uVar9 * 4 + 0x10);
+    uVar2 = *(uint *)((int)pvVar12 + uVar9 * 4 + 0x10);
     if (uVar2 == 0) goto LAB_000fd12a;
   }
   *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
   *(undefined1 **)((int)register0x00000054 + -8) = unaff_r7;
-  *(int *)((int)register0x00000054 + -0xc) = unaff_r5;
+  *(void **)((int)register0x00000054 + -0xc) = unaff_r5;
   *(uint *)((int)register0x00000054 + -0x10) = unaff_r4;
-  puVar14 = (undefined *)0x141ceb4;
+  puVar13 = (undefined *)0x141ceb4;
   if (cRam0141ceb4 == '\0') {
     uVar3 = func_0x00e8e7f8(0x14f);
     *(undefined4 *)PTR_DAT_0127d8b4 = uVar3;
@@ -505,76 +621,77 @@ LAB_000fd12a:
     func_0x00e97d5c((undefined1 *)((int)register0x00000054 + -0x18),0x15);
     uVar2 = (*(code *)**(undefined4 **)((int)register0x00000054 + -0x14))
                       (*(undefined4 *)((int)register0x00000054 + -0x18),0);
-    puVar14 = PTR_DAT_0127d8b4;
-    iVar13 = func_0x000ee34c(uVar2,*(undefined4 *)PTR_DAT_0127d8b4);
-    if (iVar13 != 0) {
-      iVar13 = func_0x000ee34c(uVar2,*(undefined4 *)puVar14);
-      return *(undefined4 **)(iVar13 + 0x28);
+    puVar13 = PTR_DAT_0127d8b4;
+    iVar4 = func_0x000ee34c(uVar2,*(undefined4 *)PTR_DAT_0127d8b4);
+    if (iVar4 != 0) {
+      fVar18 = (float)func_0x000ee34c(uVar2,*(undefined4 *)puVar13);
+      return fVar18;
     }
   }
-  uVar23 = func_0x00e899f0();
-  uVar9 = (uint)((ulonglong)uVar23 >> 0x20);
+  uVar24 = func_0x00e899f0();
+  uVar9 = (uint)((ulonglong)uVar24 >> 0x20);
   *(undefined4 *)((int)register0x00000054 + -0x1c) = 0xfd1a1;
   *(undefined1 **)((int)register0x00000054 + -0x20) = (undefined1 *)((int)register0x00000054 + -8);
-  *(uint *)((int)register0x00000054 + -0x24) = (uint)puVar14;
-  puVar19 = (uint *)((int)register0x00000054 + -0x28);
-  *puVar19 = uVar2;
-  puVar16 = (undefined1 *)((int)register0x00000054 + -0x20);
-  uVar2 = *(uint *)((int)uVar23 + 0x34);
+  *(uint *)((int)register0x00000054 + -0x24) = (uint)puVar13;
+  puVar17 = (uint *)((int)register0x00000054 + -0x28);
+  *puVar17 = uVar2;
+  puVar14 = (undefined1 *)((int)register0x00000054 + -0x20);
+  uVar2 = *(uint *)((int)uVar24 + 0x34);
   if (uVar2 != 0) {
     if (*(uint *)(uVar2 + 0xc) <= uVar9) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    iVar13 = *(int *)(uVar2 + uVar9 * 4 + 0x10);
-    if (iVar13 != 0) {
-      uVar9 = *puVar19;
+    iVar4 = *(int *)(uVar2 + uVar9 * 4 + 0x10);
+    if (iVar4 != 0) {
+      uVar9 = *puVar17;
       uVar2 = *(uint *)((int)register0x00000054 + -0x24);
-      puVar16 = *(undefined1 **)((int)register0x00000054 + -0x20);
-      uVar18 = *(uint *)((int)register0x00000054 + -0x1c);
-      puVar19 = (uint *)((int)register0x00000054 + -0x18);
+      puVar14 = *(undefined1 **)((int)register0x00000054 + -0x20);
+      uVar16 = *(uint *)((int)register0x00000054 + -0x1c);
+      puVar17 = (uint *)((int)register0x00000054 + -0x18);
       goto UISpriteSet_FreeSprites;
     }
   }
-  uVar18 = 0xfd1cf;
-  iVar13 = func_0x00e899f0();
+  uVar16 = 0xfd1cf;
+  iVar4 = func_0x00e899f0();
 UISpriteSet_FreeSprites:
-  puVar19[-1] = uVar18;
-  puVar19[-2] = (uint)puVar16;
-  if (*(int *)(iVar13 + 8) != 0) {
-    func_0x00e97d5c(puVar19 + -4,0x1f);
-    puVar4 = (undefined4 *)(**(code **)puVar19[-3])(puVar19[-4]);
-    return puVar4;
+  puVar17[-1] = uVar16;
+  puVar17[-2] = (uint)puVar14;
+  if (*(int *)(iVar4 + 8) != 0) {
+    func_0x00e97d5c(puVar17 + -4,0x1f);
+    fVar18 = (float)(**(code **)puVar17[-3])(puVar17[-4]);
+    return fVar18;
   }
-  uVar23 = func_0x00e899f0();
-  puVar19[-5] = 0xfd1f3;
-  puVar19[-6] = (uint)(puVar19 + -2);
-  puVar19[-7] = unaff_r6;
-  puVar19[-8] = uVar2;
-  puVar19[-9] = uVar9;
-  uVar9 = *(uint *)((int)((ulonglong)uVar23 >> 0x20) + 0x34);
+  uVar24 = func_0x00e899f0();
+  puVar17[-5] = 0xfd1f3;
+  puVar17[-6] = (uint)(puVar17 + -2);
+  puVar17[-7] = unaff_r6;
+  puVar17[-8] = uVar2;
+  puVar17[-9] = uVar9;
+  uVar9 = *(uint *)((int)((ulonglong)uVar24 >> 0x20) + 0x34);
   if (uVar9 != 0) {
     if (*(undefined8 **)(uVar9 + 0xc) <= extraout_r2) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    if (*(int *)(uVar9 + (int)extraout_r2 * 4 + 0x10) != 0) {
-      puVar4 = (undefined4 *)UISpriteSet::GetCenter((uint)uVar23);
-      return puVar4;
+    pvVar12 = *(void **)(uVar9 + (int)extraout_r2 * 4 + 0x10);
+    if (pvVar12 != (void *)0x0) {
+      UVar19 = UISpriteSet::GetCenter((UISpriteSet *)uVar24,pvVar12);
+      return UVar19.x;
     }
   }
-  uVar24 = func_0x00e899f0();
-  iVar13 = (int)((ulonglong)uVar24 >> 0x20);
-  puVar4 = (undefined4 *)uVar24;
-  puVar19[-10] = 0xfd223;
-  puVar19[-0xb] = (uint)(puVar19 + -6);
-  puVar19[-0xc] = uVar9;
-  puVar19[-0xd] = (uint)extraout_r2;
-  puVar19[-0xe] = (uint)uVar23;
-  puVar19[-0xf] = unaff_r11;
-  puVar19[-0x10] = unaff_r10;
-  puVar19[-0x11] = unaff_r8;
-  puVar11 = (undefined8 *)((uint)(puVar19 + -0x1b) & 0xfffffff0);
+  uVar25 = func_0x00e899f0();
+  iVar4 = (int)((ulonglong)uVar25 >> 0x20);
+  __this_01 = (undefined4 *)uVar25;
+  puVar17[-10] = 0xfd223;
+  puVar17[-0xb] = (uint)(puVar17 + -6);
+  puVar17[-0xc] = uVar9;
+  puVar17[-0xd] = (uint)extraout_r2;
+  puVar17[-0xe] = (uint)(UISpriteSet *)uVar24;
+  puVar17[-0xf] = unaff_r11;
+  puVar17[-0x10] = unaff_r10;
+  puVar17[-0x11] = unaff_r8;
+  puVar11 = (undefined8 *)((uint)(puVar17 + -0x1b) & 0xfffffff0);
   *puVar11 = unaff_d8;
   puVar11[1] = unaff_d9;
   puVar11[2] = unaff_d10;
@@ -601,23 +718,22 @@ UISpriteSet_FreeSprites:
        *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
   iVar6 = 0x141ce9c;
   puVar7 = extraout_r2;
-  if (*(int *)(iVar13 + 8) != 0) {
+  if (*(int *)(iVar4 + 8) != 0) {
     func_0x00e97d5c(puVar11 + -1,0x17);
     iVar5 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1));
     if (iVar5 < 1) {
-      puVar4 = (undefined4 *)UnityEngine.Vector2::get_zero(puVar4,0,0);
-      return puVar4;
+      UVar19 = UnityEngine.Vector2::get_zero(__this_01,(void *)0x0);
+      return UVar19.x;
     }
     puVar7 = extraout_r2;
-    if (*(int *)(iVar13 + 8) != 0) {
+    if (*(int *)(iVar4 + 8) != 0) {
       func_0x00e97d5c(puVar11 + -1,0x15);
       iVar6 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1),0);
       puVar7 = (undefined8 *)PTR_DAT_0127d8b4;
       iVar5 = func_0x000ee34c(iVar6,*(undefined4 *)PTR_DAT_0127d8b4);
       if ((iVar5 != 0) &&
-         (iVar5 = func_0x000ee34c(iVar6,*(undefined4 *)puVar7), *(int *)(iVar13 + 8) != 0)) {
-        uVar21 = *(undefined4 *)(iVar5 + 0x14);
-        uVar23 = CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),uVar21);
+         (iVar5 = func_0x000ee34c(iVar6,*(undefined4 *)puVar7), *(int *)(iVar4 + 8) != 0)) {
+        uVar24 = CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),*(undefined4 *)(iVar5 + 0x14));
         uVar3 = *(undefined4 *)(iVar5 + 0x18);
         func_0x00e97d5c(puVar11 + -1,0x15);
         unaff_r8 = 0;
@@ -627,140 +743,170 @@ UISpriteSet_FreeSprites:
           uVar10 = *(undefined4 *)puVar7;
           *(undefined8 **)((int)puVar11 - 0x3c) = puVar7;
           iVar6 = func_0x000ee34c(iVar6,uVar10);
-          uVar10 = *(undefined4 *)(iVar6 + 0x1c);
-          uVar20 = *(undefined4 *)(iVar6 + 0x20);
+          auVar20._0_4_ = *(undefined4 *)(iVar6 + 0x1c);
+          auVar20._4_12_ = extraout_var;
+          auVar21._12_4_ = extraout_var._8_4_;
+          auVar21._0_8_ = auVar20._0_8_;
+          auVar21._8_4_ = *(undefined4 *)(iVar6 + 0x20);
           *(undefined4 *)((int)puVar11 - 0x6c) = 0;
-          uVar24 = FloatVectorMult(uVar23,0x3f0000003f000000,2,0x20);
+          uVar23 = FloatVectorMult(uVar24,0x3f0000003f000000,2,0x20);
           *(undefined4 *)(puVar11 + -0xe) = uVar3;
-          uVar22 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar3),
+          uVar25 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar3),
                                    0x3f0000003f000000,2,0x20);
-          uVar24 = FloatVectorSub(CONCAT44(extraout_s1,uVar10),uVar24,2,0x20);
-          uVar22 = FloatVectorSub(CONCAT44(extraout_s3,uVar20),uVar22,2,0x20);
-          UnityEngine.Rect::_ctor((int)uVar24,puVar11 + -3,(int)uVar24,(int)uVar22,uVar21);
+          __this_02._0_8_ = FloatVectorSub(auVar21._0_8_,uVar23,2,0x20);
+          __this_02._8_8_ = FloatVectorSub(auVar21._8_8_,uVar25,2,0x20);
+          UnityEngine.Rect::_ctor(__this_02,left,top,width,height,puVar11 + -3);
           if ((*(byte *)(*(int *)PTR_DAT_0127cc74 + 0xac) & 1) == 0) {
             *(undefined4 *)(puVar11 + -5) = 0;
           }
           else {
             _memset(puVar11 + -5,0,*(int *)(*(int *)PTR_DAT_0127cc74 + 0x78) + -8);
           }
-          iVar6 = *(int *)(iVar13 + 8);
-          *(undefined4 **)(puVar11 + -8) = puVar4;
+          iVar6 = *(int *)(iVar4 + 8);
+          *(undefined4 **)(puVar11 + -8) = __this_01;
           if (iVar6 != 0) {
             puVar1 = puVar11 + -1;
             unaff_r8 = 1;
             do {
               func_0x00e97d5c(puVar1,0x17);
               iVar6 = (*(code *)**(undefined4 **)((int)puVar11 - 4))(*(undefined4 *)(puVar11 + -1));
+              __this_03.m_YMin = (float)extraout_var_00._0_4_;
+              __this_03.m_Width = (float)extraout_var_00._4_4_;
+              __this_03.m_Height = (float)extraout_var_00._8_4_;
+              __this_03.m_XMin = extraout_s0;
               if (iVar6 <= (int)unaff_r8) goto LAB_000fd4cc;
-              iVar6 = iVar13;
+              iVar6 = iVar4;
               puVar7 = puVar1;
-              if (*(int *)(iVar13 + 8) == 0) goto LAB_000fd538;
+              if (*(int *)(iVar4 + 8) == 0) goto LAB_000fd538;
               func_0x00e97d5c(puVar1,0x15);
               uVar3 = (*(code *)**(undefined4 **)((int)puVar11 - 4))
                                 (*(undefined4 *)(puVar11 + -1),unaff_r8);
-              puVar4 = *(undefined4 **)((int)puVar11 - 0x3c);
-              iVar5 = func_0x000ee34c(uVar3,*puVar4);
+              __this_01 = *(undefined4 **)((int)puVar11 - 0x3c);
+              iVar5 = func_0x000ee34c(uVar3,*__this_01);
               if ((iVar5 == 0) ||
-                 (iVar5 = func_0x000ee34c(uVar3,*puVar4), *(int *)(iVar13 + 8) == 0))
+                 (iVar5 = func_0x000ee34c(uVar3,*__this_01), *(int *)(iVar4 + 8) == 0))
               goto LAB_000fd538;
-              uVar21 = *(undefined4 *)(iVar5 + 0x14);
-              unaff_d10 = CONCAT44((int)((ulonglong)unaff_d10 >> 0x20),uVar21);
-              uVar3 = *(undefined4 *)(iVar5 + 0x18);
-              uVar23 = CONCAT44((int)((ulonglong)uVar23 >> 0x20),uVar3);
+              unaff_d10 = CONCAT44((int)((ulonglong)unaff_d10 >> 0x20),*(undefined4 *)(iVar5 + 0x14)
+                                  );
+              uVar24 = CONCAT44((int)((ulonglong)uVar24 >> 0x20),*(undefined4 *)(iVar5 + 0x18));
               func_0x00e97d5c(puVar1,0x15);
               puVar7 = (undefined8 *)
                        (*(code *)**(undefined4 **)((int)puVar11 - 4))
                                  (*(undefined4 *)(puVar11 + -1),unaff_r8);
-              iVar5 = func_0x000ee34c(puVar7,*puVar4);
+              iVar5 = func_0x000ee34c(puVar7,*__this_01);
               if (iVar5 == 0) goto LAB_000fd538;
-              iVar6 = func_0x000ee34c(puVar7,*puVar4);
-              uVar24 = FloatVectorMult(unaff_d10,0x3f0000003f000000,2,0x20);
+              iVar6 = func_0x000ee34c(puVar7,*__this_01);
+              uVar25 = FloatVectorMult(unaff_d10,0x3f0000003f000000,2,0x20);
+              auVar22._0_4_ = *(undefined4 *)(iVar6 + 0x1c);
+              auVar22._4_12_ = extraout_var_01;
               puVar7 = puVar11 + -5;
               unaff_d11 = CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),*(undefined4 *)(iVar6 + 0x20)
                                   );
-              uVar24 = FloatVectorSub(CONCAT44(extraout_s1_00,*(undefined4 *)(iVar6 + 0x1c)),uVar24,
-                                      2,0x20);
-              UnityEngine.Rect::set_x(puVar7,(int)uVar24,0);
-              uVar24 = FloatVectorMult(uVar23,0x3f0000003f000000,2,0x20);
-              uVar24 = FloatVectorSub(unaff_d11,uVar24,2,0x20);
-              UnityEngine.Rect::set_y(puVar7,(int)uVar24,0);
-              UnityEngine.Rect::set_width(puVar7,uVar21,0);
-              UnityEngine.Rect::set_height(puVar7,uVar3,0);
-              uVar20 = *(undefined4 *)(puVar11 + -4);
-              uVar21 = *(undefined4 *)(puVar11 + -3);
-              uVar10 = *(undefined4 *)((int)puVar11 - 0x14);
-              uVar3 = *(undefined4 *)((int)puVar11 - 0xc);
-              uVar15 = *(undefined4 *)(puVar11 + -5);
-              puVar4 = *(undefined4 **)((int)puVar11 - 0x24);
-              uVar17 = *(undefined4 *)((int)puVar11 - 0x1c);
+              __this_04._8_8_ = extraout_var_01._4_8_;
+              __this_04._0_8_ = FloatVectorSub(auVar22._0_8_,uVar25,2,0x20);
+              UnityEngine.Rect::set_x(__this_04,value,puVar7);
+              uVar25 = FloatVectorMult(uVar24,0x3f0000003f000000,2,0x20);
+              __this_05._8_8_ = __this_04._8_8_;
+              __this_05._0_8_ = FloatVectorSub(unaff_d11,uVar25,2,0x20);
+              UnityEngine.Rect::set_y(__this_05,value_00,puVar7);
+              UnityEngine.Rect::set_width(__this_05,value_01,puVar7);
+              UnityEngine.Rect::set_height(__this_05,value_02,puVar7);
+              uVar3 = *(undefined4 *)(puVar11 + -4);
+              pvVar12 = *(void **)((int)puVar11 - 0xc);
+              uVar10 = *(undefined4 *)(puVar11 + -5);
+              __this_01 = *(undefined4 **)((int)puVar11 - 0x24);
+              uVar15 = *(undefined4 *)((int)puVar11 - 0x1c);
               *(undefined4 *)(puVar11 + -0xe) = *(undefined4 *)(puVar11 + -2);
-              *(undefined4 *)((int)puVar11 - 0x6c) = uVar3;
-              *(undefined4 *)(puVar11 + -0xd) = uVar15;
-              *(undefined4 **)((int)puVar11 - 100) = puVar4;
-              *(undefined4 *)(puVar11 + -0xc) = uVar20;
-              *(undefined4 *)((int)puVar11 - 0x5c) = uVar17;
-              UISpriteSet::UnionRect(puVar11 + -7,uVar3,uVar21,uVar10);
+              *(void **)((int)puVar11 - 0x6c) = pvVar12;
+              *(undefined4 *)(puVar11 + -0xd) = uVar10;
+              *(undefined4 **)((int)puVar11 - 100) = __this_01;
+              *(undefined4 *)(puVar11 + -0xc) = uVar3;
+              *(undefined4 *)((int)puVar11 - 0x5c) = uVar15;
+              rct2.m_YMin = (float)extraout_s5;
+              rct2.m_XMin = (float)extraout_s4;
+              rct2.m_Width = (float)extraout_s6;
+              rct2.m_Height = extraout_s7;
+              UISpriteSet::UnionRect((UISpriteSet *)(puVar11 + -7),__this_05,rct2,pvVar12);
               unaff_r8 = unaff_r8 + 1;
               puVar11[-3] = puVar11[-7];
               puVar11[-2] = puVar11[-6];
-            } while (*(int *)(iVar13 + 8) != 0);
+            } while (*(int *)(iVar4 + 8) != 0);
           }
-          func_0x00e899f0();
+          __this_03.m_XMin = (float)func_0x00e899f0();
+          __this_03.m_YMin = (float)extraout_var_02._0_4_;
+          __this_03.m_Width = (float)extraout_var_02._4_4_;
+          __this_03.m_Height = (float)extraout_var_02._8_4_;
 LAB_000fd4cc:
           puVar7 = puVar11 + -3;
-          uVar3 = UnityEngine.Rect::get_x(puVar7,0);
-          uVar21 = UnityEngine.Rect::get_width(puVar7,0);
-          uVar23 = FloatVectorMult(CONCAT44(uVar21,uVar21),0x3f0000003f000000,2,0x20);
-          uVar21 = UnityEngine.Rect::get_y(puVar7,0);
-          uVar10 = UnityEngine.Rect::get_height(puVar7,0);
-          puVar4 = *(undefined4 **)(puVar11 + -8);
-          uVar24 = FloatVectorMult(CONCAT44(uVar10,uVar10),0x3f0000003f000000,2,0x20);
-          uVar23 = FloatVectorAdd(CONCAT44(uVar3,uVar3),uVar23,2);
-          uVar24 = FloatVectorAdd(CONCAT44(uVar21,uVar21),uVar24,2);
-          *puVar4 = (int)uVar23;
-          puVar4[1] = (int)uVar24;
-          return puVar4;
+          __this_06.m_XMin = UnityEngine.Rect::get_x(__this_03,puVar7);
+          __this_06.m_YMin = (float)extraout_var_03._0_4_;
+          __this_06.m_Width = (float)extraout_var_03._4_4_;
+          __this_06.m_Height = (float)extraout_var_03._8_4_;
+          __this_07.m_XMin = UnityEngine.Rect::get_width(__this_06,puVar7);
+          __this_07.m_YMin = (float)extraout_var_04._0_4_;
+          __this_07.m_Width = (float)extraout_var_04._4_4_;
+          __this_07.m_Height = (float)extraout_var_04._8_4_;
+          uVar24 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20
+                                  );
+          __this_08.m_XMin = UnityEngine.Rect::get_y(__this_07,puVar7);
+          __this_08.m_YMin = (float)extraout_var_05._0_4_;
+          __this_08.m_Width = (float)extraout_var_05._4_4_;
+          __this_08.m_Height = (float)extraout_var_05._8_4_;
+          UnityEngine.Rect::get_height(__this_08,puVar7);
+          pfVar8 = *(float **)(puVar11 + -8);
+          uVar25 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20
+                                  );
+          uVar24 = FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar24,2);
+          uVar25 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar25,2);
+          *pfVar8 = (float)uVar24;
+          pfVar8[1] = (float)uVar25;
+          return (float)uVar24;
         }
       }
     }
   }
 LAB_000fd538:
-  puVar8 = (undefined4 *)func_0x00e899f0();
+  iVar4 = func_0x00e899f0();
   *(undefined4 *)((int)puVar11 - 0x74) = 0xfd53d;
-  *(uint **)(puVar11 + -0xf) = puVar19 + -0xb;
-  *(undefined4 **)((int)puVar11 - 0x7c) = puVar4;
+  *(uint **)(puVar11 + -0xf) = puVar17 + -0xb;
+  *(undefined4 **)((int)puVar11 - 0x7c) = __this_01;
   *(undefined8 **)(puVar11 + -0x10) = puVar7;
   *(int *)((int)puVar11 - 0x84) = iVar6;
   *(uint *)(puVar11 + -0x11) = unaff_r8;
-  iVar13 = puVar8[0xd];
-  if (iVar13 != 0) {
-    iVar6 = 4;
+  iVar6 = *(int *)(iVar4 + 0x34);
+  fVar18 = extraout_s0_00;
+  if (iVar6 != 0) {
+    iVar5 = 4;
+    pvVar12 = extraout_r1;
     do {
-      puVar4 = *(undefined4 **)(iVar13 + 0xc);
-      puVar12 = (undefined4 *)(iVar6 - 4);
-      if ((int)puVar4 <= (int)puVar12) {
-        return puVar4;
+      uVar9 = iVar5 - 4;
+      if ((int)*(uint *)(iVar6 + 0xc) <= (int)uVar9) {
+        return fVar18;
       }
-      if (puVar4 <= puVar12) {
+      if (*(uint *)(iVar6 + 0xc) <= uVar9) {
         func_0x00e89b48();
-        func_0x00e89944();
+        fVar18 = (float)func_0x00e89944();
+        pvVar12 = extraout_r1_00;
       }
-      if (*(int *)(iVar13 + iVar6 * 4) != 0) {
-        iVar13 = puVar8[0xd];
-        if (iVar13 == 0) break;
-        if (*(undefined4 **)(iVar13 + 0xc) <= puVar12) {
+      if (*(int *)(iVar6 + iVar5 * 4) != 0) {
+        iVar6 = *(int *)(iVar4 + 0x34);
+        if (iVar6 == 0) break;
+        if (*(uint *)(iVar6 + 0xc) <= uVar9) {
           func_0x00e89b48();
-          func_0x00e89944();
+          fVar18 = (float)func_0x00e89944();
+          pvVar12 = extraout_r1_01;
         }
-        if (*(int *)(iVar13 + iVar6 * 4) == 0) break;
-        UISpriteSet::Destory();
+        __this_00 = *(UISpriteSet **)(iVar6 + iVar5 * 4);
+        if (__this_00 == (UISpriteSet *)0x0) break;
+        UISpriteSet::Destory(__this_00,pvVar12);
+        pvVar12 = extraout_r1_02;
       }
-      iVar13 = puVar8[0xd];
-      iVar6 = iVar6 + 1;
-    } while (iVar13 != 0);
-    puVar8 = (undefined4 *)func_0x00e899f0();
+      iVar6 = *(int *)(iVar4 + 0x34);
+      iVar5 = iVar5 + 1;
+    } while (iVar6 != 0);
+    fVar18 = (float)func_0x00e899f0();
   }
-  return puVar8;
+  return fVar18;
 }
 
 
@@ -768,13 +914,17 @@ LAB_000fd538:
 // void UIButtonBase___ctor (UIButtonBase_o* __this, const MethodInfo* method);
 // RVA 0xf9c84
 
-void UIButtonBase::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::_ctor(UIButtonBase *__this,void *method)
 
 {
-  UIControl::_ctor();
-  *(undefined4 *)(param_1 + 0x34) = 0;
-  UIControlVisible::CreateSprite(param_1,3);
-  *(undefined4 *)(param_1 + 0x38) = 0;
+  void *method_00;
+  
+  UIControl::_ctor((UIControl *)__this,method);
+  __this->m_SpriteSet = (void *)0x0;
+  UIControlVisible::CreateSprite((UIControlVisible *)__this,3,method_00);
+  __this->m_State = 0;
   return;
 }
 
@@ -783,11 +933,15 @@ void UIButtonBase::_ctor(int param_1)
 // UnityEngine_Rect_o UIButtonBase__GetObjectRect (UIButtonBase_o* __this, int32_t state, const MethodInfo* method);
 // RVA 0xf9ca0
 
-void UIButtonBase::GetObjectRect(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect UIButtonBase::GetObjectRect(UIButtonBase *__this,int state,void *method)
 
 {
-  UIControlVisible::GetSpritesRect();
-  return;
+  UnityEngine_Rect UVar1;
+  
+  UVar1 = UIControlVisible::GetSpritesRect((UIControlVisible *)__this,state,method);
+  return UVar1;
 }
 
 
@@ -795,10 +949,15 @@ void UIButtonBase::GetObjectRect(void)
 // void UIButtonBase__AddObject (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, int32_t module, const MethodInfo* method);
 // RVA 0xf9cac
 
-void UIButtonBase::AddObject(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::AddObject
+               (UIButtonBase *__this,int state,UnitUI *ui,int frame,int module,void *method)
 
 {
-  UIControlVisible::AddSprites();
+  void *in_stack_fffffff4;
+  
+  UIControlVisible::AddSprites((UIControlVisible *)__this,state,ui,frame,module,in_stack_fffffff4);
   return;
 }
 
@@ -807,10 +966,17 @@ void UIButtonBase::AddObject(void)
 // void UIButtonBase__AddObject (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, uint8_t moduleBegin, uint8_t moduleCount, const MethodInfo* method);
 // RVA 0xf9cc4
 
-void UIButtonBase::AddObject(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::AddObject
+               (UIButtonBase *__this,int state,UnitUI *ui,int frame,byte moduleBegin,
+               byte moduleCount,void *method)
 
 {
-  UIControlVisible::AddSprites();
+  void *in_stack_ffffffec;
+  
+  UIControlVisible::AddSprites
+            ((UIControlVisible *)__this,state,ui,frame,moduleBegin,moduleCount,in_stack_ffffffec);
   return;
 }
 
@@ -819,10 +985,15 @@ void UIButtonBase::AddObject(void)
 // void UIButtonBase__AddObject (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, System_Byte_array* module, const MethodInfo* method);
 // RVA 0xf9cdc
 
-void UIButtonBase::AddObject(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::AddObject
+               (UIButtonBase *__this,int state,UnitUI *ui,int frame,void *module,void *method)
 
 {
-  UIControlVisible::AddSprites();
+  void *in_stack_fffffff4;
+  
+  UIControlVisible::AddSprites((UIControlVisible *)__this,state,ui,frame,module,in_stack_fffffff4);
   return;
 }
 
@@ -831,10 +1002,14 @@ void UIButtonBase::AddObject(void)
 // void UIButtonBase__AddObject (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, const MethodInfo* method);
 // RVA 0xf9cf4
 
-void UIButtonBase::AddObject(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::AddObject(UIButtonBase *__this,int state,UnitUI *ui,int frame,void *method)
 
 {
-  UIControlVisible::AddSprites();
+  void *in_stack_fffffff4;
+  
+  UIControlVisible::AddSprites((UIControlVisible *)__this,state,ui,frame,in_stack_fffffff4);
   return;
 }
 
@@ -843,10 +1018,16 @@ void UIButtonBase::AddObject(void)
 // void UIButtonBase__SetTexture (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, int32_t module, const MethodInfo* method);
 // RVA 0xf9d04
 
-void UIButtonBase::SetTexture(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetTexture
+               (UIButtonBase *__this,int state,UnitUI *ui,int frame,int module,void *method)
 
 {
-  UIControlVisible::SetSpriteTexture();
+  void *in_stack_fffffff4;
+  
+  UIControlVisible::SetSpriteTexture
+            ((UIControlVisible *)__this,state,ui,frame,module,in_stack_fffffff4);
   return;
 }
 
@@ -855,10 +1036,16 @@ void UIButtonBase::SetTexture(void)
 // void UIButtonBase__SetTexture (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, System_Byte_array* module, const MethodInfo* method);
 // RVA 0xf9d1c
 
-void UIButtonBase::SetTexture(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetTexture
+               (UIButtonBase *__this,int state,UnitUI *ui,int frame,void *module,void *method)
 
 {
-  UIControlVisible::SetSpriteTexture();
+  void *in_stack_fffffff4;
+  
+  UIControlVisible::SetSpriteTexture
+            ((UIControlVisible *)__this,state,ui,frame,module,in_stack_fffffff4);
   return;
 }
 
@@ -867,10 +1054,14 @@ void UIButtonBase::SetTexture(void)
 // void UIButtonBase__SetTexture (UIButtonBase_o* __this, int32_t state, UnitUI_o* ui, int32_t frame, const MethodInfo* method);
 // RVA 0xf9d34
 
-void UIButtonBase::SetTexture(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetTexture(UIButtonBase *__this,int state,UnitUI *ui,int frame,void *method)
 
 {
-  UIControlVisible::SetSpriteTexture();
+  void *in_stack_fffffff4;
+  
+  UIControlVisible::SetSpriteTexture((UIControlVisible *)__this,state,ui,frame,in_stack_fffffff4);
   return;
 }
 
@@ -879,10 +1070,12 @@ void UIButtonBase::SetTexture(void)
 // void UIButtonBase__SetColor (UIButtonBase_o* __this, int32_t state, UnityEngine_Color_o color, const MethodInfo* method);
 // RVA 0xf9d44
 
-void UIButtonBase::SetColor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetColor(UIButtonBase *__this,int state,UnityEngine_Color color,void *method)
 
 {
-  UIControlVisible::SetSpriteColor();
+  UIControlVisible::SetSpriteColor((UIControlVisible *)__this,state,color,method);
   return;
 }
 
@@ -891,10 +1084,12 @@ void UIButtonBase::SetColor(void)
 // void UIButtonBase__SetSize (UIButtonBase_o* __this, int32_t state, UnityEngine_Vector2_o size, const MethodInfo* method);
 // RVA 0xf9d5c
 
-void UIButtonBase::SetSize(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetSize(UIButtonBase *__this,int state,UnityEngine_Vector2 size,void *method)
 
 {
-  UIControlVisible::SetSpriteSize();
+  UIControlVisible::SetSpriteSize((UIControlVisible *)__this,state,size,method);
   return;
 }
 
@@ -903,11 +1098,15 @@ void UIButtonBase::SetSize(void)
 // UnityEngine_Vector2_o UIButtonBase__GetSize (UIButtonBase_o* __this, int32_t state, const MethodInfo* method);
 // RVA 0xf9d6c
 
-void UIButtonBase::GetSize(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector2 UIButtonBase::GetSize(UIButtonBase *__this,int state,void *method)
 
 {
-  UIControlVisible::GetSpriteSize();
-  return;
+  UnityEngine_Vector2 UVar1;
+  
+  UVar1 = UIControlVisible::GetSpriteSize((UIControlVisible *)__this,state,method);
+  return UVar1;
 }
 
 
@@ -915,151 +1114,241 @@ void UIButtonBase::GetSize(void)
 // void UIButtonBase__SetHoverSprite (UIButtonBase_o* __this, UnityEngine_Material_o* material, UnityEngine_Rect_o texture_rect, UnityEngine_Vector2_o center_deta, const MethodInfo* method);
 // RVA 0xf9d78
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UIButtonBase::SetHoverSprite
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8)
+               (UIButtonBase *__this,UnityEngine_Material *material,UnityEngine_Rect texture_rect,
+               UnityEngine_Vector2 center_deta,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  undefined4 extraout_r2;
-  undefined4 extraout_r3;
-  undefined4 *puVar6;
+  UnityEngine_Vector2 a;
+  UnityEngine_Rect __this_00;
+  UnityEngine_Rect __this_01;
+  UnityEngine_Rect __this_02;
+  UnityEngine_Rect __this_03;
+  UnityEngine_Rect __this_04;
+  UnityEngine_Rect __this_05;
+  UnityEngine_Rect clip_rect;
+  UnityEngine_Rect clip_rect_00;
+  UnityEngine_Vector2 b;
+  UnityEngine_Vector2 UVar1;
+  undefined4 uVar2;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  UIControlVisible *__this_06;
+  void *method_00;
+  float in_r3;
+  UISpriteX *pUVar3;
+  UnityEngine_Rect *pUVar4;
+  undefined4 extraout_s0;
+  float fVar5;
+  undefined4 extraout_s0_00;
+  float extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s0_03;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  float extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s1_04;
+  undefined4 extraout_s1_05;
+  float extraout_s1_06;
+  undefined4 extraout_s1_07;
+  undefined4 extraout_s1_08;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  float x;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 extraout_s2_03;
+  undefined4 extraout_s2_04;
+  float extraout_s2_05;
+  undefined4 extraout_s2_06;
+  undefined4 extraout_s2_07;
+  float extraout_s3;
+  float extraout_s3_00;
+  float y;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  float extraout_s3_04;
+  float extraout_s3_05;
+  float extraout_s3_06;
+  float extraout_s3_07;
+  undefined8 uVar6;
   undefined8 uVar7;
-  undefined8 uVar8;
-  undefined4 in_stack_ffffff58;
-  undefined4 uStack_98;
-  undefined4 uStack_94;
+  float in_stack_00000000;
+  float in_stack_00000004;
+  float in_stack_00000008;
+  float in_stack_0000000c;
+  float fStack_98;
+  float fStack_94;
   undefined4 uStack_90;
   undefined4 uStack_8c;
-  undefined4 uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
+  float fStack_88;
+  float fStack_84;
+  float fStack_80;
+  float fStack_7c;
+  float fStack_78;
+  float fStack_74;
+  float fStack_70;
+  float fStack_6c;
+  float fStack_68;
+  float fStack_64;
+  float fStack_60;
+  float fStack_5c;
+  float fStack_58;
+  float fStack_54;
+  float fStack_50;
+  float fStack_4c;
+  float fStack_48;
+  float fStack_44;
+  void *pvStack_40;
+  float fStack_3c;
+  float fStack_38;
+  float fStack_34;
   
-  uStack_38 = param_5;
-  uStack_34 = param_6;
-  uStack_40 = param_3;
-  uStack_3c = param_4;
+  fStack_38 = in_stack_00000000;
+  fStack_34 = in_stack_00000004;
+  pvStack_40 = method;
+  fStack_3c = in_r3;
   if (cRam0141ce14 == '\x01') {
-    uVar1 = *(undefined4 *)PTR_DAT_0127d8b4;
+    uVar2 = *(undefined4 *)PTR_DAT_0127d8b4;
   }
   else {
-    uVar1 = func_0x00e8e7f8(0x14f);
-    *(undefined4 *)PTR_DAT_0127d8b4 = uVar1;
+    uVar2 = func_0x00e8e7f8(texture_rect.m_XMin,0x14f);
+    *(undefined4 *)PTR_DAT_0127d8b4 = uVar2;
     cRam0141ce14 = '\x01';
   }
-  uStack_7c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_78 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_74 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  uStack_50 = 0;
-  uStack_60 = 0;
-  uStack_70 = 0;
-  uStack_80 = 0;
-  uStack_6c = uStack_7c;
-  uStack_68 = uStack_78;
-  uStack_64 = uStack_74;
-  uStack_5c = uStack_7c;
-  uStack_58 = uStack_78;
-  uStack_54 = uStack_74;
-  uStack_4c = uStack_7c;
-  uStack_48 = uStack_78;
-  uStack_44 = uStack_74;
-  iVar2 = func_0x00e919f4(uVar1);
-  UISpriteX::_ctor();
-  *(int *)(param_1 + 0x3c) = iVar2;
-  if (iVar2 != 0) {
-    *(undefined4 *)(iVar2 + 0x30) = param_2;
-    *(undefined1 *)(iVar2 + 0x6c) = 1;
-    *(undefined4 *)(iVar2 + 0x3c) = uStack_40;
-    *(undefined4 *)(iVar2 + 0x40) = uStack_3c;
-    *(undefined4 *)(iVar2 + 0x44) = uStack_38;
-    *(undefined4 *)(iVar2 + 0x48) = uStack_34;
-    *(undefined1 *)(iVar2 + 0x6c) = 1;
-    iVar2 = *(int *)(param_1 + 0x3c);
-    uVar1 = UnityEngine.Rect::get_width(&uStack_40,0);
-    uVar3 = UnityEngine.Rect::get_height(&uStack_40,0);
-    uStack_84 = 0;
-    uStack_88 = 0;
-    UnityEngine.Vector2::_ctor(&uStack_88,uVar1,uVar3,0);
-    if (iVar2 != 0) {
-      *(undefined4 *)(iVar2 + 0x14) = uStack_88;
-      *(undefined4 *)(iVar2 + 0x18) = uStack_84;
-      *(undefined1 *)(iVar2 + 100) = 1;
-      puVar6 = (undefined4 *)(param_1 + 0x10);
-      if (*(char *)(iVar2 + 0x6d) != '\0') {
-        *(undefined1 *)(iVar2 + 0x6c) = 1;
+  fStack_7c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  fStack_78 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fStack_74 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  fStack_50 = 0.0;
+  fStack_60 = 0.0;
+  fStack_70 = 0.0;
+  fStack_80 = 0.0;
+  fStack_6c = fStack_7c;
+  fStack_68 = fStack_78;
+  fStack_64 = fStack_74;
+  fStack_5c = fStack_7c;
+  fStack_58 = fStack_78;
+  fStack_54 = fStack_74;
+  fStack_4c = fStack_7c;
+  fStack_48 = fStack_78;
+  fStack_44 = fStack_74;
+  uVar7 = func_0x00e919f4(uVar2);
+  pUVar3 = (UISpriteX *)uVar7;
+  UISpriteX::_ctor(pUVar3,(void *)((ulonglong)uVar7 >> 0x20));
+  __this->m_HoverSprite = pUVar3;
+  if (pUVar3 != (UISpriteX *)0x0) {
+    pUVar3->m_Material = material;
+    pUVar3->m_UpdateUV = true;
+    (pUVar3->m_TextureRect).m_XMin = (float)pvStack_40;
+    (pUVar3->m_TextureRect).m_YMin = fStack_3c;
+    (pUVar3->m_TextureRect).m_Width = fStack_38;
+    (pUVar3->m_TextureRect).m_Height = fStack_34;
+    pUVar3->m_UpdateUV = true;
+    pUVar3 = __this->m_HoverSprite;
+    __this_00.m_YMin = (float)extraout_s1;
+    __this_00.m_XMin = (float)extraout_s0;
+    __this_00.m_Width = (float)extraout_s2;
+    __this_00.m_Height = extraout_s3;
+    fVar5 = UnityEngine.Rect::get_width(__this_00,&pvStack_40);
+    __this_01.m_YMin = (float)extraout_s1_00;
+    __this_01.m_XMin = fVar5;
+    __this_01.m_Width = (float)extraout_s2_00;
+    __this_01.m_Height = extraout_s3_00;
+    fVar5 = UnityEngine.Rect::get_height(__this_01,&pvStack_40);
+    fStack_84 = 0.0;
+    fStack_88 = 0.0;
+    UVar1.y = extraout_s1_01;
+    UVar1.x = fVar5;
+    UnityEngine.Vector2::_ctor(UVar1,x,y,&fStack_88);
+    if (pUVar3 != (UISpriteX *)0x0) {
+      (pUVar3->m_Size).x = fStack_88;
+      (pUVar3->m_Size).y = fStack_84;
+      pUVar3->m_UpdateVertices = true;
+      pUVar4 = &__this->m_Rect;
+      if (pUVar3->m_Clip != false) {
+        pUVar3->m_UpdateUV = true;
       }
-      uStack_50 = *puVar6;
-      uStack_4c = *(undefined4 *)(param_1 + 0x14);
-      uStack_48 = *(undefined4 *)(param_1 + 0x18);
-      uStack_44 = *(undefined4 *)(param_1 + 0x1c);
-      iVar2 = *(int *)(param_1 + 0x3c);
-      uVar1 = UnityEngine.Rect::get_x(&uStack_50,0);
-      uStack_60 = *puVar6;
-      uStack_5c = *(undefined4 *)(param_1 + 0x14);
-      uStack_58 = *(undefined4 *)(param_1 + 0x18);
-      uStack_54 = *(undefined4 *)(param_1 + 0x1c);
-      uVar3 = UnityEngine.Rect::get_width(&uStack_60,0);
-      uStack_70 = *puVar6;
-      uStack_6c = *(undefined4 *)(param_1 + 0x14);
-      uStack_68 = *(undefined4 *)(param_1 + 0x18);
-      uStack_64 = *(undefined4 *)(param_1 + 0x1c);
-      uVar4 = UnityEngine.Rect::get_y(&uStack_70,0);
-      uStack_80 = *puVar6;
-      uStack_7c = *(undefined4 *)(param_1 + 0x14);
-      uStack_78 = *(undefined4 *)(param_1 + 0x18);
-      uStack_74 = *(undefined4 *)(param_1 + 0x1c);
-      uVar5 = UnityEngine.Rect::get_height(&uStack_80,0);
-      uVar8 = FloatVectorMult(CONCAT44(uVar3,uVar3),0x3f0000003f000000,2,0x20);
+      fStack_50 = pUVar4->m_XMin;
+      fStack_4c = (__this->m_Rect).m_YMin;
+      fStack_48 = (__this->m_Rect).m_Width;
+      fStack_44 = (__this->m_Rect).m_Height;
+      pUVar3 = __this->m_HoverSprite;
+      __this_02.m_YMin = (float)extraout_s1_02;
+      __this_02.m_XMin = (float)extraout_s0_00;
+      __this_02.m_Width = (float)extraout_s2_01;
+      __this_02.m_Height = extraout_s3_01;
+      fVar5 = UnityEngine.Rect::get_x(__this_02,&fStack_50);
+      fStack_60 = pUVar4->m_XMin;
+      fStack_5c = (__this->m_Rect).m_YMin;
+      fStack_58 = (__this->m_Rect).m_Width;
+      fStack_54 = (__this->m_Rect).m_Height;
+      __this_03.m_YMin = (float)extraout_s1_03;
+      __this_03.m_XMin = fVar5;
+      __this_03.m_Width = (float)extraout_s2_02;
+      __this_03.m_Height = extraout_s3_02;
+      fVar5 = UnityEngine.Rect::get_width(__this_03,&fStack_60);
+      fStack_70 = pUVar4->m_XMin;
+      fStack_6c = (__this->m_Rect).m_YMin;
+      fStack_68 = (__this->m_Rect).m_Width;
+      fStack_64 = (__this->m_Rect).m_Height;
+      __this_04.m_YMin = (float)extraout_s1_04;
+      __this_04.m_XMin = fVar5;
+      __this_04.m_Width = (float)extraout_s2_03;
+      __this_04.m_Height = extraout_s3_03;
+      fVar5 = UnityEngine.Rect::get_y(__this_04,&fStack_70);
+      fStack_80 = pUVar4->m_XMin;
+      fStack_7c = (__this->m_Rect).m_YMin;
+      fStack_78 = (__this->m_Rect).m_Width;
+      fStack_74 = (__this->m_Rect).m_Height;
+      __this_05.m_YMin = (float)extraout_s1_05;
+      __this_05.m_XMin = fVar5;
+      __this_05.m_Width = (float)extraout_s2_04;
+      __this_05.m_Height = extraout_s3_04;
+      UnityEngine.Rect::get_height(__this_05,&fStack_80);
+      uVar6 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20);
       uStack_8c = 0;
-      uVar7 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
+      uVar7 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20);
       uStack_90 = 0;
-      uVar8 = FloatVectorAdd(CONCAT44(uVar1,uVar1),uVar8,2);
-      uVar7 = FloatVectorAdd(CONCAT44(uVar4,uVar4),uVar7,2);
-      UnityEngine.Vector2::_ctor(&uStack_90,(int)uVar8,(int)uVar7,0);
-      in_stack_ffffff58 = param_7;
-      UnityEngine.Vector2::op_Addition(&uStack_98,0,uStack_90,uStack_8c,param_7,param_8,0);
-      if (iVar2 != 0) {
-        *(undefined4 *)(iVar2 + 0x1c) = uStack_98;
-        *(undefined4 *)(iVar2 + 0x20) = uStack_94;
-        *(undefined1 *)(iVar2 + 100) = 1;
-        if (*(char *)(iVar2 + 0x6d) != '\0') {
-          *(undefined1 *)(iVar2 + 0x6c) = 1;
+      UVar1 = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar6,2);
+      uVar7 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar7,2);
+      UnityEngine.Vector2::_ctor(UVar1,(float)uVar7,(float)((ulonglong)uVar7 >> 0x20),&uStack_90);
+      a.y = extraout_s1_06;
+      a.x = extraout_s0_01;
+      b.y = extraout_s3_05;
+      b.x = extraout_s2_05;
+      UnityEngine.Vector2::op_Addition(&fStack_98,a,b,(void *)0x0);
+      if (pUVar3 != (UISpriteX *)0x0) {
+        (pUVar3->m_Position).x = fStack_98;
+        (pUVar3->m_Position).y = fStack_94;
+        pUVar3->m_UpdateVertices = true;
+        if (pUVar3->m_Clip != false) {
+          pUVar3->m_UpdateUV = true;
         }
-        *(undefined4 *)(param_1 + 0x40) = param_7;
-        *(undefined4 *)(param_1 + 0x44) = param_8;
+        (__this->m_HoverCenterDelta).x = in_stack_00000008;
+        (__this->m_HoverCenterDelta).y = in_stack_0000000c;
         return;
       }
     }
   }
-  uVar8 = func_0x00e899f0();
-  UIControlVisible::SetClip();
-  iVar2 = *(int *)((int)uVar8 + 0x3c);
-  if (iVar2 != 0) {
-    UISpriteX::SetClip(iVar2,(int)((ulonglong)uVar8 >> 0x20),extraout_r2,extraout_r3,
-                       in_stack_ffffff58);
+  __this_06 = (UIControlVisible *)func_0x00e899f0();
+  clip_rect.m_YMin = (float)extraout_s1_07;
+  clip_rect.m_XMin = (float)extraout_s0_02;
+  clip_rect.m_Width = (float)extraout_s2_06;
+  clip_rect.m_Height = extraout_s3_06;
+  UIControlVisible::SetClip(__this_06,clip_rect,method_00);
+  if (__this_06[1].monitor != (UISpriteX *)0x0) {
+    clip_rect_00.m_YMin = (float)extraout_s1_08;
+    clip_rect_00.m_XMin = (float)extraout_s0_03;
+    clip_rect_00.m_Width = (float)extraout_s2_07;
+    clip_rect_00.m_Height = extraout_s3_07;
+    UISpriteX::SetClip(__this_06[1].monitor,clip_rect_00,method_00);
   }
   return;
 }
@@ -1069,14 +1358,14 @@ void UIButtonBase::SetHoverSprite
 // void UIButtonBase__SetClip (UIButtonBase_o* __this, UnityEngine_Rect_o clip_rect, const MethodInfo* method);
 // RVA 0xf9f4c
 
-void UIButtonBase::SetClip
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::SetClip(UIButtonBase *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
-  UIControlVisible::SetClip();
-  if (*(int *)(param_1 + 0x3c) != 0) {
-    UISpriteX::SetClip(*(int *)(param_1 + 0x3c),param_2,param_3,param_4,param_5);
+  UIControlVisible::SetClip((UIControlVisible *)__this,clip_rect,method);
+  if (__this->m_HoverSprite != (UISpriteX *)0x0) {
+    UISpriteX::SetClip(__this->m_HoverSprite,clip_rect,method);
   }
   return;
 }
@@ -1086,227 +1375,282 @@ void UIButtonBase::SetClip
 // void UIButtonBase__Draw (UIButtonBase_o* __this, const MethodInfo* method);
 // RVA 0xf9f84
 
-void UIButtonBase::Draw(int param_1,undefined4 param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::Draw(UIButtonBase *__this,void *method)
 
 {
   undefined1 *puVar1;
-  undefined4 uVar2;
+  UnityEngine_Rect __this_00;
+  UnityEngine_Rect __this_01;
+  UnityEngine_Rect __this_02;
+  UnityEngine_Rect __this_03;
+  UnityEngine_Vector2 b;
+  UnityEngine_Vector2 UVar2;
   undefined4 uVar3;
-  int iVar4;
-  uint uVar5;
-  int extraout_r2;
-  int extraout_r2_00;
-  int extraout_r2_01;
-  int extraout_r2_02;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  UIButtonBase *pUVar4;
+  int iVar5;
+  int iVar6;
+  uint uVar7;
+  void *in_r2;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r2_01;
+  void *extraout_r2_02;
   int extraout_r2_03;
   int extraout_r2_04;
-  int iVar6;
-  int extraout_r2_05;
-  int unaff_r4;
-  int iVar7;
+  void *extraout_r2_05;
+  UIButtonBase *unaff_r4;
+  UISpriteX *pUVar8;
+  void *pvVar9;
+  undefined4 uVar10;
   undefined4 unaff_r5;
   undefined4 unaff_r6;
   int unaff_r7;
-  undefined4 *unaff_r8;
-  undefined4 *unaff_r10;
-  int iVar8;
-  undefined4 *unaff_r11;
-  int iVar9;
+  float *unaff_r8;
+  float *unaff_r10;
+  void *pvVar11;
+  UnityEngine_Rect *unaff_r11;
+  int iVar12;
   undefined4 unaff_lr;
-  undefined8 uVar10;
-  undefined8 uVar11;
-  undefined4 uStack_9c;
-  undefined4 uStack_98;
+  undefined4 extraout_s0;
+  float fVar13;
+  float extraout_s0_00;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  float extraout_s1_03;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  float extraout_s2_03;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  undefined8 uVar14;
+  undefined8 uVar15;
+  float fStack_9c;
+  float fStack_98;
   undefined4 uStack_94;
   undefined4 uStack_90;
-  int iStack_8c;
-  undefined4 uStack_88;
-  undefined4 uStack_84;
+  UISpriteX *pUStack_8c;
+  float fStack_88;
+  float fStack_84;
   undefined4 uStack_80;
   undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
+  float fStack_78;
+  float fStack_74;
+  float fStack_70;
+  float fStack_6c;
+  float fStack_68;
+  float fStack_64;
+  float fStack_60;
+  float fStack_5c;
+  float fStack_58;
+  float fStack_54;
+  float fStack_50;
+  float fStack_4c;
+  float fStack_48;
+  float fStack_44;
+  float fStack_40;
+  float fStack_3c;
   undefined4 uStack_38;
   undefined4 uStack_34;
   
   if (cRam0141ce18 == '\0') {
-    uVar2 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar2;
+    uVar3 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar3;
     cRam0141ce18 = '\x01';
-    param_3 = extraout_r2;
+    in_r2 = extraout_r2;
   }
-  uStack_74 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_70 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_6c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  uStack_48 = 0;
-  uStack_58 = 0;
-  uStack_68 = 0;
-  uStack_78 = 0;
-  uStack_64 = uStack_74;
-  uStack_60 = uStack_70;
-  uStack_5c = uStack_6c;
-  uStack_54 = uStack_74;
-  uStack_50 = uStack_70;
-  uStack_4c = uStack_6c;
-  uStack_44 = uStack_74;
-  uStack_40 = uStack_70;
-  uStack_3c = uStack_6c;
-  if (*(char *)(param_1 + 0x21) == '\0') {
-    uVar5 = 2;
+  fStack_74 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  fStack_70 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fStack_6c = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  fStack_48 = 0.0;
+  fStack_58 = 0.0;
+  fStack_68 = 0.0;
+  fStack_78 = 0.0;
+  fStack_64 = fStack_74;
+  fStack_60 = fStack_70;
+  fStack_5c = fStack_6c;
+  fStack_54 = fStack_74;
+  fStack_50 = fStack_70;
+  fStack_4c = fStack_6c;
+  fStack_44 = fStack_74;
+  fStack_40 = fStack_70;
+  fStack_3c = fStack_6c;
+  if (__this->m_Enable == false) {
+    uVar7 = 2;
   }
   else {
-    if (*(int *)(param_1 + 0x38) == 1) {
-      DrawSpriteSet(param_1,1);
-      iStack_8c = *(int *)(param_1 + 0x3c);
-      if (iStack_8c == 0) {
+    if (__this->m_State == 1) {
+      DrawSpriteSet(__this,1,in_r2);
+      pUStack_8c = __this->m_HoverSprite;
+      if (pUStack_8c == (UISpriteX *)0x0) {
         return;
       }
-      unaff_r11 = (undefined4 *)(param_1 + 0x10);
-      uStack_48 = *unaff_r11;
-      uStack_44 = *(undefined4 *)(param_1 + 0x14);
-      uStack_40 = *(undefined4 *)(param_1 + 0x18);
-      uStack_3c = *(undefined4 *)(param_1 + 0x1c);
-      uStack_90 = UnityEngine.Rect::get_x(&uStack_48,0);
-      uStack_58 = *unaff_r11;
-      uStack_54 = *(undefined4 *)(param_1 + 0x14);
-      uStack_50 = *(undefined4 *)(param_1 + 0x18);
-      uStack_4c = *(undefined4 *)(param_1 + 0x1c);
-      uVar2 = UnityEngine.Rect::get_width(&uStack_58,0);
-      uStack_68 = *unaff_r11;
-      uStack_64 = *(undefined4 *)(param_1 + 0x14);
-      uStack_60 = *(undefined4 *)(param_1 + 0x18);
-      uStack_5c = *(undefined4 *)(param_1 + 0x1c);
-      unaff_r6 = UnityEngine.Rect::get_y(&uStack_68,0);
-      uStack_78 = *unaff_r11;
-      uStack_74 = *(undefined4 *)(param_1 + 0x14);
-      uStack_70 = *(undefined4 *)(param_1 + 0x18);
-      uStack_6c = *(undefined4 *)(param_1 + 0x1c);
-      uVar3 = UnityEngine.Rect::get_height(&uStack_78,0);
-      uVar11 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,2,0x20);
-      uVar10 = FloatVectorMult(CONCAT44(uVar3,uVar3),0x3f0000003f000000,2,0x20);
+      unaff_r11 = &__this->m_Rect;
+      fStack_48 = unaff_r11->m_XMin;
+      fStack_44 = (__this->m_Rect).m_YMin;
+      fStack_40 = (__this->m_Rect).m_Width;
+      fStack_3c = (__this->m_Rect).m_Height;
+      __this_00.m_YMin = (float)extraout_s1;
+      __this_00.m_XMin = (float)extraout_s0;
+      __this_00.m_Width = (float)extraout_s2;
+      __this_00.m_Height = extraout_s3;
+      fVar13 = UnityEngine.Rect::get_x(__this_00,&fStack_48);
+      fStack_58 = unaff_r11->m_XMin;
+      fStack_54 = (__this->m_Rect).m_YMin;
+      fStack_50 = (__this->m_Rect).m_Width;
+      fStack_4c = (__this->m_Rect).m_Height;
+      __this_01.m_YMin = (float)extraout_s1_00;
+      __this_01.m_XMin = fVar13;
+      __this_01.m_Width = (float)extraout_s2_00;
+      __this_01.m_Height = extraout_s3_00;
+      uStack_90 = extraout_r0;
+      fVar13 = UnityEngine.Rect::get_width(__this_01,&fStack_58);
+      fStack_68 = unaff_r11->m_XMin;
+      fStack_64 = (__this->m_Rect).m_YMin;
+      fStack_60 = (__this->m_Rect).m_Width;
+      fStack_5c = (__this->m_Rect).m_Height;
+      __this_02.m_YMin = (float)extraout_s1_01;
+      __this_02.m_XMin = fVar13;
+      __this_02.m_Width = (float)extraout_s2_01;
+      __this_02.m_Height = extraout_s3_01;
+      fVar13 = UnityEngine.Rect::get_y(__this_02,&fStack_68);
+      fStack_78 = unaff_r11->m_XMin;
+      fStack_74 = (__this->m_Rect).m_YMin;
+      fStack_70 = (__this->m_Rect).m_Width;
+      fStack_6c = (__this->m_Rect).m_Height;
+      __this_03.m_YMin = (float)extraout_s1_02;
+      __this_03.m_XMin = fVar13;
+      __this_03.m_Width = (float)extraout_s2_02;
+      __this_03.m_Height = extraout_s3_02;
+      UnityEngine.Rect::get_height(__this_03,&fStack_78);
+      uVar15 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20);
+      uVar14 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20);
       unaff_r5 = 0;
       uStack_7c = 0;
-      uVar11 = FloatVectorAdd(CONCAT44(uStack_90,uStack_90),uVar11,2);
+      UVar2 = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(uStack_90,uStack_90),uVar15,2);
       uStack_80 = 0;
-      uVar10 = FloatVectorAdd(CONCAT44(unaff_r6,unaff_r6),uVar10,2);
-      UnityEngine.Vector2::_ctor(&uStack_80,(int)uVar11,(int)uVar10,0);
-      uStack_9c = *(undefined4 *)(param_1 + 0x40);
-      uStack_98 = *(undefined4 *)(param_1 + 0x44);
+      uVar14 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar14,2);
+      UnityEngine.Vector2::_ctor(UVar2,(float)uVar14,(float)((ulonglong)uVar14 >> 0x20),&uStack_80);
+      fStack_9c = (__this->m_HoverCenterDelta).x;
+      fStack_98 = (__this->m_HoverCenterDelta).y;
       uStack_94 = 0;
-      UnityEngine.Vector2::op_Addition(&uStack_88,0,uStack_80,uStack_7c);
-      *(undefined4 *)(iStack_8c + 0x1c) = uStack_88;
-      *(undefined4 *)(iStack_8c + 0x20) = uStack_84;
-      *(undefined1 *)(iStack_8c + 100) = 1;
-      if (*(char *)(iStack_8c + 0x6d) != '\0') {
-        *(undefined1 *)(iStack_8c + 0x6c) = 1;
+      UVar2.y = extraout_s1_03;
+      UVar2.x = extraout_s0_00;
+      b.y = extraout_s3_03;
+      b.x = extraout_s2_03;
+      UVar2 = UnityEngine.Vector2::op_Addition(&fStack_88,UVar2,b,(void *)0x0);
+      (pUStack_8c->m_Position).x = fStack_88;
+      (pUStack_8c->m_Position).y = fStack_84;
+      pUStack_8c->m_UpdateVertices = true;
+      if (pUStack_8c->m_Clip != false) {
+        pUStack_8c->m_UpdateUV = true;
       }
-      if (*(int *)(param_1 + 8) != 0) {
-        uVar2 = *(undefined4 *)(param_1 + 0x3c);
+      if (__this->m_Parent != (void *)0x0) {
+        pUVar8 = __this->m_HoverSprite;
         func_0x00e97d9c(&uStack_38,0,*(undefined4 *)PTR_DAT_0127d394);
-        (*(code *)*uStack_34)(uStack_38,uVar2);
+        (*(code *)*uStack_34)(uStack_38,pUVar8);
         return;
       }
       unaff_lr = 0xfe11f;
-      uVar11 = func_0x00e899f0();
-      uVar5 = (uint)((ulonglong)uVar11 >> 0x20);
-      iVar4 = (int)uVar11;
-      param_3 = extraout_r2_00;
-      unaff_r4 = param_1;
+      uVar14 = func_0x00e899f0(UVar2.x,UVar2.y);
+      uVar7 = (uint)((ulonglong)uVar14 >> 0x20);
+      pUVar4 = (UIButtonBase *)uVar14;
+      in_r2 = extraout_r2_00;
+      unaff_r4 = __this;
+      unaff_r6 = extraout_r0_01;
       unaff_r7 = (int)register0x00000054 + -8;
-      unaff_r8 = &uStack_78;
-      unaff_r10 = &uStack_68;
-      register0x00000054 = (BADSPACEBASE *)&uStack_9c;
+      unaff_r8 = &fStack_78;
+      unaff_r10 = &fStack_68;
+      register0x00000054 = (BADSPACEBASE *)&fStack_9c;
       goto code_r0x000fe120;
     }
-    if (*(int *)(param_1 + 0x38) != 0) {
+    if (__this->m_State != 0) {
       return;
     }
-    uVar5 = 0;
+    uVar7 = 0;
   }
-  iVar4 = param_1;
+  pUVar4 = __this;
 code_r0x000fe120:
   *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
   *(int *)((int)register0x00000054 + -8) = unaff_r7;
   *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r6;
   *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
-  *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
-  *(undefined4 **)((int)register0x00000054 + -0x18) = unaff_r11;
-  *(undefined4 **)((int)register0x00000054 + -0x1c) = unaff_r10;
-  *(undefined4 **)((int)register0x00000054 + -0x20) = unaff_r8;
+  *(UIButtonBase **)((int)register0x00000054 + -0x14) = unaff_r4;
+  *(UnityEngine_Rect **)((int)register0x00000054 + -0x18) = unaff_r11;
+  *(float **)((int)register0x00000054 + -0x1c) = unaff_r10;
+  *(float **)((int)register0x00000054 + -0x20) = unaff_r8;
   if (cRam0141ce1c == '\0') {
-    uVar2 = func_0x00e8e7f8(0x14f);
-    *(undefined4 *)PTR_DAT_0127d8b4 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar2;
+    uVar3 = func_0x00e8e7f8(0x14f);
+    *(undefined4 *)PTR_DAT_0127d8b4 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar3;
     cRam0141ce1c = '\x01';
-    param_3 = extraout_r2_01;
+    in_r2 = extraout_r2_01;
   }
-  iVar7 = *(int *)(iVar4 + 0x34);
-  if (iVar7 != 0) {
-    iVar9 = 0;
+  pvVar9 = pUVar4->m_SpriteSet;
+  if (pvVar9 != (void *)0x0) {
+    iVar12 = 0;
     puVar1 = (undefined1 *)((int)register0x00000054 + -0x28);
     *(undefined **)((int)register0x00000054 + -0x30) = PTR_DAT_0127d394;
     *(undefined **)((int)register0x00000054 + -0x34) = PTR_DAT_0127d8b4;
     do {
-      if (*(uint *)(iVar7 + 0xc) <= uVar5) {
+      if (*(uint *)((int)pvVar9 + 0xc) <= uVar7) {
         func_0x00e89b48();
         func_0x00e89944();
-        param_3 = extraout_r2_02;
+        in_r2 = extraout_r2_02;
       }
-      iVar7 = *(int *)(iVar7 + uVar5 * 4 + 0x10);
-      if (iVar7 != 0) {
-        param_3 = *(int *)(iVar7 + 8);
+      iVar5 = *(int *)((int)pvVar9 + uVar7 * 4 + 0x10);
+      if (iVar5 != 0) {
+        in_r2 = *(void **)(iVar5 + 8);
       }
-      if (iVar7 == 0 || param_3 == 0) break;
+      if (iVar5 == 0 || in_r2 == (void *)0x0) break;
       func_0x00e97d5c(puVar1,0x17);
-      iVar7 = (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+      iVar5 = (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
                         (*(undefined4 *)((int)register0x00000054 + -0x28));
-      if (iVar7 <= iVar9) {
+      if (iVar5 <= iVar12) {
         return;
       }
-      iVar7 = *(int *)(iVar4 + 0x34);
-      if (iVar7 == 0) break;
-      iVar8 = *(int *)(iVar4 + 8);
-      iVar6 = extraout_r2_03;
-      if (*(uint *)(iVar7 + 0xc) <= uVar5) {
+      pvVar9 = pUVar4->m_SpriteSet;
+      if (pvVar9 == (void *)0x0) break;
+      pvVar11 = pUVar4->m_Parent;
+      iVar5 = extraout_r2_03;
+      if (*(uint *)((int)pvVar9 + 0xc) <= uVar7) {
         func_0x00e89b48();
         func_0x00e89944();
-        iVar6 = extraout_r2_04;
+        iVar5 = extraout_r2_04;
       }
-      iVar7 = *(int *)(iVar7 + uVar5 * 4 + 0x10);
-      if (iVar7 != 0) {
-        iVar6 = *(int *)(iVar7 + 8);
+      iVar6 = *(int *)((int)pvVar9 + uVar7 * 4 + 0x10);
+      if (iVar6 != 0) {
+        iVar5 = *(int *)(iVar6 + 8);
       }
-      if (iVar7 == 0 || iVar6 == 0) break;
+      if (iVar6 == 0 || iVar5 == 0) break;
       func_0x00e97d5c(puVar1,0x15);
-      uVar2 = (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
-                        (*(undefined4 *)((int)register0x00000054 + -0x28),iVar9);
-      if (iVar8 == 0) break;
-      uVar3 = **(undefined4 **)((int)register0x00000054 + -0x30);
-      uVar2 = func_0x000ee34c(uVar2,**(undefined4 **)((int)register0x00000054 + -0x34));
-      *(undefined4 *)((int)register0x00000054 + -0x2c) = uVar2;
-      func_0x00e97d9c(puVar1,0,uVar3,iVar8);
+      uVar3 = (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
+                        (*(undefined4 *)((int)register0x00000054 + -0x28),iVar12);
+      if (pvVar11 == (void *)0x0) break;
+      uVar10 = **(undefined4 **)((int)register0x00000054 + -0x30);
+      uVar3 = func_0x000ee34c(uVar3,**(undefined4 **)((int)register0x00000054 + -0x34));
+      *(undefined4 *)((int)register0x00000054 + -0x2c) = uVar3;
+      func_0x00e97d9c(puVar1,0,uVar10,pvVar11);
       (*(code *)**(undefined4 **)((int)register0x00000054 + -0x24))
                 (*(undefined4 *)((int)register0x00000054 + -0x28),
                  *(undefined4 *)((int)register0x00000054 + -0x2c));
-      iVar7 = *(int *)(iVar4 + 0x34);
-      iVar9 = iVar9 + 1;
-      param_3 = extraout_r2_05;
-    } while (iVar7 != 0);
+      pvVar9 = pUVar4->m_SpriteSet;
+      iVar12 = iVar12 + 1;
+      in_r2 = extraout_r2_05;
+    } while (pvVar9 != (void *)0x0);
   }
   func_0x00e899f0();
   return;
@@ -1317,22 +1661,25 @@ code_r0x000fe120:
 // void UIButtonBase__DrawSpriteSet (UIButtonBase_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0xfa120
 
-void UIButtonBase::DrawSpriteSet(int param_1,uint param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::DrawSpriteSet(UIButtonBase *__this,int index,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined4 uVar3;
-  int extraout_r2;
-  int extraout_r2_00;
+  int iVar4;
+  int iVar5;
+  void *extraout_r2;
+  void *extraout_r2_00;
   int extraout_r2_01;
   int extraout_r2_02;
-  int iVar4;
-  int extraout_r2_03;
-  int iVar5;
-  undefined4 uVar6;
-  int iVar7;
-  int iVar8;
+  void *extraout_r2_03;
+  void *pvVar6;
+  undefined4 uVar7;
+  void *pvVar8;
+  int iVar9;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
@@ -1342,54 +1689,54 @@ void UIButtonBase::DrawSpriteSet(int param_1,uint param_2,int param_3)
     uVar3 = func_0x00e8e7f8(0x150);
     *(undefined4 *)PTR_DAT_0127d394 = uVar3;
     cRam0141ce1c = '\x01';
-    param_3 = extraout_r2;
+    method = extraout_r2;
   }
   puVar2 = PTR_DAT_0127d8b4;
   puVar1 = PTR_DAT_0127d394;
-  iVar5 = *(int *)(param_1 + 0x34);
-  if (iVar5 != 0) {
-    iVar8 = 0;
+  pvVar6 = __this->m_SpriteSet;
+  if (pvVar6 != (void *)0x0) {
+    iVar9 = 0;
     do {
-      if (*(uint *)(iVar5 + 0xc) <= param_2) {
+      if (*(uint *)((int)pvVar6 + 0xc) <= (uint)index) {
         func_0x00e89b48();
         func_0x00e89944();
-        param_3 = extraout_r2_00;
+        method = extraout_r2_00;
       }
-      iVar5 = *(int *)(iVar5 + param_2 * 4 + 0x10);
-      if (iVar5 != 0) {
-        param_3 = *(int *)(iVar5 + 8);
+      iVar4 = *(int *)((int)pvVar6 + index * 4 + 0x10);
+      if (iVar4 != 0) {
+        method = *(void **)(iVar4 + 8);
       }
-      if (iVar5 == 0 || param_3 == 0) break;
+      if (iVar4 == 0 || method == (void *)0x0) break;
       func_0x00e97d5c(&uStack_28,0x17);
-      iVar5 = (*(code *)*puStack_24)(uStack_28);
-      if (iVar5 <= iVar8) {
+      iVar4 = (*(code *)*puStack_24)(uStack_28);
+      if (iVar4 <= iVar9) {
         return;
       }
-      iVar5 = *(int *)(param_1 + 0x34);
-      if (iVar5 == 0) break;
-      iVar7 = *(int *)(param_1 + 8);
+      pvVar6 = __this->m_SpriteSet;
+      if (pvVar6 == (void *)0x0) break;
+      pvVar8 = __this->m_Parent;
       iVar4 = extraout_r2_01;
-      if (*(uint *)(iVar5 + 0xc) <= param_2) {
+      if (*(uint *)((int)pvVar6 + 0xc) <= (uint)index) {
         func_0x00e89b48();
         func_0x00e89944();
         iVar4 = extraout_r2_02;
       }
-      iVar5 = *(int *)(iVar5 + param_2 * 4 + 0x10);
+      iVar5 = *(int *)((int)pvVar6 + index * 4 + 0x10);
       if (iVar5 != 0) {
         iVar4 = *(int *)(iVar5 + 8);
       }
       if (iVar5 == 0 || iVar4 == 0) break;
       func_0x00e97d5c(&uStack_28,0x15);
-      uVar3 = (*(code *)*puStack_24)(uStack_28,iVar8);
-      if (iVar7 == 0) break;
-      uVar6 = *(undefined4 *)puVar1;
+      uVar3 = (*(code *)*puStack_24)(uStack_28,iVar9);
+      if (pvVar8 == (void *)0x0) break;
+      uVar7 = *(undefined4 *)puVar1;
       uVar3 = func_0x000ee34c(uVar3,*(undefined4 *)puVar2);
-      func_0x00e97d9c(&uStack_28,0,uVar6,iVar7);
+      func_0x00e97d9c(&uStack_28,0,uVar7,pvVar8);
       (*(code *)*puStack_24)(uStack_28,uVar3);
-      iVar5 = *(int *)(param_1 + 0x34);
-      iVar8 = iVar8 + 1;
-      param_3 = extraout_r2_03;
-    } while (iVar5 != 0);
+      pvVar6 = __this->m_SpriteSet;
+      iVar9 = iVar9 + 1;
+      method = extraout_r2_03;
+    } while (pvVar6 != (void *)0x0);
   }
   func_0x00e899f0();
   return;
@@ -1400,100 +1747,115 @@ void UIButtonBase::DrawSpriteSet(int param_1,uint param_2,int param_3)
 // void UIButtonBase__Destory (UIButtonBase_o* __this, const MethodInfo* method);
 // RVA 0xfa244
 
-void UIButtonBase::Destory(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonBase::Destory(UIButtonBase *__this,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  int iVar4;
+  UISpriteX *pUVar4;
   int iVar5;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
+  void *extraout_r1_03;
+  void *pvVar6;
+  int iVar7;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
-  iVar4 = *(int *)(param_1 + 0x3c);
-  if (iVar4 != 0) {
-    *(undefined4 *)(iVar4 + 0x30) = 0;
-    *(undefined1 *)(iVar4 + 0x6c) = 1;
+  pUVar4 = __this->m_HoverSprite;
+  if (pUVar4 != (UISpriteX *)0x0) {
+    pUVar4->m_Material = (UnityEngine_Material *)0x0;
+    method = (void *)0x1;
+    pUVar4->m_UpdateUV = true;
   }
-  iVar4 = *(int *)(param_1 + 0x34);
-  if (iVar4 == 0) goto LAB_000fe2f8;
-  if (*(int *)(iVar4 + 0xc) == 0) {
+  pvVar6 = __this->m_SpriteSet;
+  if (pvVar6 == (void *)0x0) goto LAB_000fe2f8;
+  if (*(int *)((int)pvVar6 + 0xc) == 0) {
     func_0x00e89b48();
     func_0x00e89944();
+    method = extraout_r1;
   }
-  if (*(int *)(iVar4 + 0x10) != 0) {
-    iVar4 = *(int *)(param_1 + 0x34);
-    if (iVar4 == 0) goto LAB_000fe2f8;
-    if (*(int *)(iVar4 + 0xc) == 0) {
+  if (*(int *)((int)pvVar6 + 0x10) != 0) {
+    pvVar6 = __this->m_SpriteSet;
+    if (pvVar6 == (void *)0x0) goto LAB_000fe2f8;
+    if (*(int *)((int)pvVar6 + 0xc) == 0) {
       func_0x00e89b48();
       func_0x00e89944();
+      method = extraout_r1_00;
     }
-    if (*(int *)(iVar4 + 0x10) == 0) goto LAB_000fe2f8;
-    UISpriteSet::Destory();
+    if (*(UISpriteSet **)((int)pvVar6 + 0x10) == (UISpriteSet *)0x0) goto LAB_000fe2f8;
+    UISpriteSet::Destory(*(UISpriteSet **)((int)pvVar6 + 0x10),method);
+    method = extraout_r1_01;
   }
-  iVar4 = *(int *)(param_1 + 0x34);
-  if (iVar4 == 0) goto LAB_000fe2f8;
-  if (*(uint *)(iVar4 + 0xc) < 2) {
+  pvVar6 = __this->m_SpriteSet;
+  if (pvVar6 == (void *)0x0) goto LAB_000fe2f8;
+  if (*(uint *)((int)pvVar6 + 0xc) < 2) {
     func_0x00e89b48();
     func_0x00e89944();
+    method = extraout_r1_02;
   }
-  if (*(int *)(iVar4 + 0x14) != 0) {
-    iVar4 = *(int *)(param_1 + 0x34);
-    if (iVar4 == 0) goto LAB_000fe2f8;
-    if (*(uint *)(iVar4 + 0xc) < 2) {
+  if (*(int *)((int)pvVar6 + 0x14) != 0) {
+    pvVar6 = __this->m_SpriteSet;
+    if (pvVar6 == (void *)0x0) goto LAB_000fe2f8;
+    if (*(uint *)((int)pvVar6 + 0xc) < 2) {
+      func_0x00e89b48();
+      func_0x00e89944();
+      method = extraout_r1_03;
+    }
+    if (*(UISpriteSet **)((int)pvVar6 + 0x14) == (UISpriteSet *)0x0) goto LAB_000fe2f8;
+    UISpriteSet::Destory(*(UISpriteSet **)((int)pvVar6 + 0x14),method);
+  }
+  pvVar6 = __this->m_SpriteSet;
+  if (pvVar6 != (void *)0x0) {
+    if (*(uint *)((int)pvVar6 + 0xc) < 3) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    if (*(int *)(iVar4 + 0x14) == 0) goto LAB_000fe2f8;
-    UISpriteSet::Destory();
-  }
-  iVar4 = *(int *)(param_1 + 0x34);
-  if (iVar4 != 0) {
-    if (*(uint *)(iVar4 + 0xc) < 3) {
-      func_0x00e89b48();
-      func_0x00e89944();
-    }
-    if (*(int *)(iVar4 + 0x18) == 0) {
+    if (*(int *)((int)pvVar6 + 0x18) == 0) {
       return;
     }
-    iVar4 = *(int *)(param_1 + 0x34);
-    if (iVar4 != 0) {
-      if (*(uint *)(iVar4 + 0xc) < 3) {
+    pvVar6 = __this->m_SpriteSet;
+    if (pvVar6 != (void *)0x0) {
+      if (*(uint *)((int)pvVar6 + 0xc) < 3) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iVar4 = *(int *)(iVar4 + 0x18);
-      if (iVar4 != 0) {
+      iVar5 = *(int *)((int)pvVar6 + 0x18);
+      if (iVar5 != 0) {
         if (cRam0141cec8 == '\0') {
           uVar2 = func_0x00e8e7f8(0x14f);
           *(undefined4 *)PTR_DAT_0127d8b4 = uVar2;
           cRam0141cec8 = '\x01';
         }
         puVar1 = PTR_DAT_0127d8b4;
-        if (*(int *)(iVar4 + 8) != 0) {
-          iVar5 = 0;
+        if (*(int *)(iVar5 + 8) != 0) {
+          iVar7 = 0;
           do {
             func_0x00e97d5c(&uStack_28,0x17);
             iVar3 = (*(code *)*puStack_24)(uStack_28);
-            if (iVar3 <= iVar5) {
+            if (iVar3 <= iVar7) {
               return;
             }
-            if (*(int *)(iVar4 + 8) == 0) break;
+            if (*(int *)(iVar5 + 8) == 0) break;
             func_0x00e97d5c(&uStack_28,0x15);
-            iVar3 = (*(code *)*puStack_24)(uStack_28,iVar5);
+            iVar3 = (*(code *)*puStack_24)(uStack_28,iVar7);
             if (iVar3 != 0) {
-              if (*(int *)(iVar4 + 8) == 0) break;
+              if (*(int *)(iVar5 + 8) == 0) break;
               func_0x00e97d5c(&uStack_28,0x15);
-              uVar2 = (*(code *)*puStack_24)(uStack_28,iVar5);
+              uVar2 = (*(code *)*puStack_24)(uStack_28,iVar7);
               iVar3 = func_0x000ee34c(uVar2,*(undefined4 *)puVar1);
               if (iVar3 == 0) break;
               iVar3 = func_0x000ee34c(uVar2,*(undefined4 *)puVar1);
               *(undefined4 *)(iVar3 + 0x30) = 0;
               *(undefined1 *)(iVar3 + 0x6c) = 1;
             }
-            iVar5 = iVar5 + 1;
-          } while (*(int *)(iVar4 + 8) != 0);
+            iVar7 = iVar7 + 1;
+          } while (*(int *)(iVar5 + 8) != 0);
           func_0x00e899f0();
         }
         return;
@@ -1501,9 +1863,9 @@ void UIButtonBase::Destory(int param_1)
     }
   }
 LAB_000fe2f8:
-  iVar4 = func_0x00e899f0();
-  *(undefined4 *)(iVar4 + 0x38) = 0;
-  *(undefined4 *)(iVar4 + 0x48) = 0xffffffff;
+  iVar5 = func_0x00e899f0();
+  *(undefined4 *)(iVar5 + 0x38) = 0;
+  *(undefined4 *)(iVar5 + 0x48) = 0xffffffff;
   return;
 }
 

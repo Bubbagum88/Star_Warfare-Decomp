@@ -1,14 +1,16 @@
 // Record260 - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void Record260___ctor (Record260_o* __this, UserState_o* user, const MethodInfo* method);
 // RVA 0x176cf4
 
-void Record260::_ctor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Record260::_ctor(Record260 *__this,UserState *user,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = param_2;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->user = user;
   return;
 }
 
@@ -17,7 +19,9 @@ void Record260::_ctor(int param_1,undefined4 param_2)
 // void Record260___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x176d08
 
-void Record260::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Record260::_cctor(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -41,311 +45,332 @@ void Record260::_cctor(void)
 // void Record260__SaveData (Record260_o* __this, System_IO_BinaryWriter_o* bw, const MethodInfo* method);
 // RVA 0x176d70
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void Record260::SaveData(int param_1,int param_2)
+void Record260::SaveData(Record260 *__this,System_IO_BinaryWriter *bw,void *method)
 
 {
-  undefined *puVar1;
+  System_TimeSpan SVar1;
   undefined *puVar2;
   undefined *puVar3;
-  undefined1 uVar4;
-  undefined1 uVar5;
-  undefined1 uVar6;
-  undefined1 uVar7;
-  undefined1 uVar8;
-  undefined1 uVar9;
-  undefined1 uVar10;
-  undefined1 uVar11;
-  undefined1 uVar12;
-  undefined1 uVar13;
-  undefined1 uVar14;
-  undefined2 uVar15;
-  undefined2 uVar16;
-  undefined2 uVar17;
-  undefined4 uVar18;
-  int iVar19;
-  undefined4 uVar20;
-  undefined4 uVar21;
-  undefined4 uVar22;
+  undefined *puVar4;
+  bool bVar5;
+  bool isPlay;
+  bool isPlay_00;
+  byte bVar6;
+  byte bVar7;
+  byte bVar8;
+  byte bVar9;
+  bool bVar10;
+  bool bVar11;
+  bool bVar12;
+  byte bVar13;
+  bool bVar14;
+  undefined1 uVar15;
+  short sVar16;
+  short sVar17;
+  short sVar18;
+  undefined4 uVar19;
+  int iVar20;
+  UserState *pUVar21;
+  Weapon *__this_00;
+  Armor *__this_01;
+  System_Array *pSVar22;
   undefined4 uVar23;
   int iVar24;
-  undefined4 uVar25;
-  undefined4 uVar26;
-  undefined4 uVar27;
-  undefined4 uVar28;
-  undefined4 uVar29;
-  undefined4 uVar30;
-  undefined4 uVar31;
-  undefined4 uVar32;
-  undefined4 uVar33;
-  undefined4 uVar34;
-  undefined4 uVar35;
-  undefined4 uVar36;
-  int iVar37;
+  int iVar25;
+  int iVar26;
+  int iVar27;
+  int iVar28;
+  int iVar29;
+  int iVar30;
+  int iVar31;
+  int iVar32;
+  int iVar33;
+  int iVar34;
+  int iVar35;
+  int iVar36;
+  void *pvVar37;
   int iVar38;
-  int iVar39;
+  void *weaponIDs;
+  void *armorIDs;
+  void *ownedWeapons;
+  void *ownedHeads;
+  void *ownedBodies;
+  void *ownedArms;
+  void *ownedFeet;
+  void *ownedBag;
+  int *piVar39;
   int iVar40;
-  int iVar41;
-  int iVar42;
-  int iVar43;
+  int *storage;
+  void *succBoss;
+  void *succBossGetMithril;
+  System_String *pSVar41;
+  AchievementState *pAVar42;
+  void *method_00;
+  void *method_01;
+  UserState *extraout_r1;
+  System_IO_BinaryReader *br;
+  void *pvVar43;
+  void *extraout_r1_00;
+  int extraout_r2;
+  int extraout_r2_00;
   int iVar44;
-  int iVar45;
-  int *piVar46;
-  int iVar47;
-  int *piVar48;
-  int extraout_r1;
-  int iVar49;
-  short sVar50;
+  void *method_02;
+  void *method_03;
+  void *method_04;
+  void *method_05;
+  void *method_06;
+  void *method_07;
+  void *method_08;
+  void *method_09;
+  void *method_10;
+  void *method_11;
+  void *method_12;
+  void *method_13;
+  void *extraout_r3;
+  void *extraout_r3_00;
+  uint uVar45;
+  OperatingInfo *pOVar46;
+  undefined4 uVar47;
+  int iVar48;
+  void *pvVar49;
+  undefined4 uVar50;
   uint uVar51;
-  undefined4 uVar52;
-  int iVar53;
-  undefined4 uVar54;
-  int iVar55;
-  undefined4 uVar56;
-  uint uVar57;
-  int iVar58;
-  undefined8 uVar59;
-  undefined8 uVar60;
-  float fVar61;
+  int iVar52;
+  float volume;
+  float volume_00;
+  undefined8 uVar53;
   undefined8 unaff_d8;
+  float fVar54;
   undefined8 unaff_d9;
-  float fVar62;
-  undefined8 uVar63;
-  undefined4 uStack_94;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
+  undefined8 uVar55;
+  longlong lVar56;
+  undefined8 uVar57;
+  System_DateTime __this_02;
+  void *in_stack_fffffea8;
+  System_DateTime SStack_94;
   undefined4 uStack_88;
   undefined4 *puStack_84;
   undefined8 uStack_80;
-  undefined8 uStack_44;
-  undefined4 uStack_3c;
+  System_TimeSpan SStack_44;
+  int iStack_3c;
   undefined4 uStack_38;
   undefined4 *puStack_34;
   
   if (cRam0141d944 == '\0') {
-    uVar18 = func_0x00e8e7f8(0x29d);
-    *(undefined4 *)PTR_DAT_0127e1d8 = uVar18;
-    uVar18 = func_0x00e8e7f8(0x293);
-    *(undefined4 *)PTR_DAT_0127e334 = uVar18;
-    uVar18 = func_0x00e8f1d0(0x38d);
-    *(undefined4 *)PTR_DAT_0127e640 = uVar18;
-    uVar18 = func_0x00e8f1d0(0x38e);
-    *(undefined4 *)PTR_DAT_0127e644 = uVar18;
+    uVar19 = func_0x00e8e7f8(0x29d);
+    *(undefined4 *)PTR_DAT_0127e1d8 = uVar19;
+    uVar19 = func_0x00e8e7f8(0x293);
+    *(undefined4 *)PTR_DAT_0127e334 = uVar19;
+    uVar19 = func_0x00e8f1d0(0x38d);
+    *(undefined4 *)PTR_DAT_0127e640 = uVar19;
+    uVar19 = func_0x00e8f1d0(0x38e);
+    *(undefined4 *)PTR_DAT_0127e644 = uVar19;
     cRam0141d944 = '\x01';
   }
-  uStack_44 = 0;
-  uStack_3c = 0;
-  if (*(int *)(param_1 + 8) != 0 && param_2 != 0) {
-    uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x80);
-    func_0x00e97d5c(&uStack_38,8,param_2);
-    (*(code *)*puStack_34)(uStack_38,uVar4);
-    if (*(int *)(param_1 + 8) != 0) {
-      uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x65);
-      func_0x00e97d5c(&uStack_38,8,param_2);
-      (*(code *)*puStack_34)(uStack_38,uVar4);
-      if (*(int *)(param_1 + 8) != 0) {
-        uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 100);
-        func_0x00e97d5c(&uStack_38,8,param_2);
-        (*(code *)*puStack_34)(uStack_38,uVar4);
-        if (*(int *)(param_1 + 8) != 0) {
-          uVar54 = (undefined4)((ulonglong)unaff_d9 >> 0x20);
-          uVar18 = *(undefined4 *)(*(int *)(param_1 + 8) + 0x6c);
-          func_0x00e97d5c(&uStack_38,0xd,param_2);
-          unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),_UNK_0017aea8);
-          uVar63 = FloatVectorMult(CONCAT44(uVar54,uVar18),unaff_d8,2,0x20);
-          uVar63 = FPToFixed(uVar63,0,0,3,0x20);
-          (*(code *)*puStack_34)(uStack_38,(int)uVar63);
-          if (*(int *)(param_1 + 8) != 0) {
-            uVar18 = *(undefined4 *)(*(int *)(param_1 + 8) + 0x68);
-            func_0x00e97d5c(&uStack_38,0xd,param_2);
-            uVar63 = FloatVectorMult(CONCAT44(uVar54,uVar18),unaff_d8,2,0x20);
-            uVar63 = FPToFixed(uVar63,0,0,3,0x20);
-            (*(code *)*puStack_34)(uStack_38,(int)uVar63);
-            if (*(int *)(param_1 + 8) != 0) {
-              uVar18 = UserState::GetMithril();
-              func_0x00e97d5c(&uStack_38,0xd,param_2);
-              (*(code *)*puStack_34)(uStack_38,uVar18);
-              if (*(int *)(param_1 + 8) != 0) {
-                uVar18 = UserState::GetCash();
-                func_0x00e97d5c(&uStack_38,0xd,param_2);
-                (*(code *)*puStack_34)(uStack_38,uVar18);
-                if (*(int *)(param_1 + 8) != 0) {
-                  uVar57 = (uint)*(byte *)(*(int *)(param_1 + 8) + 0x34);
-                  func_0x00e97d5c(&uStack_38,9,param_2);
-                  (*(code *)*puStack_34)(uStack_38,uVar57);
-                  if (*(int *)(param_1 + 8) != 0) {
-                    uVar18 = *(undefined4 *)(*(int *)(param_1 + 8) + 0xf8);
-                    func_0x00e97d5c(&uStack_38,0xd,param_2);
-                    (*(code *)*puStack_34)(uStack_38,uVar18);
-                    if (*(int *)(param_1 + 8) != 0) {
-                      uVar18 = *(undefined4 *)(*(int *)(param_1 + 8) + 0x40);
-                      func_0x00e97d5c(&uStack_38,0xd,param_2);
-                      (*(code *)*puStack_34)(uStack_38,uVar18);
-                      if (*(int *)(param_1 + 8) != 0) {
-                        uVar18 = *(undefined4 *)(*(int *)(param_1 + 8) + 0x44);
-                        func_0x00e97d5c(&uStack_38,0xd,param_2);
-                        (*(code *)*puStack_34)(uStack_38,uVar18);
-                        if (*(int *)(param_1 + 8) != 0) {
-                          uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x50);
-                          func_0x00e97d5c(&uStack_38,9,param_2);
-                          (*(code *)*puStack_34)(uStack_38,uVar4);
-                          if (*(int *)(param_1 + 8) != 0) {
-                            uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x51);
-                            func_0x00e97d5c(&uStack_38,9,param_2);
-                            (*(code *)*puStack_34)(uStack_38,uVar4);
-                            if (*(int *)(param_1 + 8) != 0) {
-                              uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x52);
-                              func_0x00e97d5c(&uStack_38,9,param_2);
-                              (*(code *)*puStack_34)(uStack_38,uVar4);
-                              if (*(int *)(param_1 + 8) != 0) {
-                                uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x70);
-                                func_0x00e97d5c(&uStack_38,9,param_2);
-                                (*(code *)*puStack_34)(uStack_38,uVar4);
-                                if (*(int *)(param_1 + 8) != 0) {
-                                  uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x100);
-                                  func_0x00e97d5c(&uStack_38,9,param_2);
-                                  (*(code *)*puStack_34)(uStack_38,uVar4);
-                                  iVar19 = *(int *)(param_1 + 8);
-                                  if (iVar19 != 0) {
-                                    uVar18 = *(undefined4 *)(iVar19 + 0x78);
-                                    uVar54 = *(undefined4 *)(iVar19 + 0x7c);
-                                    func_0x00e97d5c(&uStack_38,0xe,param_2);
-                                    (*(code *)*puStack_34)(uStack_38,uVar18,uVar54);
-                                    iVar19 = *(int *)(param_1 + 8);
-                                    if (iVar19 != 0) {
-                                      sVar50 = *(short *)(iVar19 + 0x72);
-                                      if (2 < sVar50) {
-                                        sVar50 = 2;
-                                        *(undefined2 *)(iVar19 + 0x72) = 2;
+  SStack_44._ticks = 0;
+  iStack_3c = 0;
+  if (__this->user != (UserState *)0x0 && bw != (System_IO_BinaryWriter *)0x0) {
+    bVar5 = __this->user->bFirstLunchApp;
+    func_0x00e97d5c(&uStack_38,8,bw);
+    (*(code *)*puStack_34)(uStack_38,bVar5);
+    if (__this->user != (UserState *)0x0) {
+      bVar5 = __this->user->bPlaySound;
+      func_0x00e97d5c(&uStack_38,8,bw);
+      (*(code *)*puStack_34)(uStack_38,bVar5);
+      if (__this->user != (UserState *)0x0) {
+        bVar5 = __this->user->bPlayMusic;
+        func_0x00e97d5c(&uStack_38,8,bw);
+        (*(code *)*puStack_34)(uStack_38,bVar5);
+        if (__this->user != (UserState *)0x0) {
+          uVar19 = (undefined4)((ulonglong)unaff_d9 >> 0x20);
+          fVar54 = __this->user->soundVolume;
+          func_0x00e97d5c(&uStack_38,0xd,bw);
+          unaff_d8 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),0x42c80000);
+          uVar55 = FloatVectorMult(CONCAT44(uVar19,fVar54),unaff_d8,2,0x20);
+          uVar55 = FPToFixed(uVar55,0,0,3,0x20);
+          (*(code *)*puStack_34)(uStack_38,(int)uVar55);
+          if (__this->user != (UserState *)0x0) {
+            fVar54 = __this->user->musicVolume;
+            func_0x00e97d5c(&uStack_38,0xd,bw);
+            uVar55 = FloatVectorMult(CONCAT44(uVar19,fVar54),unaff_d8,2,0x20);
+            uVar55 = FPToFixed(uVar55,0,0,3,0x20);
+            (*(code *)*puStack_34)(uStack_38,(int)uVar55);
+            if (__this->user != (UserState *)0x0) {
+              iVar20 = UserState::GetMithril(__this->user,method_00);
+              func_0x00e97d5c(&uStack_38,0xd,bw);
+              (*(code *)*puStack_34)(uStack_38,iVar20);
+              if (__this->user != (UserState *)0x0) {
+                iVar20 = UserState::GetCash(__this->user,method_01);
+                func_0x00e97d5c(&uStack_38,0xd,bw);
+                (*(code *)*puStack_34)(uStack_38,iVar20);
+                if (__this->user != (UserState *)0x0) {
+                  uVar51 = (uint)__this->user->bagNum;
+                  func_0x00e97d5c(&uStack_38,9,bw);
+                  (*(code *)*puStack_34)(uStack_38,uVar51);
+                  if (__this->user != (UserState *)0x0) {
+                    iVar20 = __this->user-><Enegy>k__BackingField;
+                    func_0x00e97d5c(&uStack_38,0xd,bw);
+                    (*(code *)*puStack_34)(uStack_38,iVar20);
+                    if (__this->user != (UserState *)0x0) {
+                      iVar20 = __this->user->exp;
+                      func_0x00e97d5c(&uStack_38,0xd,bw);
+                      (*(code *)*puStack_34)(uStack_38,iVar20);
+                      if (__this->user != (UserState *)0x0) {
+                        iVar20 = __this->user->saveNum;
+                        func_0x00e97d5c(&uStack_38,0xd,bw);
+                        (*(code *)*puStack_34)(uStack_38,iVar20);
+                        if (__this->user != (UserState *)0x0) {
+                          bVar6 = __this->user->stageIdx;
+                          func_0x00e97d5c(&uStack_38,9,bw);
+                          (*(code *)*puStack_34)(uStack_38,bVar6);
+                          if (__this->user != (UserState *)0x0) {
+                            bVar6 = __this->user->subStageIdx;
+                            func_0x00e97d5c(&uStack_38,9,bw);
+                            (*(code *)*puStack_34)(uStack_38,bVar6);
+                            if (__this->user != (UserState *)0x0) {
+                              bVar6 = __this->user->netStageIdx;
+                              func_0x00e97d5c(&uStack_38,9,bw);
+                              (*(code *)*puStack_34)(uStack_38,bVar6);
+                              if (__this->user != (UserState *)0x0) {
+                                bVar6 = __this->user->timeSpan;
+                                func_0x00e97d5c(&uStack_38,9,bw);
+                                (*(code *)*puStack_34)(uStack_38,bVar6);
+                                if (__this->user != (UserState *)0x0) {
+                                  iVar20 = __this->user-><TouchInputSensitivity>k__BackingField;
+                                  func_0x00e97d5c(&uStack_38,9,bw);
+                                  (*(code *)*puStack_34)(uStack_38,(char)iVar20);
+                                  pUVar21 = __this->user;
+                                  if (pUVar21 != (UserState *)0x0) {
+                                    lVar56 = pUVar21->bossDate;
+                                    uVar19 = *(undefined4 *)((int)&pUVar21->bossDate + 4);
+                                    func_0x00e97d5c(&uStack_38,0xe,bw);
+                                    (*(code *)*puStack_34)(uStack_38,(int)lVar56,uVar19);
+                                    pUVar21 = __this->user;
+                                    if (pUVar21 != (UserState *)0x0) {
+                                      sVar16 = pUVar21->succBossStage;
+                                      if (2 < sVar16) {
+                                        sVar16 = 2;
+                                        pUVar21->succBossStage = 2;
                                       }
-                                      func_0x00e97d5c(&uStack_38,0xc,param_2);
-                                      (*(code *)*puStack_34)(uStack_38,(int)sVar50);
-                                      if (*(int *)(param_1 + 8) != 0) {
-                                        sVar50 = *(short *)(*(int *)(param_1 + 8) + 0x74);
-                                        func_0x00e97d5c(&uStack_38,0xc,param_2);
-                                        (*(code *)*puStack_34)(uStack_38,(int)sVar50);
-                                        if (*(int *)(param_1 + 8) != 0) {
-                                          sVar50 = *(short *)(*(int *)(param_1 + 8) + 0x82);
-                                          func_0x00e97d5c(&uStack_38,0xc,param_2);
-                                          (*(code *)*puStack_34)(uStack_38,(int)sVar50);
-                                          if (*(int *)(param_1 + 8) != 0) {
-                                            uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x88);
-                                            func_0x00e97d5c(&uStack_38,8,param_2);
-                                            (*(code *)*puStack_34)(uStack_38,uVar4);
-                                            if (*(int *)(param_1 + 8) != 0) {
-                                              uVar4 = *(undefined1 *)(*(int *)(param_1 + 8) + 0x89);
-                                              func_0x00e97d5c(&uStack_38,8,param_2);
-                                              (*(code *)*puStack_34)(uStack_38,uVar4);
-                                              if (*(int *)(param_1 + 8) != 0) {
-                                                uVar4 = *(undefined1 *)
-                                                         (*(int *)(param_1 + 8) + 0xa4);
-                                                func_0x00e97d5c(&uStack_38,8,param_2);
-                                                (*(code *)*puStack_34)(uStack_38,uVar4);
-                                                if (*(int *)(param_1 + 8) != 0) {
-                                                  uVar4 = *(undefined1 *)
-                                                           (*(int *)(param_1 + 8) + 0xb8);
-                                                  func_0x00e97d5c(&uStack_38,9,param_2);
-                                                  (*(code *)*puStack_34)(uStack_38,uVar4);
-                                                  if (*(int *)(param_1 + 8) != 0) {
-                                                    uVar18 = *(undefined4 *)
-                                                              (*(int *)(param_1 + 8) + 0xbc);
-                                                    func_0x00e97d5c(&uStack_38,0xd,param_2);
-                                                    (*(code *)*puStack_34)(uStack_38,uVar18);
-                                                    if (*(int *)(param_1 + 8) != 0) {
-                                                      uVar18 = *(undefined4 *)
-                                                                (*(int *)(param_1 + 8) + 200);
-                                                      func_0x00e97d5c(&uStack_38,0xd,param_2);
-                                                      (*(code *)*puStack_34)(uStack_38,uVar18);
-                                                      if (*(int *)(param_1 + 8) != 0) {
-                                                        uVar18 = *(undefined4 *)
-                                                                  (*(int *)(param_1 + 8) + 0xc0);
-                                                        func_0x00e97d5c(&uStack_38,0xd,param_2);
-                                                        (*(code *)*puStack_34)(uStack_38,uVar18);
-                                                        iVar19 = *(int *)(param_1 + 8);
-                                                        if (iVar19 != 0) {
-                                                          iVar55 = *(int *)(iVar19 + 0xc4);
-                                                          if (iVar55 == 0) {
-                                                            iVar55 = *(int *)PTR_DAT_0127e640;
-                                                            *(int *)(iVar19 + 0xc4) = iVar55;
+                                      func_0x00e97d5c(&uStack_38,0xc,bw);
+                                      (*(code *)*puStack_34)(uStack_38,(int)sVar16);
+                                      if (__this->user != (UserState *)0x0) {
+                                        sVar16 = __this->user->succBossStageGetMithril;
+                                        func_0x00e97d5c(&uStack_38,0xc,bw);
+                                        (*(code *)*puStack_34)(uStack_38,(int)sVar16);
+                                        if (__this->user != (UserState *)0x0) {
+                                          sVar16 = __this->user->completedLevelId;
+                                          func_0x00e97d5c(&uStack_38,0xc,bw);
+                                          (*(code *)*puStack_34)(uStack_38,(int)sVar16);
+                                          if (__this->user != (UserState *)0x0) {
+                                            bVar5 = __this->user->bTwitter;
+                                            func_0x00e97d5c(&uStack_38,8,bw);
+                                            (*(code *)*puStack_34)(uStack_38,bVar5);
+                                            if (__this->user != (UserState *)0x0) {
+                                              bVar5 = __this->user->bFacebook;
+                                              func_0x00e97d5c(&uStack_38,8,bw);
+                                              (*(code *)*puStack_34)(uStack_38,bVar5);
+                                              if (__this->user != (UserState *)0x0) {
+                                                bVar5 = __this->user->bPurchaseRookie;
+                                                func_0x00e97d5c(&uStack_38,8,bw);
+                                                (*(code *)*puStack_34)(uStack_38,bVar5);
+                                                if (__this->user != (UserState *)0x0) {
+                                                  bVar6 = __this->user->showRewardRunningStatus;
+                                                  func_0x00e97d5c(&uStack_38,9,bw);
+                                                  (*(code *)*puStack_34)(uStack_38,bVar6);
+                                                  if (__this->user != (UserState *)0x0) {
+                                                    iVar20 = __this->user->usemithrils;
+                                                    func_0x00e97d5c(&uStack_38,0xd,bw);
+                                                    (*(code *)*puStack_34)(uStack_38,iVar20);
+                                                    if (__this->user != (UserState *)0x0) {
+                                                      iVar20 = __this->user->gametime;
+                                                      func_0x00e97d5c(&uStack_38,0xd,bw);
+                                                      (*(code *)*puStack_34)(uStack_38,iVar20);
+                                                      if (__this->user != (UserState *)0x0) {
+                                                        iVar20 = __this->user->discountstatus;
+                                                        func_0x00e97d5c(&uStack_38,0xd,bw);
+                                                        (*(code *)*puStack_34)(uStack_38,iVar20);
+                                                        pUVar21 = __this->user;
+                                                        if (pUVar21 != (UserState *)0x0) {
+                                                          pvVar49 = pUVar21->discounttime;
+                                                          if (pvVar49 == (void *)0x0) {
+                                                            pvVar49 = *(void **)PTR_DAT_0127e640;
+                                                            pUVar21->discounttime = pvVar49;
                                                           }
-                                                          func_0x00e97d5c(&uStack_38,0xf,param_2);
-                                                          (*(code *)*puStack_34)(uStack_38,iVar55);
-                                                          if (*(int *)(param_1 + 8) != 0) {
-                                                            uVar18 = *(undefined4 *)
-                                                                      (*(int *)(param_1 + 8) + 0xcc)
+                                                          func_0x00e97d5c(&uStack_38,0xf,bw);
+                                                          (*(code *)*puStack_34)(uStack_38,pvVar49);
+                                                          if (__this->user != (UserState *)0x0) {
+                                                            iVar20 = __this->user->shownotify;
+                                                            func_0x00e97d5c(&uStack_38,0xd,bw);
+                                                            (*(code *)*puStack_34)(uStack_38,iVar20)
                                                             ;
-                                                            func_0x00e97d5c(&uStack_38,0xd,param_2);
-                                                            (*(code *)*puStack_34)(uStack_38,uVar18)
-                                                            ;
-                                                            iVar19 = *(int *)(param_1 + 8);
-                                                            if (iVar19 != 0) {
-                                                              iVar55 = *(int *)(iVar19 + 0xd0);
-                                                              if (iVar55 == 0) {
-                                                                iVar55 = -1;
-                                                                *(undefined4 *)(iVar19 + 0xd0) =
-                                                                     0xffffffff;
+                                                            pUVar21 = __this->user;
+                                                            if (pUVar21 != (UserState *)0x0) {
+                                                              iVar20 = pUVar21->discountweapon;
+                                                              if (iVar20 == 0) {
+                                                                iVar20 = -1;
+                                                                pUVar21->discountweapon = -1;
                                                               }
-                                                              func_0x00e97d5c(&uStack_38,0xd,param_2
-                                                                             );
+                                                              func_0x00e97d5c(&uStack_38,0xd,bw);
                                                               (*(code *)*puStack_34)
-                                                                        (uStack_38,iVar55);
-                                                              if (*(int *)(param_1 + 8) != 0) {
-                                                                uVar18 = *(undefined4 *)
-                                                                          (*(int *)(param_1 + 8) +
-                                                                          0xd4);
-                                                                func_0x00e97d5c(&uStack_38,0xd,
-                                                                                param_2);
+                                                                        (uStack_38,iVar20);
+                                                              if (__this->user != (UserState *)0x0)
+                                                              {
+                                                                iVar20 = __this->user->showmovietime
+                                                                ;
+                                                                func_0x00e97d5c(&uStack_38,0xd,bw);
                                                                 (*(code *)*puStack_34)
-                                                                          (uStack_38,uVar18);
-                                                                iVar19 = *(int *)(param_1 + 8);
-                                                                if (iVar19 != 0) {
-                                                                  iVar55 = *(int *)(iVar19 + 0xd8);
-                                                                  if (iVar55 == 0) {
-                                                                    iVar55 = *(int *)
+                                                                          (uStack_38,iVar20);
+                                                                pUVar21 = __this->user;
+                                                                if (pUVar21 != (UserState *)0x0) {
+                                                                  pvVar49 = pUVar21->showmoviedate;
+                                                                  if (pvVar49 == (void *)0x0) {
+                                                                    pvVar49 = *(void **)
                                                   PTR_DAT_0127e644;
-                                                  *(int *)(iVar19 + 0xd8) = iVar55;
+                                                  pUVar21->showmoviedate = pvVar49;
                                                   }
-                                                  func_0x00e97d5c(&uStack_38,0xf,param_2);
-                                                  (*(code *)*puStack_34)(uStack_38,iVar55);
-                                                  if (*(int *)(param_1 + 8) != 0) {
-                                                    uVar4 = *(undefined1 *)
-                                                             (*(int *)(param_1 + 8) + 0x66);
-                                                    func_0x00e97d5c(&uStack_38,8,param_2);
-                                                    (*(code *)*puStack_34)(uStack_38,uVar4);
-                                                    iVar19 = *(int *)(param_1 + 8);
-                                                    if (iVar19 != 0) {
-                                                      uVar51 = 0;
+                                                  func_0x00e97d5c(&uStack_38,0xf,bw);
+                                                  (*(code *)*puStack_34)(uStack_38,pvVar49);
+                                                  if (__this->user != (UserState *)0x0) {
+                                                    bVar5 = __this->user->bBladePad;
+                                                    func_0x00e97d5c(&uStack_38,8,bw);
+                                                    (*(code *)*puStack_34)(uStack_38,bVar5);
+                                                    pUVar21 = __this->user;
+                                                    if (pUVar21 != (UserState *)0x0) {
+                                                      uVar45 = 0;
                                                       do {
-                                                        if ((int)uVar57 <= (int)uVar51) {
-                                                          if (*(int *)(iVar19 + 0x24) != 0) {
-                                                            uVar18 = *(undefined4 *)
-                                                                      (*(int *)(iVar19 + 0x24) + 0xc
-                                                                      );
-                                                            func_0x00e97d5c(&uStack_38,0xd,param_2);
-                                                            (*(code *)*puStack_34)(uStack_38,uVar18)
+                                                        if ((int)uVar51 <= (int)uVar45) {
+                                                          if (pUVar21->avatar != (void *)0x0) {
+                                                            uVar19 = *(undefined4 *)
+                                                                      ((int)pUVar21->avatar + 0xc);
+                                                            func_0x00e97d5c(&uStack_38,0xd,bw);
+                                                            (*(code *)*puStack_34)(uStack_38,uVar19)
                                                             ;
-                                                            iVar19 = *(int *)(param_1 + 8);
-                                                            if (iVar19 != 0) {
-                                                              uVar57 = 0;
+                                                            pUVar21 = __this->user;
+                                                            if (pUVar21 != (UserState *)0x0) {
+                                                              uVar51 = 0;
                                                               goto LAB_0017b342;
                                                             }
                                                           }
                                                           break;
                                                         }
-                                                        iVar19 = *(int *)(iVar19 + 0x30);
-                                                        if (iVar19 == 0) break;
-                                                        if (*(uint *)(iVar19 + 0xc) <= uVar51) {
+                                                        pvVar49 = pUVar21->bagPosition;
+                                                        if (pvVar49 == (void *)0x0) break;
+                                                        if (*(uint *)((int)pvVar49 + 0xc) <= uVar45)
+                                                        {
                                                           func_0x00e89b48();
                                                           func_0x00e89944();
                                                         }
-                                                        uVar4 = *(undefined1 *)
-                                                                 (iVar19 + uVar51 * 4 + 0x10);
-                                                        func_0x00e97d5c(&uStack_38,9,param_2);
-                                                        (*(code *)*puStack_34)(uStack_38,uVar4);
-                                                        iVar19 = *(int *)(param_1 + 8);
-                                                        uVar51 = uVar51 + 1;
-                                                      } while (iVar19 != 0);
+                                                        uVar15 = *(undefined1 *)
+                                                                  ((int)pvVar49 + uVar45 * 4 + 0x10)
+                                                        ;
+                                                        func_0x00e97d5c(&uStack_38,9,bw);
+                                                        (*(code *)*puStack_34)(uStack_38,uVar15);
+                                                        pUVar21 = __this->user;
+                                                        uVar45 = uVar45 + 1;
+                                                      } while (pUVar21 != (UserState *)0x0);
                                                     }
                                                   }
                                                   }
@@ -382,205 +407,206 @@ void Record260::SaveData(int param_1,int param_2)
   }
   goto LAB_0017b8fe;
   while( true ) {
-    if ((int)*(uint *)(iVar55 + 0xc) <= (int)uVar57) {
-      if (*(int *)(iVar19 + 0x28) != 0) {
+    if ((int)*(uint *)((int)pvVar49 + 0xc) <= (int)uVar51) {
+      if (pUVar21->weaponList != (void *)0x0) {
         func_0x00e97d5c(&uStack_38,0x14);
-        uVar18 = (*(code *)*puStack_34)(uStack_38);
-        func_0x00e97d5c(&uStack_38,0xd,param_2);
-        (*(code *)*puStack_34)(uStack_38,uVar18);
-        iVar19 = *(int *)(param_1 + 8);
-        if (iVar19 == 0) goto LAB_0017b426;
-        iVar55 = 0;
+        uVar19 = (*(code *)*puStack_34)(uStack_38);
+        func_0x00e97d5c(&uStack_38,0xd,bw);
+        (*(code *)*puStack_34)(uStack_38,uVar19);
+        pUVar21 = __this->user;
+        if (pUVar21 == (UserState *)0x0) goto LAB_0017b426;
+        iVar20 = 0;
         goto LAB_0017b3ba;
       }
       break;
     }
-    if (*(uint *)(iVar55 + 0xc) <= uVar57) {
+    if (*(uint *)((int)pvVar49 + 0xc) <= uVar51) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar4 = *(undefined1 *)(iVar55 + uVar57 * 4 + 0x10);
-    func_0x00e97d5c(&uStack_38,9,param_2);
-    (*(code *)*puStack_34)(uStack_38,uVar4);
-    iVar19 = *(int *)(param_1 + 8);
-    uVar57 = uVar57 + 1;
-    if (iVar19 == 0) break;
+    uVar15 = *(undefined1 *)((int)pvVar49 + uVar51 * 4 + 0x10);
+    func_0x00e97d5c(&uStack_38,9,bw);
+    (*(code *)*puStack_34)(uStack_38,uVar15);
+    pUVar21 = __this->user;
+    uVar51 = uVar51 + 1;
+    if (pUVar21 == (UserState *)0x0) break;
 LAB_0017b342:
-    iVar55 = *(int *)(iVar19 + 0x24);
-    if (iVar55 == 0) break;
+    pvVar49 = pUVar21->avatar;
+    if (pvVar49 == (void *)0x0) break;
   }
   goto LAB_0017b8fe;
   while( true ) {
     func_0x00e97d5c(&uStack_38,0x14);
     iVar24 = (*(code *)*puStack_34)(uStack_38);
-    iVar19 = *(int *)(param_1 + 8);
-    if (iVar19 == 0) goto LAB_0017b8fe;
-    if (iVar24 <= iVar55) goto LAB_0017b42a;
-    if (*(int *)(iVar19 + 0x28) == 0) goto LAB_0017b8fe;
+    pUVar21 = __this->user;
+    if (pUVar21 == (UserState *)0x0) goto LAB_0017b8fe;
+    if (iVar24 <= iVar20) goto LAB_0017b42a;
+    if (pUVar21->weaponList == (void *)0x0) goto LAB_0017b8fe;
     func_0x00e97d5c(&uStack_38,0x1f);
-    iVar19 = (*(code *)*puStack_34)(uStack_38,iVar55);
-    if (iVar19 == 0) goto LAB_0017b8fe;
-    uVar18 = Weapon::get_Level(iVar19,0);
-    func_0x00e97d5c(&uStack_38,9,param_2);
-    (*(code *)*puStack_34)(uStack_38,uVar18);
-    iVar19 = *(int *)(param_1 + 8);
-    iVar55 = iVar55 + 1;
-    if (iVar19 == 0) break;
+    __this_00 = (Weapon *)(*(code *)*puStack_34)(uStack_38,iVar20);
+    if (__this_00 == (Weapon *)0x0) goto LAB_0017b8fe;
+    bVar6 = Weapon::get_Level(__this_00,(void *)0x0);
+    func_0x00e97d5c(&uStack_38,9,bw);
+    (*(code *)*puStack_34)(uStack_38,bVar6);
+    pUVar21 = __this->user;
+    iVar20 = iVar20 + 1;
+    if (pUVar21 == (UserState *)0x0) break;
 LAB_0017b3ba:
-    if (*(int *)(iVar19 + 0x28) == 0) goto LAB_0017b8fe;
+    if (pUVar21->weaponList == (void *)0x0) goto LAB_0017b8fe;
   }
 LAB_0017b426:
   func_0x00e899f0();
-  iVar19 = extraout_r1;
+  pUVar21 = extraout_r1;
 LAB_0017b42a:
-  iVar19 = *(int *)(iVar19 + 0x54);
-  if (iVar19 != 0) {
-    func_0x00e97d5c(&uStack_38,0x14,iVar19);
-    uVar18 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    (*(code *)*puStack_34)(uStack_38,uVar18);
-    iVar55 = 0;
+  pvVar49 = pUVar21->armorList;
+  if (pvVar49 != (void *)0x0) {
+    func_0x00e97d5c(&uStack_38,0x14,pvVar49);
+    uVar19 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,bw);
+    (*(code *)*puStack_34)(uStack_38,uVar19);
+    iVar20 = 0;
     while( true ) {
-      func_0x00e97d5c(&uStack_38,0x14,iVar19);
+      func_0x00e97d5c(&uStack_38,0x14,pvVar49);
       iVar24 = (*(code *)*puStack_34)(uStack_38);
-      if (iVar24 <= iVar55) break;
-      func_0x00e97d5c(&uStack_38,0x1f,iVar19);
-      iVar24 = (*(code *)*puStack_34)(uStack_38,iVar55);
+      if (iVar24 <= iVar20) break;
+      func_0x00e97d5c(&uStack_38,0x1f,pvVar49);
+      iVar24 = (*(code *)*puStack_34)(uStack_38,iVar20);
       if (iVar24 == 0) goto LAB_0017b8fe;
       func_0x00e97d5c(&uStack_38,0x14,iVar24);
-      uVar18 = (*(code *)*puStack_34)(uStack_38);
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
-      (*(code *)*puStack_34)(uStack_38,uVar18);
-      iVar37 = 0;
+      uVar19 = (*(code *)*puStack_34)(uStack_38);
+      func_0x00e97d5c(&uStack_38,0xd,bw);
+      (*(code *)*puStack_34)(uStack_38,uVar19);
+      iVar25 = 0;
       while( true ) {
         func_0x00e97d5c(&uStack_38,0x14,iVar24);
-        iVar38 = (*(code *)*puStack_34)(uStack_38);
-        if (iVar38 <= iVar37) break;
+        iVar26 = (*(code *)*puStack_34)(uStack_38);
+        if (iVar26 <= iVar25) break;
         func_0x00e97d5c(&uStack_38,0x1f,iVar24);
-        iVar38 = (*(code *)*puStack_34)(uStack_38,iVar37);
-        if (iVar38 == 0) goto LAB_0017b8fe;
-        uVar18 = Armor::get_Level(iVar38,0);
-        func_0x00e97d5c(&uStack_38,9,param_2);
-        (*(code *)*puStack_34)(uStack_38,uVar18);
-        iVar37 = iVar37 + 1;
+        __this_01 = (Armor *)(*(code *)*puStack_34)(uStack_38,iVar25);
+        if (__this_01 == (Armor *)0x0) goto LAB_0017b8fe;
+        bVar6 = Armor::get_Level(__this_01,(void *)0x0);
+        func_0x00e97d5c(&uStack_38,9,bw);
+        (*(code *)*puStack_34)(uStack_38,bVar6);
+        iVar25 = iVar25 + 1;
       }
-      iVar55 = iVar55 + 1;
+      iVar20 = iVar20 + 1;
     }
-    iVar55 = *(int *)(param_1 + 8);
-    iVar19 = 0;
-    if (iVar55 != 0) {
-      iVar19 = *(int *)(iVar55 + 0x4c);
+    pUVar21 = __this->user;
+    pSVar22 = (System_Array *)0x0;
+    if (pUVar21 != (UserState *)0x0) {
+      pSVar22 = (System_Array *)pUVar21->stageState;
     }
-    if (iVar55 != 0 && iVar19 != 0) {
-      uVar18 = System.Array::GetLength(iVar19,0,0);
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
-      (*(code *)*puStack_34)(uStack_38,uVar18);
-      iVar55 = *(int *)(param_1 + 8);
-      iVar19 = 0;
-      if (iVar55 != 0) {
-        iVar19 = *(int *)(iVar55 + 0x4c);
+    if (pUVar21 != (UserState *)0x0 && pSVar22 != (System_Array *)0x0) {
+      iVar20 = System.Array::GetLength(pSVar22,0,(void *)0x0);
+      func_0x00e97d5c(&uStack_38,0xd,bw);
+      (*(code *)*puStack_34)(uStack_38,iVar20);
+      pUVar21 = __this->user;
+      pSVar22 = (System_Array *)0x0;
+      if (pUVar21 != (UserState *)0x0) {
+        pSVar22 = (System_Array *)pUVar21->stageState;
       }
-      if (iVar55 != 0 && iVar19 != 0) {
-        uVar18 = System.Array::GetLength(iVar19,1,0);
-        func_0x00e97d5c(&uStack_38,0xd,param_2);
-        (*(code *)*puStack_34)(uStack_38,uVar18);
-        iVar19 = *(int *)(param_1 + 8);
-        if (iVar19 != 0) {
-          iVar55 = 0;
+      if (pUVar21 != (UserState *)0x0 && pSVar22 != (System_Array *)0x0) {
+        iVar20 = System.Array::GetLength(pSVar22,1,(void *)0x0);
+        func_0x00e97d5c(&uStack_38,0xd,bw);
+        (*(code *)*puStack_34)(uStack_38,iVar20);
+        pUVar21 = __this->user;
+        if (pUVar21 != (UserState *)0x0) {
+          iVar20 = 0;
 LAB_0017b58a:
-          if (*(int *)(iVar19 + 0x4c) == 0) goto LAB_0017b8fe;
-          iVar19 = System.Array::GetLength(*(int *)(iVar19 + 0x4c),0,0);
-          iVar24 = *(int *)(param_1 + 8);
-          if (iVar55 < iVar19) {
-            if (iVar24 != 0) goto code_r0x0017b5a8;
+          if ((System_Array *)pUVar21->stageState == (System_Array *)0x0) goto LAB_0017b8fe;
+          pSVar22 = (System_Array *)
+                    System.Array::GetLength((System_Array *)pUVar21->stageState,0,(void *)0x0);
+          pUVar21 = __this->user;
+          if (iVar20 < (int)pSVar22) {
+            if (pUVar21 != (UserState *)0x0) goto code_r0x0017b5a8;
             goto LAB_0017b902;
           }
-          if (iVar24 != 0) {
-            iVar19 = *(int *)(iVar24 + 0x60);
+          if (pUVar21 != (UserState *)0x0) {
+            pSVar22 = (System_Array *)pUVar21->storageInfo;
           }
-          if (iVar24 == 0 || iVar19 == 0) goto LAB_0017b8fe;
-          uVar18 = System.Array::GetLength(iVar19,0,0);
-          func_0x00e97d5c(&uStack_38,0xd,param_2);
-          (*(code *)*puStack_34)(uStack_38,uVar18);
-          iVar55 = *(int *)(param_1 + 8);
-          iVar19 = 0;
-          if (iVar55 != 0) {
-            iVar19 = *(int *)(iVar55 + 0x60);
+          if (pUVar21 == (UserState *)0x0 || pSVar22 == (System_Array *)0x0) goto LAB_0017b8fe;
+          iVar20 = System.Array::GetLength(pSVar22,0,(void *)0x0);
+          func_0x00e97d5c(&uStack_38,0xd,bw);
+          (*(code *)*puStack_34)(uStack_38,iVar20);
+          pUVar21 = __this->user;
+          pSVar22 = (System_Array *)0x0;
+          if (pUVar21 != (UserState *)0x0) {
+            pSVar22 = (System_Array *)pUVar21->storageInfo;
           }
-          if (iVar55 == 0 || iVar19 == 0) goto LAB_0017b8fe;
-          uVar18 = System.Array::GetLength(iVar19,1,0);
-          func_0x00e97d5c(&uStack_38,0xd,param_2);
-          (*(code *)*puStack_34)(uStack_38,uVar18);
-          if (*(int *)(param_1 + 8) == 0) goto LAB_0017b8fe;
-          piVar46 = *(int **)(*(int *)(param_1 + 8) + 0x60);
-          if (piVar46 == (int *)0x0) goto LAB_0017b906;
-          iVar19 = 0;
+          if (pUVar21 == (UserState *)0x0 || pSVar22 == (System_Array *)0x0) goto LAB_0017b8fe;
+          iVar20 = System.Array::GetLength(pSVar22,1,(void *)0x0);
+          func_0x00e97d5c(&uStack_38,0xd,bw);
+          (*(code *)*puStack_34)(uStack_38,iVar20);
+          if (__this->user == (UserState *)0x0) goto LAB_0017b8fe;
+          pSVar22 = (System_Array *)__this->user->storageInfo;
+          if (pSVar22 == (System_Array *)0x0) goto LAB_0017b906;
+          iVar20 = 0;
           while( true ) {
-            iVar24 = 0;
-            iVar55 = System.Array::GetLength(piVar46,0,0);
-            if (iVar55 <= iVar19) break;
-            for (; iVar55 = System.Array::GetLength(piVar46,1,0), iVar24 < iVar55;
-                iVar24 = iVar24 + 1) {
-              uVar4 = *(undefined1 *)
-                       ((int)piVar46 +
-                       (iVar19 * *(int *)(piVar46[2] + 8) + iVar24) * *(int *)(*piVar46 + 0x80) +
-                       0x10);
-              func_0x00e97d5c(&uStack_38,9,param_2);
-              (*(code *)*puStack_34)(uStack_38,uVar4);
+            iVar25 = 0;
+            iVar24 = System.Array::GetLength(pSVar22,0,(void *)0x0);
+            if (iVar24 <= iVar20) break;
+            for (; iVar24 = System.Array::GetLength(pSVar22,1,(void *)0x0), iVar25 < iVar24;
+                iVar25 = iVar25 + 1) {
+              uVar15 = *(undefined1 *)
+                        ((int)&pSVar22[2].klass +
+                        (iVar20 * *(int *)((int)pSVar22[1].klass + 8) + iVar25) *
+                        *(int *)((int)pSVar22->klass + 0x80));
+              func_0x00e97d5c(&uStack_38,9,bw);
+              (*(code *)*puStack_34)(uStack_38,uVar15);
             }
-            iVar19 = iVar19 + 1;
+            iVar20 = iVar20 + 1;
           }
-          uVar18 = *(undefined4 *)(param_1 + 8);
-          iVar19 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1d8);
-          System.Object::_ctor(iVar19,0);
-          *(undefined4 *)(iVar19 + 8) = uVar18;
-          if (iVar19 != 0) {
-            func_0x00e97d5c(&uStack_38,4,iVar19);
-            (*(code *)*puStack_34)(uStack_38,param_2);
-            if (*(int *)(param_1 + 8) == 0) goto LAB_0017b8fe;
-            uVar18 = *(undefined4 *)(*(int *)(param_1 + 8) + 0x104);
-            iVar19 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e334);
-            System.Object::_ctor(iVar19,0);
-            *(undefined4 *)(iVar19 + 8) = uVar18;
-            if (iVar19 != 0) {
-              func_0x00e97d5c(&uStack_38,4,iVar19);
-              (*(code *)*puStack_34)(uStack_38,param_2);
-              iVar55 = *(int *)(param_1 + 8);
-              iVar19 = 0;
-              if (iVar55 != 0) {
-                iVar19 = *(int *)(iVar55 + 0x8c);
+          pUVar21 = __this->user;
+          pvVar49 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1d8);
+          System.Object::_ctor(pvVar49,(void *)0x0);
+          *(UserState **)((int)pvVar49 + 8) = pUVar21;
+          if (pvVar49 != (void *)0x0) {
+            func_0x00e97d5c(&uStack_38,4,pvVar49);
+            (*(code *)*puStack_34)(uStack_38,bw);
+            if (__this->user == (UserState *)0x0) goto LAB_0017b8fe;
+            pOVar46 = __this->user-><OperInfo>k__BackingField;
+            pvVar49 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e334);
+            System.Object::_ctor(pvVar49,(void *)0x0);
+            *(OperatingInfo **)((int)pvVar49 + 8) = pOVar46;
+            if (pvVar49 != (void *)0x0) {
+              func_0x00e97d5c(&uStack_38,4,pvVar49);
+              (*(code *)*puStack_34)(uStack_38,bw);
+              pUVar21 = __this->user;
+              pvVar49 = (void *)0x0;
+              if (pUVar21 != (UserState *)0x0) {
+                pvVar49 = pUVar21->succSoloBoss;
               }
-              if (iVar55 != 0 && iVar19 != 0) {
-                uVar18 = *(undefined4 *)(iVar19 + 0xc);
-                func_0x00e97d5c(&uStack_38,0xd,param_2);
-                (*(code *)*puStack_34)(uStack_38,uVar18);
-                iVar19 = *(int *)(param_1 + 8);
-                if (iVar19 != 0) {
-                  uVar57 = 0;
-                  while (iVar55 = *(int *)(iVar19 + 0x8c), iVar55 != 0) {
-                    if ((int)*(uint *)(iVar55 + 0xc) <= (int)uVar57) {
-                      if (*(int *)(iVar19 + 0x90) != 0) {
-                        uVar18 = *(undefined4 *)(*(int *)(iVar19 + 0x90) + 0xc);
-                        func_0x00e97d5c(&uStack_38,0xd,param_2);
-                        (*(code *)*puStack_34)(uStack_38,uVar18);
-                        iVar19 = *(int *)(param_1 + 8);
-                        if (iVar19 != 0) {
-                          uVar57 = 0;
+              if (pUVar21 != (UserState *)0x0 && pvVar49 != (void *)0x0) {
+                uVar19 = *(undefined4 *)((int)pvVar49 + 0xc);
+                func_0x00e97d5c(&uStack_38,0xd,bw);
+                (*(code *)*puStack_34)(uStack_38,uVar19);
+                pUVar21 = __this->user;
+                if (pUVar21 != (UserState *)0x0) {
+                  uVar51 = 0;
+                  while (pvVar49 = pUVar21->succSoloBoss, pvVar49 != (void *)0x0) {
+                    if ((int)*(uint *)((int)pvVar49 + 0xc) <= (int)uVar51) {
+                      if (pUVar21->succCoopBoss != (void *)0x0) {
+                        uVar19 = *(undefined4 *)((int)pUVar21->succCoopBoss + 0xc);
+                        func_0x00e97d5c(&uStack_38,0xd,bw);
+                        (*(code *)*puStack_34)(uStack_38,uVar19);
+                        pUVar21 = __this->user;
+                        if (pUVar21 != (UserState *)0x0) {
+                          uVar51 = 0;
                           goto LAB_0017b802;
                         }
                       }
                       break;
                     }
-                    if (*(uint *)(iVar55 + 0xc) <= uVar57) {
+                    if (*(uint *)((int)pvVar49 + 0xc) <= uVar51) {
                       func_0x00e89b48();
                       func_0x00e89944();
                     }
-                    uVar4 = *(undefined1 *)(iVar55 + uVar57 + 0x10);
-                    func_0x00e97d5c(&uStack_38,9,param_2);
-                    (*(code *)*puStack_34)(uStack_38,uVar4);
-                    iVar19 = *(int *)(param_1 + 8);
-                    uVar57 = uVar57 + 1;
-                    if (iVar19 == 0) break;
+                    uVar15 = *(undefined1 *)((int)pvVar49 + uVar51 + 0x10);
+                    func_0x00e97d5c(&uStack_38,9,bw);
+                    (*(code *)*puStack_34)(uStack_38,uVar15);
+                    pUVar21 = __this->user;
+                    uVar51 = uVar51 + 1;
+                    if (pUVar21 == (UserState *)0x0) break;
                   }
                 }
               }
@@ -592,569 +618,593 @@ LAB_0017b58a:
   }
   goto LAB_0017b8fe;
 code_r0x0017b5a8:
-  iVar19 = 0;
+  iVar24 = 0;
   while( true ) {
-    if (*(int *)(iVar24 + 0x4c) == 0) goto LAB_0017b8fe;
-    iVar24 = System.Array::GetLength(*(int *)(iVar24 + 0x4c),1,0);
-    if (iVar24 <= iVar19) break;
-    iVar24 = *(int *)(param_1 + 8);
-    piVar46 = (int *)0x0;
-    if (iVar24 != 0) {
-      piVar46 = *(int **)(iVar24 + 0x4c);
+    if ((System_Array *)pUVar21->stageState == (System_Array *)0x0) goto LAB_0017b8fe;
+    iVar25 = System.Array::GetLength((System_Array *)pUVar21->stageState,1,(void *)0x0);
+    if (iVar25 <= iVar24) break;
+    pUVar21 = __this->user;
+    piVar39 = (int *)0x0;
+    if (pUVar21 != (UserState *)0x0) {
+      piVar39 = (int *)pUVar21->stageState;
     }
-    if (iVar24 == 0 || piVar46 == (int *)0x0) goto LAB_0017b8fe;
-    uVar4 = *(undefined1 *)
-             ((int)piVar46 +
-             (iVar55 * *(int *)(piVar46[2] + 8) + iVar19) * *(int *)(*piVar46 + 0x80) + 0x10);
-    func_0x00e97d5c(&uStack_38,9,param_2);
-    (*(code *)*puStack_34)(uStack_38,uVar4);
-    iVar24 = *(int *)(param_1 + 8);
-    iVar19 = iVar19 + 1;
-    if (iVar24 == 0) goto LAB_0017b902;
+    if (pUVar21 == (UserState *)0x0 || piVar39 == (int *)0x0) goto LAB_0017b8fe;
+    uVar15 = *(undefined1 *)
+              ((int)piVar39 +
+              (iVar20 * *(int *)(piVar39[2] + 8) + iVar24) * *(int *)(*piVar39 + 0x80) + 0x10);
+    func_0x00e97d5c(&uStack_38,9,bw);
+    (*(code *)*puStack_34)(uStack_38,uVar15);
+    pUVar21 = __this->user;
+    iVar24 = iVar24 + 1;
+    if (pUVar21 == (UserState *)0x0) goto LAB_0017b902;
   }
-  iVar19 = *(int *)(param_1 + 8);
-  iVar55 = iVar55 + 1;
-  if (iVar19 == 0) goto LAB_0017b8fe;
+  pUVar21 = __this->user;
+  iVar20 = iVar20 + 1;
+  if (pUVar21 == (UserState *)0x0) goto LAB_0017b8fe;
   goto LAB_0017b58a;
 LAB_0017b802:
-  iVar55 = *(int *)(iVar19 + 0x90);
-  if (iVar55 == 0) goto LAB_0017b8fe;
-  if ((int)*(uint *)(iVar55 + 0xc) <= (int)uVar57) {
-    if (*(int *)(iVar19 + 0x94) != 0) {
-      uVar18 = *(undefined4 *)(*(int *)(iVar19 + 0x94) + 0xc);
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
-      (*(code *)*puStack_34)(uStack_38,uVar18);
-      iVar19 = *(int *)(param_1 + 8);
-      if (iVar19 != 0) {
-        uVar57 = 0;
+  pvVar49 = pUVar21->succCoopBoss;
+  if (pvVar49 == (void *)0x0) goto LAB_0017b8fe;
+  if ((int)*(uint *)((int)pvVar49 + 0xc) <= (int)uVar51) {
+    if (pUVar21->succCoopBossGetMithril != (void *)0x0) {
+      uVar19 = *(undefined4 *)((int)pUVar21->succCoopBossGetMithril + 0xc);
+      func_0x00e97d5c(&uStack_38,0xd,bw);
+      (*(code *)*puStack_34)(uStack_38,uVar19);
+      pUVar21 = __this->user;
+      if (pUVar21 != (UserState *)0x0) {
+        uVar51 = 0;
+        iVar20 = extraout_r2;
+        pvVar49 = extraout_r3;
         goto LAB_0017b86c;
       }
     }
     goto LAB_0017b8fe;
   }
-  if (*(uint *)(iVar55 + 0xc) <= uVar57) {
+  if (*(uint *)((int)pvVar49 + 0xc) <= uVar51) {
     func_0x00e89b48();
     func_0x00e89944();
   }
-  uVar4 = *(undefined1 *)(iVar55 + uVar57 + 0x10);
-  func_0x00e97d5c(&uStack_38,9,param_2);
-  (*(code *)*puStack_34)(uStack_38,uVar4);
-  iVar19 = *(int *)(param_1 + 8);
-  uVar57 = uVar57 + 1;
-  if (iVar19 == 0) goto LAB_0017b8fe;
+  uVar15 = *(undefined1 *)((int)pvVar49 + uVar51 + 0x10);
+  func_0x00e97d5c(&uStack_38,9,bw);
+  (*(code *)*puStack_34)(uStack_38,uVar15);
+  pUVar21 = __this->user;
+  uVar51 = uVar51 + 1;
+  if (pUVar21 == (UserState *)0x0) goto LAB_0017b8fe;
   goto LAB_0017b802;
   while( true ) {
-    if ((int)*(uint *)(iVar55 + 0xc) <= (int)uVar57) {
-      uStack_44 = *(undefined8 *)(iVar19 + 0x98);
-      uStack_3c = *(undefined4 *)(iVar19 + 0xa0);
-      uVar18 = System.DateTime::ToShortDateString(&uStack_44,0);
-      func_0x00e97d5c(&uStack_38,0xf,param_2);
-      (*(code *)*puStack_34)(uStack_38,uVar18);
-      iVar55 = *(int *)(param_1 + 8);
-      iVar19 = 0;
-      if (iVar55 != 0) {
-        iVar19 = *(int *)(iVar55 + 0xfc);
+    if ((int)*(uint *)((int)pvVar37 + 0xc) <= (int)uVar51) {
+      SStack_44._ticks = (pUVar21->soloSuccBossTime).ticks._ticks;
+      iStack_3c = (pUVar21->soloSuccBossTime).kind;
+      SVar1._ticks._4_4_ = 0;
+      SVar1._ticks._0_4_ = &SStack_44;
+      __this_02.kind = iVar20;
+      __this_02.ticks._ticks = SVar1._ticks;
+      pSVar41 = System.DateTime::ToShortDateString(__this_02,pvVar49);
+      func_0x00e97d5c(&uStack_38,0xf,bw);
+      (*(code *)*puStack_34)(uStack_38,pSVar41);
+      pUVar21 = __this->user;
+      pAVar42 = (AchievementState *)0x0;
+      if (pUVar21 != (UserState *)0x0) {
+        pAVar42 = pUVar21-><Achievement>k__BackingField;
       }
-      if (iVar55 != 0 && iVar19 != 0) {
-        AchievementState::Save(iVar19,param_2,0);
+      if (pUVar21 != (UserState *)0x0 && pAVar42 != (AchievementState *)0x0) {
+        AchievementState::Save(pAVar42,bw,(void *)0x0);
         return;
       }
       break;
     }
-    if (*(uint *)(iVar55 + 0xc) <= uVar57) {
+    if (*(uint *)((int)pvVar37 + 0xc) <= uVar51) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    uVar4 = *(undefined1 *)(iVar55 + uVar57 + 0x10);
-    func_0x00e97d5c(&uStack_38,9,param_2);
-    (*(code *)*puStack_34)(uStack_38,uVar4);
-    iVar19 = *(int *)(param_1 + 8);
-    uVar57 = uVar57 + 1;
-    if (iVar19 == 0) break;
+    uVar15 = *(undefined1 *)((int)pvVar37 + uVar51 + 0x10);
+    func_0x00e97d5c(&uStack_38,9,bw);
+    (*(code *)*puStack_34)(uStack_38,uVar15);
+    pUVar21 = __this->user;
+    uVar51 = uVar51 + 1;
+    iVar20 = extraout_r2_00;
+    pvVar49 = extraout_r3_00;
+    if (pUVar21 == (UserState *)0x0) break;
 LAB_0017b86c:
-    iVar55 = *(int *)(iVar19 + 0x94);
-    if (iVar55 == 0) break;
+    pvVar37 = pUVar21->succCoopBossGetMithril;
+    if (pvVar37 == (void *)0x0) break;
   }
 LAB_0017b8fe:
   func_0x00e899f0();
 LAB_0017b902:
   func_0x00e899f0();
 LAB_0017b906:
-  uVar63 = func_0x00e899f0();
-  iVar55 = (int)((ulonglong)uVar63 >> 0x20);
-  iVar19 = (int)uVar63;
+  uVar55 = func_0x00e899f0();
+  br = (System_IO_BinaryReader *)((ulonglong)uVar55 >> 0x20);
+  iVar20 = (int)uVar55;
   uStack_80 = unaff_d8;
   if (cRam0141d948 == '\0') {
-    uVar18 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar18;
-    uVar18 = func_0x00e8e7f8(0x132);
-    *(undefined4 *)PTR_DAT_0127ca38 = uVar18;
-    uVar18 = func_0x00e8e7f8(0x28b);
-    *(undefined4 *)PTR_DAT_0127d124 = uVar18;
-    uVar18 = func_0x00e8e7f8(0x29d);
-    *(undefined4 *)PTR_DAT_0127e1d8 = uVar18;
-    uVar18 = func_0x00e8e7f8(0x293);
-    *(undefined4 *)PTR_DAT_0127e334 = uVar18;
-    uVar18 = func_0x00e8e7f8(10);
-    *(undefined4 *)PTR_DAT_0127c1ec = uVar18;
-    uVar18 = func_0x00e8e7f8(0x28c);
-    *(undefined4 *)PTR_DAT_0127e1c4 = uVar18;
+    uVar19 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar19;
+    uVar19 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar19;
+    uVar19 = func_0x00e8e7f8(0x28b);
+    *(undefined4 *)PTR_DAT_0127d124 = uVar19;
+    uVar19 = func_0x00e8e7f8(0x29d);
+    *(undefined4 *)PTR_DAT_0127e1d8 = uVar19;
+    uVar19 = func_0x00e8e7f8(0x293);
+    *(undefined4 *)PTR_DAT_0127e334 = uVar19;
+    uVar19 = func_0x00e8e7f8(10);
+    *(undefined4 *)PTR_DAT_0127c1ec = uVar19;
+    uVar19 = func_0x00e8e7f8(0x28c);
+    *(undefined4 *)PTR_DAT_0127e1c4 = uVar19;
     cRam0141d948 = '\x01';
   }
-  if (iVar55 != 0) {
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar4 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar18 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar54 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar20 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar21 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar22 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
+  if (br != (System_IO_BinaryReader *)0x0) {
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    bVar5 = (bool)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    isPlay = (bool)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    isPlay_00 = (bool)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    uVar19 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
     uVar23 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
+    func_0x00e97d5c(&uStack_88,0x13,br);
     iVar24 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar25 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar26 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar27 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
-    uVar5 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
-    uVar6 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
-    uVar7 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
-    uVar8 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
-    uVar28 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x14,iVar55);
-    uVar63 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x12,iVar55);
-    uVar15 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x12,iVar55);
-    uVar16 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x12,iVar55);
-    uVar17 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar9 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar10 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar11 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xd,iVar55);
-    uVar12 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar29 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar30 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar31 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x16,iVar55);
-    uVar32 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar33 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar34 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    uVar35 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x16,iVar55);
-    uVar36 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0xc,iVar55);
-    uVar13 = (*(code *)*puStack_84)(uStack_88);
-    puVar2 = PTR_DAT_0127cb44;
-    iVar37 = *(int *)PTR_DAT_0127cb44;
-    if (((*(byte *)(iVar37 + 0xad) & 1) != 0) && (*(int *)(iVar37 + 0x60) == 0)) {
-      func_0x00e97f1c();
-      iVar37 = *(int *)puVar2;
-    }
-    puVar1 = PTR_DAT_0127ca38;
-    uVar52 = *(undefined4 *)(*(int *)(iVar37 + 0x50) + 4);
-    uVar56 = *(undefined4 *)PTR_DAT_0127ca38;
-    func_0x00e87108(uVar56);
-    iVar37 = func_0x00e860a0(uVar56,uVar52);
-    if (iVar24 != 0) {
-      uVar57 = 0;
-      do {
-        func_0x00e97d5c(&uStack_88,0xd,iVar55);
-        uVar14 = (*(code *)*puStack_84)(uStack_88);
-        if (iVar37 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar37 + 0xc) <= uVar57) {
-          func_0x00e89b48();
-          func_0x00e89944();
-        }
-        *(undefined1 *)(iVar37 + 0x10 + uVar57) = uVar14;
-        uVar57 = uVar57 + 1;
-      } while ((int)uVar57 < iVar24);
-    }
-    iVar38 = *(int *)puVar2;
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar25 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    iVar26 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar27 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar28 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar29 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    bVar6 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    bVar7 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    bVar8 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    bVar9 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    iVar30 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x14,br);
+    lVar56 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x12,br);
+    sVar16 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x12,br);
+    sVar17 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x12,br);
+    sVar18 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    bVar10 = (bool)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    bVar11 = (bool)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    bVar12 = (bool)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xd,br);
+    bVar13 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar31 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar32 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar33 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x16,br);
+    pvVar49 = (void *)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar34 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar35 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar36 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x16,br);
+    pvVar37 = (void *)(*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0xc,br);
+    bVar14 = (bool)(*(code *)*puStack_84)(uStack_88);
+    puVar3 = PTR_DAT_0127cb44;
+    iVar38 = *(int *)PTR_DAT_0127cb44;
     if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar38 = *(int *)puVar2;
+      iVar38 = *(int *)puVar3;
     }
-    uVar52 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 8);
-    uVar56 = *(undefined4 *)puVar1;
-    func_0x00e87108(uVar56);
-    iVar38 = func_0x00e860a0(uVar56,uVar52);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar39 = (*(code *)*puStack_84)(uStack_88);
-    if (0 < iVar39) {
-      uVar57 = 0;
+    puVar2 = PTR_DAT_0127ca38;
+    uVar47 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 4);
+    uVar50 = *(undefined4 *)PTR_DAT_0127ca38;
+    func_0x00e87108(uVar50);
+    weaponIDs = (void *)func_0x00e860a0(uVar50,uVar47);
+    if (iVar26 != 0) {
+      uVar51 = 0;
       do {
-        func_0x00e97d5c(&uStack_88,0xd,iVar55);
-        uVar14 = (*(code *)*puStack_84)(uStack_88);
-        if (iVar38 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar38 + 0xc) <= uVar57) {
+        func_0x00e97d5c(&uStack_88,0xd,br);
+        uVar15 = (*(code *)*puStack_84)(uStack_88);
+        if (weaponIDs == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)weaponIDs + 0xc) <= uVar51) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined1 *)(iVar38 + 0x10 + uVar57) = uVar14;
-        uVar57 = uVar57 + 1;
-      } while ((int)uVar57 < iVar39);
+        *(undefined1 *)((int)weaponIDs + uVar51 + 0x10) = uVar15;
+        uVar51 = uVar51 + 1;
+      } while ((int)uVar51 < iVar26);
     }
-    uVar52 = *(undefined4 *)puVar1;
-    func_0x00e87108(uVar52);
-    iVar39 = func_0x00e860a0(uVar52,0x2f);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar40 = (*(code *)*puStack_84)(uStack_88);
-    if (0 < iVar40) {
-      uVar57 = 0;
-      do {
-        func_0x00e97d5c(&uStack_88,0xd,iVar55);
-        uVar14 = (*(code *)*puStack_84)(uStack_88);
-        if (iVar39 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar39 + 0xc) <= uVar57) {
-          func_0x00e89b48();
-          func_0x00e89944();
-        }
-        *(undefined1 *)(iVar39 + 0x10 + uVar57) = uVar14;
-        uVar57 = uVar57 + 1;
-      } while ((int)uVar57 < iVar40);
-    }
-    iVar40 = *(int *)puVar2;
-    if (((*(byte *)(iVar40 + 0xad) & 1) != 0) && (*(int *)(iVar40 + 0x60) == 0)) {
+    iVar38 = *(int *)puVar3;
+    if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar40 = *(int *)puVar2;
+      iVar38 = *(int *)puVar3;
     }
-    uVar59 = FixedToFP(CONCAT44(uVar20,uVar20),0,0,0,0x20);
-    uVar60 = FixedToFP(CONCAT44(uVar21,uVar21),0,0,0,0x20);
-    uVar21 = *(undefined4 *)puVar1;
-    uVar20 = *(undefined4 *)(*(int *)(iVar40 + 0x50) + 0x34);
-    fVar62 = (float)uVar59 / _UNK_0017c0b4;
-    fVar61 = (float)uVar60 / _UNK_0017c0b4;
-    func_0x00e87108(uVar21);
-    iVar40 = func_0x00e860a0(uVar21,uVar20);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x38);
-    func_0x00e87108(uVar20);
-    iVar41 = func_0x00e860a0(uVar20,uVar21);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x3c);
-    func_0x00e87108(uVar20);
-    iVar42 = func_0x00e860a0(uVar20,uVar21);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x40);
-    func_0x00e87108(uVar20);
-    iVar43 = func_0x00e860a0(uVar20,uVar21);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x44);
-    func_0x00e87108(uVar20);
-    iVar44 = func_0x00e860a0(uVar20,uVar21);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
+    uVar47 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 8);
+    uVar50 = *(undefined4 *)puVar2;
+    func_0x00e87108(uVar50);
+    armorIDs = (void *)func_0x00e860a0(uVar50,uVar47);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    if (0 < iVar38) {
+      uVar51 = 0;
+      do {
+        func_0x00e97d5c(&uStack_88,0xd,br);
+        uVar15 = (*(code *)*puStack_84)(uStack_88);
+        if (armorIDs == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)armorIDs + 0xc) <= uVar51) {
+          func_0x00e89b48();
+          func_0x00e89944();
+        }
+        *(undefined1 *)((int)armorIDs + uVar51 + 0x10) = uVar15;
+        uVar51 = uVar51 + 1;
+      } while ((int)uVar51 < iVar38);
+    }
+    uVar47 = *(undefined4 *)puVar2;
+    func_0x00e87108(uVar47);
+    ownedWeapons = (void *)func_0x00e860a0(uVar47,0x2f);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    if (0 < iVar38) {
+      uVar51 = 0;
+      do {
+        func_0x00e97d5c(&uStack_88,0xd,br);
+        uVar15 = (*(code *)*puStack_84)(uStack_88);
+        if (ownedWeapons == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)ownedWeapons + 0xc) <= uVar51) {
+          func_0x00e89b48();
+          func_0x00e89944();
+        }
+        *(undefined1 *)((int)ownedWeapons + uVar51 + 0x10) = uVar15;
+        uVar51 = uVar51 + 1;
+      } while ((int)uVar51 < iVar38);
+    }
+    iVar38 = *(int *)puVar3;
+    if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
+      func_0x00e97f1c();
+      iVar38 = *(int *)puVar3;
+    }
+    uVar55 = FixedToFP(CONCAT44(uVar19,uVar19),0,0,0,0x20);
+    uVar53 = FixedToFP(CONCAT44(uVar23,uVar23),0,0,0,0x20);
+    uVar23 = *(undefined4 *)puVar2;
+    uVar19 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 0x34);
+    func_0x00e87108(uVar23);
+    ownedHeads = (void *)func_0x00e860a0(uVar23,uVar19);
+    uVar19 = *(undefined4 *)puVar2;
+    uVar23 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x38);
+    func_0x00e87108(uVar19);
+    ownedBodies = (void *)func_0x00e860a0(uVar19,uVar23);
+    uVar19 = *(undefined4 *)puVar2;
+    uVar23 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x3c);
+    func_0x00e87108(uVar19);
+    ownedArms = (void *)func_0x00e860a0(uVar19,uVar23);
+    uVar19 = *(undefined4 *)puVar2;
+    uVar23 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x40);
+    func_0x00e87108(uVar19);
+    ownedFeet = (void *)func_0x00e860a0(uVar19,uVar23);
+    uVar19 = *(undefined4 *)puVar2;
+    uVar23 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x44);
+    func_0x00e87108(uVar19);
+    ownedBag = (void *)func_0x00e860a0(uVar19,uVar23);
+    func_0x00e97d5c(&uStack_88,0x13,br);
     (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    for (uVar57 = 0; (int)uVar57 < iVar45; uVar57 = uVar57 + 1) {
-      func_0x00e97d5c(&uStack_88,0xd,iVar55);
-      uVar14 = (*(code *)*puStack_84)(uStack_88);
-      if (iVar40 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar40 + 0xc) <= uVar57) {
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+      func_0x00e97d5c(&uStack_88,0xd,br);
+      uVar15 = (*(code *)*puStack_84)(uStack_88);
+      if (ownedHeads == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedHeads + 0xc) <= uVar51) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar40 + 0x10 + uVar57) = uVar14;
+      *(undefined1 *)((int)ownedHeads + uVar51 + 0x10) = uVar15;
     }
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    for (uVar57 = 0; (int)uVar57 < iVar45; uVar57 = uVar57 + 1) {
-      func_0x00e97d5c(&uStack_88,0xd,iVar55);
-      uVar14 = (*(code *)*puStack_84)(uStack_88);
-      if (iVar41 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar41 + 0xc) <= uVar57) {
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+      func_0x00e97d5c(&uStack_88,0xd,br);
+      uVar15 = (*(code *)*puStack_84)(uStack_88);
+      if (ownedBodies == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedBodies + 0xc) <= uVar51) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar41 + 0x10 + uVar57) = uVar14;
+      *(undefined1 *)((int)ownedBodies + uVar51 + 0x10) = uVar15;
     }
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    for (uVar57 = 0; (int)uVar57 < iVar45; uVar57 = uVar57 + 1) {
-      func_0x00e97d5c(&uStack_88,0xd,iVar55);
-      uVar14 = (*(code *)*puStack_84)(uStack_88);
-      if (iVar42 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar42 + 0xc) <= uVar57) {
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+      func_0x00e97d5c(&uStack_88,0xd,br);
+      uVar15 = (*(code *)*puStack_84)(uStack_88);
+      if (ownedArms == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedArms + 0xc) <= uVar51) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar42 + 0x10 + uVar57) = uVar14;
+      *(undefined1 *)((int)ownedArms + uVar51 + 0x10) = uVar15;
     }
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    for (uVar57 = 0; (int)uVar57 < iVar45; uVar57 = uVar57 + 1) {
-      func_0x00e97d5c(&uStack_88,0xd,iVar55);
-      uVar14 = (*(code *)*puStack_84)(uStack_88);
-      if (iVar43 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar43 + 0xc) <= uVar57) {
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+      func_0x00e97d5c(&uStack_88,0xd,br);
+      uVar15 = (*(code *)*puStack_84)(uStack_88);
+      if (ownedFeet == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedFeet + 0xc) <= uVar51) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar43 + 0x10 + uVar57) = uVar14;
+      *(undefined1 *)((int)ownedFeet + uVar51 + 0x10) = uVar15;
     }
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    if (0 < iVar45) {
-      uVar57 = 0;
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    if (0 < iVar38) {
+      uVar51 = 0;
       do {
-        func_0x00e97d5c(&uStack_88,0xd,iVar55);
-        uVar14 = (*(code *)*puStack_84)(uStack_88);
-        if (iVar44 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar44 + 0xc) <= uVar57) {
+        func_0x00e97d5c(&uStack_88,0xd,br);
+        uVar15 = (*(code *)*puStack_84)(uStack_88);
+        if (ownedBag == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)ownedBag + 0xc) <= uVar51) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined1 *)(iVar44 + 0x10 + uVar57) = uVar14;
-        uVar57 = uVar57 + 1;
-      } while ((int)uVar57 < iVar45);
+        *(undefined1 *)((int)ownedBag + uVar51 + 0x10) = uVar15;
+        uVar51 = uVar51 + 1;
+      } while ((int)uVar51 < iVar38);
     }
-    iVar45 = *(int *)puVar2;
-    if (((*(byte *)(iVar45 + 0xad) & 1) != 0) && (*(int *)(iVar45 + 0x60) == 0)) {
+    iVar38 = *(int *)puVar3;
+    if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar45 = *(int *)puVar2;
+      iVar38 = *(int *)puVar3;
     }
-    puVar3 = PTR_DAT_0127d124;
-    uVar52 = *(undefined4 *)(*(int *)(iVar45 + 0x50) + 0x50);
-    uVar21 = *(undefined4 *)(*(int *)(iVar45 + 0x50) + 0x54);
-    uVar20 = *(undefined4 *)PTR_DAT_0127d124;
-    func_0x00e87108(uVar20);
-    piVar46 = (int *)func_0x00e86138(uVar20,uVar52,uVar21);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar47 = (*(code *)*puStack_84)(uStack_88);
-    if (0 < iVar45) {
-      iVar58 = 0;
+    puVar4 = PTR_DAT_0127d124;
+    uVar47 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 0x50);
+    uVar23 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 0x54);
+    uVar19 = *(undefined4 *)PTR_DAT_0127d124;
+    func_0x00e87108(uVar19);
+    piVar39 = (int *)func_0x00e86138(uVar19,uVar47,uVar23);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar40 = (*(code *)*puStack_84)(uStack_88);
+    if (0 < iVar38) {
+      iVar52 = 0;
       do {
-        if (0 < iVar47) {
-          iVar53 = 0;
+        if (0 < iVar40) {
+          iVar48 = 0;
           do {
-            func_0x00e97d5c(&uStack_88,0xd,iVar55);
-            uVar14 = (*(code *)*puStack_84)(uStack_88);
-            if (piVar46 == (int *)0x0) goto LAB_0017c666;
-            iVar49 = iVar58 * *(int *)(piVar46[2] + 8) + iVar53;
-            iVar53 = iVar53 + 1;
-            *(undefined1 *)((int)piVar46 + iVar49 * *(int *)(*piVar46 + 0x80) + 0x10) = uVar14;
-          } while (iVar53 < iVar47);
+            func_0x00e97d5c(&uStack_88,0xd,br);
+            uVar15 = (*(code *)*puStack_84)(uStack_88);
+            if (piVar39 == (int *)0x0) goto LAB_0017c666;
+            iVar44 = iVar52 * *(int *)(piVar39[2] + 8) + iVar48;
+            iVar48 = iVar48 + 1;
+            *(undefined1 *)((int)piVar39 + iVar44 * *(int *)(*piVar39 + 0x80) + 0x10) = uVar15;
+          } while (iVar48 < iVar40);
         }
-        iVar58 = iVar58 + 1;
-      } while (iVar58 < iVar45);
+        iVar52 = iVar52 + 1;
+      } while (iVar52 < iVar38);
     }
-    iVar45 = *(int *)puVar2;
-    if (((*(byte *)(iVar45 + 0xad) & 1) != 0) && (*(int *)(iVar45 + 0x60) == 0)) {
+    iVar38 = *(int *)puVar3;
+    if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar45 = *(int *)puVar2;
+      iVar38 = *(int *)puVar3;
     }
-    uVar20 = *(undefined4 *)puVar3;
-    uVar14 = *(undefined1 *)(*(int *)(iVar45 + 0x50) + 0x75);
-    func_0x00e87108(uVar20);
-    piVar48 = (int *)func_0x00e86138(uVar20,uVar14,2);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar45 = (*(code *)*puStack_84)(uStack_88);
-    func_0x00e97d5c(&uStack_88,0x13,iVar55);
-    iVar47 = (*(code *)*puStack_84)(uStack_88);
-    if (0 < iVar45) {
-      iVar58 = 0;
+    uVar19 = *(undefined4 *)puVar4;
+    uVar15 = *(undefined1 *)(*(int *)(iVar38 + 0x50) + 0x75);
+    func_0x00e87108(uVar19);
+    storage = (int *)func_0x00e86138(uVar19,uVar15,2);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    iVar38 = (*(code *)*puStack_84)(uStack_88);
+    func_0x00e97d5c(&uStack_88,0x13,br);
+    uVar57 = (*(code *)*puStack_84)(uStack_88);
+    pvVar43 = (void *)((ulonglong)uVar57 >> 0x20);
+    if (0 < iVar38) {
+      iVar40 = 0;
       do {
-        if (0 < iVar47) {
-          iVar53 = 0;
+        if (0 < (int)uVar57) {
+          iVar52 = 0;
           do {
-            func_0x00e97d5c(&uStack_88,0xd,iVar55);
-            uVar14 = (*(code *)*puStack_84)(uStack_88);
-            if (piVar48 == (int *)0x0) goto LAB_0017c666;
-            iVar49 = iVar58 * *(int *)(piVar48[2] + 8) + iVar53;
-            iVar53 = iVar53 + 1;
-            *(undefined1 *)((int)piVar48 + iVar49 * *(int *)(*piVar48 + 0x80) + 0x10) = uVar14;
-          } while (iVar53 < iVar47);
+            func_0x00e97d5c(&uStack_88,0xd,br);
+            uVar15 = (*(code *)*puStack_84)(uStack_88);
+            if (storage == (int *)0x0) goto LAB_0017c666;
+            iVar48 = iVar40 * *(int *)(storage[2] + 8) + iVar52;
+            iVar52 = iVar52 + 1;
+            pvVar43 = (void *)(iVar48 * *(int *)(*storage + 0x80));
+            *(undefined1 *)((int)(storage + 4) + (int)pvVar43) = uVar15;
+          } while (iVar52 < (int)uVar57);
         }
-        iVar58 = iVar58 + 1;
-      } while (iVar58 < iVar45);
+        iVar40 = iVar40 + 1;
+      } while (iVar40 < iVar38);
     }
-    if (*(int *)(iVar19 + 8) != 0) {
-      UserState::InitBattleStates();
-      uVar20 = *(undefined4 *)(iVar19 + 8);
-      iVar45 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1d8);
-      System.Object::_ctor(iVar45,0);
-      *(undefined4 *)(iVar45 + 8) = uVar20;
-      if (iVar45 != 0) {
-        func_0x00e97d5c(&uStack_88,5,iVar45);
-        (*(code *)*puStack_84)(uStack_88,iVar55);
-        if (*(int *)(iVar19 + 8) != 0) {
-          uVar20 = *(undefined4 *)(*(int *)(iVar19 + 8) + 0x104);
-          iVar45 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e334);
-          System.Object::_ctor(iVar45,0);
-          *(undefined4 *)(iVar45 + 8) = uVar20;
-          if (iVar45 != 0) {
-            func_0x00e97d5c(&uStack_88,5,iVar45);
-            (*(code *)*puStack_84)(uStack_88,iVar55);
-            iVar45 = *(int *)puVar2;
-            if (((*(byte *)(iVar45 + 0xad) & 1) != 0) && (*(int *)(iVar45 + 0x60) == 0)) {
+    if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+      UserState::InitBattleStates(*(UserState **)(iVar20 + 8),pvVar43);
+      uVar19 = *(undefined4 *)(iVar20 + 8);
+      pvVar43 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1d8);
+      System.Object::_ctor(pvVar43,(void *)0x0);
+      *(undefined4 *)((int)pvVar43 + 8) = uVar19;
+      if (pvVar43 != (void *)0x0) {
+        func_0x00e97d5c(&uStack_88,5,pvVar43);
+        (*(code *)*puStack_84)(uStack_88,br);
+        if (*(int *)(iVar20 + 8) != 0) {
+          uVar19 = *(undefined4 *)(*(int *)(iVar20 + 8) + 0x104);
+          pvVar43 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e334);
+          System.Object::_ctor(pvVar43,(void *)0x0);
+          *(undefined4 *)((int)pvVar43 + 8) = uVar19;
+          if (pvVar43 != (void *)0x0) {
+            func_0x00e97d5c(&uStack_88,5,pvVar43);
+            (*(code *)*puStack_84)(uStack_88,br);
+            iVar38 = *(int *)puVar3;
+            if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
               func_0x00e97f1c();
-              iVar45 = *(int *)puVar2;
+              iVar38 = *(int *)puVar3;
             }
-            uVar21 = *(undefined4 *)puVar1;
-            uVar20 = *(undefined4 *)(*(int *)(iVar45 + 0x50) + 0x6c);
-            func_0x00e87108(uVar21);
-            iVar45 = func_0x00e860a0(uVar21,uVar20);
-            uVar20 = *(undefined4 *)puVar1;
-            uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x70);
-            func_0x00e87108(uVar20);
-            iVar47 = func_0x00e860a0(uVar20,uVar21);
-            uVar20 = *(undefined4 *)puVar1;
-            uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x70);
-            func_0x00e87108(uVar20);
-            iVar58 = func_0x00e860a0(uVar20,uVar21);
-            func_0x00e97d5c(&uStack_88,0x13,iVar55);
-            iVar53 = (*(code *)*puStack_84)(uStack_88);
-            for (uVar57 = 0; (int)uVar57 < iVar53; uVar57 = uVar57 + 1) {
-              func_0x00e97d5c(&uStack_88,0xd,iVar55);
-              uVar14 = (*(code *)*puStack_84)(uStack_88);
-              if (iVar45 == 0) goto LAB_0017c666;
-              if (*(uint *)(iVar45 + 0xc) <= uVar57) {
+            uVar23 = *(undefined4 *)puVar2;
+            uVar19 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 0x6c);
+            func_0x00e87108(uVar23);
+            pvVar43 = (void *)func_0x00e860a0(uVar23,uVar19);
+            uVar19 = *(undefined4 *)puVar2;
+            uVar23 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x70);
+            func_0x00e87108(uVar19);
+            succBoss = (void *)func_0x00e860a0(uVar19,uVar23);
+            uVar19 = *(undefined4 *)puVar2;
+            uVar23 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x70);
+            func_0x00e87108(uVar19);
+            succBossGetMithril = (void *)func_0x00e860a0(uVar19,uVar23);
+            func_0x00e97d5c(&uStack_88,0x13,br);
+            iVar38 = (*(code *)*puStack_84)(uStack_88);
+            for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+              func_0x00e97d5c(&uStack_88,0xd,br);
+              uVar15 = (*(code *)*puStack_84)(uStack_88);
+              if (pvVar43 == (void *)0x0) goto LAB_0017c666;
+              if (*(uint *)((int)pvVar43 + 0xc) <= uVar51) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              *(undefined1 *)(iVar45 + 0x10 + uVar57) = uVar14;
+              *(undefined1 *)((int)pvVar43 + uVar51 + 0x10) = uVar15;
             }
-            func_0x00e97d5c(&uStack_88,0x13,iVar55);
-            iVar53 = (*(code *)*puStack_84)(uStack_88);
-            for (uVar57 = 0; (int)uVar57 < iVar53; uVar57 = uVar57 + 1) {
-              func_0x00e97d5c(&uStack_88,0xd,iVar55);
-              uVar14 = (*(code *)*puStack_84)(uStack_88);
-              if (iVar47 == 0) goto LAB_0017c666;
-              if (*(uint *)(iVar47 + 0xc) <= uVar57) {
+            func_0x00e97d5c(&uStack_88,0x13,br);
+            iVar38 = (*(code *)*puStack_84)(uStack_88);
+            for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+              func_0x00e97d5c(&uStack_88,0xd,br);
+              uVar15 = (*(code *)*puStack_84)(uStack_88);
+              if (succBoss == (void *)0x0) goto LAB_0017c666;
+              if (*(uint *)((int)succBoss + 0xc) <= uVar51) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              *(undefined1 *)(iVar47 + 0x10 + uVar57) = uVar14;
+              *(undefined1 *)((int)succBoss + uVar51 + 0x10) = uVar15;
             }
-            func_0x00e97d5c(&uStack_88,0x13,iVar55);
-            iVar53 = (*(code *)*puStack_84)(uStack_88);
-            for (uVar57 = 0; (int)uVar57 < iVar53; uVar57 = uVar57 + 1) {
-              func_0x00e97d5c(&uStack_88,0xd,iVar55);
-              uVar14 = (*(code *)*puStack_84)(uStack_88);
-              if (iVar58 == 0) goto LAB_0017c666;
-              if (*(uint *)(iVar58 + 0xc) <= uVar57) {
+            func_0x00e97d5c(&uStack_88,0x13,br);
+            iVar38 = (*(code *)*puStack_84)(uStack_88);
+            for (uVar51 = 0; (int)uVar51 < iVar38; uVar51 = uVar51 + 1) {
+              func_0x00e97d5c(&uStack_88,0xd,br);
+              uVar15 = (*(code *)*puStack_84)(uStack_88);
+              if (succBossGetMithril == (void *)0x0) goto LAB_0017c666;
+              if (*(uint *)((int)succBossGetMithril + 0xc) <= uVar51) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              *(undefined1 *)(iVar58 + 0x10 + uVar57) = uVar14;
+              *(undefined1 *)((int)succBossGetMithril + uVar51 + 0x10) = uVar15;
             }
-            func_0x00e97d5c(&uStack_88,0x16,iVar55);
-            uVar20 = (*(code *)*puStack_84)(uStack_88);
+            func_0x00e97d5c(&uStack_88,0x16,br);
+            pSVar41 = (System_String *)(*(code *)*puStack_84)(uStack_88);
             if (((*(byte *)(*(int *)PTR_DAT_0127c1ec + 0xad) & 1) != 0) &&
                (*(int *)(*(int *)PTR_DAT_0127c1ec + 0x60) == 0)) {
               func_0x00e97f1c();
             }
-            System.DateTime::Parse(&uStack_94,0,uVar20,0);
-            iVar53 = *(int *)(iVar19 + 8);
-            uVar20 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1c4);
-            AchievementState::_ctor(uVar20,0);
-            if (iVar53 != 0) {
-              *(undefined4 *)(iVar53 + 0xfc) = uVar20;
-              iVar49 = *(int *)(iVar19 + 8);
-              iVar53 = 0;
-              if (iVar49 != 0) {
-                iVar53 = *(int *)(iVar49 + 0xfc);
+            System.DateTime::Parse(&SStack_94,(void *)0x0,pSVar41,(void *)0x0);
+            iVar38 = *(int *)(iVar20 + 8);
+            pAVar42 = (AchievementState *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1c4);
+            AchievementState::_ctor(pAVar42,(void *)0x0);
+            if (iVar38 != 0) {
+              *(AchievementState **)(iVar38 + 0xfc) = pAVar42;
+              iVar38 = *(int *)(iVar20 + 8);
+              pAVar42 = (AchievementState *)0x0;
+              if (iVar38 != 0) {
+                pAVar42 = *(AchievementState **)(iVar38 + 0xfc);
               }
-              if (iVar49 != 0 && iVar53 != 0) {
-                AchievementState::Load(iVar53,iVar55,0);
-                iVar55 = *(int *)(iVar19 + 8);
-                if (iVar55 != 0) {
-                  *(undefined1 *)(iVar55 + 0x80) = uVar4;
-                  UserState::SetPlaySound(iVar55,uVar18);
-                  if (*(int *)(iVar19 + 8) != 0) {
-                    UserState::SetPlayMusic(*(int *)(iVar19 + 8),uVar54);
-                    if (*(int *)(iVar19 + 8) != 0) {
-                      UserState::SetSoundVolume(*(int *)(iVar19 + 8),fVar62);
-                      if (*(int *)(iVar19 + 8) != 0) {
-                        UserState::SetMusicVolume(*(int *)(iVar19 + 8),fVar61);
-                        if (*(int *)(iVar19 + 8) != 0) {
-                          UserState::SetMithril(*(int *)(iVar19 + 8),uVar22);
-                          if (*(int *)(iVar19 + 8) != 0) {
-                            UserState::SetCash(*(int *)(iVar19 + 8),uVar23);
-                            iVar55 = *(int *)(iVar19 + 8);
-                            if (iVar55 != 0) {
-                              *(char *)(iVar55 + 0x34) = (char)iVar24;
-                              *(undefined4 *)(iVar55 + 0xf8) = uVar25;
-                              *(undefined4 *)(iVar55 + 0x40) = uVar26;
-                              *(undefined4 *)(iVar55 + 0x44) = uVar27;
-                              *(undefined1 *)(iVar55 + 0x50) = uVar5;
-                              *(undefined8 *)(iVar55 + 0x78) = uVar63;
-                              *(undefined1 *)(iVar55 + 0x51) = uVar6;
-                              *(undefined1 *)(iVar55 + 0x52) = uVar7;
-                              *(undefined1 *)(iVar55 + 0x70) = uVar8;
-                              *(undefined4 *)(iVar55 + 0x100) = uVar28;
-                              *(undefined2 *)(iVar55 + 0x72) = uVar15;
-                              *(undefined2 *)(iVar55 + 0x74) = uVar16;
-                              *(undefined2 *)(iVar55 + 0x82) = uVar17;
-                              *(undefined1 *)(iVar55 + 0x88) = uVar9;
-                              *(undefined1 *)(iVar55 + 0x89) = uVar10;
-                              *(undefined1 *)(iVar55 + 0xa4) = uVar11;
-                              *(undefined1 *)(iVar55 + 0xb8) = uVar12;
-                              *(undefined4 *)(iVar55 + 0xbc) = uVar29;
-                              *(undefined4 *)(iVar55 + 200) = uVar30;
-                              *(undefined4 *)(iVar55 + 0xc0) = uVar31;
-                              *(undefined4 *)(iVar55 + 0xc4) = uVar32;
-                              *(undefined4 *)(iVar55 + 0xcc) = uVar33;
-                              *(undefined4 *)(iVar55 + 0xd0) = uVar34;
-                              *(undefined4 *)(iVar55 + 0xd4) = uVar35;
-                              *(undefined4 *)(iVar55 + 0xd8) = uVar36;
-                              *(undefined1 *)(iVar55 + 0x66) = uVar13;
-                              UserState::SetBagPosition(iVar55,iVar37);
-                              if (*(int *)(iVar19 + 8) != 0) {
-                                UserState::SetAvatar(*(int *)(iVar19 + 8),iVar38);
-                                if (*(int *)(iVar19 + 8) != 0) {
-                                  UserState::InitWeapons(*(int *)(iVar19 + 8),iVar39);
-                                  if (*(int *)(iVar19 + 8) != 0) {
+              if (iVar38 != 0 && pAVar42 != (AchievementState *)0x0) {
+                AchievementState::Load(pAVar42,br,(void *)0x0);
+                pUVar21 = *(UserState **)(iVar20 + 8);
+                if (pUVar21 != (UserState *)0x0) {
+                  pUVar21->bFirstLunchApp = bVar5;
+                  UserState::SetPlaySound(pUVar21,isPlay,method_02);
+                  if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                    UserState::SetPlayMusic(*(UserState **)(iVar20 + 8),isPlay_00,method_03);
+                    if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                      UserState::SetSoundVolume
+                                (*(UserState **)(iVar20 + 8),volume,(void *)((float)uVar55 / 100.0))
+                      ;
+                      if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                        UserState::SetMusicVolume
+                                  (*(UserState **)(iVar20 + 8),volume_00,
+                                   (void *)((float)uVar53 / 100.0));
+                        if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                          UserState::SetMithril(*(UserState **)(iVar20 + 8),iVar24,method_04);
+                          if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                            UserState::SetCash(*(UserState **)(iVar20 + 8),iVar25,method_05);
+                            pUVar21 = *(UserState **)(iVar20 + 8);
+                            if (pUVar21 != (UserState *)0x0) {
+                              pUVar21->bagNum = (byte)iVar26;
+                              pUVar21-><Enegy>k__BackingField = iVar27;
+                              pUVar21->exp = iVar28;
+                              pUVar21->saveNum = iVar29;
+                              pUVar21->stageIdx = bVar6;
+                              pUVar21->bossDate = lVar56;
+                              pUVar21->subStageIdx = bVar7;
+                              pUVar21->netStageIdx = bVar8;
+                              pUVar21->timeSpan = bVar9;
+                              pUVar21-><TouchInputSensitivity>k__BackingField = iVar30;
+                              pUVar21->succBossStage = sVar16;
+                              pUVar21->succBossStageGetMithril = sVar17;
+                              pUVar21->completedLevelId = sVar18;
+                              pUVar21->bTwitter = bVar10;
+                              pUVar21->bFacebook = bVar11;
+                              pUVar21->bPurchaseRookie = bVar12;
+                              pUVar21->showRewardRunningStatus = bVar13;
+                              pUVar21->usemithrils = iVar31;
+                              pUVar21->gametime = iVar32;
+                              pUVar21->discountstatus = iVar33;
+                              pUVar21->discounttime = pvVar49;
+                              pUVar21->shownotify = iVar34;
+                              pUVar21->discountweapon = iVar35;
+                              pUVar21->showmovietime = iVar36;
+                              pUVar21->showmoviedate = pvVar37;
+                              pUVar21->bBladePad = bVar14;
+                              UserState::SetBagPosition(pUVar21,weaponIDs,method_06);
+                              if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                                UserState::SetAvatar(*(UserState **)(iVar20 + 8),armorIDs,method_07)
+                                ;
+                                if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                                  UserState::InitWeapons
+                                            (*(UserState **)(iVar20 + 8),ownedWeapons,method_08);
+                                  if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
                                     UserState::InitArmors
-                                              (*(int *)(iVar19 + 8),iVar40,iVar41,iVar42,iVar43,
-                                               iVar44);
-                                    if (*(int *)(iVar19 + 8) != 0) {
-                                      UserState::SetStageState(*(int *)(iVar19 + 8),piVar46);
-                                      if (*(int *)(iVar19 + 8) != 0) {
-                                        UserState::SetStorageInfo(*(int *)(iVar19 + 8),piVar48);
-                                        if (*(int *)(iVar19 + 8) != 0) {
-                                          UserState::SetSuccSoloBoss(*(int *)(iVar19 + 8),iVar45);
-                                          if (*(int *)(iVar19 + 8) != 0) {
-                                            UserState::SetSuccCoopBoss(*(int *)(iVar19 + 8),iVar47);
-                                            if (*(int *)(iVar19 + 8) != 0) {
+                                              (*(UserState **)(iVar20 + 8),ownedHeads,ownedBodies,
+                                               ownedArms,ownedFeet,ownedBag,in_stack_fffffea8);
+                                    if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                                      UserState::SetStageState
+                                                (*(UserState **)(iVar20 + 8),piVar39,method_09);
+                                      if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                                        UserState::SetStorageInfo
+                                                  (*(UserState **)(iVar20 + 8),storage,method_10);
+                                        if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                                          UserState::SetSuccSoloBoss
+                                                    (*(UserState **)(iVar20 + 8),pvVar43,method_11);
+                                          if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
+                                            UserState::SetSuccCoopBoss
+                                                      (*(UserState **)(iVar20 + 8),succBoss,
+                                                       method_12);
+                                            if (*(UserState **)(iVar20 + 8) != (UserState *)0x0) {
                                               UserState::SetSuccCoopBossGetMithril
-                                                        (*(int *)(iVar19 + 8),iVar58);
-                                              iVar24 = *(int *)(iVar19 + 8);
-                                              iVar55 = 0;
+                                                        (*(UserState **)(iVar20 + 8),
+                                                         succBossGetMithril,method_13);
+                                              iVar24 = *(int *)(iVar20 + 8);
+                                              pUVar21 = (UserState *)0x0;
+                                              pvVar49 = extraout_r1_00;
                                               if (iVar24 != 0) {
-                                                *(undefined4 *)(iVar24 + 0x98) = uStack_94;
-                                                *(undefined4 *)(iVar24 + 0x9c) = uStack_90;
-                                                *(undefined4 *)(iVar24 + 0xa0) = uStack_8c;
-                                                iVar55 = *(int *)(iVar19 + 8);
+                                                *(undefined4 *)(iVar24 + 0x98) =
+                                                     (undefined4)SStack_94.ticks._ticks;
+                                                *(undefined4 *)(iVar24 + 0x9c) =
+                                                     SStack_94.ticks._ticks._4_4_;
+                                                *(int *)(iVar24 + 0xa0) = SStack_94.kind;
+                                                pUVar21 = *(UserState **)(iVar20 + 8);
+                                                pvVar49 = (void *)SStack_94.kind;
                                               }
-                                              if (iVar24 != 0 && iVar55 != 0) {
-                                                UserState::ReviseData();
+                                              if (iVar24 != 0 && pUVar21 != (UserState *)0x0) {
+                                                UserState::ReviseData(pUVar21,pvVar49);
                                                 return;
                                               }
                                             }
@@ -1180,9 +1230,9 @@ LAB_0017b906:
     }
   }
 LAB_0017c666:
-  uVar63 = func_0x00e899f0();
-  System.Object::_ctor((int)uVar63,0);
-  *(int *)((int)uVar63 + 8) = (int)((ulonglong)uVar63 >> 0x20);
+  uVar55 = func_0x00e899f0();
+  System.Object::_ctor((void *)uVar55,(void *)0x0);
+  *(int *)((int)(void *)uVar55 + 8) = (int)((ulonglong)uVar55 >> 0x20);
   return;
 }
 
@@ -1191,73 +1241,94 @@ LAB_0017c666:
 // void Record260__LoadData (Record260_o* __this, System_IO_BinaryReader_o* br, const MethodInfo* method);
 // RVA 0x17790c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void Record260::LoadData(int param_1,int param_2)
+void Record260::LoadData(Record260 *__this,System_IO_BinaryReader *br,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined *puVar3;
-  undefined1 uVar4;
-  undefined1 uVar5;
-  undefined1 uVar6;
-  undefined1 uVar7;
-  undefined1 uVar8;
-  undefined1 uVar9;
-  undefined1 uVar10;
-  undefined1 uVar11;
-  undefined1 uVar12;
-  undefined1 uVar13;
+  bool bVar4;
+  bool isPlay;
+  bool isPlay_00;
+  byte bVar5;
+  byte bVar6;
+  byte bVar7;
+  byte bVar8;
+  bool bVar9;
+  bool bVar10;
+  bool bVar11;
+  byte bVar12;
+  bool bVar13;
   undefined1 uVar14;
-  undefined2 uVar15;
-  undefined2 uVar16;
-  undefined2 uVar17;
+  short sVar15;
+  short sVar16;
+  short sVar17;
   undefined4 uVar18;
   undefined4 uVar19;
-  undefined4 uVar20;
-  undefined4 uVar21;
-  undefined4 uVar22;
-  undefined4 uVar23;
+  int _mithril;
+  int _cash;
+  int iVar20;
+  int iVar21;
+  int iVar22;
+  int iVar23;
   int iVar24;
-  undefined4 uVar25;
-  undefined4 uVar26;
-  undefined4 uVar27;
-  undefined4 uVar28;
-  undefined4 uVar29;
-  undefined4 uVar30;
-  undefined4 uVar31;
-  undefined4 uVar32;
-  undefined4 uVar33;
-  undefined4 uVar34;
-  undefined4 uVar35;
-  undefined4 uVar36;
-  int iVar37;
+  int iVar25;
+  int iVar26;
+  int iVar27;
+  void *pvVar28;
+  int iVar29;
+  int iVar30;
+  int iVar31;
+  void *pvVar32;
+  int iVar33;
+  void *weaponIDs;
+  void *armorIDs;
+  void *ownedWeapons;
+  void *ownedHeads;
+  void *ownedBodies;
+  void *ownedArms;
+  void *ownedFeet;
+  void *ownedBag;
+  int *stages;
+  int iVar34;
+  int *storage;
+  void *succBoss;
+  void *succBossGetMithril;
+  System_String *s;
+  AchievementState *pAVar35;
+  UserState *pUVar36;
+  void *pvVar37;
+  void *extraout_r1;
   int iVar38;
-  int iVar39;
-  int iVar40;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  void *method_03;
+  void *method_04;
+  void *method_05;
+  void *method_06;
+  void *method_07;
+  void *method_08;
+  void *method_09;
+  void *method_10;
+  void *method_11;
+  undefined4 uVar39;
+  uint uVar40;
   int iVar41;
-  int iVar42;
-  int iVar43;
-  int iVar44;
+  undefined4 uVar42;
+  UserState *pUVar43;
+  OperatingInfo *pOVar44;
   int iVar45;
-  int *piVar46;
-  int iVar47;
-  int *piVar48;
-  int iVar49;
-  undefined4 uVar50;
-  uint uVar51;
-  int iVar52;
-  undefined4 uVar53;
-  int iVar54;
-  undefined8 uVar55;
-  undefined8 uVar56;
-  float fVar57;
-  float fVar58;
-  undefined8 uVar59;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
+  float volume;
+  float volume_00;
+  undefined8 uVar46;
+  undefined8 uVar47;
+  longlong lVar48;
+  undefined8 uVar49;
+  void *in_stack_fffffef8;
+  System_DateTime SStack_44;
   undefined4 uStack_38;
   undefined4 *puStack_34;
   
@@ -1278,461 +1349,471 @@ void Record260::LoadData(int param_1,int param_2)
     *(undefined4 *)PTR_DAT_0127e1c4 = uVar18;
     cRam0141d948 = '\x01';
   }
-  if (param_2 != 0) {
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
-    uVar4 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
+  if (br != (System_IO_BinaryReader *)0x0) {
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    bVar4 = (bool)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    isPlay = (bool)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    isPlay_00 = (bool)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
     uVar18 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
     uVar19 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar20 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar21 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar22 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar23 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    _mithril = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    _cash = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
+    iVar20 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar21 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar22 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar23 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
+    bVar5 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
+    bVar6 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
+    bVar7 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
+    bVar8 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
     iVar24 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar25 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar26 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar27 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    uVar5 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    uVar6 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    uVar7 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    uVar8 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    uVar28 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x14,param_2);
-    uVar59 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x12,param_2);
-    uVar15 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x12,param_2);
-    uVar16 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x12,param_2);
-    uVar17 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
-    uVar9 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
-    uVar10 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
-    uVar11 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xd,param_2);
-    uVar12 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar29 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar30 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar31 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x16,param_2);
-    uVar32 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar33 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar34 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    uVar35 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x16,param_2);
-    uVar36 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0xc,param_2);
-    uVar13 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x14,br);
+    lVar48 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x12,br);
+    sVar15 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x12,br);
+    sVar16 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x12,br);
+    sVar17 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    bVar9 = (bool)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    bVar10 = (bool)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    bVar11 = (bool)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xd,br);
+    bVar12 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar25 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar26 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar27 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x16,br);
+    pvVar28 = (void *)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar29 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar30 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar31 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x16,br);
+    pvVar32 = (void *)(*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0xc,br);
+    bVar13 = (bool)(*(code *)*puStack_34)(uStack_38);
     puVar2 = PTR_DAT_0127cb44;
-    iVar37 = *(int *)PTR_DAT_0127cb44;
-    if (((*(byte *)(iVar37 + 0xad) & 1) != 0) && (*(int *)(iVar37 + 0x60) == 0)) {
+    iVar33 = *(int *)PTR_DAT_0127cb44;
+    if (((*(byte *)(iVar33 + 0xad) & 1) != 0) && (*(int *)(iVar33 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar37 = *(int *)puVar2;
+      iVar33 = *(int *)puVar2;
     }
     puVar1 = PTR_DAT_0127ca38;
-    uVar50 = *(undefined4 *)(*(int *)(iVar37 + 0x50) + 4);
-    uVar53 = *(undefined4 *)PTR_DAT_0127ca38;
-    func_0x00e87108(uVar53);
-    iVar37 = func_0x00e860a0(uVar53,uVar50);
-    if (iVar24 != 0) {
-      uVar51 = 0;
+    uVar39 = *(undefined4 *)(*(int *)(iVar33 + 0x50) + 4);
+    uVar42 = *(undefined4 *)PTR_DAT_0127ca38;
+    func_0x00e87108(uVar42);
+    weaponIDs = (void *)func_0x00e860a0(uVar42,uVar39);
+    if (iVar20 != 0) {
+      uVar40 = 0;
       do {
-        func_0x00e97d5c(&uStack_38,0xd,param_2);
+        func_0x00e97d5c(&uStack_38,0xd,br);
         uVar14 = (*(code *)*puStack_34)(uStack_38);
-        if (iVar37 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar37 + 0xc) <= uVar51) {
+        if (weaponIDs == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)weaponIDs + 0xc) <= uVar40) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined1 *)(iVar37 + 0x10 + uVar51) = uVar14;
-        uVar51 = uVar51 + 1;
-      } while ((int)uVar51 < iVar24);
+        *(undefined1 *)((int)weaponIDs + uVar40 + 0x10) = uVar14;
+        uVar40 = uVar40 + 1;
+      } while ((int)uVar40 < iVar20);
     }
-    iVar38 = *(int *)puVar2;
-    if (((*(byte *)(iVar38 + 0xad) & 1) != 0) && (*(int *)(iVar38 + 0x60) == 0)) {
+    iVar33 = *(int *)puVar2;
+    if (((*(byte *)(iVar33 + 0xad) & 1) != 0) && (*(int *)(iVar33 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar38 = *(int *)puVar2;
+      iVar33 = *(int *)puVar2;
     }
-    uVar50 = *(undefined4 *)(*(int *)(iVar38 + 0x50) + 8);
-    uVar53 = *(undefined4 *)puVar1;
-    func_0x00e87108(uVar53);
-    iVar38 = func_0x00e860a0(uVar53,uVar50);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar39 = (*(code *)*puStack_34)(uStack_38);
-    if (0 < iVar39) {
-      uVar51 = 0;
+    uVar39 = *(undefined4 *)(*(int *)(iVar33 + 0x50) + 8);
+    uVar42 = *(undefined4 *)puVar1;
+    func_0x00e87108(uVar42);
+    armorIDs = (void *)func_0x00e860a0(uVar42,uVar39);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    if (0 < iVar33) {
+      uVar40 = 0;
       do {
-        func_0x00e97d5c(&uStack_38,0xd,param_2);
+        func_0x00e97d5c(&uStack_38,0xd,br);
         uVar14 = (*(code *)*puStack_34)(uStack_38);
-        if (iVar38 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar38 + 0xc) <= uVar51) {
+        if (armorIDs == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)armorIDs + 0xc) <= uVar40) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined1 *)(iVar38 + 0x10 + uVar51) = uVar14;
-        uVar51 = uVar51 + 1;
-      } while ((int)uVar51 < iVar39);
+        *(undefined1 *)((int)armorIDs + uVar40 + 0x10) = uVar14;
+        uVar40 = uVar40 + 1;
+      } while ((int)uVar40 < iVar33);
     }
-    uVar50 = *(undefined4 *)puVar1;
-    func_0x00e87108(uVar50);
-    iVar39 = func_0x00e860a0(uVar50,0x2f);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar40 = (*(code *)*puStack_34)(uStack_38);
-    if (0 < iVar40) {
-      uVar51 = 0;
+    uVar39 = *(undefined4 *)puVar1;
+    func_0x00e87108(uVar39);
+    ownedWeapons = (void *)func_0x00e860a0(uVar39,0x2f);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    if (0 < iVar33) {
+      uVar40 = 0;
       do {
-        func_0x00e97d5c(&uStack_38,0xd,param_2);
+        func_0x00e97d5c(&uStack_38,0xd,br);
         uVar14 = (*(code *)*puStack_34)(uStack_38);
-        if (iVar39 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar39 + 0xc) <= uVar51) {
+        if (ownedWeapons == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)ownedWeapons + 0xc) <= uVar40) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined1 *)(iVar39 + 0x10 + uVar51) = uVar14;
-        uVar51 = uVar51 + 1;
-      } while ((int)uVar51 < iVar40);
+        *(undefined1 *)((int)ownedWeapons + uVar40 + 0x10) = uVar14;
+        uVar40 = uVar40 + 1;
+      } while ((int)uVar40 < iVar33);
     }
-    iVar40 = *(int *)puVar2;
-    if (((*(byte *)(iVar40 + 0xad) & 1) != 0) && (*(int *)(iVar40 + 0x60) == 0)) {
+    iVar33 = *(int *)puVar2;
+    if (((*(byte *)(iVar33 + 0xad) & 1) != 0) && (*(int *)(iVar33 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar40 = *(int *)puVar2;
+      iVar33 = *(int *)puVar2;
     }
-    uVar55 = FixedToFP(CONCAT44(uVar20,uVar20),0,0,0,0x20);
-    uVar56 = FixedToFP(CONCAT44(uVar21,uVar21),0,0,0,0x20);
-    uVar21 = *(undefined4 *)puVar1;
-    uVar20 = *(undefined4 *)(*(int *)(iVar40 + 0x50) + 0x34);
-    fVar58 = (float)uVar55 / _UNK_0017c0b4;
-    fVar57 = (float)uVar56 / _UNK_0017c0b4;
-    func_0x00e87108(uVar21);
-    iVar40 = func_0x00e860a0(uVar21,uVar20);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x38);
-    func_0x00e87108(uVar20);
-    iVar41 = func_0x00e860a0(uVar20,uVar21);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x3c);
-    func_0x00e87108(uVar20);
-    iVar42 = func_0x00e860a0(uVar20,uVar21);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x40);
-    func_0x00e87108(uVar20);
-    iVar43 = func_0x00e860a0(uVar20,uVar21);
-    uVar20 = *(undefined4 *)puVar1;
-    uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x44);
-    func_0x00e87108(uVar20);
-    iVar44 = func_0x00e860a0(uVar20,uVar21);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
+    uVar46 = FixedToFP(CONCAT44(uVar18,uVar18),0,0,0,0x20);
+    uVar47 = FixedToFP(CONCAT44(uVar19,uVar19),0,0,0,0x20);
+    uVar19 = *(undefined4 *)puVar1;
+    uVar18 = *(undefined4 *)(*(int *)(iVar33 + 0x50) + 0x34);
+    func_0x00e87108(uVar19);
+    ownedHeads = (void *)func_0x00e860a0(uVar19,uVar18);
+    uVar18 = *(undefined4 *)puVar1;
+    uVar19 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x38);
+    func_0x00e87108(uVar18);
+    ownedBodies = (void *)func_0x00e860a0(uVar18,uVar19);
+    uVar18 = *(undefined4 *)puVar1;
+    uVar19 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x3c);
+    func_0x00e87108(uVar18);
+    ownedArms = (void *)func_0x00e860a0(uVar18,uVar19);
+    uVar18 = *(undefined4 *)puVar1;
+    uVar19 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x40);
+    func_0x00e87108(uVar18);
+    ownedFeet = (void *)func_0x00e860a0(uVar18,uVar19);
+    uVar18 = *(undefined4 *)puVar1;
+    uVar19 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x44);
+    func_0x00e87108(uVar18);
+    ownedBag = (void *)func_0x00e860a0(uVar18,uVar19);
+    func_0x00e97d5c(&uStack_38,0x13,br);
     (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    for (uVar51 = 0; (int)uVar51 < iVar45; uVar51 = uVar51 + 1) {
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+      func_0x00e97d5c(&uStack_38,0xd,br);
       uVar14 = (*(code *)*puStack_34)(uStack_38);
-      if (iVar40 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar40 + 0xc) <= uVar51) {
+      if (ownedHeads == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedHeads + 0xc) <= uVar40) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar40 + 0x10 + uVar51) = uVar14;
+      *(undefined1 *)((int)ownedHeads + uVar40 + 0x10) = uVar14;
     }
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    for (uVar51 = 0; (int)uVar51 < iVar45; uVar51 = uVar51 + 1) {
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+      func_0x00e97d5c(&uStack_38,0xd,br);
       uVar14 = (*(code *)*puStack_34)(uStack_38);
-      if (iVar41 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar41 + 0xc) <= uVar51) {
+      if (ownedBodies == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedBodies + 0xc) <= uVar40) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar41 + 0x10 + uVar51) = uVar14;
+      *(undefined1 *)((int)ownedBodies + uVar40 + 0x10) = uVar14;
     }
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    for (uVar51 = 0; (int)uVar51 < iVar45; uVar51 = uVar51 + 1) {
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+      func_0x00e97d5c(&uStack_38,0xd,br);
       uVar14 = (*(code *)*puStack_34)(uStack_38);
-      if (iVar42 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar42 + 0xc) <= uVar51) {
+      if (ownedArms == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedArms + 0xc) <= uVar40) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar42 + 0x10 + uVar51) = uVar14;
+      *(undefined1 *)((int)ownedArms + uVar40 + 0x10) = uVar14;
     }
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    for (uVar51 = 0; (int)uVar51 < iVar45; uVar51 = uVar51 + 1) {
-      func_0x00e97d5c(&uStack_38,0xd,param_2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+      func_0x00e97d5c(&uStack_38,0xd,br);
       uVar14 = (*(code *)*puStack_34)(uStack_38);
-      if (iVar43 == 0) goto LAB_0017c666;
-      if (*(uint *)(iVar43 + 0xc) <= uVar51) {
+      if (ownedFeet == (void *)0x0) goto LAB_0017c666;
+      if (*(uint *)((int)ownedFeet + 0xc) <= uVar40) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      *(undefined1 *)(iVar43 + 0x10 + uVar51) = uVar14;
+      *(undefined1 *)((int)ownedFeet + uVar40 + 0x10) = uVar14;
     }
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    if (0 < iVar45) {
-      uVar51 = 0;
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    if (0 < iVar33) {
+      uVar40 = 0;
       do {
-        func_0x00e97d5c(&uStack_38,0xd,param_2);
+        func_0x00e97d5c(&uStack_38,0xd,br);
         uVar14 = (*(code *)*puStack_34)(uStack_38);
-        if (iVar44 == 0) goto LAB_0017c666;
-        if (*(uint *)(iVar44 + 0xc) <= uVar51) {
+        if (ownedBag == (void *)0x0) goto LAB_0017c666;
+        if (*(uint *)((int)ownedBag + 0xc) <= uVar40) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        *(undefined1 *)(iVar44 + 0x10 + uVar51) = uVar14;
-        uVar51 = uVar51 + 1;
-      } while ((int)uVar51 < iVar45);
+        *(undefined1 *)((int)ownedBag + uVar40 + 0x10) = uVar14;
+        uVar40 = uVar40 + 1;
+      } while ((int)uVar40 < iVar33);
     }
-    iVar45 = *(int *)puVar2;
-    if (((*(byte *)(iVar45 + 0xad) & 1) != 0) && (*(int *)(iVar45 + 0x60) == 0)) {
+    iVar33 = *(int *)puVar2;
+    if (((*(byte *)(iVar33 + 0xad) & 1) != 0) && (*(int *)(iVar33 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar45 = *(int *)puVar2;
+      iVar33 = *(int *)puVar2;
     }
     puVar3 = PTR_DAT_0127d124;
-    uVar50 = *(undefined4 *)(*(int *)(iVar45 + 0x50) + 0x50);
-    uVar21 = *(undefined4 *)(*(int *)(iVar45 + 0x50) + 0x54);
-    uVar20 = *(undefined4 *)PTR_DAT_0127d124;
-    func_0x00e87108(uVar20);
-    piVar46 = (int *)func_0x00e86138(uVar20,uVar50,uVar21);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar47 = (*(code *)*puStack_34)(uStack_38);
-    if (0 < iVar45) {
-      iVar54 = 0;
+    uVar39 = *(undefined4 *)(*(int *)(iVar33 + 0x50) + 0x50);
+    uVar19 = *(undefined4 *)(*(int *)(iVar33 + 0x50) + 0x54);
+    uVar18 = *(undefined4 *)PTR_DAT_0127d124;
+    func_0x00e87108(uVar18);
+    stages = (int *)func_0x00e86138(uVar18,uVar39,uVar19);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar34 = (*(code *)*puStack_34)(uStack_38);
+    if (0 < iVar33) {
+      iVar45 = 0;
       do {
-        if (0 < iVar47) {
-          iVar52 = 0;
+        if (0 < iVar34) {
+          iVar41 = 0;
           do {
-            func_0x00e97d5c(&uStack_38,0xd,param_2);
+            func_0x00e97d5c(&uStack_38,0xd,br);
             uVar14 = (*(code *)*puStack_34)(uStack_38);
-            if (piVar46 == (int *)0x0) goto LAB_0017c666;
-            iVar49 = iVar54 * *(int *)(piVar46[2] + 8) + iVar52;
-            iVar52 = iVar52 + 1;
-            *(undefined1 *)((int)piVar46 + iVar49 * *(int *)(*piVar46 + 0x80) + 0x10) = uVar14;
-          } while (iVar52 < iVar47);
+            if (stages == (int *)0x0) goto LAB_0017c666;
+            iVar38 = iVar45 * *(int *)(stages[2] + 8) + iVar41;
+            iVar41 = iVar41 + 1;
+            *(undefined1 *)((int)stages + iVar38 * *(int *)(*stages + 0x80) + 0x10) = uVar14;
+          } while (iVar41 < iVar34);
         }
-        iVar54 = iVar54 + 1;
-      } while (iVar54 < iVar45);
+        iVar45 = iVar45 + 1;
+      } while (iVar45 < iVar33);
     }
-    iVar45 = *(int *)puVar2;
-    if (((*(byte *)(iVar45 + 0xad) & 1) != 0) && (*(int *)(iVar45 + 0x60) == 0)) {
+    iVar33 = *(int *)puVar2;
+    if (((*(byte *)(iVar33 + 0xad) & 1) != 0) && (*(int *)(iVar33 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar45 = *(int *)puVar2;
+      iVar33 = *(int *)puVar2;
     }
-    uVar20 = *(undefined4 *)puVar3;
-    uVar14 = *(undefined1 *)(*(int *)(iVar45 + 0x50) + 0x75);
-    func_0x00e87108(uVar20);
-    piVar48 = (int *)func_0x00e86138(uVar20,uVar14,2);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar45 = (*(code *)*puStack_34)(uStack_38);
-    func_0x00e97d5c(&uStack_38,0x13,param_2);
-    iVar47 = (*(code *)*puStack_34)(uStack_38);
-    if (0 < iVar45) {
-      iVar54 = 0;
+    uVar18 = *(undefined4 *)puVar3;
+    uVar14 = *(undefined1 *)(*(int *)(iVar33 + 0x50) + 0x75);
+    func_0x00e87108(uVar18);
+    storage = (int *)func_0x00e86138(uVar18,uVar14,2);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    iVar33 = (*(code *)*puStack_34)(uStack_38);
+    func_0x00e97d5c(&uStack_38,0x13,br);
+    uVar49 = (*(code *)*puStack_34)(uStack_38);
+    pvVar37 = (void *)((ulonglong)uVar49 >> 0x20);
+    if (0 < iVar33) {
+      iVar34 = 0;
       do {
-        if (0 < iVar47) {
-          iVar52 = 0;
+        if (0 < (int)uVar49) {
+          iVar45 = 0;
           do {
-            func_0x00e97d5c(&uStack_38,0xd,param_2);
+            func_0x00e97d5c(&uStack_38,0xd,br);
             uVar14 = (*(code *)*puStack_34)(uStack_38);
-            if (piVar48 == (int *)0x0) goto LAB_0017c666;
-            iVar49 = iVar54 * *(int *)(piVar48[2] + 8) + iVar52;
-            iVar52 = iVar52 + 1;
-            *(undefined1 *)((int)piVar48 + iVar49 * *(int *)(*piVar48 + 0x80) + 0x10) = uVar14;
-          } while (iVar52 < iVar47);
+            if (storage == (int *)0x0) goto LAB_0017c666;
+            iVar41 = iVar34 * *(int *)(storage[2] + 8) + iVar45;
+            iVar45 = iVar45 + 1;
+            pvVar37 = (void *)(iVar41 * *(int *)(*storage + 0x80));
+            *(undefined1 *)((int)(storage + 4) + (int)pvVar37) = uVar14;
+          } while (iVar45 < (int)uVar49);
         }
-        iVar54 = iVar54 + 1;
-      } while (iVar54 < iVar45);
+        iVar34 = iVar34 + 1;
+      } while (iVar34 < iVar33);
     }
-    if (*(int *)(param_1 + 8) != 0) {
-      UserState::InitBattleStates();
-      uVar20 = *(undefined4 *)(param_1 + 8);
-      iVar45 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1d8);
-      System.Object::_ctor(iVar45,0);
-      *(undefined4 *)(iVar45 + 8) = uVar20;
-      if (iVar45 != 0) {
-        func_0x00e97d5c(&uStack_38,5,iVar45);
-        (*(code *)*puStack_34)(uStack_38,param_2);
-        if (*(int *)(param_1 + 8) != 0) {
-          uVar20 = *(undefined4 *)(*(int *)(param_1 + 8) + 0x104);
-          iVar45 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e334);
-          System.Object::_ctor(iVar45,0);
-          *(undefined4 *)(iVar45 + 8) = uVar20;
-          if (iVar45 != 0) {
-            func_0x00e97d5c(&uStack_38,5,iVar45);
-            (*(code *)*puStack_34)(uStack_38,param_2);
-            iVar45 = *(int *)puVar2;
-            if (((*(byte *)(iVar45 + 0xad) & 1) != 0) && (*(int *)(iVar45 + 0x60) == 0)) {
+    if (__this->user != (UserState *)0x0) {
+      UserState::InitBattleStates(__this->user,pvVar37);
+      pUVar43 = __this->user;
+      pvVar37 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1d8);
+      System.Object::_ctor(pvVar37,(void *)0x0);
+      *(UserState **)((int)pvVar37 + 8) = pUVar43;
+      if (pvVar37 != (void *)0x0) {
+        func_0x00e97d5c(&uStack_38,5,pvVar37);
+        (*(code *)*puStack_34)(uStack_38,br);
+        if (__this->user != (UserState *)0x0) {
+          pOVar44 = __this->user-><OperInfo>k__BackingField;
+          pvVar37 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e334);
+          System.Object::_ctor(pvVar37,(void *)0x0);
+          *(OperatingInfo **)((int)pvVar37 + 8) = pOVar44;
+          if (pvVar37 != (void *)0x0) {
+            func_0x00e97d5c(&uStack_38,5,pvVar37);
+            (*(code *)*puStack_34)(uStack_38,br);
+            iVar33 = *(int *)puVar2;
+            if (((*(byte *)(iVar33 + 0xad) & 1) != 0) && (*(int *)(iVar33 + 0x60) == 0)) {
               func_0x00e97f1c();
-              iVar45 = *(int *)puVar2;
+              iVar33 = *(int *)puVar2;
             }
-            uVar21 = *(undefined4 *)puVar1;
-            uVar20 = *(undefined4 *)(*(int *)(iVar45 + 0x50) + 0x6c);
-            func_0x00e87108(uVar21);
-            iVar45 = func_0x00e860a0(uVar21,uVar20);
-            uVar20 = *(undefined4 *)puVar1;
-            uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x70);
-            func_0x00e87108(uVar20);
-            iVar47 = func_0x00e860a0(uVar20,uVar21);
-            uVar20 = *(undefined4 *)puVar1;
-            uVar21 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x70);
-            func_0x00e87108(uVar20);
-            iVar54 = func_0x00e860a0(uVar20,uVar21);
-            func_0x00e97d5c(&uStack_38,0x13,param_2);
-            iVar52 = (*(code *)*puStack_34)(uStack_38);
-            for (uVar51 = 0; (int)uVar51 < iVar52; uVar51 = uVar51 + 1) {
-              func_0x00e97d5c(&uStack_38,0xd,param_2);
+            uVar19 = *(undefined4 *)puVar1;
+            uVar18 = *(undefined4 *)(*(int *)(iVar33 + 0x50) + 0x6c);
+            func_0x00e87108(uVar19);
+            pvVar37 = (void *)func_0x00e860a0(uVar19,uVar18);
+            uVar18 = *(undefined4 *)puVar1;
+            uVar19 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x70);
+            func_0x00e87108(uVar18);
+            succBoss = (void *)func_0x00e860a0(uVar18,uVar19);
+            uVar18 = *(undefined4 *)puVar1;
+            uVar19 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x70);
+            func_0x00e87108(uVar18);
+            succBossGetMithril = (void *)func_0x00e860a0(uVar18,uVar19);
+            func_0x00e97d5c(&uStack_38,0x13,br);
+            iVar33 = (*(code *)*puStack_34)(uStack_38);
+            for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+              func_0x00e97d5c(&uStack_38,0xd,br);
               uVar14 = (*(code *)*puStack_34)(uStack_38);
-              if (iVar45 == 0) goto LAB_0017c666;
-              if (*(uint *)(iVar45 + 0xc) <= uVar51) {
+              if (pvVar37 == (void *)0x0) goto LAB_0017c666;
+              if (*(uint *)((int)pvVar37 + 0xc) <= uVar40) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              *(undefined1 *)(iVar45 + 0x10 + uVar51) = uVar14;
+              *(undefined1 *)((int)pvVar37 + uVar40 + 0x10) = uVar14;
             }
-            func_0x00e97d5c(&uStack_38,0x13,param_2);
-            iVar52 = (*(code *)*puStack_34)(uStack_38);
-            for (uVar51 = 0; (int)uVar51 < iVar52; uVar51 = uVar51 + 1) {
-              func_0x00e97d5c(&uStack_38,0xd,param_2);
+            func_0x00e97d5c(&uStack_38,0x13,br);
+            iVar33 = (*(code *)*puStack_34)(uStack_38);
+            for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+              func_0x00e97d5c(&uStack_38,0xd,br);
               uVar14 = (*(code *)*puStack_34)(uStack_38);
-              if (iVar47 == 0) goto LAB_0017c666;
-              if (*(uint *)(iVar47 + 0xc) <= uVar51) {
+              if (succBoss == (void *)0x0) goto LAB_0017c666;
+              if (*(uint *)((int)succBoss + 0xc) <= uVar40) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              *(undefined1 *)(iVar47 + 0x10 + uVar51) = uVar14;
+              *(undefined1 *)((int)succBoss + uVar40 + 0x10) = uVar14;
             }
-            func_0x00e97d5c(&uStack_38,0x13,param_2);
-            iVar52 = (*(code *)*puStack_34)(uStack_38);
-            for (uVar51 = 0; (int)uVar51 < iVar52; uVar51 = uVar51 + 1) {
-              func_0x00e97d5c(&uStack_38,0xd,param_2);
+            func_0x00e97d5c(&uStack_38,0x13,br);
+            iVar33 = (*(code *)*puStack_34)(uStack_38);
+            for (uVar40 = 0; (int)uVar40 < iVar33; uVar40 = uVar40 + 1) {
+              func_0x00e97d5c(&uStack_38,0xd,br);
               uVar14 = (*(code *)*puStack_34)(uStack_38);
-              if (iVar54 == 0) goto LAB_0017c666;
-              if (*(uint *)(iVar54 + 0xc) <= uVar51) {
+              if (succBossGetMithril == (void *)0x0) goto LAB_0017c666;
+              if (*(uint *)((int)succBossGetMithril + 0xc) <= uVar40) {
                 func_0x00e89b48();
                 func_0x00e89944();
               }
-              *(undefined1 *)(iVar54 + 0x10 + uVar51) = uVar14;
+              *(undefined1 *)((int)succBossGetMithril + uVar40 + 0x10) = uVar14;
             }
-            func_0x00e97d5c(&uStack_38,0x16,param_2);
-            uVar20 = (*(code *)*puStack_34)(uStack_38);
+            func_0x00e97d5c(&uStack_38,0x16,br);
+            s = (System_String *)(*(code *)*puStack_34)(uStack_38);
             if (((*(byte *)(*(int *)PTR_DAT_0127c1ec + 0xad) & 1) != 0) &&
                (*(int *)(*(int *)PTR_DAT_0127c1ec + 0x60) == 0)) {
               func_0x00e97f1c();
             }
-            System.DateTime::Parse(&uStack_44,0,uVar20,0);
-            iVar52 = *(int *)(param_1 + 8);
-            uVar20 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1c4);
-            AchievementState::_ctor(uVar20,0);
-            if (iVar52 != 0) {
-              *(undefined4 *)(iVar52 + 0xfc) = uVar20;
-              iVar49 = *(int *)(param_1 + 8);
-              iVar52 = 0;
-              if (iVar49 != 0) {
-                iVar52 = *(int *)(iVar49 + 0xfc);
+            System.DateTime::Parse(&SStack_44,(void *)0x0,s,(void *)0x0);
+            pUVar43 = __this->user;
+            pAVar35 = (AchievementState *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e1c4);
+            AchievementState::_ctor(pAVar35,(void *)0x0);
+            if (pUVar43 != (UserState *)0x0) {
+              pUVar43-><Achievement>k__BackingField = pAVar35;
+              pUVar43 = __this->user;
+              pAVar35 = (AchievementState *)0x0;
+              if (pUVar43 != (UserState *)0x0) {
+                pAVar35 = pUVar43-><Achievement>k__BackingField;
               }
-              if (iVar49 != 0 && iVar52 != 0) {
-                AchievementState::Load(iVar52,param_2,0);
-                iVar52 = *(int *)(param_1 + 8);
-                if (iVar52 != 0) {
-                  *(undefined1 *)(iVar52 + 0x80) = uVar4;
-                  UserState::SetPlaySound(iVar52,uVar18);
-                  if (*(int *)(param_1 + 8) != 0) {
-                    UserState::SetPlayMusic(*(int *)(param_1 + 8),uVar19);
-                    if (*(int *)(param_1 + 8) != 0) {
-                      UserState::SetSoundVolume(*(int *)(param_1 + 8),fVar58);
-                      if (*(int *)(param_1 + 8) != 0) {
-                        UserState::SetMusicVolume(*(int *)(param_1 + 8),fVar57);
-                        if (*(int *)(param_1 + 8) != 0) {
-                          UserState::SetMithril(*(int *)(param_1 + 8),uVar22);
-                          if (*(int *)(param_1 + 8) != 0) {
-                            UserState::SetCash(*(int *)(param_1 + 8),uVar23);
-                            iVar52 = *(int *)(param_1 + 8);
-                            if (iVar52 != 0) {
-                              *(char *)(iVar52 + 0x34) = (char)iVar24;
-                              *(undefined4 *)(iVar52 + 0xf8) = uVar25;
-                              *(undefined4 *)(iVar52 + 0x40) = uVar26;
-                              *(undefined4 *)(iVar52 + 0x44) = uVar27;
-                              *(undefined1 *)(iVar52 + 0x50) = uVar5;
-                              *(undefined8 *)(iVar52 + 0x78) = uVar59;
-                              *(undefined1 *)(iVar52 + 0x51) = uVar6;
-                              *(undefined1 *)(iVar52 + 0x52) = uVar7;
-                              *(undefined1 *)(iVar52 + 0x70) = uVar8;
-                              *(undefined4 *)(iVar52 + 0x100) = uVar28;
-                              *(undefined2 *)(iVar52 + 0x72) = uVar15;
-                              *(undefined2 *)(iVar52 + 0x74) = uVar16;
-                              *(undefined2 *)(iVar52 + 0x82) = uVar17;
-                              *(undefined1 *)(iVar52 + 0x88) = uVar9;
-                              *(undefined1 *)(iVar52 + 0x89) = uVar10;
-                              *(undefined1 *)(iVar52 + 0xa4) = uVar11;
-                              *(undefined1 *)(iVar52 + 0xb8) = uVar12;
-                              *(undefined4 *)(iVar52 + 0xbc) = uVar29;
-                              *(undefined4 *)(iVar52 + 200) = uVar30;
-                              *(undefined4 *)(iVar52 + 0xc0) = uVar31;
-                              *(undefined4 *)(iVar52 + 0xc4) = uVar32;
-                              *(undefined4 *)(iVar52 + 0xcc) = uVar33;
-                              *(undefined4 *)(iVar52 + 0xd0) = uVar34;
-                              *(undefined4 *)(iVar52 + 0xd4) = uVar35;
-                              *(undefined4 *)(iVar52 + 0xd8) = uVar36;
-                              *(undefined1 *)(iVar52 + 0x66) = uVar13;
-                              UserState::SetBagPosition(iVar52,iVar37);
-                              if (*(int *)(param_1 + 8) != 0) {
-                                UserState::SetAvatar(*(int *)(param_1 + 8),iVar38);
-                                if (*(int *)(param_1 + 8) != 0) {
-                                  UserState::InitWeapons(*(int *)(param_1 + 8),iVar39);
-                                  if (*(int *)(param_1 + 8) != 0) {
+              if (pUVar43 != (UserState *)0x0 && pAVar35 != (AchievementState *)0x0) {
+                AchievementState::Load(pAVar35,br,(void *)0x0);
+                pUVar43 = __this->user;
+                if (pUVar43 != (UserState *)0x0) {
+                  pUVar43->bFirstLunchApp = bVar4;
+                  UserState::SetPlaySound(pUVar43,isPlay,method_00);
+                  if (__this->user != (UserState *)0x0) {
+                    UserState::SetPlayMusic(__this->user,isPlay_00,method_01);
+                    if (__this->user != (UserState *)0x0) {
+                      UserState::SetSoundVolume(__this->user,volume,(void *)((float)uVar46 / 100.0))
+                      ;
+                      if (__this->user != (UserState *)0x0) {
+                        UserState::SetMusicVolume
+                                  (__this->user,volume_00,(void *)((float)uVar47 / 100.0));
+                        if (__this->user != (UserState *)0x0) {
+                          UserState::SetMithril(__this->user,_mithril,method_02);
+                          if (__this->user != (UserState *)0x0) {
+                            UserState::SetCash(__this->user,_cash,method_03);
+                            pUVar43 = __this->user;
+                            if (pUVar43 != (UserState *)0x0) {
+                              pUVar43->bagNum = (byte)iVar20;
+                              pUVar43-><Enegy>k__BackingField = iVar21;
+                              pUVar43->exp = iVar22;
+                              pUVar43->saveNum = iVar23;
+                              pUVar43->stageIdx = bVar5;
+                              pUVar43->bossDate = lVar48;
+                              pUVar43->subStageIdx = bVar6;
+                              pUVar43->netStageIdx = bVar7;
+                              pUVar43->timeSpan = bVar8;
+                              pUVar43-><TouchInputSensitivity>k__BackingField = iVar24;
+                              pUVar43->succBossStage = sVar15;
+                              pUVar43->succBossStageGetMithril = sVar16;
+                              pUVar43->completedLevelId = sVar17;
+                              pUVar43->bTwitter = bVar9;
+                              pUVar43->bFacebook = bVar10;
+                              pUVar43->bPurchaseRookie = bVar11;
+                              pUVar43->showRewardRunningStatus = bVar12;
+                              pUVar43->usemithrils = iVar25;
+                              pUVar43->gametime = iVar26;
+                              pUVar43->discountstatus = iVar27;
+                              pUVar43->discounttime = pvVar28;
+                              pUVar43->shownotify = iVar29;
+                              pUVar43->discountweapon = iVar30;
+                              pUVar43->showmovietime = iVar31;
+                              pUVar43->showmoviedate = pvVar32;
+                              pUVar43->bBladePad = bVar13;
+                              UserState::SetBagPosition(pUVar43,weaponIDs,method_04);
+                              if (__this->user != (UserState *)0x0) {
+                                UserState::SetAvatar(__this->user,armorIDs,method_05);
+                                if (__this->user != (UserState *)0x0) {
+                                  UserState::InitWeapons(__this->user,ownedWeapons,method_06);
+                                  if (__this->user != (UserState *)0x0) {
                                     UserState::InitArmors
-                                              (*(int *)(param_1 + 8),iVar40,iVar41,iVar42,iVar43,
-                                               iVar44);
-                                    if (*(int *)(param_1 + 8) != 0) {
-                                      UserState::SetStageState(*(int *)(param_1 + 8),piVar46);
-                                      if (*(int *)(param_1 + 8) != 0) {
-                                        UserState::SetStorageInfo(*(int *)(param_1 + 8),piVar48);
-                                        if (*(int *)(param_1 + 8) != 0) {
-                                          UserState::SetSuccSoloBoss(*(int *)(param_1 + 8),iVar45);
-                                          if (*(int *)(param_1 + 8) != 0) {
-                                            UserState::SetSuccCoopBoss(*(int *)(param_1 + 8),iVar47)
-                                            ;
-                                            if (*(int *)(param_1 + 8) != 0) {
+                                              (__this->user,ownedHeads,ownedBodies,ownedArms,
+                                               ownedFeet,ownedBag,in_stack_fffffef8);
+                                    if (__this->user != (UserState *)0x0) {
+                                      UserState::SetStageState(__this->user,stages,method_07);
+                                      if (__this->user != (UserState *)0x0) {
+                                        UserState::SetStorageInfo(__this->user,storage,method_08);
+                                        if (__this->user != (UserState *)0x0) {
+                                          UserState::SetSuccSoloBoss(__this->user,pvVar37,method_09)
+                                          ;
+                                          if (__this->user != (UserState *)0x0) {
+                                            UserState::SetSuccCoopBoss
+                                                      (__this->user,succBoss,method_10);
+                                            if (__this->user != (UserState *)0x0) {
                                               UserState::SetSuccCoopBossGetMithril
-                                                        (*(int *)(param_1 + 8),iVar54);
-                                              iVar37 = *(int *)(param_1 + 8);
-                                              iVar24 = 0;
-                                              if (iVar37 != 0) {
-                                                *(undefined4 *)(iVar37 + 0x98) = uStack_44;
-                                                *(undefined4 *)(iVar37 + 0x9c) = uStack_40;
-                                                *(undefined4 *)(iVar37 + 0xa0) = uStack_3c;
-                                                iVar24 = *(int *)(param_1 + 8);
+                                                        (__this->user,succBossGetMithril,method_11);
+                                              pUVar36 = __this->user;
+                                              pUVar43 = (UserState *)0x0;
+                                              pvVar28 = extraout_r1;
+                                              if (pUVar36 != (UserState *)0x0) {
+                                                *(undefined4 *)
+                                                 &(pUVar36->soloSuccBossTime).ticks._ticks =
+                                                     (undefined4)SStack_44.ticks._ticks;
+                                                *(undefined4 *)
+                                                 ((int)&(pUVar36->soloSuccBossTime).ticks._ticks + 4
+                                                 ) = SStack_44.ticks._ticks._4_4_;
+                                                (pUVar36->soloSuccBossTime).kind = SStack_44.kind;
+                                                pUVar43 = __this->user;
+                                                pvVar28 = (void *)SStack_44.kind;
                                               }
-                                              if (iVar37 != 0 && iVar24 != 0) {
-                                                UserState::ReviseData();
+                                              if (pUVar36 != (UserState *)0x0 &&
+                                                  pUVar43 != (UserState *)0x0) {
+                                                UserState::ReviseData(pUVar43,pvVar28);
                                                 return;
                                               }
                                             }
@@ -1758,9 +1839,9 @@ void Record260::LoadData(int param_1,int param_2)
     }
   }
 LAB_0017c666:
-  uVar59 = func_0x00e899f0();
-  System.Object::_ctor((int)uVar59,0);
-  *(int *)((int)uVar59 + 8) = (int)((ulonglong)uVar59 >> 0x20);
+  uVar46 = func_0x00e899f0();
+  System.Object::_ctor((void *)uVar46,(void *)0x0);
+  *(int *)((int)(void *)uVar46 + 8) = (int)((ulonglong)uVar46 >> 0x20);
   return;
 }
 

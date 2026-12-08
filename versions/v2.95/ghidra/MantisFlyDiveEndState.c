@@ -1,10 +1,12 @@
 // MantisFlyDiveEndState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void MantisFlyDiveEndState___ctor (MantisFlyDiveEndState_o* __this, const MethodInfo* method);
 // RVA 0x14034c
 
-void MantisFlyDiveEndState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisFlyDiveEndState::_ctor(MantisFlyDiveEndState *__this,void *method)
 
 {
   return;
@@ -15,110 +17,120 @@ void MantisFlyDiveEndState::_ctor(void)
 // void MantisFlyDiveEndState__NextState (MantisFlyDiveEndState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x140354
 
-void MantisFlyDiveEndState::NextState(undefined4 param_1,int *param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisFlyDiveEndState::NextState
+               (MantisFlyDiveEndState *__this,Enemy *enemy,float deltaTime,Player *player,
+               void *method)
 
 {
   ushort uVar1;
   undefined *puVar2;
   undefined *puVar3;
-  undefined4 uVar4;
-  int iVar5;
-  float fVar6;
-  float fVar7;
-  uint uVar8;
+  bool bVar4;
+  undefined4 uVar5;
+  int iVar6;
+  float extraout_r0;
+  float extraout_r0_00;
+  float extraout_r0_01;
+  float extraout_r0_02;
+  uint uVar7;
+  float extraout_s0;
+  float percent;
   undefined4 uStack_24;
   undefined4 *puStack_20;
   
   if (cRam0141d56c == '\0') {
-    uVar4 = func_0x00e8e7f8(0xe3);
-    *(undefined4 *)PTR_DAT_0127cac4 = uVar4;
-    uVar4 = func_0x00e8e7f8(0x195);
-    *(undefined4 *)PTR_DAT_0127d7ec = uVar4;
-    uVar4 = func_0x00e8e7f8(0xc2);
-    *(undefined4 *)PTR_DAT_0127c980 = uVar4;
+    uVar5 = func_0x00e8e7f8(0xe3);
+    *(undefined4 *)PTR_DAT_0127cac4 = uVar5;
+    uVar5 = func_0x00e8e7f8(0x195);
+    *(undefined4 *)PTR_DAT_0127d7ec = uVar5;
+    uVar5 = func_0x00e8e7f8(0xc2);
+    *(undefined4 *)PTR_DAT_0127c980 = uVar5;
     cRam0141d56c = '\x01';
+    deltaTime = extraout_s0;
   }
-  if (param_2 == (int *)0x0) {
-    func_0x00e899f0();
+  if (enemy == (Enemy *)0x0) {
+    func_0x00e899f0(deltaTime);
     return;
   }
-  iVar5 = Enemy::get_HP(param_2,0);
-  if (iVar5 < 1) {
-    func_0x00e97d5c(&uStack_24,0x1f,param_2);
+  iVar6 = Enemy::get_HP(enemy,(void *)0x0);
+  if (iVar6 < 1) {
+    func_0x00e97d5c(&uStack_24,0x1f,enemy);
     (*(code *)*puStack_20)(uStack_24);
     puVar2 = PTR_DAT_0127cac4;
     if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x14);
+    uVar5 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x14);
   }
   else {
-    Enemy::GetTransform(param_2,0);
+    Enemy::GetTransform(enemy,(void *)0x0);
     puVar3 = PTR_DAT_0127d7ec;
     puVar2 = PTR_DAT_0127c980;
-    uVar8 = (uint)*(byte *)(*(int *)PTR_DAT_0127d7ec + 0xa8);
-    if (*(byte *)(*param_2 + 0xa8) < uVar8) {
+    uVar7 = (uint)*(byte *)(*(int *)PTR_DAT_0127d7ec + 0xa8);
+    if (*(byte *)((int)enemy->klass + 0xa8) < uVar7) {
       return;
     }
-    if (*(int *)(*(int *)(*param_2 + 0x58) + uVar8 * 4 + -4) != *(int *)PTR_DAT_0127d7ec) {
+    if (*(int *)(*(int *)((int)enemy->klass + 0x58) + uVar7 * 4 + -4) != *(int *)PTR_DAT_0127d7ec) {
       return;
     }
     if (((*(byte *)(*(int *)PTR_DAT_0127c980 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127c980 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0xe8);
-    func_0x00e97d5c(&uStack_24,6,param_2);
-    (*(code *)*puStack_20)(uStack_24,uVar4,8);
-    Mantis::FlyUp(param_2,0);
-    iVar5 = Enemy::AnimationPlayed
-                      (param_2,*(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0xe8),0x3f800000,0)
-    ;
-    if (iVar5 != 1) {
+    uVar5 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0xe8);
+    func_0x00e97d5c(&uStack_24,6,enemy);
+    (*(code *)*puStack_20)(uStack_24,uVar5,8);
+    Mantis::FlyUp((Mantis *)enemy,(void *)0x0);
+    bVar4 = Enemy::AnimationPlayed
+                      (enemy,*(System_String **)(*(int *)(*(int *)puVar2 + 0x50) + 0xe8),percent,
+                       (void *)0x3f800000);
+    if (!bVar4) {
       return;
     }
-    func_0x00e97d5c(&uStack_24,0x2d,param_2);
-    iVar5 = (*(code *)*puStack_20)(uStack_24);
-    if (iVar5 == 1) {
-      fVar6 = (float)Mantis::GetFlyTimeDuration(param_2,0);
-      fVar7 = (float)Mantis::get_MaxFlyTime(param_2,0);
-      iVar5 = *(int *)puVar3;
-      uVar1 = *(ushort *)(iVar5 + 0xac);
-      if (fVar6 <= fVar7) {
-        if (((uVar1 & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+    func_0x00e97d5c(&uStack_24,0x2d,enemy);
+    iVar6 = (*(code *)*puStack_20)(uStack_24);
+    if (iVar6 == 1) {
+      Mantis::GetFlyTimeDuration((Mantis *)enemy,(void *)0x0);
+      Mantis::get_MaxFlyTime((Mantis *)enemy,(void *)0x0);
+      iVar6 = *(int *)puVar3;
+      uVar1 = *(ushort *)(iVar6 + 0xac);
+      if (extraout_r0 <= extraout_r0_00) {
+        if (((uVar1 & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 4);
-        func_0x00e97d5c(&uStack_24,0xd,param_2);
-        (*(code *)*puStack_20)(uStack_24,uVar4);
-        Mantis::SetFlyIdleTimeNow(param_2,0);
+        uVar5 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 4);
+        func_0x00e97d5c(&uStack_24,0xd,enemy);
+        (*(code *)*puStack_20)(uStack_24,uVar5);
+        Mantis::SetFlyIdleTimeNow((Mantis *)enemy,(void *)0x0);
         return;
       }
     }
     else {
-      fVar6 = (float)Mantis::GetLandingTimeDuration(param_2,0);
-      fVar7 = (float)Mantis::get_MaxGroundTime(param_2,0);
-      iVar5 = *(int *)puVar3;
-      uVar1 = *(ushort *)(iVar5 + 0xac);
-      if (fVar7 < fVar6) {
-        if (((uVar1 & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+      Mantis::GetLandingTimeDuration((Mantis *)enemy,(void *)0x0);
+      Mantis::get_MaxGroundTime((Mantis *)enemy,(void *)0x0);
+      iVar6 = *(int *)puVar3;
+      uVar1 = *(ushort *)(iVar6 + 0xac);
+      if (extraout_r0_02 < extraout_r0_01) {
+        if (((uVar1 & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 4);
-        func_0x00e97d5c(&uStack_24,0xd,param_2);
-        (*(code *)*puStack_20)(uStack_24,uVar4);
-        Mantis::SetFlyTimeNow(param_2,0);
+        uVar5 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 4);
+        func_0x00e97d5c(&uStack_24,0xd,enemy);
+        (*(code *)*puStack_20)(uStack_24,uVar5);
+        Mantis::SetFlyTimeNow((Mantis *)enemy,(void *)0x0);
         return;
       }
     }
-    if (((uVar1 & 0x100) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+    if (((uVar1 & 0x100) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x28);
+    uVar5 = *(undefined4 *)(*(int *)(*(int *)puVar3 + 0x50) + 0x28);
   }
-  func_0x00e97d5c(&uStack_24,0xd,param_2);
-  (*(code *)*puStack_20)(uStack_24,uVar4);
+  func_0x00e97d5c(&uStack_24,0xd,enemy);
+  (*(code *)*puStack_20)(uStack_24,uVar5);
   return;
 }
 
@@ -127,7 +139,9 @@ void MantisFlyDiveEndState::NextState(undefined4 param_1,int *param_2)
 // void MantisFlyDiveEndState__OnHit (MantisFlyDiveEndState_o* __this, Enemy_o* enemy, const MethodInfo* method);
 // RVA 0x1405bc
 
-void MantisFlyDiveEndState::OnHit(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisFlyDiveEndState::OnHit(MantisFlyDiveEndState *__this,Enemy *enemy,void *method)
 
 {
   return;

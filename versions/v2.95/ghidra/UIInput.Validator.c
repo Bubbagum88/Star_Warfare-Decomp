@@ -1,15 +1,17 @@
 // UIInput.Validator - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIInput_Validator___ctor (UIInput_Validator_o* __this, Il2CppObject* object, intptr_t method, const MethodInfo* method);
 // RVA 0x4d7f8
 
-void UIInput.Validator::_ctor(int param_1,undefined4 param_2,undefined4 *param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIInput.Validator::_ctor(UIInput_Validator *__this,void *object,void *method,void *method_3)
 
 {
-  *(undefined4 *)(param_1 + 8) = *param_3;
-  *(undefined4 *)(param_1 + 0x10) = param_2;
-  *(undefined4 **)(param_1 + 0x14) = param_3;
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
   return;
 }
 
@@ -18,30 +20,34 @@ void UIInput.Validator::_ctor(int param_1,undefined4 param_2,undefined4 *param_3
 // uint16_t UIInput_Validator__Invoke (UIInput_Validator_o* __this, System_String_o* currentText, uint16_t nextChar, const MethodInfo* method);
 // RVA 0x4d808
 
-void UIInput.Validator::Invoke(int param_1,undefined4 param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+ushort UIInput.Validator::Invoke
+                 (UIInput_Validator *__this,System_String *currentText,ushort nextChar,void *method)
 
 {
-  uint uVar1;
-  int iVar2;
+  ushort uVar1;
+  uint uVar2;
+  void *pvVar3;
   
-  if (*(int *)(param_1 + 0x2c) != 0) {
-    Invoke(*(int *)(param_1 + 0x2c),param_2,param_3);
+  if ((UIInput_Validator *)__this->prev != (UIInput_Validator *)0x0) {
+    Invoke((UIInput_Validator *)__this->prev,currentText,nextChar,method);
   }
-  func_0x00e972ec(*(undefined4 *)(param_1 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(param_1 + 0x14));
-  iVar2 = *(int *)(param_1 + 0x10);
-  if ((iVar2 == 0) || (uVar1 != 0)) {
-    if ((iVar2 == 0 & uVar1) == 0) {
-      (**(code **)(param_1 + 8))(iVar2,param_2,param_3,*(undefined4 *)(param_1 + 0x14));
+  func_0x00e972ec(__this->method);
+  uVar2 = func_0x00e90ab4(__this->method);
+  pvVar3 = __this->m_target;
+  if ((pvVar3 == (void *)0x0) || (uVar2 != 0)) {
+    if ((pvVar3 == (void *)0x0 & uVar2) == 0) {
+      uVar1 = (*__this->method_ptr)(pvVar3,currentText,nextChar,__this->method);
     }
     else {
-      (**(code **)(param_1 + 8))(param_2,param_3,*(undefined4 *)(param_1 + 0x14));
+      uVar1 = (*__this->method_ptr)(currentText,nextChar,__this->method);
     }
   }
   else {
-    (**(code **)(param_1 + 8))(0,iVar2,param_2,param_3,*(undefined4 *)(param_1 + 0x14));
+    uVar1 = (*__this->method_ptr)(0,pvVar3,currentText,nextChar,__this->method);
   }
-  return;
+  return uVar1;
 }
 
 
@@ -49,26 +55,28 @@ void UIInput.Validator::Invoke(int param_1,undefined4 param_2,undefined4 param_3
 // System_IAsyncResult_o* UIInput_Validator__BeginInvoke (UIInput_Validator_o* __this, System_String_o* currentText, uint16_t nextChar, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x4d890
 
-uint UIInput.Validator::BeginInvoke
-               (undefined4 param_1,undefined4 param_2,undefined2 param_3,undefined4 param_4,
-               undefined4 param_5)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * UIInput.Validator::BeginInvoke
+                 (UIInput_Validator *__this,System_String *currentText,ushort nextChar,
+                 System_AsyncCallback *callback,void *object,void *method)
 
 {
   undefined4 uVar1;
-  uint uVar2;
+  void *pvVar2;
   ushort *puVar3;
   undefined4 extraout_r1;
   undefined4 *extraout_r2;
   int iVar4;
   undefined8 uVar5;
-  undefined2 auStack_34 [2];
-  undefined4 uStack_30;
+  ushort auStack_34 [2];
+  System_String *pSStack_30;
   undefined4 uStack_2c;
   undefined4 uStack_28;
   int iStack_24;
   
   iVar4 = *(int *)PTR____stack_chk_guard_0127c00c;
-  auStack_34[0] = param_3;
+  auStack_34[0] = nextChar;
   iStack_24 = iVar4;
   if (cRam0141c240 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127c640;
@@ -80,24 +88,24 @@ uint UIInput.Validator::BeginInvoke
   }
   uStack_2c = 0;
   uStack_28 = 0;
-  uStack_30 = param_2;
+  pSStack_30 = currentText;
   uStack_2c = func_0x00e91990(uVar1,auStack_34);
-  uVar2 = func_0x00e65948(param_1,&uStack_30,param_4,param_5);
+  pvVar2 = (void *)func_0x00e65948(__this,&pSStack_30,callback,object);
   if (iVar4 == iStack_24) {
-    return uVar2;
+    return pvVar2;
   }
   func_0x00e0bf54();
   iVar4 = func_0x00e6594c(extraout_r1,0);
   if (iVar4 == 0) {
     uVar5 = func_0x00e899f0();
-    uVar2 = (uint)uVar5;
-    *(undefined4 *)(uVar2 + 8) = *extraout_r2;
-    *(int *)(uVar2 + 0x10) = (int)((ulonglong)uVar5 >> 0x20);
-    *(undefined4 **)(uVar2 + 0x14) = extraout_r2;
-    return uVar2;
+    pvVar2 = (void *)uVar5;
+    *(undefined4 *)((int)pvVar2 + 8) = *extraout_r2;
+    *(int *)((int)pvVar2 + 0x10) = (int)((ulonglong)uVar5 >> 0x20);
+    *(undefined4 **)((int)pvVar2 + 0x14) = extraout_r2;
+    return pvVar2;
   }
   puVar3 = (ushort *)func_0x00e91bd4();
-  return (uint)*puVar3;
+  return (void *)(uint)*puVar3;
 }
 
 
@@ -105,26 +113,27 @@ uint UIInput.Validator::BeginInvoke
 // uint16_t UIInput_Validator__EndInvoke (UIInput_Validator_o* __this, System_IAsyncResult_o* result, const MethodInfo* method);
 // RVA 0x4d928
 
-uint UIInput.Validator::EndInvoke(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+ushort UIInput.Validator::EndInvoke(UIInput_Validator *__this,void *result,void *method)
 
 {
   int iVar1;
   ushort *puVar2;
-  uint uVar3;
   undefined4 *extraout_r2;
-  undefined8 uVar4;
+  undefined8 uVar3;
   
-  iVar1 = func_0x00e6594c(param_2,0);
+  iVar1 = func_0x00e6594c(result,0);
   if (iVar1 == 0) {
-    uVar4 = func_0x00e899f0();
-    uVar3 = (uint)uVar4;
-    *(undefined4 *)(uVar3 + 8) = *extraout_r2;
-    *(int *)(uVar3 + 0x10) = (int)((ulonglong)uVar4 >> 0x20);
-    *(undefined4 **)(uVar3 + 0x14) = extraout_r2;
-    return uVar3;
+    uVar3 = func_0x00e899f0();
+    iVar1 = (int)uVar3;
+    *(undefined4 *)(iVar1 + 8) = *extraout_r2;
+    *(int *)(iVar1 + 0x10) = (int)((ulonglong)uVar3 >> 0x20);
+    *(undefined4 **)(iVar1 + 0x14) = extraout_r2;
+    return (ushort)uVar3;
   }
   puVar2 = (ushort *)func_0x00e91bd4();
-  return (uint)*puVar2;
+  return *puVar2;
 }
 
 

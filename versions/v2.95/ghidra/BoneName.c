@@ -1,10 +1,12 @@
 // BoneName - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void BoneName___ctor (BoneName_o* __this, const MethodInfo* method);
 // RVA 0x15eff4
 
-void BoneName::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BoneName::_ctor(BoneName *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void BoneName::_ctor(void)
 // void BoneName___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x15effc
 
-void BoneName::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void BoneName::_cctor(void *__this,void *method)
 
 {
   undefined *puVar1;

@@ -1,13 +1,15 @@
 // UserStateUI.TimeInfoUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // int32_t UserStateUI_TimeInfoUI__get_Time1 (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x236a58
 
-undefined4 UserStateUI.TimeInfoUI::get_Time1(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.TimeInfoUI::get_Time1(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this-><Time1>k__BackingField;
 }
 
 
@@ -15,10 +17,12 @@ undefined4 UserStateUI.TimeInfoUI::get_Time1(int param_1)
 // int32_t UserStateUI_TimeInfoUI__get_Type (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x236a5c
 
-undefined4 UserStateUI.TimeInfoUI::get_Type(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.TimeInfoUI::get_Type(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this-><Type>k__BackingField;
 }
 
 
@@ -26,10 +30,12 @@ undefined4 UserStateUI.TimeInfoUI::get_Type(int param_1)
 // int32_t UserStateUI_TimeInfoUI__get_Team (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x236b0c
 
-undefined4 UserStateUI.TimeInfoUI::get_Team(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.TimeInfoUI::get_Team(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this-><Team>k__BackingField;
 }
 
 
@@ -37,10 +43,12 @@ undefined4 UserStateUI.TimeInfoUI::get_Team(int param_1)
 // bool UserStateUI_TimeInfoUI__get_IsIconFillAmountOn (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x236c34
 
-undefined1 UserStateUI.TimeInfoUI::get_IsIconFillAmountOn(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UserStateUI.TimeInfoUI::get_IsIconFillAmountOn(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x1c);
+  return __this-><IsIconFillAmountOn>k__BackingField;
 }
 
 
@@ -48,10 +56,14 @@ undefined1 UserStateUI.TimeInfoUI::get_IsIconFillAmountOn(int param_1)
 // float UserStateUI_TimeInfoUI__get_IconFillAmount (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x236cb4
 
-undefined4 UserStateUI.TimeInfoUI::get_IconFillAmount(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UserStateUI.TimeInfoUI::get_IconFillAmount(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x18);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -59,16 +71,18 @@ undefined4 UserStateUI.TimeInfoUI::get_IconFillAmount(int param_1)
 // void UserStateUI_TimeInfoUI___ctor (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x239c30
 
-void UserStateUI.TimeInfoUI::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::_ctor(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = 1;
-  *(undefined4 *)(param_1 + 0xc) = 0;
-  *(undefined4 *)(param_1 + 0x10) = 0;
-  *(undefined4 *)(param_1 + 0x14) = 0xffffffff;
-  *(undefined4 *)(param_1 + 0x18) = 0;
-  *(undefined1 *)(param_1 + 0x1c) = 1;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this-><Type>k__BackingField = 1;
+  __this-><Time1>k__BackingField = 0;
+  __this-><Time2>k__BackingField = 0;
+  __this-><Team>k__BackingField = -1;
+  __this-><IconFillAmount>k__BackingField = 0.0;
+  __this-><IsIconFillAmountOn>k__BackingField = true;
   return;
 }
 
@@ -77,10 +91,12 @@ void UserStateUI.TimeInfoUI::_ctor(int param_1)
 // void UserStateUI_TimeInfoUI__set_Type (UserStateUI_TimeInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c54
 
-void UserStateUI.TimeInfoUI::set_Type(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::set_Type(UserStateUI_TimeInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this-><Type>k__BackingField = value;
   return;
 }
 
@@ -89,10 +105,12 @@ void UserStateUI.TimeInfoUI::set_Type(int param_1,undefined4 param_2)
 // void UserStateUI_TimeInfoUI__set_Time1 (UserStateUI_TimeInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c58
 
-void UserStateUI.TimeInfoUI::set_Time1(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::set_Time1(UserStateUI_TimeInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this-><Time1>k__BackingField = value;
   return;
 }
 
@@ -101,10 +119,12 @@ void UserStateUI.TimeInfoUI::set_Time1(int param_1,undefined4 param_2)
 // void UserStateUI_TimeInfoUI__set_Time2 (UserStateUI_TimeInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c5c
 
-void UserStateUI.TimeInfoUI::set_Time2(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::set_Time2(UserStateUI_TimeInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this-><Time2>k__BackingField = value;
   return;
 }
 
@@ -113,10 +133,12 @@ void UserStateUI.TimeInfoUI::set_Time2(int param_1,undefined4 param_2)
 // void UserStateUI_TimeInfoUI__set_Team (UserStateUI_TimeInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c60
 
-void UserStateUI.TimeInfoUI::set_Team(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::set_Team(UserStateUI_TimeInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this-><Team>k__BackingField = value;
   return;
 }
 
@@ -125,10 +147,13 @@ void UserStateUI.TimeInfoUI::set_Team(int param_1,undefined4 param_2)
 // void UserStateUI_TimeInfoUI__set_IconFillAmount (UserStateUI_TimeInfoUI_o* __this, float value, const MethodInfo* method);
 // RVA 0x239c64
 
-void UserStateUI.TimeInfoUI::set_IconFillAmount(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::set_IconFillAmount
+               (UserStateUI_TimeInfoUI *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
+  __this-><IconFillAmount>k__BackingField = (float)method;
   return;
 }
 
@@ -137,10 +162,13 @@ void UserStateUI.TimeInfoUI::set_IconFillAmount(int param_1,undefined4 param_2)
 // void UserStateUI_TimeInfoUI__set_IsIconFillAmountOn (UserStateUI_TimeInfoUI_o* __this, bool value, const MethodInfo* method);
 // RVA 0x239c68
 
-void UserStateUI.TimeInfoUI::set_IsIconFillAmountOn(int param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.TimeInfoUI::set_IsIconFillAmountOn
+               (UserStateUI_TimeInfoUI *__this,bool value,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x1c) = param_2;
+  __this-><IsIconFillAmountOn>k__BackingField = value;
   return;
 }
 
@@ -149,10 +177,12 @@ void UserStateUI.TimeInfoUI::set_IsIconFillAmountOn(int param_1,undefined1 param
 // int32_t UserStateUI_TimeInfoUI__get_Time2 (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x239c6c
 
-undefined4 UserStateUI.TimeInfoUI::get_Time2(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.TimeInfoUI::get_Time2(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this-><Time2>k__BackingField;
 }
 
 

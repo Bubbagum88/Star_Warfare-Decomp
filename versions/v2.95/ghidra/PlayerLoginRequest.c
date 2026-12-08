@@ -1,10 +1,12 @@
 // PlayerLoginRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PlayerLoginRequest___ctor (PlayerLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a67b4
 
-void PlayerLoginRequest::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PlayerLoginRequest::_ctor(PlayerLoginRequest *__this,void *method)
 
 {
   return;
@@ -15,47 +17,48 @@ void PlayerLoginRequest::_ctor(void)
 // System_Byte_array* PlayerLoginRequest__GetBytes (PlayerLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a67bc
 
-undefined4 PlayerLoginRequest::GetBytes(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * PlayerLoginRequest::GetBytes(PlayerLoginRequest *__this,void *method)
 
 {
   undefined *puVar1;
-  char cVar2;
-  char cVar3;
-  char cVar4;
-  char cVar5;
-  char cVar6;
-  char cVar7;
+  byte bVar2;
+  byte bVar3;
+  byte bVar4;
+  byte bVar5;
+  byte bVar6;
+  byte bVar7;
   undefined4 uVar8;
-  int iVar9;
-  byte bVar10;
+  BytesBuffer *__this_00;
   
   if (cRam0141de80 == '\0') {
     uVar8 = func_0x00e8e7f8(0x2de);
     *(undefined4 *)PTR_DAT_0127e77c = uVar8;
     cRam0141de80 = '\x01';
   }
-  cVar2 = BytesBuffer::GetStringByteLength(0,*(undefined4 *)(param_1 + 8),0);
-  cVar3 = BytesBuffer::GetStringByteLength(0,*(undefined4 *)(param_1 + 0xc),0);
+  bVar2 = BytesBuffer::GetStringByteLength((void *)0x0,__this->userName,(void *)0x0);
+  bVar3 = BytesBuffer::GetStringByteLength((void *)0x0,__this->passWord,(void *)0x0);
   puVar1 = PTR_DAT_0127e77c;
-  cVar4 = BytesBuffer::GetStringByteLength(0,*(undefined4 *)(param_1 + 0x10),0);
-  cVar5 = BytesBuffer::GetStringByteLength(0,*(undefined4 *)(param_1 + 0x14),0);
-  cVar6 = BytesBuffer::GetIntByteLength(0,*(undefined4 *)(param_1 + 0x18),0);
-  cVar7 = BytesBuffer::GetStringByteLength(0,*(undefined4 *)(param_1 + 0x1c),0);
-  bVar10 = cVar2 + cVar3 + cVar4 + cVar5 + cVar6 + cVar7;
-  iVar9 = func_0x00e919f4(*(undefined4 *)puVar1);
-  BytesBuffer::_ctor(iVar9,bVar10 + 2,0);
-  if (iVar9 == 0) {
+  bVar4 = BytesBuffer::GetStringByteLength((void *)0x0,__this->version,(void *)0x0);
+  bVar5 = BytesBuffer::GetStringByteLength((void *)0x0,__this->udid,(void *)0x0);
+  bVar6 = BytesBuffer::GetIntByteLength((void *)0x0,__this->mithril,(void *)0x0);
+  bVar7 = BytesBuffer::GetStringByteLength((void *)0x0,__this->platform,(void *)0x0);
+  bVar7 = bVar2 + bVar3 + bVar4 + bVar5 + bVar6 + bVar7;
+  __this_00 = (BytesBuffer *)func_0x00e919f4(*(undefined4 *)puVar1);
+  BytesBuffer::_ctor(__this_00,bVar7 + 2,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddByte(iVar9,1,0);
-  BytesBuffer::AddByte(iVar9,bVar10,0);
-  BytesBuffer::AddString(iVar9,*(undefined4 *)(param_1 + 8),0);
-  BytesBuffer::AddString(iVar9,*(undefined4 *)(param_1 + 0xc),0);
-  BytesBuffer::AddString(iVar9,*(undefined4 *)(param_1 + 0x10),0);
-  BytesBuffer::AddString(iVar9,*(undefined4 *)(param_1 + 0x14),0);
-  BytesBuffer::AddInt(iVar9,*(undefined4 *)(param_1 + 0x18),0);
-  BytesBuffer::AddString(iVar9,*(undefined4 *)(param_1 + 0x1c),0);
-  return *(undefined4 *)(iVar9 + 8);
+  BytesBuffer::AddByte(__this_00,1,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,bVar7,(void *)0x0);
+  BytesBuffer::AddString(__this_00,__this->userName,(void *)0x0);
+  BytesBuffer::AddString(__this_00,__this->passWord,(void *)0x0);
+  BytesBuffer::AddString(__this_00,__this->version,(void *)0x0);
+  BytesBuffer::AddString(__this_00,__this->udid,(void *)0x0);
+  BytesBuffer::AddInt(__this_00,__this->mithril,(void *)0x0);
+  BytesBuffer::AddString(__this_00,__this->platform,(void *)0x0);
+  return __this_00->bytes;
 }
 
 

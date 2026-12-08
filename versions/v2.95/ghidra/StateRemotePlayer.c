@@ -1,19 +1,21 @@
 // StateRemotePlayer - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void StateRemotePlayer___ctor (StateRemotePlayer_o* __this, const MethodInfo* method);
 // RVA 0x231e7c
 
-void StateRemotePlayer::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateRemotePlayer::_ctor(StateRemotePlayer *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x20) = 1;
+  __this->mIsActive = true;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -22,102 +24,145 @@ void StateRemotePlayer::_ctor(int param_1)
 // void StateRemotePlayer__Awake (StateRemotePlayer_o* __this, const MethodInfo* method);
 // RVA 0x231e88
 
-void StateRemotePlayer::Awake(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateRemotePlayer::Awake(StateRemotePlayer *__this,void *method)
 
 {
+  UnityEngine_Color value;
   undefined *puVar1;
-  int iVar2;
+  UnityEngine_GameObject *pUVar2;
+  UIWidget *__this_00;
   undefined4 uVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 uVar6;
+  UnityEngine_Component *__this_01;
+  UserStateUI *pUVar4;
+  System_String *value_00;
+  int iVar5;
+  StateRemotePlayer *__this_02;
+  void *pvVar6;
+  UserStateUI_RemotePlayerUI *pUVar7;
+  void *method_00;
+  void *seatID;
+  void *method_01;
   undefined4 unaff_r5;
-  int iVar7;
-  int iVar8;
-  undefined8 uVar9;
+  UISprite *pUVar8;
+  float extraout_s0;
+  float fVar9;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined8 extraout_d1;
+  undefined8 extraout_d1_00;
+  undefined1 auVar10 [12];
+  undefined8 extraout_d1_01;
+  undefined8 extraout_d1_02;
+  undefined8 uVar11;
   undefined4 uStack_48;
   undefined4 *puStack_44;
-  uint uStack_40;
-  int iStack_3c;
-  int iStack_38;
+  void *pvStack_40;
+  UIWidget *pUStack_3c;
+  UISprite *pUStack_38;
   int **ppiStack_34;
   undefined4 uStack_30;
-  undefined4 uStack_2c;
+  float fStack_2c;
   undefined4 uStack_28;
-  int iStack_24;
+  StateRemotePlayer *pSStack_24;
   undefined4 uStack_20;
   int *piStack_18;
   int iStack_14;
   
-  if (*(char *)(param_1 + 0x20) == '\0') {
+  if (__this->mIsActive == false) {
     return;
   }
-  if ((*(int *)(param_1 + 0x10) != 0) &&
-     (iVar2 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x10),0), iVar2 != 0)) {
-    UnityEngine.GameObject::SetActive(iVar2,0,0);
-    if ((*(int *)(param_1 + 0x14) != 0) &&
-       (iVar2 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x14),0), iVar2 != 0)) {
-      UnityEngine.GameObject::SetActive(iVar2,0,0);
-      if (*(int *)(param_1 + 0x18) != 0) {
+  if ((__this->hpSprite != (UISprite *)0x0) &&
+     (pUVar2 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this->hpSprite,(void *)0x0),
+     pUVar2 != (UnityEngine_GameObject *)0x0)) {
+    UnityEngine.GameObject::SetActive(pUVar2,false,(void *)0x0);
+    if ((__this->hpBGSprite != (UISprite *)0x0) &&
+       (pUVar2 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this->hpBGSprite,(void *)0x0),
+       pUVar2 != (UnityEngine_GameObject *)0x0)) {
+      UnityEngine.GameObject::SetActive(pUVar2,false,(void *)0x0);
+      if (__this->iconSprite != (UISprite *)0x0) {
         unaff_r5 = 0;
-        iVar2 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x18),0);
-        if (iVar2 != 0) {
-          UnityEngine.GameObject::SetActive(iVar2,0,0);
-          *(undefined1 *)(param_1 + 0x20) = 0;
+        pUVar2 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this->iconSprite,(void *)0x0);
+        if (pUVar2 != (UnityEngine_GameObject *)0x0) {
+          UnityEngine.GameObject::SetActive(pUVar2,false,(void *)0x0);
+          __this->mIsActive = false;
           return;
         }
       }
     }
   }
-  uVar9 = func_0x00e899f0();
-  uVar5 = (uint)((ulonglong)uVar9 >> 0x20);
-  iVar2 = (int)uVar9;
+  __this_00 = (UIWidget *)func_0x00e899f0();
+  auVar10._4_8_ = extraout_d1;
+  auVar10._0_4_ = extraout_s1;
   iStack_14 = 0x235ee5;
-  iVar7 = 0x141e960;
-  iStack_24 = param_1;
+  pUVar8 = (UISprite *)0x141e960;
+  pSStack_24 = __this;
   uStack_20 = unaff_r5;
   piStack_18 = (int *)((int)register0x00000054 + -8);
   if (cRam0141e960 == '\0') {
     uVar3 = func_0x00e8e7f8(0x123);
+    auVar10._4_8_ = extraout_d1_00;
+    auVar10._0_4_ = extraout_s1_00;
     *(undefined4 *)PTR_DAT_0127ccd8 = uVar3;
     cRam0141e960 = '\x01';
   }
-  if (*(char *)(iVar2 + 0x20) != '\0') {
+  if (*(char *)&(__this_00->mColor).b != '\0') {
     return;
   }
-  if ((*(int *)(iVar2 + 0x10) != 0) &&
-     (iVar4 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x10),0), iVar4 != 0)) {
-    UnityEngine.GameObject::SetActive(iVar4,1,0);
-    if ((*(int *)(iVar2 + 0x14) != 0) &&
-       (iVar4 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x14),0), iVar4 != 0)) {
-      UnityEngine.GameObject::SetActive(iVar4,1,0);
-      if ((*(int *)(iVar2 + 0x18) != 0) &&
-         (iVar4 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x18),0), iVar4 != 0)) {
-        UnityEngine.GameObject::SetActive(iVar4,1,0);
-        *(undefined1 *)(iVar2 + 0x20) = 1;
-        iVar7 = *(int *)(iVar2 + 0x18);
-        iVar4 = UserStateUI::GetInstance(0,0);
-        if ((iVar4 != 0) && (uVar3 = UserStateUI::GetSeatSpriteName(iVar4,uVar5,0), iVar7 != 0)) {
-          UISprite::set_spriteName(iVar7,uVar3,0);
+  if (((UnityEngine_Component *)__this_00->mMat != (UnityEngine_Component *)0x0) &&
+     (pUVar2 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this_00->mMat,(void *)0x0),
+     pUVar2 != (UnityEngine_GameObject *)0x0)) {
+    UnityEngine.GameObject::SetActive(pUVar2,true,(void *)0x0);
+    if (((UnityEngine_Component *)__this_00->mTex != (UnityEngine_Component *)0x0) &&
+       (pUVar2 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this_00->mTex,(void *)0x0),
+       pUVar2 != (UnityEngine_GameObject *)0x0)) {
+      UnityEngine.GameObject::SetActive(pUVar2,true,(void *)0x0);
+      __this_01 = (UnityEngine_Component *)(__this_00->mColor).r;
+      if ((__this_01 != (UnityEngine_Component *)0x0) &&
+         (pUVar2 = UnityEngine.Component::get_gameObject(__this_01,(void *)0x0),
+         pUVar2 != (UnityEngine_GameObject *)0x0)) {
+        UnityEngine.GameObject::SetActive(pUVar2,true,(void *)0x0);
+        *(undefined1 *)&(__this_00->mColor).b = 1;
+        pUVar8 = (UISprite *)(__this_00->mColor).r;
+        pUVar4 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+        if ((pUVar4 != (UserStateUI *)0x0) &&
+           (value_00 = UserStateUI::GetSeatSpriteName(pUVar4,(int)seatID,(void *)0x0),
+           pUVar8 != (UISprite *)0x0)) {
+          UISprite::set_spriteName(pUVar8,value_00,(void *)0x0);
           puVar1 = PTR_DAT_0127ccd8;
-          iVar2 = *(int *)(iVar2 + 0x18);
-          iVar7 = *(int *)PTR_DAT_0127ccd8;
-          if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar7 = *(int *)puVar1;
+          __this_00 = (UIWidget *)(__this_00->mColor).r;
+          iVar5 = *(int *)PTR_DAT_0127ccd8;
+          fVar9 = extraout_s0;
+          if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+            uVar11 = func_0x00e97f1c();
+            fVar9 = (float)uVar11;
+            auVar10._4_8_ = extraout_d1_01;
+            auVar10._0_4_ = (int)((ulonglong)uVar11 >> 0x20);
+            iVar5 = *(int *)puVar1;
           }
-          iVar7 = *(int *)(*(int *)(iVar7 + 0x50) + 0x254);
-          if (iVar7 != 0) {
-            if (*(uint *)(iVar7 + 0xc) <= uVar5) {
+          pUVar8 = *(UISprite **)(*(int *)(iVar5 + 0x50) + 0x254);
+          if (pUVar8 != (UISprite *)0x0) {
+            if ((pUVar8->m_UnityRuntimeReferenceData).cachedPtr <= seatID) {
               func_0x00e89b48();
-              func_0x00e89944();
+              uVar11 = func_0x00e89944();
+              fVar9 = (float)uVar11;
+              auVar10._4_8_ = extraout_d1_02;
+              auVar10._0_4_ = (int)((ulonglong)uVar11 >> 0x20);
             }
-            if (iVar2 != 0) {
-              iVar7 = iVar7 + uVar5 * 0x10;
-              uStack_2c = *(undefined4 *)(iVar7 + 0x1c);
+            if (__this_00 != (UIWidget *)0x0) {
+              fStack_2c = (&pUVar8->mColor)[(int)seatID].g;
               uStack_28 = 0;
-              UIWidget::set_color(iVar2,*(undefined4 *)(iVar7 + 0x10),*(undefined4 *)(iVar7 + 0x14),
-                                  *(undefined4 *)(iVar7 + 0x18));
+              value.g = (float)auVar10._0_4_;
+              value.b = (float)auVar10._4_4_;
+              value.a = (float)auVar10._8_4_;
+              value.r = fVar9;
+              UIWidget::set_color(__this_00,value,(&pUVar8->mMat)[(int)seatID * 4]);
               return;
             }
           }
@@ -125,58 +170,47 @@ void StateRemotePlayer::Awake(int param_1)
       }
     }
   }
-  iVar4 = func_0x00e899f0();
+  __this_02 = (StateRemotePlayer *)func_0x00e899f0();
   uStack_30 = 0x235fed;
-  uStack_40 = uVar5;
-  iStack_3c = iVar2;
-  iStack_38 = iVar7;
+  pvStack_40 = seatID;
+  pUStack_3c = __this_00;
+  pUStack_38 = pUVar8;
   ppiStack_34 = &piStack_18;
-  uVar9 = UserStateUI::GetInstance(0,0);
-  uVar3 = 0;
-  uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-  if ((int)uVar9 != 0) {
-    uVar9 = UserStateUI::GetRemotePlayerList((int)uVar9,0);
-    iVar2 = (int)uVar9;
-    uVar3 = 0;
-    uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-    if (iVar2 != 0) {
-      func_0x00e97d5c(&uStack_48,0x14,iVar2);
-      iVar7 = (*(code *)*puStack_44)(uStack_48);
-      iVar8 = *(int *)(iVar4 + 0x1c);
-      if (iVar7 <= iVar8) {
-        InactiveSprite(iVar4);
+  pUVar4 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if ((pUVar4 != (UserStateUI *)0x0) &&
+     (pvVar6 = UserStateUI::GetRemotePlayerList(pUVar4,(void *)0x0), pvVar6 != (void *)0x0)) {
+    func_0x00e97d5c(&uStack_48,0x14,pvVar6);
+    uVar11 = (*(code *)*puStack_44)(uStack_48);
+    iVar5 = __this_02->playerIndex;
+    if ((int)uVar11 <= iVar5) {
+      InactiveSprite(__this_02,(void *)((ulonglong)uVar11 >> 0x20));
+      return;
+    }
+    func_0x00e97d5c(&uStack_48,0x1f,pvVar6);
+    pUVar7 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_44)(uStack_48,iVar5);
+    if (pUVar7 != (UserStateUI_RemotePlayerUI *)0x0) {
+      iVar5 = UserStateUI.RemotePlayerUI::get_SeatID(pUVar7,(void *)0x0);
+      ActiveSprite(__this_02,iVar5,method_01);
+      pUVar8 = __this_02->hpSprite;
+      iVar5 = __this_02->playerIndex;
+      func_0x00e97d5c(&uStack_48,0x1f,pvVar6);
+      pUVar7 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_44)(uStack_48,iVar5);
+      if ((pUVar7 != (UserStateUI_RemotePlayerUI *)0x0) &&
+         (fVar9 = UserStateUI.RemotePlayerUI::get_PercentOfHp(pUVar7,(void *)0x0),
+         pUVar8 != (UISprite *)0x0)) {
+        UISprite::set_fillAmount(pUVar8,fVar9,method_00);
         return;
-      }
-      func_0x00e97d5c(&uStack_48,0x1f,iVar2);
-      uVar9 = (*(code *)*puStack_44)(uStack_48,iVar8);
-      uVar3 = 0;
-      uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-      if ((int)uVar9 != 0) {
-        uVar3 = UserStateUI.RemotePlayerUI::get_SeatID((int)uVar9,0);
-        ActiveSprite(iVar4,uVar3);
-        iVar7 = *(int *)(iVar4 + 0x10);
-        uVar3 = *(undefined4 *)(iVar4 + 0x1c);
-        func_0x00e97d5c(&uStack_48,0x1f,iVar2);
-        uVar9 = (*(code *)*puStack_44)(uStack_48,uVar3);
-        uVar3 = 0;
-        uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-        if (((int)uVar9 != 0) &&
-           (uVar3 = UserStateUI.RemotePlayerUI::get_PercentOfHp((int)uVar9,0), uVar6 = uVar3,
-           iVar7 != 0)) {
-          UISprite::set_fillAmount(iVar7,uVar3,0);
-          return;
-        }
       }
     }
   }
-  iVar2 = func_0x00e899f0(uVar3,uVar6);
-  *(undefined4 *)(iVar2 + 0x14) = 0xffffffff;
+  iVar5 = func_0x00e899f0();
+  *(undefined4 *)(iVar5 + 0x14) = 0xffffffff;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(iVar2);
+  (*pcRam014249f4)(iVar5);
   return;
 }
 
@@ -185,102 +219,145 @@ void StateRemotePlayer::Awake(int param_1)
 // void StateRemotePlayer__InactiveSprite (StateRemotePlayer_o* __this, const MethodInfo* method);
 // RVA 0x231e8c
 
-void StateRemotePlayer::InactiveSprite(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateRemotePlayer::InactiveSprite(StateRemotePlayer *__this,void *method)
 
 {
+  UnityEngine_Color value;
   undefined *puVar1;
-  int iVar2;
+  UnityEngine_GameObject *pUVar2;
+  UIWidget *__this_00;
   undefined4 uVar3;
-  int iVar4;
-  uint uVar5;
-  undefined4 uVar6;
+  UnityEngine_Component *__this_01;
+  UserStateUI *pUVar4;
+  System_String *value_00;
+  int iVar5;
+  StateRemotePlayer *__this_02;
+  void *pvVar6;
+  UserStateUI_RemotePlayerUI *pUVar7;
+  void *method_00;
+  void *seatID;
+  void *method_01;
   undefined4 unaff_r5;
-  int iVar7;
-  int iVar8;
-  undefined8 uVar9;
+  UISprite *pUVar8;
+  float extraout_s0;
+  float fVar9;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined8 extraout_d1;
+  undefined8 extraout_d1_00;
+  undefined1 auVar10 [12];
+  undefined8 extraout_d1_01;
+  undefined8 extraout_d1_02;
+  undefined8 uVar11;
   undefined4 uStack_48;
   undefined4 *puStack_44;
-  uint uStack_40;
-  int iStack_3c;
-  int iStack_38;
+  void *pvStack_40;
+  UIWidget *pUStack_3c;
+  UISprite *pUStack_38;
   int **ppiStack_34;
   undefined4 uStack_30;
-  undefined4 uStack_2c;
+  float fStack_2c;
   undefined4 uStack_28;
-  int iStack_24;
+  StateRemotePlayer *pSStack_24;
   undefined4 uStack_20;
   int *piStack_18;
   int iStack_14;
   
-  if (*(char *)(param_1 + 0x20) == '\0') {
+  if (__this->mIsActive == false) {
     return;
   }
-  if ((*(int *)(param_1 + 0x10) != 0) &&
-     (iVar2 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x10),0), iVar2 != 0)) {
-    UnityEngine.GameObject::SetActive(iVar2,0,0);
-    if ((*(int *)(param_1 + 0x14) != 0) &&
-       (iVar2 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x14),0), iVar2 != 0)) {
-      UnityEngine.GameObject::SetActive(iVar2,0,0);
-      if (*(int *)(param_1 + 0x18) != 0) {
+  if ((__this->hpSprite != (UISprite *)0x0) &&
+     (pUVar2 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this->hpSprite,(void *)0x0),
+     pUVar2 != (UnityEngine_GameObject *)0x0)) {
+    UnityEngine.GameObject::SetActive(pUVar2,false,(void *)0x0);
+    if ((__this->hpBGSprite != (UISprite *)0x0) &&
+       (pUVar2 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this->hpBGSprite,(void *)0x0),
+       pUVar2 != (UnityEngine_GameObject *)0x0)) {
+      UnityEngine.GameObject::SetActive(pUVar2,false,(void *)0x0);
+      if (__this->iconSprite != (UISprite *)0x0) {
         unaff_r5 = 0;
-        iVar2 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x18),0);
-        if (iVar2 != 0) {
-          UnityEngine.GameObject::SetActive(iVar2,0,0);
-          *(undefined1 *)(param_1 + 0x20) = 0;
+        pUVar2 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this->iconSprite,(void *)0x0);
+        if (pUVar2 != (UnityEngine_GameObject *)0x0) {
+          UnityEngine.GameObject::SetActive(pUVar2,false,(void *)0x0);
+          __this->mIsActive = false;
           return;
         }
       }
     }
   }
-  uVar9 = func_0x00e899f0();
-  uVar5 = (uint)((ulonglong)uVar9 >> 0x20);
-  iVar2 = (int)uVar9;
+  __this_00 = (UIWidget *)func_0x00e899f0();
+  auVar10._4_8_ = extraout_d1;
+  auVar10._0_4_ = extraout_s1;
   iStack_14 = 0x235ee5;
-  iVar7 = 0x141e960;
-  iStack_24 = param_1;
+  pUVar8 = (UISprite *)0x141e960;
+  pSStack_24 = __this;
   uStack_20 = unaff_r5;
   piStack_18 = (int *)((int)register0x00000054 + -8);
   if (cRam0141e960 == '\0') {
     uVar3 = func_0x00e8e7f8(0x123);
+    auVar10._4_8_ = extraout_d1_00;
+    auVar10._0_4_ = extraout_s1_00;
     *(undefined4 *)PTR_DAT_0127ccd8 = uVar3;
     cRam0141e960 = '\x01';
   }
-  if (*(char *)(iVar2 + 0x20) != '\0') {
+  if (*(char *)&(__this_00->mColor).b != '\0') {
     return;
   }
-  if ((*(int *)(iVar2 + 0x10) != 0) &&
-     (iVar4 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x10),0), iVar4 != 0)) {
-    UnityEngine.GameObject::SetActive(iVar4,1,0);
-    if ((*(int *)(iVar2 + 0x14) != 0) &&
-       (iVar4 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x14),0), iVar4 != 0)) {
-      UnityEngine.GameObject::SetActive(iVar4,1,0);
-      if ((*(int *)(iVar2 + 0x18) != 0) &&
-         (iVar4 = UnityEngine.Component::get_gameObject(*(int *)(iVar2 + 0x18),0), iVar4 != 0)) {
-        UnityEngine.GameObject::SetActive(iVar4,1,0);
-        *(undefined1 *)(iVar2 + 0x20) = 1;
-        iVar7 = *(int *)(iVar2 + 0x18);
-        iVar4 = UserStateUI::GetInstance(0,0);
-        if ((iVar4 != 0) && (uVar3 = UserStateUI::GetSeatSpriteName(iVar4,uVar5,0), iVar7 != 0)) {
-          UISprite::set_spriteName(iVar7,uVar3,0);
+  if (((UnityEngine_Component *)__this_00->mMat != (UnityEngine_Component *)0x0) &&
+     (pUVar2 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this_00->mMat,(void *)0x0),
+     pUVar2 != (UnityEngine_GameObject *)0x0)) {
+    UnityEngine.GameObject::SetActive(pUVar2,true,(void *)0x0);
+    if (((UnityEngine_Component *)__this_00->mTex != (UnityEngine_Component *)0x0) &&
+       (pUVar2 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this_00->mTex,(void *)0x0),
+       pUVar2 != (UnityEngine_GameObject *)0x0)) {
+      UnityEngine.GameObject::SetActive(pUVar2,true,(void *)0x0);
+      __this_01 = (UnityEngine_Component *)(__this_00->mColor).r;
+      if ((__this_01 != (UnityEngine_Component *)0x0) &&
+         (pUVar2 = UnityEngine.Component::get_gameObject(__this_01,(void *)0x0),
+         pUVar2 != (UnityEngine_GameObject *)0x0)) {
+        UnityEngine.GameObject::SetActive(pUVar2,true,(void *)0x0);
+        *(undefined1 *)&(__this_00->mColor).b = 1;
+        pUVar8 = (UISprite *)(__this_00->mColor).r;
+        pUVar4 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+        if ((pUVar4 != (UserStateUI *)0x0) &&
+           (value_00 = UserStateUI::GetSeatSpriteName(pUVar4,(int)seatID,(void *)0x0),
+           pUVar8 != (UISprite *)0x0)) {
+          UISprite::set_spriteName(pUVar8,value_00,(void *)0x0);
           puVar1 = PTR_DAT_0127ccd8;
-          iVar2 = *(int *)(iVar2 + 0x18);
-          iVar7 = *(int *)PTR_DAT_0127ccd8;
-          if (((*(byte *)(iVar7 + 0xad) & 1) != 0) && (*(int *)(iVar7 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar7 = *(int *)puVar1;
+          __this_00 = (UIWidget *)(__this_00->mColor).r;
+          iVar5 = *(int *)PTR_DAT_0127ccd8;
+          fVar9 = extraout_s0;
+          if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+            uVar11 = func_0x00e97f1c();
+            fVar9 = (float)uVar11;
+            auVar10._4_8_ = extraout_d1_01;
+            auVar10._0_4_ = (int)((ulonglong)uVar11 >> 0x20);
+            iVar5 = *(int *)puVar1;
           }
-          iVar7 = *(int *)(*(int *)(iVar7 + 0x50) + 0x254);
-          if (iVar7 != 0) {
-            if (*(uint *)(iVar7 + 0xc) <= uVar5) {
+          pUVar8 = *(UISprite **)(*(int *)(iVar5 + 0x50) + 0x254);
+          if (pUVar8 != (UISprite *)0x0) {
+            if ((pUVar8->m_UnityRuntimeReferenceData).cachedPtr <= seatID) {
               func_0x00e89b48();
-              func_0x00e89944();
+              uVar11 = func_0x00e89944();
+              fVar9 = (float)uVar11;
+              auVar10._4_8_ = extraout_d1_02;
+              auVar10._0_4_ = (int)((ulonglong)uVar11 >> 0x20);
             }
-            if (iVar2 != 0) {
-              iVar7 = iVar7 + uVar5 * 0x10;
-              uStack_2c = *(undefined4 *)(iVar7 + 0x1c);
+            if (__this_00 != (UIWidget *)0x0) {
+              fStack_2c = (&pUVar8->mColor)[(int)seatID].g;
               uStack_28 = 0;
-              UIWidget::set_color(iVar2,*(undefined4 *)(iVar7 + 0x10),*(undefined4 *)(iVar7 + 0x14),
-                                  *(undefined4 *)(iVar7 + 0x18));
+              value.g = (float)auVar10._0_4_;
+              value.b = (float)auVar10._4_4_;
+              value.a = (float)auVar10._8_4_;
+              value.r = fVar9;
+              UIWidget::set_color(__this_00,value,(&pUVar8->mMat)[(int)seatID * 4]);
               return;
             }
           }
@@ -288,58 +365,47 @@ void StateRemotePlayer::InactiveSprite(int param_1)
       }
     }
   }
-  iVar4 = func_0x00e899f0();
+  __this_02 = (StateRemotePlayer *)func_0x00e899f0();
   uStack_30 = 0x235fed;
-  uStack_40 = uVar5;
-  iStack_3c = iVar2;
-  iStack_38 = iVar7;
+  pvStack_40 = seatID;
+  pUStack_3c = __this_00;
+  pUStack_38 = pUVar8;
   ppiStack_34 = &piStack_18;
-  uVar9 = UserStateUI::GetInstance(0,0);
-  uVar3 = 0;
-  uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-  if ((int)uVar9 != 0) {
-    uVar9 = UserStateUI::GetRemotePlayerList((int)uVar9,0);
-    iVar2 = (int)uVar9;
-    uVar3 = 0;
-    uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-    if (iVar2 != 0) {
-      func_0x00e97d5c(&uStack_48,0x14,iVar2);
-      iVar7 = (*(code *)*puStack_44)(uStack_48);
-      iVar8 = *(int *)(iVar4 + 0x1c);
-      if (iVar7 <= iVar8) {
-        InactiveSprite(iVar4);
+  pUVar4 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if ((pUVar4 != (UserStateUI *)0x0) &&
+     (pvVar6 = UserStateUI::GetRemotePlayerList(pUVar4,(void *)0x0), pvVar6 != (void *)0x0)) {
+    func_0x00e97d5c(&uStack_48,0x14,pvVar6);
+    uVar11 = (*(code *)*puStack_44)(uStack_48);
+    iVar5 = __this_02->playerIndex;
+    if ((int)uVar11 <= iVar5) {
+      InactiveSprite(__this_02,(void *)((ulonglong)uVar11 >> 0x20));
+      return;
+    }
+    func_0x00e97d5c(&uStack_48,0x1f,pvVar6);
+    pUVar7 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_44)(uStack_48,iVar5);
+    if (pUVar7 != (UserStateUI_RemotePlayerUI *)0x0) {
+      iVar5 = UserStateUI.RemotePlayerUI::get_SeatID(pUVar7,(void *)0x0);
+      ActiveSprite(__this_02,iVar5,method_01);
+      pUVar8 = __this_02->hpSprite;
+      iVar5 = __this_02->playerIndex;
+      func_0x00e97d5c(&uStack_48,0x1f,pvVar6);
+      pUVar7 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_44)(uStack_48,iVar5);
+      if ((pUVar7 != (UserStateUI_RemotePlayerUI *)0x0) &&
+         (fVar9 = UserStateUI.RemotePlayerUI::get_PercentOfHp(pUVar7,(void *)0x0),
+         pUVar8 != (UISprite *)0x0)) {
+        UISprite::set_fillAmount(pUVar8,fVar9,method_00);
         return;
-      }
-      func_0x00e97d5c(&uStack_48,0x1f,iVar2);
-      uVar9 = (*(code *)*puStack_44)(uStack_48,iVar8);
-      uVar3 = 0;
-      uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-      if ((int)uVar9 != 0) {
-        uVar3 = UserStateUI.RemotePlayerUI::get_SeatID((int)uVar9,0);
-        ActiveSprite(iVar4,uVar3);
-        iVar7 = *(int *)(iVar4 + 0x10);
-        uVar3 = *(undefined4 *)(iVar4 + 0x1c);
-        func_0x00e97d5c(&uStack_48,0x1f,iVar2);
-        uVar9 = (*(code *)*puStack_44)(uStack_48,uVar3);
-        uVar3 = 0;
-        uVar6 = (int)((ulonglong)uVar9 >> 0x20);
-        if (((int)uVar9 != 0) &&
-           (uVar3 = UserStateUI.RemotePlayerUI::get_PercentOfHp((int)uVar9,0), uVar6 = uVar3,
-           iVar7 != 0)) {
-          UISprite::set_fillAmount(iVar7,uVar3,0);
-          return;
-        }
       }
     }
   }
-  iVar2 = func_0x00e899f0(uVar3,uVar6);
-  *(undefined4 *)(iVar2 + 0x14) = 0xffffffff;
+  iVar5 = func_0x00e899f0();
+  *(undefined4 *)(iVar5 + 0x14) = 0xffffffff;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(iVar2);
+  (*pcRam014249f4)(iVar5);
   return;
 }
 
@@ -348,69 +414,103 @@ void StateRemotePlayer::InactiveSprite(int param_1)
 // void StateRemotePlayer__ActiveSprite (StateRemotePlayer_o* __this, int32_t seatID, const MethodInfo* method);
 // RVA 0x231ee4
 
-void StateRemotePlayer::ActiveSprite(int param_1,uint param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateRemotePlayer::ActiveSprite(StateRemotePlayer *__this,int seatID,void *method)
 
 {
+  UnityEngine_Color value;
   undefined *puVar1;
   undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int iVar7;
-  undefined8 uVar8;
+  UnityEngine_GameObject *pUVar3;
+  UserStateUI *pUVar4;
+  System_String *value_00;
+  int iVar5;
+  StateRemotePlayer *__this_00;
+  void *pvVar6;
+  UserStateUI_RemotePlayerUI *pUVar7;
+  void *method_00;
+  void *method_01;
+  UISprite *pUVar8;
+  float extraout_s0;
+  float fVar9;
+  undefined4 extraout_s1;
+  undefined1 in_register_00000304 [12];
+  undefined8 extraout_d1;
+  undefined8 extraout_d1_00;
+  undefined8 extraout_d1_01;
+  undefined8 uVar10;
   undefined4 uStack_38;
   undefined4 *puStack_34;
-  uint uStack_30;
-  int iStack_2c;
-  int iStack_28;
+  int iStack_30;
+  UISprite *pUStack_2c;
+  UISprite *pUStack_28;
   int iStack_24;
   undefined4 uStack_20;
-  undefined4 uStack_1c;
+  float fStack_1c;
   undefined4 uStack_18;
   
-  iVar6 = 0x141e960;
+  pUVar8 = (UISprite *)0x141e960;
   if (cRam0141e960 == '\0') {
     uVar2 = func_0x00e8e7f8(0x123);
+    in_register_00000304._4_8_ = extraout_d1;
+    in_register_00000304._0_4_ = extraout_s1;
     *(undefined4 *)PTR_DAT_0127ccd8 = uVar2;
     cRam0141e960 = '\x01';
   }
-  if (*(char *)(param_1 + 0x20) != '\0') {
+  if (__this->mIsActive != false) {
     return;
   }
-  if ((*(int *)(param_1 + 0x10) != 0) &&
-     (iVar3 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x10),0), iVar3 != 0)) {
-    UnityEngine.GameObject::SetActive(iVar3,1,0);
-    if ((*(int *)(param_1 + 0x14) != 0) &&
-       (iVar3 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x14),0), iVar3 != 0)) {
-      UnityEngine.GameObject::SetActive(iVar3,1,0);
-      if ((*(int *)(param_1 + 0x18) != 0) &&
-         (iVar3 = UnityEngine.Component::get_gameObject(*(int *)(param_1 + 0x18),0), iVar3 != 0)) {
-        UnityEngine.GameObject::SetActive(iVar3,1,0);
-        *(undefined1 *)(param_1 + 0x20) = 1;
-        iVar6 = *(int *)(param_1 + 0x18);
-        iVar3 = UserStateUI::GetInstance(0,0);
-        if ((iVar3 != 0) && (uVar2 = UserStateUI::GetSeatSpriteName(iVar3,param_2,0), iVar6 != 0)) {
-          UISprite::set_spriteName(iVar6,uVar2,0);
+  if ((__this->hpSprite != (UISprite *)0x0) &&
+     (pUVar3 = UnityEngine.Component::get_gameObject
+                         ((UnityEngine_Component *)__this->hpSprite,(void *)0x0),
+     pUVar3 != (UnityEngine_GameObject *)0x0)) {
+    UnityEngine.GameObject::SetActive(pUVar3,true,(void *)0x0);
+    if ((__this->hpBGSprite != (UISprite *)0x0) &&
+       (pUVar3 = UnityEngine.Component::get_gameObject
+                           ((UnityEngine_Component *)__this->hpBGSprite,(void *)0x0),
+       pUVar3 != (UnityEngine_GameObject *)0x0)) {
+      UnityEngine.GameObject::SetActive(pUVar3,true,(void *)0x0);
+      if ((__this->iconSprite != (UISprite *)0x0) &&
+         (pUVar3 = UnityEngine.Component::get_gameObject
+                             ((UnityEngine_Component *)__this->iconSprite,(void *)0x0),
+         pUVar3 != (UnityEngine_GameObject *)0x0)) {
+        UnityEngine.GameObject::SetActive(pUVar3,true,(void *)0x0);
+        __this->mIsActive = true;
+        pUVar8 = __this->iconSprite;
+        pUVar4 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+        if ((pUVar4 != (UserStateUI *)0x0) &&
+           (value_00 = UserStateUI::GetSeatSpriteName(pUVar4,seatID,(void *)0x0),
+           pUVar8 != (UISprite *)0x0)) {
+          UISprite::set_spriteName(pUVar8,value_00,(void *)0x0);
           puVar1 = PTR_DAT_0127ccd8;
-          param_1 = *(int *)(param_1 + 0x18);
-          iVar6 = *(int *)PTR_DAT_0127ccd8;
-          if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
-            func_0x00e97f1c();
-            iVar6 = *(int *)puVar1;
+          __this = (StateRemotePlayer *)__this->iconSprite;
+          iVar5 = *(int *)PTR_DAT_0127ccd8;
+          fVar9 = extraout_s0;
+          if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
+            uVar10 = func_0x00e97f1c();
+            fVar9 = (float)uVar10;
+            in_register_00000304._4_8_ = extraout_d1_00;
+            in_register_00000304._0_4_ = (int)((ulonglong)uVar10 >> 0x20);
+            iVar5 = *(int *)puVar1;
           }
-          iVar6 = *(int *)(*(int *)(iVar6 + 0x50) + 0x254);
-          if (iVar6 != 0) {
-            if (*(uint *)(iVar6 + 0xc) <= param_2) {
+          pUVar8 = *(UISprite **)(*(int *)(iVar5 + 0x50) + 0x254);
+          if (pUVar8 != (UISprite *)0x0) {
+            if ((pUVar8->m_UnityRuntimeReferenceData).cachedPtr <= (uint)seatID) {
               func_0x00e89b48();
-              func_0x00e89944();
+              uVar10 = func_0x00e89944();
+              fVar9 = (float)uVar10;
+              in_register_00000304._4_8_ = extraout_d1_01;
+              in_register_00000304._0_4_ = (int)((ulonglong)uVar10 >> 0x20);
             }
-            if (param_1 != 0) {
-              iVar6 = iVar6 + param_2 * 0x10;
-              uStack_1c = *(undefined4 *)(iVar6 + 0x1c);
+            if ((UISprite *)__this != (UISprite *)0x0) {
+              fStack_1c = (&pUVar8->mColor)[seatID].g;
               uStack_18 = 0;
-              UIWidget::set_color(param_1,*(undefined4 *)(iVar6 + 0x10),
-                                  *(undefined4 *)(iVar6 + 0x14),*(undefined4 *)(iVar6 + 0x18));
+              value.g = (float)in_register_00000304._0_4_;
+              value.b = (float)in_register_00000304._4_4_;
+              value.a = (float)in_register_00000304._8_4_;
+              value.r = fVar9;
+              UIWidget::set_color((UIWidget *)__this,value,(&pUVar8->mMat)[seatID * 4]);
               return;
             }
           }
@@ -418,58 +518,47 @@ void StateRemotePlayer::ActiveSprite(int param_1,uint param_2)
       }
     }
   }
-  iVar3 = func_0x00e899f0();
+  __this_00 = (StateRemotePlayer *)func_0x00e899f0();
   uStack_20 = 0x235fed;
-  uStack_30 = param_2;
-  iStack_2c = param_1;
-  iStack_28 = iVar6;
+  iStack_30 = seatID;
+  pUStack_2c = (UISprite *)__this;
+  pUStack_28 = pUVar8;
   iStack_24 = (int)register0x00000054 + -8;
-  uVar8 = UserStateUI::GetInstance(0,0);
-  uVar2 = 0;
-  uVar5 = (int)((ulonglong)uVar8 >> 0x20);
-  if ((int)uVar8 != 0) {
-    uVar8 = UserStateUI::GetRemotePlayerList((int)uVar8,0);
-    iVar6 = (int)uVar8;
-    uVar2 = 0;
-    uVar5 = (int)((ulonglong)uVar8 >> 0x20);
-    if (iVar6 != 0) {
-      func_0x00e97d5c(&uStack_38,0x14,iVar6);
-      iVar4 = (*(code *)*puStack_34)(uStack_38);
-      iVar7 = *(int *)(iVar3 + 0x1c);
-      if (iVar4 <= iVar7) {
-        InactiveSprite(iVar3);
+  pUVar4 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if ((pUVar4 != (UserStateUI *)0x0) &&
+     (pvVar6 = UserStateUI::GetRemotePlayerList(pUVar4,(void *)0x0), pvVar6 != (void *)0x0)) {
+    func_0x00e97d5c(&uStack_38,0x14,pvVar6);
+    uVar10 = (*(code *)*puStack_34)(uStack_38);
+    iVar5 = __this_00->playerIndex;
+    if ((int)uVar10 <= iVar5) {
+      InactiveSprite(__this_00,(void *)((ulonglong)uVar10 >> 0x20));
+      return;
+    }
+    func_0x00e97d5c(&uStack_38,0x1f,pvVar6);
+    pUVar7 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_34)(uStack_38,iVar5);
+    if (pUVar7 != (UserStateUI_RemotePlayerUI *)0x0) {
+      iVar5 = UserStateUI.RemotePlayerUI::get_SeatID(pUVar7,(void *)0x0);
+      ActiveSprite(__this_00,iVar5,method_01);
+      pUVar8 = __this_00->hpSprite;
+      iVar5 = __this_00->playerIndex;
+      func_0x00e97d5c(&uStack_38,0x1f,pvVar6);
+      pUVar7 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_34)(uStack_38,iVar5);
+      if ((pUVar7 != (UserStateUI_RemotePlayerUI *)0x0) &&
+         (fVar9 = UserStateUI.RemotePlayerUI::get_PercentOfHp(pUVar7,(void *)0x0),
+         pUVar8 != (UISprite *)0x0)) {
+        UISprite::set_fillAmount(pUVar8,fVar9,method_00);
         return;
-      }
-      func_0x00e97d5c(&uStack_38,0x1f,iVar6);
-      uVar8 = (*(code *)*puStack_34)(uStack_38,iVar7);
-      uVar2 = 0;
-      uVar5 = (int)((ulonglong)uVar8 >> 0x20);
-      if ((int)uVar8 != 0) {
-        uVar2 = UserStateUI.RemotePlayerUI::get_SeatID((int)uVar8,0);
-        ActiveSprite(iVar3,uVar2);
-        iVar4 = *(int *)(iVar3 + 0x10);
-        uVar2 = *(undefined4 *)(iVar3 + 0x1c);
-        func_0x00e97d5c(&uStack_38,0x1f,iVar6);
-        uVar8 = (*(code *)*puStack_34)(uStack_38,uVar2);
-        uVar2 = 0;
-        uVar5 = (int)((ulonglong)uVar8 >> 0x20);
-        if (((int)uVar8 != 0) &&
-           (uVar2 = UserStateUI.RemotePlayerUI::get_PercentOfHp((int)uVar8,0), uVar5 = uVar2,
-           iVar4 != 0)) {
-          UISprite::set_fillAmount(iVar4,uVar2,0);
-          return;
-        }
       }
     }
   }
-  iVar6 = func_0x00e899f0(uVar2,uVar5);
-  *(undefined4 *)(iVar6 + 0x14) = 0xffffffff;
+  iVar5 = func_0x00e899f0();
+  *(undefined4 *)(iVar5 + 0x14) = 0xffffffff;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(iVar6);
+  (*pcRam014249f4)(iVar5);
   return;
 }
 
@@ -478,57 +567,51 @@ void StateRemotePlayer::ActiveSprite(int param_1,uint param_2)
 // void StateRemotePlayer__Update (StateRemotePlayer_o* __this, const MethodInfo* method);
 // RVA 0x231fec
 
-void StateRemotePlayer::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateRemotePlayer::Update(StateRemotePlayer *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
+  UserStateUI *__this_00;
+  void *pvVar1;
+  UserStateUI_RemotePlayerUI *pUVar2;
+  void *method_00;
+  void *method_01;
   int iVar3;
-  undefined4 uVar4;
-  int iVar5;
-  undefined8 uVar6;
+  UISprite *__this_01;
+  float value;
+  undefined8 uVar4;
   undefined4 uStack_1c;
   undefined4 *puStack_18;
   
-  uVar6 = UserStateUI::GetInstance(0,0);
-  uVar2 = 0;
-  uVar4 = (int)((ulonglong)uVar6 >> 0x20);
-  if ((int)uVar6 != 0) {
-    uVar6 = UserStateUI::GetRemotePlayerList((int)uVar6,0);
-    iVar3 = (int)uVar6;
-    uVar2 = 0;
-    uVar4 = (int)((ulonglong)uVar6 >> 0x20);
-    if (iVar3 != 0) {
-      func_0x00e97d5c(&uStack_1c,0x14,iVar3);
-      iVar1 = (*(code *)*puStack_18)(uStack_1c);
-      iVar5 = *(int *)(param_1 + 0x1c);
-      if (iVar1 <= iVar5) {
-        InactiveSprite(param_1);
+  __this_00 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if ((__this_00 != (UserStateUI *)0x0) &&
+     (pvVar1 = UserStateUI::GetRemotePlayerList(__this_00,(void *)0x0), pvVar1 != (void *)0x0)) {
+    func_0x00e97d5c(&uStack_1c,0x14,pvVar1);
+    uVar4 = (*(code *)*puStack_18)(uStack_1c);
+    iVar3 = __this->playerIndex;
+    if ((int)uVar4 <= iVar3) {
+      InactiveSprite(__this,(void *)((ulonglong)uVar4 >> 0x20));
+      return;
+    }
+    func_0x00e97d5c(&uStack_1c,0x1f,pvVar1);
+    pUVar2 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_18)(uStack_1c,iVar3);
+    if (pUVar2 != (UserStateUI_RemotePlayerUI *)0x0) {
+      iVar3 = UserStateUI.RemotePlayerUI::get_SeatID(pUVar2,(void *)0x0);
+      ActiveSprite(__this,iVar3,method_01);
+      __this_01 = __this->hpSprite;
+      iVar3 = __this->playerIndex;
+      func_0x00e97d5c(&uStack_1c,0x1f,pvVar1);
+      pUVar2 = (UserStateUI_RemotePlayerUI *)(*(code *)*puStack_18)(uStack_1c,iVar3);
+      if ((pUVar2 != (UserStateUI_RemotePlayerUI *)0x0) &&
+         (value = UserStateUI.RemotePlayerUI::get_PercentOfHp(pUVar2,(void *)0x0),
+         __this_01 != (UISprite *)0x0)) {
+        UISprite::set_fillAmount(__this_01,value,method_00);
         return;
-      }
-      func_0x00e97d5c(&uStack_1c,0x1f,iVar3);
-      uVar6 = (*(code *)*puStack_18)(uStack_1c,iVar5);
-      uVar2 = 0;
-      uVar4 = (int)((ulonglong)uVar6 >> 0x20);
-      if ((int)uVar6 != 0) {
-        uVar2 = UserStateUI.RemotePlayerUI::get_SeatID((int)uVar6,0);
-        ActiveSprite(param_1,uVar2);
-        iVar1 = *(int *)(param_1 + 0x10);
-        uVar2 = *(undefined4 *)(param_1 + 0x1c);
-        func_0x00e97d5c(&uStack_1c,0x1f,iVar3);
-        uVar6 = (*(code *)*puStack_18)(uStack_1c,uVar2);
-        uVar2 = 0;
-        uVar4 = (int)((ulonglong)uVar6 >> 0x20);
-        if (((int)uVar6 != 0) &&
-           (uVar2 = UserStateUI.RemotePlayerUI::get_PercentOfHp((int)uVar6,0), uVar4 = uVar2,
-           iVar1 != 0)) {
-          UISprite::set_fillAmount(iVar1,uVar2,0);
-          return;
-        }
       }
     }
   }
-  iVar3 = func_0x00e899f0(uVar2,uVar4);
+  iVar3 = func_0x00e899f0();
   *(undefined4 *)(iVar3 + 0x14) = 0xffffffff;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");

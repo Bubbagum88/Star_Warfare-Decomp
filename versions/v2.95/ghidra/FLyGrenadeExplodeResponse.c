@@ -1,10 +1,12 @@
 // FLyGrenadeExplodeResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FLyGrenadeExplodeResponse___ctor (FLyGrenadeExplodeResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b3614
 
-void FLyGrenadeExplodeResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FLyGrenadeExplodeResponse::_ctor(FLyGrenadeExplodeResponse *__this,void *method)
 
 {
   return;
@@ -15,24 +17,40 @@ void FLyGrenadeExplodeResponse::_ctor(void)
 // void FLyGrenadeExplodeResponse__ReadData (FLyGrenadeExplodeResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1b361c
 
-void FLyGrenadeExplodeResponse::ReadData(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FLyGrenadeExplodeResponse::ReadData(FLyGrenadeExplodeResponse *__this,void *data,void *method)
 
 {
   undefined1 uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  int iVar6;
-  int iVar7;
-  undefined8 uVar8;
-  undefined8 uVar9;
-  undefined8 uVar10;
+  UnityEngine_Vector3 pos;
+  UnityEngine_Vector3 __this_00;
+  undefined8 uVar2;
+  byte bVar3;
+  bool bVar4;
+  short sVar5;
+  short sVar6;
+  short sVar7;
+  undefined4 uVar8;
+  BytesBuffer *__this_01;
+  int iVar9;
+  int iVar10;
+  GameApp *__this_02;
+  GameWorld *__this_03;
+  RemotePlayer *__this_04;
+  void *pvVar11;
+  UnityEngine_Object *x;
+  FlyGrenadeShotScript *__this_05;
+  undefined4 extraout_s0;
+  undefined4 extraout_s1;
+  float extraout_s2;
+  undefined8 uVar12;
+  undefined8 uVar13;
   undefined4 uStack_48;
   undefined4 *puStack_44;
   undefined4 uStack_40;
-  int iStack_3c;
-  undefined4 uStack_38;
+  BytesBuffer *pBStack_3c;
+  void *pvStack_38;
   int iStack_34;
   undefined4 uStack_30;
   undefined4 uStack_2c;
@@ -41,87 +59,96 @@ void FLyGrenadeExplodeResponse::ReadData(int param_1,undefined4 param_2)
   undefined4 uStack_20;
   
   if (cRam0141e0b4 == '\x01') {
-    uVar2 = *(undefined4 *)PTR_DAT_0127e77c;
+    uVar8 = *(undefined4 *)PTR_DAT_0127e77c;
   }
   else {
-    uVar2 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar2;
+    uVar8 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar8;
     cRam0141e0b4 = '\x01';
   }
-  iVar3 = func_0x00e919f4(uVar2);
-  BytesBuffer::_ctor(iVar3,param_2,0);
-  if (iVar3 != 0) {
-    uVar2 = BytesBuffer::ReadInt(iVar3,0);
-    *(undefined4 *)(param_1 + 0xc) = uVar2;
-    uVar1 = BytesBuffer::ReadByte(iVar3,0);
-    *(undefined1 *)(param_1 + 0x10) = uVar1;
-    uVar2 = BytesBuffer::ReadShort(iVar3,0);
-    uVar4 = BytesBuffer::ReadShort(iVar3,0);
-    uVar5 = BytesBuffer::ReadShort(iVar3,0);
+  __this_01 = (BytesBuffer *)func_0x00e919f4(uVar8);
+  BytesBuffer::_ctor(__this_01,data,(void *)0x0);
+  if (__this_01 != (BytesBuffer *)0x0) {
+    iVar9 = BytesBuffer::ReadInt(__this_01,(void *)0x0);
+    __this->ownerId = iVar9;
+    bVar3 = BytesBuffer::ReadByte(__this_01,(void *)0x0);
+    __this->id = bVar3;
+    sVar5 = BytesBuffer::ReadShort(__this_01,(void *)0x0);
+    sVar6 = BytesBuffer::ReadShort(__this_01,(void *)0x0);
+    sVar7 = BytesBuffer::ReadShort(__this_01,(void *)0x0);
     uStack_24 = 0;
     uStack_28 = 0;
-    uVar8 = FixedToFP(CONCAT44(uVar2,uVar2),0,0,0,0x20);
-    uStack_20 = 0;
-    uVar9 = FixedToFP(CONCAT44(uVar4,uVar4),0,0,0,0x20);
+    uVar2 = FixedToFP(CONCAT44((int)sVar5,(int)sVar5),0,0,0,0x20);
+    uStack_20 = 0.0;
+    uVar12 = FixedToFP(CONCAT44((int)sVar6,(int)sVar6),0,0,0,0x20);
     uStack_2c = 0;
-    uVar10 = FixedToFP(CONCAT44(uVar5,uVar5),0,0,0,0x20);
+    uVar13 = FixedToFP(CONCAT44((int)sVar7,(int)sVar7),0,0,0,0x20);
+    __this_00.y = 10.0;
+    __this_00.x = (float)uVar13 / 10.0;
+    __this_00.z = (float)uVar2;
     UnityEngine.Vector3::_ctor
-              (&uStack_28,(float)uVar8 / 10.0,(float)uVar9 / 10.0,(float)uVar10 / 10.0);
-    *(undefined4 *)(param_1 + 0x1c) = uStack_20;
-    *(ulonglong *)(param_1 + 0x14) = CONCAT44(uStack_24,uStack_28);
+              (__this_00,(float)((ulonglong)uVar2 >> 0x20),(float)uVar12 / 10.0,
+               (float)((ulonglong)uVar12 >> 0x20),&uStack_28);
+    (__this->pos).z = uStack_20;
+    (__this->pos).x = (float)uStack_28;
+    (__this->pos).y = (float)uStack_24;
     return;
   }
-  iVar6 = func_0x00e899f0();
+  iVar9 = func_0x00e899f0();
   uStack_30 = 0x1b7713;
   uStack_40 = 0x141e0b4;
-  iStack_3c = iVar3;
-  uStack_38 = param_2;
+  pBStack_3c = __this_01;
+  pvStack_38 = data;
   iStack_34 = (int)register0x00000054 + -8;
   if (cRam0141e0b8 == '\x01') {
-    iVar3 = *(int *)PTR_DAT_0127cb14;
+    iVar10 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar3 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar3;
+    iVar10 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar10;
     cRam0141e0b8 = '\x01';
   }
-  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+  if (((*(byte *)(iVar10 + 0xad) & 1) != 0) && (*(int *)(iVar10 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = GameApp::GetInstance(0,0);
-  if (iVar3 != 0) {
-    iVar3 = GameApp::GetGameWorld(iVar3,0);
-    if (((iVar3 == 0) ||
-        (iVar3 = GameWorld::GetRemotePlayerByUserID(iVar3,*(undefined4 *)(iVar6 + 0xc),0),
-        iVar3 == 0)) || (iVar7 = Player::get_FlyGrenadeDic(iVar3,0), iVar7 == 0)) {
+  __this_02 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_02 != (GameApp *)0x0) {
+    __this_03 = GameApp::GetGameWorld(__this_02,(void *)0x0);
+    if (((__this_03 == (GameWorld *)0x0) ||
+        (__this_04 = GameWorld::GetRemotePlayerByUserID(__this_03,*(int *)(iVar9 + 0xc),(void *)0x0)
+        , __this_04 == (RemotePlayer *)0x0)) ||
+       (pvVar11 = Player::get_FlyGrenadeDic((Player *)__this_04,(void *)0x0), pvVar11 == (void *)0x0
+       )) {
       return;
     }
-    iVar7 = Player::get_FlyGrenadeDic(iVar3,0);
-    if (iVar7 != 0) {
-      uVar1 = *(undefined1 *)(iVar6 + 0x10);
+    pvVar11 = Player::get_FlyGrenadeDic((Player *)__this_04,(void *)0x0);
+    if (pvVar11 != (void *)0x0) {
+      uVar1 = *(undefined1 *)(iVar9 + 0x10);
       func_0x00e97d5c(&uStack_48,0x13);
-      iVar7 = (*(code *)*puStack_44)(uStack_48,uVar1);
-      if (iVar7 != 1) {
+      iVar10 = (*(code *)*puStack_44)(uStack_48,uVar1);
+      if (iVar10 != 1) {
         return;
       }
-      iVar7 = Player::get_FlyGrenadeDic(iVar3,0);
-      if (iVar7 != 0) {
-        uVar1 = *(undefined1 *)(iVar6 + 0x10);
+      pvVar11 = Player::get_FlyGrenadeDic((Player *)__this_04,(void *)0x0);
+      if (pvVar11 != (void *)0x0) {
+        uVar1 = *(undefined1 *)(iVar9 + 0x10);
         func_0x00e97d5c(&uStack_48,0x14);
-        uVar2 = (*(code *)*puStack_44)(uStack_48,uVar1);
-        iVar7 = UnityEngine.Object::op_Inequality(0,uVar2,0,0);
-        if (iVar7 != 1) {
+        x = (UnityEngine_Object *)(*(code *)*puStack_44)(uStack_48,uVar1);
+        bVar4 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+        if (!bVar4) {
           return;
         }
-        iVar3 = Player::get_FlyGrenadeDic(iVar3,0);
-        if (iVar3 != 0) {
-          uVar1 = *(undefined1 *)(iVar6 + 0x10);
+        pvVar11 = Player::get_FlyGrenadeDic((Player *)__this_04,(void *)0x0);
+        if (pvVar11 != (void *)0x0) {
+          uVar1 = *(undefined1 *)(iVar9 + 0x10);
           func_0x00e97d5c(&uStack_48,0x14);
-          iVar3 = (*(code *)*puStack_44)(uStack_48,uVar1);
-          if (iVar3 != 0) {
-            FlyGrenadeShotScript::ExplodeAndDestroy
-                      (iVar3,*(undefined4 *)(iVar6 + 0x14),*(undefined4 *)(iVar6 + 0x18),
-                       *(undefined4 *)(iVar6 + 0x1c),0);
+          __this_05 = (FlyGrenadeShotScript *)(*(code *)*puStack_44)(uStack_48,uVar1);
+          if (__this_05 != (FlyGrenadeShotScript *)0x0) {
+            pos.y = (float)extraout_s1;
+            pos.x = (float)extraout_s0;
+            pos.z = extraout_s2;
+            FlyGrenadeShotScript::ExplodeAndDestroy(__this_05,pos,*(void **)(iVar9 + 0x14));
             return;
           }
         }
@@ -137,61 +164,75 @@ void FLyGrenadeExplodeResponse::ReadData(int param_1,undefined4 param_2)
 // void FLyGrenadeExplodeResponse__ProcessLogic (FLyGrenadeExplodeResponse_o* __this, const MethodInfo* method);
 // RVA 0x1b3714
 
-void FLyGrenadeExplodeResponse::ProcessLogic(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FLyGrenadeExplodeResponse::ProcessLogic(FLyGrenadeExplodeResponse *__this,void *method)
 
 {
-  undefined1 uVar1;
-  int iVar2;
+  byte bVar1;
+  bool bVar2;
   int iVar3;
-  undefined4 uVar4;
+  GameApp *__this_00;
+  GameWorld *__this_01;
+  RemotePlayer *__this_02;
+  void *pvVar4;
+  UnityEngine_Object *x;
+  FlyGrenadeShotScript *__this_03;
+  float extraout_s0;
+  undefined8 extraout_var;
+  UnityEngine_Vector3 pos;
   undefined4 uStack_1c;
   undefined4 *puStack_18;
   
   if (cRam0141e0b8 == '\x01') {
-    iVar2 = *(int *)PTR_DAT_0127cb14;
+    iVar3 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar2 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar2;
+    iVar3 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar3;
     cRam0141e0b8 = '\x01';
   }
-  if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
+  if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar2 = GameApp::GetInstance(0,0);
-  if (iVar2 != 0) {
-    iVar2 = GameApp::GetGameWorld(iVar2,0);
-    if (((iVar2 == 0) ||
-        (iVar2 = GameWorld::GetRemotePlayerByUserID(iVar2,*(undefined4 *)(param_1 + 0xc),0),
-        iVar2 == 0)) || (iVar3 = Player::get_FlyGrenadeDic(iVar2,0), iVar3 == 0)) {
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 != (GameApp *)0x0) {
+    __this_01 = GameApp::GetGameWorld(__this_00,(void *)0x0);
+    if (((__this_01 == (GameWorld *)0x0) ||
+        (__this_02 = GameWorld::GetRemotePlayerByUserID(__this_01,__this->ownerId,(void *)0x0),
+        __this_02 == (RemotePlayer *)0x0)) ||
+       (pvVar4 = Player::get_FlyGrenadeDic((Player *)__this_02,(void *)0x0), pvVar4 == (void *)0x0))
+    {
       return;
     }
-    iVar3 = Player::get_FlyGrenadeDic(iVar2,0);
-    if (iVar3 != 0) {
-      uVar1 = *(undefined1 *)(param_1 + 0x10);
+    pvVar4 = Player::get_FlyGrenadeDic((Player *)__this_02,(void *)0x0);
+    if (pvVar4 != (void *)0x0) {
+      bVar1 = __this->id;
       func_0x00e97d5c(&uStack_1c,0x13);
-      iVar3 = (*(code *)*puStack_18)(uStack_1c,uVar1);
+      iVar3 = (*(code *)*puStack_18)(uStack_1c,bVar1);
       if (iVar3 != 1) {
         return;
       }
-      iVar3 = Player::get_FlyGrenadeDic(iVar2,0);
-      if (iVar3 != 0) {
-        uVar1 = *(undefined1 *)(param_1 + 0x10);
+      pvVar4 = Player::get_FlyGrenadeDic((Player *)__this_02,(void *)0x0);
+      if (pvVar4 != (void *)0x0) {
+        bVar1 = __this->id;
         func_0x00e97d5c(&uStack_1c,0x14);
-        uVar4 = (*(code *)*puStack_18)(uStack_1c,uVar1);
-        iVar3 = UnityEngine.Object::op_Inequality(0,uVar4,0,0);
-        if (iVar3 != 1) {
+        x = (UnityEngine_Object *)(*(code *)*puStack_18)(uStack_1c,bVar1);
+        bVar2 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+        if (!bVar2) {
           return;
         }
-        iVar2 = Player::get_FlyGrenadeDic(iVar2,0);
-        if (iVar2 != 0) {
-          uVar1 = *(undefined1 *)(param_1 + 0x10);
+        pvVar4 = Player::get_FlyGrenadeDic((Player *)__this_02,(void *)0x0);
+        if (pvVar4 != (void *)0x0) {
+          bVar1 = __this->id;
           func_0x00e97d5c(&uStack_1c,0x14);
-          iVar2 = (*(code *)*puStack_18)(uStack_1c,uVar1);
-          if (iVar2 != 0) {
-            FlyGrenadeShotScript::ExplodeAndDestroy
-                      (iVar2,*(undefined4 *)(param_1 + 0x14),*(undefined4 *)(param_1 + 0x18),
-                       *(undefined4 *)(param_1 + 0x1c),0);
+          __this_03 = (FlyGrenadeShotScript *)(*(code *)*puStack_18)(uStack_1c,bVar1);
+          pos.y = (float)(int)extraout_var;
+          pos.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+          pos.x = extraout_s0;
+          if (__this_03 != (FlyGrenadeShotScript *)0x0) {
+            FlyGrenadeShotScript::ExplodeAndDestroy(__this_03,pos,(void *)(__this->pos).x);
             return;
           }
         }

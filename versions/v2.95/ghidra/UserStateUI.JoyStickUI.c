@@ -1,10 +1,12 @@
 // UserStateUI.JoyStickUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UserStateUI_JoyStickUI___ctor (UserStateUI_JoyStickUI_o* __this, const MethodInfo* method);
 // RVA 0x239c70
 
-void UserStateUI.JoyStickUI::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.JoyStickUI::_ctor(UserStateUI_JoyStickUI *__this,void *method)
 
 {
   return;
@@ -15,15 +17,19 @@ void UserStateUI.JoyStickUI::_ctor(void)
 // UnityEngine_Vector2_o UserStateUI_JoyStickUI__get_MoveJoyStickCenter (UserStateUI_JoyStickUI_o* __this, const MethodInfo* method);
 // RVA 0x239c78
 
-void UserStateUI.JoyStickUI::get_MoveJoyStickCenter(undefined4 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector2
+UserStateUI.JoyStickUI::get_MoveJoyStickCenter(UserStateUI_JoyStickUI *__this,void *method)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
+  UnityEngine_Vector2 in_d0;
   
-  uVar1 = *(undefined4 *)(param_2 + 0x10);
-  *param_1 = *(undefined4 *)(param_2 + 0xc);
-  param_1[1] = uVar1;
-  return;
+  pvVar1 = *(void **)((int)method + 0x10);
+  __this->klass = *(void **)((int)method + 0xc);
+  __this->monitor = pvVar1;
+  return in_d0;
 }
 
 
@@ -31,12 +37,16 @@ void UserStateUI.JoyStickUI::get_MoveJoyStickCenter(undefined4 *param_1,int para
 // void UserStateUI_JoyStickUI__set_MoveJoyStickCenter (UserStateUI_JoyStickUI_o* __this, UnityEngine_Vector2_o value, const MethodInfo* method);
 // RVA 0x239c84
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UserStateUI.JoyStickUI::set_MoveJoyStickCenter
-               (int param_1,undefined4 param_2,undefined4 param_3)
+               (UserStateUI_JoyStickUI *__this,UnityEngine_Vector2 value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
-  *(undefined4 *)(param_1 + 0x10) = param_3;
+  float in_r2;
+  
+  (__this-><MoveJoyStickCenter>k__BackingField).x = (float)method;
+  (__this-><MoveJoyStickCenter>k__BackingField).y = in_r2;
   return;
 }
 
@@ -45,15 +55,19 @@ void UserStateUI.JoyStickUI::set_MoveJoyStickCenter
 // UnityEngine_Vector2_o UserStateUI_JoyStickUI__get_ShootJoyStickCenter (UserStateUI_JoyStickUI_o* __this, const MethodInfo* method);
 // RVA 0x239c90
 
-void UserStateUI.JoyStickUI::get_ShootJoyStickCenter(undefined4 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector2
+UserStateUI.JoyStickUI::get_ShootJoyStickCenter(UserStateUI_JoyStickUI *__this,void *method)
 
 {
-  undefined4 uVar1;
+  void *pvVar1;
+  UnityEngine_Vector2 in_d0;
   
-  uVar1 = *(undefined4 *)(param_2 + 0x18);
-  *param_1 = *(undefined4 *)(param_2 + 0x14);
-  param_1[1] = uVar1;
-  return;
+  pvVar1 = *(void **)((int)method + 0x18);
+  __this->klass = *(void **)((int)method + 0x14);
+  __this->monitor = pvVar1;
+  return in_d0;
 }
 
 
@@ -61,12 +75,16 @@ void UserStateUI.JoyStickUI::get_ShootJoyStickCenter(undefined4 *param_1,int par
 // void UserStateUI_JoyStickUI__set_ShootJoyStickCenter (UserStateUI_JoyStickUI_o* __this, UnityEngine_Vector2_o value, const MethodInfo* method);
 // RVA 0x239c9c
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UserStateUI.JoyStickUI::set_ShootJoyStickCenter
-               (int param_1,undefined4 param_2,undefined4 param_3)
+               (UserStateUI_JoyStickUI *__this,UnityEngine_Vector2 value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
-  *(undefined4 *)(param_1 + 0x18) = param_3;
+  float in_r2;
+  
+  (__this-><ShootJoyStickCenter>k__BackingField).x = (float)method;
+  (__this-><ShootJoyStickCenter>k__BackingField).y = in_r2;
   return;
 }
 
@@ -75,10 +93,14 @@ void UserStateUI.JoyStickUI::set_ShootJoyStickCenter
 // float UserStateUI_JoyStickUI__get_Radius (UserStateUI_JoyStickUI_o* __this, const MethodInfo* method);
 // RVA 0x239ca8
 
-undefined4 UserStateUI.JoyStickUI::get_Radius(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UserStateUI.JoyStickUI::get_Radius(UserStateUI_JoyStickUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x1c);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -86,10 +108,12 @@ undefined4 UserStateUI.JoyStickUI::get_Radius(int param_1)
 // void UserStateUI_JoyStickUI__set_Radius (UserStateUI_JoyStickUI_o* __this, float value, const MethodInfo* method);
 // RVA 0x239cac
 
-void UserStateUI.JoyStickUI::set_Radius(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.JoyStickUI::set_Radius(UserStateUI_JoyStickUI *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x1c) = param_2;
+  __this-><Radius>k__BackingField = (float)method;
   return;
 }
 

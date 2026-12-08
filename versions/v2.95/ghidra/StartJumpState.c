@@ -1,10 +1,12 @@
 // StartJumpState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void StartJumpState___ctor (StartJumpState_o* __this, const MethodInfo* method);
 // RVA 0x1460fc
 
-void StartJumpState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StartJumpState::_ctor(StartJumpState *__this,void *method)
 
 {
   return;
@@ -15,13 +17,16 @@ void StartJumpState::_ctor(void)
 // void StartJumpState__NextState (StartJumpState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x146104
 
-ulonglong StartJumpState::NextState(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StartJumpState::NextState
+               (StartJumpState *__this,Enemy *enemy,float deltaTime,Player *player,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  ulonglong uVar4;
+  float extraout_s0;
   undefined4 uStack_18;
   undefined4 *puStack_14;
   
@@ -31,16 +36,17 @@ ulonglong StartJumpState::NextState(undefined4 param_1,int param_2)
     uVar2 = func_0x00e8e7f8(0x22f);
     *(undefined4 *)PTR_DAT_0127dca8 = uVar2;
     cRam0141d608 = '\x01';
+    deltaTime = extraout_s0;
   }
-  if (param_2 == 0) {
-    uVar4 = func_0x00e899f0();
-    return uVar4;
+  if (enemy == (Enemy *)0x0) {
+    func_0x00e899f0(deltaTime);
+    return;
   }
-  iVar3 = Enemy::get_HP(param_2,0);
+  iVar3 = Enemy::get_HP(enemy,(void *)0x0);
   if (0 < iVar3) {
-    return (ulonglong)*(uint *)(param_2 + 0xc);
+    return;
   }
-  func_0x00e97d5c(&uStack_18,0x1f,param_2);
+  func_0x00e97d5c(&uStack_18,0x1f,enemy);
   (*(code *)*puStack_14)(uStack_18);
   puVar1 = PTR_DAT_0127cac4;
   if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
@@ -48,9 +54,9 @@ ulonglong StartJumpState::NextState(undefined4 param_1,int param_2)
     func_0x00e97f1c();
   }
   uVar2 = *(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0x14);
-  func_0x00e97d5c(&uStack_18,0xd,param_2);
-  uVar4 = (*(code *)*puStack_14)(uStack_18,uVar2);
-  return uVar4;
+  func_0x00e97d5c(&uStack_18,0xd,enemy);
+  (*(code *)*puStack_14)(uStack_18,uVar2);
+  return;
 }
 
 
@@ -58,7 +64,9 @@ ulonglong StartJumpState::NextState(undefined4 param_1,int param_2)
 // void StartJumpState__OnHit (StartJumpState_o* __this, Enemy_o* enemy, const MethodInfo* method);
 // RVA 0x1461bc
 
-void StartJumpState::OnHit(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StartJumpState::OnHit(StartJumpState *__this,Enemy *enemy,void *method)
 
 {
   return;

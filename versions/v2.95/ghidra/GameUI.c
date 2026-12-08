@@ -1,15 +1,18 @@
 // GameUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void GameUI___ctor (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x236cbc
 
-void GameUI::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::_ctor(UIHUDPause *__this,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
+  void *pvVar4;
   
   if (cRam0141ea00 == '\0') {
     uVar2 = func_0x00e8e7f8(0x415);
@@ -33,26 +36,26 @@ void GameUI::_ctor(int param_1)
     iVar3 = *(int *)puVar1;
   }
   puVar1 = PTR_DAT_0127f2a0;
-  *(undefined4 *)(param_1 + 0x18) = **(undefined4 **)(iVar3 + 0x50);
+  __this->mGameSubUI = (GameSubUI *)**(undefined4 **)(iVar3 + 0x50);
   iVar3 = *(int *)puVar1;
   if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
     func_0x00e97f1c();
     iVar3 = *(int *)puVar1;
   }
   puVar1 = PTR_DAT_0127f480;
-  *(undefined4 *)(param_1 + 0x24) = **(undefined4 **)(iVar3 + 0x50);
-  uVar2 = func_0x00e919f4(*(undefined4 *)puVar1);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar2,*(undefined4 *)PTR_DAT_0127f428);
-  *(undefined4 *)(param_1 + 0x28) = uVar2;
-  uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127f484);
-  System.Collections.Generic.List<Cookie>::_ctor(uVar2,*(undefined4 *)PTR_DAT_0127f42c);
-  *(undefined4 *)(param_1 + 0x2c) = uVar2;
+  __this->mGameUIListener = (void *)**(undefined4 **)(iVar3 + 0x50);
+  pvVar4 = (void *)func_0x00e919f4(*(undefined4 *)puVar1);
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar4,*(void **)PTR_DAT_0127f428);
+  __this->mTouchList = pvVar4;
+  pvVar4 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127f484);
+  System.Collections.Generic.List<Cookie>::_ctor(pvVar4,*(void **)PTR_DAT_0127f42c);
+  __this->mComponentList = pvVar4;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -61,7 +64,9 @@ void GameUI::_ctor(int param_1)
 // void GameUI__OnInit (GameUI_o* __this, GameUIBundle_o* bundle, const MethodInfo* method);
 // RVA 0x23703c
 
-void GameUI::OnInit(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::OnInit(GameUI *__this,GameUIBundle *bundle,void *method)
 
 {
   return;
@@ -72,7 +77,9 @@ void GameUI::OnInit(void)
 // void GameUI__SetListener (GameUI_o* __this, GameUIListener_o* listener, const MethodInfo* method);
 // RVA 0x237040
 
-void GameUI::SetListener(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::SetListener(GameUI *__this,void *listener,void *method)
 
 {
   undefined *puVar1;
@@ -85,8 +92,8 @@ void GameUI::SetListener(int param_1,int param_2)
     cRam0141ea04 = '\x01';
   }
   puVar1 = PTR_DAT_0127f2a0;
-  if (param_2 != 0) {
-    *(int *)(param_1 + 0x24) = param_2;
+  if (listener != (void *)0x0) {
+    __this->mGameUIListener = listener;
     return;
   }
   iVar3 = *(int *)PTR_DAT_0127f2a0;
@@ -94,7 +101,7 @@ void GameUI::SetListener(int param_1,int param_2)
     func_0x00e97f1c();
     iVar3 = *(int *)puVar1;
   }
-  *(undefined4 *)(param_1 + 0x24) = **(undefined4 **)(iVar3 + 0x50);
+  __this->mGameUIListener = (void *)**(undefined4 **)(iVar3 + 0x50);
   return;
 }
 
@@ -103,7 +110,9 @@ void GameUI::SetListener(int param_1,int param_2)
 // void GameUI__OnUIUpdate (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x23724c
 
-void GameUI::OnUIUpdate(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::OnUIUpdate(GameUI *__this,void *method)
 
 {
   return;
@@ -114,10 +123,12 @@ void GameUI::OnUIUpdate(void)
 // int32_t GameUI__get_UIStatus (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x237514
 
-undefined4 GameUI::get_UIStatus(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int GameUI::get_UIStatus(GameUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this->mUIStatus;
 }
 
 
@@ -125,7 +136,9 @@ undefined4 GameUI::get_UIStatus(int param_1)
 // void GameUI__OnHide (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x2375d4
 
-void GameUI::OnHide(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::OnHide(GameUI *__this,void *method)
 
 {
   return;
@@ -136,7 +149,9 @@ void GameUI::OnHide(void)
 // void GameUI__OnShow (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x2375f4
 
-void GameUI::OnShow(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::OnShow(GameUI *__this,void *method)
 
 {
   return;
@@ -147,84 +162,81 @@ void GameUI::OnShow(void)
 // void GameUI__AddComponent (GameUI_o* __this, ComponentUI_o* componentUI, const MethodInfo* method);
 // RVA 0x23775c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * GameUI::AddComponent(int param_1,undefined4 param_2)
+void GameUI::AddComponent(GameUI *__this,ComponentUI *componentUI,void *method)
 
 {
   bool bVar1;
-  int *piVar2;
+  int iVar2;
   int iVar3;
-  undefined8 uVar4;
+  int *piVar4;
+  undefined8 uVar5;
   undefined1 auStack_c0 [4];
   int iStack_bc;
   undefined1 auStack_b8 [4];
   undefined1 auStack_b4 [4];
   undefined4 uStack_b0;
   undefined *puStack_9c;
-  int iStack_98;
+  undefined *puStack_98;
   int **ppiStack_94;
-  int iStack_90;
+  undefined *puStack_90;
   undefined1 *puStack_8c;
   int *piStack_20;
   undefined4 uStack_1c;
   int iStack_18;
   undefined4 *puStack_14;
   
-  piVar2 = (int *)UnityEngine.Object::op_Inequality(0,param_2,0,0);
-  if (piVar2 != (int *)0x1) {
-    return piVar2;
-  }
-  if (*(int *)(param_1 + 0x2c) != 0) {
-    func_0x00e97d5c(&iStack_18,0x18);
-    piVar2 = (int *)(*(code *)*puStack_14)(iStack_18,param_2);
-    if (piVar2 != (int *)0x0) {
-      return piVar2;
-    }
-    if (*(int *)(param_1 + 0x2c) != 0) {
-      func_0x00e97d5c(&iStack_18,0x16);
-      piVar2 = (int *)(*(code *)*puStack_14)(iStack_18,param_2);
-      return piVar2;
-    }
-  }
-  uVar4 = func_0x00e899f0();
-  iVar3 = (int)((ulonglong)uVar4 >> 0x20);
-  piVar2 = (int *)uVar4;
-  uStack_1c = 0x23b7ab;
-  ppiStack_94 = &piStack_20;
-  puStack_8c = auStack_c0;
-  iStack_98 = _DAT_0023b8d4 + 0x23b7de;
-  puStack_9c = PTR____gxx_personality_sj0_0127c070;
-  iStack_90 = (_DAT_0023b8d8 | 1) + 0x23b7f2;
-  piStack_20 = (int *)((int)register0x00000054 + -8);
-  __Unwind_SjLj_Register(auStack_b4);
-  if (piVar2 != (int *)0x0) {
-    if (*piVar2 == iVar3) goto LAB_0023b83a;
-    uStack_b0 = 0xffffffff;
-    func_0x00e89e94(&iStack_bc,*(undefined4 *)(*piVar2 + 0x18),iVar3);
-    uStack_b0 = 1;
-    func_0x00e89b0c(iStack_bc);
-    uStack_b0 = 2;
-    func_0x00e89944();
-    if ((undefined *)(iStack_bc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar2 = (int *)(iStack_bc + -4);
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar2);
-        iVar3 = *piVar2;
-        bVar1 = (bool)hasExclusiveAccess(piVar2);
-      } while (!bVar1);
-      *piVar2 = iVar3 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar3 < 1) {
-        __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_bc + -0xc),auStack_b8);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)componentUI,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    if (__this->mComponentList == (void *)0x0) {
+LAB_0023b7a6:
+      uVar5 = func_0x00e899f0();
+      iVar2 = (int)((ulonglong)uVar5 >> 0x20);
+      uStack_1c = 0x23b7ab;
+      ppiStack_94 = &piStack_20;
+      puStack_8c = auStack_c0;
+      puStack_9c = PTR____gxx_personality_sj0_0127c070;
+      puStack_98 = &UNK_0125b770;
+      puStack_90 = &UNK_0023b87d;
+      piStack_20 = (int *)((int)register0x00000054 + -8);
+      __Unwind_SjLj_Register(auStack_b4);
+      if (((int *)uVar5 != (int *)0x0) && (iVar3 = *(int *)uVar5, iVar3 != iVar2)) {
+        uStack_b0 = 0xffffffff;
+        func_0x00e89e94(&iStack_bc,*(undefined4 *)(iVar3 + 0x18),iVar2);
+        uStack_b0 = 1;
+        func_0x00e89b0c(iStack_bc);
+        uStack_b0 = 2;
+        func_0x00e89944();
+        if ((undefined *)(iStack_bc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
+          piVar4 = (int *)(iStack_bc + -4);
+          DataMemoryBarrier(0x1b);
+          do {
+            ExclusiveAccess(piVar4);
+            iVar2 = *piVar4;
+            bVar1 = (bool)hasExclusiveAccess(piVar4);
+          } while (!bVar1);
+          *piVar4 = iVar2 + -1;
+          DataMemoryBarrier(0x1b);
+          if (iVar2 < 1) {
+            __ZNSs4_Rep10_M_destroyERKSaIcE((undefined *)(iStack_bc + -0xc),auStack_b8);
+          }
+        }
       }
+      __Unwind_SjLj_Unregister(auStack_b4);
+      return;
+    }
+    func_0x00e97d5c(&iStack_18,0x18);
+    iVar2 = (*(code *)*puStack_14)(iStack_18,componentUI);
+    if (iVar2 == 0) {
+      if (__this->mComponentList == (void *)0x0) goto LAB_0023b7a6;
+      func_0x00e97d5c(&iStack_18,0x16);
+      (*(code *)*puStack_14)(iStack_18,componentUI);
     }
   }
-  piVar2 = (int *)0x0;
-LAB_0023b83a:
-  __Unwind_SjLj_Unregister(auStack_b4);
-  return piVar2;
+  return;
 }
 
 
@@ -232,7 +244,9 @@ LAB_0023b83a:
 // void GameUI__AddTouchEvent (GameUI_o* __this, GameUITouchEvent_o* touchEvent, const MethodInfo* method);
 // RVA 0x237ab0
 
-void GameUI::AddTouchEvent(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::AddTouchEvent(GameUI *__this,GameUITouchEvent *touchEvent,void *method)
 
 {
   undefined4 uVar1;
@@ -243,7 +257,7 @@ void GameUI::AddTouchEvent(int param_1,undefined4 param_2)
   undefined4 uStack_14;
   undefined4 uStack_10;
   
-  if (*(int *)(param_1 + 0x28) == 0) {
+  if (__this->mTouchList == (void *)0x0) {
     uVar1 = func_0x00e899f0();
     uStack_18 = 0x23bad7;
     iStack_1c = (int)register0x00000054 + -8;
@@ -252,7 +266,7 @@ void GameUI::AddTouchEvent(int param_1,undefined4 param_2)
     return;
   }
   func_0x00e97d5c(&uStack_14,0x16);
-  (*(code *)*uStack_10)(uStack_14,param_2);
+  (*(code *)*uStack_10)(uStack_14,touchEvent);
   return;
 }
 
@@ -261,11 +275,13 @@ void GameUI::AddTouchEvent(int param_1,undefined4 param_2)
 // void GameUI__InitUI (GameUI_o* __this, int32_t uiStatus, const MethodInfo* method);
 // RVA 0x237ed8
 
-void GameUI::InitUI(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::InitUI(GameUI *__this,int uiStatus,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x20) = 0;
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this->mIsRemoveSubUI = false;
+  __this->mUIStatus = uiStatus;
   return;
 }
 
@@ -274,10 +290,12 @@ void GameUI::InitUI(int param_1,undefined4 param_2)
 // void GameUI__SetGameUIBundle (GameUI_o* __this, GameUIBundle_o* bundle, const MethodInfo* method);
 // RVA 0x237ee4
 
-void GameUI::SetGameUIBundle(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::SetGameUIBundle(GameUI *__this,GameUIBundle *bundle,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this->mGameUIBundle = bundle;
   return;
 }
 
@@ -286,11 +304,13 @@ void GameUI::SetGameUIBundle(int param_1,undefined4 param_2)
 // void GameUI__LoadSubUI (GameUI_o* __this, GameSubUI_o* gameSubUI, const MethodInfo* method);
 // RVA 0x237ee8
 
-void GameUI::LoadSubUI(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::LoadSubUI(GameUI *__this,GameSubUI *gameSubUI,void *method)
 
 {
-  if (param_2 != 0) {
-    *(int *)(param_1 + 0x1c) = param_2;
+  if (gameSubUI != (GameSubUI *)0x0) {
+    __this->mNextGameSubUI = gameSubUI;
   }
   return;
 }
@@ -300,10 +320,12 @@ void GameUI::LoadSubUI(int param_1,int param_2)
 // void GameUI__RemoveSubUI (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x237ef0
 
-void GameUI::RemoveSubUI(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::RemoveSubUI(GameUI *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x20) = 1;
+  __this->mIsRemoveSubUI = true;
   return;
 }
 
@@ -314,21 +336,25 @@ void GameUI::RemoveSubUI(int param_1)
 
 /* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Removing unreachable block (ram,0x0023c3e6) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void GameUI::Update(undefined *param_1)
+void GameUI::Update(GameUI *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  uint uVar3;
-  undefined *unaff_r6;
+  bool bVar1;
+  undefined4 uVar2;
+  int iVar3;
+  UnityEngine_GUILayoutEntry *pUVar4;
+  GameSubUI *pGVar5;
+  GameUIBundle *pGVar6;
+  uint uVar7;
+  GameUI *unaff_r6;
   undefined4 unaff_r8;
   undefined1 auStack_110 [8];
   undefined4 *puStack_108;
   undefined4 *puStack_104;
   undefined4 *puStack_100;
-  undefined4 *puStack_fc;
+  UnityEngine_GUILayoutEntry *pUStack_fc;
   undefined4 uStack_f8;
   undefined4 uStack_f4;
   undefined4 uStack_f0;
@@ -353,59 +379,59 @@ void GameUI::Update(undefined *param_1)
   undefined4 *puStack_a4;
   undefined4 uStack_a0;
   undefined4 *puStack_9c;
-  undefined *puStack_98;
+  GameUI *pGStack_98;
   undefined1 auStack_94 [4];
-  undefined *puStack_90;
+  GameUI *pGStack_90;
   undefined *puStack_7c;
-  int iStack_78;
+  undefined *puStack_78;
   undefined1 *puStack_74;
-  int iStack_70;
+  undefined *puStack_70;
   undefined1 *puStack_6c;
   undefined1 auStack_68 [8];
   
   puStack_74 = auStack_68 + 0x60;
   puStack_6c = auStack_110;
-  uVar3 = (uint)bRam0141ea08;
-  iStack_78 = _DAT_0023c4d8 + 0x23bf34;
+  uVar7 = (uint)bRam0141ea08;
   puStack_7c = PTR____gxx_personality_sj0_0127c070;
-  iStack_70 = (_DAT_0023c4dc | 1) + 0x23bf48;
-  puStack_98 = param_1;
+  puStack_78 = &UNK_0125b778;
+  puStack_70 = &UNK_0023c34f;
+  pGStack_98 = __this;
   __Unwind_SjLj_Register(auStack_94);
-  if (uVar3 == 0) {
-    uVar3 = 0xffffffff;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e7f8(0x419);
-    *(undefined4 *)PTR_DAT_0127f354 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e7f8(7);
-    *(undefined4 *)PTR_DAT_0127c314 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e7f8(0x415);
-    *(undefined4 *)PTR_DAT_0127f29c = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e7f8(0x41a);
-    *(undefined4 *)PTR_DAT_0127f3b0 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e7f8(0x41b);
-    *(undefined4 *)PTR_DAT_0127f358 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e864(0x8000021a);
-    *(undefined4 *)PTR_DAT_0127f3e0 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e864(0x8000021b);
-    *(undefined4 *)PTR_DAT_0127f304 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e864(0x8000021c);
-    *(undefined4 *)PTR_DAT_0127f2b4 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e864(0x8000021d);
-    *(undefined4 *)PTR_DAT_0127f3e4 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e864(0x8000021e);
-    *(undefined4 *)PTR_DAT_0127f308 = uVar1;
-    puStack_90 = (undefined *)0xffffffff;
-    uVar1 = func_0x00e8e864(0x8000021f);
-    *(undefined4 *)PTR_DAT_0127f2b8 = uVar1;
+  if (uVar7 == 0) {
+    uVar7 = 0xffffffff;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e7f8(0x419);
+    *(undefined4 *)PTR_DAT_0127f354 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e7f8(0x415);
+    *(undefined4 *)PTR_DAT_0127f29c = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e7f8(0x41a);
+    *(undefined4 *)PTR_DAT_0127f3b0 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e7f8(0x41b);
+    *(undefined4 *)PTR_DAT_0127f358 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e864(0x8000021a);
+    *(undefined4 *)PTR_DAT_0127f3e0 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e864(0x8000021b);
+    *(undefined4 *)PTR_DAT_0127f304 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e864(0x8000021c);
+    *(undefined4 *)PTR_DAT_0127f2b4 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e864(0x8000021d);
+    *(undefined4 *)PTR_DAT_0127f3e4 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e864(0x8000021e);
+    *(undefined4 *)PTR_DAT_0127f308 = uVar2;
+    pGStack_90 = (GameUI *)0xffffffff;
+    uVar2 = func_0x00e8e864(0x8000021f);
+    *(undefined4 *)PTR_DAT_0127f2b8 = uVar2;
     bRam0141ea08 = 1;
   }
   uStack_d4 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
@@ -416,154 +442,151 @@ void GameUI::Update(undefined *param_1)
   uStack_c4 = uStack_d4;
   uStack_c0 = uStack_d0;
   uStack_bc = uStack_cc;
-  if (puStack_98[0x30] == '\0') {
-    uVar3 = 0xffffffff;
-    puStack_90 = (undefined *)0xffffffff;
-    func_0x00e97d5c(&uStack_a0,9,puStack_98);
-    puStack_90 = (undefined *)0xffffffff;
-    iVar2 = (*(code *)*puStack_9c)(uStack_a0);
-    unaff_r6 = puStack_98;
-    if (iVar2 != 1) goto LAB_0023c480;
-    uVar1 = *(undefined4 *)(puStack_98 + 0x14);
-    puStack_90 = (undefined *)0xffffffff;
-    func_0x00e97d5c(&uStack_a0,4,puStack_98);
-    puStack_90 = (undefined *)0xffffffff;
-    (*(code *)*puStack_9c)(uStack_a0,uVar1);
-    *(undefined4 *)(unaff_r6 + 0x14) = 0;
-    puStack_98[0x30] = 1;
-    if (*(int *)(puStack_98 + 0x2c) != 0) {
-      puStack_90 = (undefined *)0xffffffff;
-      System.Collections.Generic.List<Cookie>::GetEnumerator
-                (&uStack_c8,*(int *)(puStack_98 + 0x2c),*(undefined4 *)PTR_DAT_0127f3e0);
+  if (pGStack_98->mIsStart == false) {
+    uVar7 = 0xffffffff;
+    pGStack_90 = (GameUI *)0xffffffff;
+    func_0x00e97d5c(&uStack_a0,9,pGStack_98);
+    pGStack_90 = (GameUI *)0xffffffff;
+    iVar3 = (*(code *)*puStack_9c)(uStack_a0);
+    unaff_r6 = pGStack_98;
+    if (iVar3 != 1) goto LAB_0023c480;
+    pGVar6 = pGStack_98->mGameUIBundle;
+    pGStack_90 = (GameUI *)0xffffffff;
+    func_0x00e97d5c(&uStack_a0,4,pGStack_98);
+    pGStack_90 = (GameUI *)0xffffffff;
+    (*(code *)*puStack_9c)(uStack_a0,pGVar6);
+    unaff_r6->mGameUIBundle = (GameUIBundle *)0x0;
+    pGStack_98->mIsStart = true;
+    if (pGStack_98->mComponentList != (void *)0x0) {
+      pGStack_90 = (GameUI *)0xffffffff;
+      System.Collections.Generic.List<Cookie>::GetEnumerator(&uStack_c8,pGStack_98->mComponentList);
       puStack_100 = (undefined4 *)PTR_DAT_0127f2b4;
-      puStack_fc = (undefined4 *)PTR_DAT_0127f304;
+      pUStack_fc = (UnityEngine_GUILayoutEntry *)PTR_DAT_0127f304;
       while( true ) {
-        puStack_90 = (undefined *)0x4;
-        iVar2 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                          (&uStack_c8,*puStack_100);
-        if (iVar2 != 1) break;
-        puStack_90 = (undefined *)0x5;
-        iVar2 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                          (&uStack_c8,*puStack_fc);
-        if (iVar2 == 0) {
-          puStack_90 = (undefined *)0x1;
+        pGStack_90 = (GameUI *)0x4;
+        bVar1 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                          (&uStack_c8,(void *)*puStack_100);
+        if (!bVar1) break;
+        pGStack_90 = (GameUI *)0x5;
+        pUVar4 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                           (&uStack_c8,pUStack_fc->klass);
+        if (pUVar4 == (UnityEngine_GUILayoutEntry *)0x0) {
+          pGStack_90 = (GameUI *)0x1;
           func_0x00e899f0();
         }
-        puStack_90 = (undefined *)0x2;
+        pGStack_90 = (GameUI *)0x2;
         func_0x00e97d5c(&uStack_b8,9);
-        puStack_90 = (undefined *)0x3;
+        pGStack_90 = (GameUI *)0x3;
         (*(code *)*puStack_b4)(uStack_b8);
       }
       unaff_r8 = 0;
-      unaff_r6 = (undefined *)0xffffffff;
+      unaff_r6 = (GameUI *)0xffffffff;
       uStack_e8 = uStack_c8;
       uStack_e4 = uStack_c4;
       uStack_e0 = uStack_c0;
       uStack_dc = uStack_bc;
-      puStack_90 = (undefined *)0xffffffff;
-      iVar2 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127f354);
-      if (iVar2 != 0) {
-        puStack_90 = (undefined *)0xffffffff;
+      pGStack_90 = (GameUI *)0xffffffff;
+      iVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127f354);
+      if (iVar3 != 0) {
+        pGStack_90 = (GameUI *)0xffffffff;
         func_0x00e97d9c(&uStack_a0,0,*(undefined4 *)PTR_DAT_0127c314);
-        puStack_90 = (undefined *)0xffffffff;
+        pGStack_90 = (GameUI *)0xffffffff;
         (*(code *)*puStack_9c)(uStack_a0);
         goto LAB_0023c480;
       }
       goto LAB_0023c4c6;
     }
 LAB_0023c4ac:
-    puStack_90 = (undefined *)0xffffffff;
+    pGStack_90 = (GameUI *)0xffffffff;
     func_0x00e899f0();
   }
   else {
-    puStack_90 = (undefined *)0xffffffff;
-    func_0x00e97d5c(&uStack_a0,5,puStack_98);
-    puStack_90 = (undefined *)0xffffffff;
+    pGStack_90 = (GameUI *)0xffffffff;
+    func_0x00e97d5c(&uStack_a0,5,pGStack_98);
+    pGStack_90 = (GameUI *)0xffffffff;
     (*(code *)*puStack_9c)(uStack_a0);
-    iVar2 = *(int *)(puStack_98 + 0x18);
-    if (puStack_98[0x20] != '\0') {
-      if (iVar2 == 0) goto LAB_0023c4ac;
-      puStack_90 = (undefined *)0xffffffff;
-      func_0x00e97d5c(&uStack_a0,5,iVar2);
-      puStack_90 = (undefined *)0xffffffff;
+    pGVar5 = pGStack_98->mGameSubUI;
+    if (pGStack_98->mIsRemoveSubUI != false) {
+      if (pGVar5 == (GameSubUI *)0x0) goto LAB_0023c4ac;
+      pGStack_90 = (GameUI *)0xffffffff;
+      func_0x00e97d5c(&uStack_a0,5,pGVar5);
+      pGStack_90 = (GameUI *)0xffffffff;
       (*(code *)*puStack_9c)(uStack_a0);
-      uVar3 = 0;
-      *(undefined4 *)(iVar2 + 8) = 0;
-      unaff_r6 = PTR_DAT_0127f29c;
-      iVar2 = *(int *)PTR_DAT_0127f29c;
-      if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
-        puStack_90 = (undefined *)0xffffffff;
+      uVar7 = 0;
+      pGVar5->GameUI = (GameUI *)0x0;
+      unaff_r6 = (GameUI *)PTR_DAT_0127f29c;
+      iVar3 = *(int *)PTR_DAT_0127f29c;
+      if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
+        pGStack_90 = (GameUI *)0xffffffff;
         func_0x00e97f1c();
-        iVar2 = *(int *)unaff_r6;
+        iVar3 = *(int *)unaff_r6;
       }
-      iVar2 = **(int **)(iVar2 + 0x50);
-      *(int *)(puStack_98 + 0x18) = iVar2;
-      puStack_98[0x20] = 0;
+      pGVar5 = (GameSubUI *)**(undefined4 **)(iVar3 + 0x50);
+      pGStack_98->mGameSubUI = pGVar5;
+      pGStack_98->mIsRemoveSubUI = false;
     }
-    if (iVar2 == 0) goto LAB_0023c4ac;
-    uVar3 = 0xffffffff;
-    if (*(int *)(puStack_98 + 0x1c) == 0) {
-      puStack_90 = (undefined *)0xffffffff;
-      func_0x00e97d5c(&uStack_a0,6,iVar2);
-      puStack_90 = (undefined *)0xffffffff;
+    if (pGVar5 == (GameSubUI *)0x0) goto LAB_0023c4ac;
+    uVar7 = 0xffffffff;
+    if (pGStack_98->mNextGameSubUI == (GameSubUI *)0x0) {
+      pGStack_90 = (GameUI *)0xffffffff;
+      func_0x00e97d5c(&uStack_a0,6,pGVar5);
+      pGStack_90 = (GameUI *)0xffffffff;
       (*(code *)*puStack_9c)(uStack_a0);
 LAB_0023c262:
-      if (*(int *)(puStack_98 + 0x28) != 0) {
-        puStack_90 = (undefined *)0xffffffff;
-        System.Collections.Generic.List<Cookie>::GetEnumerator
-                  (&uStack_d8,*(int *)(puStack_98 + 0x28),*(undefined4 *)PTR_DAT_0127f3e4);
+      if (pGStack_98->mTouchList != (void *)0x0) {
+        pGStack_90 = (GameUI *)0xffffffff;
+        System.Collections.Generic.List<Cookie>::GetEnumerator(&uStack_d8,pGStack_98->mTouchList);
         puStack_108 = (undefined4 *)PTR_DAT_0127f2b8;
         puStack_104 = (undefined4 *)PTR_DAT_0127f308;
         puStack_100 = (undefined4 *)PTR_DAT_0127f3b0;
         while( true ) {
-          puStack_90 = (undefined *)0xd;
-          iVar2 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
-                            (&uStack_d8,*puStack_108);
-          if (iVar2 != 1) break;
-          puStack_90 = (undefined *)0xe;
-          puStack_fc = (undefined4 *)
-                       System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
-                                 (&uStack_d8,*puStack_104);
-          if (*(int *)(puStack_98 + 0x24) == 0) {
-            puStack_90 = (undefined *)0x6;
+          pGStack_90 = (GameUI *)0xd;
+          bVar1 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                            (&uStack_d8,(void *)*puStack_108);
+          if (!bVar1) break;
+          pGStack_90 = (GameUI *)0xe;
+          pUStack_fc = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                                 (&uStack_d8,(void *)*puStack_104);
+          if (pGStack_98->mGameUIListener == (void *)0x0) {
+            pGStack_90 = (GameUI *)0x6;
             func_0x00e899f0();
           }
-          puStack_90 = (undefined *)0x7;
+          pGStack_90 = (GameUI *)0x7;
           func_0x00e97d9c(&uStack_b0,0,*puStack_100);
-          puStack_90 = (undefined *)0x8;
-          (*(code *)*puStack_ac)(uStack_b0,puStack_fc);
-          iVar2 = *(int *)(puStack_98 + 0x18);
-          if (iVar2 == 0) {
-            puStack_90 = (undefined *)0x9;
-            iVar2 = func_0x00e899f0();
+          pGStack_90 = (GameUI *)0x8;
+          (*(code *)*puStack_ac)(uStack_b0,pUStack_fc);
+          pGVar5 = pGStack_98->mGameSubUI;
+          if (pGVar5 == (GameSubUI *)0x0) {
+            pGStack_90 = (GameUI *)0x9;
+            pGVar5 = (GameSubUI *)func_0x00e899f0();
           }
-          if (*(int *)(iVar2 + 0xc) == 0) {
-            puStack_90 = (undefined *)0xa;
+          if (pGVar5->mGameUIListener == (void *)0x0) {
+            pGStack_90 = (GameUI *)0xa;
             func_0x00e899f0();
           }
-          puStack_90 = (undefined *)0xb;
+          pGStack_90 = (GameUI *)0xb;
           func_0x00e97d9c(&uStack_a8,0,*puStack_100);
-          puStack_90 = (undefined *)0xc;
-          (*(code *)*puStack_a4)(uStack_a8,puStack_fc);
+          pGStack_90 = (GameUI *)0xc;
+          (*(code *)*puStack_a4)(uStack_a8,pUStack_fc);
         }
         unaff_r8 = 0;
-        uVar3 = 1;
-        unaff_r6 = (undefined *)0xffffffff;
+        uVar7 = 1;
+        unaff_r6 = (GameUI *)0xffffffff;
         uStack_f8 = uStack_d8;
         uStack_f4 = uStack_d4;
         uStack_f0 = uStack_d0;
         uStack_ec = uStack_cc;
-        puStack_90 = (undefined *)0xffffffff;
-        iVar2 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127f358);
-        if (iVar2 == 0) goto LAB_0023c4c6;
-        puStack_90 = (undefined *)0xffffffff;
+        pGStack_90 = (GameUI *)0xffffffff;
+        iVar3 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127f358);
+        if (iVar3 == 0) goto LAB_0023c4c6;
+        pGStack_90 = (GameUI *)0xffffffff;
         func_0x00e97d9c(&uStack_a0,0,*(undefined4 *)PTR_DAT_0127c314);
-        puStack_90 = (undefined *)0xffffffff;
+        pGStack_90 = (GameUI *)0xffffffff;
         (*(code *)*puStack_9c)(uStack_a0);
-        if (*(int *)(puStack_98 + 0x28) != 0) {
-          puStack_90 = (undefined *)0xffffffff;
+        if (pGStack_98->mTouchList != (void *)0x0) {
+          pGStack_90 = (GameUI *)0xffffffff;
           func_0x00e97d5c(&uStack_a0,0x17);
-          puStack_90 = (undefined *)0xffffffff;
+          pGStack_90 = (GameUI *)0xffffffff;
           (*(code *)*puStack_9c)(uStack_a0);
 LAB_0023c480:
           __Unwind_SjLj_Unregister(auStack_94);
@@ -572,32 +595,32 @@ LAB_0023c480:
       }
       goto LAB_0023c4ac;
     }
-    puStack_90 = (undefined *)0xffffffff;
-    func_0x00e97d5c(&uStack_a0,5,iVar2);
-    puStack_90 = (undefined *)0xffffffff;
+    pGStack_90 = (GameUI *)0xffffffff;
+    func_0x00e97d5c(&uStack_a0,5,pGVar5);
+    pGStack_90 = (GameUI *)0xffffffff;
     (*(code *)*puStack_9c)(uStack_a0);
-    unaff_r6 = (undefined *)0x0;
-    *(undefined4 *)(iVar2 + 8) = 0;
-    iVar2 = *(int *)(puStack_98 + 0x1c);
-    *(int *)(puStack_98 + 0x18) = iVar2;
-    if (iVar2 != 0) {
-      *(undefined **)(iVar2 + 8) = puStack_98;
-      puStack_90 = (undefined *)0xffffffff;
+    unaff_r6 = (GameUI *)0x0;
+    pGVar5->GameUI = (GameUI *)0x0;
+    pGVar5 = pGStack_98->mNextGameSubUI;
+    pGStack_98->mGameSubUI = pGVar5;
+    if (pGVar5 != (GameSubUI *)0x0) {
+      pGVar5->GameUI = pGStack_98;
+      pGStack_90 = (GameUI *)0xffffffff;
       func_0x00e97d5c(&uStack_a0,4);
-      puStack_90 = (undefined *)0xffffffff;
+      pGStack_90 = (GameUI *)0xffffffff;
       (*(code *)*puStack_9c)(uStack_a0);
-      *(undefined4 *)(puStack_98 + 0x1c) = 0;
+      pGStack_98->mNextGameSubUI = (GameSubUI *)0x0;
       goto LAB_0023c262;
     }
   }
-  puStack_90 = (undefined *)uVar3;
+  pGStack_90 = (GameUI *)uVar7;
   func_0x00e899f0();
-  puStack_90 = (undefined *)0xffffffff;
+  pGStack_90 = (GameUI *)0xffffffff;
   __Unwind_SjLj_Resume();
 LAB_0023c4c6:
-  puStack_90 = unaff_r6;
+  pGStack_90 = unaff_r6;
   func_0x00e899f0();
-  puStack_90 = (undefined *)0xffffffff;
+  pGStack_90 = (GameUI *)0xffffffff;
   func_0x00237844(unaff_r8);
                     /* WARNING: Bad instruction - Truncating control flow here */
   halt_baddata();
@@ -608,33 +631,37 @@ LAB_0023c4c6:
 // void GameUI__OnDestroy (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x2384e0
 
-void GameUI::OnDestroy(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::OnDestroy(GameUI *__this,void *method)
 
 {
-  int iVar1;
+  GameSubUI *pGVar1;
+  undefined8 uVar2;
   undefined4 uStack_1c;
   undefined4 *puStack_18;
   
-  if (*(int *)(param_1 + 0x28) != 0) {
+  uVar2 = CONCAT44(method,__this);
+  if (__this->mTouchList != (void *)0x0) {
     func_0x00e97d5c(&uStack_1c,0x17);
-    (*(code *)*puStack_18)(uStack_1c);
-    if (*(int *)(param_1 + 0x2c) != 0) {
+    uVar2 = (*(code *)*puStack_18)(uStack_1c);
+    if (__this->mComponentList != (void *)0x0) {
       func_0x00e97d5c(&uStack_1c,0x17);
-      (*(code *)*puStack_18)(uStack_1c);
-      iVar1 = *(int *)(param_1 + 0x18);
-      if (iVar1 != 0) {
-        func_0x00e97d5c(&uStack_1c,5,iVar1);
+      uVar2 = (*(code *)*puStack_18)(uStack_1c);
+      pGVar1 = __this->mGameSubUI;
+      if (pGVar1 != (GameSubUI *)0x0) {
+        func_0x00e97d5c(&uStack_1c,5,pGVar1);
         (*(code *)*puStack_18)(uStack_1c);
-        *(undefined4 *)(iVar1 + 8) = 0;
-        func_0x00e97d5c(&uStack_1c,6,param_1);
+        pGVar1->GameUI = (GameUI *)0x0;
+        func_0x00e97d5c(&uStack_1c,6,__this);
         (*(code *)*puStack_18)(uStack_1c);
-        *(undefined4 *)(param_1 + 0x18) = 0;
-        *(undefined4 *)(param_1 + 0x24) = 0;
+        __this->mGameSubUI = (GameSubUI *)0x0;
+        __this->mGameUIListener = (void *)0x0;
         return;
       }
     }
   }
-  func_0x00e899f0();
+  func_0x00e899f0((int)uVar2,(int)((ulonglong)uVar2 >> 0x20));
   return;
 }
 
@@ -643,7 +670,9 @@ void GameUI::OnDestroy(int param_1)
 // void GameUI__OnUIDestroy (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x238548
 
-void GameUI::OnUIDestroy(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::OnUIDestroy(GameUI *__this,void *method)
 
 {
   return;
@@ -654,47 +683,46 @@ void GameUI::OnUIDestroy(void)
 // void GameUI__Show (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x23854c
 
-undefined1 GameUI::Show(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::Show(GameUI *__this,void *method)
 
 {
-  undefined1 uVar1;
-  int iVar2;
+  int iVar1;
   undefined4 uStack_28;
   undefined4 *puStack_24;
-  int iStack_20;
+  GameUI *pGStack_20;
   int iStack_1c;
   undefined4 uStack_18;
   undefined4 uStack_14;
   undefined4 uStack_10;
   
-  if (*(char *)(param_1 + 0x30) != '\0') {
-    if (*(int *)(param_1 + 0x18) == 0) {
-      iVar2 = func_0x00e899f0();
+  if (__this->mIsStart != false) {
+    if (__this->mGameSubUI == (GameSubUI *)0x0) {
+      iVar1 = func_0x00e899f0();
       uStack_18 = 0x23c58f;
-      uVar1 = 0;
-      if (*(char *)(iVar2 + 0x30) != '\0') {
-        iStack_20 = param_1;
+      if (*(char *)(iVar1 + 0x30) != '\0') {
+        pGStack_20 = __this;
         iStack_1c = (int)register0x00000054 + -8;
-        if (*(int *)(iVar2 + 0x18) == 0) {
-          iVar2 = func_0x00e899f0();
-          return *(undefined1 *)(iVar2 + 0x31);
+        if (*(int *)(iVar1 + 0x18) == 0) {
+          func_0x00e899f0();
+          return;
         }
         func_0x00e97d5c(&uStack_28,8);
         (*(code *)*puStack_24)(uStack_28);
-        func_0x00e97d5c(&uStack_28,8,iVar2);
+        func_0x00e97d5c(&uStack_28,8,iVar1);
         (*(code *)*puStack_24)(uStack_28);
-        uVar1 = 1;
-        *(undefined1 *)(iVar2 + 0x31) = 1;
+        *(undefined1 *)(iVar1 + 0x31) = 1;
       }
-      return uVar1;
+      return;
     }
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*uStack_10)(uStack_14);
-    func_0x00e97d5c(&uStack_14,7,param_1);
+    func_0x00e97d5c(&uStack_14,7,__this);
     (*(code *)*uStack_10)(uStack_14);
-    *(undefined1 *)(param_1 + 0x31) = 0;
+    __this->mIsHide = false;
   }
-  return 0;
+  return;
 }
 
 
@@ -702,28 +730,26 @@ undefined1 GameUI::Show(int param_1)
 // void GameUI__Hide (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x238590
 
-undefined1 GameUI::Hide(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void GameUI::Hide(GameUI *__this,void *method)
 
 {
-  undefined1 uVar1;
-  int iVar2;
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  uVar1 = 0;
-  if (*(char *)(param_1 + 0x30) != '\0') {
-    if (*(int *)(param_1 + 0x18) == 0) {
-      iVar2 = func_0x00e899f0();
-      return *(undefined1 *)(iVar2 + 0x31);
+  if (__this->mIsStart != false) {
+    if (__this->mGameSubUI == (GameSubUI *)0x0) {
+      func_0x00e899f0();
+      return;
     }
     func_0x00e97d5c(&uStack_14,8);
     (*(code *)*puStack_10)(uStack_14);
-    func_0x00e97d5c(&uStack_14,8,param_1);
+    func_0x00e97d5c(&uStack_14,8,__this);
     (*(code *)*puStack_10)(uStack_14);
-    uVar1 = 1;
-    *(undefined1 *)(param_1 + 0x31) = 1;
+    __this->mIsHide = true;
   }
-  return uVar1;
+  return;
 }
 
 
@@ -731,10 +757,12 @@ undefined1 GameUI::Hide(int param_1)
 // bool GameUI__IsHide (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x2385d4
 
-undefined1 GameUI::IsHide(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool GameUI::IsHide(GameUI *__this,void *method)
 
 {
-  return *(undefined1 *)(param_1 + 0x31);
+  return __this->mIsHide;
 }
 
 
@@ -742,10 +770,12 @@ undefined1 GameUI::IsHide(int param_1)
 // bool GameUI__IsCanInit (GameUI_o* __this, const MethodInfo* method);
 // RVA 0x2385dc
 
-undefined4 GameUI::IsCanInit(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool GameUI::IsCanInit(GameUI *__this,void *method)
 
 {
-  return 1;
+  return true;
 }
 
 

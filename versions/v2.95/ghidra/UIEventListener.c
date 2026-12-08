@@ -1,41 +1,46 @@
 // UIEventListener - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // UIEventListener_o* UIEventListener__Get (Il2CppObject* __this, UnityEngine_GameObject_o* go, const MethodInfo* method);
 // RVA 0x35660
 
-int UIEventListener::Get(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UIEventListener * UIEventListener::Get(void *__this,UnityEngine_GameObject *go,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 *extraout_r2;
+  bool bVar1;
+  undefined4 uVar2;
+  UIEventListener *pUVar3;
+  UIEventListener_VoidDelegate *extraout_r2;
   undefined8 uVar4;
   
   if (cRam0141c0c0 == '\0') {
-    uVar1 = func_0x00e8e864(0x80000080);
-    *(undefined4 *)PTR_DAT_0127c728 = uVar1;
-    uVar1 = func_0x00e8e864(0x800000ac);
-    *(undefined4 *)PTR_DAT_0127c708 = uVar1;
+    uVar2 = func_0x00e8e864(0x80000080);
+    *(undefined4 *)PTR_DAT_0127c728 = uVar2;
+    uVar2 = func_0x00e8e864(0x800000ac);
+    *(undefined4 *)PTR_DAT_0127c708 = uVar2;
     cRam0141c0c0 = '\x01';
   }
-  if (param_2 == 0) {
+  if (go == (UnityEngine_GameObject *)0x0) {
     uVar4 = func_0x00e899f0();
-    iVar2 = (int)uVar4;
-    *(undefined4 *)(iVar2 + 8) = *extraout_r2;
-    *(int *)(iVar2 + 0x10) = (int)((ulonglong)uVar4 >> 0x20);
-    *(undefined4 **)(iVar2 + 0x14) = extraout_r2;
-    return iVar2;
+    pUVar3 = (UIEventListener *)uVar4;
+    (pUVar3->m_UnityRuntimeReferenceData).instanceID = (int)extraout_r2->klass;
+    pUVar3->parameter = (void *)((ulonglong)uVar4 >> 0x20);
+    pUVar3->onSubmit = extraout_r2;
+    return pUVar3;
   }
-  iVar2 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                    (param_2,*(undefined4 *)PTR_DAT_0127c728);
-  iVar3 = UnityEngine.Object::op_Equality(0,iVar2,0,0);
-  if (iVar3 == 1) {
-    iVar2 = UnityEngine.GameObject::AddComponent<ThreadingCallbackHelper>
-                      (param_2,*(undefined4 *)PTR_DAT_0127c708);
+  pUVar3 = (UIEventListener *)
+           UnityEngine.GameObject::GetComponent<SpriteRenderer>(go,*(void **)PTR_DAT_0127c728);
+  bVar1 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar3,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar3 = (UIEventListener *)
+             UnityEngine.GameObject::AddComponent<ThreadingCallbackHelper>
+                       (go,*(void **)PTR_DAT_0127c708);
   }
-  return iVar2;
+  return pUVar3;
 }
 
 
@@ -43,7 +48,9 @@ int UIEventListener::Get(undefined4 param_1,int param_2)
 // void UIEventListener___ctor (UIEventListener_o* __this, const MethodInfo* method);
 // RVA 0x3fcc4
 
-void UIEventListener::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::_ctor(UIEventListener *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -51,7 +58,7 @@ void UIEventListener::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -60,40 +67,43 @@ void UIEventListener::_ctor(undefined4 param_1)
 // void UIEventListener__OnSubmit (UIEventListener_o* __this, const MethodInfo* method);
 // RVA 0x3fccc
 
-void UIEventListener::OnSubmit(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnSubmit(UIEventListener *__this,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
+  UIEventListener_VoidDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x14);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onSubmit;
+  if (pUVar3 == (UIEventListener_VoidDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.VoidDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_VoidDelegate *)pUVar3->prev != (UIEventListener_VoidDelegate *)0x0) {
+    UIEventListener.VoidDelegate::Invoke
+              ((UIEventListener_VoidDelegate *)pUVar3->prev,go,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
                     /* WARNING: Could not recover jumptable at 0x000435b6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(0,pvVar2,go,pUVar3->method);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x000435da. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x000435ce. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,pUVar3->method);
   return;
 }
 
@@ -102,40 +112,43 @@ void UIEventListener::OnSubmit(int param_1)
 // void UIEventListener__OnClick (UIEventListener_o* __this, const MethodInfo* method);
 // RVA 0x3fcec
 
-void UIEventListener::OnClick(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnClick(UIEventListener *__this,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
+  UIEventListener_VoidDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x18);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onClick;
+  if (pUVar3 == (UIEventListener_VoidDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.VoidDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_VoidDelegate *)pUVar3->prev != (UIEventListener_VoidDelegate *)0x0) {
+    UIEventListener.VoidDelegate::Invoke
+              ((UIEventListener_VoidDelegate *)pUVar3->prev,go,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
                     /* WARNING: Could not recover jumptable at 0x000435b6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(0,pvVar2,go,pUVar3->method);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x000435da. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x000435ce. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,pUVar3->method);
   return;
 }
 
@@ -144,40 +157,43 @@ void UIEventListener::OnClick(int param_1)
 // void UIEventListener__OnDoubleClick (UIEventListener_o* __this, const MethodInfo* method);
 // RVA 0x3fd0c
 
-void UIEventListener::OnDoubleClick(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnDoubleClick(UIEventListener *__this,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
+  UIEventListener_VoidDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x1c);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onDoubleClick;
+  if (pUVar3 == (UIEventListener_VoidDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.VoidDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_VoidDelegate *)pUVar3->prev != (UIEventListener_VoidDelegate *)0x0) {
+    UIEventListener.VoidDelegate::Invoke
+              ((UIEventListener_VoidDelegate *)pUVar3->prev,go,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
                     /* WARNING: Could not recover jumptable at 0x000435b6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(0,pvVar2,go,pUVar3->method);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x000435da. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x000435ce. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,pUVar3->method);
   return;
 }
 
@@ -186,40 +202,43 @@ void UIEventListener::OnDoubleClick(int param_1)
 // void UIEventListener__OnHover (UIEventListener_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x3fd2c
 
-void UIEventListener::OnHover(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnHover(UIEventListener *__this,bool isOver,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_BoolDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x20);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onHover;
+  if (pUVar3 == (UIEventListener_BoolDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.BoolDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_BoolDelegate *)pUVar3->prev != (UIEventListener_BoolDelegate *)0x0) {
+    UIEventListener.BoolDelegate::Invoke
+              ((UIEventListener_BoolDelegate *)pUVar3->prev,go,isOver,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go,isOver,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x0004369c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,isOver,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0004368c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,isOver,pUVar3->method);
   return;
 }
 
@@ -228,40 +247,43 @@ void UIEventListener::OnHover(int param_1,undefined4 param_2)
 // void UIEventListener__OnPress (UIEventListener_o* __this, bool isPressed, const MethodInfo* method);
 // RVA 0x3fd50
 
-void UIEventListener::OnPress(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnPress(UIEventListener *__this,bool isPressed,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_BoolDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x24);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onPress;
+  if (pUVar3 == (UIEventListener_BoolDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.BoolDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_BoolDelegate *)pUVar3->prev != (UIEventListener_BoolDelegate *)0x0) {
+    UIEventListener.BoolDelegate::Invoke
+              ((UIEventListener_BoolDelegate *)pUVar3->prev,go,isPressed,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go,isPressed,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x0004369c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,isPressed,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0004368c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,isPressed,pUVar3->method);
   return;
 }
 
@@ -270,40 +292,43 @@ void UIEventListener::OnPress(int param_1,undefined4 param_2)
 // void UIEventListener__OnSelect (UIEventListener_o* __this, bool selected, const MethodInfo* method);
 // RVA 0x3fd74
 
-void UIEventListener::OnSelect(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnSelect(UIEventListener *__this,bool selected,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_BoolDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x28);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onSelect;
+  if (pUVar3 == (UIEventListener_BoolDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.BoolDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_BoolDelegate *)pUVar3->prev != (UIEventListener_BoolDelegate *)0x0) {
+    UIEventListener.BoolDelegate::Invoke
+              ((UIEventListener_BoolDelegate *)pUVar3->prev,go,selected,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go,selected,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x0004369c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,selected,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x0004368c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,selected,pUVar3->method);
   return;
 }
 
@@ -312,40 +337,44 @@ void UIEventListener::OnSelect(int param_1,undefined4 param_2)
 // void UIEventListener__OnScroll (UIEventListener_o* __this, float delta, const MethodInfo* method);
 // RVA 0x3fd98
 
-void UIEventListener::OnScroll(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnScroll(UIEventListener *__this,float delta,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_FloatDelegate *pUVar3;
+  float delta_00;
   
-  iVar4 = *(int *)(param_1 + 0x2c);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onScroll;
+  if (pUVar3 == (UIEventListener_FloatDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.FloatDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_FloatDelegate *)pUVar3->prev != (UIEventListener_FloatDelegate *)0x0) {
+    UIEventListener.FloatDelegate::Invoke
+              ((UIEventListener_FloatDelegate *)pUVar3->prev,go,delta_00,method);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go,method,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x000437d4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,method,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x000437c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,method,pUVar3->method);
   return;
 }
 
@@ -354,16 +383,19 @@ void UIEventListener::OnScroll(int param_1,undefined4 param_2)
 // void UIEventListener__OnDrag (UIEventListener_o* __this, UnityEngine_Vector2_o delta, const MethodInfo* method);
 // RVA 0x3fdbc
 
-void UIEventListener::OnDrag(int param_1,undefined4 param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnDrag(UIEventListener *__this,UnityEngine_Vector2 delta,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  UnityEngine_GameObject *go;
+  UIEventListener_VectorDelegate *__this_00;
+  UnityEngine_Vector2 delta_00;
   
-  iVar2 = *(int *)(param_1 + 0x30);
-  if (iVar2 != 0) {
-    uVar1 = UnityEngine.Component::get_gameObject(param_1,0);
-    UIEventListener.VectorDelegate::Invoke(iVar2,uVar1,param_2,param_3,0);
+  __this_00 = __this->onDrag;
+  if (__this_00 != (UIEventListener_VectorDelegate *)0x0) {
+    go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+    UIEventListener.VectorDelegate::Invoke(__this_00,go,delta_00,method);
   }
   return;
 }
@@ -373,40 +405,43 @@ void UIEventListener::OnDrag(int param_1,undefined4 param_2,undefined4 param_3)
 // void UIEventListener__OnDrop (UIEventListener_o* __this, UnityEngine_GameObject_o* go, const MethodInfo* method);
 // RVA 0x3fdf0
 
-void UIEventListener::OnDrop(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnDrop(UIEventListener *__this,UnityEngine_GameObject *go,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go_00;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_ObjectDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x34);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onDrop;
+  if (pUVar3 == (UIEventListener_ObjectDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.ObjectDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go_00 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_ObjectDelegate *)pUVar3->prev != (UIEventListener_ObjectDelegate *)0x0) {
+    UIEventListener.ObjectDelegate::Invoke
+              ((UIEventListener_ObjectDelegate *)pUVar3->prev,go_00,go,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go_00,go,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x00043b2c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go_00,go,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x00043b1c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go_00,go,pUVar3->method);
   return;
 }
 
@@ -415,40 +450,43 @@ void UIEventListener::OnDrop(int param_1,undefined4 param_2)
 // void UIEventListener__OnInput (UIEventListener_o* __this, System_String_o* text, const MethodInfo* method);
 // RVA 0x3fe14
 
-void UIEventListener::OnInput(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnInput(UIEventListener *__this,System_String *text,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_StringDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x38);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onInput;
+  if (pUVar3 == (UIEventListener_StringDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.StringDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_StringDelegate *)pUVar3->prev != (UIEventListener_StringDelegate *)0x0) {
+    UIEventListener.StringDelegate::Invoke
+              ((UIEventListener_StringDelegate *)pUVar3->prev,go,text,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go,text,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x00043a50. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,text,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x00043a40. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,text,pUVar3->method);
   return;
 }
 
@@ -457,40 +495,43 @@ void UIEventListener::OnInput(int param_1,undefined4 param_2)
 // void UIEventListener__OnKey (UIEventListener_o* __this, int32_t key, const MethodInfo* method);
 // RVA 0x3fe38
 
-void UIEventListener::OnKey(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIEventListener::OnKey(UIEventListener *__this,int key,void *method)
 
 {
   uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
+  UnityEngine_GameObject *go;
+  void *pvVar2;
   undefined4 unaff_r4;
   undefined4 unaff_r5;
-  int iVar4;
+  UIEventListener_KeyCodeDelegate *pUVar3;
   
-  iVar4 = *(int *)(param_1 + 0x3c);
-  if (iVar4 == 0) {
+  pUVar3 = __this->onKey;
+  if (pUVar3 == (UIEventListener_KeyCodeDelegate *)0x0) {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-  if (*(int *)(iVar4 + 0x2c) != 0) {
-    UIEventListener.KeyCodeDelegate::Invoke(*(int *)(iVar4 + 0x2c),uVar2,param_2,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if ((UIEventListener_KeyCodeDelegate *)pUVar3->prev != (UIEventListener_KeyCodeDelegate *)0x0) {
+    UIEventListener.KeyCodeDelegate::Invoke
+              ((UIEventListener_KeyCodeDelegate *)pUVar3->prev,go,key,(void *)0x0);
   }
-  func_0x00e972ec(*(undefined4 *)(iVar4 + 0x14));
-  uVar1 = func_0x00e90ab4(*(undefined4 *)(iVar4 + 0x14));
-  iVar3 = *(int *)(iVar4 + 0x10);
-  if ((iVar3 != 0) && (uVar1 == 0)) {
-    (**(code **)(iVar4 + 8))(0,iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14),unaff_r4,unaff_r5);
+  func_0x00e972ec(pUVar3->method);
+  uVar1 = func_0x00e90ab4(pUVar3->method);
+  pvVar2 = pUVar3->m_target;
+  if ((pvVar2 != (void *)0x0) && (uVar1 == 0)) {
+    (*pUVar3->method_ptr)(0,pvVar2,go,key,pUVar3->method,unaff_r4,unaff_r5);
     return;
   }
-  if ((iVar3 == 0 & uVar1) == 0) {
+  if ((pvVar2 == (void *)0x0 & uVar1) == 0) {
                     /* WARNING: Could not recover jumptable at 0x00043c08. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (**(code **)(iVar4 + 8))(iVar3,uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+    (*pUVar3->method_ptr)(pvVar2,go,key,pUVar3->method);
     return;
   }
                     /* WARNING: Could not recover jumptable at 0x00043bf8. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(iVar4 + 8))(uVar2,param_2,*(undefined4 *)(iVar4 + 0x14));
+  (*pUVar3->method_ptr)(go,key,pUVar3->method);
   return;
 }
 

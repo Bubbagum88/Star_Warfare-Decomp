@@ -1,10 +1,12 @@
 // WayPointScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void WayPointScript___ctor (WayPointScript_o* __this, const MethodInfo* method);
 // RVA 0x103e64
 
-void WayPointScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WayPointScript::_ctor(WayPointScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void WayPointScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,7 +23,9 @@ void WayPointScript::_ctor(undefined4 param_1)
 // void WayPointScript__Start (WayPointScript_o* __this, const MethodInfo* method);
 // RVA 0x103e6c
 
-void WayPointScript::Start(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WayPointScript::Start(WayPointScript *__this,void *method)
 
 {
   return;
@@ -32,7 +36,9 @@ void WayPointScript::Start(void)
 // void WayPointScript__Update (WayPointScript_o* __this, const MethodInfo* method);
 // RVA 0x103e70
 
-void WayPointScript::Update(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WayPointScript::Update(WayPointScript *__this,void *method)
 
 {
   return;
@@ -43,7 +49,9 @@ void WayPointScript::Update(void)
 // void WayPointScript__OnDrawGizmos (WayPointScript_o* __this, const MethodInfo* method);
 // RVA 0x103e74
 
-void WayPointScript::OnDrawGizmos(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WayPointScript::OnDrawGizmos(WayPointScript *__this,void *method)
 
 {
   return;

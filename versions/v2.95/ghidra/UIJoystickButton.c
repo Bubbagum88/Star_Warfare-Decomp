@@ -1,29 +1,35 @@
 // UIJoystickButton - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIJoystickButton___ctor (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfa95c
 
-void UIJoystickButton::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::_ctor(UIJoystickButton *__this,void *method)
 
 {
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  void *method_00;
+  UnityEngine_Vector2 __this_00;
+  float x;
+  float y;
+  float fStack_18;
+  float fStack_14;
   
-  UIControl::_ctor();
-  *(undefined4 *)(param_1 + 0x34) = 0;
-  UIControlVisible::CreateSprite(param_1,3);
-  *(undefined4 *)(param_1 + 0x38) = 0;
-  *(undefined4 *)(param_1 + 0x48) = 0xffffffff;
-  uStack_14 = 0;
-  uStack_18 = 0;
-  UnityEngine.Vector2::_ctor(&uStack_18,0,0,0);
-  *(undefined4 *)(param_1 + 0x4c) = uStack_18;
-  *(undefined4 *)(param_1 + 0x50) = uStack_14;
-  *(undefined4 *)(param_1 + 0x54) = 0;
-  *(undefined4 *)(param_1 + 0x58) = 0;
-  *(undefined4 *)(param_1 + 0x5c) = 0xbf800000;
-  *(undefined4 *)(param_1 + 0x60) = 0xbf800000;
+  UIControl::_ctor((UIControl *)__this,method);
+  __this->m_SpriteSet = (void *)0x0;
+  UIControlVisible::CreateSprite((UIControlVisible *)__this,3,method_00);
+  __this->m_State = 0;
+  __this->m_FingerId = -1;
+  fStack_14 = 0.0;
+  fStack_18 = 0.0;
+  UnityEngine.Vector2::_ctor(__this_00,x,y,&fStack_18);
+  (__this->m_Center).x = fStack_18;
+  (__this->m_Center).y = fStack_14;
+  __this->m_Direction = 0.0;
+  __this->m_Distance = 0.0;
+  __this->m_MinDistance = -1.0;
+  __this->m_MaxDistance = -1.0;
   return;
 }
 
@@ -32,15 +38,22 @@ void UIJoystickButton::_ctor(int param_1)
 // UnityEngine_Rect_o UIJoystickButton__get_Rect (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfa9a8
 
-void UIJoystickButton::get_Rect(undefined8 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect UIJoystickButton::get_Rect(UIJoystickButton *__this,void *method)
 
 {
+  UnityEngine_Rect in_q0;
   undefined8 uVar1;
+  undefined8 uVar2;
   
-  uVar1 = *(undefined8 *)(param_2 + 0x18);
-  *param_1 = *(undefined8 *)(param_2 + 0x10);
-  param_1[1] = uVar1;
-  return;
+  uVar1 = *(undefined8 *)((int)method + 0x10);
+  uVar2 = *(undefined8 *)((int)method + 0x18);
+  __this->klass = (void *)(int)uVar1;
+  __this->monitor = (void *)(int)((ulonglong)uVar1 >> 0x20);
+  __this->m_Parent = (void *)(int)uVar2;
+  __this->m_Id = (int)((ulonglong)uVar2 >> 0x20);
+  return in_q0;
 }
 
 
@@ -48,38 +61,59 @@ void UIJoystickButton::get_Rect(undefined8 *param_1,int param_2)
 // void UIJoystickButton__set_Rect (UIJoystickButton_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0xfa9b4
 
-void UIJoystickButton::set_Rect
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::set_Rect(UIJoystickButton *__this,UnityEngine_Rect value,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined8 uVar3;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  UnityEngine_Rect __this_00;
+  UnityEngine_Rect __this_01;
+  UnityEngine_Rect __this_02;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  void *method_00;
+  float in_r2;
+  float in_r3;
+  float fVar1;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined8 extraout_d1;
+  undefined8 extraout_d1_00;
+  undefined8 extraout_d1_01;
+  undefined8 uVar2;
+  float in_stack_00000000;
+  void *apvStack_2c [4];
   
-  uStack_20 = param_5;
-  *(undefined4 *)(param_1 + 0x10) = param_2;
-  *(undefined4 *)(param_1 + 0x14) = param_3;
-  *(undefined4 *)(param_1 + 0x18) = param_4;
-  *(undefined4 *)(param_1 + 0x1c) = param_5;
-  uStack_2c = param_2;
-  uStack_28 = param_3;
-  uStack_24 = param_4;
-  uVar1 = UnityEngine.Rect::get_x(&uStack_2c,0);
-  uVar2 = UnityEngine.Rect::get_width(&uStack_2c,0);
-  uVar3 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,2,0x20);
-  uVar3 = FloatVectorAdd(CONCAT44(uVar1,uVar1),uVar3,2);
-  *(int *)(param_1 + 0x4c) = (int)uVar3;
-  uVar1 = UnityEngine.Rect::get_y((int)uVar3,&uStack_2c,0);
-  uVar2 = UnityEngine.Rect::get_height(&uStack_2c,0);
-  uVar3 = FloatVectorMult(CONCAT44(uVar2,uVar2),0x3f0000003f000000,2,0x20);
-  uVar3 = FloatVectorAdd(CONCAT44(uVar1,uVar1),uVar3,2);
-  *(int *)(param_1 + 0x50) = (int)uVar3;
-  UpdatePosition((int)uVar3,param_1);
+  (__this->m_Rect).m_XMin = (float)method;
+  (__this->m_Rect).m_YMin = in_r2;
+  (__this->m_Rect).m_Width = in_r3;
+  (__this->m_Rect).m_Height = in_stack_00000000;
+  apvStack_2c[0] = method;
+  fVar1 = UnityEngine.Rect::get_x(value,apvStack_2c);
+  __this_00.m_YMin = (float)extraout_s1;
+  __this_00.m_XMin = fVar1;
+  __this_00.m_Width = (float)(int)extraout_d1;
+  __this_00.m_Height = (float)(int)((ulonglong)extraout_d1 >> 0x20);
+  UnityEngine.Rect::get_width(__this_00,apvStack_2c);
+  uVar2 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20);
+  uVar2 = FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar2,2);
+  (__this->m_Center).x = (float)uVar2;
+  __this_01.m_Width = (float)(int)extraout_d1_00;
+  __this_01.m_Height = (float)(int)((ulonglong)extraout_d1_00 >> 0x20);
+  __this_01.m_XMin = (float)(int)uVar2;
+  __this_01.m_YMin = (float)(int)((ulonglong)uVar2 >> 0x20);
+  fVar1 = UnityEngine.Rect::get_y(__this_01,apvStack_2c);
+  __this_02.m_YMin = (float)extraout_s1_00;
+  __this_02.m_XMin = fVar1;
+  __this_02.m_Width = (float)(int)extraout_d1_01;
+  __this_02.m_Height = (float)(int)((ulonglong)extraout_d1_01 >> 0x20);
+  UnityEngine.Rect::get_height(__this_02,apvStack_2c);
+  uVar2 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20);
+  uVar2 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar2,2);
+  (__this->m_Center).y = (float)uVar2;
+  UpdatePosition(__this,method_00);
   return;
 }
 
@@ -88,45 +122,57 @@ void UIJoystickButton::set_Rect
 // void UIJoystickButton__UpdatePosition (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfaa3c
 
-void UIJoystickButton::UpdatePosition(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::UpdatePosition(UIJoystickButton *__this,void *method)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
+  void *method_00;
+  float fVar3;
+  UnityEngine_Vector2 in_d0;
+  UnityEngine_Vector2 position;
+  UnityEngine_Vector2 extraout_d0;
   undefined4 extraout_s1;
+  UnityEngine_Vector2 UVar4;
+  UnityEngine_Vector2 position_00;
+  UnityEngine_Vector2 position_01;
+  UnityEngine_Vector2 extraout_d0_00;
   undefined4 extraout_s3;
+  undefined8 uVar5;
   undefined8 unaff_d8;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  undefined4 uStack_24;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  void *pvStack_24;
   undefined4 uStack_20;
   
   uStack_20 = 0;
-  uStack_24 = 0;
-  uVar4 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),*(float *)(param_1 + 0x58));
-  if (*(float *)(param_1 + 0x58) == 0.0) {
+  pvStack_24 = (void *)0x0;
+  uVar5 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),__this->m_Distance);
+  if (__this->m_Distance == 0.0) {
     UIControlVisible::SetSpritePosition
-              (param_1,0,*(undefined4 *)(param_1 + 0x4c),*(undefined4 *)(param_1 + 0x50));
+              ((UIControlVisible *)__this,0,in_d0,(void *)(__this->m_Center).x);
     UIControlVisible::SetSpritePosition
-              (param_1,1,*(undefined4 *)(param_1 + 0x4c),*(undefined4 *)(param_1 + 0x50));
-    uVar1 = *(undefined4 *)(param_1 + 0x4c);
-    uVar2 = *(undefined4 *)(param_1 + 0x50);
+              ((UIControlVisible *)__this,1,position,(void *)(__this->m_Center).x);
+    method_00 = (void *)(__this->m_Center).x;
+    UVar4 = extraout_d0;
   }
   else {
-    uVar2 = *(undefined4 *)(param_1 + 0x54);
-    uVar1 = _cosf(uVar2);
-    uVar2 = _sinf(uVar2);
-    uVar3 = FloatVectorMult(uVar4,CONCAT44(uVar2,uVar2),2,0x20);
-    uVar4 = FloatVectorMult(uVar4,CONCAT44(uVar1,uVar1),2,0x20);
-    uVar3 = FloatVectorAdd(CONCAT44(extraout_s3,*(undefined4 *)(param_1 + 0x50)),uVar3,2);
-    uVar4 = FloatVectorAdd(CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 0x4c)),uVar4,2);
-    UnityEngine.Vector2::_ctor(&uStack_24,(int)uVar4,(int)uVar3,0);
-    UIControlVisible::SetSpritePosition(param_1,0,uStack_24,uStack_20);
-    UIControlVisible::SetSpritePosition(param_1,1,uStack_24,uStack_20);
-    uVar1 = uStack_24;
-    uVar2 = uStack_20;
+    fVar3 = __this->m_Direction;
+    uVar1 = _cosf(fVar3);
+    uVar2 = _sinf(fVar3);
+    uVar6 = FloatVectorMult(uVar5,CONCAT44(uVar2,uVar2),2,0x20);
+    uVar7 = FloatVectorMult(uVar5,CONCAT44(uVar1,uVar1),2,0x20);
+    uVar5 = FloatVectorAdd(CONCAT44(extraout_s3,(__this->m_Center).y),uVar6,2);
+    UVar4 = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(extraout_s1,(__this->m_Center).x),uVar7,2);
+    UnityEngine.Vector2::_ctor(UVar4,(float)uVar5,(float)((ulonglong)uVar5 >> 0x20),&pvStack_24);
+    UIControlVisible::SetSpritePosition((UIControlVisible *)__this,0,position_00,pvStack_24);
+    UIControlVisible::SetSpritePosition((UIControlVisible *)__this,1,position_01,pvStack_24);
+    method_00 = pvStack_24;
+    UVar4 = extraout_d0_00;
   }
-  UIControlVisible::SetSpritePosition(param_1,2,uVar1,uVar2);
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,2,UVar4,method_00);
   return;
 }
 
@@ -135,10 +181,14 @@ void UIJoystickButton::UpdatePosition(int param_1)
 // float UIJoystickButton__get_Direction (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfaae8
 
-undefined4 UIJoystickButton::get_Direction(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIJoystickButton::get_Direction(UIJoystickButton *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x54);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -146,46 +196,60 @@ undefined4 UIJoystickButton::get_Direction(int param_1)
 // void UIJoystickButton__set_Direction (UIJoystickButton_o* __this, float value, const MethodInfo* method);
 // RVA 0xfaaec
 
-void UIJoystickButton::set_Direction(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::set_Direction(UIJoystickButton *__this,float value,void *method)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
+  void *method_00;
+  float fVar3;
+  UnityEngine_Vector2 position;
+  UnityEngine_Vector2 extraout_d0;
   undefined4 extraout_s1;
+  UnityEngine_Vector2 UVar4;
+  UnityEngine_Vector2 position_00;
+  UnityEngine_Vector2 position_01;
+  UnityEngine_Vector2 extraout_d0_00;
+  float in_s1;
   undefined4 extraout_s3;
+  undefined8 uVar5;
   undefined8 unaff_d8;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  undefined4 uStack_24;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  void *pvStack_24;
   undefined4 uStack_20;
   
-  *(undefined4 *)(param_1 + 0x54) = param_2;
+  UVar4.y = in_s1;
+  UVar4.x = value;
+  __this->m_Direction = (float)method;
   uStack_20 = 0;
-  uStack_24 = 0;
-  uVar4 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),*(float *)(param_1 + 0x58));
-  if (*(float *)(param_1 + 0x58) == 0.0) {
+  pvStack_24 = (void *)0x0;
+  uVar5 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),__this->m_Distance);
+  if (__this->m_Distance == 0.0) {
     UIControlVisible::SetSpritePosition
-              (param_1,0,*(undefined4 *)(param_1 + 0x4c),*(undefined4 *)(param_1 + 0x50));
+              ((UIControlVisible *)__this,0,UVar4,(void *)(__this->m_Center).x);
     UIControlVisible::SetSpritePosition
-              (param_1,1,*(undefined4 *)(param_1 + 0x4c),*(undefined4 *)(param_1 + 0x50));
-    uVar1 = *(undefined4 *)(param_1 + 0x4c);
-    uVar2 = *(undefined4 *)(param_1 + 0x50);
+              ((UIControlVisible *)__this,1,position,(void *)(__this->m_Center).x);
+    method_00 = (void *)(__this->m_Center).x;
+    UVar4 = extraout_d0;
   }
   else {
-    uVar2 = *(undefined4 *)(param_1 + 0x54);
-    uVar1 = _cosf(uVar2);
-    uVar2 = _sinf(uVar2);
-    uVar3 = FloatVectorMult(uVar4,CONCAT44(uVar2,uVar2),2,0x20);
-    uVar4 = FloatVectorMult(uVar4,CONCAT44(uVar1,uVar1),2,0x20);
-    uVar3 = FloatVectorAdd(CONCAT44(extraout_s3,*(undefined4 *)(param_1 + 0x50)),uVar3,2);
-    uVar4 = FloatVectorAdd(CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 0x4c)),uVar4,2);
-    UnityEngine.Vector2::_ctor(&uStack_24,(int)uVar4,(int)uVar3,0);
-    UIControlVisible::SetSpritePosition(param_1,0,uStack_24,uStack_20);
-    UIControlVisible::SetSpritePosition(param_1,1,uStack_24,uStack_20);
-    uVar1 = uStack_24;
-    uVar2 = uStack_20;
+    fVar3 = __this->m_Direction;
+    uVar1 = _cosf(fVar3);
+    uVar2 = _sinf(fVar3);
+    uVar6 = FloatVectorMult(uVar5,CONCAT44(uVar2,uVar2),2,0x20);
+    uVar7 = FloatVectorMult(uVar5,CONCAT44(uVar1,uVar1),2,0x20);
+    uVar5 = FloatVectorAdd(CONCAT44(extraout_s3,(__this->m_Center).y),uVar6,2);
+    UVar4 = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(extraout_s1,(__this->m_Center).x),uVar7,2);
+    UnityEngine.Vector2::_ctor(UVar4,(float)uVar5,(float)((ulonglong)uVar5 >> 0x20),&pvStack_24);
+    UIControlVisible::SetSpritePosition((UIControlVisible *)__this,0,position_00,pvStack_24);
+    UIControlVisible::SetSpritePosition((UIControlVisible *)__this,1,position_01,pvStack_24);
+    method_00 = pvStack_24;
+    UVar4 = extraout_d0_00;
   }
-  UIControlVisible::SetSpritePosition(param_1,2,uVar1,uVar2);
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,2,UVar4,method_00);
   return;
 }
 
@@ -194,10 +258,14 @@ void UIJoystickButton::set_Direction(int param_1,undefined4 param_2)
 // float UIJoystickButton__get_Distance (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfaaf4
 
-undefined4 UIJoystickButton::get_Distance(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIJoystickButton::get_Distance(UIJoystickButton *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x58);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -205,46 +273,60 @@ undefined4 UIJoystickButton::get_Distance(int param_1)
 // void UIJoystickButton__set_Distance (UIJoystickButton_o* __this, float value, const MethodInfo* method);
 // RVA 0xfaaf8
 
-void UIJoystickButton::set_Distance(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::set_Distance(UIJoystickButton *__this,float value,void *method)
 
 {
   undefined4 uVar1;
   undefined4 uVar2;
+  void *method_00;
+  float fVar3;
+  UnityEngine_Vector2 position;
+  UnityEngine_Vector2 extraout_d0;
   undefined4 extraout_s1;
+  UnityEngine_Vector2 UVar4;
+  UnityEngine_Vector2 position_00;
+  UnityEngine_Vector2 position_01;
+  UnityEngine_Vector2 extraout_d0_00;
+  float in_s1;
   undefined4 extraout_s3;
+  undefined8 uVar5;
   undefined8 unaff_d8;
-  undefined8 uVar3;
-  undefined8 uVar4;
-  undefined4 uStack_24;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  void *pvStack_24;
   undefined4 uStack_20;
   
-  *(undefined4 *)(param_1 + 0x58) = param_2;
+  UVar4.y = in_s1;
+  UVar4.x = value;
+  __this->m_Distance = (float)method;
   uStack_20 = 0;
-  uStack_24 = 0;
-  uVar4 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),*(float *)(param_1 + 0x58));
-  if (*(float *)(param_1 + 0x58) == 0.0) {
+  pvStack_24 = (void *)0x0;
+  uVar5 = CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),__this->m_Distance);
+  if (__this->m_Distance == 0.0) {
     UIControlVisible::SetSpritePosition
-              (param_1,0,*(undefined4 *)(param_1 + 0x4c),*(undefined4 *)(param_1 + 0x50));
+              ((UIControlVisible *)__this,0,UVar4,(void *)(__this->m_Center).x);
     UIControlVisible::SetSpritePosition
-              (param_1,1,*(undefined4 *)(param_1 + 0x4c),*(undefined4 *)(param_1 + 0x50));
-    uVar1 = *(undefined4 *)(param_1 + 0x4c);
-    uVar2 = *(undefined4 *)(param_1 + 0x50);
+              ((UIControlVisible *)__this,1,position,(void *)(__this->m_Center).x);
+    method_00 = (void *)(__this->m_Center).x;
+    UVar4 = extraout_d0;
   }
   else {
-    uVar2 = *(undefined4 *)(param_1 + 0x54);
-    uVar1 = _cosf(uVar2);
-    uVar2 = _sinf(uVar2);
-    uVar3 = FloatVectorMult(uVar4,CONCAT44(uVar2,uVar2),2,0x20);
-    uVar4 = FloatVectorMult(uVar4,CONCAT44(uVar1,uVar1),2,0x20);
-    uVar3 = FloatVectorAdd(CONCAT44(extraout_s3,*(undefined4 *)(param_1 + 0x50)),uVar3,2);
-    uVar4 = FloatVectorAdd(CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 0x4c)),uVar4,2);
-    UnityEngine.Vector2::_ctor(&uStack_24,(int)uVar4,(int)uVar3,0);
-    UIControlVisible::SetSpritePosition(param_1,0,uStack_24,uStack_20);
-    UIControlVisible::SetSpritePosition(param_1,1,uStack_24,uStack_20);
-    uVar1 = uStack_24;
-    uVar2 = uStack_20;
+    fVar3 = __this->m_Direction;
+    uVar1 = _cosf(fVar3);
+    uVar2 = _sinf(fVar3);
+    uVar6 = FloatVectorMult(uVar5,CONCAT44(uVar2,uVar2),2,0x20);
+    uVar7 = FloatVectorMult(uVar5,CONCAT44(uVar1,uVar1),2,0x20);
+    uVar5 = FloatVectorAdd(CONCAT44(extraout_s3,(__this->m_Center).y),uVar6,2);
+    UVar4 = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(extraout_s1,(__this->m_Center).x),uVar7,2);
+    UnityEngine.Vector2::_ctor(UVar4,(float)uVar5,(float)((ulonglong)uVar5 >> 0x20),&pvStack_24);
+    UIControlVisible::SetSpritePosition((UIControlVisible *)__this,0,position_00,pvStack_24);
+    UIControlVisible::SetSpritePosition((UIControlVisible *)__this,1,position_01,pvStack_24);
+    method_00 = pvStack_24;
+    UVar4 = extraout_d0_00;
   }
-  UIControlVisible::SetSpritePosition(param_1,2,uVar1,uVar2);
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,2,UVar4,method_00);
   return;
 }
 
@@ -253,10 +335,14 @@ void UIJoystickButton::set_Distance(int param_1,undefined4 param_2)
 // float UIJoystickButton__get_MinDistance (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfab00
 
-undefined4 UIJoystickButton::get_MinDistance(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIJoystickButton::get_MinDistance(UIJoystickButton *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x5c);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -264,10 +350,12 @@ undefined4 UIJoystickButton::get_MinDistance(int param_1)
 // void UIJoystickButton__set_MinDistance (UIJoystickButton_o* __this, float value, const MethodInfo* method);
 // RVA 0xfab04
 
-void UIJoystickButton::set_MinDistance(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::set_MinDistance(UIJoystickButton *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x5c) = param_2;
+  __this->m_MinDistance = (float)method;
   return;
 }
 
@@ -276,10 +364,14 @@ void UIJoystickButton::set_MinDistance(int param_1,undefined4 param_2)
 // float UIJoystickButton__get_MaxDistance (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0xfab08
 
-undefined4 UIJoystickButton::get_MaxDistance(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIJoystickButton::get_MaxDistance(UIJoystickButton *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x60);
+  float in_s0;
+  
+  return in_s0;
 }
 
 
@@ -287,10 +379,12 @@ undefined4 UIJoystickButton::get_MaxDistance(int param_1)
 // void UIJoystickButton__set_MaxDistance (UIJoystickButton_o* __this, float value, const MethodInfo* method);
 // RVA 0xfab0c
 
-void UIJoystickButton::set_MaxDistance(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIJoystickButton::set_MaxDistance(UIJoystickButton *__this,float value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x60) = param_2;
+  __this->m_MaxDistance = (float)method;
   return;
 }
 
@@ -299,14 +393,20 @@ void UIJoystickButton::set_MaxDistance(int param_1,undefined4 param_2)
 // bool UIJoystickButton__HandleInput (UIJoystickButton_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0xfab10
 
-undefined4
-UIJoystickButton::HandleInput(int param_1,int param_2,undefined4 param_3,undefined4 param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UIJoystickButton::HandleInput(UIJoystickButton *__this,UITouchInner touch,void *method)
 
 {
+  undefined1 extraout_r0;
   undefined4 uVar1;
   int iVar2;
+  UIControlVisible *__this_00;
+  undefined *method_00;
+  void *method_01;
   uint uVar3;
-  undefined4 uVar4;
+  void *method_02;
+  float fVar4;
   code *pcVar5;
   undefined4 uVar6;
   undefined8 in_d0;
@@ -316,105 +416,105 @@ UIJoystickButton::HandleInput(int param_1,int param_2,undefined4 param_3,undefin
   undefined4 extraout_s3;
   undefined4 extraout_s3_00;
   float fVar7;
-  float fVar8;
-  undefined4 uVar9;
+  undefined8 uVar8;
+  undefined8 uVar9;
   undefined8 uVar10;
   undefined8 uVar11;
-  undefined8 uVar12;
-  undefined8 uVar13;
-  int in_stack_00000010;
   undefined4 uStack_30;
   undefined4 *puStack_2c;
   
   uVar6 = (undefined4)((ulonglong)in_d1 >> 0x20);
   uVar1 = (undefined4)((ulonglong)in_d0 >> 0x20);
+  iVar2 = touch.phase;
+  method_00 = (undefined *)touch.fingerId;
   if (cRam0141ce30 == '\0') {
     uVar1 = func_0x00e8e7f8(0x150);
+    method_00 = PTR_DAT_0127d394;
     *(undefined4 *)PTR_DAT_0127d394 = uVar1;
     cRam0141ce30 = '\x01';
     uVar1 = extraout_s1;
     uVar6 = extraout_s3;
   }
-  if (in_stack_00000010 == 0) {
-    func_0x00e97d5c(&uStack_30,4,param_1);
-    iVar2 = (*(code *)*puStack_2c)(uStack_30,param_3,param_4);
+  if (iVar2 == 0) {
+    func_0x00e97d5c(&uStack_30,4,__this);
+    iVar2 = (*(code *)*puStack_2c)(uStack_30);
     if (iVar2 != 1) {
-      return 0;
+      return false;
     }
-    *(undefined4 *)(param_1 + 0x38) = 1;
-    *(int *)(param_1 + 0x48) = param_2;
-    if (*(int *)(param_1 + 8) == 0) goto LAB_000fecf4;
+    __this->m_State = 1;
+    __this->m_FingerId = touch.fingerId;
+    if (__this->m_Parent == (void *)0x0) goto LAB_000fecf4;
     uVar6 = func_0x00e97d9c(&uStack_30,1,*(undefined4 *)PTR_DAT_0127d394);
     pcVar5 = (code *)*puStack_2c;
     uVar1 = 0;
   }
   else {
-    if (param_2 != *(int *)(param_1 + 0x48)) {
-      return 0;
+    if (touch.fingerId != __this->m_FingerId) {
+      return false;
     }
-    if (in_stack_00000010 != 3) {
-      if (in_stack_00000010 != 1) {
-        return 1;
+    if (iVar2 != 3) {
+      if (iVar2 != 1) {
+        return true;
       }
-      uVar13 = FloatVectorSub(CONCAT44(param_3,param_3),
-                              CONCAT44(uVar1,*(undefined4 *)(param_1 + 0x4c)),2,0x20);
-      uVar10 = FloatVectorSub(CONCAT44(param_4,param_4),
-                              CONCAT44(uVar6,*(undefined4 *)(param_1 + 0x50)),2,0x20);
-      uVar12 = FloatVectorMult(uVar13,uVar13,2,0x20);
-      uVar11 = FloatVectorMult(uVar10,uVar10,2,0x20);
-      uVar11 = FloatVectorAdd(uVar12,uVar11,2);
-      fVar7 = SQRT((float)uVar11);
-      *(float *)(param_1 + 0x58) = fVar7;
-      fVar8 = *(float *)(param_1 + 0x5c);
-      if ((0.0 <= fVar8) && (fVar7 < fVar8)) {
-        *(float *)(param_1 + 0x58) = fVar8;
-        fVar7 = fVar8;
+      uVar11 = FloatVectorSub(CONCAT44(touch.position.x,touch.position.x),
+                              CONCAT44(uVar1,(__this->m_Center).x),2,0x20);
+      uVar8 = FloatVectorSub(CONCAT44(touch.position.y,touch.position.y),
+                             CONCAT44(uVar6,(__this->m_Center).y),2,0x20);
+      uVar10 = FloatVectorMult(uVar11,uVar11,2,0x20);
+      uVar9 = FloatVectorMult(uVar8,uVar8,2,0x20);
+      uVar9 = FloatVectorAdd(uVar10,uVar9,2);
+      fVar4 = SQRT((float)uVar9);
+      __this->m_Distance = fVar4;
+      fVar7 = __this->m_MinDistance;
+      if ((0.0 <= fVar7) && (fVar4 < fVar7)) {
+        __this->m_Distance = fVar7;
+        fVar4 = fVar7;
       }
-      fVar8 = *(float *)(param_1 + 0x60);
-      if ((0.0 <= fVar8) && (fVar8 < fVar7)) {
-        *(float *)(param_1 + 0x58) = fVar8;
+      fVar7 = __this->m_MaxDistance;
+      if ((0.0 <= fVar7) && (fVar7 < fVar4)) {
+        __this->m_Distance = fVar7;
       }
-      uVar6 = _atan2f((float)uVar10,(int)uVar13);
+      uVar6 = _atan2f((float)uVar8,(int)uVar11);
       uVar1 = extraout_s2;
-      if ((float)uVar10 < 0.0) {
-        uVar1 = uRam000fecf8;
+      if ((float)uVar8 < 0.0) {
+        uVar1 = 0x40c90fdb;
       }
-      uVar13 = FloatVectorAdd(CONCAT44(uVar6,uVar6),CONCAT44(extraout_s3_00,uVar1),2);
-      *(int *)(param_1 + 0x54) = (int)uVar13;
-      UpdatePosition((int)uVar13,param_1);
-      if (*(int *)(param_1 + 8) == 0) goto LAB_000fecf4;
-      uVar4 = *(undefined4 *)(param_1 + 0x54);
-      uVar9 = *(undefined4 *)(param_1 + 0x58);
+      uVar11 = FloatVectorAdd(CONCAT44(uVar6,uVar6),CONCAT44(extraout_s3_00,uVar1),2);
+      __this->m_Direction = (float)uVar11;
+      UpdatePosition(__this,method_01);
+      if (__this->m_Parent == (void *)0x0) goto LAB_000fecf4;
+      fVar4 = __this->m_Direction;
+      fVar7 = __this->m_Distance;
       uVar6 = func_0x00e97d9c(&uStack_30,1,*(undefined4 *)PTR_DAT_0127d394);
       uVar1 = 1;
       pcVar5 = (code *)*puStack_2c;
       goto LAB_000fece0;
     }
-    *(undefined4 *)(param_1 + 0x38) = 0;
-    *(undefined4 *)(param_1 + 0x48) = 0xffffffff;
-    *(undefined4 *)(param_1 + 0x58) = 0;
-    UpdatePosition(param_1);
-    if (*(int *)(param_1 + 8) == 0) {
+    __this->m_State = 0;
+    __this->m_FingerId = -1;
+    __this->m_Distance = 0.0;
+    UpdatePosition(__this,method_00);
+    if (__this->m_Parent == (void *)0x0) {
 LAB_000fecf4:
-      uVar13 = func_0x00e899f0();
-      uVar3 = (uint)((ulonglong)uVar13 >> 0x20);
-      iVar2 = (int)uVar13;
-      *(undefined4 *)(iVar2 + 0x3c) = 0xffffffff;
-      UIControl::_ctor(iVar2,uVar3 >> (uVar3 & 0xff));
-      *(undefined4 *)(iVar2 + 0x34) = 0;
-      uVar1 = UIControlVisible::CreateSprite(iVar2,2);
-      *(undefined4 *)(iVar2 + 0x38) = 0;
-      return uVar1;
+      uVar11 = func_0x00e899f0();
+      uVar3 = (uint)((ulonglong)uVar11 >> 0x20);
+      __this_00 = (UIControlVisible *)uVar11;
+      __this_00[1].monitor = (void *)0xffffffff;
+      UIControl::_ctor((UIControl *)__this_00,(void *)(uVar3 >> (uVar3 & 0xff)));
+      __this_00->m_SpriteSet = (void *)0x0;
+      UIControlVisible::CreateSprite(__this_00,2,method_02);
+      __this_00[1].klass = (void *)0x0;
+      return (bool)extraout_r0;
     }
     uVar6 = func_0x00e97d9c(&uStack_30,1,*(undefined4 *)PTR_DAT_0127d394);
     uVar1 = 2;
     pcVar5 = (code *)*puStack_2c;
   }
-  uVar9 = 0;
-  uVar4 = 0;
+  fVar7 = 0.0;
+  fVar4 = 0.0;
 LAB_000fece0:
-  (*pcVar5)(uVar6,uStack_30,param_1,uVar1,uVar4,uVar9,puStack_2c);
-  return 1;
+  (*pcVar5)(uVar6,uStack_30,__this,uVar1,fVar4,fVar7,puStack_2c);
+  return true;
 }
 
 

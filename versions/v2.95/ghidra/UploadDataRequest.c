@@ -1,14 +1,16 @@
 // UploadDataRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UploadDataRequest___ctor (UploadDataRequest_o* __this, UserState_o* userState, const MethodInfo* method);
 // RVA 0x1a7244
 
-void UploadDataRequest::_ctor(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UploadDataRequest::_ctor(UploadDataRequest *__this,UserState *userState,void *method)
 
 {
-  Request::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = param_2;
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->userState = userState;
   return;
 }
 
@@ -17,151 +19,177 @@ void UploadDataRequest::_ctor(int param_1,undefined4 param_2)
 // System_Byte_array* UploadDataRequest__GetBytes (UploadDataRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a7258
 
-void UploadDataRequest::GetBytes(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * UploadDataRequest::GetBytes(UploadDataRequest *__this,void *method)
 
 {
-  undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  byte b;
+  System_TimeSpan SVar1;
+  undefined *puVar2;
+  undefined4 uVar3;
+  System_String *pSVar4;
   int iVar5;
   int iVar6;
-  int iVar7;
+  void *pvVar7;
+  BytesBuffer *__this_00;
+  void *extraout_r0;
   int iVar8;
   int iVar9;
   int iVar10;
   int iVar11;
-  uint uVar12;
+  int extraout_r2;
+  void *method_00;
+  int iVar12;
   int iVar13;
   int iVar14;
-  undefined8 uVar15;
-  undefined1 auStack_3c [4];
-  undefined8 uStack_38;
-  undefined4 uStack_30;
-  undefined8 uStack_2c;
-  undefined4 uStack_24;
+  uint uVar15;
+  int iVar16;
+  int iVar17;
+  undefined8 uVar18;
+  System_DateTime __this_01;
+  byte abStack_3c [4];
+  System_DateTime SStack_38;
+  longlong lStack_2c;
+  int iStack_24;
   
   if (cRam0141deb0 == '\0') {
-    uVar2 = func_0x00e8e7f8(0xd6);
-    *(undefined4 *)PTR_DAT_0127cb44 = uVar2;
-    uVar2 = func_0x00e8e7f8(0xeb);
-    *(undefined4 *)PTR_DAT_0127ca3c = uVar2;
-    uVar2 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x2de);
-    *(undefined4 *)PTR_DAT_0127e77c = uVar2;
-    uVar2 = func_0x00e8f1d0(0x444);
+    uVar3 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar3;
+    uVar3 = func_0x00e8e7f8(0xeb);
+    *(undefined4 *)PTR_DAT_0127ca3c = uVar3;
+    uVar3 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar3;
+    uVar3 = func_0x00e8f1d0(0x444);
     cRam0141deb0 = '\x01';
-    *(undefined4 *)PTR_DAT_0127ea80 = uVar2;
+    *(undefined4 *)PTR_DAT_0127ea80 = uVar3;
   }
-  uStack_2c = 0;
-  uStack_24 = 0;
-  if (*(int *)(param_1 + 8) != 0) {
-    UserState::GetSoloSuccBossTime(&uStack_38,*(int *)(param_1 + 8),0);
-    uStack_24 = uStack_30;
-    uStack_2c = uStack_38;
-    iVar3 = System.DateTime::ToShortDateString(&uStack_2c,0);
-    puVar1 = PTR_DAT_0127cb44;
-    iVar4 = *(int *)PTR_DAT_0127cb44;
-    if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+  lStack_2c = 0;
+  iStack_24 = 0;
+  if (__this->userState != (UserState *)0x0) {
+    UserState::GetSoloSuccBossTime(&SStack_38,__this->userState,(void *)0x0);
+    iStack_24 = SStack_38.kind;
+    lStack_2c = SStack_38.ticks._ticks;
+    SVar1._ticks._4_4_ = 0;
+    SVar1._ticks._0_4_ = &lStack_2c;
+    __this_01.kind = extraout_r2;
+    __this_01.ticks._ticks = SVar1._ticks;
+    pSVar4 = System.DateTime::ToShortDateString(__this_01,method_00);
+    puVar2 = PTR_DAT_0127cb44;
+    iVar5 = *(int *)PTR_DAT_0127cb44;
+    if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar4 = *(int *)puVar1;
+      iVar5 = *(int *)puVar2;
     }
-    if (iVar3 != 0) {
-      iVar4 = *(int *)(iVar4 + 0x50);
-      iVar5 = *(int *)(iVar4 + 8);
-      iVar6 = *(int *)(iVar4 + 4);
-      iVar7 = *(int *)(iVar4 + 0x38);
-      iVar11 = *(int *)(iVar4 + 0xc);
-      iVar10 = *(int *)(iVar4 + 0x3c);
-      iVar13 = *(int *)(iVar4 + 0x40);
-      iVar14 = *(int *)(iVar4 + 0x44);
-      iVar8 = *(int *)(iVar4 + 0x34);
-      iVar9 = *(int *)(iVar4 + 0x6c);
-      iVar4 = *(int *)(iVar4 + 0x70);
-      iVar3 = System.String::get_Length(iVar3,0);
-      uVar12 = iVar3 + iVar9 + iVar11 + iVar14 + iVar13 + iVar10 + iVar7 + iVar8 + iVar5 + iVar6 +
-               iVar4 * 2 + 0x56;
-      auStack_3c[0] = (undefined1)uVar12;
-      uVar2 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127ca3c,auStack_3c);
+    if (pSVar4 != (System_String *)0x0) {
+      iVar5 = *(int *)(iVar5 + 0x50);
+      iVar8 = *(int *)(iVar5 + 8);
+      iVar9 = *(int *)(iVar5 + 4);
+      iVar10 = *(int *)(iVar5 + 0x38);
+      iVar14 = *(int *)(iVar5 + 0xc);
+      iVar13 = *(int *)(iVar5 + 0x3c);
+      iVar16 = *(int *)(iVar5 + 0x40);
+      iVar17 = *(int *)(iVar5 + 0x44);
+      iVar11 = *(int *)(iVar5 + 0x34);
+      iVar12 = *(int *)(iVar5 + 0x6c);
+      iVar5 = *(int *)(iVar5 + 0x70);
+      iVar6 = System.String::get_Length(pSVar4,(void *)0x0);
+      uVar15 = iVar6 + iVar12 + iVar14 + iVar17 + iVar16 + iVar13 + iVar10 + iVar11 + iVar8 + iVar9
+               + iVar5 * 2 + 0x56;
+      b = (byte)uVar15;
+      abStack_3c[0] = b;
+      pvVar7 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127ca3c,abStack_3c);
       if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar2 = System.String::Concat(0,*(undefined4 *)PTR_DAT_0127ea80,uVar2,0);
-      UnityEngine.Debug::Log(0,uVar2,0);
-      iVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e77c);
-      BytesBuffer::_ctor(iVar3,(uVar12 & 0xff) + 2,0);
-      if (iVar3 != 0) {
-        BytesBuffer::AddByte(iVar3,0xf,0);
-        BytesBuffer::AddByte(iVar3,uVar12 & 0xff,0);
-        if (*(int *)(param_1 + 8) != 0) {
-          UserState::WriteCash(*(int *)(param_1 + 8),iVar3,0);
-          if (*(int *)(param_1 + 8) != 0) {
-            UserState::WriteMithril(*(int *)(param_1 + 8),iVar3,0);
-            if (*(int *)(param_1 + 8) != 0) {
-              UserState::WriteBagMaxNum(*(int *)(param_1 + 8),iVar3,0);
-              if (*(int *)(param_1 + 8) != 0) {
-                UserState::WriteEnergy(*(int *)(param_1 + 8),iVar3,0);
-                if (*(int *)(param_1 + 8) != 0) {
-                  UserState::WriteExp(*(int *)(param_1 + 8),iVar3,0);
-                  if (*(int *)(param_1 + 8) != 0) {
-                    UserState::WriteSaveNum(*(int *)(param_1 + 8),iVar3,0);
-                    if (*(int *)(param_1 + 8) != 0) {
-                      UserState::WriteLevelId(*(int *)(param_1 + 8),iVar3,0);
-                      if (*(int *)(param_1 + 8) != 0) {
-                        UserState::WriteBossDate(*(int *)(param_1 + 8),iVar3,0);
-                        if (*(int *)(param_1 + 8) != 0) {
-                          UserState::WriteBossKillTime(*(int *)(param_1 + 8),iVar3,0);
-                          if (*(int *)(param_1 + 8) != 0) {
-                            UserState::WriteBossDropMithrilTime(*(int *)(param_1 + 8),iVar3,0);
-                            if (*(int *)(param_1 + 8) != 0) {
-                              UserState::WriteTwitter(*(int *)(param_1 + 8),iVar3,0);
-                              if (*(int *)(param_1 + 8) != 0) {
-                                UserState::WriteFacebook(*(int *)(param_1 + 8),iVar3,0);
-                                if (*(int *)(param_1 + 8) != 0) {
-                                  UserState::WriteRewardStatus(*(int *)(param_1 + 8),iVar3,0);
-                                  if (*(int *)(param_1 + 8) != 0) {
-                                    UserState::WriteBagPositionBuffer(*(int *)(param_1 + 8),iVar3,0)
-                                    ;
-                                    if (*(int *)(param_1 + 8) != 0) {
-                                      UserState::WriteArmorState(*(int *)(param_1 + 8),iVar3,0);
-                                      if (*(int *)(param_1 + 8) != 0) {
+      pSVar4 = System.String::Concat((void *)0x0,*(void **)PTR_DAT_0127ea80,pvVar7,(void *)0x0);
+      UnityEngine.Debug::Log((void *)0x0,pSVar4,(void *)0x0);
+      __this_00 = (BytesBuffer *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e77c);
+      BytesBuffer::_ctor(__this_00,(uVar15 & 0xff) + 2,(void *)0x0);
+      if (__this_00 != (BytesBuffer *)0x0) {
+        BytesBuffer::AddByte(__this_00,0xf,(void *)0x0);
+        BytesBuffer::AddByte(__this_00,b,(void *)0x0);
+        if (__this->userState != (UserState *)0x0) {
+          UserState::WriteCash(__this->userState,__this_00,(void *)0x0);
+          if (__this->userState != (UserState *)0x0) {
+            UserState::WriteMithril(__this->userState,__this_00,(void *)0x0);
+            if (__this->userState != (UserState *)0x0) {
+              UserState::WriteBagMaxNum(__this->userState,__this_00,(void *)0x0);
+              if (__this->userState != (UserState *)0x0) {
+                UserState::WriteEnergy(__this->userState,__this_00,(void *)0x0);
+                if (__this->userState != (UserState *)0x0) {
+                  UserState::WriteExp(__this->userState,__this_00,(void *)0x0);
+                  if (__this->userState != (UserState *)0x0) {
+                    UserState::WriteSaveNum(__this->userState,__this_00,(void *)0x0);
+                    if (__this->userState != (UserState *)0x0) {
+                      UserState::WriteLevelId(__this->userState,__this_00,(void *)0x0);
+                      if (__this->userState != (UserState *)0x0) {
+                        UserState::WriteBossDate(__this->userState,__this_00,(void *)0x0);
+                        if (__this->userState != (UserState *)0x0) {
+                          UserState::WriteBossKillTime(__this->userState,__this_00,(void *)0x0);
+                          if (__this->userState != (UserState *)0x0) {
+                            UserState::WriteBossDropMithrilTime
+                                      (__this->userState,__this_00,(void *)0x0);
+                            if (__this->userState != (UserState *)0x0) {
+                              UserState::WriteTwitter(__this->userState,__this_00,(void *)0x0);
+                              if (__this->userState != (UserState *)0x0) {
+                                UserState::WriteFacebook(__this->userState,__this_00,(void *)0x0);
+                                if (__this->userState != (UserState *)0x0) {
+                                  UserState::WriteRewardStatus
+                                            (__this->userState,__this_00,(void *)0x0);
+                                  if (__this->userState != (UserState *)0x0) {
+                                    UserState::WriteBagPositionBuffer
+                                              (__this->userState,__this_00,(void *)0x0);
+                                    if (__this->userState != (UserState *)0x0) {
+                                      UserState::WriteArmorState
+                                                (__this->userState,__this_00,(void *)0x0);
+                                      if (__this->userState != (UserState *)0x0) {
                                         UserState::WriteWeaponOwnState
-                                                  (*(int *)(param_1 + 8),iVar3,0);
-                                        if (*(int *)(param_1 + 8) != 0) {
+                                                  (__this->userState,__this_00,(void *)0x0);
+                                        if (__this->userState != (UserState *)0x0) {
                                           UserState::WriteArmorOwnStateHead
-                                                    (*(int *)(param_1 + 8),iVar3,0);
-                                          if (*(int *)(param_1 + 8) != 0) {
+                                                    (__this->userState,__this_00,(void *)0x0);
+                                          if (__this->userState != (UserState *)0x0) {
                                             UserState::WriteArmorOwnStateBody
-                                                      (*(int *)(param_1 + 8),iVar3,0);
-                                            if (*(int *)(param_1 + 8) != 0) {
+                                                      (__this->userState,__this_00,(void *)0x0);
+                                            if (__this->userState != (UserState *)0x0) {
                                               UserState::WriteArmorOwnStateArm
-                                                        (*(int *)(param_1 + 8),iVar3,0);
-                                              if (*(int *)(param_1 + 8) != 0) {
+                                                        (__this->userState,__this_00,(void *)0x0);
+                                              if (__this->userState != (UserState *)0x0) {
                                                 UserState::WriteArmorOwnStateFoot
-                                                          (*(int *)(param_1 + 8),iVar3,0);
-                                                if (*(int *)(param_1 + 8) != 0) {
+                                                          (__this->userState,__this_00,(void *)0x0);
+                                                if (__this->userState != (UserState *)0x0) {
                                                   UserState::WriteArmorOwnStateBag
-                                                            (*(int *)(param_1 + 8),iVar3,0);
-                                                  if (*(int *)(param_1 + 8) != 0) {
+                                                            (__this->userState,__this_00,(void *)0x0
+                                                            );
+                                                  if (__this->userState != (UserState *)0x0) {
                                                     UserState::WritePropsOwnNum
-                                                              (*(int *)(param_1 + 8),iVar3,0);
-                                                    if (*(int *)(param_1 + 8) != 0) {
+                                                              (__this->userState,__this_00,
+                                                               (void *)0x0);
+                                                    if (__this->userState != (UserState *)0x0) {
                                                       UserState::WriteSuccSoloBoss
-                                                                (*(int *)(param_1 + 8),iVar3,0);
-                                                      if (*(int *)(param_1 + 8) != 0) {
+                                                                (__this->userState,__this_00,
+                                                                 (void *)0x0);
+                                                      if (__this->userState != (UserState *)0x0) {
                                                         UserState::WriteSuccCoopBoss
-                                                                  (*(int *)(param_1 + 8),iVar3,0);
-                                                        if (*(int *)(param_1 + 8) != 0) {
+                                                                  (__this->userState,__this_00,
+                                                                   (void *)0x0);
+                                                        if (__this->userState != (UserState *)0x0) {
                                                           UserState::WriteSuccCoopBossGetMithril
-                                                                    (*(int *)(param_1 + 8),iVar3,0);
-                                                          if (*(int *)(param_1 + 8) != 0) {
+                                                                    (__this->userState,__this_00,
+                                                                     (void *)0x0);
+                                                          if (__this->userState != (UserState *)0x0)
+                                                          {
                                                             UserState::WriteSoloSuccBossTime
-                                                                      (*(int *)(param_1 + 8),iVar3,0
-                                                                      );
-                                                            BytesBuffer::GetBytes(iVar3,0);
-                                                            return;
+                                                                      (__this->userState,__this_00,
+                                                                       (void *)0x0);
+                                                            pvVar7 = BytesBuffer::GetBytes
+                                                                               (__this_00,
+                                                                                (void *)0x0);
+                                                            return pvVar7;
                                                           }
                                                         }
                                                       }
@@ -191,10 +219,10 @@ void UploadDataRequest::GetBytes(int param_1)
       }
     }
   }
-  uVar15 = func_0x00e899f0();
-  Request::_ctor((int)uVar15,0);
-  *(int *)((int)uVar15 + 8) = (int)((ulonglong)uVar15 >> 0x20);
-  return;
+  uVar18 = func_0x00e899f0();
+  Request::_ctor((Request *)uVar18,(void *)0x0);
+  ((Request *)uVar18)[1].klass = (void *)((ulonglong)uVar18 >> 0x20);
+  return extraout_r0;
 }
 
 

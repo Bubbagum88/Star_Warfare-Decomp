@@ -1,10 +1,12 @@
 // SWItem - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SWItem___ctor (SWItem_o* __this, const MethodInfo* method);
 // RVA 0x22efb4
 
-void SWItem::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SWItem::_ctor(SWItem *__this,void *method)
 
 {
   return;
@@ -15,10 +17,12 @@ void SWItem::_ctor(void)
 // void SWItem__set_Item (SWItem_o* __this, UnityEngine_GameObject_o* value, const MethodInfo* method);
 // RVA 0x22efbc
 
-void SWItem::set_Item(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SWItem::set_Item(SWItem *__this,UnityEngine_GameObject *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this-><Item>k__BackingField = value;
   return;
 }
 
@@ -27,10 +31,12 @@ void SWItem::set_Item(int param_1,undefined4 param_2)
 // void SWItem__set_indexInBag (SWItem_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x22efc0
 
-void SWItem::set_indexInBag(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SWItem::set_indexInBag(SWItem *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this-><indexInBag>k__BackingField = value;
   return;
 }
 
@@ -39,10 +45,12 @@ void SWItem::set_indexInBag(int param_1,undefined4 param_2)
 // int32_t SWItem__get_indexInBag (SWItem_o* __this, const MethodInfo* method);
 // RVA 0x22f740
 
-undefined4 SWItem::get_indexInBag(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int SWItem::get_indexInBag(SWItem *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this-><indexInBag>k__BackingField;
 }
 
 
@@ -50,10 +58,12 @@ undefined4 SWItem::get_indexInBag(int param_1)
 // UnityEngine_GameObject_o* SWItem__get_Item (SWItem_o* __this, const MethodInfo* method);
 // RVA 0x22f744
 
-undefined4 SWItem::get_Item(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_GameObject * SWItem::get_Item(SWItem *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this-><Item>k__BackingField;
 }
 
 

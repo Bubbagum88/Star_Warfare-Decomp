@@ -1,10 +1,12 @@
 // UserStateUI.KillInfoUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UserStateUI_KillInfoUI___ctor (UserStateUI_KillInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x239c10
 
-void UserStateUI.KillInfoUI::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.KillInfoUI::_ctor(UserStateUI_KillInfoUI *__this,void *method)
 
 {
   return;
@@ -15,10 +17,12 @@ void UserStateUI.KillInfoUI::_ctor(void)
 // int32_t UserStateUI_KillInfoUI__get_KillerID (UserStateUI_KillInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x239c18
 
-undefined4 UserStateUI.KillInfoUI::get_KillerID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.KillInfoUI::get_KillerID(UserStateUI_KillInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 8);
+  return __this-><KillerID>k__BackingField;
 }
 
 
@@ -26,10 +30,12 @@ undefined4 UserStateUI.KillInfoUI::get_KillerID(int param_1)
 // void UserStateUI_KillInfoUI__set_KillerID (UserStateUI_KillInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c1c
 
-void UserStateUI.KillInfoUI::set_KillerID(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.KillInfoUI::set_KillerID(UserStateUI_KillInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 8) = param_2;
+  __this-><KillerID>k__BackingField = value;
   return;
 }
 
@@ -38,10 +44,12 @@ void UserStateUI.KillInfoUI::set_KillerID(int param_1,undefined4 param_2)
 // int32_t UserStateUI_KillInfoUI__get_Action (UserStateUI_KillInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x239c20
 
-undefined4 UserStateUI.KillInfoUI::get_Action(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.KillInfoUI::get_Action(UserStateUI_KillInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this-><Action>k__BackingField;
 }
 
 
@@ -49,10 +57,12 @@ undefined4 UserStateUI.KillInfoUI::get_Action(int param_1)
 // void UserStateUI_KillInfoUI__set_Action (UserStateUI_KillInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c24
 
-void UserStateUI.KillInfoUI::set_Action(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.KillInfoUI::set_Action(UserStateUI_KillInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this-><Action>k__BackingField = value;
   return;
 }
 
@@ -61,10 +71,12 @@ void UserStateUI.KillInfoUI::set_Action(int param_1,undefined4 param_2)
 // int32_t UserStateUI_KillInfoUI__get_KilledID (UserStateUI_KillInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x239c28
 
-undefined4 UserStateUI.KillInfoUI::get_KilledID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UserStateUI.KillInfoUI::get_KilledID(UserStateUI_KillInfoUI *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this-><KilledID>k__BackingField;
 }
 
 
@@ -72,10 +84,12 @@ undefined4 UserStateUI.KillInfoUI::get_KilledID(int param_1)
 // void UserStateUI_KillInfoUI__set_KilledID (UserStateUI_KillInfoUI_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x239c2c
 
-void UserStateUI.KillInfoUI::set_KilledID(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserStateUI.KillInfoUI::set_KilledID(UserStateUI_KillInfoUI *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this-><KilledID>k__BackingField = value;
   return;
 }
 

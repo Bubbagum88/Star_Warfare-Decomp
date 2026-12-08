@@ -1,10 +1,13 @@
 // TrackingGrenadeScript.TrackedTarget - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void TrackingGrenadeScript_TrackedTarget___ctor (TrackingGrenadeScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xd822c
 
-void TrackingGrenadeScript.TrackedTarget::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TrackingGrenadeScript.TrackedTarget::_ctor
+               (TrackingGrenadeScript_TrackedTarget *__this,void *method)
 
 {
   return;
@@ -15,23 +18,27 @@ void TrackingGrenadeScript.TrackedTarget::_ctor(void)
 // bool TrackingGrenadeScript_TrackedTarget__get_IsExist (TrackingGrenadeScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xd8234
 
-undefined4 TrackingGrenadeScript.TrackedTarget::get_IsExist(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool TrackingGrenadeScript.TrackedTarget::get_IsExist
+               (TrackingGrenadeScript_TrackedTarget *__this,void *method)
 
 {
   int iVar1;
-  undefined4 uVar2;
+  bool bVar2;
   
-  if ((*(int *)(param_1 + 8) == 0) || (iVar1 = Enemy::get_HP(*(int *)(param_1 + 8),0), iVar1 < 1)) {
-    uVar2 = 0;
-    if ((*(int *)(param_1 + 0xc) != 0) &&
-       (iVar1 = Player::get_Hp(*(int *)(param_1 + 0xc),0), 0 < iVar1)) {
-      uVar2 = 1;
+  if ((__this->enemy == (Enemy *)0x0) ||
+     (iVar1 = Enemy::get_HP(__this->enemy,(void *)0x0), iVar1 < 1)) {
+    bVar2 = false;
+    if ((__this->remotePlayer != (RemotePlayer *)0x0) &&
+       (iVar1 = Player::get_Hp((Player *)__this->remotePlayer,(void *)0x0), 0 < iVar1)) {
+      bVar2 = true;
     }
   }
   else {
-    uVar2 = 1;
+    bVar2 = true;
   }
-  return uVar2;
+  return bVar2;
 }
 
 
@@ -39,51 +46,67 @@ undefined4 TrackingGrenadeScript.TrackedTarget::get_IsExist(int param_1)
 // UnityEngine_Vector3_o TrackingGrenadeScript_TrackedTarget__get_Position (TrackingGrenadeScript_TrackedTarget_o* __this, const MethodInfo* method);
 // RVA 0xd8264
 
-void TrackingGrenadeScript.TrackedTarget::get_Position(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector3
+TrackingGrenadeScript.TrackedTarget::get_Position
+          (TrackingGrenadeScript_TrackedTarget *__this,void *method)
 
 {
   undefined *puVar1;
-  int iVar2;
-  undefined4 uVar3;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Transform *method_00;
+  UnityEngine_MonoBehaviour *__this_01;
+  undefined4 uVar2;
+  void *__this_02;
+  float extraout_s0;
+  UnityEngine_Vector3 UVar3;
+  undefined8 extraout_var;
   undefined8 uStack_28;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
+  int iStack_20;
+  TrackingGrenadeScript_TrackedTarget *pTStack_1c;
   
-  if (*(int *)(param_2 + 8) != 0) {
-    Enemy::GetPosition(param_1,*(int *)(param_2 + 8),0);
-    return;
+  if (*(void **)((int)method + 8) != (void *)0x0) {
+    UVar3 = Enemy::GetPosition((Enemy *)__this,*(void **)((int)method + 8));
+    return UVar3;
   }
-  if (*(int *)(param_2 + 0xc) == 0) {
-    UnityEngine.Vector3::get_zero(param_1,0,0);
-    return;
+  if (*(Player **)((int)method + 0xc) == (Player *)0x0) {
+    UVar3 = UnityEngine.Vector3::get_zero(__this,(void *)0x0);
+    return UVar3;
   }
-  iVar2 = Player::GetGameObject(*(int *)(param_2 + 0xc),0);
-  if ((iVar2 != 0) && (iVar2 = UnityEngine.GameObject::get_transform(iVar2,0), iVar2 != 0)) {
-    UnityEngine.Transform::get_position(param_1,iVar2,0);
-    return;
+  __this_00 = Player::GetGameObject(*(Player **)((int)method + 0xc),(void *)0x0);
+  if ((__this_00 != (UnityEngine_GameObject *)0x0) &&
+     (method_00 = UnityEngine.GameObject::get_transform(__this_00,(void *)0x0),
+     method_00 != (UnityEngine_Transform *)0x0)) {
+    UVar3 = UnityEngine.Transform::get_position((UnityEngine_Transform *)__this,method_00);
+    return UVar3;
   }
-  iVar2 = func_0x00e899f0();
-  uStack_1c = param_1;
+  __this_01 = (UnityEngine_MonoBehaviour *)func_0x00e899f0();
+  pTStack_1c = __this;
   if (cRam0141cbec == '\0') {
-    uVar3 = func_0x00e8e7f8(0x48c);
-    *(undefined4 *)PTR_DAT_0127d27c = uVar3;
-    uVar3 = func_0x00e8e864(0x800002a3);
-    *(undefined4 *)PTR_DAT_0127d274 = uVar3;
+    uVar2 = func_0x00e8e7f8(0x48c);
+    *(undefined4 *)PTR_DAT_0127d27c = uVar2;
+    uVar2 = func_0x00e8e864(0x800002a3);
+    *(undefined4 *)PTR_DAT_0127d274 = uVar2;
     cRam0141cbec = '\x01';
   }
-  *(undefined4 *)(iVar2 + 0x2c) = 100;
-  *(undefined4 *)(iVar2 + 0x30) = 0x40a00000;
-  *(undefined4 *)(iVar2 + 0x34) = 0x3f800000;
-  *(undefined1 *)(iVar2 + 0x54) = 1;
-  UnityEngine.Vector3::get_zero(&uStack_28,0,0);
-  *(undefined4 *)(iVar2 + 0x68) = uStack_20;
+  __this_01[2].m_UnityRuntimeReferenceData.cachedPtr = (void *)0x64;
+  __this_01[3].klass = (void *)0x40a00000;
+  __this_01[3].monitor = (void *)0x3f800000;
+  *(undefined1 *)&__this_01[5].monitor = 1;
+  UnityEngine.Vector3::get_zero(&uStack_28,(void *)0x0);
+  __this_01[6].m_UnityRuntimeReferenceData.instanceID = iStack_20;
   puVar1 = PTR_DAT_0127d27c;
-  *(undefined8 *)(iVar2 + 0x60) = uStack_28;
-  uVar3 = func_0x00e919f4(*(undefined4 *)puVar1);
-  System.Collections.Generic.HashSet<PenerateHitInfo>::_ctor(uVar3,*(undefined4 *)PTR_DAT_0127d274);
-  *(undefined4 *)(iVar2 + 0x70) = uVar3;
-  UnityEngine.MonoBehaviour::_ctor(iVar2,0);
-  return;
+  __this_01[6].klass = (void *)(undefined4)uStack_28;
+  __this_01[6].monitor = (void *)uStack_28._4_4_;
+  __this_02 = (void *)func_0x00e919f4(*(undefined4 *)puVar1);
+  UVar3.y = (float)(int)extraout_var;
+  UVar3.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  UVar3.x = extraout_s0;
+  System.Collections.Generic.HashSet<PenerateHitInfo>::_ctor(__this_02,*(void **)PTR_DAT_0127d274);
+  __this_01[7].klass = __this_02;
+  UnityEngine.MonoBehaviour::_ctor(__this_01,(void *)0x0);
+  return UVar3;
 }
 
 

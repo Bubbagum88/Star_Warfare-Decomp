@@ -1,22 +1,25 @@
 // UIFilledSprite - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIFilledSprite___ctor (UIFilledSprite_o* __this, const MethodInfo* method);
 // RVA 0x4a48c
 
-void UIFilledSprite::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIFilledSprite::_ctor(UIFilledSprite *__this,void *method)
 
 {
   undefined8 uStack_18;
-  undefined4 uStack_10;
+  float fStack_10;
   
-  *(undefined1 *)(param_1 + 0x78) = 1;
-  *(undefined4 *)(param_1 + 0x80) = 4;
-  *(undefined4 *)(param_1 + 0x84) = 0x3f800000;
-  UnityEngine.Vector3::get_one(&uStack_18,0,0);
-  *(undefined4 *)(param_1 + 0xd8) = uStack_10;
-  *(undefined8 *)(param_1 + 0xd0) = uStack_18;
-  UIWidget::_ctor(param_1,0);
+  __this->mFillCenter = true;
+  __this->mFillDirection = 4;
+  __this->mFillAmount = 1.0;
+  UnityEngine.Vector3::get_one(&uStack_18,(void *)0x0);
+  (__this->mScale).z = fStack_10;
+  (__this->mScale).x = (float)(undefined4)uStack_18;
+  (__this->mScale).y = (float)uStack_18._4_4_;
+  UIWidget::_ctor((UIWidget *)__this,(void *)0x0);
   return;
 }
 
@@ -25,7 +28,9 @@ void UIFilledSprite::_ctor(int param_1)
 // int32_t UIFilledSprite__get_type (UIFilledSprite_o* __this, const MethodInfo* method);
 // RVA 0x4a504
 
-undefined4 UIFilledSprite::get_type(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UIFilledSprite::get_type(UIFilledSprite *__this,void *method)
 
 {
   return 3;

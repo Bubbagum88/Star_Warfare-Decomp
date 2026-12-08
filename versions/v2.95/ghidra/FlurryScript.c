@@ -1,10 +1,12 @@
 // FlurryScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void FlurryScript___ctor (FlurryScript_o* __this, const MethodInfo* method);
 // RVA 0x195d94
 
-void FlurryScript::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_ctor(FlurryScript *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void FlurryScript::_ctor(void)
 // void FlurryScript___InitAds (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195d9c
 
-void FlurryScript::_InitAds(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_InitAds(void *__this,void *method)
 
 {
   if (puRam0141df90 == (undefined *)0x0) {
@@ -29,7 +33,9 @@ void FlurryScript::_InitAds(void)
 // void FlurryScript__InitAds (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195dcc
 
-void FlurryScript::InitAds(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::InitAds(void *__this,void *method)
 
 {
   if (puRam0141df90 == (undefined *)0x0) {
@@ -43,7 +49,9 @@ void FlurryScript::InitAds(void)
 // void FlurryScript___PlayFlurryVideo (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195df4
 
-void FlurryScript::_PlayFlurryVideo(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_PlayFlurryVideo(void *__this,void *method)
 
 {
   if (puRam0141df94 == (undefined *)0x0) {
@@ -57,7 +65,9 @@ void FlurryScript::_PlayFlurryVideo(void)
 // void FlurryScript__PlayFlurryVideo (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195e1c
 
-void FlurryScript::PlayFlurryVideo(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::PlayFlurryVideo(void *__this,void *method)
 
 {
   if (puRam0141df94 == (undefined *)0x0) {
@@ -71,9 +81,9 @@ void FlurryScript::PlayFlurryVideo(void)
 // void FlurryScript___Tapjoy (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195e44
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_Tapjoy(void)
+void FlurryScript::_Tapjoy(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -85,10 +95,9 @@ void FlurryScript::_Tapjoy(void)
   _NSLog(0x12e5108,0x12e5118);
   uVar1 = uRam0135dc10;
   uVar2 = func_0x0001a168();
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))
-            (uVar1,PTR_s_showOffersWithViewController__01355924,uVar2);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_showOffersWithViewController__01355924,uVar2);
   return;
 }
 
@@ -97,9 +106,9 @@ void FlurryScript::_Tapjoy(void)
 // void FlurryScript__Tapjoy (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195e6c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::Tapjoy(void)
+void FlurryScript::Tapjoy(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -111,10 +120,9 @@ void FlurryScript::Tapjoy(void)
   _NSLog(0x12e5108,0x12e5118);
   uVar1 = uRam0135dc10;
   uVar2 = func_0x0001a168();
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))
-            (uVar1,PTR_s_showOffersWithViewController__01355924,uVar2);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_showOffersWithViewController__01355924,uVar2);
   return;
 }
 
@@ -123,9 +131,9 @@ void FlurryScript::Tapjoy(void)
 // void FlurryScript___MoreGame (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195e94
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_MoreGame(void)
+void FlurryScript::_MoreGame(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -136,9 +144,9 @@ void FlurryScript::_MoreGame(void)
   _NSLog(0x12e50f8);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_ShowFlurryMoreGame_01355920);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_ShowFlurryMoreGame_01355920);
   return;
 }
 
@@ -147,9 +155,9 @@ void FlurryScript::_MoreGame(void)
 // void FlurryScript__MoreGame (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195ebc
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::MoreGame(void)
+void FlurryScript::MoreGame(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -160,9 +168,9 @@ void FlurryScript::MoreGame(void)
   _NSLog(0x12e50f8);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_ShowFlurryMoreGame_01355920);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_ShowFlurryMoreGame_01355920);
   return;
 }
 
@@ -171,7 +179,9 @@ void FlurryScript::MoreGame(void)
 // void FlurryScript___PlayAdcolonyVideo (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195ee4
 
-void FlurryScript::_PlayAdcolonyVideo(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_PlayAdcolonyVideo(void *__this,void *method)
 
 {
   if (puRam0141dfa0 == (undefined *)0x0) {
@@ -187,7 +197,9 @@ void FlurryScript::_PlayAdcolonyVideo(void)
 // void FlurryScript__PlayAdcolonyVideo (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195f0c
 
-void FlurryScript::PlayAdcolonyVideo(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::PlayAdcolonyVideo(void *__this,void *method)
 
 {
   if (puRam0141dfa0 == (undefined *)0x0) {
@@ -203,7 +215,9 @@ void FlurryScript::PlayAdcolonyVideo(void)
 // void FlurryScript___PlayAppLovin (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195f34
 
-void FlurryScript::_PlayAppLovin(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_PlayAppLovin(void *__this,void *method)
 
 {
   if (puRam0141dfa4 == (undefined *)0x0) {
@@ -217,7 +231,9 @@ void FlurryScript::_PlayAppLovin(void)
 // void FlurryScript__PlayAppLovin (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195f5c
 
-void FlurryScript::PlayAppLovin(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::PlayAppLovin(void *__this,void *method)
 
 {
   if (puRam0141dfa4 == (undefined *)0x0) {
@@ -231,7 +247,9 @@ void FlurryScript::PlayAppLovin(void)
 // void FlurryScript___PlayAppLovinVideo (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195f84
 
-void FlurryScript::_PlayAppLovinVideo(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_PlayAppLovinVideo(void *__this,void *method)
 
 {
   if (puRam0141dfa8 == (undefined *)0x0) {
@@ -245,7 +263,9 @@ void FlurryScript::_PlayAppLovinVideo(void)
 // void FlurryScript__PlayAppLovinVideo (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x195fac
 
-void FlurryScript::PlayAppLovinVideo(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::PlayAppLovinVideo(void *__this,void *method)
 
 {
   if (puRam0141dfa8 == (undefined *)0x0) {
@@ -259,13 +279,15 @@ void FlurryScript::PlayAppLovinVideo(void)
 // void FlurryScript___SendAppStatus (Il2CppObject* __this, uint8_t status, const MethodInfo* method);
 // RVA 0x195fd4
 
-void FlurryScript::_SendAppStatus(undefined4 param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_SendAppStatus(void *__this,byte status,void *method)
 
 {
   if (puRam0141dfac == (undefined *)0x0) {
     puRam0141dfac = PTR_FUN_0127e904;
   }
-  uRam013d0b84 = param_2;
+  bRam013d0b84 = status;
   return;
 }
 
@@ -274,13 +296,15 @@ void FlurryScript::_SendAppStatus(undefined4 param_1,undefined1 param_2)
 // void FlurryScript__SendAppStatus (Il2CppObject* __this, uint8_t status, const MethodInfo* method);
 // RVA 0x195ff8
 
-void FlurryScript::SendAppStatus(undefined4 param_1,undefined1 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::SendAppStatus(void *__this,byte status,void *method)
 
 {
   if (puRam0141dfac == (undefined *)0x0) {
     puRam0141dfac = PTR_FUN_0127e904;
   }
-  uRam013d0b84 = param_2;
+  bRam013d0b84 = status;
   return;
 }
 
@@ -289,15 +313,17 @@ void FlurryScript::SendAppStatus(undefined4 param_1,undefined1 param_2)
 // void FlurryScript___SendAdScale (Il2CppObject* __this, uint8_t scale, const MethodInfo* method);
 // RVA 0x19601c
 
-void FlurryScript::_SendAdScale(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_SendAdScale(void *__this,byte scale,void *method)
 
 {
   undefined4 uVar1;
   
+  uRam01368d80 = (uint)scale;
   if (puRam0141dfb0 == (undefined *)0x0) {
     puRam0141dfb0 = PTR_FUN_0127e900;
   }
-  uRam01368d80 = param_2;
   uVar1 = _objc_msgSend(uRam0135daf8,PTR_s_stringWithFormat__01354ea8,0x12e4928);
   _NSLog(0x12e50e8,uVar1);
   return;
@@ -308,15 +334,17 @@ void FlurryScript::_SendAdScale(undefined4 param_1,undefined4 param_2)
 // void FlurryScript__SendAdScale (Il2CppObject* __this, uint8_t scale, const MethodInfo* method);
 // RVA 0x196040
 
-void FlurryScript::SendAdScale(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::SendAdScale(void *__this,byte scale,void *method)
 
 {
   undefined4 uVar1;
   
+  uRam01368d80 = (uint)scale;
   if (puRam0141dfb0 == (undefined *)0x0) {
     puRam0141dfb0 = PTR_FUN_0127e900;
   }
-  uRam01368d80 = param_2;
   uVar1 = _objc_msgSend(uRam0135daf8,PTR_s_stringWithFormat__01354ea8,0x12e4928);
   _NSLog(0x12e50e8,uVar1);
   return;
@@ -327,9 +355,9 @@ void FlurryScript::SendAdScale(undefined4 param_1,undefined4 param_2)
 // void FlurryScript___ShowNotification (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x196064
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_ShowNotification(void)
+void FlurryScript::_ShowNotification(void *__this,void *method)
 
 {
   undefined *puVar1;
@@ -343,8 +371,7 @@ void FlurryScript::_ShowNotification(void)
   }
   uVar2 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   _objc_msgSend(uVar2,PTR_s_cancelAllLocalNotifications_01355938);
-  uVar2 = _objc_msgSend(uRam0135dc68,PTR_s_dateWithTimeIntervalSinceNow__0135593c,(int)_UNK_00236640
-                        ,(int)((ulonglong)_UNK_00236640 >> 0x20));
+  uVar2 = _objc_msgSend(uRam0135dc68,PTR_s_dateWithTimeIntervalSinceNow__0135593c,0,0x409c2000);
   uVar3 = _objc_msgSend(uRam0135dc6c,PTR_s_alloc_01354ed0);
   uVar3 = _objc_msgSend(uVar3,PTR_s_init_01354eb0);
   iVar4 = _objc_msgSend(uVar3,PTR_s_autorelease_013550f4);
@@ -371,9 +398,9 @@ void FlurryScript::_ShowNotification(void)
 // void FlurryScript__ShowNotification (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x19608c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::ShowNotification(void)
+void FlurryScript::ShowNotification(void *__this,void *method)
 
 {
   undefined *puVar1;
@@ -387,8 +414,7 @@ void FlurryScript::ShowNotification(void)
   }
   uVar2 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   _objc_msgSend(uVar2,PTR_s_cancelAllLocalNotifications_01355938);
-  uVar2 = _objc_msgSend(uRam0135dc68,PTR_s_dateWithTimeIntervalSinceNow__0135593c,(int)_UNK_00236640
-                        ,(int)((ulonglong)_UNK_00236640 >> 0x20));
+  uVar2 = _objc_msgSend(uRam0135dc68,PTR_s_dateWithTimeIntervalSinceNow__0135593c,0,0x409c2000);
   uVar3 = _objc_msgSend(uRam0135dc6c,PTR_s_alloc_01354ed0);
   uVar3 = _objc_msgSend(uVar3,PTR_s_init_01354eb0);
   iVar4 = _objc_msgSend(uVar3,PTR_s_autorelease_013550f4);
@@ -415,9 +441,9 @@ void FlurryScript::ShowNotification(void)
 // void FlurryScript___CloseNotification (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1960b4
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_CloseNotification(void)
+void FlurryScript::_CloseNotification(void *__this,void *method)
 
 {
   undefined *puVar1;
@@ -511,9 +537,9 @@ LAB_002367ec:
   _NSLog(0x12e5198,0x12e5118);
   uVar6 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar6 = _objc_msgSend(uVar6,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar6,PTR_s_SplaunchOfferWall_01355964);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar6,PTR_s_SplaunchOfferWall_01355964);
   return;
 }
 
@@ -522,9 +548,9 @@ LAB_002367ec:
 // void FlurryScript__CloseNotification (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1960dc
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::CloseNotification(void)
+void FlurryScript::CloseNotification(void *__this,void *method)
 
 {
   undefined *puVar1;
@@ -618,9 +644,9 @@ LAB_002367ec:
   _NSLog(0x12e5198,0x12e5118);
   uVar6 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar6 = _objc_msgSend(uVar6,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar6,PTR_s_SplaunchOfferWall_01355964);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar6,PTR_s_SplaunchOfferWall_01355964);
   return;
 }
 
@@ -629,7 +655,9 @@ LAB_002367ec:
 // void FlurryScript___PairBladePad (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x196104
 
-void FlurryScript::_PairBladePad(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_PairBladePad(void *__this,void *method)
 
 {
   if (puRam0141dfbc == (undefined *)0x0) {
@@ -643,7 +671,9 @@ void FlurryScript::_PairBladePad(void)
 // void FlurryScript__PairBladePad (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x19612c
 
-void FlurryScript::PairBladePad(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::PairBladePad(void *__this,void *method)
 
 {
   if (puRam0141dfbc == (undefined *)0x0) {
@@ -657,17 +687,17 @@ void FlurryScript::PairBladePad(void)
 // void FlurryScript___PlayChartBoost (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x196154
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_PlayChartBoost(void)
+void FlurryScript::_PlayChartBoost(void *__this,void *method)
 
 {
   if (puRam0141dfc0 == (undefined *)0x0) {
     puRam0141dfc0 = PTR_FUN_0127e8f4;
   }
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))
+  (*(code *)PTR__objc_msgSend_012884dc)
             (uRam0135dc1c,PTR_s_showInterstitial__0135596c,*(undefined4 *)PTR_DAT_0127f26c);
   return;
 }
@@ -677,17 +707,17 @@ void FlurryScript::_PlayChartBoost(void)
 // void FlurryScript__PlayChartBoost (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x19617c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::PlayChartBoost(void)
+void FlurryScript::PlayChartBoost(void *__this,void *method)
 
 {
   if (puRam0141dfc0 == (undefined *)0x0) {
     puRam0141dfc0 = PTR_FUN_0127e8f4;
   }
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))
+  (*(code *)PTR__objc_msgSend_012884dc)
             (uRam0135dc1c,PTR_s_showInterstitial__0135596c,*(undefined4 *)PTR_DAT_0127f26c);
   return;
 }
@@ -697,9 +727,9 @@ void FlurryScript::PlayChartBoost(void)
 // void FlurryScript___InitChartBoost (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1961a4
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_InitChartBoost(void)
+void FlurryScript::_InitChartBoost(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -710,9 +740,9 @@ void FlurryScript::_InitChartBoost(void)
   _NSLog(0x12e51a8);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_InitChartBoost_01355968);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_InitChartBoost_01355968);
   return;
 }
 
@@ -721,9 +751,9 @@ void FlurryScript::_InitChartBoost(void)
 // void FlurryScript__InitChartBoost (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1961cc
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::InitChartBoost(void)
+void FlurryScript::InitChartBoost(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -734,9 +764,9 @@ void FlurryScript::InitChartBoost(void)
   _NSLog(0x12e51a8);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_InitChartBoost_01355968);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_InitChartBoost_01355968);
   return;
 }
 
@@ -745,9 +775,9 @@ void FlurryScript::InitChartBoost(void)
 // void FlurryScript___Fyber (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1961f4
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_Fyber(void)
+void FlurryScript::_Fyber(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -758,9 +788,9 @@ void FlurryScript::_Fyber(void)
   _NSLog(0x12e5198,0x12e5118);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_SplaunchOfferWall_01355964);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_SplaunchOfferWall_01355964);
   return;
 }
 
@@ -769,9 +799,9 @@ void FlurryScript::_Fyber(void)
 // void FlurryScript__PlayFyber (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x19621c
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::PlayFyber(void)
+void FlurryScript::PlayFyber(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -782,9 +812,9 @@ void FlurryScript::PlayFyber(void)
   _NSLog(0x12e5198,0x12e5118);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_SplaunchOfferWall_01355964);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_SplaunchOfferWall_01355964);
   return;
 }
 
@@ -793,7 +823,9 @@ void FlurryScript::PlayFyber(void)
 // void FlurryScript___CheckAdsRewards (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x196244
 
-void FlurryScript::_CheckAdsRewards(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::_CheckAdsRewards(void *__this,void *method)
 
 {
   if (puRam0141dfcc == (undefined *)0x0) {
@@ -807,7 +839,9 @@ void FlurryScript::_CheckAdsRewards(void)
 // void FlurryScript__CheckAdsRewards (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x19626c
 
-void FlurryScript::CheckAdsRewards(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FlurryScript::CheckAdsRewards(void *__this,void *method)
 
 {
   if (puRam0141dfcc == (undefined *)0x0) {
@@ -821,19 +855,21 @@ void FlurryScript::CheckAdsRewards(void)
 // System_String_o* FlurryScript___GetCFUUID (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x196294
 
-undefined4 FlurryScript::_GetCFUUID(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * FlurryScript::_GetCFUUID(void *__this,void *method)
 
 {
   undefined4 uVar1;
-  undefined4 uVar2;
+  System_String *pSVar2;
   
   if (puRam0141dfd0 == (undefined *)0x0) {
     puRam0141dfd0 = PTR_FUN_0127e8d4;
   }
   uVar1 = FUN_002368e4();
-  uVar2 = func_0x00e92224();
+  pSVar2 = (System_String *)func_0x00e92224();
   func_0x00e920dc(uVar1);
-  return uVar2;
+  return pSVar2;
 }
 
 
@@ -841,19 +877,21 @@ undefined4 FlurryScript::_GetCFUUID(void)
 // System_String_o* FlurryScript__GetCFUUID (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1962cc
 
-undefined4 FlurryScript::GetCFUUID(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * FlurryScript::GetCFUUID(void *__this,void *method)
 
 {
   undefined4 uVar1;
-  undefined4 uVar2;
+  System_String *pSVar2;
   
   if (puRam0141dfd0 == (undefined *)0x0) {
     puRam0141dfd0 = PTR_FUN_0127e8d4;
   }
   uVar1 = FUN_002368e4();
-  uVar2 = func_0x00e92224();
+  pSVar2 = (System_String *)func_0x00e92224();
   func_0x00e920dc(uVar1);
-  return uVar2;
+  return pSVar2;
 }
 
 
@@ -861,9 +899,9 @@ undefined4 FlurryScript::GetCFUUID(void)
 // void FlurryScript___PlayNativeX (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1962d0
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::_PlayNativeX(void)
+void FlurryScript::_PlayNativeX(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -874,9 +912,9 @@ void FlurryScript::_PlayNativeX(void)
   _NSLog(0x12e51b8,0x12e5118);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_ShowNative_01355978);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_ShowNative_01355978);
   return;
 }
 
@@ -885,9 +923,9 @@ void FlurryScript::_PlayNativeX(void)
 // void FlurryScript__PlayNativeX (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1962f8
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void FlurryScript::PlayNativeX(void)
+void FlurryScript::PlayNativeX(void *__this,void *method)
 
 {
   undefined4 uVar1;
@@ -898,9 +936,9 @@ void FlurryScript::PlayNativeX(void)
   _NSLog(0x12e51b8,0x12e5118);
   uVar1 = _objc_msgSend(uRam0135db64,PTR_s_sharedApplication_013551cc);
   uVar1 = _objc_msgSend(uVar1,PTR_s_delegate_013551d0);
-                    /* WARNING: Could not recover jumptable at 0x010a5fda. Too many branches */
+                    /* WARNING: Could not recover jumptable at 0x010a95c4. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*(code *)(&DAT_010a5fdc + _DAT_010a5fdc))(uVar1,PTR_s_ShowNative_01355978);
+  (*(code *)PTR__objc_msgSend_012884dc)(uVar1,PTR_s_ShowNative_01355978);
   return;
 }
 

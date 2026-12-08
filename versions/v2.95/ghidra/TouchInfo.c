@@ -1,19 +1,21 @@
 // TouchInfo - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void TouchInfo___ctor (TouchInfo_o* __this, const MethodInfo* method);
 // RVA 0x812f8
 
-void TouchInfo::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TouchInfo::_ctor(TouchInfo *__this,void *method)
 
 {
-  undefined4 uStack_14;
-  undefined4 uStack_10;
+  float fStack_14;
+  float fStack_10;
   
-  UnityEngine.Vector2::get_zero(&uStack_14,0,0);
-  *(undefined4 *)(param_1 + 8) = uStack_14;
-  *(undefined4 *)(param_1 + 0xc) = uStack_10;
-  System.Object::_ctor(param_1,0);
+  UnityEngine.Vector2::get_zero(&fStack_14,(void *)0x0);
+  (__this->position).x = fStack_14;
+  (__this->position).y = fStack_10;
+  System.Object::_ctor(__this,(void *)0x0);
   return;
 }
 

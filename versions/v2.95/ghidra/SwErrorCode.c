@@ -1,10 +1,12 @@
 // SwErrorCode - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SwErrorCode___ctor (SwErrorCode_o* __this, const MethodInfo* method);
 // RVA 0x1a3044
 
-void SwErrorCode::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SwErrorCode::_ctor(SwErrorCode *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void SwErrorCode::_ctor(void)
 // void SwErrorCode___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1a304c
 
-void SwErrorCode::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SwErrorCode::_cctor(void *__this,void *method)
 
 {
   undefined *puVar1;

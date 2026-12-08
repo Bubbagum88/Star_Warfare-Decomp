@@ -1,121 +1,131 @@
 // EnemySpawnScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // Player_o* EnemySpawnScript__GetNextPlayer (EnemySpawnScript_o* __this, const MethodInfo* method);
 // RVA 0x121fe0
 
-uint EnemySpawnScript::GetNextPlayer(code *param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+Player * EnemySpawnScript::GetNextPlayer(EnemySpawnScript *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  float fVar5;
-  int iVar6;
+  int iVar1;
+  GameApp *__this_00;
+  GameWorld *__this_01;
+  void *pvVar2;
+  LocalPlayer *pLVar3;
+  float extraout_r0;
+  UnityEngine_GameObject *__this_02;
+  UnityEngine_Transform *method_00;
+  Player *pPVar4;
+  int iVar5;
+  void *method_01;
   int extraout_r1;
-  int extraout_r1_00;
-  int iVar7;
+  int iVar6;
+  UnityEngine_GameObject *__this_03;
+  UnityEngine_Vector3 UVar7;
+  undefined4 extraout_s3;
+  undefined4 extraout_s4;
+  float extraout_s5;
   float fVar8;
+  UnityEngine_Vector3 b;
   undefined8 uStack_78;
   undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
+  undefined1 auStack_6c [24];
   undefined8 uStack_54;
   undefined4 uStack_4c;
   undefined4 uStack_20;
   undefined4 *puStack_1c;
   
   if (cRam0141d1c0 == '\x01') {
-    iVar2 = *(int *)PTR_DAT_0127cb14;
+    iVar1 = *(int *)PTR_DAT_0127cb14;
   }
   else {
-    iVar2 = func_0x00e8e7f8(0xcd);
-    *(int *)PTR_DAT_0127cb14 = iVar2;
+    iVar1 = func_0x00e8e7f8(0xcd);
+    *(int *)PTR_DAT_0127cb14 = iVar1;
     cRam0141d1c0 = '\x01';
   }
-  if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
+  if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar2 = GameApp::GetInstance(0,0);
-  if (((iVar2 != 0) && (iVar2 = GameApp::GetGameWorld(iVar2,0), iVar2 != 0)) &&
-     (iVar2 = GameWorld::GetRemotePlayers(iVar2,0), iVar2 != 0)) {
-    func_0x00e97d5c(&uStack_20,0x14,iVar2);
-    iVar3 = (*(code *)*puStack_1c)(uStack_20);
-    if (*(int *)(param_1 + 0x18) != 0) {
-      uVar4 = GameWorld::GetPlayer(*(int *)(param_1 + 0x18),0);
-      iVar7 = *(int *)(param_1 + 0x4c);
-      if (iVar7 < iVar3) {
-        func_0x00e97d5c(&uStack_20,0x1f,iVar2);
-        uVar4 = (*(code *)*puStack_1c)(uStack_20,iVar7);
-        iVar7 = *(int *)(param_1 + 0x4c);
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (((__this_00 != (GameApp *)0x0) &&
+      (__this_01 = GameApp::GetGameWorld(__this_00,(void *)0x0), __this_01 != (GameWorld *)0x0)) &&
+     (pvVar2 = GameWorld::GetRemotePlayers(__this_01,(void *)0x0), pvVar2 != (void *)0x0)) {
+    func_0x00e97d5c(&uStack_20,0x14,pvVar2);
+    iVar1 = (*(code *)*puStack_1c)(uStack_20);
+    if (__this->gameWorld != (GameWorld *)0x0) {
+      pLVar3 = GameWorld::GetPlayer(__this->gameWorld,(void *)0x0);
+      iVar6 = __this->playerIndex;
+      if (iVar6 < iVar1) {
+        func_0x00e97d5c(&uStack_20,0x1f,pvVar2);
+        pLVar3 = (LocalPlayer *)(*(code *)*puStack_1c)(uStack_20,iVar6);
+        iVar6 = __this->playerIndex;
       }
-      iVar2 = iVar7 + 1;
-      if (iVar3 < iVar7) {
-        iVar2 = 0;
+      iVar5 = iVar6 + 1;
+      if (iVar1 < iVar6) {
+        iVar5 = 0;
       }
-      *(int *)(param_1 + 0x4c) = iVar2;
-      return uVar4;
+      __this->playerIndex = iVar5;
+      return (Player *)pLVar3;
     }
   }
   func_0x00e899f0();
   if (cRam0141d1c8 == '\x01') {
-    iVar2 = *(int *)PTR_DAT_0127ccac;
+    iVar1 = *(int *)PTR_DAT_0127ccac;
   }
   else {
-    iVar2 = func_0x00e8e7f8(0xf8);
-    *(int *)PTR_DAT_0127ccac = iVar2;
+    iVar1 = func_0x00e8e7f8(0xf8);
+    *(int *)PTR_DAT_0127ccac = iVar1;
     cRam0141d1c8 = '\x01';
   }
   uStack_54 = 0;
   uStack_4c = 0;
-  if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
+  if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar2 = *(int *)PTR_DAT_0127ccac;
+    iVar1 = *(int *)PTR_DAT_0127ccac;
   }
-  iVar2 = UnityEngine.GameObject::FindGameObjectsWithTag
-                    (0,*(undefined4 *)(*(int *)(iVar2 + 0x50) + 8),0);
-  if (iVar2 != 0) {
-    param_1 = (code *)0x0;
-    iVar3 = 0;
-    fVar8 = fRam001261f0;
-    while ((int)param_1 < (int)*(code **)(iVar2 + 0xc)) {
-      if (*(code **)(iVar2 + 0xc) <= param_1) {
+  pvVar2 = UnityEngine.GameObject::FindGameObjectsWithTag
+                     ((void *)0x0,*(System_String **)(*(int *)(iVar1 + 0x50) + 8),(void *)0x0);
+  if (pvVar2 != (void *)0x0) {
+    fVar8 = 99999.0;
+    __this = (EnemySpawnScript *)0x0;
+    __this_02 = (UnityEngine_GameObject *)0x0;
+    while ((int)__this < (int)*(EnemySpawnScript **)((int)pvVar2 + 0xc)) {
+      if (*(EnemySpawnScript **)((int)pvVar2 + 0xc) <= __this) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      if (extraout_r1 == 0) goto LAB_001261ec;
-      iVar7 = *(int *)(iVar2 + 0x10 + (int)param_1 * 4);
-      UnityEngine.Transform::get_position(&uStack_60,extraout_r1,0);
-      if ((iVar7 == 0) || (iVar6 = UnityEngine.GameObject::get_transform(iVar7,0), iVar6 == 0))
-      goto LAB_001261ec;
-      UnityEngine.Transform::get_position(&uStack_6c,iVar6,0);
-      UnityEngine.Vector3::op_Subtraction
-                (&uStack_78,0,uStack_60,uStack_5c,uStack_58,uStack_6c,uStack_68,uStack_64,0);
+      if (method_01 == (void *)0x0) goto LAB_001261ec;
+      __this_03 = *(UnityEngine_GameObject **)((int)pvVar2 + (int)__this * 4 + 0x10);
+      UnityEngine.Transform::get_position((UnityEngine_Transform *)(auStack_6c + 0xc),method_01);
+      if ((__this_03 == (UnityEngine_GameObject *)0x0) ||
+         (method_00 = UnityEngine.GameObject::get_transform(__this_03,(void *)0x0),
+         method_00 == (UnityEngine_Transform *)0x0)) goto LAB_001261ec;
+      UVar7 = UnityEngine.Transform::get_position((UnityEngine_Transform *)auStack_6c,method_00);
+      b.y = (float)extraout_s4;
+      b.x = (float)extraout_s3;
+      b.z = extraout_s5;
+      UVar7 = UnityEngine.Vector3::op_Subtraction(&uStack_78,UVar7,b,(void *)0x0);
       uStack_4c = uStack_70;
       uStack_54 = uStack_78;
-      fVar5 = (float)UnityEngine.Vector3::get_sqrMagnitude(&uStack_54,0);
-      param_1 = param_1 + 1;
-      if (fVar5 < fVar8) {
-        iVar3 = iVar7;
-        fVar8 = fVar5;
+      UnityEngine.Vector3::get_sqrMagnitude(UVar7,&uStack_54);
+      __this = (EnemySpawnScript *)((int)&__this->klass + 1);
+      if (extraout_r0 < fVar8) {
+        __this_02 = __this_03;
+        fVar8 = extraout_r0;
       }
     }
-    if (iVar3 != 0) {
-      uVar4 = UnityEngine.GameObject::get_transform(iVar3,0);
-      return uVar4;
+    if (__this_02 != (UnityEngine_GameObject *)0x0) {
+      pPVar4 = (Player *)UnityEngine.GameObject::get_transform(__this_02,(void *)0x0);
+      return pPVar4;
     }
   }
 LAB_001261ec:
   func_0x00e899f0();
-  uVar1 = uRam001263f4;
-  (*param_1)();
-  iVar2 = UnityEngine.Random::Range(0,0,100,0,iVar2,extraout_r1,uVar1,0x1261f5);
-  return (uint)(iVar2 < 5 && 1 < extraout_r1_00 - 3U);
+  (*(code *)__this)();
+  iVar1 = UnityEngine.Random::Range((void *)0x0,0,100,(void *)0x0);
+  return (Player *)(uint)(iVar1 < 5 && 1 < extraout_r1 - 3U);
 }
 
 
@@ -123,83 +133,88 @@ LAB_001261ec:
 // UnityEngine_Transform_o* EnemySpawnScript__CalculateGravePosition (EnemySpawnScript_o* __this, UnityEngine_Transform_o* playerTrans, const MethodInfo* method);
 // RVA 0x1220ac
 
-uint EnemySpawnScript::CalculateGravePosition(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Transform *
+EnemySpawnScript::CalculateGravePosition
+          (EnemySpawnScript *__this,UnityEngine_Transform *playerTrans,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  float fVar3;
-  int iVar4;
-  int iVar5;
-  uint uVar6;
+  int iVar1;
+  void *pvVar2;
+  float extraout_r0;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Transform *pUVar3;
   int extraout_r1;
   code *unaff_r8;
-  int iVar7;
-  float fVar8;
+  UnityEngine_GameObject *__this_01;
+  UnityEngine_Vector3 UVar4;
+  undefined4 extraout_s3;
+  undefined4 extraout_s4;
+  float extraout_s5;
+  float fVar5;
+  UnityEngine_Vector3 b;
   undefined8 uStack_58;
   undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
+  undefined1 auStack_4c [24];
   undefined8 uStack_34;
   undefined4 uStack_2c;
   
   if (cRam0141d1c8 == '\x01') {
-    iVar2 = *(int *)PTR_DAT_0127ccac;
+    iVar1 = *(int *)PTR_DAT_0127ccac;
   }
   else {
-    iVar2 = func_0x00e8e7f8(0xf8);
-    *(int *)PTR_DAT_0127ccac = iVar2;
+    iVar1 = func_0x00e8e7f8(0xf8);
+    *(int *)PTR_DAT_0127ccac = iVar1;
     cRam0141d1c8 = '\x01';
   }
   uStack_34 = 0;
   uStack_2c = 0;
-  if (((*(byte *)(iVar2 + 0xad) & 1) != 0) && (*(int *)(iVar2 + 0x60) == 0)) {
+  if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
     func_0x00e97f1c();
-    iVar2 = *(int *)PTR_DAT_0127ccac;
+    iVar1 = *(int *)PTR_DAT_0127ccac;
   }
-  iVar2 = UnityEngine.GameObject::FindGameObjectsWithTag
-                    (0,*(undefined4 *)(*(int *)(iVar2 + 0x50) + 8),0);
-  if (iVar2 != 0) {
+  pvVar2 = UnityEngine.GameObject::FindGameObjectsWithTag
+                     ((void *)0x0,*(System_String **)(*(int *)(iVar1 + 0x50) + 8),(void *)0x0);
+  if (pvVar2 != (void *)0x0) {
+    fVar5 = 99999.0;
     unaff_r8 = (code *)0x0;
-    iVar4 = 0;
-    fVar8 = fRam001261f0;
-    while ((int)unaff_r8 < (int)*(code **)(iVar2 + 0xc)) {
-      if (*(code **)(iVar2 + 0xc) <= unaff_r8) {
+    __this_00 = (UnityEngine_GameObject *)0x0;
+    while ((int)unaff_r8 < (int)*(code **)((int)pvVar2 + 0xc)) {
+      if (*(code **)((int)pvVar2 + 0xc) <= unaff_r8) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      if (param_2 == 0) goto LAB_001261ec;
-      iVar7 = *(int *)(iVar2 + 0x10 + (int)unaff_r8 * 4);
-      UnityEngine.Transform::get_position(&uStack_40,param_2,0);
-      if ((iVar7 == 0) || (iVar5 = UnityEngine.GameObject::get_transform(iVar7,0), iVar5 == 0))
-      goto LAB_001261ec;
-      UnityEngine.Transform::get_position(&uStack_4c,iVar5,0);
-      UnityEngine.Vector3::op_Subtraction
-                (&uStack_58,0,uStack_40,uStack_3c,uStack_38,uStack_4c,uStack_48,uStack_44,0);
+      if (playerTrans == (UnityEngine_Transform *)0x0) goto LAB_001261ec;
+      __this_01 = *(UnityEngine_GameObject **)((int)pvVar2 + (int)unaff_r8 * 4 + 0x10);
+      UnityEngine.Transform::get_position((UnityEngine_Transform *)(auStack_4c + 0xc),playerTrans);
+      if ((__this_01 == (UnityEngine_GameObject *)0x0) ||
+         (pUVar3 = UnityEngine.GameObject::get_transform(__this_01,(void *)0x0),
+         pUVar3 == (UnityEngine_Transform *)0x0)) goto LAB_001261ec;
+      UVar4 = UnityEngine.Transform::get_position((UnityEngine_Transform *)auStack_4c,pUVar3);
+      b.y = (float)extraout_s4;
+      b.x = (float)extraout_s3;
+      b.z = extraout_s5;
+      UVar4 = UnityEngine.Vector3::op_Subtraction(&uStack_58,UVar4,b,(void *)0x0);
       uStack_2c = uStack_50;
       uStack_34 = uStack_58;
-      fVar3 = (float)UnityEngine.Vector3::get_sqrMagnitude(&uStack_34,0);
+      UnityEngine.Vector3::get_sqrMagnitude(UVar4,&uStack_34);
       unaff_r8 = unaff_r8 + 1;
-      if (fVar3 < fVar8) {
-        iVar4 = iVar7;
-        fVar8 = fVar3;
+      if (extraout_r0 < fVar5) {
+        __this_00 = __this_01;
+        fVar5 = extraout_r0;
       }
     }
-    if (iVar4 != 0) {
-      uVar6 = UnityEngine.GameObject::get_transform(iVar4,0);
-      return uVar6;
+    if (__this_00 != (UnityEngine_GameObject *)0x0) {
+      pUVar3 = UnityEngine.GameObject::get_transform(__this_00,(void *)0x0);
+      return pUVar3;
     }
   }
 LAB_001261ec:
   func_0x00e899f0();
-  uVar1 = uRam001263f4;
   (*unaff_r8)();
-  iVar2 = UnityEngine.Random::Range(0,0,100,0,iVar2,param_2,uVar1,0x1261f5);
-  return (uint)(iVar2 < 5 && 1 < extraout_r1 - 3U);
+  iVar1 = UnityEngine.Random::Range((void *)0x0,0,100,(void *)0x0);
+  return (UnityEngine_Transform *)(uint)(iVar1 < 5 && 1 < extraout_r1 - 3U);
 }
 
 
@@ -207,13 +222,16 @@ LAB_001261ec:
 // bool EnemySpawnScript__EliteSpawn (EnemySpawnScript_o* __this, int32_t eType, int32_t spawnNum, int32_t index, const MethodInfo* method);
 // RVA 0x1221f4
 
-bool EnemySpawnScript::EliteSpawn(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool EnemySpawnScript::EliteSpawn
+               (EnemySpawnScript *__this,int eType,int spawnNum,int index,void *method)
 
 {
   int iVar1;
   
-  iVar1 = UnityEngine.Random::Range(0,0,100,0);
-  return iVar1 < 5 && 1 < param_2 - 3U;
+  iVar1 = UnityEngine.Random::Range((void *)0x0,0,100,(void *)0x0);
+  return iVar1 < 5 && 1 < eType - 3U;
 }
 
 
@@ -221,16 +239,18 @@ bool EnemySpawnScript::EliteSpawn(undefined4 param_1,int param_2)
 // void EnemySpawnScript___ctor (EnemySpawnScript_o* __this, const MethodInfo* method);
 // RVA 0x12227c
 
-void EnemySpawnScript::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemySpawnScript::_ctor(EnemySpawnScript *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x20) = 0xc47a0000;
+  __this->lastUpdateTime = -1000.0;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -239,11 +259,13 @@ void EnemySpawnScript::_ctor(int param_1)
 // System_Collections_IEnumerator_o* EnemySpawnScript__Start (EnemySpawnScript_o* __this, const MethodInfo* method);
 // RVA 0x12228c
 
-void EnemySpawnScript::Start(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * EnemySpawnScript::Start(EnemySpawnScript *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  void *pvVar2;
   
   if (cRam0141d1c4 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127dca0;
@@ -251,16 +273,17 @@ void EnemySpawnScript::Start(undefined4 param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x1e7);
     *(undefined4 *)PTR_DAT_0127dca0 = uVar1;
+    method = (void *)0x1;
     cRam0141d1c4 = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  uVar1 = System.Object::_ctor(iVar2,0);
-  if (iVar2 == 0) {
-    func_0x00e899f0(uVar1);
-    return;
+  pvVar2 = (void *)func_0x00e919f4(uVar1,method);
+  System.Object::_ctor(pvVar2,(void *)0x0);
+  if (pvVar2 == (void *)0x0) {
+    pvVar2 = (void *)func_0x00e899f0();
+    return pvVar2;
   }
-  *(undefined4 *)(iVar2 + 0x118) = param_1;
-  return;
+  *(EnemySpawnScript **)((int)pvVar2 + 0x118) = __this;
+  return pvVar2;
 }
 
 
@@ -268,7 +291,9 @@ void EnemySpawnScript::Start(undefined4 param_1)
 // void EnemySpawnScript__SpawnEnemy (EnemySpawnScript_o* __this, EnemySpawnItem_o* esItem, const MethodInfo* method);
 // RVA 0x1222e8
 
-void EnemySpawnScript::SpawnEnemy(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemySpawnScript::SpawnEnemy(EnemySpawnScript *__this,EnemySpawnItem *esItem,void *method)
 
 {
   return;
@@ -279,10 +304,12 @@ void EnemySpawnScript::SpawnEnemy(void)
 // int32_t EnemySpawnScript__get_WaveNum (EnemySpawnScript_o* __this, const MethodInfo* method);
 // RVA 0x1222ec
 
-undefined4 EnemySpawnScript::get_WaveNum(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int EnemySpawnScript::get_WaveNum(EnemySpawnScript *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this->waveNum;
 }
 
 
@@ -290,21 +317,24 @@ undefined4 EnemySpawnScript::get_WaveNum(int param_1)
 // void EnemySpawnScript__Update (EnemySpawnScript_o* __this, const MethodInfo* method);
 // RVA 0x1222f0
 
-void EnemySpawnScript::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemySpawnScript::Update(EnemySpawnScript *__this,void *method)
 
 {
-  undefined4 uVar1;
+  undefined4 extraout_r0;
+  float extraout_r0_00;
   undefined4 extraout_s1;
-  undefined8 uVar2;
+  undefined8 uVar1;
   
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  uVar2 = FloatVectorSub(CONCAT44(uVar1,uVar1),CONCAT44(extraout_s1,*(undefined4 *)(param_1 + 0x20))
-                         ,2,0x20);
-  if ((float)uVar2 < *(float *)(param_1 + 0x28)) {
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  uVar1 = FloatVectorSub(CONCAT44(extraout_r0,extraout_r0),
+                         CONCAT44(extraout_s1,__this->lastUpdateTime),2,0x20);
+  if ((float)uVar1 < __this->spawnSpeed) {
     return;
   }
-  uVar1 = UnityEngine.Time::get_time(0,0);
-  *(undefined4 *)(param_1 + 0x20) = uVar1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastUpdateTime = extraout_r0_00;
   return;
 }
 
@@ -313,7 +343,9 @@ void EnemySpawnScript::Update(int param_1)
 // void EnemySpawnScript__OnDrawGizmos (EnemySpawnScript_o* __this, const MethodInfo* method);
 // RVA 0x122328
 
-void EnemySpawnScript::OnDrawGizmos(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void EnemySpawnScript::OnDrawGizmos(EnemySpawnScript *__this,void *method)
 
 {
   return;

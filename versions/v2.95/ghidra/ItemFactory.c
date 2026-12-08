@@ -1,15 +1,18 @@
 // ItemFactory - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // ItemFactory_o* ItemFactory__GetInstance (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x183618
 
-int ItemFactory::GetInstance(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+ItemFactory * ItemFactory::GetInstance(void *__this,void *method)
 
 {
   undefined *puVar1;
   int iVar2;
-  undefined4 uVar3;
+  void *__this_00;
+  ItemFactory *pIVar3;
   
   if (cRam0141dad4 == '\x01') {
     iVar2 = *(int *)PTR_DAT_0127e2bc;
@@ -19,15 +22,15 @@ int ItemFactory::GetInstance(void)
     *(int *)PTR_DAT_0127e2bc = iVar2;
     cRam0141dad4 = '\x01';
   }
-  iVar2 = **(int **)(iVar2 + 0x50);
-  if (iVar2 == 0) {
-    uVar3 = func_0x00e919f4();
-    System.Object::_ctor(uVar3,0);
+  pIVar3 = (ItemFactory *)**(undefined4 **)(iVar2 + 0x50);
+  if (pIVar3 == (ItemFactory *)0x0) {
+    __this_00 = (void *)func_0x00e919f4();
+    System.Object::_ctor(__this_00,(void *)0x0);
     puVar1 = PTR_DAT_0127e2bc;
-    **(undefined4 **)(*(int *)PTR_DAT_0127e2bc + 0x50) = uVar3;
-    iVar2 = **(int **)(*(int *)puVar1 + 0x50);
+    **(undefined4 **)(*(int *)PTR_DAT_0127e2bc + 0x50) = __this_00;
+    pIVar3 = (ItemFactory *)**(undefined4 **)(*(int *)puVar1 + 0x50);
   }
-  return iVar2;
+  return pIVar3;
 }
 
 
@@ -35,15 +38,22 @@ int ItemFactory::GetInstance(void)
 // Item_o* ItemFactory__CreateItem (ItemFactory_o* __this, uint8_t itemID, const MethodInfo* method);
 // RVA 0x183684
 
-int ItemFactory::CreateItem(undefined4 param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+Item * ItemFactory::CreateItem(ItemFactory *__this,byte itemID,void *method)
 
 {
   undefined4 uVar1;
   uint uVar2;
   undefined **ppuVar3;
-  int iVar4;
-  uint uVar5;
+  AssistItem *__this_00;
+  Item *__this_01;
+  uint itemID_00;
+  uint uVar4;
+  void *method_00;
+  undefined8 uVar5;
   
+  itemID_00 = (uint)itemID;
   if (cRam0141dad8 == '\0') {
     uVar1 = func_0x00e8e7f8(0x2c0);
     *(undefined4 *)PTR_DAT_0127e220 = uVar1;
@@ -53,29 +63,30 @@ int ItemFactory::CreateItem(undefined4 param_1,int param_2)
     *(undefined4 *)PTR_DAT_0127c994 = uVar1;
     cRam0141dad8 = '\x01';
   }
-  uVar2 = param_2 - 0x51;
+  uVar2 = itemID_00 - 0x51;
   if (10 < uVar2) {
-    return 0;
+    return (Item *)0x0;
   }
-  uVar5 = 1 << (uVar2 & 0xff);
-  if ((uVar5 & 0x41f) == 0) {
-    if ((uVar5 & 0x380) != 0) {
-      iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c994);
-      AssistItem::_ctor(iVar4,param_2);
-      return iVar4;
+  uVar4 = 1 << (uVar2 & 0xff);
+  if ((uVar4 & 0x41f) == 0) {
+    if ((uVar4 & 0x380) != 0) {
+      __this_00 = (AssistItem *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c994);
+      AssistItem::_ctor(__this_00,itemID_00,method_00);
+      return (Item *)__this_00;
     }
     if ((1 << (uVar2 & 0xff) & 0x60U) == 0) {
-      return 0;
+      return (Item *)0x0;
     }
     ppuVar3 = &PTR_DAT_0127e3b8;
   }
   else {
     ppuVar3 = &PTR_DAT_0127e220;
   }
-  iVar4 = func_0x00e919f4(*(undefined4 *)*ppuVar3);
-  Item::_ctor();
-  *(int *)(iVar4 + 0x20) = param_2;
-  return iVar4;
+  uVar5 = func_0x00e919f4(*(undefined4 *)*ppuVar3);
+  __this_01 = (Item *)uVar5;
+  Item::_ctor(__this_01,(void *)((ulonglong)uVar5 >> 0x20));
+  __this_01-><ItemID>k__BackingField = itemID_00;
+  return __this_01;
 }
 
 
@@ -83,7 +94,9 @@ int ItemFactory::CreateItem(undefined4 param_1,int param_2)
 // void ItemFactory___ctor (ItemFactory_o* __this, const MethodInfo* method);
 // RVA 0x18a27c
 
-void ItemFactory::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void ItemFactory::_ctor(ItemFactory *__this,void *method)
 
 {
   return;

@@ -1,19 +1,24 @@
 // UIButton - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIButton___ctor (UIButton_o* __this, const MethodInfo* method);
 // RVA 0x29830
 
-void UIButton::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButton::_ctor(UIButton *__this,void *method)
 
 {
+  void *method_00;
   undefined8 uStack_20;
   undefined8 uStack_18;
   
-  UnityEngine.Color::get_grey(&uStack_20,0,0);
-  *(undefined8 *)(param_1 + 0x4c) = uStack_20;
-  *(undefined8 *)(param_1 + 0x54) = uStack_18;
-  UIButtonColor::_ctor(param_1);
+  UnityEngine.Color::get_grey(&uStack_20,(void *)0x0);
+  (__this->disabledColor).r = (float)(undefined4)uStack_20;
+  (__this->disabledColor).g = (float)uStack_20._4_4_;
+  (__this->disabledColor).b = (float)(undefined4)uStack_18;
+  (__this->disabledColor).a = (float)uStack_18._4_4_;
+  UIButtonColor::_ctor((UIButtonColor *)__this,method_00);
   return;
 }
 
@@ -25,101 +30,150 @@ void UIButton::_ctor(int param_1)
 /* WARNING: Removing unreachable block (ram,0x0002d9e4) */
 /* WARNING: Removing unreachable block (ram,0x0002d9ea) */
 /* WARNING: Removing unreachable block (ram,0x0002d9f0) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void UIButton::OnEnable(int param_1)
+void UIButton::OnEnable(UIButton *__this,void *method)
 
 {
   char cVar1;
-  int iVar2;
-  undefined4 uVar3;
-  int iVar4;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
+  UnityEngine_Color value;
+  UnityEngine_Color *pUVar2;
+  bool bVar3;
+  undefined4 uVar4;
+  UnityEngine_GameObject *go;
+  TweenColor *__this_00;
+  UIButton *__this_01;
+  void *method_00;
+  void *method_01;
+  void *pvVar5;
+  float extraout_s0;
+  float extraout_s0_00;
+  float duration;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 uVar6;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 extraout_s3_01;
+  undefined4 extraout_s3_02;
   undefined4 uVar7;
-  undefined4 *puVar8;
-  undefined4 uVar9;
-  undefined4 uVar10;
-  undefined4 *puVar11;
-  bool bVar12;
-  undefined8 uVar13;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  undefined4 extraout_s4_02;
+  undefined4 uVar8;
+  undefined8 uVar9;
+  UnityEngine_Color color;
+  UnityEngine_Color color_00;
   undefined4 in_stack_ffffffe8;
   undefined4 uStack_14;
   
-  iVar2 = get_isEnabled();
-  if (iVar2 == 1) {
+  bVar3 = get_isEnabled(__this,method);
+  if (bVar3) {
     if (cRam0141bdcc == '\0') {
-      uVar3 = func_0x00e8e7f8(0x38);
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+      uVar4 = func_0x00e8e7f8(0x38);
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar4;
       cRam0141bdcc = '\x01';
     }
-    bVar12 = *(char *)(param_1 + 0x48) != '\0';
+    bVar3 = __this->mStarted != false;
     cVar1 = '\0';
-    if (bVar12) {
-      cVar1 = *(char *)(param_1 + 0x49);
+    if (bVar3) {
+      cVar1 = __this->mHighlighted;
     }
-    if (bVar12 && cVar1 != '\0') {
-      uVar3 = UnityEngine.Component::get_gameObject(param_1,0);
+    if (bVar3 && cVar1 != '\0') {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      uVar3 = UICamera::IsHighlighted(0,uVar3,0);
-      func_0x00e97d5c((int)register0x00000054 + -0x18,6,param_1);
-      (*(code *)*uStack_14)(in_stack_ffffffe8,uVar3);
+      bVar3 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      func_0x00e97d5c((int)register0x00000054 + -0x18,6,__this);
+      (*(code *)*uStack_14)(in_stack_ffffffe8,bVar3);
     }
     return;
   }
-  iVar2 = UnityEngine.Object::op_Implicit(0,*(undefined4 *)(param_1 + 0x10),0);
-  if (iVar2 != 1) {
+  bVar3 = UnityEngine.Object::op_Implicit
+                    ((void *)0x0,(UnityEngine_Object *)__this->tweenTarget,(void *)0x0);
+  if (!bVar3) {
     return;
   }
-  if (*(char *)(param_1 + 0x48) == '\0') {
-    *(undefined1 *)(param_1 + 0x48) = 1;
-    UIButtonColor::Init(param_1);
+  duration = extraout_s0;
+  uVar4 = extraout_s1;
+  uVar6 = extraout_s2;
+  uVar7 = extraout_s3;
+  uVar8 = extraout_s4;
+  if (__this->mStarted == false) {
+    __this->mStarted = true;
+    UIButtonColor::Init((UIButtonColor *)__this,method_00);
+    duration = extraout_s0_00;
+    uVar4 = extraout_s1_00;
+    uVar6 = extraout_s2_00;
+    uVar7 = extraout_s3_00;
+    uVar8 = extraout_s4_00;
   }
-  uVar10 = *(undefined4 *)(param_1 + 0x4c);
-  uVar7 = *(undefined4 *)(param_1 + 0x50);
-  uVar9 = *(undefined4 *)(param_1 + 0x54);
-  uVar3 = *(undefined4 *)(param_1 + 0x58);
-  iVar2 = TweenColor::Begin((undefined4 *)(param_1 + 0x58),*(undefined4 *)(param_1 + 0x10),
-                            0x3e19999a,uVar10,uVar7,uVar9,uVar3);
-  if (iVar2 != 0) {
-    TweenColor::set_color(iVar2,uVar10,uVar7,uVar9,uVar3);
+  pvVar5 = (void *)(__this->disabledColor).r;
+  color.g = (float)uVar6;
+  color.r = (float)uVar4;
+  color.a = (float)uVar8;
+  color.b = (float)uVar7;
+  __this_00 = TweenColor::Begin(&(__this->disabledColor).a,__this->tweenTarget,duration,color,
+                                (void *)0x3e19999a);
+  if (__this_00 != (TweenColor *)0x0) {
+    value.g = (float)extraout_s1_01;
+    value.r = (float)extraout_s0_01;
+    value.b = (float)color.g;
+    value.a = color.b;
+    TweenColor::set_color(__this_00,value,pvVar5);
     if (pcRam01424934 == (code *)0x0) {
       pcRam01424934 = (code *)func_0x00e8c184("UnityEngine.Behaviour::set_enabled(System.Boolean)");
     }
                     /* WARNING: Could not recover jumptable at 0x00519840. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (*pcRam01424934)(iVar2,0);
+    (*pcRam01424934)(__this_00,0);
     return;
   }
-  uVar13 = func_0x00e899f0();
-  iVar2 = (int)uVar13;
-  iVar4 = get_isEnabled();
-  if (iVar4 != 1) {
+  uVar9 = func_0x00e899f0();
+  pvVar5 = (void *)((ulonglong)uVar9 >> 0x20);
+  __this_01 = (UIButton *)uVar9;
+  bVar3 = get_isEnabled(__this_01,pvVar5);
+  if (bVar3) {
+    bVar3 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+    if (bVar3) {
+      uVar4 = extraout_s1_02;
+      uVar6 = extraout_s2_01;
+      uVar7 = extraout_s3_01;
+      uVar8 = extraout_s4_01;
+      if (__this_01->mStarted == false) {
+        UIButtonColor::Init((UIButtonColor *)__this_01,method_01);
+        __this_01->mStarted = true;
+        uVar4 = extraout_s1_03;
+        uVar6 = extraout_s2_02;
+        uVar7 = extraout_s3_02;
+        uVar8 = extraout_s4_02;
+      }
+      if (pvVar5 == (void *)0x0) {
+        pUVar2 = &__this_01->mColor;
+      }
+      else {
+        pUVar2 = &__this_01->hover;
+      }
+      color_00.g = (float)uVar6;
+      color_00.r = (float)uVar4;
+      color_00.a = (float)uVar8;
+      color_00.b = (float)uVar7;
+      TweenColor::Begin((void *)pUVar2->g,__this_01->tweenTarget,__this_01->duration,color_00,
+                        (void *)__this_01->duration);
+      __this_01->mHighlighted = SUB81((ulonglong)uVar9 >> 0x20,0);
+    }
     return;
-  }
-  iVar4 = UnityEngine.Behaviour::get_enabled(iVar2,0);
-  if (iVar4 == 1) {
-    if (*(char *)(iVar2 + 0x48) == '\0') {
-      UIButtonColor::Init(iVar2);
-      *(undefined1 *)(iVar2 + 0x48) = 1;
-    }
-    if ((int)((ulonglong)uVar13 >> 0x20) == 0) {
-      puVar8 = (undefined4 *)(iVar2 + 0x44);
-      puVar11 = (undefined4 *)(iVar2 + 0x40);
-      puVar5 = (undefined4 *)(iVar2 + 0x3c);
-      puVar6 = (undefined4 *)(iVar2 + 0x38);
-    }
-    else {
-      puVar8 = (undefined4 *)(iVar2 + 0x20);
-      puVar11 = (undefined4 *)(iVar2 + 0x1c);
-      puVar5 = (undefined4 *)(iVar2 + 0x18);
-      puVar6 = (undefined4 *)(iVar2 + 0x14);
-    }
-    TweenColor::Begin(*puVar5,*(undefined4 *)(iVar2 + 0x10),*(undefined4 *)(iVar2 + 0x34),*puVar6,
-                      *puVar5,*puVar11,*puVar8);
-    *(char *)(iVar2 + 0x49) = (char)((ulonglong)uVar13 >> 0x20);
   }
   return;
 }
@@ -129,56 +183,60 @@ void UIButton::OnEnable(int param_1)
 // bool UIButton__get_isEnabled (UIButton_o* __this, const MethodInfo* method);
 // RVA 0x298f0
 
-uint UIButton::get_isEnabled(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UIButton::get_isEnabled(UIButton *__this,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  uint uVar4;
-  bool bVar5;
+  bool bVar1;
+  bool bVar2;
+  char cVar3;
+  UnityEngine_Collider *exists;
+  UnityEngine_Component *__this_00;
+  undefined4 uVar4;
+  UnityEngine_GameObject *go;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   undefined4 uStack_20;
-  int iStack_1c;
+  UnityEngine_Collider *pUStack_1c;
   int iStack_18;
   undefined4 uStack_14;
   
-  uVar4 = 0;
-  iVar1 = UnityEngine.Component::get_collider(param_1,0);
-  iVar2 = UnityEngine.Object::op_Implicit(0,iVar1,0);
-  if (iVar2 == 1) {
-    if (iVar1 == 0) {
-      iVar2 = func_0x00e899f0();
+  bVar2 = false;
+  exists = UnityEngine.Component::get_collider((UnityEngine_Component *)__this,(void *)0x0);
+  bVar1 = UnityEngine.Object::op_Implicit((void *)0x0,(UnityEngine_Object *)exists,(void *)0x0);
+  if (bVar1) {
+    if (exists == (UnityEngine_Collider *)0x0) {
+      __this_00 = (UnityEngine_Component *)func_0x00e899f0();
       uStack_14 = 0x2d921;
       uStack_20 = 0;
-      iStack_1c = iVar1;
+      pUStack_1c = exists;
       iStack_18 = (int)register0x00000054 + -8;
       if (cRam0141bdcc == '\0') {
-        uVar3 = func_0x00e8e7f8(0x38);
-        *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+        uVar4 = func_0x00e8e7f8(0x38);
+        *(undefined4 *)PTR_DAT_0127c7fc = uVar4;
         cRam0141bdcc = '\x01';
       }
-      bVar5 = *(char *)(iVar2 + 0x48) != '\0';
-      uVar4 = 0;
-      if (bVar5) {
-        uVar4 = (uint)*(byte *)(iVar2 + 0x49);
+      bVar1 = (char)__this_00[4].m_UnityRuntimeReferenceData.instanceID != '\0';
+      cVar3 = '\0';
+      if (bVar1) {
+        cVar3 = *(char *)((int)&__this_00[4].m_UnityRuntimeReferenceData.instanceID + 1);
       }
-      if (bVar5 && uVar4 != 0) {
-        uVar3 = UnityEngine.Component::get_gameObject(iVar2,0);
+      if (bVar1 && cVar3 != '\0') {
+        go = UnityEngine.Component::get_gameObject(__this_00,(void *)0x0);
         if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar3 = UICamera::IsHighlighted(0,uVar3,0);
-        func_0x00e97d5c(&uStack_28,6,iVar2);
-        uVar4 = (*(code *)*puStack_24)(uStack_28,uVar3);
+        bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+        func_0x00e97d5c(&uStack_28,6,__this_00);
+        cVar3 = (*(code *)*puStack_24)(uStack_28,bVar1);
       }
-      return uVar4;
+      return (bool)cVar3;
     }
-    uVar4 = UnityEngine.Collider::get_enabled(iVar1,0);
+    bVar2 = UnityEngine.Collider::get_enabled(exists,(void *)0x0);
   }
-  return uVar4;
+  return bVar2;
 }
 
 
@@ -186,95 +244,154 @@ uint UIButton::get_isEnabled(undefined4 param_1)
 // void UIButton__UpdateColor (UIButton_o* __this, bool shouldBeEnabled, bool immediate, const MethodInfo* method);
 // RVA 0x299b0
 
-void UIButton::UpdateColor(int param_1,int param_2,int param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButton::UpdateColor(UIButton *__this,bool shouldBeEnabled,bool immediate,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
+  UnityEngine_Color value;
+  bool bVar1;
+  float *__this_00;
+  TweenColor *__this_01;
+  UIButton *__this_02;
+  void *method_00;
+  void *extraout_r1;
+  void *method_01;
+  UnityEngine_Color *pUVar2;
+  void *pvVar3;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float duration;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s1_04;
+  undefined4 uVar4;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 extraout_s2_03;
   undefined4 uVar5;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 extraout_s3_01;
+  undefined4 extraout_s3_02;
+  undefined4 extraout_s3_03;
   undefined4 uVar6;
-  undefined4 *puVar7;
-  undefined4 uVar8;
-  undefined4 uVar9;
-  undefined4 *puVar10;
-  undefined8 uVar11;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  undefined4 extraout_s4_02;
+  undefined4 extraout_s4_03;
+  undefined4 uVar7;
+  undefined8 uVar8;
+  UnityEngine_Color color;
+  UnityEngine_Color color_00;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
+  float fStack_24;
   
-  iVar1 = UnityEngine.Object::op_Implicit(0,*(undefined4 *)(param_1 + 0x10),0);
-  if (iVar1 == 1) {
-    if (*(char *)(param_1 + 0x48) == '\0') {
-      *(undefined1 *)(param_1 + 0x48) = 1;
-      UIButtonColor::Init(param_1);
+  bVar1 = UnityEngine.Object::op_Implicit
+                    ((void *)0x0,(UnityEngine_Object *)__this->tweenTarget,(void *)0x0);
+  if (bVar1) {
+    pvVar3 = method_00;
+    duration = extraout_s0;
+    uVar4 = extraout_s1;
+    uVar5 = extraout_s2;
+    uVar6 = extraout_s3;
+    uVar7 = extraout_s4;
+    if (__this->mStarted == false) {
+      __this->mStarted = true;
+      UIButtonColor::Init((UIButtonColor *)__this,method_00);
+      pvVar3 = extraout_r1;
+      duration = extraout_s0_00;
+      uVar4 = extraout_s1_00;
+      uVar5 = extraout_s2_00;
+      uVar6 = extraout_s3_00;
+      uVar7 = extraout_s4_00;
     }
-    if (param_2 == 1) {
-      if (*(char *)(param_1 + 0x48) == '\0') {
-        UIButtonColor::Init(param_1);
+    if (shouldBeEnabled) {
+      if (__this->mStarted == false) {
+        UIButtonColor::Init((UIButtonColor *)__this,pvVar3);
+        duration = extraout_s0_01;
+        uVar4 = extraout_s1_01;
+        uVar5 = extraout_s2_01;
+        uVar6 = extraout_s3_01;
+        uVar7 = extraout_s4_01;
       }
-      puVar3 = &uStack_2c;
-      uStack_24 = *(undefined4 *)(param_1 + 0x38);
-      puVar4 = &uStack_28;
-      puVar7 = &uStack_24;
-      uStack_28 = *(undefined4 *)(param_1 + 0x3c);
-      uStack_2c = *(undefined4 *)(param_1 + 0x40);
-      uStack_30 = *(undefined4 *)(param_1 + 0x44);
-      puVar10 = &uStack_30;
+      fStack_24 = (__this->mColor).r;
+      pUVar2 = (UnityEngine_Color *)&fStack_24;
+      fStack_28 = (__this->mColor).g;
+      fStack_2c = (__this->mColor).b;
+      fStack_30 = (__this->mColor).a;
+      __this_00 = &fStack_30;
     }
     else {
-      puVar10 = (undefined4 *)(param_1 + 0x58);
-      puVar3 = (undefined4 *)(param_1 + 0x54);
-      puVar4 = (undefined4 *)(param_1 + 0x50);
-      puVar7 = (undefined4 *)(param_1 + 0x4c);
+      __this_00 = &(__this->disabledColor).a;
+      pUVar2 = &__this->disabledColor;
     }
-    uVar9 = *puVar7;
-    uVar6 = *puVar4;
-    uVar8 = *puVar3;
-    uVar5 = *puVar10;
-    iVar1 = TweenColor::Begin(puVar10,*(undefined4 *)(param_1 + 0x10),0x3e19999a,uVar9,uVar6,uVar8,
-                              uVar5);
-    if (param_3 == 1) {
-      if (iVar1 != 0) {
-        TweenColor::set_color(iVar1,uVar9,uVar6,uVar8,uVar5);
+    pvVar3 = (void *)pUVar2->r;
+    color.g = (float)uVar5;
+    color.r = (float)uVar4;
+    color.a = (float)uVar7;
+    color.b = (float)uVar6;
+    __this_01 = TweenColor::Begin(__this_00,__this->tweenTarget,duration,color,(void *)0x3e19999a);
+    if (immediate) {
+      if (__this_01 != (TweenColor *)0x0) {
+        value.g = (float)extraout_s1_02;
+        value.r = (float)extraout_s0_02;
+        value.b = (float)color.g;
+        value.a = color.b;
+        TweenColor::set_color(__this_01,value,pvVar3);
         if (pcRam01424934 == (code *)0x0) {
           pcRam01424934 =
                (code *)func_0x00e8c184("UnityEngine.Behaviour::set_enabled(System.Boolean)");
         }
                     /* WARNING: Could not recover jumptable at 0x00519840. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-        (*pcRam01424934)(iVar1,0);
+        (*pcRam01424934)(__this_01,0);
         return;
       }
-      uVar11 = func_0x00e899f0();
-      iVar1 = (int)uVar11;
-      iVar2 = get_isEnabled();
-      if (iVar2 != 1) {
+      uVar8 = func_0x00e899f0();
+      pvVar3 = (void *)((ulonglong)uVar8 >> 0x20);
+      __this_02 = (UIButton *)uVar8;
+      bVar1 = get_isEnabled(__this_02,pvVar3);
+      if (!bVar1) {
         return;
       }
-      iVar2 = UnityEngine.Behaviour::get_enabled(iVar1,0);
-      if (iVar2 == 1) {
-        if (*(char *)(iVar1 + 0x48) == '\0') {
-          UIButtonColor::Init(iVar1);
-          *(undefined1 *)(iVar1 + 0x48) = 1;
+      bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_02,(void *)0x0);
+      if (bVar1) {
+        uVar4 = extraout_s1_03;
+        uVar5 = extraout_s2_02;
+        uVar6 = extraout_s3_02;
+        uVar7 = extraout_s4_02;
+        if (__this_02->mStarted == false) {
+          UIButtonColor::Init((UIButtonColor *)__this_02,method_01);
+          __this_02->mStarted = true;
+          uVar4 = extraout_s1_04;
+          uVar5 = extraout_s2_03;
+          uVar6 = extraout_s3_03;
+          uVar7 = extraout_s4_03;
         }
-        if ((int)((ulonglong)uVar11 >> 0x20) == 0) {
-          puVar7 = (undefined4 *)(iVar1 + 0x44);
-          puVar10 = (undefined4 *)(iVar1 + 0x40);
-          puVar3 = (undefined4 *)(iVar1 + 0x3c);
-          puVar4 = (undefined4 *)(iVar1 + 0x38);
+        if (pvVar3 == (void *)0x0) {
+          pUVar2 = &__this_02->mColor;
         }
         else {
-          puVar7 = (undefined4 *)(iVar1 + 0x20);
-          puVar10 = (undefined4 *)(iVar1 + 0x1c);
-          puVar3 = (undefined4 *)(iVar1 + 0x18);
-          puVar4 = (undefined4 *)(iVar1 + 0x14);
+          pUVar2 = &__this_02->hover;
         }
-        TweenColor::Begin(*puVar3,*(undefined4 *)(iVar1 + 0x10),*(undefined4 *)(iVar1 + 0x34),
-                          *puVar4,*puVar3,*puVar10,*puVar7);
-        *(char *)(iVar1 + 0x49) = (char)((ulonglong)uVar11 >> 0x20);
+        color_00.g = (float)uVar5;
+        color_00.r = (float)uVar4;
+        color_00.a = (float)uVar7;
+        color_00.b = (float)uVar6;
+        TweenColor::Begin((void *)pUVar2->g,__this_02->tweenTarget,__this_02->duration,color_00,
+                          (void *)__this_02->duration);
+        __this_02->mHighlighted = SUB81((ulonglong)uVar8 >> 0x20,0);
       }
       return;
     }
@@ -287,40 +404,59 @@ void UIButton::UpdateColor(int param_1,int param_2,int param_3)
 // void UIButton__OnHover (UIButton_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x29a74
 
-void UIButton::OnHover(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButton::OnHover(UIButton *__this,bool isOver,void *method)
 
 {
-  int iVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  undefined4 *puVar5;
+  UnityEngine_Color *pUVar1;
+  bool bVar2;
+  void *method_00;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 uVar3;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 uVar4;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 uVar5;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 uVar6;
+  UnityEngine_Color color;
   
-  iVar1 = get_isEnabled();
-  if (iVar1 != 1) {
+  bVar2 = get_isEnabled(__this,(void *)(uint)isOver);
+  if (!bVar2) {
     return;
   }
-  iVar1 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar1 == 1) {
-    if (*(char *)(param_1 + 0x48) == '\0') {
-      UIButtonColor::Init(param_1);
-      *(undefined1 *)(param_1 + 0x48) = 1;
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (bVar2) {
+    uVar3 = extraout_s1;
+    uVar4 = extraout_s2;
+    uVar5 = extraout_s3;
+    uVar6 = extraout_s4;
+    if (__this->mStarted == false) {
+      UIButtonColor::Init((UIButtonColor *)__this,method_00);
+      __this->mStarted = true;
+      uVar3 = extraout_s1_00;
+      uVar4 = extraout_s2_00;
+      uVar5 = extraout_s3_00;
+      uVar6 = extraout_s4_00;
     }
-    if (param_2 == 0) {
-      puVar4 = (undefined4 *)(param_1 + 0x44);
-      puVar5 = (undefined4 *)(param_1 + 0x40);
-      puVar2 = (undefined4 *)(param_1 + 0x3c);
-      puVar3 = (undefined4 *)(param_1 + 0x38);
+    if ((void *)(uint)isOver == (void *)0x0) {
+      pUVar1 = &__this->mColor;
     }
     else {
-      puVar4 = (undefined4 *)(param_1 + 0x20);
-      puVar5 = (undefined4 *)(param_1 + 0x1c);
-      puVar2 = (undefined4 *)(param_1 + 0x18);
-      puVar3 = (undefined4 *)(param_1 + 0x14);
+      pUVar1 = &__this->hover;
     }
-    TweenColor::Begin(*puVar2,*(undefined4 *)(param_1 + 0x10),*(undefined4 *)(param_1 + 0x34),
-                      *puVar3,*puVar2,*puVar5,*puVar4);
-    *(char *)(param_1 + 0x49) = (char)param_2;
+    color.g = (float)uVar4;
+    color.r = (float)uVar3;
+    color.a = (float)uVar6;
+    color.b = (float)uVar5;
+    TweenColor::Begin((void *)pUVar1->g,__this->tweenTarget,__this->duration,color,
+                      (void *)__this->duration);
+    __this->mHighlighted = isOver;
   }
   return;
 }
@@ -330,20 +466,41 @@ void UIButton::OnHover(int param_1,int param_2)
 // void UIButton__OnPress (UIButton_o* __this, bool isPressed, const MethodInfo* method);
 // RVA 0x29b10
 
-void UIButton::OnPress(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButton::OnPress(UIButton *__this,bool isPressed,void *method)
 
 {
-  int iVar1;
+  bool bVar1;
   undefined4 uVar2;
-  undefined4 *puVar3;
-  undefined4 uVar4;
-  undefined4 *puVar5;
-  undefined4 *puVar6;
-  undefined4 *puVar7;
-  undefined4 uVar8;
+  UnityEngine_GameObject *go;
+  float *pfVar3;
+  void *method_00;
+  UnityEngine_GameObject *go_00;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float fVar4;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 uVar5;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 extraout_s3_01;
+  undefined4 uVar6;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  undefined4 uVar7;
+  void *method_01;
+  UnityEngine_Color color;
   
-  iVar1 = get_isEnabled();
-  if (iVar1 != 1) {
+  bVar1 = get_isEnabled(__this,(void *)(uint)isPressed);
+  if (!bVar1) {
     return;
   }
   if (cRam0141bdd8 == '\0') {
@@ -351,41 +508,51 @@ void UIButton::OnPress(int param_1,int param_2)
     *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
     cRam0141bdd8 = '\x01';
   }
-  iVar1 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar1 == 1) {
-    if (*(char *)(param_1 + 0x48) == '\0') {
-      UIButtonColor::Init(param_1);
-      *(undefined1 *)(param_1 + 0x48) = 1;
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (bVar1) {
+    fVar4 = extraout_s0;
+    uVar2 = extraout_s1;
+    uVar5 = extraout_s2;
+    uVar6 = extraout_s3;
+    uVar7 = extraout_s4;
+    if (__this->mStarted == false) {
+      UIButtonColor::Init((UIButtonColor *)__this,method_00);
+      __this->mStarted = true;
+      fVar4 = extraout_s0_00;
+      uVar2 = extraout_s1_00;
+      uVar5 = extraout_s2_00;
+      uVar6 = extraout_s3_00;
+      uVar7 = extraout_s4_00;
     }
-    uVar2 = *(undefined4 *)(param_1 + 0x10);
-    uVar8 = *(undefined4 *)(param_1 + 0x34);
-    if (param_2 == 0) {
-      uVar4 = UnityEngine.Component::get_gameObject(param_1,0);
+    go_00 = __this->tweenTarget;
+    method_01 = (void *)__this->duration;
+    if ((void *)(uint)isPressed == (void *)0x0) {
+      go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar1 = UICamera::IsHighlighted(0,uVar4,0);
-      if (iVar1 == 0) {
-        puVar3 = (undefined4 *)(param_1 + 0x44);
-        puVar5 = (undefined4 *)(param_1 + 0x40);
-        puVar7 = (undefined4 *)(param_1 + 0x3c);
-        puVar6 = (undefined4 *)(param_1 + 0x38);
+      bVar1 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+      fVar4 = extraout_s0_01;
+      uVar2 = extraout_s1_01;
+      uVar5 = extraout_s2_01;
+      uVar6 = extraout_s3_01;
+      uVar7 = extraout_s4_01;
+      if (bVar1) {
+        pfVar3 = &(__this->hover).a;
       }
       else {
-        puVar3 = (undefined4 *)(param_1 + 0x20);
-        puVar5 = (undefined4 *)(param_1 + 0x1c);
-        puVar7 = (undefined4 *)(param_1 + 0x18);
-        puVar6 = (undefined4 *)(param_1 + 0x14);
+        pfVar3 = &(__this->mColor).a;
       }
     }
     else {
-      puVar3 = (undefined4 *)(param_1 + 0x30);
-      puVar5 = (undefined4 *)(param_1 + 0x2c);
-      puVar7 = (undefined4 *)(param_1 + 0x28);
-      puVar6 = (undefined4 *)(param_1 + 0x24);
+      pfVar3 = &(__this->pressed).a;
     }
-    TweenColor::Begin(*puVar3,uVar2,uVar8,*puVar6,*puVar7,*puVar5,*puVar3);
+    color.g = (float)uVar5;
+    color.r = (float)uVar2;
+    color.a = (float)uVar7;
+    color.b = (float)uVar6;
+    TweenColor::Begin((void *)*pfVar3,go_00,fVar4,color,method_01);
   }
   return;
 }
@@ -409,157 +576,196 @@ void UIButton::OnPress(int param_1,int param_2)
 /* WARNING: Removing unreachable block (ram,0x0002daca) */
 /* WARNING: Removing unreachable block (ram,0x0002daec) */
 /* WARNING: Removing unreachable block (ram,0x0002db08) */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void UIButton::set_isEnabled(int param_1,uint param_2)
+void UIButton::set_isEnabled(UIButton *__this,bool value,void *method)
 
 {
-  undefined4 *puVar1;
-  int iVar2;
-  int iVar3;
-  uint uVar4;
-  undefined4 uVar5;
-  int iVar6;
-  undefined4 **ppuVar7;
-  uint *puVar8;
-  int *piVar9;
+  bool bVar1;
+  float *__this_00;
+  UnityEngine_Collider *exists;
+  UnityEngine_Component *__this_01;
+  undefined4 uVar2;
+  UnityEngine_GameObject *pUVar3;
+  UnityEngine_SpriteRenderer *x;
+  UnityEngine_Renderer *x_00;
+  UnityEngine_Material *method_00;
+  UnityEngine_Light *x_01;
+  void *__this_02;
+  System_String *pSVar4;
+  void *method_01;
+  void *extraout_r1;
+  void *pvVar5;
+  float fVar6;
+  UIButtonColor *__this_03;
+  float *pfVar7;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  float *pfVar8;
+  undefined1 in_q0 [16];
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 extraout_s4_01;
+  undefined8 uVar9;
   undefined8 uVar10;
-  undefined8 uVar11;
-  undefined8 uStack_50;
-  undefined8 uStack_48;
-  uint uStack_40;
-  undefined4 *puStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
+  UnityEngine_Color color;
+  UnityEngine_ReferenceData UStack_50;
+  UnityEngine_ReferenceData UStack_48;
+  UnityEngine_Material UStack_40;
+  float fStack_30;
   undefined4 *puStack_2c;
-  uint uStack_28;
-  int iStack_24;
+  float fStack_28;
+  UIButton *pUStack_24;
   
-  iVar2 = UnityEngine.Component::get_collider(param_1,0);
-  iVar3 = UnityEngine.Object::op_Implicit(0,iVar2,0);
-  if (iVar3 != 1) {
+  fVar6 = (float)(uint)value;
+  exists = UnityEngine.Component::get_collider((UnityEngine_Component *)__this,(void *)0x0);
+  bVar1 = UnityEngine.Object::op_Implicit((void *)0x0,(UnityEngine_Object *)exists,(void *)0x0);
+  if (!bVar1) {
     return;
   }
-  if (iVar2 != 0) {
-    uVar4 = UnityEngine.Collider::get_enabled(iVar2,0);
-    if ((uVar4 ^ param_2) != 1) {
+  if (exists != (UnityEngine_Collider *)0x0) {
+    bVar1 = UnityEngine.Collider::get_enabled(exists,(void *)0x0);
+    if (bVar1 == value) {
       return;
     }
-    UnityEngine.Collider::set_enabled(iVar2,param_2,0);
-    iVar2 = UnityEngine.Object::op_Implicit(0,*(undefined4 *)(param_1 + 0x10),0);
-    if (iVar2 == 1) {
-      if (*(char *)(param_1 + 0x48) == '\0') {
-        *(undefined1 *)(param_1 + 0x48) = 1;
-        UIButtonColor::Init(param_1);
+    UnityEngine.Collider::set_enabled(exists,value,(void *)0x0);
+    bVar1 = UnityEngine.Object::op_Implicit
+                      ((void *)0x0,(UnityEngine_Object *)__this->tweenTarget,(void *)0x0);
+    if (bVar1) {
+      pvVar5 = method_01;
+      uVar2 = extraout_s4;
+      if (__this->mStarted == false) {
+        __this->mStarted = true;
+        UIButtonColor::Init((UIButtonColor *)__this,method_01);
+        pvVar5 = extraout_r1;
+        uVar2 = extraout_s4_00;
       }
-      if (param_2 == 1) {
-        if (*(char *)(param_1 + 0x48) == '\0') {
-          UIButtonColor::Init(param_1);
+      if (fVar6 == 1.4013e-45) {
+        if (__this->mStarted == false) {
+          UIButtonColor::Init((UIButtonColor *)__this,pvVar5);
+          uVar2 = extraout_s4_01;
         }
-        ppuVar7 = &puStack_2c;
-        iStack_24 = *(int *)(param_1 + 0x38);
-        puVar8 = &uStack_28;
-        piVar9 = &iStack_24;
-        uStack_28 = *(uint *)(param_1 + 0x3c);
-        puStack_2c = *(undefined4 **)(param_1 + 0x40);
-        uStack_30 = *(undefined4 *)(param_1 + 0x44);
-        puVar1 = &uStack_30;
+        pfVar7 = (float *)&puStack_2c;
+        pUStack_24 = (UIButton *)(__this->mColor).r;
+        pfVar8 = &fStack_28;
+        fStack_28 = (__this->mColor).g;
+        puStack_2c = (undefined4 *)(__this->mColor).b;
+        fStack_30 = (__this->mColor).a;
+        __this_00 = &fStack_30;
       }
       else {
-        puVar1 = (undefined4 *)(param_1 + 0x58);
-        ppuVar7 = (undefined4 **)(param_1 + 0x54);
-        puVar8 = (uint *)(param_1 + 0x50);
-        piVar9 = (int *)(param_1 + 0x4c);
+        __this_00 = &(__this->disabledColor).a;
+        pfVar7 = &(__this->disabledColor).b;
+        pfVar8 = &(__this->disabledColor).g;
       }
-      uStack_40 = *puVar8;
-      puStack_3c = *ppuVar7;
-      uStack_38 = *puVar1;
-      TweenColor::Begin(puVar1,*(undefined4 *)(param_1 + 0x10),0x3e19999a,*piVar9);
+      UStack_40.klass = (void *)*pfVar8;
+      UStack_40.monitor = (void *)*pfVar7;
+      UStack_40.m_UnityRuntimeReferenceData.instanceID = (int)*__this_00;
+      color.b = in_q0._12_4_;
+      color.a = (float)uVar2;
+      color.r = (float)in_q0._4_4_;
+      color.g = (float)in_q0._8_4_;
+      TweenColor::Begin(__this_00,__this->tweenTarget,in_q0._0_4_,color,(void *)0x3e19999a);
     }
     return;
   }
-  iVar2 = func_0x00e899f0();
-  uStack_28 = param_2;
-  iStack_24 = param_1;
+  __this_01 = (UnityEngine_Component *)func_0x00e899f0();
+  fStack_28 = fVar6;
+  pUStack_24 = __this;
   if (cRam0141bdd4 == '\0') {
-    uVar5 = func_0x00e8e7f8(0x37);
-    *(undefined4 *)PTR_DAT_0127c7d4 = uVar5;
-    uVar5 = func_0x00e8e7f8(1);
-    *(undefined4 *)PTR_DAT_0127c380 = uVar5;
-    uVar5 = func_0x00e8e864(0x8000005c);
-    *(undefined4 *)PTR_DAT_0127c730 = uVar5;
-    uVar5 = func_0x00e8f1d0(0x6b);
+    uVar2 = func_0x00e8e7f8(0x37);
+    *(undefined4 *)PTR_DAT_0127c7d4 = uVar2;
+    uVar2 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar2;
+    uVar2 = func_0x00e8e864(0x8000005c);
+    *(undefined4 *)PTR_DAT_0127c730 = uVar2;
+    uVar2 = func_0x00e8f1d0(0x6b);
     cRam0141bdd4 = '\x01';
-    *(undefined4 *)PTR_DAT_0127c8ac = uVar5;
+    *(undefined4 *)PTR_DAT_0127c8ac = uVar2;
   }
-  iVar3 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar2 + 0x10),0,0);
-  if (iVar3 == 0) {
-    iVar3 = *(int *)(iVar2 + 0x10);
+  bVar1 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,__this_01[1].klass,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar1) {
+    pUVar3 = UnityEngine.Component::get_gameObject(__this_01,(void *)0x0);
+    __this_01[1].klass = pUVar3;
   }
   else {
-    iVar3 = UnityEngine.Component::get_gameObject(iVar2,0);
-    *(int *)(iVar2 + 0x10) = iVar3;
+    pUVar3 = __this_01[1].klass;
   }
-  if (iVar3 == 0) {
+  if (pUVar3 == (UnityEngine_GameObject *)0x0) {
 LAB_0002de4c:
-    uVar11 = func_0x00e899f0();
-    iVar2 = (int)((ulonglong)uVar11 >> 0x20);
-    if (*(char *)(iVar2 + 0x48) == '\0') {
-      UIButtonColor::Init(iVar2);
+    uVar10 = func_0x00e899f0();
+    __this_03 = (UIButtonColor *)((ulonglong)uVar10 >> 0x20);
+    if (__this_03->mStarted == false) {
+      UIButtonColor::Init(__this_03,__this_03);
     }
-    uVar10 = *(undefined8 *)(iVar2 + 0x40);
-    *(undefined8 *)uVar11 = *(undefined8 *)(iVar2 + 0x38);
-    ((undefined8 *)uVar11)[1] = uVar10;
+    uVar9 = *(undefined8 *)&(__this_03->mColor).b;
+    *(undefined8 *)uVar10 = *(undefined8 *)&__this_03->mColor;
+    ((undefined8 *)uVar10)[1] = uVar9;
     return;
   }
-  iVar3 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                    (iVar3,*(undefined4 *)PTR_DAT_0127c730);
-  iVar6 = UnityEngine.Object::op_Inequality(0,iVar3,0,0);
-  if (iVar6 == 1) {
-    if (iVar3 == 0) goto LAB_0002de4c;
-    uStack_50 = *(undefined8 *)(iVar3 + 0x18);
-    uStack_48 = *(undefined8 *)(iVar3 + 0x20);
+  x = UnityEngine.GameObject::GetComponent<SpriteRenderer>(pUVar3,*(void **)PTR_DAT_0127c730);
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar1) {
+    if (x == (UnityEngine_SpriteRenderer *)0x0) goto LAB_0002de4c;
+    UStack_50 = x[1].m_UnityRuntimeReferenceData;
+    UStack_48.instanceID = (int)x[2].klass;
+    UStack_48.cachedPtr = x[2].monitor;
   }
   else {
-    if (*(int *)(iVar2 + 0x10) == 0) goto LAB_0002de4c;
-    iVar3 = UnityEngine.GameObject::get_renderer(*(int *)(iVar2 + 0x10),0);
-    iVar6 = UnityEngine.Object::op_Inequality(0,iVar3,0,0);
-    if (iVar6 == 1) {
-      if ((iVar3 == 0) || (iVar3 = UnityEngine.Renderer::get_material(iVar3,0), iVar3 == 0))
-      goto LAB_0002de4c;
-      UnityEngine.Material::get_color(&uStack_40,iVar3,0);
-      uStack_50 = CONCAT44(puStack_3c,uStack_40);
-      uStack_48 = CONCAT44(uStack_34,uStack_38);
+    if (__this_01[1].klass == (UnityEngine_GameObject *)0x0) goto LAB_0002de4c;
+    x_00 = UnityEngine.GameObject::get_renderer(__this_01[1].klass,(void *)0x0);
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x_00,(UnityEngine_Object *)0x0,(void *)0x0)
+    ;
+    if (bVar1) {
+      if ((x_00 == (UnityEngine_Renderer *)0x0) ||
+         (method_00 = UnityEngine.Renderer::get_material(x_00,(void *)0x0),
+         method_00 == (UnityEngine_Material *)0x0)) goto LAB_0002de4c;
+      UnityEngine.Material::get_color(&UStack_40,method_00);
+      UStack_50.cachedPtr = UStack_40.monitor;
+      UStack_50.instanceID = (int)UStack_40.klass;
+      UStack_48.cachedPtr = UStack_40.m_UnityRuntimeReferenceData.cachedPtr;
+      UStack_48.instanceID = UStack_40.m_UnityRuntimeReferenceData.instanceID;
     }
     else {
-      if (*(int *)(iVar2 + 0x10) == 0) goto LAB_0002de4c;
-      iVar3 = UnityEngine.GameObject::get_light(*(int *)(iVar2 + 0x10),0);
-      iVar6 = UnityEngine.Object::op_Inequality(0,iVar3,0,0);
-      if (iVar6 != 1) {
-        uVar5 = UnityEngine.Component::get_gameObject(iVar2,0);
-        iVar3 = *(int *)PTR_DAT_0127c7d4;
-        if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
-          iVar3 = func_0x00e97f1c();
+      if (__this_01[1].klass == (UnityEngine_GameObject *)0x0) goto LAB_0002de4c;
+      x_01 = UnityEngine.GameObject::get_light(__this_01[1].klass,(void *)0x0);
+      bVar1 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)x_01,(UnityEngine_Object *)0x0,
+                         (void *)0x0);
+      if (!bVar1) {
+        pUVar3 = UnityEngine.Component::get_gameObject(__this_01,(void *)0x0);
+        __this_02 = *(void **)PTR_DAT_0127c7d4;
+        pvVar5 = extraout_r2;
+        if (((*(byte *)((int)__this_02 + 0xad) & 1) != 0) && (*(int *)((int)__this_02 + 0x60) == 0))
+        {
+          __this_02 = (void *)func_0x00e97f1c();
+          pvVar5 = extraout_r2_00;
         }
-        uVar5 = NGUITools::GetHierarchy(iVar3,uVar5);
+        pSVar4 = NGUITools::GetHierarchy(__this_02,pUVar3,pvVar5);
         if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar5 = System.String::Concat(0,uVar5,*(undefined4 *)PTR_DAT_0127c8ac,0);
-        UnityEngine.Debug::LogWarning(0,uVar5,iVar2,0);
-        UnityEngine.Behaviour::set_enabled(iVar2,0,0);
+        pSVar4 = System.String::Concat
+                           ((void *)0x0,pSVar4,*(System_String **)PTR_DAT_0127c8ac,(void *)0x0);
+        UnityEngine.Debug::LogWarning
+                  ((void *)0x0,pSVar4,(UnityEngine_Object *)__this_01,(void *)0x0);
+        UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_01,false,(void *)0x0);
         goto LAB_0002ddb0;
       }
-      if (iVar3 == 0) goto LAB_0002de4c;
-      UnityEngine.Light::get_color(&uStack_50,iVar3,0);
+      if (x_01 == (UnityEngine_Light *)0x0) goto LAB_0002de4c;
+      UnityEngine.Light::get_color((UnityEngine_Light *)&UStack_50,x_01);
     }
   }
-  *(undefined8 *)(iVar2 + 0x38) = uStack_50;
-  *(undefined8 *)(iVar2 + 0x40) = uStack_48;
+  __this_01[3].m_UnityRuntimeReferenceData = UStack_50;
+  __this_01[4].klass = (void *)UStack_48.instanceID;
+  __this_01[4].monitor = UStack_48.cachedPtr;
 LAB_0002ddb0:
-  func_0x00e97d5c(&uStack_30,4,iVar2);
-  (*(code *)*puStack_2c)(uStack_30);
+  func_0x00e97d5c(&fStack_30,4,__this_01);
+  (*(code *)*puStack_2c)(fStack_30);
   return;
 }
 

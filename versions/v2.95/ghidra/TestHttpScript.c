@@ -1,10 +1,12 @@
 // TestHttpScript - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void TestHttpScript___ctor (TestHttpScript_o* __this, const MethodInfo* method);
 // RVA 0x1c0174
 
-void TestHttpScript::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestHttpScript::_ctor(TestHttpScript *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void TestHttpScript::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,14 +23,20 @@ void TestHttpScript::_ctor(undefined4 param_1)
 // System_String_o* TestHttpScript__CryptMD5String (TestHttpScript_o* __this, System_String_o* oriStr, const MethodInfo* method);
 // RVA 0x1c017c
 
-void TestHttpScript::CryptMD5String(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String *
+TestHttpScript::CryptMD5String(TestHttpScript *__this,System_String *oriStr,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  uint uVar5;
+  System_Text_Encoding *pSVar3;
+  void *pvVar4;
+  System_Security_Cryptography_MD5CryptoServiceProvider *__this_00;
+  System_Text_StringBuilder *__this_01;
+  System_String *pSVar5;
+  uint uVar6;
   undefined4 uStack_24;
   undefined4 *puStack_20;
   
@@ -47,37 +55,42 @@ void TestHttpScript::CryptMD5String(undefined4 param_1,undefined4 param_2)
      (*(int *)(*(int *)PTR_DAT_0127c6c8 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = System.Text.Encoding::get_ASCII(0,0);
-  if (iVar3 != 0) {
+  pSVar3 = System.Text.Encoding::get_ASCII((void *)0x0,(void *)0x0);
+  if (pSVar3 != (System_Text_Encoding *)0x0) {
     func_0x00e97d5c(&uStack_24,10);
-    uVar2 = (*(code *)*puStack_20)(uStack_24,param_2);
-    iVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e328);
-    System.Security.Cryptography.MD5CryptoServiceProvider::_ctor(iVar3,0);
-    if (iVar3 != 0) {
-      iVar3 = System.Security.Cryptography.HashAlgorithm::ComputeHash(iVar3,uVar2,0);
-      iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cca8);
-      System.Text.StringBuilder::_ctor(iVar4,0);
+    pvVar4 = (void *)(*(code *)*puStack_20)(uStack_24,oriStr);
+    __this_00 = (System_Security_Cryptography_MD5CryptoServiceProvider *)
+                func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e328);
+    System.Security.Cryptography.MD5CryptoServiceProvider::_ctor(__this_00,(void *)0x0);
+    if (__this_00 != (System_Security_Cryptography_MD5CryptoServiceProvider *)0x0) {
+      pvVar4 = System.Security.Cryptography.HashAlgorithm::ComputeHash
+                         ((System_Security_Cryptography_HashAlgorithm *)__this_00,pvVar4,(void *)0x0
+                         );
+      __this_01 = (System_Text_StringBuilder *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cca8);
+      System.Text.StringBuilder::_ctor(__this_01,(void *)0x0);
       puVar1 = PTR_DAT_0127e9c0;
-      if (iVar3 != 0) {
-        for (uVar5 = 0; (int)uVar5 < (int)*(uint *)(iVar3 + 0xc); uVar5 = uVar5 + 1) {
-          if (*(uint *)(iVar3 + 0xc) <= uVar5) {
+      if (pvVar4 != (void *)0x0) {
+        for (uVar6 = 0; (int)uVar6 < (int)*(uint *)((int)pvVar4 + 0xc); uVar6 = uVar6 + 1) {
+          if (*(uint *)((int)pvVar4 + 0xc) <= uVar6) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          uVar2 = System.Byte::ToString(iVar3 + 0x10 + uVar5,*(undefined4 *)puVar1,0);
-          if (iVar4 == 0) goto LAB_001c42d2;
-          System.Text.StringBuilder::Append(iVar4,uVar2,0);
+          pSVar5 = System.Byte::ToString
+                             ((char)pvVar4 + '\x10' + (char)uVar6,*(System_String **)puVar1,
+                              (void *)0x0);
+          if (__this_01 == (System_Text_StringBuilder *)0x0) goto LAB_001c42d2;
+          System.Text.StringBuilder::Append(__this_01,pSVar5,(void *)0x0);
         }
-        if (iVar4 != 0) {
-          System.Text.StringBuilder::ToString(iVar4,0);
-          return;
+        if (__this_01 != (System_Text_StringBuilder *)0x0) {
+          pSVar5 = System.Text.StringBuilder::ToString(__this_01,(void *)0x0);
+          return pSVar5;
         }
       }
     }
   }
 LAB_001c42d2:
-  func_0x00e899f0();
-  return;
+  pSVar5 = (System_String *)func_0x00e899f0();
+  return pSVar5;
 }
 
 
@@ -85,7 +98,9 @@ LAB_001c42d2:
 // void TestHttpScript__Start (TestHttpScript_o* __this, const MethodInfo* method);
 // RVA 0x1c02d8
 
-void TestHttpScript::Start(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestHttpScript::Start(TestHttpScript *__this,void *method)
 
 {
   return;
@@ -96,7 +111,9 @@ void TestHttpScript::Start(void)
 // void TestHttpScript__Update (TestHttpScript_o* __this, const MethodInfo* method);
 // RVA 0x1c02dc
 
-void TestHttpScript::Update(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestHttpScript::Update(TestHttpScript *__this,void *method)
 
 {
   return;
@@ -107,7 +124,9 @@ void TestHttpScript::Update(void)
 // void TestHttpScript__OnGUI (TestHttpScript_o* __this, const MethodInfo* method);
 // RVA 0x1c02e0
 
-void TestHttpScript::OnGUI(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TestHttpScript::OnGUI(TestHttpScript *__this,void *method)
 
 {
   return;

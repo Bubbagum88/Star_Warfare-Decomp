@@ -1,10 +1,12 @@
 // DebugInfo - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void DebugInfo___ctor (DebugInfo_o* __this, const MethodInfo* method);
 // RVA 0xe4978
 
-void DebugInfo::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void DebugInfo::_ctor(DebugInfo *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void DebugInfo::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,7 +23,9 @@ void DebugInfo::_ctor(undefined4 param_1)
 // void DebugInfo___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0xe4980
 
-void DebugInfo::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void DebugInfo::_cctor(void *__this,void *method)
 
 {
   int iVar1;
@@ -43,7 +47,9 @@ void DebugInfo::_cctor(void)
 // void DebugInfo__OnGUI (DebugInfo_o* __this, const MethodInfo* method);
 // RVA 0xe49c8
 
-void DebugInfo::OnGUI(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void DebugInfo::OnGUI(DebugInfo *__this,void *method)
 
 {
   return;

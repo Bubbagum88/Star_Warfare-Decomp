@@ -1,15 +1,17 @@
 // SendVSTimeRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SendVSTimeRequest___ctor (SendVSTimeRequest_o* __this, int32_t channelID, float time, const MethodInfo* method);
 // RVA 0x1aec2c
 
-void SendVSTimeRequest::_ctor(int param_1,undefined4 param_2,undefined4 param_3)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SendVSTimeRequest::_ctor(SendVSTimeRequest *__this,int channelID,float time,void *method)
 
 {
-  System.Object::_ctor(param_1,0);
-  *(undefined4 *)(param_1 + 8) = param_2;
-  *(undefined4 *)(param_1 + 0xc) = param_3;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->channelID = channelID;
+  __this->time = (float)method;
   return;
 }
 
@@ -18,11 +20,14 @@ void SendVSTimeRequest::_ctor(int param_1,undefined4 param_2,undefined4 param_3)
 // System_Byte_array* SendVSTimeRequest__GetBytes (SendVSTimeRequest_o* __this, const MethodInfo* method);
 // RVA 0x1aec4c
 
-undefined4 SendVSTimeRequest::GetBytes(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * SendVSTimeRequest::GetBytes(SendVSTimeRequest *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  BytesBuffer *__this_00;
+  float f;
   
   if (cRam0141e050 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
@@ -30,18 +35,19 @@ undefined4 SendVSTimeRequest::GetBytes(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x2de);
     *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+    method = (void *)0x1;
     cRam0141e050 = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  BytesBuffer::_ctor(iVar2,10,0);
-  if (iVar2 == 0) {
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar1,method);
+  BytesBuffer::_ctor(__this_00,10,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddByte(iVar2,0x85,0);
-  BytesBuffer::AddByte(iVar2,8,0);
-  BytesBuffer::AddInt(iVar2,*(undefined4 *)(param_1 + 8),0);
-  BytesBuffer::AddFloat(iVar2,*(undefined4 *)(param_1 + 0xc),0);
-  return *(undefined4 *)(iVar2 + 8);
+  BytesBuffer::AddByte(__this_00,0x85,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,8,(void *)0x0);
+  BytesBuffer::AddInt(__this_00,__this->channelID,(void *)0x0);
+  BytesBuffer::AddFloat(__this_00,f,(void *)__this->time);
+  return __this_00->bytes;
 }
 
 

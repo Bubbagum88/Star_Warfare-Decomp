@@ -1,10 +1,12 @@
 // VSGameAutoBalanceResponse - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void VSGameAutoBalanceResponse___ctor (VSGameAutoBalanceResponse_o* __this, const MethodInfo* method);
 // RVA 0x1bb5bc
 
-void VSGameAutoBalanceResponse::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VSGameAutoBalanceResponse::_ctor(VSGameAutoBalanceResponse *__this,void *method)
 
 {
   return;

@@ -1,73 +1,66 @@
 // SkillUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SkillUI___ctor (SkillUI_o* __this, int32_t skillId, int32_t frameIdx, int32_t iconIdx, const MethodInfo* method);
 // RVA 0x203250
 
-void SkillUI::_ctor(int param_1,int param_2,undefined *param_3,int param_4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SkillUI::_ctor(SkillUI *__this,int skillId,int frameIdx,int iconIdx,void *method)
 
 {
-  undefined *puVar1;
+  bool bVar1;
   undefined4 uVar2;
-  int iVar3;
-  uint uVar4;
-  int iVar5;
+  Res2DManager *pRVar3;
+  UIClickButton *__this_00;
+  Frame *pFVar4;
+  uint uVar5;
+  UIImage *__this_01;
+  UIClickButton *extraout_r0;
+  int iVar6;
   undefined4 extraout_r2;
   undefined4 extraout_r3;
-  undefined *puVar6;
-  undefined *puVar7;
-  undefined *unaff_r8;
+  void *module;
+  UnitUI *ui;
+  UnitUI *pUVar7;
+  UnitUI *unaff_r8;
   undefined *unaff_r10;
-  undefined8 uVar8;
+  UnityEngine_Rect UVar8;
+  undefined1 extraout_var [12];
+  undefined1 auVar9 [16];
+  undefined8 uVar10;
   undefined4 uStack_d8;
   undefined4 *puStack_d4;
-  undefined *puStack_d0;
+  UnitUI *pUStack_d0;
   undefined *puStack_cc;
-  int iStack_c8;
+  SkillUI *pSStack_c8;
   int iStack_c4;
-  int iStack_c0;
-  undefined *puStack_bc;
-  int *piStack_b8;
+  UIClickButton *pUStack_c0;
+  UnitUI *pUStack_bc;
+  undefined1 **ppuStack_b8;
   undefined4 uStack_b4;
   undefined4 uStack_b0;
   undefined4 *puStack_ac;
-  undefined *puStack_a8;
-  int iStack_a4;
+  void *pvStack_a8;
+  undefined1 *puStack_a4;
   undefined4 uStack_a0;
-  undefined *puStack_9c;
-  undefined4 uStack_98;
-  int iStack_94;
-  undefined *puStack_90;
-  int iStack_8c;
-  undefined4 uStack_88;
-  undefined4 uStack_84;
-  undefined4 uStack_80;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  undefined4 uStack_74;
-  undefined4 uStack_70;
-  undefined4 uStack_6c;
-  undefined4 uStack_68;
-  undefined4 uStack_64;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_58;
-  undefined *puStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined *puStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
+  float fStack_88;
+  float fStack_84;
+  undefined1 auStack_80 [20];
+  void *pvStack_6c;
+  float fStack_68;
+  float fStack_64;
+  undefined1 auStack_60 [32];
+  float fStack_40;
+  void *pvStack_3c;
+  void *pvStack_38;
+  float fStack_34;
+  void *pvStack_30;
+  void *pvStack_2c;
+  float fStack_28;
   undefined4 uStack_24;
   
-  puVar6 = (undefined *)0x141e5cc;
-  iStack_8c = param_4;
+  module = (void *)0x141e5cc;
   if (cRam0141e5cc == '\0') {
     uVar2 = func_0x00e8e7f8(0x144);
     *(undefined4 *)PTR_DAT_0127d890 = uVar2;
@@ -77,148 +70,147 @@ void SkillUI::_ctor(int param_1,int param_2,undefined *param_3,int param_4)
     *(undefined4 *)PTR_DAT_0127d3a0 = uVar2;
     cRam0141e5cc = '\x01';
   }
-  uStack_3c = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
-  uStack_38 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
-  uStack_34 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
-  uStack_30 = 0;
-  uStack_40 = 0;
-  *(undefined4 *)(param_1 + 0x48) = 0x3f800000;
-  uStack_2c = uStack_3c;
-  uStack_28 = uStack_38;
-  uStack_24 = uStack_34;
-  UIPanelX::_ctor(param_1,0);
-  iVar3 = Res2DManager::GetInstance(0,0);
-  if (iVar3 != 0) {
-    puVar6 = *(undefined **)(iVar3 + 0x1c);
+  pvStack_3c = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  pvStack_38 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  fStack_34 = *(float *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  pvStack_30 = (void *)0x0;
+  fStack_40 = 0.0;
+  __this->powerUpZoom = 1.0;
+  pvStack_2c = pvStack_3c;
+  fStack_28 = (float)pvStack_38;
+  uStack_24 = fStack_34;
+  UIPanelX::_ctor((UIPanelX *)__this,(void *)0x0);
+  pRVar3 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar3 != (Res2DManager *)0x0) {
+    module = pRVar3->vUI;
   }
-  if (iVar3 != 0 && puVar6 != (undefined *)0x0) {
-    puStack_90 = param_3;
-    if (*(int *)(puVar6 + 0xc) == 0) {
+  pUVar7 = (UnitUI *)frameIdx;
+  if (pRVar3 != (Res2DManager *)0x0 && module != (void *)0x0) {
+    if (*(int *)((int)module + 0xc) == 0) {
       func_0x00e89b48();
       func_0x00e89944();
     }
-    puVar7 = *(undefined **)(puVar6 + 0x10);
-    *(int *)(param_1 + 0x54) = param_2;
-    uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d890);
-    UIClickButton::_ctor(uVar2,0);
-    *(undefined4 *)(param_1 + 0x3c) = uVar2;
+    ui = *(UnitUI **)((int)module + 0x10);
+    __this->skillId = skillId;
+    __this_00 = (UIClickButton *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d890);
+    UIClickButton::_ctor(__this_00,(void *)0x0);
+    __this->powerUpBtn = __this_00;
     unaff_r10 = PTR_DAT_0127ca38;
-    param_2 = *(int *)PTR_DAT_0127ca38;
-    func_0x00e87108(param_2);
-    unaff_r8 = (undefined *)func_0x00e860a0(param_2,2);
-    param_3 = puVar7;
-    if (unaff_r8 != (undefined *)0x0) {
-      uVar4 = *(uint *)(unaff_r8 + 0xc);
-      if (uVar4 == 0) {
+    skillId = *(int *)PTR_DAT_0127ca38;
+    func_0x00e87108(skillId);
+    unaff_r8 = (UnitUI *)func_0x00e860a0(skillId,2);
+    pUVar7 = ui;
+    if (unaff_r8 != (UnitUI *)0x0) {
+      pFVar4 = unaff_r8->vFrame;
+      if (pFVar4 == (Frame *)0x0) {
         func_0x00e89b48();
         func_0x00e89944();
-        uVar4 = *(uint *)(unaff_r8 + 0xc);
+        pFVar4 = unaff_r8->vFrame;
       }
-      unaff_r8[0x10] = 0x27;
-      if (uVar4 < 2) {
+      *(undefined1 *)&unaff_r8->vModule = 0x27;
+      if (pFVar4 < (Frame *)0x2) {
         func_0x00e89b48();
         func_0x00e89944();
       }
-      iStack_94 = iStack_8c + 1;
-      unaff_r8[0x11] = (char)iStack_94;
-      param_2 = *(int *)unaff_r10;
-      func_0x00e87108(param_2);
-      puVar6 = (undefined *)func_0x00e860a0(param_2,2);
-      if (puVar6 != (undefined *)0x0) {
-        uVar4 = *(uint *)(puVar6 + 0xc);
-        if (uVar4 == 0) {
+      *(char *)((int)&unaff_r8->vModule + 1) = (char)(iconIdx + 1);
+      skillId = *(int *)unaff_r10;
+      func_0x00e87108(skillId);
+      module = (void *)func_0x00e860a0(skillId,2);
+      if (module != (void *)0x0) {
+        uVar5 = *(uint *)((int)module + 0xc);
+        if (uVar5 == 0) {
           func_0x00e89b48();
           func_0x00e89944();
-          uVar4 = *(uint *)(puVar6 + 0xc);
+          uVar5 = *(uint *)((int)module + 0xc);
         }
-        puVar6[0x10] = 0x28;
-        if (uVar4 < 2) {
+        *(undefined1 *)((int)module + 0x10) = 0x28;
+        if (uVar5 < 2) {
           func_0x00e89b48();
           func_0x00e89944();
         }
-        puVar6[0x11] = (char)iStack_8c;
-        param_2 = *(int *)unaff_r10;
-        func_0x00e87108(param_2);
-        unaff_r10 = (undefined *)func_0x00e860a0(param_2,2);
+        *(char *)((int)module + 0x11) = (char)iconIdx;
+        skillId = *(int *)unaff_r10;
+        func_0x00e87108(skillId);
+        unaff_r10 = (undefined *)func_0x00e860a0(skillId,2);
         if (unaff_r10 != (undefined *)0x0) {
-          uVar4 = *(uint *)(unaff_r10 + 0xc);
-          if (uVar4 == 0) {
+          uVar5 = *(uint *)(unaff_r10 + 0xc);
+          if (uVar5 == 0) {
             func_0x00e89b48();
             func_0x00e89944();
-            uVar4 = *(uint *)(unaff_r10 + 0xc);
+            uVar5 = *(uint *)(unaff_r10 + 0xc);
           }
           unaff_r10[0x10] = 0x28;
-          if (uVar4 < 2) {
+          if (uVar5 < 2) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          puVar1 = puStack_90;
-          unaff_r10[0x11] = (char)iStack_8c;
-          if (*(int *)(param_1 + 0x3c) != 0) {
-            param_2 = 0;
-            uStack_98 = 0;
-            puStack_9c = unaff_r8;
-            UIButtonBase::AddObject(*(int *)(param_1 + 0x3c),0,puVar7,puStack_90);
-            param_3 = puVar1;
-            unaff_r8 = puVar7;
-            if (*(int *)(param_1 + 0x3c) != 0) {
-              uStack_98 = 0;
-              puStack_9c = puVar6;
-              UIButtonBase::AddObject(*(int *)(param_1 + 0x3c),1,puVar7,puVar1);
-              if (*(int *)(param_1 + 0x3c) != 0) {
-                puVar6 = (undefined *)0x0;
-                uStack_98 = 0;
-                puStack_9c = unaff_r10;
-                UIButtonBase::AddObject(*(int *)(param_1 + 0x3c),2,puVar7,puVar1);
-                param_2 = *(int *)(param_1 + 0x3c);
-                if (param_2 != 0) {
-                  UIButtonBase::GetObjectRect(&uStack_50,param_2,0,0);
-                  puStack_9c = puStack_44;
-                  uStack_98 = 0;
-                  UIClickButton::set_Rect(param_2,uStack_50,uStack_4c,uStack_48);
-                  if (*(int *)(param_1 + 0x3c) != 0) {
-                    puVar6 = (undefined *)0x0;
-                    UIControl::SetParent(*(int *)(param_1 + 0x3c),param_1,0);
-                    iVar3 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
-                    UIImage::_ctor(iVar3,0);
-                    *(int *)(param_1 + 0x40) = iVar3;
-                    param_2 = 0;
-                    if (iVar3 != 0) {
-                      puStack_9c = (undefined *)0x0;
-                      UIImage::AddObject(iVar3,puVar7,puVar1,iStack_94);
-                      param_2 = *(int *)(param_1 + 0x40);
-                      if (param_2 != 0) {
-                        puVar6 = (undefined *)0x0;
-                        UIImage::GetObjectRect(&uStack_60,param_2,0);
-                        puStack_9c = puStack_54;
-                        uStack_98 = 0;
-                        UIImage::set_Rect(param_2,uStack_60,uStack_5c,uStack_58);
-                        if (*(int *)(param_1 + 0x40) != 0) {
-                          UIControl::set_Visible(*(int *)(param_1 + 0x40),0,0);
-                          if (*(int *)(param_1 + 0x40) != 0) {
-                            UIControl::SetParent(*(int *)(param_1 + 0x40),param_1,0);
-                            if (*(int *)(param_1 + 0x40) != 0) {
-                              puVar6 = (undefined *)0x0;
-                              UIImage::get_Rect(&uStack_70,*(int *)(param_1 + 0x40),0);
-                              uStack_30 = uStack_70;
-                              uStack_2c = uStack_6c;
-                              uStack_28 = uStack_68;
-                              uStack_24 = uStack_64;
-                              param_2 = UnityEngine.Rect::get_width(&uStack_30,0);
-                              if (*(int *)(param_1 + 0x40) != 0) {
-                                UIImage::get_Rect(&uStack_80,*(int *)(param_1 + 0x40),0);
-                                uStack_40 = uStack_80;
-                                uStack_3c = uStack_7c;
-                                uStack_38 = uStack_78;
-                                uStack_34 = uStack_74;
-                                uVar2 = UnityEngine.Rect::get_height(&uStack_40,0);
-                                uStack_84 = 0;
-                                uStack_88 = 0;
-                                UnityEngine.Vector2::_ctor(&uStack_88,param_2,uVar2,0);
-                                *(undefined4 *)(param_1 + 0x4c) = uStack_88;
-                                *(undefined4 *)(param_1 + 0x50) = uStack_84;
-                                UIPanelX::SetUIHandler(param_1,param_1,0);
-                                UIPanelX::Show(param_1,0);
+          unaff_r10[0x11] = (char)iconIdx;
+          if (__this->powerUpBtn != (UIClickButton *)0x0) {
+            skillId = 0;
+            UIButtonBase::AddObject
+                      ((UIButtonBase *)__this->powerUpBtn,0,ui,frameIdx,unaff_r8,(void *)0x0);
+            pUVar7 = (UnitUI *)frameIdx;
+            unaff_r8 = ui;
+            if (__this->powerUpBtn != (UIClickButton *)0x0) {
+              UIButtonBase::AddObject
+                        ((UIButtonBase *)__this->powerUpBtn,1,ui,frameIdx,module,(void *)0x0);
+              if (__this->powerUpBtn != (UIClickButton *)0x0) {
+                module = (void *)0x0;
+                UIButtonBase::AddObject
+                          ((UIButtonBase *)__this->powerUpBtn,2,ui,frameIdx,unaff_r10,(void *)0x0);
+                skillId = (int)__this->powerUpBtn;
+                if ((UIClickButton *)skillId != (UIClickButton *)0x0) {
+                  UVar8 = UIButtonBase::GetObjectRect
+                                    ((UIButtonBase *)(auStack_60 + 0x10),skillId,(void *)0x0);
+                  UIClickButton::set_Rect((UIClickButton *)skillId,UVar8,(void *)auStack_60._16_4_);
+                  if (__this->powerUpBtn != (UIClickButton *)0x0) {
+                    module = (void *)0x0;
+                    UIControl::SetParent((UIControl *)__this->powerUpBtn,__this,(void *)0x0);
+                    __this_01 = (UIImage *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3a0);
+                    UIImage::_ctor(__this_01,(void *)0x0);
+                    __this->powerUpEnableImg = __this_01;
+                    skillId = 0;
+                    if (__this_01 != (UIImage *)0x0) {
+                      UIImage::AddObject(__this_01,ui,frameIdx,iconIdx + 1,(void *)0x0);
+                      skillId = (int)__this->powerUpEnableImg;
+                      if ((UIClickButton *)skillId != (UIClickButton *)0x0) {
+                        module = (void *)0x0;
+                        UVar8 = UIImage::GetObjectRect((UIImage *)auStack_60,(void *)skillId);
+                        UIImage::set_Rect((UIImage *)skillId,UVar8,(void *)auStack_60._0_4_);
+                        if (__this->powerUpEnableImg != (UIImage *)0x0) {
+                          UIControl::set_Visible
+                                    ((UIControl *)__this->powerUpEnableImg,false,(void *)0x0);
+                          if (__this->powerUpEnableImg != (UIImage *)0x0) {
+                            UIControl::SetParent
+                                      ((UIControl *)__this->powerUpEnableImg,__this,(void *)0x0);
+                            if (__this->powerUpEnableImg != (UIImage *)0x0) {
+                              module = (void *)0x0;
+                              UVar8 = UIImage::get_Rect((UIImage *)(auStack_80 + 0x10),
+                                                        __this->powerUpEnableImg);
+                              pvStack_30 = (void *)auStack_80._16_4_;
+                              pvStack_2c = pvStack_6c;
+                              fStack_28 = fStack_68;
+                              uStack_24 = fStack_64;
+                              UnityEngine.Rect::get_width(UVar8,&pvStack_30);
+                              skillId = (int)extraout_r0;
+                              if (__this->powerUpEnableImg != (UIImage *)0x0) {
+                                UVar8 = UIImage::get_Rect((UIImage *)auStack_80,
+                                                          __this->powerUpEnableImg);
+                                fStack_40 = (float)auStack_80._0_4_;
+                                pvStack_3c = (void *)auStack_80._4_4_;
+                                pvStack_38 = (void *)auStack_80._8_4_;
+                                fStack_34 = (float)auStack_80._12_4_;
+                                auVar9._0_4_ = UnityEngine.Rect::get_height(UVar8,&fStack_40);
+                                auVar9._4_12_ = extraout_var;
+                                fStack_84 = 0.0;
+                                fStack_88 = 0.0;
+                                UnityEngine.Vector2::_ctor
+                                          (auVar9._0_8_,extraout_var._4_4_,extraout_var._8_4_,
+                                           &fStack_88);
+                                (__this->powerUpSize).x = fStack_88;
+                                (__this->powerUpSize).y = fStack_84;
+                                UIPanelX::SetUIHandler((UIPanelX *)__this,__this,(void *)0x0);
+                                UIPanelX::Show((UIPanelX *)__this,(void *)0x0);
                                 return;
                               }
                             }
@@ -235,21 +227,21 @@ void SkillUI::_ctor(int param_1,int param_2,undefined *param_3,int param_4)
       }
     }
   }
-  iVar3 = func_0x00e899f0();
+  iVar6 = func_0x00e899f0();
   uStack_a0 = 0x207573;
-  puStack_a8 = puVar6;
-  iStack_a4 = (int)register0x00000054 + -8;
-  if (*(int *)(iVar3 + 0x3c) != 0) {
-    iVar5 = UIControl::get_Visible(*(int *)(iVar3 + 0x3c),0);
-    if (iVar5 == 1) {
-      if (*(int *)(iVar3 + 0x3c) == 0) goto LAB_002075c4;
+  pvStack_a8 = module;
+  puStack_a4 = auStack_60 + 0x58;
+  if (*(UIControl **)(iVar6 + 0x3c) != (UIControl *)0x0) {
+    bVar1 = UIControl::get_Visible(*(UIControl **)(iVar6 + 0x3c),(void *)0x0);
+    if (bVar1) {
+      if (*(int *)(iVar6 + 0x3c) == 0) goto LAB_002075c4;
       func_0x00e97d5c(&uStack_b0,5);
       (*(code *)*puStack_ac)(uStack_b0);
     }
-    if (*(int *)(iVar3 + 0x40) != 0) {
-      iVar5 = UIControl::get_Visible(*(int *)(iVar3 + 0x40),0);
-      if (iVar5 == 1) {
-        if (*(int *)(iVar3 + 0x40) == 0) goto LAB_002075c4;
+    if (*(UIControl **)(iVar6 + 0x40) != (UIControl *)0x0) {
+      bVar1 = UIControl::get_Visible(*(UIControl **)(iVar6 + 0x40),(void *)0x0);
+      if (bVar1) {
+        if (*(int *)(iVar6 + 0x40) == 0) goto LAB_002075c4;
         func_0x00e97d5c(&uStack_b0,5);
         (*(code *)*puStack_ac)(uStack_b0);
       }
@@ -257,24 +249,24 @@ void SkillUI::_ctor(int param_1,int param_2,undefined *param_3,int param_4)
     }
   }
 LAB_002075c4:
-  uVar8 = func_0x00e899f0();
+  uVar10 = func_0x00e899f0();
   uStack_b4 = 0x2075c9;
-  puStack_d0 = unaff_r8;
+  pUStack_d0 = unaff_r8;
   puStack_cc = unaff_r10;
-  iStack_c8 = param_1;
-  iStack_c4 = iVar3;
-  iStack_c0 = param_2;
-  puStack_bc = param_3;
-  piStack_b8 = &iStack_a4;
-  if (*(int *)((int)uVar8 + 0x3c) == 0) {
-    uVar8 = func_0x00e899f0();
-    UIControl::get_Rect((int)uVar8,(int)((ulonglong)uVar8 >> 0x20),0);
+  pSStack_c8 = __this;
+  iStack_c4 = iVar6;
+  pUStack_c0 = (UIClickButton *)skillId;
+  pUStack_bc = pUVar7;
+  ppuStack_b8 = &puStack_a4;
+  if (*(int *)((int)uVar10 + 0x3c) == 0) {
+    uVar10 = func_0x00e899f0();
+    UIControl::get_Rect((UIControl *)uVar10,(void *)((ulonglong)uVar10 >> 0x20));
     return;
   }
   func_0x00e97d5c(&uStack_d8,8);
   (*(code *)*puStack_d4)
-            (uStack_d8,(int)((ulonglong)uVar8 >> 0x20),extraout_r2,extraout_r3,uStack_b0,puStack_ac,
-             puStack_a8,iStack_a4,uStack_a0,puStack_d4);
+            (uStack_d8,(int)((ulonglong)uVar10 >> 0x20),extraout_r2,extraout_r3,uStack_b0,puStack_ac
+             ,pvStack_a8,puStack_a4,uStack_a0,puStack_d4);
   return;
 }
 
@@ -283,10 +275,12 @@ LAB_002075c4:
 // void SkillUI__Draw (SkillUI_o* __this, const MethodInfo* method);
 // RVA 0x203574
 
-void SkillUI::Draw(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SkillUI::Draw(SkillUI *__this,void *method)
 
 {
-  int iVar1;
+  bool bVar1;
   undefined4 extraout_r2;
   undefined4 extraout_r3;
   undefined4 unaff_r4;
@@ -298,17 +292,17 @@ void SkillUI::Draw(int param_1)
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  if (*(int *)(param_1 + 0x3c) != 0) {
-    iVar1 = UIControl::get_Visible(*(int *)(param_1 + 0x3c),0);
-    if (iVar1 == 1) {
-      if (*(int *)(param_1 + 0x3c) == 0) goto LAB_002075c4;
+  if (__this->powerUpBtn != (UIClickButton *)0x0) {
+    bVar1 = UIControl::get_Visible((UIControl *)__this->powerUpBtn,(void *)0x0);
+    if (bVar1) {
+      if (__this->powerUpBtn == (UIClickButton *)0x0) goto LAB_002075c4;
       func_0x00e97d5c(&uStack_14,5);
       (*(code *)*puStack_10)(uStack_14);
     }
-    if (*(int *)(param_1 + 0x40) != 0) {
-      iVar1 = UIControl::get_Visible(*(int *)(param_1 + 0x40),0);
-      if (iVar1 == 1) {
-        if (*(int *)(param_1 + 0x40) == 0) goto LAB_002075c4;
+    if (__this->powerUpEnableImg != (UIImage *)0x0) {
+      bVar1 = UIControl::get_Visible((UIControl *)__this->powerUpEnableImg,(void *)0x0);
+      if (bVar1) {
+        if (__this->powerUpEnableImg == (UIImage *)0x0) goto LAB_002075c4;
         func_0x00e97d5c(&uStack_14,5);
         (*(code *)*puStack_10)(uStack_14);
       }
@@ -319,7 +313,7 @@ LAB_002075c4:
   uVar2 = func_0x00e899f0();
   if (*(int *)((int)uVar2 + 0x3c) == 0) {
     uVar2 = func_0x00e899f0();
-    UIControl::get_Rect((int)uVar2,(int)((ulonglong)uVar2 >> 0x20),0);
+    UIControl::get_Rect((UIControl *)uVar2,(void *)((ulonglong)uVar2 >> 0x20));
     return;
   }
   func_0x00e97d5c(&uStack_3c,8);
@@ -334,25 +328,25 @@ LAB_002075c4:
 // bool SkillUI__HandleInput (SkillUI_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x2035c8
 
-void SkillUI::HandleInput
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-               undefined4 param_9)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool SkillUI::HandleInput(SkillUI *__this,UITouchInner touch,void *method)
 
 {
-  undefined8 uVar1;
+  undefined1 uVar1;
+  undefined1 extraout_r0;
+  undefined8 uVar2;
   undefined4 uStack_28;
   undefined4 *puStack_24;
   
-  if (*(int *)(param_1 + 0x3c) == 0) {
-    uVar1 = func_0x00e899f0();
-    UIControl::get_Rect((int)uVar1,(int)((ulonglong)uVar1 >> 0x20),0);
-    return;
+  if (__this->powerUpBtn == (UIClickButton *)0x0) {
+    uVar2 = func_0x00e899f0();
+    UIControl::get_Rect((UIControl *)uVar2,(void *)((ulonglong)uVar2 >> 0x20));
+    return (bool)extraout_r0;
   }
   func_0x00e97d5c(&uStack_28,8);
-  (*(code *)*puStack_24)
-            (uStack_28,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,puStack_24);
-  return;
+  uVar1 = (*(code *)*puStack_24)(uStack_28);
+  return (bool)uVar1;
 }
 
 
@@ -360,11 +354,15 @@ void SkillUI::HandleInput
 // UnityEngine_Rect_o SkillUI__get_Rect (SkillUI_o* __this, const MethodInfo* method);
 // RVA 0x20361c
 
-void SkillUI::get_Rect(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect SkillUI::get_Rect(SkillUI *__this,void *method)
 
 {
-  UIControl::get_Rect(param_1,param_2,0);
-  return;
+  UnityEngine_Rect UVar1;
+  
+  UVar1 = UIControl::get_Rect((UIControl *)__this,method);
+  return UVar1;
 }
 
 
@@ -372,48 +370,70 @@ void SkillUI::get_Rect(undefined4 param_1,undefined4 param_2)
 // void SkillUI__set_Rect (SkillUI_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0x203628
 
-void SkillUI::set_Rect(int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                      undefined4 param_5)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SkillUI::set_Rect(SkillUI *__this,UnityEngine_Rect value,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  UnityEngine_Rect value_00;
+  UnityEngine_Rect value_01;
+  undefined8 uVar1;
+  undefined4 uVar2;
   int iVar3;
-  undefined8 uVar4;
+  void *__this_00;
+  UIControl *__this_01;
+  int iVar4;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined8 extraout_d1;
+  undefined8 extraout_d1_00;
   undefined8 uVar5;
+  undefined4 in_stack_00000000;
   undefined4 uStack_4c;
   undefined4 *puStack_48;
   
-  UIControl::set_Rect();
-  if (*(int *)(param_1 + 0x3c) != 0) {
-    UIClickButton::set_Rect(*(int *)(param_1 + 0x3c),param_2,param_3,param_4);
-    if (*(int *)(param_1 + 0x40) != 0) {
-      UIImage::set_Rect(*(int *)(param_1 + 0x40),param_2,param_3,param_4);
+  UIControl::set_Rect((UIControl *)__this,value,method);
+  if (__this->powerUpBtn != (UIClickButton *)0x0) {
+    value_00.m_YMin = (float)extraout_s1;
+    value_00.m_XMin = (float)extraout_s0;
+    value_00.m_Width = (float)(int)extraout_d1;
+    value_00.m_Height = (float)(int)((ulonglong)extraout_d1 >> 0x20);
+    UIClickButton::set_Rect(__this->powerUpBtn,value_00,method);
+    if (__this->powerUpEnableImg != (UIImage *)0x0) {
+      value_01.m_YMin = (float)extraout_s1_00;
+      value_01.m_XMin = (float)extraout_s0_00;
+      value_01.m_Width = (float)(int)extraout_d1_00;
+      value_01.m_Height = (float)(int)((ulonglong)extraout_d1_00 >> 0x20);
+      UIImage::set_Rect(__this->powerUpEnableImg,value_01,method);
       return;
     }
   }
   uVar5 = func_0x00e899f0();
-  iVar2 = (int)((ulonglong)uVar5 >> 0x20);
+  __this_01 = (UIControl *)((ulonglong)uVar5 >> 0x20);
   if (cRam0141e5d0 == '\0') {
-    uVar1 = func_0x00e8e7f8(0x150);
-    *(undefined4 *)PTR_DAT_0127d394 = uVar1;
+    uVar2 = func_0x00e8e7f8(0x150);
+    *(undefined4 *)PTR_DAT_0127d394 = uVar2;
     cRam0141e5d0 = '\x01';
   }
-  if (iVar2 != 0) {
-    iVar3 = *(int *)((int)uVar5 + 8);
-    uVar1 = UIControl::get_Id(iVar2,0);
-    if (iVar3 != 0) {
-      func_0x00e97d9c(&uStack_4c,1,*(undefined4 *)PTR_DAT_0127d394,iVar3);
-      uVar4 = FixedToFP(CONCAT44(uVar1,uVar1),0,0,0,0x20);
-      (*(code *)*puStack_48)((int)uVar4,uStack_4c,(int)uVar5,0,(int)uVar4,param_5,puStack_48);
+  if (__this_01 != (UIControl *)0x0) {
+    iVar4 = *(int *)((int)uVar5 + 8);
+    iVar3 = UIControl::get_Id(__this_01,(void *)0x0);
+    if (iVar4 != 0) {
+      func_0x00e97d9c(&uStack_4c,1,*(undefined4 *)PTR_DAT_0127d394,iVar4);
+      uVar1 = FixedToFP(CONCAT44(iVar3,iVar3),0,0,0,0x20);
+      (*(code *)*puStack_48)
+                ((int)uVar1,(int)((ulonglong)uVar1 >> 0x20),uStack_4c,(int)uVar5,0,(int)uVar1,
+                 in_stack_00000000,puStack_48);
       return;
     }
   }
   uVar5 = func_0x00e899f0();
-  iVar2 = (int)uVar5;
-  System.Object::_ctor(iVar2,0);
-  *(int *)(iVar2 + 8) = (int)((ulonglong)uVar5 >> 0x20);
-  *(undefined1 *)(iVar2 + 0xc) = 0;
+  __this_00 = (void *)uVar5;
+  System.Object::_ctor(__this_00,(void *)0x0);
+  *(int *)((int)__this_00 + 8) = (int)((ulonglong)uVar5 >> 0x20);
+  *(undefined1 *)((int)__this_00 + 0xc) = 0;
   return;
 }
 
@@ -422,13 +442,18 @@ void SkillUI::set_Rect(int param_1,undefined4 param_2,undefined4 param_3,undefin
 // void SkillUI__HandleEvent (SkillUI_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x203680
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void SkillUI::HandleEvent
-               (int param_1,int param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5)
+               (SkillUI *__this,UIControl *control,int command,float wparam,float lparam,
+               void *method)
 
 {
   undefined4 uVar1;
   int iVar2;
-  undefined8 uVar3;
+  void *pvVar3;
+  undefined8 uVar4;
+  undefined4 in_stack_00000000;
   undefined4 uStack_24;
   undefined4 *puStack_20;
   
@@ -437,21 +462,21 @@ void SkillUI::HandleEvent
     *(undefined4 *)PTR_DAT_0127d394 = uVar1;
     cRam0141e5d0 = '\x01';
   }
-  if (param_2 != 0) {
-    iVar2 = *(int *)(param_1 + 8);
-    uVar1 = UIControl::get_Id(param_2,0);
-    if (iVar2 != 0) {
-      func_0x00e97d9c(&uStack_24,1,*(undefined4 *)PTR_DAT_0127d394,iVar2);
-      uVar3 = FixedToFP(CONCAT44(uVar1,uVar1),0,0,0,0x20);
-      (*(code *)*puStack_20)((int)uVar3,uStack_24,param_1,0,(int)uVar3,param_5,puStack_20);
+  if (control != (UIControl *)0x0) {
+    pvVar3 = __this->m_Parent;
+    iVar2 = UIControl::get_Id(control,(void *)0x0);
+    if (pvVar3 != (void *)0x0) {
+      func_0x00e97d9c(&uStack_24,1,*(undefined4 *)PTR_DAT_0127d394,pvVar3);
+      uVar4 = FixedToFP(CONCAT44(iVar2,iVar2),0,0,0,0x20);
+      (*(code *)*puStack_20)((int)uVar4,uStack_24,__this,0,(int)uVar4,in_stack_00000000,puStack_20);
       return;
     }
   }
-  uVar3 = func_0x00e899f0();
-  iVar2 = (int)uVar3;
-  System.Object::_ctor(iVar2,0);
-  *(int *)(iVar2 + 8) = (int)((ulonglong)uVar3 >> 0x20);
-  *(undefined1 *)(iVar2 + 0xc) = 0;
+  uVar4 = func_0x00e899f0();
+  pvVar3 = (void *)uVar4;
+  System.Object::_ctor(pvVar3,(void *)0x0);
+  *(int *)((int)pvVar3 + 8) = (int)((ulonglong)uVar4 >> 0x20);
+  *(undefined1 *)((int)pvVar3 + 0xc) = 0;
   return;
 }
 

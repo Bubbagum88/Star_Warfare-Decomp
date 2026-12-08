@@ -1,19 +1,21 @@
 // SatanMachineBall - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SatanMachineBall___ctor (SatanMachineBall_o* __this, const MethodInfo* method);
 // RVA 0x130060
 
-void SatanMachineBall::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SatanMachineBall::_ctor(SatanMachineBall *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x1c) = 0x40000000;
+  __this->life = 2.0;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -23,14 +25,15 @@ void SatanMachineBall::_ctor(int param_1)
 // RVA 0x130078
 
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-void SatanMachineBall::OnInit(int param_1)
+void SatanMachineBall::OnInit(SatanMachineBall *__this,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
-  int *piVar3;
-  int *piVar4;
+  UnityEngine_Object *pUVar3;
+  UnityEngine_Object *pUVar4;
   
   if (cRam0141d390 == '\0') {
     uVar2 = func_0x00e8e7f8(0x5a);
@@ -41,44 +44,44 @@ void SatanMachineBall::OnInit(int param_1)
     *(undefined4 *)PTR_DAT_0127dd78 = uVar2;
     cRam0141d390 = '\x01';
   }
-  piVar3 = (int *)UnityEngine.Resources::Load(0,*(undefined4 *)PTR_DAT_0127dd74,0);
-  piVar4 = (int *)0x0;
-  if ((piVar3 != (int *)0x0) && (*piVar3 == *(int *)PTR_DAT_0127c750)) {
-    piVar4 = piVar3;
+  pUVar3 = UnityEngine.Resources::Load((void *)0x0,*(System_String **)PTR_DAT_0127dd74,(void *)0x0);
+  pUVar4 = (UnityEngine_Object *)0x0;
+  if ((pUVar3 != (UnityEngine_Object *)0x0) && (pUVar3->klass == *(void **)PTR_DAT_0127c750)) {
+    pUVar4 = pUVar3;
   }
-  piVar4 = (int *)UnityEngine.Object::Instantiate(0,piVar4,0);
+  pUVar4 = UnityEngine.Object::Instantiate((void *)0x0,pUVar4,(void *)0x0);
   puVar1 = PTR_DAT_0127c750;
-  if (piVar4 == (int *)0x0) goto LAB_0013418e;
-  if (*piVar4 != *(int *)PTR_DAT_0127c750) goto LAB_0013418e;
-  *(int **)(param_1 + 0x28) = piVar4;
-  if (piVar4 == (int *)0x0) goto LAB_00134192;
-  UnityEngine.GameObject::SetActive(piVar4,0,0);
-  piVar3 = (int *)UnityEngine.Resources::Load(0,*(undefined4 *)PTR_DAT_0127dd78,0);
-  piVar4 = (int *)0x0;
-  if ((piVar3 != (int *)0x0) && (*piVar3 == *(int *)puVar1)) {
-    piVar4 = piVar3;
+  if (pUVar4 == (UnityEngine_Object *)0x0) goto LAB_0013418e;
+  if (pUVar4->klass != *(void **)PTR_DAT_0127c750) goto LAB_0013418e;
+  __this->explosionSmoke = (UnityEngine_GameObject *)pUVar4;
+  if (pUVar4 == (UnityEngine_Object *)0x0) goto LAB_00134192;
+  UnityEngine.GameObject::SetActive((UnityEngine_GameObject *)pUVar4,false,(void *)0x0);
+  pUVar3 = UnityEngine.Resources::Load((void *)0x0,*(System_String **)PTR_DAT_0127dd78,(void *)0x0);
+  pUVar4 = (UnityEngine_Object *)0x0;
+  if ((pUVar3 != (UnityEngine_Object *)0x0) && (pUVar3->klass == *(void **)puVar1)) {
+    pUVar4 = pUVar3;
   }
-  piVar4 = (int *)UnityEngine.Object::Instantiate(0,piVar4,0);
-  if (piVar4 == (int *)0x0) goto LAB_00134196;
-  if (*piVar4 != *(int *)puVar1) goto LAB_00134196;
-  *(int **)(param_1 + 0x2c) = piVar4;
-  if (piVar4 != (int *)0x0) {
+  pUVar4 = UnityEngine.Object::Instantiate((void *)0x0,pUVar4,(void *)0x0);
+  if (pUVar4 == (UnityEngine_Object *)0x0) goto LAB_00134196;
+  if (pUVar4->klass != *(void **)puVar1) goto LAB_00134196;
+  __this->poisonGas = (UnityEngine_GameObject *)pUVar4;
+  if (pUVar4 != (UnityEngine_Object *)0x0) {
     if (pcRam01423e94 == (code *)0x0) {
       pcRam01423e94 = (code *)func_0x00e8c184("UnityEngine.GameObject::SetActive(System.Boolean)");
     }
                     /* WARNING: Could not recover jumptable at 0x004f1154. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-    (*pcRam01423e94)(piVar4,0);
+    (*pcRam01423e94)(pUVar4,0);
     return;
   }
   do {
     func_0x00e899f0();
 LAB_0013418e:
-    *(undefined4 *)(param_1 + 0x28) = 0;
+    __this->explosionSmoke = (UnityEngine_GameObject *)0x0;
 LAB_00134192:
     func_0x00e899f0();
 LAB_00134196:
-    *(undefined4 *)(param_1 + 0x2c) = 0;
+    __this->poisonGas = (UnityEngine_GameObject *)0x0;
   } while( true );
 }
 
@@ -87,36 +90,30 @@ LAB_00134196:
 // void SatanMachineBall__OnExplode (SatanMachineBall_o* __this, const MethodInfo* method);
 // RVA 0x13019c
 
-undefined4 SatanMachineBall::OnExplode(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SatanMachineBall::OnExplode(SatanMachineBall *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 uVar4;
-  int *piVar5;
-  int *piVar6;
-  undefined4 uStack_a0;
-  undefined4 uStack_9c;
-  undefined4 uStack_98;
-  undefined4 uStack_94;
-  undefined4 uStack_90;
-  undefined4 uStack_8c;
-  undefined4 uStack_88;
-  undefined4 uStack_60;
-  undefined4 uStack_5c;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  UnityEngine_Transform *pUVar2;
+  UnityEngine_Transform *pUVar3;
+  UnityEngine_SpriteRenderer *pUVar4;
+  AudioManager *pAVar5;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Object *pUVar6;
+  UnityEngine_Object *original;
+  UnityEngine_Vector3 UVar7;
+  UnityEngine_Quaternion UVar8;
+  undefined4 extraout_s4;
+  undefined4 extraout_s5;
+  undefined4 extraout_s6;
+  UnityEngine_Quaternion rotation;
+  undefined1 auStack_a0 [16];
+  void *apvStack_90 [3];
+  UnityEngine_Transform UStack_60;
+  UnityEngine_Transform UStack_44;
+  void *apvStack_28 [3];
   
   if (cRam0141d394 == '\0') {
     uVar1 = func_0x00e8e864(0x8000014e);
@@ -125,49 +122,57 @@ undefined4 SatanMachineBall::OnExplode(int param_1)
     *(undefined4 *)PTR_DAT_0127d52c = uVar1;
     cRam0141d394 = '\x01';
   }
-  if (*(int *)(param_1 + 0x28) != 0) {
-    UnityEngine.GameObject::SetActive(*(int *)(param_1 + 0x28),1,0);
-    if (*(int *)(param_1 + 0x28) != 0) {
-      iVar2 = UnityEngine.GameObject::get_transform(*(int *)(param_1 + 0x28),0);
-      iVar3 = UnityEngine.Component::get_transform(param_1,0);
-      if (iVar3 != 0) {
-        UnityEngine.Transform::get_position(&uStack_28,iVar3,0);
-        if (iVar2 != 0) {
-          UnityEngine.Transform::set_position(iVar2,uStack_28,uStack_24,uStack_20);
-          if (*(int *)(param_1 + 0x28) != 0) {
-            iVar2 = UnityEngine.GameObject::get_transform(*(int *)(param_1 + 0x28),0);
-            UnityEngine.Quaternion::get_identity(&uStack_38,0,0);
-            if (iVar2 != 0) {
-              UnityEngine.Transform::set_rotation(iVar2,uStack_38,uStack_34,uStack_30);
-              if (*(int *)(param_1 + 0x2c) != 0) {
-                UnityEngine.GameObject::SetActive(*(int *)(param_1 + 0x2c),1,0);
-                if (*(int *)(param_1 + 0x2c) != 0) {
-                  iVar2 = UnityEngine.GameObject::get_transform(*(int *)(param_1 + 0x2c),0);
-                  iVar3 = UnityEngine.Component::get_transform(param_1,0);
-                  if (iVar3 != 0) {
-                    UnityEngine.Transform::get_position(&uStack_44,iVar3,0);
-                    if (iVar2 != 0) {
-                      UnityEngine.Transform::set_position(iVar2,uStack_44,uStack_40,uStack_3c);
-                      if (*(int *)(param_1 + 0x2c) != 0) {
-                        iVar2 = UnityEngine.GameObject::get_transform(*(int *)(param_1 + 0x2c),0);
-                        UnityEngine.Quaternion::get_identity(&uStack_54,0,0);
-                        if (iVar2 != 0) {
-                          UnityEngine.Transform::set_rotation(iVar2,uStack_54,uStack_50,uStack_4c);
-                          if ((*(int *)(param_1 + 0x2c) != 0) &&
-                             (iVar2 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                                                (*(int *)(param_1 + 0x2c),
-                                                 *(undefined4 *)PTR_DAT_0127db6c), iVar2 != 0)) {
-                            *(undefined4 *)(iVar2 + 0x14) = *(undefined4 *)(param_1 + 0x14);
-                            *(undefined4 *)(iVar2 + 0x18) = *(undefined4 *)(param_1 + 0x10);
-                            iVar2 = AudioManager::GetInstance(0,0);
-                            iVar3 = UnityEngine.Component::get_transform(param_1,0);
-                            if ((iVar3 != 0) &&
-                               (UnityEngine.Transform::get_position(&uStack_60,iVar3,0), iVar2 != 0)
-                               ) {
-                              uVar1 = AudioManager::PlaySoundAt
-                                                (iVar2,*(undefined4 *)PTR_DAT_0127d52c,uStack_60,
-                                                 uStack_5c);
-                              return uVar1;
+  if (__this->explosionSmoke != (UnityEngine_GameObject *)0x0) {
+    UnityEngine.GameObject::SetActive(__this->explosionSmoke,true,(void *)0x0);
+    if (__this->explosionSmoke != (UnityEngine_GameObject *)0x0) {
+      pUVar2 = UnityEngine.GameObject::get_transform(__this->explosionSmoke,(void *)0x0);
+      pUVar3 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+      if (pUVar3 != (UnityEngine_Transform *)0x0) {
+        UVar7 = UnityEngine.Transform::get_position((UnityEngine_Transform *)apvStack_28,pUVar3);
+        if (pUVar2 != (UnityEngine_Transform *)0x0) {
+          UnityEngine.Transform::set_position(pUVar2,UVar7,apvStack_28[0]);
+          if (__this->explosionSmoke != (UnityEngine_GameObject *)0x0) {
+            pUVar2 = UnityEngine.GameObject::get_transform(__this->explosionSmoke,(void *)0x0);
+            UVar8 = UnityEngine.Quaternion::get_identity
+                              (&UStack_44.m_UnityRuntimeReferenceData.cachedPtr,(void *)0x0);
+            if (pUVar2 != (UnityEngine_Transform *)0x0) {
+              UnityEngine.Transform::set_rotation
+                        (pUVar2,UVar8,UStack_44.m_UnityRuntimeReferenceData.cachedPtr);
+              if (__this->poisonGas != (UnityEngine_GameObject *)0x0) {
+                UnityEngine.GameObject::SetActive(__this->poisonGas,true,(void *)0x0);
+                if (__this->poisonGas != (UnityEngine_GameObject *)0x0) {
+                  pUVar2 = UnityEngine.GameObject::get_transform(__this->poisonGas,(void *)0x0);
+                  pUVar3 = UnityEngine.Component::get_transform
+                                     ((UnityEngine_Component *)__this,(void *)0x0);
+                  if (pUVar3 != (UnityEngine_Transform *)0x0) {
+                    UVar7 = UnityEngine.Transform::get_position(&UStack_44,pUVar3);
+                    if (pUVar2 != (UnityEngine_Transform *)0x0) {
+                      UnityEngine.Transform::set_position(pUVar2,UVar7,UStack_44.klass);
+                      if (__this->poisonGas != (UnityEngine_GameObject *)0x0) {
+                        pUVar2 = UnityEngine.GameObject::get_transform
+                                           (__this->poisonGas,(void *)0x0);
+                        UVar8 = UnityEngine.Quaternion::get_identity
+                                          (&UStack_60.m_UnityRuntimeReferenceData.cachedPtr,
+                                           (void *)0x0);
+                        if (pUVar2 != (UnityEngine_Transform *)0x0) {
+                          UnityEngine.Transform::set_rotation
+                                    (pUVar2,UVar8,UStack_60.m_UnityRuntimeReferenceData.cachedPtr);
+                          if ((__this->poisonGas != (UnityEngine_GameObject *)0x0) &&
+                             (pUVar4 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
+                                                 (__this->poisonGas,*(void **)PTR_DAT_0127db6c),
+                             pUVar4 != (UnityEngine_SpriteRenderer *)0x0)) {
+                            pUVar4[1].monitor = __this->targetPlayer;
+                            pUVar4[1].m_UnityRuntimeReferenceData.instanceID = (int)__this->enemy;
+                            pAVar5 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+                            pUVar2 = UnityEngine.Component::get_transform
+                                               ((UnityEngine_Component *)__this,(void *)0x0);
+                            if ((pUVar2 != (UnityEngine_Transform *)0x0) &&
+                               (UVar7 = UnityEngine.Transform::get_position(&UStack_60,pUVar2),
+                               pAVar5 != (AudioManager *)0x0)) {
+                              AudioManager::PlaySoundAt
+                                        (pAVar5,*(System_String **)PTR_DAT_0127d52c,UVar7,
+                                         UStack_60.klass);
+                              return;
                             }
                           }
                         }
@@ -182,36 +187,39 @@ undefined4 SatanMachineBall::OnExplode(int param_1)
       }
     }
   }
-  uVar1 = func_0x00e899f0();
+  __this_00 = (UnityEngine_Component *)func_0x00e899f0();
   if (cRam0141d398 == '\0') {
-    uVar4 = func_0x00e8e7f8(0x5a);
-    *(undefined4 *)PTR_DAT_0127c750 = uVar4;
-    uVar4 = func_0x00e8f1d0(0x25e);
-    *(undefined4 *)PTR_DAT_0127dd7c = uVar4;
-    uVar4 = func_0x00e8f1d0(0x25f);
-    *(undefined4 *)PTR_DAT_0127dd80 = uVar4;
+    uVar1 = func_0x00e8e7f8(0x5a);
+    *(undefined4 *)PTR_DAT_0127c750 = uVar1;
+    uVar1 = func_0x00e8f1d0(0x25e);
+    *(undefined4 *)PTR_DAT_0127dd7c = uVar1;
+    uVar1 = func_0x00e8f1d0(0x25f);
+    *(undefined4 *)PTR_DAT_0127dd80 = uVar1;
     cRam0141d398 = '\x01';
   }
-  iVar2 = AudioManager::GetInstance(0,0);
-  if (iVar2 != 0) {
-    AudioManager::PlaySound(iVar2,*(undefined4 *)PTR_DAT_0127dd7c,0);
-    piVar5 = (int *)UnityEngine.Resources::Load(0,*(undefined4 *)PTR_DAT_0127dd80,0);
-    piVar6 = (int *)0x0;
-    if ((piVar5 != (int *)0x0) && (*piVar5 == *(int *)PTR_DAT_0127c750)) {
-      piVar6 = piVar5;
+  pAVar5 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pAVar5 != (AudioManager *)0x0) {
+    AudioManager::PlaySound(pAVar5,*(System_String **)PTR_DAT_0127dd7c,(void *)0x0);
+    pUVar6 = UnityEngine.Resources::Load
+                       ((void *)0x0,*(System_String **)PTR_DAT_0127dd80,(void *)0x0);
+    original = (UnityEngine_Object *)0x0;
+    if ((pUVar6 != (UnityEngine_Object *)0x0) && (pUVar6->klass == *(void **)PTR_DAT_0127c750)) {
+      original = pUVar6;
     }
-    iVar2 = UnityEngine.Component::get_transform(uVar1,0);
-    if (iVar2 != 0) {
-      UnityEngine.Transform::get_position(&uStack_90,iVar2,0);
-      UnityEngine.Quaternion::get_identity(&uStack_a0,0,0);
-      uVar1 = UnityEngine.Object::Instantiate
-                        (0,piVar6,uStack_90,uStack_8c,uStack_88,uStack_a0,uStack_9c,uStack_98,
-                         uStack_94,0);
-      return uVar1;
+    pUVar2 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
+    if (pUVar2 != (UnityEngine_Transform *)0x0) {
+      UnityEngine.Transform::get_position((UnityEngine_Transform *)apvStack_90,pUVar2);
+      UVar8 = UnityEngine.Quaternion::get_identity(auStack_a0,(void *)0x0);
+      rotation.x = UVar8.w;
+      rotation.y = (float)extraout_s4;
+      rotation.w = (float)extraout_s6;
+      rotation.z = (float)extraout_s5;
+      UnityEngine.Object::Instantiate((void *)0x0,original,UVar8._0_12_,rotation,apvStack_90[0]);
+      return;
     }
   }
   func_0x00e899f0();
-  return 0;
+  return;
 }
 
 
@@ -219,20 +227,23 @@ undefined4 SatanMachineBall::OnExplode(int param_1)
 // void SatanMachineBall__OnTouchGround (SatanMachineBall_o* __this, const MethodInfo* method);
 // RVA 0x130354
 
-undefined4 SatanMachineBall::OnTouchGround(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SatanMachineBall::OnTouchGround(SatanMachineBall *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
-  int *piVar3;
-  int *piVar4;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_30;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
+  AudioManager *__this_00;
+  UnityEngine_Object *pUVar2;
+  UnityEngine_Transform *method_00;
+  UnityEngine_Object *original;
+  UnityEngine_Quaternion UVar3;
+  undefined4 extraout_s4;
+  undefined4 extraout_s5;
+  undefined4 extraout_s6;
+  UnityEngine_Quaternion rotation;
+  undefined1 auStack_38 [16];
+  void *apvStack_28 [3];
   
   if (cRam0141d398 == '\0') {
     uVar1 = func_0x00e8e7f8(0x5a);
@@ -243,26 +254,29 @@ undefined4 SatanMachineBall::OnTouchGround(undefined4 param_1)
     *(undefined4 *)PTR_DAT_0127dd80 = uVar1;
     cRam0141d398 = '\x01';
   }
-  iVar2 = AudioManager::GetInstance(0,0);
-  if (iVar2 != 0) {
-    AudioManager::PlaySound(iVar2,*(undefined4 *)PTR_DAT_0127dd7c,0);
-    piVar3 = (int *)UnityEngine.Resources::Load(0,*(undefined4 *)PTR_DAT_0127dd80,0);
-    piVar4 = (int *)0x0;
-    if ((piVar3 != (int *)0x0) && (*piVar3 == *(int *)PTR_DAT_0127c750)) {
-      piVar4 = piVar3;
+  __this_00 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 != (AudioManager *)0x0) {
+    AudioManager::PlaySound(__this_00,*(System_String **)PTR_DAT_0127dd7c,(void *)0x0);
+    pUVar2 = UnityEngine.Resources::Load
+                       ((void *)0x0,*(System_String **)PTR_DAT_0127dd80,(void *)0x0);
+    original = (UnityEngine_Object *)0x0;
+    if ((pUVar2 != (UnityEngine_Object *)0x0) && (pUVar2->klass == *(void **)PTR_DAT_0127c750)) {
+      original = pUVar2;
     }
-    iVar2 = UnityEngine.Component::get_transform(param_1,0);
-    if (iVar2 != 0) {
-      UnityEngine.Transform::get_position(&uStack_28,iVar2,0);
-      UnityEngine.Quaternion::get_identity(&uStack_38,0,0);
-      uVar1 = UnityEngine.Object::Instantiate
-                        (0,piVar4,uStack_28,uStack_24,uStack_20,uStack_38,uStack_34,uStack_30,
-                         uStack_2c,0);
-      return uVar1;
+    method_00 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+    if (method_00 != (UnityEngine_Transform *)0x0) {
+      UnityEngine.Transform::get_position((UnityEngine_Transform *)apvStack_28,method_00);
+      UVar3 = UnityEngine.Quaternion::get_identity(auStack_38,(void *)0x0);
+      rotation.x = UVar3.w;
+      rotation.y = (float)extraout_s4;
+      rotation.w = (float)extraout_s6;
+      rotation.z = (float)extraout_s5;
+      UnityEngine.Object::Instantiate((void *)0x0,original,UVar3._0_12_,rotation,apvStack_28[0]);
+      return;
     }
   }
   func_0x00e899f0();
-  return 0;
+  return;
 }
 
 
@@ -270,10 +284,12 @@ undefined4 SatanMachineBall::OnTouchGround(undefined4 param_1)
 // bool SatanMachineBall__IsToDestroy (SatanMachineBall_o* __this, const MethodInfo* method);
 // RVA 0x13044c
 
-undefined4 SatanMachineBall::IsToDestroy(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool SatanMachineBall::IsToDestroy(SatanMachineBall *__this,void *method)
 
 {
-  return 0;
+  return false;
 }
 
 

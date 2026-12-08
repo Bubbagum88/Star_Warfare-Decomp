@@ -1,10 +1,12 @@
 // IAPItem - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void IAPItem___ctor (IAPItem_o* __this, const MethodInfo* method);
 // RVA 0x188d3c
 
-void IAPItem::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IAPItem::_ctor(IAPItem *__this,void *method)
 
 {
   return;
@@ -15,10 +17,12 @@ void IAPItem::_ctor(void)
 // System_String_o* IAPItem__get_ID (IAPItem_o* __this, const MethodInfo* method);
 // RVA 0x188d44
 
-undefined4 IAPItem::get_ID(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * IAPItem::get_ID(IAPItem *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0xc);
+  return __this-><ID>k__BackingField;
 }
 
 
@@ -26,10 +30,12 @@ undefined4 IAPItem::get_ID(int param_1)
 // void IAPItem__set_ID (IAPItem_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x188d48
 
-void IAPItem::set_ID(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IAPItem::set_ID(IAPItem *__this,System_String *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0xc) = param_2;
+  __this-><ID>k__BackingField = value;
   return;
 }
 
@@ -38,10 +44,12 @@ void IAPItem::set_ID(int param_1,undefined4 param_2)
 // int32_t IAPItem__get_Name (IAPItem_o* __this, const MethodInfo* method);
 // RVA 0x188d4c
 
-undefined4 IAPItem::get_Name(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int IAPItem::get_Name(IAPItem *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x10);
+  return __this-><Name>k__BackingField;
 }
 
 
@@ -49,10 +57,12 @@ undefined4 IAPItem::get_Name(int param_1)
 // void IAPItem__set_Name (IAPItem_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x188d50
 
-void IAPItem::set_Name(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IAPItem::set_Name(IAPItem *__this,int value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x10) = param_2;
+  __this-><Name>k__BackingField = value;
   return;
 }
 
@@ -61,10 +71,12 @@ void IAPItem::set_Name(int param_1,undefined4 param_2)
 // System_String_o* IAPItem__get_Desc (IAPItem_o* __this, const MethodInfo* method);
 // RVA 0x188d54
 
-undefined4 IAPItem::get_Desc(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * IAPItem::get_Desc(IAPItem *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this-><Desc>k__BackingField;
 }
 
 
@@ -72,10 +84,12 @@ undefined4 IAPItem::get_Desc(int param_1)
 // void IAPItem__set_Desc (IAPItem_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x188d58
 
-void IAPItem::set_Desc(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IAPItem::set_Desc(IAPItem *__this,System_String *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this-><Desc>k__BackingField = value;
   return;
 }
 
@@ -84,15 +98,22 @@ void IAPItem::set_Desc(int param_1,undefined4 param_2)
 // UnityEngine_Rect_o IAPItem__get_textureRect (IAPItem_o* __this, const MethodInfo* method);
 // RVA 0x188d5c
 
-void IAPItem::get_textureRect(undefined8 *param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect IAPItem::get_textureRect(IAPItem *__this,void *method)
 
 {
+  UnityEngine_Rect in_q0;
   undefined8 uVar1;
+  undefined8 uVar2;
   
-  uVar1 = *(undefined8 *)(param_2 + 0x20);
-  *param_1 = *(undefined8 *)(param_2 + 0x18);
-  param_1[1] = uVar1;
-  return;
+  uVar1 = *(undefined8 *)((int)method + 0x18);
+  uVar2 = *(undefined8 *)((int)method + 0x20);
+  __this->klass = (void *)(int)uVar1;
+  __this->monitor = (void *)(int)((ulonglong)uVar1 >> 0x20);
+  __this->iType = (int)uVar2;
+  __this-><ID>k__BackingField = (void *)(int)((ulonglong)uVar2 >> 0x20);
+  return in_q0;
 }
 
 
@@ -100,15 +121,19 @@ void IAPItem::get_textureRect(undefined8 *param_1,int param_2)
 // void IAPItem__set_textureRect (IAPItem_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0x188d68
 
-void IAPItem::set_textureRect
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IAPItem::set_textureRect(IAPItem *__this,UnityEngine_Rect value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x18) = param_2;
-  *(undefined4 *)(param_1 + 0x1c) = param_3;
-  *(undefined4 *)(param_1 + 0x20) = param_4;
-  *(undefined4 *)(param_1 + 0x24) = param_5;
+  float in_r2;
+  float in_r3;
+  float in_stack_00000000;
+  
+  (__this-><textureRect>k__BackingField).m_XMin = (float)method;
+  (__this-><textureRect>k__BackingField).m_YMin = in_r2;
+  (__this-><textureRect>k__BackingField).m_Width = in_r3;
+  (__this-><textureRect>k__BackingField).m_Height = in_stack_00000000;
   return;
 }
 

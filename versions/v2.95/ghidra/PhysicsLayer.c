@@ -1,10 +1,12 @@
 // PhysicsLayer - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void PhysicsLayer___ctor (PhysicsLayer_o* __this, const MethodInfo* method);
 // RVA 0x15f884
 
-void PhysicsLayer::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PhysicsLayer::_ctor(PhysicsLayer *__this,void *method)
 
 {
   return;
@@ -15,7 +17,9 @@ void PhysicsLayer::_ctor(void)
 // void PhysicsLayer___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x15f88c
 
-void PhysicsLayer::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void PhysicsLayer::_cctor(void *__this,void *method)
 
 {
   int iVar1;

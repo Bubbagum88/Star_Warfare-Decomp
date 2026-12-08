@@ -1,22 +1,34 @@
 // WWWRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // System_String_o* WWWRequest__Hash (WWWRequest_o* __this, System_String_o* toHash, const MethodInfo* method);
 // RVA 0x1a4a84
 
-int WWWRequest::Hash(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * WWWRequest::Hash(WWWRequest *__this,System_String *toHash,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
   undefined4 uVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  int iVar7;
-  int iVar8;
+  System_Security_Cryptography_MD5CryptoServiceProvider *__this_00;
+  System_String *pSVar4;
+  System_Text_Encoding *pSVar5;
+  void *pvVar6;
+  System_Text_StringBuilder *__this_01;
+  void *pvVar7;
+  void *__this_02;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  System_String *pSVar8;
   uint uVar9;
+  int iVar10;
+  System_String *__this_03;
   undefined *unaff_r8;
+  undefined8 uVar11;
+  void *in_stack_ffffffb8;
   undefined1 auStack_2c [4];
   undefined4 uStack_28;
   undefined4 *puStack_24;
@@ -38,42 +50,47 @@ int WWWRequest::Hash(undefined4 param_1,undefined4 param_2)
     cRam0141de48 = '\x01';
     *(undefined4 *)PTR_DAT_0127ead0 = uVar3;
   }
-  iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e328);
-  System.Security.Cryptography.MD5CryptoServiceProvider::_ctor(iVar4,0);
+  __this_00 = (System_Security_Cryptography_MD5CryptoServiceProvider *)
+              func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e328);
+  System.Security.Cryptography.MD5CryptoServiceProvider::_ctor(__this_00,(void *)0x0);
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar3 = System.String::Concat(0,param_2,*(undefined4 *)PTR_DAT_0127ea7c,0);
+  pSVar4 = System.String::Concat((void *)0x0,toHash,*(System_String **)PTR_DAT_0127ea7c,(void *)0x0)
+  ;
   if (((*(byte *)(*(int *)PTR_DAT_0127c6c8 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c6c8 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar5 = System.Text.Encoding::get_ASCII(0,0);
-  if (iVar5 != 0) {
+  pSVar5 = System.Text.Encoding::get_ASCII((void *)0x0,(void *)0x0);
+  if (pSVar5 != (System_Text_Encoding *)0x0) {
     func_0x00e97d5c(&uStack_28,10);
-    uVar3 = (*(code *)*puStack_24)(uStack_28,uVar3);
-    if (iVar4 != 0) {
-      iVar4 = System.Security.Cryptography.HashAlgorithm::ComputeHash(iVar4,uVar3,0);
-      iVar5 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cca8);
-      System.Text.StringBuilder::_ctor(iVar5,0);
+    pvVar6 = (void *)(*(code *)*puStack_24)(uStack_28,pSVar4);
+    if (__this_00 != (System_Security_Cryptography_MD5CryptoServiceProvider *)0x0) {
+      pvVar6 = System.Security.Cryptography.HashAlgorithm::ComputeHash
+                         ((System_Security_Cryptography_HashAlgorithm *)__this_00,pvVar6,(void *)0x0
+                         );
+      __this_01 = (System_Text_StringBuilder *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127cca8);
+      System.Text.StringBuilder::_ctor(__this_01,(void *)0x0);
       puVar2 = PTR_DAT_0127ead0;
       puVar1 = PTR_DAT_0127ca3c;
-      if (iVar4 != 0) {
-        for (uVar9 = 0; unaff_r8 = puVar2, (int)uVar9 < (int)*(uint *)(iVar4 + 0xc);
+      if (pvVar6 != (void *)0x0) {
+        for (uVar9 = 0; unaff_r8 = puVar2, (int)uVar9 < (int)*(uint *)((int)pvVar6 + 0xc);
             uVar9 = uVar9 + 1) {
-          if (*(uint *)(iVar4 + 0xc) <= uVar9) {
+          if (*(uint *)((int)pvVar6 + 0xc) <= uVar9) {
             func_0x00e89b48();
             func_0x00e89944();
           }
-          auStack_2c[0] = *(undefined1 *)(iVar4 + 0x10 + uVar9);
-          uVar3 = func_0x00e91990(*(undefined4 *)puVar1,auStack_2c);
-          if (iVar5 == 0) goto LAB_001a8c6a;
-          System.Text.StringBuilder::AppendFormat(iVar5,*(undefined4 *)puVar2,uVar3,0);
+          auStack_2c[0] = *(undefined1 *)((int)pvVar6 + uVar9 + 0x10);
+          pvVar7 = (void *)func_0x00e91990(*(undefined4 *)puVar1,auStack_2c);
+          if (__this_01 == (System_Text_StringBuilder *)0x0) goto LAB_001a8c6a;
+          System.Text.StringBuilder::AppendFormat
+                    (__this_01,*(System_String **)puVar2,pvVar7,(void *)0x0);
         }
-        if (iVar5 != 0) {
-          iVar4 = System.Text.StringBuilder::ToString(iVar5,0);
-          return iVar4;
+        if (__this_01 != (System_Text_StringBuilder *)0x0) {
+          pSVar4 = System.Text.StringBuilder::ToString(__this_01,(void *)0x0);
+          return pSVar4;
         }
       }
     }
@@ -89,55 +106,59 @@ LAB_001a8c6a:
     cRam0141de1c = '\x01';
     *(undefined4 *)PTR_DAT_0127ea60 = uVar3;
   }
-  iVar4 = *(int *)PTR_DAT_0127ea5c;
+  pSVar4 = *(System_String **)PTR_DAT_0127ea5c;
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar8 = *(int *)PTR_DAT_0127ea60;
-  iVar5 = 0x1425038;
+  pSVar8 = *(System_String **)PTR_DAT_0127ea60;
+  iVar10 = 0x1425038;
   if (cRam01425038 == '\0') {
     unaff_r8 = (undefined *)0x1;
-    uVar3 = func_0x00e8e7f8(1,iVar4,iVar8,0);
+    uVar3 = func_0x00e8e7f8(1,pSVar4,pSVar8,0);
     cRam01425038 = '\x01';
     *(undefined4 *)PTR_DAT_0127c380 = uVar3;
   }
   puVar1 = PTR_DAT_0127c380;
-  if (iVar4 != 0) {
-    iVar5 = *(int *)(iVar4 + 8);
+  if (pSVar4 != (System_String *)0x0) {
+    iVar10 = pSVar4->length;
   }
-  if (iVar4 != 0 && iVar5 != 0) {
-    if (iVar8 != 0) {
-      unaff_r8 = *(undefined **)(iVar8 + 8);
+  if (pSVar4 != (System_String *)0x0 && iVar10 != 0) {
+    if (pSVar8 != (System_String *)0x0) {
+      unaff_r8 = (undefined *)pSVar8->length;
     }
-    if (iVar8 != 0 && unaff_r8 != (undefined *)0x0) {
+    if (pSVar8 != (System_String *)0x0 && unaff_r8 != (undefined *)0x0) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar5 = func_0x00e6e6e4(unaff_r8 + iVar5);
-      iVar6 = FUN_00e73f58();
-      iVar7 = FUN_00e73f58();
-      System.String::CharCopy(iVar7,iVar5 + iVar6,iVar7 + iVar4,*(undefined4 *)(iVar4 + 8));
-      iVar6 = FUN_00e73f58();
-      iVar7 = FUN_00e73f58();
+      uVar11 = func_0x00e6e6e4(unaff_r8 + iVar10);
+      __this_03 = (System_String *)uVar11;
+      pvVar6 = (void *)FUN_00e73f58(__this_03,(void *)((ulonglong)uVar11 >> 0x20));
+      pvVar7 = (void *)FUN_00e73f58(pvVar6,method_00);
       System.String::CharCopy
-                (iVar6 + iVar5,iVar6 + iVar5 + *(int *)(iVar4 + 8) * 2,iVar7 + iVar8,
-                 *(undefined4 *)(iVar8 + 8));
+                (pvVar7,(ushort *)((int)&__this_03->klass + (int)pvVar6),
+                 (ushort *)((int)pvVar7 + (int)pSVar4),pSVar4->length,in_stack_ffffffb8);
+      pvVar6 = (void *)FUN_00e73f58(__this_02,method_01);
+      iVar10 = FUN_00e73f58(pvVar6,method_02);
+      System.String::CharCopy
+                ((void *)((int)pvVar6 + (int)__this_03),
+                 (ushort *)((int)pvVar6 + (int)__this_03 + pSVar4->length * 2),
+                 (ushort *)((int)&pSVar8->klass + iVar10),pSVar8->length,in_stack_ffffffb8);
     }
     else {
-      iVar5 = iVar4;
+      __this_03 = pSVar4;
     }
   }
-  else if ((iVar8 == 0) || (iVar5 = iVar8, *(int *)(iVar8 + 8) == 0)) {
-    iVar4 = *(int *)PTR_DAT_0127c380;
-    if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+  else if ((pSVar8 == (System_String *)0x0) || (__this_03 = pSVar8, pSVar8->length == 0)) {
+    iVar10 = *(int *)PTR_DAT_0127c380;
+    if (((*(byte *)(iVar10 + 0xad) & 1) != 0) && (*(int *)(iVar10 + 0x60) == 0)) {
       func_0x00e97f1c();
-      iVar4 = *(int *)puVar1;
+      iVar10 = *(int *)puVar1;
     }
-    iVar5 = **(int **)(iVar4 + 0x50);
+    __this_03 = (System_String *)**(undefined4 **)(iVar10 + 0x50);
   }
-  return iVar5;
+  return __this_03;
 }
 
 
@@ -145,11 +166,15 @@ LAB_001a8c6a:
 // System_String_o* WWWRequest__ToBase64String (WWWRequest_o* __this, System_String_o* text, const MethodInfo* method);
 // RVA 0x1a4d14
 
-undefined4 WWWRequest::ToBase64String(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * WWWRequest::ToBase64String(WWWRequest *__this,System_String *text,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  System_Text_Encoding *pSVar2;
+  void *inArray;
+  System_String *pSVar3;
   undefined4 uStack_18;
   undefined4 *puStack_14;
   
@@ -164,19 +189,19 @@ undefined4 WWWRequest::ToBase64String(undefined4 param_1,undefined4 param_2)
      (*(int *)(*(int *)PTR_DAT_0127c6c8 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar2 = System.Text.Encoding::get_UTF8(0,0);
-  if (iVar2 == 0) {
+  pSVar2 = System.Text.Encoding::get_UTF8((void *)0x0,(void *)0x0);
+  if (pSVar2 == (System_Text_Encoding *)0x0) {
     func_0x00e899f0();
-    return 1;
+    return (System_String *)0x1;
   }
   func_0x00e97d5c(&uStack_18,10);
-  uVar1 = (*(code *)*puStack_14)(uStack_18,param_2);
+  inArray = (void *)(*(code *)*puStack_14)(uStack_18,text);
   if (((*(byte *)(*(int *)PTR_DAT_0127ca98 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127ca98 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  uVar1 = System.Convert::ToBase64String(0,uVar1,0);
-  return uVar1;
+  pSVar3 = System.Convert::ToBase64String((void *)0x0,inArray,(void *)0x0);
+  return pSVar3;
 }
 
 
@@ -184,7 +209,9 @@ undefined4 WWWRequest::ToBase64String(undefined4 param_1,undefined4 param_2)
 // void WWWRequest___ctor (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a4fac
 
-int WWWRequest::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::_ctor(SwBackgroundLoginRequest *__this,void *method)
 
 {
   int iVar1;
@@ -201,8 +228,8 @@ int WWWRequest::_ctor(int param_1)
     func_0x00e97f1c();
     iVar1 = *(int *)PTR_DAT_0127c380;
   }
-  *(undefined4 *)(param_1 + 0xc) = **(undefined4 **)(iVar1 + 0x50);
-  return param_1;
+  __this->mSign = (void *)**(undefined4 **)(iVar1 + 0x50);
+  return;
 }
 
 
@@ -210,67 +237,72 @@ int WWWRequest::_ctor(int param_1)
 // System_Collections_IEnumerator_o* WWWRequest__Send (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a51b0
 
-int WWWRequest::Send(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * WWWRequest::Send(WWWRequest *__this,void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
+  bool bVar2;
+  undefined4 uVar3;
+  void *pvVar4;
+  UnityEngine_GameObject *x;
+  UnityEngine_SpriteRenderer *pUVar5;
+  int iVar6;
+  undefined8 uVar7;
   
   if (cRam0141de40 == '\x01') {
-    uVar2 = *(undefined4 *)PTR_DAT_0127e8a8;
+    uVar3 = *(undefined4 *)PTR_DAT_0127e8a8;
   }
   else {
-    uVar2 = func_0x00e8e7f8(0x30e);
-    *(undefined4 *)PTR_DAT_0127e8a8 = uVar2;
+    uVar3 = func_0x00e8e7f8(0x30e);
+    *(undefined4 *)PTR_DAT_0127e8a8 = uVar3;
+    method = (void *)0x1;
     cRam0141de40 = '\x01';
   }
-  iVar3 = func_0x00e919f4(uVar2);
-  uVar2 = System.Object::_ctor(iVar3,0);
-  if (iVar3 != 0) {
-    *(undefined4 *)(iVar3 + 0x38) = param_1;
-    return iVar3;
+  pvVar4 = (void *)func_0x00e919f4(uVar3,method);
+  System.Object::_ctor(pvVar4,(void *)0x0);
+  if (pvVar4 != (void *)0x0) {
+    *(WWWRequest **)((int)pvVar4 + 0x38) = __this;
+    return pvVar4;
   }
-  iVar3 = func_0x00e899f0(uVar2);
+  pvVar4 = (void *)func_0x00e899f0();
   if (cRam0141de28 == '\0') {
-    uVar2 = func_0x00e8e7f8(0x2f0);
-    *(undefined4 *)PTR_DAT_0127e810 = uVar2;
-    uVar2 = func_0x00e8e7f8(0x5a);
-    *(undefined4 *)PTR_DAT_0127c750 = uVar2;
-    uVar2 = func_0x00e8e864(0x800001be);
-    *(undefined4 *)PTR_DAT_0127e7b0 = uVar2;
-    uVar2 = func_0x00e8e864(0x800001bf);
-    *(undefined4 *)PTR_DAT_0127e7bc = uVar2;
-    uVar2 = func_0x00e8f1d0(0x43d);
-    *(undefined4 *)PTR_DAT_0127ea64 = uVar2;
+    uVar3 = func_0x00e8e7f8(0x2f0);
+    *(undefined4 *)PTR_DAT_0127e810 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x5a);
+    *(undefined4 *)PTR_DAT_0127c750 = uVar3;
+    uVar3 = func_0x00e8e864(0x800001be);
+    *(undefined4 *)PTR_DAT_0127e7b0 = uVar3;
+    uVar3 = func_0x00e8e864(0x800001bf);
+    *(undefined4 *)PTR_DAT_0127e7bc = uVar3;
+    uVar3 = func_0x00e8f1d0(0x43d);
+    *(undefined4 *)PTR_DAT_0127ea64 = uVar3;
     cRam0141de28 = '\x01';
   }
-  System.Object::_ctor(iVar3,0);
-  uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e810);
-  ReceivedPacketCache::_ctor();
-  *(undefined4 *)(iVar3 + 0xc) = uVar2;
+  System.Object::_ctor(pvVar4,(void *)0x0);
+  uVar7 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127e810);
+  ReceivedPacketCache::_ctor((ReceivedPacketCache *)uVar7,(void *)((ulonglong)uVar7 >> 0x20));
+  *(ReceivedPacketCache **)((int)pvVar4 + 0xc) = (ReceivedPacketCache *)uVar7;
   puVar1 = PTR_DAT_0127ea64;
-  iVar4 = UnityEngine.GameObject::Find(0,*(undefined4 *)PTR_DAT_0127ea64,0);
-  iVar5 = UnityEngine.Object::op_Equality(0,iVar4,0,0);
-  if (iVar5 == 1) {
-    iVar4 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c750);
-    UnityEngine.GameObject::_ctor(iVar4,*(undefined4 *)puVar1,0);
-    UnityEngine.Object::DontDestroyOnLoad(0,iVar4,0);
-    if (iVar4 == 0) goto LAB_001a9338;
-    UnityEngine.GameObject::AddComponent<ThreadingCallbackHelper>
-              (iVar4,*(undefined4 *)PTR_DAT_0127e7b0);
+  x = UnityEngine.GameObject::Find((void *)0x0,*(System_String **)PTR_DAT_0127ea64,(void *)0x0);
+  bVar2 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar2) {
+    x = (UnityEngine_GameObject *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127c750);
+    UnityEngine.GameObject::_ctor(x,*(System_String **)puVar1,(void *)0x0);
+    UnityEngine.Object::DontDestroyOnLoad((void *)0x0,(UnityEngine_Object *)x,(void *)0x0);
+    if (x == (UnityEngine_GameObject *)0x0) goto LAB_001a9338;
+    UnityEngine.GameObject::AddComponent<ThreadingCallbackHelper>(x,*(void **)PTR_DAT_0127e7b0);
   }
-  if (iVar4 != 0) {
-    iVar4 = UnityEngine.GameObject::GetComponent<SpriteRenderer>
-                      (iVar4,*(undefined4 *)PTR_DAT_0127e7bc);
-    *(int *)(iVar3 + 8) = iVar4;
-    return iVar4;
+  if (x != (UnityEngine_GameObject *)0x0) {
+    pUVar5 = UnityEngine.GameObject::GetComponent<SpriteRenderer>(x,*(void **)PTR_DAT_0127e7bc);
+    *(UnityEngine_SpriteRenderer **)((int)pvVar4 + 8) = pUVar5;
+    return pUVar5;
   }
 LAB_001a9338:
-  iVar3 = func_0x00e899f0();
-  return *(int *)(iVar3 + 0xc);
+  iVar6 = func_0x00e899f0();
+  return *(void **)(iVar6 + 0xc);
 }
 
 
@@ -278,10 +310,12 @@ LAB_001a9338:
 // WWWBehaviorScript_o* WWWRequest__get_Behavior (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5e74
 
-undefined4 WWWRequest::get_Behavior(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+WWWBehaviorScript * WWWRequest::get_Behavior(WWWRequest *__this,void *method)
 
 {
-  return *(undefined4 *)(param_1 + 0x14);
+  return __this-><Behavior>k__BackingField;
 }
 
 
@@ -289,10 +323,12 @@ undefined4 WWWRequest::get_Behavior(int param_1)
 // void WWWRequest__set_Behavior (WWWRequest_o* __this, WWWBehaviorScript_o* value, const MethodInfo* method);
 // RVA 0x1a5e78
 
-void WWWRequest::set_Behavior(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::set_Behavior(WWWRequest *__this,WWWBehaviorScript *value,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x14) = param_2;
+  __this-><Behavior>k__BackingField = value;
   return;
 }
 
@@ -301,10 +337,12 @@ void WWWRequest::set_Behavior(int param_1,undefined4 param_2)
 // BytesBuffer_o* WWWRequest__GetBody (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5e7c
 
-undefined4 WWWRequest::GetBody(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+BytesBuffer * WWWRequest::GetBody(WWWRequest *__this,void *method)
 
 {
-  return 0;
+  return (BytesBuffer *)0x0;
 }
 
 
@@ -312,7 +350,9 @@ undefined4 WWWRequest::GetBody(void)
 // System_String_o* WWWRequest__GetUrl (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5e80
 
-undefined4 WWWRequest::GetUrl(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * WWWRequest::GetUrl(WWWRequest *__this,void *method)
 
 {
   int iVar1;
@@ -329,7 +369,7 @@ undefined4 WWWRequest::GetUrl(void)
     func_0x00e97f1c();
     iVar1 = *(int *)PTR_DAT_0127c380;
   }
-  return **(undefined4 **)(iVar1 + 0x50);
+  return (System_String *)**(undefined4 **)(iVar1 + 0x50);
 }
 
 
@@ -337,7 +377,9 @@ undefined4 WWWRequest::GetUrl(void)
 // void WWWRequest__ReadData (WWWRequest_o* __this, BytesBuffer_o* bb, const MethodInfo* method);
 // RVA 0x1a5ee4
 
-void WWWRequest::ReadData(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::ReadData(WWWRequest *__this,BytesBuffer *bb,void *method)
 
 {
   return;
@@ -348,7 +390,9 @@ void WWWRequest::ReadData(void)
 // void WWWRequest__ProcessLogic (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5ee8
 
-void WWWRequest::ProcessLogic(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::ProcessLogic(WWWRequest *__this,void *method)
 
 {
   return;
@@ -359,7 +403,9 @@ void WWWRequest::ProcessLogic(void)
 // void WWWRequest__OnTimeOut (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5eec
 
-void WWWRequest::OnTimeOut(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::OnTimeOut(WWWRequest *__this,void *method)
 
 {
   return;
@@ -370,7 +416,9 @@ void WWWRequest::OnTimeOut(void)
 // void WWWRequest__OnResponseError (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5ef0
 
-void WWWRequest::OnResponseError(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::OnResponseError(WWWRequest *__this,void *method)
 
 {
   return;
@@ -381,7 +429,9 @@ void WWWRequest::OnResponseError(void)
 // void WWWRequest__OnVerifyResponseError (WWWRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5ef4
 
-void WWWRequest::OnVerifyResponseError(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::OnVerifyResponseError(WWWRequest *__this,void *method)
 
 {
   return;
@@ -392,7 +442,9 @@ void WWWRequest::OnVerifyResponseError(void)
 // void WWWRequest__OnVerifyFail (WWWRequest_o* __this, int32_t errorCode, const MethodInfo* method);
 // RVA 0x1a5ef8
 
-void WWWRequest::OnVerifyFail(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WWWRequest::OnVerifyFail(WWWRequest *__this,int errorCode,void *method)
 
 {
   return;

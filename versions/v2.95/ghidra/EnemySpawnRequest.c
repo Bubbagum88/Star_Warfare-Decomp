@@ -1,35 +1,40 @@
 // EnemySpawnRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void EnemySpawnRequest___ctor (EnemySpawnRequest_o* __this, int32_t enemyType, UnityEngine_Vector3_o pos, int16_t round, uint8_t index, bool elite, bool fromGrave, const MethodInfo* method);
 // RVA 0x1ab8e4
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void EnemySpawnRequest::_ctor
-               (int param_1,undefined1 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined2 param_6,undefined1 param_7,undefined1 param_8,
-               undefined1 param_9)
+               (EnemySpawnRequest *__this,int enemyType,UnityEngine_Vector3 pos,short round,
+               byte index,bool elite,bool fromGrave,void *method)
 
 {
   undefined4 extraout_s1;
   undefined8 uVar1;
   undefined8 uVar2;
   undefined8 uVar3;
+  undefined3 in_stack_00000001;
+  undefined3 in_stack_00000005;
+  bool in_stack_0000000c;
+  bool in_stack_00000010;
   
-  Request::_ctor(param_1,0);
-  uVar3 = FloatVectorMult(CONCAT44(param_3,param_3),0x4120000041200000,2,0x20);
-  uVar2 = FloatVectorMult(CONCAT44(param_4,param_4),0x4120000041200000,2,0x20);
-  uVar1 = FloatVectorMult(CONCAT44(extraout_s1,param_5),0x4120000041200000,2,0x20);
+  Request::_ctor((Request *)__this,(void *)0x0);
+  uVar3 = FloatVectorMult(CONCAT44((int)round,(int)round),0x4120000041200000,2,0x20);
+  uVar2 = FloatVectorMult((ulonglong)CONCAT14(index,(uint)index),0x4120000041200000,2,0x20);
+  uVar1 = FloatVectorMult(CONCAT44(extraout_s1,_elite),0x4120000041200000,2,0x20);
   uVar3 = FPToFixed(uVar3,0,0,3,0x20);
   uVar2 = FPToFixed(uVar2,0,0,3,0x20);
   uVar1 = FPToFixed(uVar1,0,0,3,0x20);
-  *(short *)(param_1 + 10) = (short)uVar3;
-  *(short *)(param_1 + 0xc) = (short)uVar2;
-  *(short *)(param_1 + 0xe) = (short)uVar1;
-  *(undefined1 *)(param_1 + 8) = param_2;
-  *(undefined2 *)(param_1 + 0x10) = param_6;
-  *(undefined1 *)(param_1 + 0x12) = param_7;
-  *(undefined1 *)(param_1 + 0x13) = param_8;
-  *(undefined1 *)(param_1 + 0x14) = param_9;
+  __this->x = (short)uVar3;
+  __this->y = (short)uVar2;
+  __this->z = (short)uVar1;
+  __this->eType = (byte)enemyType;
+  __this->round = (short)_fromGrave;
+  __this->index = (byte)method;
+  __this->elite = in_stack_0000000c;
+  __this->fromGrave = in_stack_00000010;
   return;
 }
 
@@ -38,11 +43,13 @@ void EnemySpawnRequest::_ctor
 // System_Byte_array* EnemySpawnRequest__GetBytes (EnemySpawnRequest_o* __this, const MethodInfo* method);
 // RVA 0x1ab954
 
-undefined4 EnemySpawnRequest::GetBytes(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * EnemySpawnRequest::GetBytes(EnemySpawnRequest *__this,void *method)
 
 {
   undefined4 uVar1;
-  int iVar2;
+  BytesBuffer *__this_00;
   
   if (cRam0141df68 == '\x01') {
     uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
@@ -50,24 +57,25 @@ undefined4 EnemySpawnRequest::GetBytes(int param_1)
   else {
     uVar1 = func_0x00e8e7f8(0x2de);
     *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+    method = (void *)0x1;
     cRam0141df68 = '\x01';
   }
-  iVar2 = func_0x00e919f4(uVar1);
-  BytesBuffer::_ctor(iVar2,0xe,0);
-  if (iVar2 == 0) {
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar1,method);
+  BytesBuffer::_ctor(__this_00,0xe,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
     func_0x00e899f0();
   }
-  BytesBuffer::AddByte(iVar2,0x68,0);
-  BytesBuffer::AddByte(iVar2,0xc,0);
-  BytesBuffer::AddByte(iVar2,*(undefined1 *)(param_1 + 8),0);
-  BytesBuffer::AddShort(iVar2,(int)*(short *)(param_1 + 10),0);
-  BytesBuffer::AddShort(iVar2,(int)*(short *)(param_1 + 0xc),0);
-  BytesBuffer::AddShort(iVar2,(int)*(short *)(param_1 + 0xe),0);
-  BytesBuffer::AddShort(iVar2,(int)*(short *)(param_1 + 0x10),0);
-  BytesBuffer::AddByte(iVar2,*(undefined1 *)(param_1 + 0x12),0);
-  BytesBuffer::AddBool(iVar2,*(undefined1 *)(param_1 + 0x13),0);
-  BytesBuffer::AddBool(iVar2,*(undefined1 *)(param_1 + 0x14),0);
-  return *(undefined4 *)(iVar2 + 8);
+  BytesBuffer::AddByte(__this_00,0x68,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,0xc,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,__this->eType,(void *)0x0);
+  BytesBuffer::AddShort(__this_00,__this->x,(void *)0x0);
+  BytesBuffer::AddShort(__this_00,__this->y,(void *)0x0);
+  BytesBuffer::AddShort(__this_00,__this->z,(void *)0x0);
+  BytesBuffer::AddShort(__this_00,__this->round,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,__this->index,(void *)0x0);
+  BytesBuffer::AddBool(__this_00,__this->elite,(void *)0x0);
+  BytesBuffer::AddBool(__this_00,__this->fromGrave,(void *)0x0);
+  return __this_00->bytes;
 }
 
 

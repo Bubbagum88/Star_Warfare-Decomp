@@ -1,10 +1,12 @@
 // SwLoginRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void SwLoginRequest___ctor (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a4600
 
-int SwLoginRequest::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SwLoginRequest::_ctor(SwBackgroundLoginRequest *__this,void *method)
 
 {
   int iVar1;
@@ -21,8 +23,8 @@ int SwLoginRequest::_ctor(int param_1)
     func_0x00e97f1c();
     iVar1 = *(int *)PTR_DAT_0127c380;
   }
-  *(undefined4 *)(param_1 + 0xc) = **(undefined4 **)(iVar1 + 0x50);
-  return param_1;
+  __this->mSign = (void *)**(undefined4 **)(iVar1 + 0x50);
+  return;
 }
 
 
@@ -30,17 +32,26 @@ int SwLoginRequest::_ctor(int param_1)
 // System_String_o* SwLoginRequest__get_REGIST_SERVER_ADDRESS (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a4c70
 
-int SwLoginRequest::get_REGIST_SERVER_ADDRESS(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * SwLoginRequest::get_REGIST_SERVER_ADDRESS(SwLoginRequest *__this,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
+  void *pvVar3;
+  void *__this_00;
+  void *__this_01;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  System_String *pSVar4;
+  System_String *pSVar5;
   int iVar6;
-  int iVar7;
+  System_String *__this_02;
   int unaff_r8;
+  undefined8 uVar7;
+  void *in_stack_ffffffe4;
   
   if (cRam0141de1c == '\0') {
     uVar2 = func_0x00e8e7f8(1);
@@ -51,55 +62,59 @@ int SwLoginRequest::get_REGIST_SERVER_ADDRESS(void)
     cRam0141de1c = '\x01';
     *(undefined4 *)PTR_DAT_0127ea60 = uVar2;
   }
-  iVar6 = *(int *)PTR_DAT_0127ea5c;
+  pSVar5 = *(System_String **)PTR_DAT_0127ea5c;
   if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar5 = *(int *)PTR_DAT_0127ea60;
-  iVar7 = 0x1425038;
+  pSVar4 = *(System_String **)PTR_DAT_0127ea60;
+  iVar6 = 0x1425038;
   if (cRam01425038 == '\0') {
     unaff_r8 = 1;
-    uVar2 = func_0x00e8e7f8(1,iVar6,iVar5,0);
+    uVar2 = func_0x00e8e7f8(1,pSVar5,pSVar4,0);
     cRam01425038 = '\x01';
     *(undefined4 *)PTR_DAT_0127c380 = uVar2;
   }
   puVar1 = PTR_DAT_0127c380;
-  if (iVar6 != 0) {
-    iVar7 = *(int *)(iVar6 + 8);
+  if (pSVar5 != (System_String *)0x0) {
+    iVar6 = pSVar5->length;
   }
-  if (iVar6 != 0 && iVar7 != 0) {
-    if (iVar5 != 0) {
-      unaff_r8 = *(int *)(iVar5 + 8);
+  if (pSVar5 != (System_String *)0x0 && iVar6 != 0) {
+    if (pSVar4 != (System_String *)0x0) {
+      unaff_r8 = pSVar4->length;
     }
-    if (iVar5 != 0 && unaff_r8 != 0) {
+    if (pSVar4 != (System_String *)0x0 && unaff_r8 != 0) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      iVar7 = func_0x00e6e6e4(unaff_r8 + iVar7);
-      iVar3 = FUN_00e73f58();
-      iVar4 = FUN_00e73f58();
-      System.String::CharCopy(iVar4,iVar7 + iVar3,iVar4 + iVar6,*(undefined4 *)(iVar6 + 8));
-      iVar3 = FUN_00e73f58();
-      iVar4 = FUN_00e73f58();
+      uVar7 = func_0x00e6e6e4(unaff_r8 + iVar6);
+      __this_02 = (System_String *)uVar7;
+      pvVar3 = (void *)FUN_00e73f58(__this_02,(void *)((ulonglong)uVar7 >> 0x20));
+      __this_00 = (void *)FUN_00e73f58(pvVar3,method_00);
       System.String::CharCopy
-                (iVar3 + iVar7,iVar3 + iVar7 + *(int *)(iVar6 + 8) * 2,iVar4 + iVar5,
-                 *(undefined4 *)(iVar5 + 8));
+                (__this_00,(ushort *)((int)&__this_02->klass + (int)pvVar3),
+                 (ushort *)((int)__this_00 + (int)pSVar5),pSVar5->length,in_stack_ffffffe4);
+      pvVar3 = (void *)FUN_00e73f58(__this_01,method_01);
+      iVar6 = FUN_00e73f58(pvVar3,method_02);
+      System.String::CharCopy
+                ((void *)((int)pvVar3 + (int)__this_02),
+                 (ushort *)((int)pvVar3 + (int)__this_02 + pSVar5->length * 2),
+                 (ushort *)((int)&pSVar4->klass + iVar6),pSVar4->length,in_stack_ffffffe4);
     }
     else {
-      iVar7 = iVar6;
+      __this_02 = pSVar5;
     }
   }
-  else if ((iVar5 == 0) || (iVar7 = iVar5, *(int *)(iVar5 + 8) == 0)) {
+  else if ((pSVar4 == (System_String *)0x0) || (__this_02 = pSVar4, pSVar4->length == 0)) {
     iVar6 = *(int *)PTR_DAT_0127c380;
     if (((*(byte *)(iVar6 + 0xad) & 1) != 0) && (*(int *)(iVar6 + 0x60) == 0)) {
       func_0x00e97f1c();
       iVar6 = *(int *)puVar1;
     }
-    iVar7 = **(int **)(iVar6 + 0x50);
+    __this_02 = (System_String *)**(undefined4 **)(iVar6 + 0x50);
   }
-  return iVar7;
+  return __this_02;
 }
 
 
@@ -107,7 +122,9 @@ int SwLoginRequest::get_REGIST_SERVER_ADDRESS(void)
 // int32_t SwLoginRequest__get_Platform (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a4dd0
 
-undefined4 SwLoginRequest::get_Platform(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int SwLoginRequest::get_Platform(SwLoginRequest *__this,void *method)
 
 {
   return 1;
@@ -118,16 +135,20 @@ undefined4 SwLoginRequest::get_Platform(void)
 // System_String_o* SwLoginRequest__get_Device (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a4dd4
 
-void SwLoginRequest::get_Device(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * SwLoginRequest::get_Device(SwLoginRequest *__this,void *method)
 
 {
+  System_String *pSVar1;
+  
   if (pcRam014242e4 == (code *)0x0) {
     pcRam014242e4 = (code *)func_0x00e8c184("UnityEngine.SystemInfo::get_deviceModel()",0);
   }
                     /* WARNING: Could not recover jumptable at 0x004f650e. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014242e4)();
-  return;
+  pSVar1 = (System_String *)(*pcRam014242e4)();
+  return pSVar1;
 }
 
 
@@ -135,16 +156,20 @@ void SwLoginRequest::get_Device(void)
 // System_String_o* SwLoginRequest__get_OS (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a4ddc
 
-void SwLoginRequest::get_OS(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * SwLoginRequest::get_OS(SwLoginRequest *__this,void *method)
 
 {
+  System_String *pSVar1;
+  
   if (pcRam014242dc == (code *)0x0) {
     pcRam014242dc = (code *)func_0x00e8c184("UnityEngine.SystemInfo::get_operatingSystem()",0);
   }
                     /* WARNING: Could not recover jumptable at 0x004f64b6. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014242dc)();
-  return;
+  pSVar1 = (System_String *)(*pcRam014242dc)();
+  return pSVar1;
 }
 
 
@@ -152,7 +177,9 @@ void SwLoginRequest::get_OS(void)
 // void SwLoginRequest__OnTimeOut (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a501c
 
-void SwLoginRequest::OnTimeOut(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SwLoginRequest::OnTimeOut(SwLoginRequest *__this,void *method)
 
 {
   return;
@@ -163,7 +190,9 @@ void SwLoginRequest::OnTimeOut(void)
 // void SwLoginRequest__OnResponseError (SwLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x1a5020
 
-void SwLoginRequest::OnResponseError(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void SwLoginRequest::OnResponseError(SwLoginRequest *__this,void *method)
 
 {
   return;

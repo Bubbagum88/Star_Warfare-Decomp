@@ -1,10 +1,12 @@
 // StateWaveProcess - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void StateWaveProcess___ctor (StateWaveProcess_o* __this, const MethodInfo* method);
 // RVA 0x23471c
 
-void StateWaveProcess::_ctor(undefined4 param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateWaveProcess::_ctor(StateWaveProcess *__this,void *method)
 
 {
   if (pcRam014249f4 == (code *)0x0) {
@@ -12,7 +14,7 @@ void StateWaveProcess::_ctor(undefined4 param_1)
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -21,74 +23,90 @@ void StateWaveProcess::_ctor(undefined4 param_1)
 // void StateWaveProcess__Update (StateWaveProcess_o* __this, const MethodInfo* method);
 // RVA 0x234724
 
-undefined4 StateWaveProcess::Update(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StateWaveProcess::Update(StateWaveProcess *__this,void *method)
 
 {
-  int iVar1;
-  int extraout_r2;
-  int iVar2;
-  undefined4 extraout_s1;
-  undefined4 uVar3;
+  UserStateUI *pUVar1;
+  UnityEngine_Transform *pUVar2;
+  UnityEngine_Transform *pUVar3;
+  UISprite *extraout_r2;
+  UISprite *__this_00;
+  undefined1 in_q0 [12];
+  UnityEngine_Vector3 UVar4;
+  undefined1 auVar5 [12];
+  float x;
+  float y;
+  float z;
+  void *method_00;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
-  undefined8 uVar4;
+  undefined8 uVar6;
   undefined8 unaff_d11;
-  undefined8 uVar5;
-  undefined4 uStack_88;
+  undefined8 uVar7;
+  void *pvStack_88;
   undefined4 uStack_84;
   undefined4 uStack_80;
-  undefined1 auStack_7c [8];
-  undefined4 uStack_74;
-  undefined1 auStack_70 [4];
-  undefined4 uStack_6c;
-  undefined4 auStack_64 [3];
-  undefined4 auStack_58 [3];
-  undefined4 auStack_4c [3];
+  undefined1 auStack_7c [24];
+  undefined1 auStack_64 [24];
+  void *apvStack_4c [3];
   
-  iVar1 = UserStateUI::GetInstance();
-  iVar2 = extraout_r2;
-  if (iVar1 != 0) {
-    iVar2 = *(int *)(param_1 + 0x10);
+  pUVar1 = UserStateUI::GetInstance(__this,method);
+  __this_00 = extraout_r2;
+  if (pUVar1 != (UserStateUI *)0x0) {
+    __this_00 = __this->waveProcess;
   }
-  if (iVar1 != 0 && iVar2 != 0) {
-    uVar3 = *(undefined4 *)(iVar1 + 0x18);
-    UISprite::set_fillAmount(iVar2,uVar3,0);
-    if ((*(int *)(param_1 + 0x14) != 0) &&
-       (iVar2 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x14),0), iVar2 != 0)) {
-      UnityEngine.Transform::get_localPosition(auStack_4c,iVar2,0);
-      if (*(int *)(param_1 + 0x14) != 0) {
-        iVar2 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x14),0);
-        if (iVar2 != 0) {
-          UnityEngine.Transform::get_localScale(auStack_58,iVar2,0);
-          uVar4 = FloatVectorMult(CONCAT44(extraout_s1,auStack_58[0]),0xbf000000bf000000,2,0x20);
-          if (*(int *)(param_1 + 0x18) != 0) {
-            iVar2 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x18),0);
-            if ((*(int *)(param_1 + 0x14) != 0) &&
-               (iVar1 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x14),0), iVar1 != 0
-               )) {
-              UnityEngine.Transform::get_localScale(auStack_64,iVar1,0);
-              if (*(int *)(param_1 + 0x18) != 0) {
-                iVar1 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x18),0);
-                if (iVar1 != 0) {
-                  UnityEngine.Transform::get_localPosition(auStack_70,iVar1,0);
-                  if ((*(int *)(param_1 + 0x18) != 0) &&
-                     (iVar1 = UnityEngine.Component::get_transform(*(int *)(param_1 + 0x18),0),
-                     iVar1 != 0)) {
-                    uVar4 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),auStack_4c[0]
-                                                   ),uVar4,2);
-                    UnityEngine.Transform::get_localPosition(auStack_7c,iVar1,0);
-                    uVar5 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),uVar3),
+  if (pUVar1 != (UserStateUI *)0x0 && __this_00 != (UISprite *)0x0) {
+    method_00 = (void *)pUVar1->mWaveProcess;
+    UISprite::set_fillAmount(__this_00,in_q0._0_4_,method_00);
+    if ((__this->waveProcessBG != (UISprite *)0x0) &&
+       (pUVar2 = UnityEngine.Component::get_transform
+                           ((UnityEngine_Component *)__this->waveProcessBG,(void *)0x0),
+       pUVar2 != (UnityEngine_Transform *)0x0)) {
+      UnityEngine.Transform::get_localPosition((UnityEngine_Transform *)apvStack_4c,pUVar2);
+      if (__this->waveProcessBG != (UISprite *)0x0) {
+        pUVar2 = UnityEngine.Component::get_transform
+                           ((UnityEngine_Component *)__this->waveProcessBG,(void *)0x0);
+        if (pUVar2 != (UnityEngine_Transform *)0x0) {
+          UVar4 = UnityEngine.Transform::get_localScale
+                            ((UnityEngine_Transform *)(auStack_64 + 0xc),pUVar2);
+          auVar5._4_8_ = UVar4._4_8_;
+          auVar5._0_4_ = auStack_64._12_4_;
+          uVar6 = FloatVectorMult(auVar5._0_8_,0xbf000000bf000000,2,0x20);
+          if (__this->waveIcon != (UISprite *)0x0) {
+            pUVar2 = UnityEngine.Component::get_transform
+                               ((UnityEngine_Component *)__this->waveIcon,(void *)0x0);
+            if ((__this->waveProcessBG != (UISprite *)0x0) &&
+               (pUVar3 = UnityEngine.Component::get_transform
+                                   ((UnityEngine_Component *)__this->waveProcessBG,(void *)0x0),
+               pUVar3 != (UnityEngine_Transform *)0x0)) {
+              UnityEngine.Transform::get_localScale((UnityEngine_Transform *)auStack_64,pUVar3);
+              if (__this->waveIcon != (UISprite *)0x0) {
+                pUVar3 = UnityEngine.Component::get_transform
+                                   ((UnityEngine_Component *)__this->waveIcon,(void *)0x0);
+                if (pUVar3 != (UnityEngine_Transform *)0x0) {
+                  UnityEngine.Transform::get_localPosition
+                            ((UnityEngine_Transform *)(auStack_7c + 0xc),pUVar3);
+                  if ((__this->waveIcon != (UISprite *)0x0) &&
+                     (pUVar3 = UnityEngine.Component::get_transform
+                                         ((UnityEngine_Component *)__this->waveIcon,(void *)0x0),
+                     pUVar3 != (UnityEngine_Transform *)0x0)) {
+                    uVar6 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),
+                                                    apvStack_4c[0]),uVar6,2);
+                    UVar4 = UnityEngine.Transform::get_localPosition
+                                      ((UnityEngine_Transform *)auStack_7c,pUVar3);
+                    uVar7 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),method_00),
                                             CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),
-                                                     auStack_64[0]),2,0x20);
+                                                     auStack_64._0_4_),2,0x20);
                     uStack_84 = 0;
-                    uStack_88 = 0;
-                    uVar4 = FloatVectorAdd(uVar4,uVar5,2);
+                    pvStack_88 = (void *)0x0;
+                    UVar4._0_8_ = FloatVectorAdd(uVar6,uVar7,2);
                     uStack_80 = 0;
-                    UnityEngine.Vector3::_ctor(&uStack_88,(int)uVar4,uStack_6c,uStack_74,0);
-                    if (iVar2 != 0) {
-                      uVar3 = UnityEngine.Transform::set_localPosition
-                                        (iVar2,uStack_88,uStack_84,uStack_80,0);
-                      return uVar3;
+                    UnityEngine.Vector3::_ctor(UVar4,x,y,z,&pvStack_88);
+                    if (pUVar2 != (UnityEngine_Transform *)0x0) {
+                      UnityEngine.Transform::set_localPosition(pUVar2,UVar4,pvStack_88);
+                      return;
                     }
                   }
                 }
@@ -99,8 +117,8 @@ undefined4 StateWaveProcess::Update(int param_1)
       }
     }
   }
-  iVar2 = func_0x00e899f0();
-  return *(undefined4 *)(iVar2 + 0x18);
+  func_0x00e899f0();
+  return;
 }
 
 

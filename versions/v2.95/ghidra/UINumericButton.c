@@ -1,58 +1,56 @@
 // UINumericButton - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UINumericButton___ctor (UINumericButton_o* __this, const MethodInfo* method);
 // RVA 0x860a0
 
-void UINumericButton::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::_ctor(UINumericButton *__this,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
   int iVar3;
-  undefined4 extraout_r2;
-  undefined4 extraout_r2_00;
-  undefined4 extraout_r3;
-  undefined4 extraout_r3_00;
-  undefined4 uVar4;
-  undefined4 unaff_r4;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
-  undefined4 unaff_lr;
+  void *method_00;
+  undefined8 uVar4;
   undefined8 uVar5;
   
   if (cRam0141c67c == '\0') {
     uVar2 = func_0x00e8e7f8(0x392);
     *(undefined4 *)PTR_DAT_0127d3ac = uVar2;
     uVar2 = func_0x00e8e7f8(0x3c7);
+    method = PTR_DAT_0127d3a8;
     *(undefined4 *)PTR_DAT_0127d3a8 = uVar2;
     cRam0141c67c = '\x01';
   }
-  uVar2 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac);
-  UINumeric::_ctor();
-  *(undefined4 *)(param_1 + 0x4c) = uVar2;
+  uVar5 = func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d3ac,method);
+  UINumeric::_ctor((UINumeric *)uVar5,(void *)((ulonglong)uVar5 >> 0x20));
+  __this->m_num = (UINumeric *)uVar5;
   puVar1 = PTR_DAT_0127d3a8;
   iVar3 = *(int *)PTR_DAT_0127d3a8;
-  uVar2 = extraout_r2;
-  uVar4 = extraout_r3;
   if (((*(byte *)(iVar3 + 0xad) & 1) != 0) && (*(int *)(iVar3 + 0x60) == 0)) {
     func_0x00e97f1c();
     iVar3 = *(int *)puVar1;
-    uVar2 = extraout_r2_00;
-    uVar4 = extraout_r3_00;
   }
-  uVar5 = (*(undefined8 **)(iVar3 + 0x50))[1];
-  *(undefined8 *)(param_1 + 0x50) = **(undefined8 **)(iVar3 + 0x50);
-  *(undefined8 *)(param_1 + 0x58) = uVar5;
+  uVar5 = **(undefined8 **)(iVar3 + 0x50);
+  uVar4 = (*(undefined8 **)(iVar3 + 0x50))[1];
+  (__this->m_NormalColor).r = (float)(int)uVar5;
+  (__this->m_NormalColor).g = (float)(int)((ulonglong)uVar5 >> 0x20);
+  (__this->m_NormalColor).b = (float)(int)uVar4;
+  (__this->m_NormalColor).a = (float)(int)((ulonglong)uVar4 >> 0x20);
   iVar3 = *(int *)(*(int *)puVar1 + 0x50);
-  uVar5 = *(undefined8 *)(iVar3 + 0x18);
-  *(undefined8 *)(param_1 + 0x60) = *(undefined8 *)(iVar3 + 0x10);
-  *(undefined8 *)(param_1 + 0x68) = uVar5;
-  UIControl::_ctor(param_1,0,uVar2,uVar4,unaff_r4,unaff_r5,unaff_r7,unaff_lr);
-  *(undefined4 *)(param_1 + 0x34) = 0;
-  UIControlVisible::CreateSprite(param_1,3);
-  *(undefined4 *)(param_1 + 0x38) = 0;
-  *(undefined4 *)(param_1 + 0x48) = 0xffffffff;
+  uVar5 = *(undefined8 *)(iVar3 + 0x10);
+  uVar4 = *(undefined8 *)(iVar3 + 0x18);
+  (__this->m_PressedColor).r = (float)(int)uVar5;
+  (__this->m_PressedColor).g = (float)(int)((ulonglong)uVar5 >> 0x20);
+  (__this->m_PressedColor).b = (float)(int)uVar4;
+  (__this->m_PressedColor).a = (float)(int)((ulonglong)uVar4 >> 0x20);
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  __this->m_SpriteSet = (void *)0x0;
+  UIControlVisible::CreateSprite((UIControlVisible *)__this,3,method_00);
+  __this->m_State = 0;
+  __this->m_FingerId = -1;
   return;
 }
 
@@ -61,13 +59,30 @@ void UINumericButton::_ctor(int param_1)
 // void UINumericButton___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x8614c
 
-void UINumericButton::_cctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::_cctor(void *__this,void *method)
 
 {
   undefined *puVar1;
   undefined4 uVar2;
   undefined8 *puVar3;
   int iVar4;
+  float extraout_s0;
+  UnityEngine_Color in_q0;
+  undefined1 extraout_var [12];
+  float in_s4;
+  float extraout_s4;
+  float r;
+  float in_s5;
+  float extraout_s5;
+  float g;
+  float in_s6;
+  float extraout_s6;
+  float b;
+  float in_s7;
+  float extraout_s7;
+  float a;
   undefined4 uVar5;
   undefined4 uVar6;
   undefined4 uVar7;
@@ -82,8 +97,16 @@ void UINumericButton::_cctor(void)
   
   if (cRam0141c680 == '\0') {
     uVar2 = func_0x00e8e7f8(0x3c7);
+    in_q0.g = (float)extraout_var._0_4_;
+    in_q0.b = (float)extraout_var._4_4_;
+    in_q0.a = (float)extraout_var._8_4_;
+    in_q0.r = extraout_s0;
     *(undefined4 *)PTR_DAT_0127d3a8 = uVar2;
     cRam0141c680 = '\x01';
+    in_s4 = extraout_s4;
+    in_s5 = extraout_s5;
+    in_s6 = extraout_s6;
+    in_s7 = extraout_s7;
   }
   uVar2 = 0;
   uVar5 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
@@ -93,7 +116,7 @@ void UINumericButton::_cctor(void)
   uStack_3c = uVar5;
   uStack_38 = uVar6;
   uStack_34 = uVar7;
-  UnityEngine.Color::_ctor(&uStack_40,0x3f4acacb,0x3f078788,0x3da8a8a9,0x3f800000,0);
+  UnityEngine.Color::_ctor(in_q0,in_s4,in_s5,in_s6,in_s7,&uStack_40);
   puVar1 = PTR_DAT_0127d3a8;
   puVar3 = *(undefined8 **)(*(int *)PTR_DAT_0127d3a8 + 0x50);
   *puVar3 = CONCAT44(uStack_3c,uStack_40);
@@ -102,7 +125,7 @@ void UINumericButton::_cctor(void)
   uStack_4c = uVar5;
   uStack_48 = uVar6;
   uStack_44 = uVar7;
-  UnityEngine.Color::_ctor(&uStack_50,0x3f4acacb,0x3f078788,0x3da8a8a9,0x3f800000,0);
+  UnityEngine.Color::_ctor(in_q0,r,g,b,a,&uStack_50);
   iVar4 = *(int *)(*(int *)puVar1 + 0x50);
   *(ulonglong *)(iVar4 + 0x10) = CONCAT44(uStack_4c,uStack_50);
   *(ulonglong *)(iVar4 + 0x18) = CONCAT44(uStack_44,uStack_48);
@@ -114,31 +137,33 @@ void UINumericButton::_cctor(void)
 // void UINumericButton__SetNumeric (UINumericButton_o* __this, UnitUI_o* ui, int32_t frame, System_String_o* numeric, const MethodInfo* method);
 // RVA 0x86220
 
-void UINumericButton::SetNumeric(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::SetNumeric
+               (UINumericButton *__this,UnitUI *ui,int frame,System_String *numeric,void *method)
 
 {
-  int iVar1;
-  undefined8 uVar2;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  UINumeric *__this_00;
+  UnityEngine_Rect value;
+  undefined8 uVar1;
+  void *in_stack_ffffffd8;
+  void *apvStack_20 [4];
   
-  if (*(int *)(param_1 + 0x4c) != 0) {
-    UINumeric::Set();
-    iVar1 = *(int *)(param_1 + 0x4c);
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 0x3c) = 1;
-      UIClickButton::get_Rect(&uStack_20,param_1,0);
-      UINumeric::set_Rect(iVar1,uStack_20,uStack_1c,uStack_18,uStack_14);
-      if (*(int *)(param_1 + 0x4c) != 0) {
-        UIControl::SetParent(*(int *)(param_1 + 0x4c),param_1,0);
+  if (__this->m_num != (UINumeric *)0x0) {
+    UINumeric::Set(__this->m_num,ui,frame,numeric,in_stack_ffffffd8);
+    __this_00 = __this->m_num;
+    if (__this_00 != (UINumeric *)0x0) {
+      __this_00->m_AlignStyle = 1;
+      value = UIClickButton::get_Rect((UIClickButton *)apvStack_20,__this);
+      UINumeric::set_Rect(__this_00,value,apvStack_20[0]);
+      if (__this->m_num != (UINumeric *)0x0) {
+        UIControl::SetParent((UIControl *)__this->m_num,__this,(void *)0x0);
         return;
       }
     }
   }
-  uVar2 = func_0x00e899f0();
-  UIClickButton::get_Rect((int)uVar2,(int)((ulonglong)uVar2 >> 0x20),0);
+  uVar1 = func_0x00e899f0();
+  UIClickButton::get_Rect((UIClickButton *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
   return;
 }
 
@@ -147,11 +172,15 @@ void UINumericButton::SetNumeric(int param_1)
 // UnityEngine_Rect_o UINumericButton__get_Rect (UINumericButton_o* __this, const MethodInfo* method);
 // RVA 0x86264
 
-void UINumericButton::get_Rect(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Rect UINumericButton::get_Rect(UINumericButton *__this,void *method)
 
 {
-  UIClickButton::get_Rect(param_1,param_2,0);
-  return;
+  UnityEngine_Rect UVar1;
+  
+  UVar1 = UIClickButton::get_Rect((UIClickButton *)__this,method);
+  return UVar1;
 }
 
 
@@ -159,46 +188,52 @@ void UINumericButton::get_Rect(undefined4 param_1,undefined4 param_2)
 // void UINumericButton__SetNumeric (UINumericButton_o* __this, UnitUI_o* ui, int32_t frame, System_String_o* numeric, float spacingOffset, const MethodInfo* method);
 // RVA 0x86270
 
-void UINumericButton::SetNumeric(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::SetNumeric
+               (UINumericButton *__this,UnitUI *ui,int frame,System_String *numeric,
+               float spacingOffset,void *method)
 
 {
+  UINumeric *pUVar1;
+  int iVar2;
   undefined4 extraout_r2;
   undefined4 extraout_r3;
-  int iVar1;
-  undefined8 uVar2;
-  undefined4 in_stack_00000000;
-  undefined4 uStack_28;
+  UnityEngine_Rect value;
+  undefined8 uVar3;
+  void *in_stack_ffffffd8;
   undefined4 uStack_24;
-  undefined4 uStack_20;
-  undefined4 uStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  void *pvStack_20;
+  void *pvStack_1c;
+  void *pvStack_18;
+  void *pvStack_14;
   
-  if (*(int *)(param_1 + 0x4c) != 0) {
-    *(undefined4 *)(*(int *)(param_1 + 0x4c) + 0x54) = in_stack_00000000;
-    UINumeric::Set(in_stack_00000000);
-    iVar1 = *(int *)(param_1 + 0x4c);
-    if (iVar1 != 0) {
-      *(undefined4 *)(iVar1 + 0x3c) = 1;
-      UIClickButton::get_Rect(&uStack_20,param_1,0);
-      uStack_28 = uStack_14;
-      UINumeric::set_Rect(iVar1,uStack_20,uStack_1c,uStack_18);
-      if (*(int *)(param_1 + 0x4c) != 0) {
-        UIControl::SetParent(*(int *)(param_1 + 0x4c),param_1,0);
+  pUVar1 = __this->m_num;
+  if (pUVar1 != (UINumeric *)0x0) {
+    pUVar1->m_spacingOffsetX = (float)method;
+    UINumeric::Set(pUVar1,ui,frame,numeric,in_stack_ffffffd8);
+    pUVar1 = __this->m_num;
+    if (pUVar1 != (UINumeric *)0x0) {
+      pUVar1->m_AlignStyle = 1;
+      value = UIClickButton::get_Rect((UIClickButton *)&pvStack_20,__this);
+      UINumeric::set_Rect(pUVar1,value,pvStack_20);
+      in_stack_ffffffd8 = pvStack_14;
+      if (__this->m_num != (UINumeric *)0x0) {
+        UIControl::SetParent((UIControl *)__this->m_num,__this,(void *)0x0);
         return;
       }
     }
   }
-  uVar2 = func_0x00e899f0();
-  iVar1 = (int)uVar2;
-  *(int *)(iVar1 + 0x50) = (int)((ulonglong)uVar2 >> 0x20);
-  *(undefined4 *)(iVar1 + 0x54) = extraout_r2;
-  *(undefined4 *)(iVar1 + 0x58) = extraout_r3;
-  *(undefined4 *)(iVar1 + 0x5c) = uStack_28;
-  *(undefined4 *)(iVar1 + 0x60) = uStack_24;
-  *(undefined4 *)(iVar1 + 100) = uStack_20;
-  *(undefined4 *)(iVar1 + 0x68) = uStack_1c;
-  *(undefined4 *)(iVar1 + 0x6c) = uStack_18;
+  uVar3 = func_0x00e899f0();
+  iVar2 = (int)uVar3;
+  *(int *)(iVar2 + 0x50) = (int)((ulonglong)uVar3 >> 0x20);
+  *(undefined4 *)(iVar2 + 0x54) = extraout_r2;
+  *(undefined4 *)(iVar2 + 0x58) = extraout_r3;
+  *(void **)(iVar2 + 0x5c) = in_stack_ffffffd8;
+  *(undefined4 *)(iVar2 + 0x60) = uStack_24;
+  *(void **)(iVar2 + 100) = pvStack_20;
+  *(void **)(iVar2 + 0x68) = pvStack_1c;
+  *(void **)(iVar2 + 0x6c) = pvStack_18;
   return;
 }
 
@@ -207,20 +242,29 @@ void UINumericButton::SetNumeric(int param_1)
 // void UINumericButton__SetTextColor (UINumericButton_o* __this, UnityEngine_Color_o normalColor, UnityEngine_Color_o pressedColor, const MethodInfo* method);
 // RVA 0x862c0
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UINumericButton::SetTextColor
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5,undefined4 param_6,undefined4 param_7,undefined4 param_8,
-               undefined4 param_9)
+               (UINumericButton *__this,UnityEngine_Color normalColor,UnityEngine_Color pressedColor
+               ,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x50) = param_2;
-  *(undefined4 *)(param_1 + 0x54) = param_3;
-  *(undefined4 *)(param_1 + 0x58) = param_4;
-  *(undefined4 *)(param_1 + 0x5c) = param_5;
-  *(undefined4 *)(param_1 + 0x60) = param_6;
-  *(undefined4 *)(param_1 + 100) = param_7;
-  *(undefined4 *)(param_1 + 0x68) = param_8;
-  *(undefined4 *)(param_1 + 0x6c) = param_9;
+  float in_r2;
+  float in_r3;
+  float in_stack_00000000;
+  float in_stack_00000004;
+  float in_stack_00000008;
+  float in_stack_0000000c;
+  float in_stack_00000010;
+  
+  (__this->m_NormalColor).r = (float)method;
+  (__this->m_NormalColor).g = in_r2;
+  (__this->m_NormalColor).b = in_r3;
+  (__this->m_NormalColor).a = in_stack_00000000;
+  (__this->m_PressedColor).r = in_stack_00000004;
+  (__this->m_PressedColor).g = in_stack_00000008;
+  (__this->m_PressedColor).b = in_stack_0000000c;
+  (__this->m_PressedColor).a = in_stack_00000010;
   return;
 }
 
@@ -229,99 +273,102 @@ void UINumericButton::SetTextColor
 // void UINumericButton__SetNumRect (UINumericButton_o* __this, UnityEngine_Rect_o rect, const MethodInfo* method);
 // RVA 0x862e8
 
-void UINumericButton::SetNumRect(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::SetNumRect(UINumericButton *__this,UnityEngine_Rect rect,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
-  undefined8 uVar7;
-  undefined4 in_stack_00000000;
+  UIButtonBase *pUVar1;
+  UIButtonBase *__this_00;
+  UIControlVisible *__this_01;
+  void *method_00;
+  UINumeric *__this_02;
+  UIButtonBase *pUVar2;
+  float extraout_s0;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  UnityEngine_Color color;
+  undefined8 uVar3;
   undefined4 uStack_6c;
   undefined4 *puStack_68;
-  int iStack_64;
-  int ***pppiStack_60;
+  UIButtonBase *pUStack_64;
+  undefined1 ***pppuStack_60;
   undefined4 uStack_5c;
-  undefined4 uStack_58;
-  int iStack_54;
+  float fStack_58;
+  UIButtonBase *pUStack_54;
   undefined4 uStack_50;
   undefined4 uStack_4c;
   undefined4 *puStack_48;
-  int iStack_44;
-  int **ppiStack_3c;
+  UINumeric *pUStack_44;
+  undefined1 **ppuStack_3c;
   undefined4 uStack_38;
-  undefined4 uStack_34;
-  undefined4 uStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_20;
-  int *piStack_18;
-  undefined4 uStack_14;
-  undefined4 uStack_10;
-  int iStack_c;
+  int iStack_34;
+  void *apvStack_2c [3];
+  int iStack_20;
+  undefined1 *puStack_18;
+  float fStack_14;
+  undefined1 auStack_10 [8];
   
-  if (*(int *)(param_1 + 0x4c) != 0) {
-    uStack_10 = in_stack_00000000;
-    UINumeric::set_Rect();
+  if (__this->m_num != (UINumeric *)0x0) {
+    UINumeric::set_Rect(__this->m_num,rect,method);
     return;
   }
-  uVar7 = func_0x00e899f0();
-  uStack_14 = 0x8a307;
-  iVar5 = *(int *)((int)uVar7 + 0x4c);
-  piStack_18 = (int *)((int)register0x00000054 + -8);
-  if (iVar5 != 0) {
-    *(int *)(iVar5 + 0x3c) = (int)((ulonglong)uVar7 >> 0x20);
-    UIClickButton::get_Rect(&uStack_2c,(int)uVar7,0);
-    uStack_34 = uStack_20;
-    UINumeric::set_Rect(iVar5,uStack_2c,uStack_28,uStack_24);
+  uVar3 = func_0x00e899f0();
+  fStack_14 = 7.93167e-40;
+  __this_02 = *(UINumeric **)((int)(void *)uVar3 + 0x4c);
+  puStack_18 = auStack_10 + 8;
+  if (__this_02 != (UINumeric *)0x0) {
+    __this_02->m_AlignStyle = (int)((ulonglong)uVar3 >> 0x20);
+    value = UIClickButton::get_Rect((UIClickButton *)apvStack_2c,(void *)uVar3);
+    iStack_34 = iStack_20;
+    UINumeric::set_Rect(__this_02,value,apvStack_2c[0]);
     return;
   }
-  iVar1 = func_0x00e899f0();
+  __this_00 = (UIButtonBase *)func_0x00e899f0();
+  color.g = (float)extraout_var._0_4_;
+  color.b = (float)extraout_var._4_4_;
+  color.a = (float)extraout_var._8_4_;
+  color.r = extraout_s0;
   uStack_38 = 0x8a337;
-  iStack_44 = iVar5;
-  ppiStack_3c = &piStack_18;
-  UIButtonBase::Draw(iVar1,0);
-  if (*(int *)(iVar1 + 0x38) == 0) {
-    iVar2 = *(int *)(iVar1 + 0x4c);
-    if (iVar2 == 0) goto LAB_0008a39e;
-    uVar3 = *(undefined4 *)(iVar1 + 0x50);
-    uVar4 = *(undefined4 *)(iVar1 + 0x54);
-    uStack_58 = *(undefined4 *)(iVar1 + 0x58);
-    iVar5 = *(int *)(iVar1 + 0x5c);
+  pUStack_44 = __this_02;
+  ppuStack_3c = &puStack_18;
+  UIButtonBase::Draw(__this_00,(void *)0x0);
+  if (__this_00->m_State == 0) {
+    __this_01 = __this_00[1].monitor;
+    if (__this_01 == (UIControlVisible *)0x0) goto LAB_0008a39e;
+    method_00 = __this_00[1].m_Parent;
+    fStack_58 = __this_00[1].m_Rect.m_XMin;
+    pUVar2 = (UIButtonBase *)__this_00[1].m_Rect.m_YMin;
 LAB_0008a372:
     uStack_50 = 0;
-    iStack_54 = iVar5;
-    UIControlVisible::SetSpriteColor(iVar2,0,uVar3,uVar4);
+    pUStack_54 = pUVar2;
+    UIControlVisible::SetSpriteColor(__this_01,0,color,method_00);
   }
   else {
-    iVar5 = iVar1;
-    if (*(int *)(iVar1 + 0x38) == 1) {
-      iVar2 = *(int *)(iVar1 + 0x4c);
-      if (iVar2 == 0) goto LAB_0008a39e;
-      uVar3 = *(undefined4 *)(iVar1 + 0x60);
-      uVar4 = *(undefined4 *)(iVar1 + 100);
-      uStack_58 = *(undefined4 *)(iVar1 + 0x68);
-      iVar5 = *(int *)(iVar1 + 0x6c);
+    pUVar2 = __this_00;
+    if (__this_00->m_State == 1) {
+      __this_01 = __this_00[1].monitor;
+      if (__this_01 == (UIControlVisible *)0x0) goto LAB_0008a39e;
+      method_00 = (void *)__this_00[1].m_Rect.m_Width;
+      fStack_58 = *(float *)&__this_00[1].m_Visible;
+      pUVar2 = (UIButtonBase *)__this_00[1].m_ClipRect.m_XMin;
       goto LAB_0008a372;
     }
   }
-  piVar6 = (int *)(iVar1 + 0x4c);
-  iVar1 = iVar5;
-  if (*piVar6 != 0) {
+  pUVar1 = __this_00 + 1;
+  __this_00 = pUVar2;
+  if (pUVar1->monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_4c,5);
     (*(code *)*puStack_48)(uStack_4c);
     return;
   }
 LAB_0008a39e:
-  iVar5 = func_0x00e899f0();
+  pUVar2 = (UIButtonBase *)func_0x00e899f0();
   uStack_5c = 0x8a3a3;
-  iStack_64 = iVar1;
-  pppiStack_60 = &ppiStack_3c;
-  UIButtonBase::Destory(iVar5,0);
-  if (*(int *)(iVar5 + 0x4c) != 0) {
+  pUStack_64 = __this_00;
+  pppuStack_60 = &ppuStack_3c;
+  UIButtonBase::Destory(pUVar2,(void *)0x0);
+  if (pUVar2[1].monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_6c,7);
     (*(code *)*puStack_68)(uStack_6c);
   }
@@ -333,85 +380,91 @@ LAB_0008a39e:
 // void UINumericButton__SetTextAlignment (UINumericButton_o* __this, int32_t type, const MethodInfo* method);
 // RVA 0x86308
 
-void UINumericButton::SetTextAlignment(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::SetTextAlignment(UINumericButton *__this,int type,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int *piVar6;
+  UIButtonBase *pUVar1;
+  UIButtonBase *__this_00;
+  UIControlVisible *__this_01;
+  void *method_00;
+  UINumeric *__this_02;
+  UIButtonBase *pUVar2;
+  float extraout_s0;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  UnityEngine_Color color;
   undefined4 uStack_5c;
   undefined4 *puStack_58;
-  int iStack_54;
-  int **ppiStack_50;
+  UIButtonBase *pUStack_54;
+  void ***pppvStack_50;
   undefined4 uStack_4c;
-  undefined4 uStack_48;
-  int iStack_44;
+  float fStack_48;
+  UIButtonBase *pUStack_44;
   undefined4 uStack_40;
   undefined4 uStack_3c;
   undefined4 *puStack_38;
-  int iStack_34;
-  int *piStack_2c;
+  UINumeric *pUStack_34;
+  void **ppvStack_2c;
   undefined4 uStack_28;
-  undefined4 uStack_24;
-  undefined4 uStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
-  int iStack_10;
+  int iStack_24;
+  void *apvStack_1c [3];
+  void *pvStack_10;
   
-  iVar5 = *(int *)(param_1 + 0x4c);
-  if (iVar5 != 0) {
-    *(undefined4 *)(iVar5 + 0x3c) = param_2;
-    UIClickButton::get_Rect(&uStack_1c,param_1,0);
-    uStack_24 = iStack_10;
-    UINumeric::set_Rect(iVar5,uStack_1c,uStack_18,uStack_14);
+  __this_02 = __this->m_num;
+  if (__this_02 != (UINumeric *)0x0) {
+    __this_02->m_AlignStyle = type;
+    value = UIClickButton::get_Rect((UIClickButton *)apvStack_1c,__this);
+    iStack_24 = (int)pvStack_10;
+    UINumeric::set_Rect(__this_02,value,apvStack_1c[0]);
     return;
   }
-  iVar1 = func_0x00e899f0();
+  __this_00 = (UIButtonBase *)func_0x00e899f0();
+  color.g = (float)extraout_var._0_4_;
+  color.b = (float)extraout_var._4_4_;
+  color.a = (float)extraout_var._8_4_;
+  color.r = extraout_s0;
   uStack_28 = 0x8a337;
-  iStack_34 = iVar5;
-  piStack_2c = (int *)((int)register0x00000054 + -8);
-  UIButtonBase::Draw(iVar1,0);
-  if (*(int *)(iVar1 + 0x38) == 0) {
-    iVar2 = *(int *)(iVar1 + 0x4c);
-    if (iVar2 == 0) goto LAB_0008a39e;
-    uVar3 = *(undefined4 *)(iVar1 + 0x50);
-    uVar4 = *(undefined4 *)(iVar1 + 0x54);
-    uStack_48 = *(undefined4 *)(iVar1 + 0x58);
-    iVar5 = *(int *)(iVar1 + 0x5c);
+  pUStack_34 = __this_02;
+  ppvStack_2c = apvStack_1c + 5;
+  UIButtonBase::Draw(__this_00,(void *)0x0);
+  if (__this_00->m_State == 0) {
+    __this_01 = __this_00[1].monitor;
+    if (__this_01 == (UIControlVisible *)0x0) goto LAB_0008a39e;
+    method_00 = __this_00[1].m_Parent;
+    fStack_48 = __this_00[1].m_Rect.m_XMin;
+    pUVar2 = (UIButtonBase *)__this_00[1].m_Rect.m_YMin;
 LAB_0008a372:
     uStack_40 = 0;
-    iStack_44 = iVar5;
-    UIControlVisible::SetSpriteColor(iVar2,0,uVar3,uVar4);
+    pUStack_44 = pUVar2;
+    UIControlVisible::SetSpriteColor(__this_01,0,color,method_00);
   }
   else {
-    iVar5 = iVar1;
-    if (*(int *)(iVar1 + 0x38) == 1) {
-      iVar2 = *(int *)(iVar1 + 0x4c);
-      if (iVar2 == 0) goto LAB_0008a39e;
-      uVar3 = *(undefined4 *)(iVar1 + 0x60);
-      uVar4 = *(undefined4 *)(iVar1 + 100);
-      uStack_48 = *(undefined4 *)(iVar1 + 0x68);
-      iVar5 = *(int *)(iVar1 + 0x6c);
+    pUVar2 = __this_00;
+    if (__this_00->m_State == 1) {
+      __this_01 = __this_00[1].monitor;
+      if (__this_01 == (UIControlVisible *)0x0) goto LAB_0008a39e;
+      method_00 = (void *)__this_00[1].m_Rect.m_Width;
+      fStack_48 = *(float *)&__this_00[1].m_Visible;
+      pUVar2 = (UIButtonBase *)__this_00[1].m_ClipRect.m_XMin;
       goto LAB_0008a372;
     }
   }
-  piVar6 = (int *)(iVar1 + 0x4c);
-  iVar1 = iVar5;
-  if (*piVar6 != 0) {
+  pUVar1 = __this_00 + 1;
+  __this_00 = pUVar2;
+  if (pUVar1->monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_3c,5);
     (*(code *)*puStack_38)(uStack_3c);
     return;
   }
 LAB_0008a39e:
-  iVar5 = func_0x00e899f0();
+  pUVar2 = (UIButtonBase *)func_0x00e899f0();
   uStack_4c = 0x8a3a3;
-  iStack_54 = iVar1;
-  ppiStack_50 = &piStack_2c;
-  UIButtonBase::Destory(iVar5,0);
-  if (*(int *)(iVar5 + 0x4c) != 0) {
+  pUStack_54 = __this_00;
+  pppvStack_50 = &ppvStack_2c;
+  UIButtonBase::Destory(pUVar2,(void *)0x0);
+  if (pUVar2[1].monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_5c,7);
     (*(code *)*puStack_58)(uStack_5c);
   }
@@ -423,64 +476,65 @@ LAB_0008a39e:
 // void UINumericButton__Draw (UINumericButton_o* __this, const MethodInfo* method);
 // RVA 0x86338
 
-void UINumericButton::Draw(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::Draw(UINumericButton *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  int iVar4;
-  int *piVar5;
+  UINumeric *__this_00;
+  UIButtonBase *__this_01;
+  void *method_00;
+  UINumericButton *pUVar1;
+  UINumeric **ppUVar2;
+  UnityEngine_Color in_q0;
   undefined4 uStack_38;
   undefined4 *puStack_34;
-  int iStack_30;
+  UINumericButton *pUStack_30;
   int iStack_2c;
   undefined4 uStack_28;
-  undefined4 uStack_24;
-  int iStack_20;
+  float fStack_24;
+  UINumericButton *pUStack_20;
   undefined4 uStack_1c;
   undefined4 uStack_18;
   undefined4 uStack_14;
   
-  UIButtonBase::Draw(param_1,0);
-  if (*(int *)(param_1 + 0x38) == 0) {
-    iVar1 = *(int *)(param_1 + 0x4c);
-    if (iVar1 == 0) goto LAB_0008a39e;
-    uVar2 = *(undefined4 *)(param_1 + 0x50);
-    uVar3 = *(undefined4 *)(param_1 + 0x54);
-    uStack_24 = *(undefined4 *)(param_1 + 0x58);
-    iVar4 = *(int *)(param_1 + 0x5c);
+  UIButtonBase::Draw((UIButtonBase *)__this,(void *)0x0);
+  if (__this->m_State == 0) {
+    __this_00 = __this->m_num;
+    if (__this_00 == (UINumeric *)0x0) goto LAB_0008a39e;
+    method_00 = (void *)(__this->m_NormalColor).r;
+    fStack_24 = (__this->m_NormalColor).b;
+    pUVar1 = (UINumericButton *)(__this->m_NormalColor).a;
 LAB_0008a372:
     uStack_1c = 0;
-    iStack_20 = iVar4;
-    UIControlVisible::SetSpriteColor(iVar1,0,uVar2,uVar3);
+    pUStack_20 = pUVar1;
+    UIControlVisible::SetSpriteColor((UIControlVisible *)__this_00,0,in_q0,method_00);
   }
   else {
-    iVar4 = param_1;
-    if (*(int *)(param_1 + 0x38) == 1) {
-      iVar1 = *(int *)(param_1 + 0x4c);
-      if (iVar1 == 0) goto LAB_0008a39e;
-      uVar2 = *(undefined4 *)(param_1 + 0x60);
-      uVar3 = *(undefined4 *)(param_1 + 100);
-      uStack_24 = *(undefined4 *)(param_1 + 0x68);
-      iVar4 = *(int *)(param_1 + 0x6c);
+    pUVar1 = __this;
+    if (__this->m_State == 1) {
+      __this_00 = __this->m_num;
+      if (__this_00 == (UINumeric *)0x0) goto LAB_0008a39e;
+      method_00 = (void *)(__this->m_PressedColor).r;
+      fStack_24 = (__this->m_PressedColor).b;
+      pUVar1 = (UINumericButton *)(__this->m_PressedColor).a;
       goto LAB_0008a372;
     }
   }
-  piVar5 = (int *)(param_1 + 0x4c);
-  param_1 = iVar4;
-  if (*piVar5 != 0) {
+  ppUVar2 = &__this->m_num;
+  __this = pUVar1;
+  if (*ppUVar2 != (UINumeric *)0x0) {
     func_0x00e97d5c(&uStack_18,5);
     (*(code *)*uStack_14)(uStack_18);
     return;
   }
 LAB_0008a39e:
-  iVar4 = func_0x00e899f0();
+  __this_01 = (UIButtonBase *)func_0x00e899f0();
   uStack_28 = 0x8a3a3;
-  iStack_30 = param_1;
+  pUStack_30 = __this;
   iStack_2c = (int)register0x00000054 + -8;
-  UIButtonBase::Destory(iVar4,0);
-  if (*(int *)(iVar4 + 0x4c) != 0) {
+  UIButtonBase::Destory(__this_01,(void *)0x0);
+  if (__this_01[1].monitor != (void *)0x0) {
     func_0x00e97d5c(&uStack_38,7);
     (*(code *)*puStack_34)(uStack_38);
   }
@@ -492,14 +546,16 @@ LAB_0008a39e:
 // void UINumericButton__Destory (UINumericButton_o* __this, const MethodInfo* method);
 // RVA 0x863a4
 
-void UINumericButton::Destory(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::Destory(UINumericButton *__this,void *method)
 
 {
   undefined4 uStack_14;
   undefined4 *puStack_10;
   
-  UIButtonBase::Destory(param_1,0);
-  if (*(int *)(param_1 + 0x4c) != 0) {
+  UIButtonBase::Destory((UIButtonBase *)__this,(void *)0x0);
+  if (__this->m_num != (UINumeric *)0x0) {
     func_0x00e97d5c(&uStack_14,7);
     (*(code *)*puStack_10)(uStack_14);
   }
@@ -511,7 +567,9 @@ void UINumericButton::Destory(int param_1)
 // void UINumericButton__DrawSprite (UINumericButton_o* __this, UISpriteX_o* sprite, const MethodInfo* method);
 // RVA 0x863cc
 
-void UINumericButton::DrawSprite(int param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::DrawSprite(UINumericButton *__this,UISpriteX *sprite,void *method)
 
 {
   undefined4 uVar1;
@@ -528,9 +586,9 @@ void UINumericButton::DrawSprite(int param_1,undefined4 param_2)
     *(undefined4 *)PTR_DAT_0127d394 = uVar1;
     cRam0141c684 = '\x01';
   }
-  if (*(int *)(param_1 + 8) != 0) {
+  if (__this->m_Parent != (void *)0x0) {
     func_0x00e97d9c(&uStack_1c,0,*(undefined4 *)PTR_DAT_0127d394);
-    (*(code *)*puStack_18)(uStack_1c,param_2);
+    (*(code *)*puStack_18)(uStack_1c,sprite);
     return;
   }
   uVar2 = func_0x00e899f0();
@@ -555,12 +613,16 @@ void UINumericButton::DrawSprite(int param_1,undefined4 param_2)
 // void UINumericButton__SendEvent (UINumericButton_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x8642c
 
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
 void UINumericButton::SendEvent
-               (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-               undefined4 param_5)
+               (UINumericButton *__this,UIControl *control,int command,float wparam,float lparam,
+               void *method)
 
 {
   undefined4 uVar1;
+  float extraout_s0;
+  undefined4 in_stack_00000000;
   undefined4 uStack_2c;
   undefined4 *puStack_28;
   
@@ -568,13 +630,14 @@ void UINumericButton::SendEvent
     uVar1 = func_0x00e8e7f8(0x150);
     *(undefined4 *)PTR_DAT_0127d394 = uVar1;
     cRam0141c688 = '\x01';
+    wparam = extraout_s0;
   }
-  if (*(int *)(param_1 + 8) == 0) {
+  if (__this->m_Parent == (void *)0x0) {
     func_0x00e899f0();
     return;
   }
-  uVar1 = func_0x00e97d9c(&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394);
-  (*(code *)*puStack_28)(uVar1,uStack_2c,param_2,param_3,param_4,param_5,puStack_28);
+  uVar1 = func_0x00e97d9c(wparam,&uStack_2c,1,*(undefined4 *)PTR_DAT_0127d394);
+  (*(code *)*puStack_28)(uVar1,uStack_2c,control,command,method,in_stack_00000000,puStack_28);
   return;
 }
 
@@ -583,7 +646,9 @@ void UINumericButton::SendEvent
 // void UINumericButton__Add (UINumericButton_o* __this, UIControl_o* control, const MethodInfo* method);
 // RVA 0x864b0
 
-void UINumericButton::Add(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumericButton::Add(UINumericButton *__this,UIControl *control,void *method)
 
 {
   return;
@@ -594,210 +659,224 @@ void UINumericButton::Add(void)
 // void UINumericButton__set_Rect (UINumericButton_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0x864b4
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * UINumericButton::set_Rect
-                (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                undefined4 param_5)
+void UINumericButton::set_Rect(UINumericButton *__this,UnityEngine_Rect value,void *method)
 
 {
   bool bVar1;
   undefined4 uVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  undefined4 uVar5;
-  int *piVar6;
-  int iVar7;
-  undefined4 extraout_r2;
-  undefined4 extraout_r2_00;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  UIButtonBase *__this_00;
+  UIButtonBase *__this_01;
+  int iVar3;
+  void *method_00;
+  void *method_01;
+  int *piVar4;
+  int iVar5;
   undefined4 extraout_r3;
-  undefined4 extraout_r3_00;
-  int iVar8;
-  undefined4 extraout_s1;
-  undefined4 extraout_s3;
-  undefined8 uVar9;
-  undefined8 uVar10;
-  undefined8 uVar11;
+  UIControlVisible *__this_02;
+  UINumeric *__this_03;
+  undefined4 extraout_s0;
+  float extraout_s0_00;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 auVar6 [16];
+  UnityEngine_Rect UVar7;
+  undefined1 extraout_var_02 [12];
+  undefined1 auVar8 [16];
+  undefined1 auVar9 [16];
+  undefined1 auVar10 [16];
+  undefined1 auVar11 [16];
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect clip_rect;
+  undefined8 uVar12;
+  undefined8 uVar13;
+  undefined8 uVar14;
   undefined1 auStack_160 [4];
   int iStack_15c;
   undefined1 auStack_158 [4];
   undefined1 auStack_154 [4];
   undefined4 uStack_150;
   undefined *puStack_13c;
-  int iStack_138;
+  undefined *puStack_138;
   int ***pppiStack_134;
-  int iStack_130;
+  undefined *puStack_130;
   undefined1 *puStack_12c;
   undefined8 uStack_120;
-  int ***pppiStack_c8;
+  void ****ppppvStack_c8;
   undefined4 uStack_c4;
   undefined4 uStack_c0;
   undefined4 uStack_bc;
   undefined4 uStack_b4;
   undefined4 uStack_b0;
-  int iStack_ac;
-  undefined4 uStack_a8;
-  int **ppiStack_a0;
+  UIButtonBase *pUStack_ac;
+  void *pvStack_a8;
+  void ***pppvStack_a0;
   undefined4 uStack_9c;
   undefined4 uStack_98;
-  undefined4 uStack_94;
+  void *pvStack_94;
   undefined4 uStack_90;
   undefined4 uStack_8c;
   undefined4 uStack_88;
   undefined8 uStack_84;
-  undefined4 uStack_7c;
-  undefined4 uStack_78;
-  int iStack_74;
-  int iStack_70;
-  undefined4 uStack_6c;
-  int *piStack_68;
+  UINumericButton *pUStack_74;
+  UINumeric *pUStack_70;
+  void **ppvStack_68;
   undefined4 uStack_64;
-  undefined4 uStack_60;
+  int iStack_60;
   undefined4 uStack_5c;
-  int iStack_58;
-  undefined4 uStack_54;
-  undefined4 uStack_50;
-  undefined4 uStack_4c;
-  undefined4 uStack_48;
-  undefined4 uStack_44;
-  undefined4 uStack_40;
-  undefined4 uStack_3c;
-  undefined4 uStack_38;
-  int iStack_34;
+  void *apvStack_58 [3];
+  int iStack_4c;
+  void *pvStack_48;
+  float fStack_44;
+  void *apvStack_40 [4];
   
-  iStack_34 = param_5;
-  uStack_44 = 0;
-  uStack_48 = 0;
-  uStack_60 = param_5;
+  fStack_44 = 0.0;
+  pvStack_48 = (void *)0x0;
   uStack_5c = 0;
-  uStack_40 = param_2;
-  uStack_3c = param_3;
-  uStack_38 = param_4;
-  UIClickButton::set_Rect();
-  uVar2 = UnityEngine.Rect::get_x(&uStack_40,0);
-  uVar3 = UnityEngine.Rect::get_width(&uStack_40,0);
-  uVar9 = 0x3f0000003f000000;
-  uVar4 = UnityEngine.Rect::get_y(&uStack_40,0);
-  uVar5 = UnityEngine.Rect::get_height(&uStack_40,0);
-  uVar11 = FloatVectorMult(CONCAT44(uVar3,uVar3),0x3f0000003f000000,2,0x20);
-  uVar10 = FloatVectorMult(CONCAT44(uVar5,uVar5),0x3f0000003f000000,2,0x20);
-  uVar11 = FloatVectorAdd(CONCAT44(uVar2,uVar2),uVar11,2);
-  uVar10 = FloatVectorAdd(CONCAT44(uVar4,uVar4),uVar10,2);
-  UnityEngine.Vector2::_ctor(&uStack_48,(int)uVar11,(int)uVar10,0);
-  uStack_60 = 0;
-  UIControlVisible::SetSpritePosition(param_1,0,uStack_48,uStack_44);
-  uStack_60 = 0;
-  UIControlVisible::SetSpritePosition(param_1,1,uStack_48,uStack_44);
-  uStack_60 = 0;
-  UIControlVisible::SetSpritePosition(param_1,2,uStack_48,uStack_44);
-  iVar8 = *(int *)(param_1 + 0x4c);
-  UIClickButton::get_Rect(&iStack_58,param_1,0);
-  if (iVar8 != 0) {
-    uStack_60 = uStack_4c;
-    piVar6 = (int *)UINumeric::set_Rect(iVar8,iStack_58,uStack_54,uStack_50);
-    return piVar6;
+  apvStack_40[0] = method;
+  UIClickButton::set_Rect((UIClickButton *)__this,value,method);
+  UVar7.m_XMin = UnityEngine.Rect::get_x(value,apvStack_40);
+  UVar7.m_YMin = (float)extraout_var._0_4_;
+  UVar7.m_Width = (float)extraout_var._4_4_;
+  UVar7.m_Height = (float)extraout_var._8_4_;
+  __this_04.m_XMin = UnityEngine.Rect::get_width(UVar7,apvStack_40);
+  __this_04.m_YMin = (float)extraout_var_00._0_4_;
+  __this_04.m_Width = (float)extraout_var_00._4_4_;
+  __this_04.m_Height = (float)extraout_var_00._8_4_;
+  uVar12 = 0x3f0000003f000000;
+  __this_05.m_XMin = UnityEngine.Rect::get_y(__this_04,apvStack_40);
+  __this_05.m_YMin = (float)extraout_var_01._0_4_;
+  __this_05.m_Width = (float)extraout_var_01._4_4_;
+  __this_05.m_Height = (float)extraout_var_01._8_4_;
+  UnityEngine.Rect::get_height(__this_05,apvStack_40);
+  uVar14 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20);
+  uVar13 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20);
+  auVar6._0_8_ = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar14,2);
+  auVar6._8_8_ = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar13,2);
+  UnityEngine.Vector2::_ctor
+            (auVar6._0_8_,(float)auVar6._8_8_,(float)((ulonglong)auVar6._8_8_ >> 0x20),&pvStack_48);
+  iStack_60 = 0;
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,0,auVar6._0_8_,pvStack_48);
+  iStack_60 = 0;
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,1,auVar6._0_8_,pvStack_48);
+  iStack_60 = 0;
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,2,auVar6._0_8_,pvStack_48);
+  __this_03 = __this->m_num;
+  UVar7 = UIClickButton::get_Rect((UIClickButton *)apvStack_58,__this);
+  if (__this_03 != (UINumeric *)0x0) {
+    iStack_60 = iStack_4c;
+    UINumeric::set_Rect(__this_03,UVar7,apvStack_58[0]);
+    return;
   }
-  uVar11 = func_0x00e899f0();
-  uVar3 = (undefined4)((ulonglong)uVar11 >> 0x20);
-  iVar7 = (int)uVar11;
+  __this_00 = (UIButtonBase *)func_0x00e899f0();
+  auVar8._4_12_ = extraout_var_02;
+  auVar8._0_4_ = extraout_s0;
   uStack_64 = 0x8a5a1;
-  uStack_78 = param_5;
   uStack_84 = 0x3f0000003f000000;
   uStack_98 = 0;
-  uStack_7c = uVar2;
-  iStack_74 = param_1;
-  iStack_70 = iVar8;
-  uStack_6c = uVar4;
-  piStack_68 = (int *)((int)register0x00000054 + -8);
-  UIButtonBase::SetSize(iVar7,0,uVar3,extraout_r2);
+  pUStack_74 = __this;
+  pUStack_70 = __this_03;
+  ppvStack_68 = apvStack_40 + 0xe;
+  UIButtonBase::SetSize(__this_00,0,auVar8._0_8_,method_00);
   uStack_98 = 0;
-  UIButtonBase::SetSize(iVar7,1,uVar3,extraout_r2);
-  iVar8 = *(int *)(iVar7 + 0x4c);
-  if (iVar8 != 0) {
+  UIButtonBase::SetSize(__this_00,1,auVar8._0_8_,method_00);
+  if (__this_00[1].monitor != (void *)0x0) {
     uStack_88 = 0;
-    uVar9 = CONCAT44(extraout_r3,extraout_r3);
+    uVar12 = CONCAT44(extraout_r3,extraout_r3);
     uStack_8c = 0;
-    UnityEngine.Vector2::_ctor
-              (&uStack_8c,*(undefined4 *)(iVar8 + 0x50),*(undefined4 *)(iVar8 + 0x58),0);
-    uVar11 = FloatVectorMult(CONCAT44(extraout_s1,uStack_8c),uVar9,2,0x20);
-    iVar8 = *(int *)(iVar7 + 0x4c);
-    uVar10 = FloatVectorMult(CONCAT44(extraout_s3,uStack_88),uVar9,2,0x20);
+    UnityEngine.Vector2::_ctor(auVar8._0_8_,auVar8._8_4_,auVar8._12_4_,&uStack_8c);
+    auVar9._4_12_ = auVar8._4_12_;
+    auVar9._0_4_ = uStack_8c;
+    auVar10._12_4_ = auVar8._12_4_;
+    auVar10._0_8_ = auVar9._0_8_;
+    auVar10._8_4_ = uStack_88;
+    uVar13 = FloatVectorMult(auVar10._0_8_,uVar12,2,0x20);
+    __this_02 = __this_00[1].monitor;
+    uVar14 = FloatVectorMult(auVar10._8_8_,uVar12,2,0x20);
     uStack_90 = 0;
-    uStack_94 = 0;
-    uVar11 = FPToFixed(uVar11,0,0,3,0x20);
-    uVar10 = FPToFixed(uVar10,0,0,3,0x20);
-    uVar11 = FixedToFP(uVar11,0,0,0,0x20);
-    uVar10 = FixedToFP(uVar10,0,0,0,0x20);
-    UnityEngine.Vector2::_ctor(&uStack_94,(int)uVar11,(int)uVar10,0);
-    iVar7 = 0;
-    if (iVar8 != 0) {
+    pvStack_94 = (void *)0x0;
+    uVar13 = FPToFixed(uVar13,0,0,3,0x20);
+    uVar14 = FPToFixed(uVar14,0,0,3,0x20);
+    auVar11._0_8_ = (UnityEngine_Vector2)FixedToFP(uVar13,0,0,0,0x20);
+    auVar11._8_8_ = FixedToFP(uVar14,0,0,0,0x20);
+    UnityEngine.Vector2::_ctor
+              (auVar11._0_8_,(float)auVar11._8_8_,(float)((ulonglong)auVar11._8_8_ >> 0x20),
+               &pvStack_94);
+    __this_00 = (UIButtonBase *)0x0;
+    if (__this_02 != (UIControlVisible *)0x0) {
       uStack_98 = 0;
-      piVar6 = (int *)UIControlVisible::SetSpriteSize(iVar8,0,uStack_94,uStack_90);
-      return piVar6;
+      UIControlVisible::SetSpriteSize(__this_02,0,auVar11._0_8_,pvStack_94);
+      return;
     }
   }
-  uVar11 = func_0x00e899f0();
+  __this_01 = (UIButtonBase *)func_0x00e899f0();
   uVar2 = uStack_98;
+  clip_rect.m_YMin = (float)extraout_var_03._0_4_;
+  clip_rect.m_Width = (float)extraout_var_03._4_4_;
+  clip_rect.m_Height = (float)extraout_var_03._8_4_;
+  clip_rect.m_XMin = extraout_s0_00;
   uStack_9c = 0x8a651;
   uStack_b0 = 0;
   uStack_b4 = 0;
   uStack_c0 = uStack_98;
   uStack_bc = 0;
-  iStack_ac = iVar7;
-  uStack_a8 = uVar3;
-  ppiStack_a0 = &piStack_68;
-  UIButtonBase::SetClip();
-  iVar8 = *(int *)((int)uVar11 + 0x4c);
-  if (iVar8 != 0) {
+  pUStack_ac = __this_00;
+  pvStack_a8 = method_00;
+  pppvStack_a0 = &ppvStack_68;
+  UIButtonBase::SetClip(__this_01,clip_rect,method_01);
+  if (__this_01[1].monitor != (UIControlVisible *)0x0) {
     uStack_c0 = uVar2;
     uStack_bc = 0;
-    piVar6 = (int *)UIControlVisible::SetClip
-                              (iVar8,(int)((ulonglong)uVar11 >> 0x20),extraout_r2_00,extraout_r3_00)
-    ;
-    return piVar6;
+    UIControlVisible::SetClip(__this_01[1].monitor,clip_rect,method_01);
+    return;
   }
-  uVar11 = func_0x00e899f0();
-  iVar8 = (int)((ulonglong)uVar11 >> 0x20);
-  piVar6 = (int *)uVar11;
+  uVar13 = func_0x00e899f0();
+  iVar5 = (int)((ulonglong)uVar13 >> 0x20);
   uStack_c4 = 0x8a691;
-  pppiStack_134 = (int ***)&pppiStack_c8;
+  pppiStack_134 = (int ***)&ppppvStack_c8;
   puStack_12c = auStack_160;
-  iStack_138 = _DAT_0008a7cc + 0x8a6c2;
   puStack_13c = PTR____gxx_personality_sj0_0127c070;
-  iStack_130 = (_DAT_0008a7d0 | 1) + 0x8a6d6;
-  uStack_120 = uVar9;
-  pppiStack_c8 = &ppiStack_a0;
+  puStack_138 = &UNK_01258168;
+  puStack_130 = &UNK_0008a777;
+  uStack_120 = uVar12;
+  ppppvStack_c8 = &pppvStack_a0;
   func_0x00e0bfbc(auStack_154);
-  if (piVar6 != (int *)0x0) {
-    iVar7 = *piVar6;
-    if (((uint)*(byte *)(iVar8 + 0xa8) <= (uint)*(byte *)(iVar7 + 0xa8)) &&
-       (*(int *)(*(int *)(iVar7 + 0x58) + (uint)*(byte *)(iVar8 + 0xa8) * 4 + -4) == iVar8))
-    goto LAB_0008a734;
-    uStack_150 = 0xffffffff;
-    func_0x00e89e94(&iStack_15c,*(undefined4 *)(iVar7 + 0x18),iVar8);
-    uStack_150 = 1;
-    func_0x00e89b0c(iStack_15c);
-    uStack_150 = 2;
-    func_0x00e89944();
-    if ((undefined *)(iStack_15c + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar6 = (int *)(iStack_15c + -4);
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar6);
-        iVar8 = *piVar6;
-        bVar1 = (bool)hasExclusiveAccess(piVar6);
-      } while (!bVar1);
-      *piVar6 = iVar8 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar8 < 1) {
-        func_0x00e0c148((undefined *)(iStack_15c + -0xc),auStack_158);
+  if ((int *)uVar13 != (int *)0x0) {
+    iVar3 = *(int *)uVar13;
+    if (((uint)*(byte *)(iVar3 + 0xa8) < (uint)*(byte *)(iVar5 + 0xa8)) ||
+       (*(int *)(*(int *)(iVar3 + 0x58) + (uint)*(byte *)(iVar5 + 0xa8) * 4 + -4) != iVar5)) {
+      uStack_150 = 0xffffffff;
+      func_0x00e89e94(&iStack_15c,*(undefined4 *)(iVar3 + 0x18),iVar5);
+      uStack_150 = 1;
+      func_0x00e89b0c(iStack_15c);
+      uStack_150 = 2;
+      func_0x00e89944();
+      if ((undefined *)(iStack_15c + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
+        piVar4 = (int *)(iStack_15c + -4);
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar4);
+          iVar5 = *piVar4;
+          bVar1 = (bool)hasExclusiveAccess(piVar4);
+        } while (!bVar1);
+        *piVar4 = iVar5 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar5 < 1) {
+          func_0x00e0c148((undefined *)(iStack_15c + -0xc),auStack_158);
+        }
       }
     }
   }
-  piVar6 = (int *)0x0;
-LAB_0008a734:
   func_0x00e0bfa4(auStack_154);
-  return piVar6;
+  return;
 }
 
 
@@ -805,135 +884,159 @@ LAB_0008a734:
 // void UINumericButton__SetAllSize (UINumericButton_o* __this, UnityEngine_Vector2_o size, float zoom, const MethodInfo* method);
 // RVA 0x865a0
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * UINumericButton::SetAllSize
-                (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+void UINumericButton::SetAllSize
+               (UINumericButton *__this,UnityEngine_Vector2 size,float zoom,void *method)
 
 {
   bool bVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int *piVar4;
-  int iVar5;
-  undefined4 extraout_r2;
-  undefined4 extraout_r3;
-  undefined4 extraout_s1;
+  UnityEngine_Vector2 __this_00;
+  UnityEngine_Vector2 size_00;
+  UnityEngine_Rect clip_rect;
+  UnityEngine_Rect clip_rect_00;
+  UnityEngine_Vector2 UVar2;
+  undefined4 uVar3;
+  UIButtonBase *__this_01;
+  int iVar4;
+  void *method_00;
+  int *piVar5;
+  int iVar6;
+  undefined4 in_r3;
+  UINumeric *__this_02;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s0_03;
+  float extraout_s1;
+  float extraout_s1_00;
+  undefined4 extraout_s1_01;
+  float extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s1_04;
+  float x;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  float y;
   undefined4 extraout_s3;
-  undefined8 unaff_d8;
-  undefined8 uVar6;
+  float extraout_s3_00;
+  float extraout_s3_01;
   undefined8 uVar7;
+  undefined8 uVar8;
   undefined1 auStack_100 [4];
   int iStack_fc;
   undefined1 auStack_f8 [4];
   undefined1 auStack_f4 [4];
   undefined4 uStack_f0;
   undefined *puStack_dc;
-  int iStack_d8;
+  undefined *puStack_d8;
   int ***pppiStack_d4;
-  int iStack_d0;
+  undefined *puStack_d0;
   undefined1 *puStack_cc;
-  undefined8 uStack_c0;
   int **ppiStack_68;
   undefined4 uStack_64;
   undefined4 uStack_60;
   undefined4 uStack_5c;
-  undefined4 uStack_58;
   undefined4 uStack_54;
   int *piStack_40;
   undefined4 uStack_3c;
   undefined4 uStack_38;
-  int iStack_34;
+  void *pvStack_34;
   undefined4 uStack_30;
-  int iStack_2c;
+  undefined4 uStack_2c;
   int iStack_28;
   
   uStack_38 = 0;
-  UIButtonBase::SetSize(param_1,0,param_2,param_3);
+  UIButtonBase::SetSize((UIButtonBase *)__this,0,size,method);
   uStack_38 = 0;
-  UIButtonBase::SetSize(param_1,1,param_2,param_3);
-  iVar3 = *(int *)(param_1 + 0x4c);
-  if (iVar3 != 0) {
+  UVar2.y = extraout_s1;
+  UVar2.x = extraout_s0;
+  UIButtonBase::SetSize((UIButtonBase *)__this,1,UVar2,method);
+  if (__this->m_num != (UINumeric *)0x0) {
     iStack_28 = 0;
-    unaff_d8 = CONCAT44(param_4,param_4);
-    iStack_2c = 0;
-    UnityEngine.Vector2::_ctor
-              (&iStack_2c,*(undefined4 *)(iVar3 + 0x50),*(undefined4 *)(iVar3 + 0x58),0);
-    uVar6 = FloatVectorMult(CONCAT44(extraout_s1,iStack_2c),unaff_d8,2,0x20);
-    iVar3 = *(int *)(param_1 + 0x4c);
-    uVar7 = FloatVectorMult(CONCAT44(extraout_s3,iStack_28),unaff_d8,2,0x20);
+    uStack_2c = 0;
+    __this_00.y = extraout_s1_00;
+    __this_00.x = extraout_s0_00;
+    UnityEngine.Vector2::_ctor(__this_00,x,y,&uStack_2c);
+    uVar7 = FloatVectorMult(CONCAT44(extraout_s1_01,uStack_2c),CONCAT44(in_r3,in_r3),2,0x20);
+    __this_02 = __this->m_num;
+    uVar8 = FloatVectorMult(CONCAT44(extraout_s3,iStack_28),CONCAT44(in_r3,in_r3),2,0x20);
     uStack_30 = 0;
-    iStack_34 = 0;
-    uVar6 = FPToFixed(uVar6,0,0,3,0x20);
+    pvStack_34 = (void *)0x0;
     uVar7 = FPToFixed(uVar7,0,0,3,0x20);
-    uVar6 = FixedToFP(uVar6,0,0,0,0x20);
-    uVar7 = FixedToFP(uVar7,0,0,0,0x20);
-    UnityEngine.Vector2::_ctor(&iStack_34,(int)uVar6,(int)uVar7,0);
-    if (iVar3 != 0) {
+    uVar8 = FPToFixed(uVar8,0,0,3,0x20);
+    UVar2 = (UnityEngine_Vector2)FixedToFP(uVar7,0,0,0,0x20);
+    uVar7 = FixedToFP(uVar8,0,0,0,0x20);
+    UnityEngine.Vector2::_ctor(UVar2,(float)uVar7,(float)((ulonglong)uVar7 >> 0x20),&pvStack_34);
+    if (__this_02 != (UINumeric *)0x0) {
       uStack_38 = 0;
-      piVar4 = (int *)UIControlVisible::SetSpriteSize(iVar3,0,iStack_34,uStack_30);
-      return piVar4;
+      size_00.y = extraout_s1_02;
+      size_00.x = extraout_s0_01;
+      UIControlVisible::SetSpriteSize((UIControlVisible *)__this_02,0,size_00,pvStack_34);
+      return;
     }
   }
-  uVar6 = func_0x00e899f0();
-  uVar2 = uStack_38;
+  __this_01 = (UIButtonBase *)func_0x00e899f0();
+  uVar3 = uStack_38;
   uStack_3c = 0x8a651;
   uStack_54 = 0;
   uStack_60 = uStack_38;
   uStack_5c = 0;
-  uStack_58 = param_4;
+  clip_rect.m_YMin = (float)extraout_s1_03;
+  clip_rect.m_XMin = (float)extraout_s0_02;
+  clip_rect.m_Width = (float)extraout_s2;
+  clip_rect.m_Height = extraout_s3_00;
   piStack_40 = (int *)((int)register0x00000054 + -8);
-  UIButtonBase::SetClip();
-  iVar3 = *(int *)((int)uVar6 + 0x4c);
-  if (iVar3 != 0) {
-    uStack_60 = uVar2;
+  UIButtonBase::SetClip(__this_01,clip_rect,method_00);
+  if (__this_01[1].monitor != (UIControlVisible *)0x0) {
+    uStack_60 = uVar3;
     uStack_5c = 0;
-    piVar4 = (int *)UIControlVisible::SetClip
-                              (iVar3,(int)((ulonglong)uVar6 >> 0x20),extraout_r2,extraout_r3);
-    return piVar4;
+    clip_rect_00.m_YMin = (float)extraout_s1_04;
+    clip_rect_00.m_XMin = (float)extraout_s0_03;
+    clip_rect_00.m_Width = (float)extraout_s2_00;
+    clip_rect_00.m_Height = extraout_s3_01;
+    UIControlVisible::SetClip(__this_01[1].monitor,clip_rect_00,method_00);
+    return;
   }
-  uVar6 = func_0x00e899f0();
-  iVar3 = (int)((ulonglong)uVar6 >> 0x20);
-  piVar4 = (int *)uVar6;
+  uVar7 = func_0x00e899f0();
+  iVar6 = (int)((ulonglong)uVar7 >> 0x20);
   uStack_64 = 0x8a691;
   pppiStack_d4 = &ppiStack_68;
   puStack_cc = auStack_100;
-  iStack_d8 = _DAT_0008a7cc + 0x8a6c2;
   puStack_dc = PTR____gxx_personality_sj0_0127c070;
-  iStack_d0 = (_DAT_0008a7d0 | 1) + 0x8a6d6;
-  uStack_c0 = unaff_d8;
+  puStack_d8 = &UNK_01258168;
+  puStack_d0 = &UNK_0008a777;
   ppiStack_68 = &piStack_40;
   func_0x00e0bfbc(auStack_f4);
-  if (piVar4 != (int *)0x0) {
-    iVar5 = *piVar4;
-    if (((uint)*(byte *)(iVar3 + 0xa8) <= (uint)*(byte *)(iVar5 + 0xa8)) &&
-       (*(int *)(*(int *)(iVar5 + 0x58) + (uint)*(byte *)(iVar3 + 0xa8) * 4 + -4) == iVar3))
-    goto LAB_0008a734;
-    uStack_f0 = 0xffffffff;
-    func_0x00e89e94(&iStack_fc,*(undefined4 *)(iVar5 + 0x18),iVar3);
-    uStack_f0 = 1;
-    func_0x00e89b0c(iStack_fc);
-    uStack_f0 = 2;
-    func_0x00e89944();
-    if ((undefined *)(iStack_fc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar4 = (int *)(iStack_fc + -4);
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar4);
-        iVar3 = *piVar4;
-        bVar1 = (bool)hasExclusiveAccess(piVar4);
-      } while (!bVar1);
-      *piVar4 = iVar3 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar3 < 1) {
-        func_0x00e0c148((undefined *)(iStack_fc + -0xc),auStack_f8);
+  if ((int *)uVar7 != (int *)0x0) {
+    iVar4 = *(int *)uVar7;
+    if (((uint)*(byte *)(iVar4 + 0xa8) < (uint)*(byte *)(iVar6 + 0xa8)) ||
+       (*(int *)(*(int *)(iVar4 + 0x58) + (uint)*(byte *)(iVar6 + 0xa8) * 4 + -4) != iVar6)) {
+      uStack_f0 = 0xffffffff;
+      func_0x00e89e94(&iStack_fc,*(undefined4 *)(iVar4 + 0x18),iVar6);
+      uStack_f0 = 1;
+      func_0x00e89b0c(iStack_fc);
+      uStack_f0 = 2;
+      func_0x00e89944();
+      if ((undefined *)(iStack_fc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
+        piVar5 = (int *)(iStack_fc + -4);
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar5);
+          iVar6 = *piVar5;
+          bVar1 = (bool)hasExclusiveAccess(piVar5);
+        } while (!bVar1);
+        *piVar5 = iVar6 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar6 < 1) {
+          func_0x00e0c148((undefined *)(iStack_fc + -0xc),auStack_f8);
+        }
       }
     }
   }
-  piVar4 = (int *)0x0;
-LAB_0008a734:
   func_0x00e0bfa4(auStack_f4);
-  return piVar4;
+  return;
 }
 
 
@@ -941,16 +1044,14 @@ LAB_0008a734:
 // void UINumericButton__SetClip (UINumericButton_o* __this, UnityEngine_Rect_o clip_rect, const MethodInfo* method);
 // RVA 0x86650
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
-int * UINumericButton::SetClip
-                (int param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4,
-                undefined4 param_5)
+void UINumericButton::SetClip(UINumericButton *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
   bool bVar1;
-  int *piVar2;
-  int iVar3;
+  int iVar2;
+  int *piVar3;
   int iVar4;
   undefined8 uVar5;
   undefined1 auStack_d0 [4];
@@ -959,65 +1060,59 @@ int * UINumericButton::SetClip
   undefined1 auStack_c4 [4];
   undefined4 uStack_c0;
   undefined *puStack_ac;
-  int iStack_a8;
+  undefined *puStack_a8;
   int **ppiStack_a4;
-  int iStack_a0;
+  undefined *puStack_a0;
   undefined1 *puStack_9c;
   int *piStack_30;
   undefined4 uStack_2c;
-  undefined4 uStack_28;
   int iStack_24;
   
-  uStack_28 = param_5;
   iStack_24 = 0;
-  UIButtonBase::SetClip();
-  if (*(int *)(param_1 + 0x4c) != 0) {
-    uStack_28 = param_5;
+  UIButtonBase::SetClip((UIButtonBase *)__this,clip_rect,method);
+  if (__this->m_num != (UINumeric *)0x0) {
     iStack_24 = 0;
-    piVar2 = (int *)UIControlVisible::SetClip(*(int *)(param_1 + 0x4c),param_2,param_3,param_4);
-    return piVar2;
+    UIControlVisible::SetClip((UIControlVisible *)__this->m_num,clip_rect,method);
+    return;
   }
   uVar5 = func_0x00e899f0();
   iVar4 = (int)((ulonglong)uVar5 >> 0x20);
-  piVar2 = (int *)uVar5;
   uStack_2c = 0x8a691;
   ppiStack_a4 = &piStack_30;
   puStack_9c = auStack_d0;
-  iStack_a8 = _DAT_0008a7cc + 0x8a6c2;
   puStack_ac = PTR____gxx_personality_sj0_0127c070;
-  iStack_a0 = (_DAT_0008a7d0 | 1) + 0x8a6d6;
+  puStack_a8 = &UNK_01258168;
+  puStack_a0 = &UNK_0008a777;
   piStack_30 = (int *)((int)register0x00000054 + -8);
   func_0x00e0bfbc(auStack_c4);
-  if (piVar2 != (int *)0x0) {
-    iVar3 = *piVar2;
-    if (((uint)*(byte *)(iVar4 + 0xa8) <= (uint)*(byte *)(iVar3 + 0xa8)) &&
-       (*(int *)(*(int *)(iVar3 + 0x58) + (uint)*(byte *)(iVar4 + 0xa8) * 4 + -4) == iVar4))
-    goto LAB_0008a734;
-    uStack_c0 = 0xffffffff;
-    func_0x00e89e94(&iStack_cc,*(undefined4 *)(iVar3 + 0x18),iVar4);
-    uStack_c0 = 1;
-    func_0x00e89b0c(iStack_cc);
-    uStack_c0 = 2;
-    func_0x00e89944();
-    if ((undefined *)(iStack_cc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
-      piVar2 = (int *)(iStack_cc + -4);
-      DataMemoryBarrier(0x1b);
-      do {
-        ExclusiveAccess(piVar2);
-        iVar4 = *piVar2;
-        bVar1 = (bool)hasExclusiveAccess(piVar2);
-      } while (!bVar1);
-      *piVar2 = iVar4 + -1;
-      DataMemoryBarrier(0x1b);
-      if (iVar4 < 1) {
-        func_0x00e0c148((undefined *)(iStack_cc + -0xc),auStack_c8);
+  if ((int *)uVar5 != (int *)0x0) {
+    iVar2 = *(int *)uVar5;
+    if (((uint)*(byte *)(iVar2 + 0xa8) < (uint)*(byte *)(iVar4 + 0xa8)) ||
+       (*(int *)(*(int *)(iVar2 + 0x58) + (uint)*(byte *)(iVar4 + 0xa8) * 4 + -4) != iVar4)) {
+      uStack_c0 = 0xffffffff;
+      func_0x00e89e94(&iStack_cc,*(undefined4 *)(iVar2 + 0x18),iVar4);
+      uStack_c0 = 1;
+      func_0x00e89b0c(iStack_cc);
+      uStack_c0 = 2;
+      func_0x00e89944();
+      if ((undefined *)(iStack_cc + -0xc) != PTR___ZNSs4_Rep20_S_empty_rep_storageE_0127c390) {
+        piVar3 = (int *)(iStack_cc + -4);
+        DataMemoryBarrier(0x1b);
+        do {
+          ExclusiveAccess(piVar3);
+          iVar4 = *piVar3;
+          bVar1 = (bool)hasExclusiveAccess(piVar3);
+        } while (!bVar1);
+        *piVar3 = iVar4 + -1;
+        DataMemoryBarrier(0x1b);
+        if (iVar4 < 1) {
+          func_0x00e0c148((undefined *)(iStack_cc + -0xc),auStack_c8);
+        }
       }
     }
   }
-  piVar2 = (int *)0x0;
-LAB_0008a734:
   func_0x00e0bfa4(auStack_c4);
-  return piVar2;
+  return;
 }
 
 

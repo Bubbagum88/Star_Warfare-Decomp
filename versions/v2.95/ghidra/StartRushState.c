@@ -1,10 +1,12 @@
 // StartRushState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void StartRushState___ctor (StartRushState_o* __this, const MethodInfo* method);
 // RVA 0x1461c0
 
-void StartRushState::_ctor(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StartRushState::_ctor(StartRushState *__this,void *method)
 
 {
   return;
@@ -15,74 +17,85 @@ void StartRushState::_ctor(void)
 // void StartRushState__NextState (StartRushState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x1461c8
 
-uint StartRushState::NextState(undefined4 param_1,int *param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StartRushState::NextState
+               (StartRushState *__this,Enemy *enemy,float deltaTime,Player *player,void *method)
 
 {
   undefined *puVar1;
   undefined *puVar2;
-  undefined4 uVar3;
-  int iVar4;
-  uint uVar5;
+  bool bVar3;
+  undefined4 uVar4;
+  int iVar5;
+  void *method_00;
+  uint uVar6;
+  float extraout_s0;
+  float extraout_s0_00;
+  float percent;
   undefined4 uStack_1c;
   undefined4 *puStack_18;
   
   if (cRam0141d60c == '\0') {
-    uVar3 = func_0x00e8e7f8(0xe3);
-    *(undefined4 *)PTR_DAT_0127cac4 = uVar3;
-    uVar3 = func_0x00e8e7f8(0x230);
-    *(undefined4 *)PTR_DAT_0127df60 = uVar3;
-    uVar3 = func_0x00e8e7f8(0xc2);
-    *(undefined4 *)PTR_DAT_0127c980 = uVar3;
+    uVar4 = func_0x00e8e7f8(0xe3);
+    *(undefined4 *)PTR_DAT_0127cac4 = uVar4;
+    uVar4 = func_0x00e8e7f8(0x230);
+    *(undefined4 *)PTR_DAT_0127df60 = uVar4;
+    uVar4 = func_0x00e8e7f8(0xc2);
+    *(undefined4 *)PTR_DAT_0127c980 = uVar4;
     cRam0141d60c = '\x01';
+    deltaTime = extraout_s0;
   }
-  if (param_2 == (int *)0x0) {
-    iVar4 = func_0x00e899f0();
-    return (uint)*(byte *)(iVar4 + 0x211);
+  if (enemy == (Enemy *)0x0) {
+    func_0x00e899f0(deltaTime);
+    return;
   }
-  iVar4 = Enemy::get_HP(param_2,0);
-  if (iVar4 < 1) {
-    func_0x00e97d5c(&uStack_1c,0x1f,param_2);
+  iVar5 = Enemy::get_HP(enemy,(void *)0x0);
+  if (iVar5 < 1) {
+    func_0x00e97d5c(&uStack_1c,0x1f,enemy);
     (*(code *)*puStack_18)(uStack_1c);
     puVar2 = PTR_DAT_0127cac4;
     if (((*(byte *)(*(int *)PTR_DAT_0127cac4 + 0xad) & 1) != 0) &&
        (*(int *)(*(int *)PTR_DAT_0127cac4 + 0x60) == 0)) {
       func_0x00e97f1c();
     }
-    uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x14);
-    func_0x00e97d5c(&uStack_1c,0xd,param_2);
-    uVar5 = (*(code *)*puStack_18)(uStack_1c,uVar3);
+    uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 0x14);
+    func_0x00e97d5c(&uStack_1c,0xd,enemy);
+    (*(code *)*puStack_18)(uStack_1c,uVar4);
   }
   else {
-    Enemy::GetTransform(param_2,0);
+    Enemy::GetTransform(enemy,(void *)0x0);
     puVar2 = PTR_DAT_0127df60;
-    uVar5 = *(uint *)PTR_DAT_0127df60;
-    if (((uint)*(byte *)(uVar5 + 0xa8) <= (uint)*(byte *)(*param_2 + 0xa8)) &&
-       (*(uint *)(*(int *)(*param_2 + 0x58) + (uint)*(byte *)(uVar5 + 0xa8) * 4 + -4) == uVar5)) {
-      if (*(char *)((int)param_2 + 0x211) != '\0') {
-        func_0x00e97d5c(&uStack_1c,0x17,param_2);
-        (*(code *)*puStack_18)(uStack_1c);
+    uVar6 = (uint)*(byte *)(*(int *)PTR_DAT_0127df60 + 0xa8);
+    if ((uVar6 <= *(byte *)((int)enemy->klass + 0xa8)) &&
+       (*(int *)(*(int *)((int)enemy->klass + 0x58) + uVar6 * 4 + -4) == *(int *)PTR_DAT_0127df60))
+    {
+      percent = extraout_s0_00;
+      if (*(char *)((int)&enemy[1].spawnCenter.y + 2) != '\0') {
+        func_0x00e97d5c(&uStack_1c,0x17,enemy);
+        percent = (float)(*(code *)*puStack_18)(uStack_1c);
       }
       puVar1 = PTR_DAT_0127c980;
       if (((*(byte *)(*(int *)PTR_DAT_0127c980 + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c980 + 0x60) == 0)) {
-        func_0x00e97f1c();
+        percent = (float)func_0x00e97f1c();
       }
-      uVar5 = Enemy::AnimationPlayed
-                        (param_2,*(undefined4 *)(*(int *)(*(int *)puVar1 + 0x50) + 0xd8),0x3f800000,
-                         0);
-      if (uVar5 == 1) {
-        iVar4 = *(int *)puVar2;
-        if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
+      bVar3 = Enemy::AnimationPlayed
+                        (enemy,*(System_String **)(*(int *)(*(int *)puVar1 + 0x50) + 0xd8),percent,
+                         (void *)0x3f800000);
+      if (bVar3) {
+        iVar5 = *(int *)puVar2;
+        if (((*(byte *)(iVar5 + 0xad) & 1) != 0) && (*(int *)(iVar5 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        uVar3 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 4);
-        func_0x00e97d5c(&uStack_1c,0xd,param_2);
-        (*(code *)*puStack_18)(uStack_1c,uVar3);
-        uVar5 = Tank::OnRush(param_2);
+        uVar4 = *(undefined4 *)(*(int *)(*(int *)puVar2 + 0x50) + 4);
+        func_0x00e97d5c(&uStack_1c,0xd,enemy);
+        (*(code *)*puStack_18)(uStack_1c,uVar4);
+        Tank::OnRush((Tank *)enemy,method_00);
       }
     }
   }
-  return uVar5;
+  return;
 }
 
 
@@ -90,7 +103,9 @@ uint StartRushState::NextState(undefined4 param_1,int *param_2)
 // void StartRushState__OnHit (StartRushState_o* __this, Enemy_o* enemy, const MethodInfo* method);
 // RVA 0x1463d0
 
-void StartRushState::OnHit(void)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void StartRushState::OnHit(StartRushState *__this,Enemy *enemy,void *method)
 
 {
   return;

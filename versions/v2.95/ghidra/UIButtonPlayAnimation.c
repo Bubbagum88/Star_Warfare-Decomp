@@ -1,19 +1,21 @@
 // UIButtonPlayAnimation - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
-// Ghidra decompilation; names applied from Il2CppDumper script.json. Generated, do not edit.
+// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.
 
 // void UIButtonPlayAnimation___ctor (UIButtonPlayAnimation_o* __this, const MethodInfo* method);
 // RVA 0x2afdc
 
-void UIButtonPlayAnimation::_ctor(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::_ctor(UIButtonPlayAnimation *__this,void *method)
 
 {
-  *(undefined4 *)(param_1 + 0x1c) = 1;
+  __this->playDirection = 1;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)(param_1);
+  (*pcRam014249f4)(__this);
   return;
 }
 
@@ -22,10 +24,12 @@ void UIButtonPlayAnimation::_ctor(int param_1)
 // void UIButtonPlayAnimation__Start (UIButtonPlayAnimation_o* __this, const MethodInfo* method);
 // RVA 0x2afe8
 
-void UIButtonPlayAnimation::Start(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::Start(UIButtonPlayAnimation *__this,void *method)
 
 {
-  *(undefined1 *)(param_1 + 0x38) = 1;
+  __this->mStarted = true;
   return;
 }
 
@@ -34,48 +38,52 @@ void UIButtonPlayAnimation::Start(int param_1)
 // void UIButtonPlayAnimation__OnEnable (UIButtonPlayAnimation_o* __this, const MethodInfo* method);
 // RVA 0x2aff0
 
-void UIButtonPlayAnimation::OnEnable(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnEnable(UIButtonPlayAnimation *__this,void *method)
 
 {
   char cVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar2;
+  undefined4 uVar3;
+  UnityEngine_GameObject *go;
   int iVar4;
+  void *method_00;
   bool bVar5;
   
   if (cRam0141be00 == '\0') {
-    uVar2 = func_0x00e8e7f8(0x38);
-    *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
+    uVar3 = func_0x00e8e7f8(0x38);
+    *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
     cRam0141be00 = '\x01';
   }
-  bVar5 = *(char *)(param_1 + 0x38) == '\0';
+  bVar5 = __this->mStarted == false;
   cVar1 = '\0';
   if (!bVar5) {
-    cVar1 = *(char *)(param_1 + 0x39);
+    cVar1 = __this->mHighlighted;
   }
   if (bVar5 || cVar1 == '\0') {
     return;
   }
-  uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
   if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
      (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
     func_0x00e97f1c();
   }
-  iVar3 = UICamera::IsHighlighted(0,uVar2,0);
-  iVar4 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar4 != 1) {
+  bVar5 = UICamera::IsHighlighted((void *)0x0,go,(void *)0x0);
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar2) {
     return;
   }
-  iVar4 = *(int *)(param_1 + 0x18);
+  iVar4 = __this->trigger;
   if (iVar4 != 1) {
     if (iVar4 == 3) {
-      if (iVar3 == 0) goto LAB_0002f0a2;
+      if (!bVar5) goto LAB_0002f0a2;
     }
-    else if (iVar4 != 4 || iVar3 != 0) goto LAB_0002f0a2;
+    else if (iVar4 != 4 || bVar5) goto LAB_0002f0a2;
   }
-  Play(param_1,iVar3);
+  Play(__this,bVar5,method_00);
 LAB_0002f0a2:
-  *(char *)(param_1 + 0x39) = (char)iVar3;
+  __this->mHighlighted = bVar5;
   return;
 }
 
@@ -84,25 +92,29 @@ LAB_0002f0a2:
 // void UIButtonPlayAnimation__OnHover (UIButtonPlayAnimation_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x2b070
 
-void UIButtonPlayAnimation::OnHover(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnHover(UIButtonPlayAnimation *__this,bool isOver,void *method)
 
 {
-  int iVar1;
+  bool bVar1;
+  int iVar2;
+  void *method_00;
   
-  iVar1 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar1 != 1) {
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar1) {
     return;
   }
-  iVar1 = *(int *)(param_1 + 0x18);
-  if (iVar1 != 1) {
-    if (iVar1 == 3) {
-      if (param_2 == 0) goto LAB_0002f0a2;
+  iVar2 = __this->trigger;
+  if (iVar2 != 1) {
+    if (iVar2 == 3) {
+      if (!isOver) goto LAB_0002f0a2;
     }
-    else if (iVar1 != 4 || param_2 != 0) goto LAB_0002f0a2;
+    else if (iVar2 != 4 || isOver) goto LAB_0002f0a2;
   }
-  Play(param_1,param_2);
+  Play(__this,isOver,method_00);
 LAB_0002f0a2:
-  *(char *)(param_1 + 0x39) = (char)param_2;
+  __this->mHighlighted = isOver;
   return;
 }
 
@@ -111,141 +123,162 @@ LAB_0002f0a2:
 // void UIButtonPlayAnimation__Play (UIButtonPlayAnimation_o* __this, bool forward, const MethodInfo* method);
 // RVA 0x2b0a8
 
-void UIButtonPlayAnimation::Play(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::Play(UIButtonPlayAnimation *__this,bool forward,void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  bool bVar2;
+  undefined4 uVar3;
+  UIOrthoCamera *x;
+  UnityEngine_GameObject *y;
+  UnityEngine_Animation *anim;
+  ActiveAnimation *__this_00;
+  UIButtonPlayAnimation *__this_01;
+  uint uVar4;
   int iVar5;
-  int iVar6;
-  undefined4 uVar7;
-  int unaff_r4;
-  int unaff_r5;
-  undefined4 unaff_r6;
+  void *method_00;
+  uint uVar6;
+  int iVar7;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  UnityEngine_GameObject *unaff_r6;
   undefined4 unaff_r7;
-  int unaff_r8;
-  undefined4 uVar8;
+  uint unaff_r8;
+  System_String *pSVar8;
   undefined4 unaff_lr;
   undefined8 uVar9;
   
-  uVar9 = CONCAT44(param_2,param_1);
+  uVar6 = (uint)forward;
   do {
-    iVar5 = (int)((ulonglong)uVar9 >> 0x20);
-    iVar6 = (int)uVar9;
+    uVar4 = uVar6;
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(undefined4 *)((int)register0x00000054 + -8) = unaff_r7;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(int *)((int)register0x00000054 + -0x10) = unaff_r5;
-    *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
-    *(int *)((int)register0x00000054 + -0x18) = unaff_r8;
+    *(UnityEngine_GameObject **)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(undefined4 *)((int)register0x00000054 + -0x14) = unaff_r4;
+    *(uint *)((int)register0x00000054 + -0x18) = unaff_r8;
     if (cRam0141be04 == '\0') {
-      uVar2 = func_0x00e8e7f8(0x38);
-      unaff_r6 = 1;
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
-      uVar2 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-      uVar2 = func_0x00e8e864(0x8000005f);
+      uVar3 = func_0x00e8e7f8(0x38);
+      unaff_r6 = (UnityEngine_GameObject *)0x1;
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+      uVar3 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+      uVar3 = func_0x00e8e864(0x8000005f);
       cRam0141be04 = '\x01';
-      *(undefined4 *)PTR_DAT_0127c65c = uVar2;
+      *(undefined4 *)PTR_DAT_0127c65c = uVar3;
     }
-    iVar3 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar6 + 0x10),0,0);
-    if (iVar3 == 0) {
-      uVar2 = *(undefined4 *)(iVar6 + 0x10);
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
+      x = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                    ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c65c);
+      __this->target = (UnityEngine_Animation *)x;
     }
     else {
-      uVar2 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                        (iVar6,*(undefined4 *)PTR_DAT_0127c65c);
-      *(undefined4 *)(iVar6 + 0x10) = uVar2;
+      x = (UIOrthoCamera *)__this->target;
     }
-    iVar3 = UnityEngine.Object::op_Inequality(0,uVar2,0,0);
+    bVar2 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
     puVar1 = PTR_DAT_0127c7fc;
-    if (iVar3 != 1) {
+    if (!bVar2) {
       return;
     }
-    if (*(char *)(iVar6 + 0x21) != '\0') {
+    if (__this->clearSelection != false) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r6 = UICamera::get_selectedObject(0,0);
-      uVar2 = UnityEngine.Component::get_gameObject(iVar6,0);
-      iVar3 = UnityEngine.Object::op_Equality(0,unaff_r6,uVar2,0);
-      if (iVar3 == 1) {
+      unaff_r6 = UICamera::get_selectedObject((void *)0x0,(void *)0x0);
+      y = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+      bVar2 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)unaff_r6,(UnityEngine_Object *)y,
+                         (void *)0x0);
+      if (bVar2) {
         if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
         {
           func_0x00e97f1c();
         }
-        UICamera::set_selectedObject(0,0,0);
+        UICamera::set_selectedObject((void *)0x0,(UnityEngine_GameObject *)0x0,(void *)0x0);
       }
     }
-    uVar2 = *(undefined4 *)(iVar6 + 0x10);
-    uVar8 = *(undefined4 *)(iVar6 + 0x14);
-    iVar3 = *(int *)(iVar6 + 0x1c);
-    uVar7 = *(undefined4 *)(iVar6 + 0x28);
-    *(undefined4 *)((int)register0x00000054 + -0x24) = *(undefined4 *)(iVar6 + 0x24);
-    *(undefined4 *)((int)register0x00000054 + -0x20) = uVar7;
-    if (iVar5 == 0) {
-      iVar3 = -iVar3;
+    anim = __this->target;
+    pSVar8 = __this->clipName;
+    iVar7 = __this->playDirection;
+    iVar5 = __this->disableWhenFinished;
+    *(int *)((int)register0x00000054 + -0x24) = __this->ifDisabledOnPlay;
+    *(int *)((int)register0x00000054 + -0x20) = iVar5;
+    if (uVar4 == 0) {
+      iVar7 = -iVar7;
     }
-    iVar3 = ActiveAnimation::Play(uVar2,uVar2,uVar8,iVar3);
-    iVar4 = UnityEngine.Object::op_Equality(0,iVar3,0,0);
-    if (iVar4 != 0) {
+    __this_00 = ActiveAnimation::Play
+                          (anim,anim,pSVar8,iVar7,*(int *)((int)register0x00000054 + -0x24),
+                           *(int *)((int)register0x00000054 + -0x20),
+                           *(void **)((int)register0x00000054 + -0x1c));
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this_00,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
       return;
     }
-    if (*(char *)(iVar6 + 0x20) == '\0') {
-      if (iVar3 != 0) goto LAB_0002f1f2;
+    if (__this->resetOnPlay == false) {
+      if (__this_00 != (ActiveAnimation *)0x0) goto LAB_0002f1f2;
     }
-    else if (iVar3 != 0) {
-      ActiveAnimation::Reset(iVar3);
+    else if (__this_00 != (ActiveAnimation *)0x0) {
+      ActiveAnimation::Reset(__this_00,method_00);
 LAB_0002f1f2:
-      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(iVar6 + 0x34);
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar6 + 0x2c),0,0);
-      if (iVar5 == 1) {
-        uVar2 = *(undefined4 *)(iVar6 + 0x30);
+      __this_00->onFinished = __this->onFinished;
+      bVar2 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar2) {
+        pSVar8 = __this->callWhenFinished;
         if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar5 = System.String::IsNullOrEmpty(0,uVar2,0);
-        if (iVar5 == 0) {
-          *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(iVar6 + 0x2c);
-          *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)(iVar6 + 0x30);
+        bVar2 = System.String::IsNullOrEmpty((void *)0x0,pSVar8,(void *)0x0);
+        if (!bVar2) {
+          __this_00->eventReceiver = __this->eventReceiver;
+          __this_00->callWhenFinished = __this->callWhenFinished;
           return;
         }
       }
-      *(undefined4 *)(iVar3 + 0x28) = 0;
+      __this_00->eventReceiver = (UnityEngine_GameObject *)0x0;
       return;
     }
     uVar9 = func_0x00e899f0();
-    iVar4 = (int)((ulonglong)uVar9 >> 0x20);
+    uVar6 = (uint)((ulonglong)uVar9 >> 0x20);
+    __this_01 = (UIButtonPlayAnimation *)uVar9;
     *(undefined4 *)((int)register0x00000054 + -0x28) = 0x2f257;
     *(undefined1 **)((int)register0x00000054 + -0x2c) = (undefined1 *)((int)register0x00000054 + -8)
     ;
-    *(int *)((int)register0x00000054 + -0x30) = iVar3;
-    *(int *)((int)register0x00000054 + -0x34) = iVar6;
-    iVar6 = UnityEngine.Behaviour::get_enabled((int)uVar9,0);
-    if (iVar6 != 1) {
+    *(undefined4 *)((int)register0x00000054 + -0x30) = __this_00;
+    *(undefined4 *)((int)register0x00000054 + -0x34) = __this;
+    bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+    if (!bVar2) {
       return;
     }
-    iVar6 = *(int *)((int)uVar9 + 0x18);
-    if (iVar6 != 2) {
-      if (iVar6 == 5) {
-        if (iVar4 == 0) {
+    iVar7 = __this_01->trigger;
+    if (iVar7 != 2) {
+      if (iVar7 == 5) {
+        if (uVar6 == 0) {
           return;
         }
       }
-      else if (iVar6 != 6 || iVar4 != 0) {
+      else if (iVar7 != 6 || uVar6 != 0) {
         return;
       }
     }
-    unaff_r4 = *(int *)((int)register0x00000054 + -0x34);
-    unaff_r5 = *(int *)((int)register0x00000054 + -0x30);
+    unaff_r4 = *(undefined4 *)((int)register0x00000054 + -0x34);
+    unaff_r5 = *(undefined4 *)((int)register0x00000054 + -0x30);
     unaff_r7 = *(undefined4 *)((int)register0x00000054 + -0x2c);
     unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
-    unaff_r8 = iVar5;
+    __this = __this_01;
+    unaff_r8 = uVar4;
   } while( true );
 }
 
@@ -254,144 +287,164 @@ LAB_0002f1f2:
 // void UIButtonPlayAnimation__OnPress (UIButtonPlayAnimation_o* __this, bool isPressed, const MethodInfo* method);
 // RVA 0x2b258
 
-void UIButtonPlayAnimation::OnPress(undefined4 param_1,undefined4 param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnPress(UIButtonPlayAnimation *__this,bool isPressed,void *method)
 
 {
-  undefined8 uVar1;
-  undefined8 uVar2;
-  undefined *puVar3;
+  undefined *puVar1;
+  uint uVar2;
+  bool bVar3;
+  UIOrthoCamera *x;
+  UnityEngine_GameObject *y;
+  UnityEngine_Animation *anim;
+  UIButtonPlayAnimation *__this_00;
   int iVar4;
   int iVar5;
-  undefined4 uVar6;
-  int iVar7;
-  undefined4 unaff_r4;
+  void *method_00;
+  uint uVar6;
+  UIButtonPlayAnimation *unaff_r4;
+  undefined4 uVar7;
+  ActiveAnimation *unaff_r5;
   undefined4 uVar8;
-  int unaff_r5;
-  int unaff_r6;
+  UnityEngine_GameObject *unaff_r6;
   undefined1 *unaff_r7;
-  undefined4 unaff_r8;
-  undefined4 uVar9;
+  uint unaff_r8;
+  System_String *pSVar9;
   undefined4 unaff_lr;
-  int *piVar10;
+  undefined4 *puVar10;
   undefined8 uVar11;
   
-  uVar2 = CONCAT44(unaff_r8,unaff_r4);
-  uVar11 = CONCAT44(param_2,param_1);
+  uVar2 = (uint)isPressed;
   do {
-    uVar1 = uVar11;
-    iVar7 = (int)((ulonglong)uVar1 >> 0x20);
-    iVar4 = (int)uVar1;
+    uVar6 = uVar2;
+    __this_00 = __this;
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(undefined1 **)((int)register0x00000054 + -8) = unaff_r7;
-    piVar10 = (int *)((int)register0x00000054 + -0xc);
-    *piVar10 = unaff_r5;
-    *(undefined4 *)((int)register0x00000054 + -0x10) = (int)uVar2;
-    iVar5 = UnityEngine.Behaviour::get_enabled(iVar4,0);
-    if (iVar5 != 1) {
+    puVar10 = (undefined4 *)((int)register0x00000054 + -0xc);
+    *puVar10 = unaff_r5;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r4;
+    bVar3 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_00,(void *)0x0);
+    if (!bVar3) {
       return;
     }
-    iVar5 = *(int *)(iVar4 + 0x18);
-    if (iVar5 != 2) {
-      if (iVar5 == 5) {
-        if (iVar7 == 0) {
+    iVar4 = __this_00->trigger;
+    if (iVar4 != 2) {
+      if (iVar4 == 5) {
+        if (uVar6 == 0) {
           return;
         }
       }
-      else if (iVar5 != 6 || iVar7 != 0) {
+      else if (iVar4 != 6 || uVar6 != 0) {
         return;
       }
     }
-    uVar8 = *(undefined4 *)((int)register0x00000054 + -0x10);
-    iVar5 = *piVar10;
+    uVar7 = *(undefined4 *)((int)register0x00000054 + -0x10);
+    uVar8 = *puVar10;
     *(undefined4 *)((int)register0x00000054 + -4) = *(undefined4 *)((int)register0x00000054 + -4);
     *(undefined4 *)((int)register0x00000054 + -8) = *(undefined4 *)((int)register0x00000054 + -8);
-    *piVar10 = unaff_r6;
-    *(int *)((int)register0x00000054 + -0x10) = iVar5;
-    *(undefined4 *)((int)register0x00000054 + -0x14) = uVar8;
+    *puVar10 = unaff_r6;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = uVar8;
+    *(undefined4 *)((int)register0x00000054 + -0x14) = uVar7;
     unaff_r7 = (undefined1 *)((int)register0x00000054 + -8);
-    *(int *)((int)register0x00000054 + -0x18) = (int)((ulonglong)uVar2 >> 0x20);
+    *(uint *)((int)register0x00000054 + -0x18) = unaff_r8;
     if (cRam0141be04 == '\0') {
-      uVar8 = func_0x00e8e7f8(0x38);
-      unaff_r6 = 1;
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar8;
-      uVar8 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar8;
-      uVar8 = func_0x00e8e864(0x8000005f);
+      uVar7 = func_0x00e8e7f8(0x38);
+      unaff_r6 = (UnityEngine_GameObject *)0x1;
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar7;
+      uVar7 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar7;
+      uVar7 = func_0x00e8e864(0x8000005f);
       cRam0141be04 = '\x01';
-      *(undefined4 *)PTR_DAT_0127c65c = uVar8;
+      *(undefined4 *)PTR_DAT_0127c65c = uVar7;
     }
-    iVar5 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar4 + 0x10),0,0);
-    if (iVar5 == 0) {
-      uVar8 = *(undefined4 *)(iVar4 + 0x10);
+    bVar3 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this_00->target,(UnityEngine_Object *)0x0
+                       ,(void *)0x0);
+    if (bVar3) {
+      x = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                    ((UnityEngine_Component *)__this_00,*(void **)PTR_DAT_0127c65c);
+      __this_00->target = (UnityEngine_Animation *)x;
     }
     else {
-      uVar8 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                        (iVar4,*(undefined4 *)PTR_DAT_0127c65c);
-      *(undefined4 *)(iVar4 + 0x10) = uVar8;
+      x = (UIOrthoCamera *)__this_00->target;
     }
-    iVar5 = UnityEngine.Object::op_Inequality(0,uVar8,0,0);
-    puVar3 = PTR_DAT_0127c7fc;
-    if (iVar5 != 1) {
+    bVar3 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+    puVar1 = PTR_DAT_0127c7fc;
+    if (!bVar3) {
       return;
     }
-    if (*(char *)(iVar4 + 0x21) != '\0') {
+    if (__this_00->clearSelection != false) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r6 = UICamera::get_selectedObject(0,0);
-      uVar8 = UnityEngine.Component::get_gameObject(iVar4,0);
-      iVar5 = UnityEngine.Object::op_Equality(0,unaff_r6,uVar8,0);
-      if (iVar5 == 1) {
-        if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar3 + 0x60) == 0))
+      unaff_r6 = UICamera::get_selectedObject((void *)0x0,(void *)0x0);
+      y = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_00,(void *)0x0);
+      bVar3 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)unaff_r6,(UnityEngine_Object *)y,
+                         (void *)0x0);
+      if (bVar3) {
+        if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
         {
           func_0x00e97f1c();
         }
-        UICamera::set_selectedObject(0,0,0);
+        UICamera::set_selectedObject((void *)0x0,(UnityEngine_GameObject *)0x0,(void *)0x0);
       }
     }
-    uVar8 = *(undefined4 *)(iVar4 + 0x10);
-    uVar9 = *(undefined4 *)(iVar4 + 0x14);
-    iVar5 = *(int *)(iVar4 + 0x1c);
-    uVar6 = *(undefined4 *)(iVar4 + 0x28);
-    *(undefined4 *)((int)register0x00000054 + -0x24) = *(undefined4 *)(iVar4 + 0x24);
-    *(undefined4 *)((int)register0x00000054 + -0x20) = uVar6;
-    if (iVar7 == 0) {
-      iVar5 = -iVar5;
+    anim = __this_00->target;
+    pSVar9 = __this_00->clipName;
+    iVar4 = __this_00->playDirection;
+    iVar5 = __this_00->disableWhenFinished;
+    *(int *)((int)register0x00000054 + -0x24) = __this_00->ifDisabledOnPlay;
+    *(int *)((int)register0x00000054 + -0x20) = iVar5;
+    if (uVar6 == 0) {
+      iVar4 = -iVar4;
     }
-    unaff_r5 = ActiveAnimation::Play(uVar8,uVar8,uVar9,iVar5);
-    iVar5 = UnityEngine.Object::op_Equality(0,unaff_r5,0,0);
-    if (iVar5 != 0) {
+    unaff_r5 = ActiveAnimation::Play
+                         (anim,anim,pSVar9,iVar4,*(int *)((int)register0x00000054 + -0x24),
+                          *(int *)((int)register0x00000054 + -0x20),
+                          *(void **)((int)register0x00000054 + -0x1c));
+    bVar3 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)unaff_r5,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar3) {
       return;
     }
-    if (*(char *)(iVar4 + 0x20) == '\0') {
-      if (unaff_r5 != 0) goto LAB_0002f1f2;
+    if (__this_00->resetOnPlay == false) {
+      if (unaff_r5 != (ActiveAnimation *)0x0) goto LAB_0002f1f2;
     }
-    else if (unaff_r5 != 0) {
-      ActiveAnimation::Reset(unaff_r5);
+    else if (unaff_r5 != (ActiveAnimation *)0x0) {
+      ActiveAnimation::Reset(unaff_r5,method_00);
 LAB_0002f1f2:
-      *(undefined4 *)(unaff_r5 + 0x24) = *(undefined4 *)(iVar4 + 0x34);
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar4 + 0x2c),0,0);
-      if (iVar5 == 1) {
-        uVar8 = *(undefined4 *)(iVar4 + 0x30);
+      unaff_r5->onFinished = __this_00->onFinished;
+      bVar3 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this_00->eventReceiver,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar3) {
+        pSVar9 = __this_00->callWhenFinished;
         if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar5 = System.String::IsNullOrEmpty(0,uVar8,0);
-        if (iVar5 == 0) {
-          *(undefined4 *)(unaff_r5 + 0x28) = *(undefined4 *)(iVar4 + 0x2c);
-          *(undefined4 *)(unaff_r5 + 0x2c) = *(undefined4 *)(iVar4 + 0x30);
+        bVar3 = System.String::IsNullOrEmpty((void *)0x0,pSVar9,(void *)0x0);
+        if (!bVar3) {
+          unaff_r5->eventReceiver = __this_00->eventReceiver;
+          unaff_r5->callWhenFinished = __this_00->callWhenFinished;
           return;
         }
       }
-      *(undefined4 *)(unaff_r5 + 0x28) = 0;
+      unaff_r5->eventReceiver = (UnityEngine_GameObject *)0x0;
       return;
     }
     unaff_lr = 0x2f257;
     uVar11 = func_0x00e899f0();
+    __this = (UIButtonPlayAnimation *)uVar11;
+    uVar2 = (uint)((ulonglong)uVar11 >> 0x20);
+    unaff_r4 = __this_00;
+    unaff_r8 = uVar6;
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
-    uVar2 = uVar1;
   } while( true );
 }
 
@@ -400,151 +453,171 @@ LAB_0002f1f2:
 // void UIButtonPlayAnimation__OnClick (UIButtonPlayAnimation_o* __this, const MethodInfo* method);
 // RVA 0x2b294
 
-void UIButtonPlayAnimation::OnClick(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnClick(UIButtonPlayAnimation *__this,void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  bool bVar2;
+  undefined4 uVar3;
+  UIOrthoCamera *x;
+  UnityEngine_GameObject *y;
+  UnityEngine_Animation *anim;
+  ActiveAnimation *__this_00;
+  UIButtonPlayAnimation *__this_01;
+  uint uVar4;
   int iVar5;
   int iVar6;
-  undefined4 uVar7;
-  int unaff_r4;
-  int unaff_r5;
-  undefined4 unaff_r6;
+  void *method_00;
+  int iVar7;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  UnityEngine_GameObject *unaff_r6;
   undefined4 unaff_r7;
   int unaff_r8;
-  undefined4 uVar8;
+  System_String *pSVar8;
   undefined4 unaff_lr;
-  bool bVar9;
-  undefined8 uVar10;
+  undefined8 uVar9;
   
-  iVar5 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  bVar9 = iVar5 == 1;
-  if (bVar9) {
-    iVar5 = *(int *)(param_1 + 0x18);
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  uVar4 = (uint)bVar2;
+  bVar2 = uVar4 == 1;
+  if (bVar2) {
+    uVar4 = __this->trigger;
   }
-  if (!bVar9 || iVar5 != 0) {
+  if (!bVar2 || uVar4 != 0) {
     return;
   }
-  iVar5 = 1;
+  iVar7 = 1;
   do {
-    iVar6 = iVar5;
+    iVar5 = iVar7;
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(undefined4 *)((int)register0x00000054 + -8) = unaff_r7;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(int *)((int)register0x00000054 + -0x10) = unaff_r5;
-    *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
+    *(UnityEngine_GameObject **)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(undefined4 *)((int)register0x00000054 + -0x14) = unaff_r4;
     *(int *)((int)register0x00000054 + -0x18) = unaff_r8;
     if (cRam0141be04 == '\0') {
-      uVar2 = func_0x00e8e7f8(0x38);
-      unaff_r6 = 1;
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
-      uVar2 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-      uVar2 = func_0x00e8e864(0x8000005f);
+      uVar3 = func_0x00e8e7f8(0x38);
+      unaff_r6 = (UnityEngine_GameObject *)0x1;
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+      uVar3 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+      uVar3 = func_0x00e8e864(0x8000005f);
       cRam0141be04 = '\x01';
-      *(undefined4 *)PTR_DAT_0127c65c = uVar2;
+      *(undefined4 *)PTR_DAT_0127c65c = uVar3;
     }
-    iVar5 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar5 == 0) {
-      uVar2 = *(undefined4 *)(param_1 + 0x10);
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
+      x = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                    ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c65c);
+      __this->target = (UnityEngine_Animation *)x;
     }
     else {
-      uVar2 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                        (param_1,*(undefined4 *)PTR_DAT_0127c65c);
-      *(undefined4 *)(param_1 + 0x10) = uVar2;
+      x = (UIOrthoCamera *)__this->target;
     }
-    iVar5 = UnityEngine.Object::op_Inequality(0,uVar2,0,0);
+    bVar2 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
     puVar1 = PTR_DAT_0127c7fc;
-    if (iVar5 != 1) {
+    if (!bVar2) {
       return;
     }
-    if (*(char *)(param_1 + 0x21) != '\0') {
+    if (__this->clearSelection != false) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r6 = UICamera::get_selectedObject(0,0);
-      uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-      iVar5 = UnityEngine.Object::op_Equality(0,unaff_r6,uVar2,0);
-      if (iVar5 == 1) {
+      unaff_r6 = UICamera::get_selectedObject((void *)0x0,(void *)0x0);
+      y = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+      bVar2 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)unaff_r6,(UnityEngine_Object *)y,
+                         (void *)0x0);
+      if (bVar2) {
         if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
         {
           func_0x00e97f1c();
         }
-        UICamera::set_selectedObject(0,0,0);
+        UICamera::set_selectedObject((void *)0x0,(UnityEngine_GameObject *)0x0,(void *)0x0);
       }
     }
-    uVar2 = *(undefined4 *)(param_1 + 0x10);
-    uVar8 = *(undefined4 *)(param_1 + 0x14);
-    iVar5 = *(int *)(param_1 + 0x1c);
-    uVar7 = *(undefined4 *)(param_1 + 0x28);
-    *(undefined4 *)((int)register0x00000054 + -0x24) = *(undefined4 *)(param_1 + 0x24);
-    *(undefined4 *)((int)register0x00000054 + -0x20) = uVar7;
-    if (iVar6 == 0) {
-      iVar5 = -iVar5;
+    anim = __this->target;
+    pSVar8 = __this->clipName;
+    iVar7 = __this->playDirection;
+    iVar6 = __this->disableWhenFinished;
+    *(int *)((int)register0x00000054 + -0x24) = __this->ifDisabledOnPlay;
+    *(int *)((int)register0x00000054 + -0x20) = iVar6;
+    if (iVar5 == 0) {
+      iVar7 = -iVar7;
     }
-    iVar3 = ActiveAnimation::Play(uVar2,uVar2,uVar8,iVar5);
-    iVar5 = UnityEngine.Object::op_Equality(0,iVar3,0,0);
-    if (iVar5 != 0) {
+    __this_00 = ActiveAnimation::Play
+                          (anim,anim,pSVar8,iVar7,*(int *)((int)register0x00000054 + -0x24),
+                           *(int *)((int)register0x00000054 + -0x20),
+                           *(void **)((int)register0x00000054 + -0x1c));
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this_00,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
       return;
     }
-    if (*(char *)(param_1 + 0x20) == '\0') {
-      if (iVar3 != 0) goto LAB_0002f1f2;
+    if (__this->resetOnPlay == false) {
+      if (__this_00 != (ActiveAnimation *)0x0) goto LAB_0002f1f2;
     }
-    else if (iVar3 != 0) {
-      ActiveAnimation::Reset(iVar3);
+    else if (__this_00 != (ActiveAnimation *)0x0) {
+      ActiveAnimation::Reset(__this_00,method_00);
 LAB_0002f1f2:
-      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(param_1 + 0x34);
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x2c),0,0);
-      if (iVar5 == 1) {
-        uVar2 = *(undefined4 *)(param_1 + 0x30);
+      __this_00->onFinished = __this->onFinished;
+      bVar2 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar2) {
+        pSVar8 = __this->callWhenFinished;
         if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar5 = System.String::IsNullOrEmpty(0,uVar2,0);
-        if (iVar5 == 0) {
-          *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(param_1 + 0x2c);
-          *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)(param_1 + 0x30);
+        bVar2 = System.String::IsNullOrEmpty((void *)0x0,pSVar8,(void *)0x0);
+        if (!bVar2) {
+          __this_00->eventReceiver = __this->eventReceiver;
+          __this_00->callWhenFinished = __this->callWhenFinished;
           return;
         }
       }
-      *(undefined4 *)(iVar3 + 0x28) = 0;
+      __this_00->eventReceiver = (UnityEngine_GameObject *)0x0;
       return;
     }
-    uVar10 = func_0x00e899f0();
-    iVar5 = (int)((ulonglong)uVar10 >> 0x20);
-    iVar4 = (int)uVar10;
+    uVar9 = func_0x00e899f0();
+    iVar7 = (int)((ulonglong)uVar9 >> 0x20);
+    __this_01 = (UIButtonPlayAnimation *)uVar9;
     *(undefined4 *)((int)register0x00000054 + -0x28) = 0x2f257;
     *(undefined1 **)((int)register0x00000054 + -0x2c) = (undefined1 *)((int)register0x00000054 + -8)
     ;
-    *(int *)((int)register0x00000054 + -0x30) = iVar3;
-    *(int *)((int)register0x00000054 + -0x34) = param_1;
-    iVar3 = UnityEngine.Behaviour::get_enabled(iVar4,0);
-    if (iVar3 != 1) {
+    *(undefined4 *)((int)register0x00000054 + -0x30) = __this_00;
+    *(undefined4 *)((int)register0x00000054 + -0x34) = __this;
+    bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+    if (!bVar2) {
       return;
     }
-    iVar3 = *(int *)(iVar4 + 0x18);
-    if (iVar3 != 2) {
-      if (iVar3 == 5) {
-        if (iVar5 == 0) {
+    iVar6 = __this_01->trigger;
+    if (iVar6 != 2) {
+      if (iVar6 == 5) {
+        if (iVar7 == 0) {
           return;
         }
       }
-      else if (iVar3 != 6 || iVar5 != 0) {
+      else if (iVar6 != 6 || iVar7 != 0) {
         return;
       }
     }
-    unaff_r4 = *(int *)((int)register0x00000054 + -0x34);
-    unaff_r5 = *(int *)((int)register0x00000054 + -0x30);
+    unaff_r4 = *(undefined4 *)((int)register0x00000054 + -0x34);
+    unaff_r5 = *(undefined4 *)((int)register0x00000054 + -0x30);
     unaff_r7 = *(undefined4 *)((int)register0x00000054 + -0x2c);
     unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
-    param_1 = iVar4;
-    unaff_r8 = iVar6;
+    __this = __this_01;
+    unaff_r8 = iVar5;
   } while( true );
 }
 
@@ -553,151 +626,171 @@ LAB_0002f1f2:
 // void UIButtonPlayAnimation__OnDoubleClick (UIButtonPlayAnimation_o* __this, const MethodInfo* method);
 // RVA 0x2b2b8
 
-void UIButtonPlayAnimation::OnDoubleClick(int param_1)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnDoubleClick(UIButtonPlayAnimation *__this,void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
+  bool bVar2;
+  undefined4 uVar3;
+  UIOrthoCamera *x;
+  UnityEngine_GameObject *y;
+  UnityEngine_Animation *anim;
+  ActiveAnimation *__this_00;
+  UIButtonPlayAnimation *__this_01;
+  uint uVar4;
   int iVar5;
   int iVar6;
-  undefined4 uVar7;
-  int unaff_r4;
-  int unaff_r5;
-  undefined4 unaff_r6;
+  void *method_00;
+  int iVar7;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  UnityEngine_GameObject *unaff_r6;
   undefined4 unaff_r7;
   int unaff_r8;
-  undefined4 uVar8;
+  System_String *pSVar8;
   undefined4 unaff_lr;
-  bool bVar9;
-  undefined8 uVar10;
+  undefined8 uVar9;
   
-  iVar5 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  bVar9 = iVar5 == 1;
-  if (bVar9) {
-    iVar5 = *(int *)(param_1 + 0x18);
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  uVar4 = (uint)bVar2;
+  bVar2 = uVar4 == 1;
+  if (bVar2) {
+    uVar4 = __this->trigger;
   }
-  if (!bVar9 || iVar5 != 10) {
+  if (!bVar2 || uVar4 != 10) {
     return;
   }
-  iVar5 = 1;
+  iVar7 = 1;
   do {
-    iVar6 = iVar5;
+    iVar5 = iVar7;
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(undefined4 *)((int)register0x00000054 + -8) = unaff_r7;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(int *)((int)register0x00000054 + -0x10) = unaff_r5;
-    *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
+    *(UnityEngine_GameObject **)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(undefined4 *)((int)register0x00000054 + -0x14) = unaff_r4;
     *(int *)((int)register0x00000054 + -0x18) = unaff_r8;
     if (cRam0141be04 == '\0') {
-      uVar2 = func_0x00e8e7f8(0x38);
-      unaff_r6 = 1;
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
-      uVar2 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-      uVar2 = func_0x00e8e864(0x8000005f);
+      uVar3 = func_0x00e8e7f8(0x38);
+      unaff_r6 = (UnityEngine_GameObject *)0x1;
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+      uVar3 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+      uVar3 = func_0x00e8e864(0x8000005f);
       cRam0141be04 = '\x01';
-      *(undefined4 *)PTR_DAT_0127c65c = uVar2;
+      *(undefined4 *)PTR_DAT_0127c65c = uVar3;
     }
-    iVar5 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar5 == 0) {
-      uVar2 = *(undefined4 *)(param_1 + 0x10);
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
+      x = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                    ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c65c);
+      __this->target = (UnityEngine_Animation *)x;
     }
     else {
-      uVar2 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                        (param_1,*(undefined4 *)PTR_DAT_0127c65c);
-      *(undefined4 *)(param_1 + 0x10) = uVar2;
+      x = (UIOrthoCamera *)__this->target;
     }
-    iVar5 = UnityEngine.Object::op_Inequality(0,uVar2,0,0);
+    bVar2 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
     puVar1 = PTR_DAT_0127c7fc;
-    if (iVar5 != 1) {
+    if (!bVar2) {
       return;
     }
-    if (*(char *)(param_1 + 0x21) != '\0') {
+    if (__this->clearSelection != false) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r6 = UICamera::get_selectedObject(0,0);
-      uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-      iVar5 = UnityEngine.Object::op_Equality(0,unaff_r6,uVar2,0);
-      if (iVar5 == 1) {
+      unaff_r6 = UICamera::get_selectedObject((void *)0x0,(void *)0x0);
+      y = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+      bVar2 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)unaff_r6,(UnityEngine_Object *)y,
+                         (void *)0x0);
+      if (bVar2) {
         if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
         {
           func_0x00e97f1c();
         }
-        UICamera::set_selectedObject(0,0,0);
+        UICamera::set_selectedObject((void *)0x0,(UnityEngine_GameObject *)0x0,(void *)0x0);
       }
     }
-    uVar2 = *(undefined4 *)(param_1 + 0x10);
-    uVar8 = *(undefined4 *)(param_1 + 0x14);
-    iVar5 = *(int *)(param_1 + 0x1c);
-    uVar7 = *(undefined4 *)(param_1 + 0x28);
-    *(undefined4 *)((int)register0x00000054 + -0x24) = *(undefined4 *)(param_1 + 0x24);
-    *(undefined4 *)((int)register0x00000054 + -0x20) = uVar7;
-    if (iVar6 == 0) {
-      iVar5 = -iVar5;
+    anim = __this->target;
+    pSVar8 = __this->clipName;
+    iVar7 = __this->playDirection;
+    iVar6 = __this->disableWhenFinished;
+    *(int *)((int)register0x00000054 + -0x24) = __this->ifDisabledOnPlay;
+    *(int *)((int)register0x00000054 + -0x20) = iVar6;
+    if (iVar5 == 0) {
+      iVar7 = -iVar7;
     }
-    iVar3 = ActiveAnimation::Play(uVar2,uVar2,uVar8,iVar5);
-    iVar5 = UnityEngine.Object::op_Equality(0,iVar3,0,0);
-    if (iVar5 != 0) {
+    __this_00 = ActiveAnimation::Play
+                          (anim,anim,pSVar8,iVar7,*(int *)((int)register0x00000054 + -0x24),
+                           *(int *)((int)register0x00000054 + -0x20),
+                           *(void **)((int)register0x00000054 + -0x1c));
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this_00,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
       return;
     }
-    if (*(char *)(param_1 + 0x20) == '\0') {
-      if (iVar3 != 0) goto LAB_0002f1f2;
+    if (__this->resetOnPlay == false) {
+      if (__this_00 != (ActiveAnimation *)0x0) goto LAB_0002f1f2;
     }
-    else if (iVar3 != 0) {
-      ActiveAnimation::Reset(iVar3);
+    else if (__this_00 != (ActiveAnimation *)0x0) {
+      ActiveAnimation::Reset(__this_00,method_00);
 LAB_0002f1f2:
-      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(param_1 + 0x34);
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x2c),0,0);
-      if (iVar5 == 1) {
-        uVar2 = *(undefined4 *)(param_1 + 0x30);
+      __this_00->onFinished = __this->onFinished;
+      bVar2 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar2) {
+        pSVar8 = __this->callWhenFinished;
         if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar5 = System.String::IsNullOrEmpty(0,uVar2,0);
-        if (iVar5 == 0) {
-          *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(param_1 + 0x2c);
-          *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)(param_1 + 0x30);
+        bVar2 = System.String::IsNullOrEmpty((void *)0x0,pSVar8,(void *)0x0);
+        if (!bVar2) {
+          __this_00->eventReceiver = __this->eventReceiver;
+          __this_00->callWhenFinished = __this->callWhenFinished;
           return;
         }
       }
-      *(undefined4 *)(iVar3 + 0x28) = 0;
+      __this_00->eventReceiver = (UnityEngine_GameObject *)0x0;
       return;
     }
-    uVar10 = func_0x00e899f0();
-    iVar5 = (int)((ulonglong)uVar10 >> 0x20);
-    iVar4 = (int)uVar10;
+    uVar9 = func_0x00e899f0();
+    iVar7 = (int)((ulonglong)uVar9 >> 0x20);
+    __this_01 = (UIButtonPlayAnimation *)uVar9;
     *(undefined4 *)((int)register0x00000054 + -0x28) = 0x2f257;
     *(undefined1 **)((int)register0x00000054 + -0x2c) = (undefined1 *)((int)register0x00000054 + -8)
     ;
-    *(int *)((int)register0x00000054 + -0x30) = iVar3;
-    *(int *)((int)register0x00000054 + -0x34) = param_1;
-    iVar3 = UnityEngine.Behaviour::get_enabled(iVar4,0);
-    if (iVar3 != 1) {
+    *(undefined4 *)((int)register0x00000054 + -0x30) = __this_00;
+    *(undefined4 *)((int)register0x00000054 + -0x34) = __this;
+    bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+    if (!bVar2) {
       return;
     }
-    iVar3 = *(int *)(iVar4 + 0x18);
-    if (iVar3 != 2) {
-      if (iVar3 == 5) {
-        if (iVar5 == 0) {
+    iVar6 = __this_01->trigger;
+    if (iVar6 != 2) {
+      if (iVar6 == 5) {
+        if (iVar7 == 0) {
           return;
         }
       }
-      else if (iVar3 != 6 || iVar5 != 0) {
+      else if (iVar6 != 6 || iVar7 != 0) {
         return;
       }
     }
-    unaff_r4 = *(int *)((int)register0x00000054 + -0x34);
-    unaff_r5 = *(int *)((int)register0x00000054 + -0x30);
+    unaff_r4 = *(undefined4 *)((int)register0x00000054 + -0x34);
+    unaff_r5 = *(undefined4 *)((int)register0x00000054 + -0x30);
     unaff_r7 = *(undefined4 *)((int)register0x00000054 + -0x2c);
     unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
-    param_1 = iVar4;
-    unaff_r8 = iVar6;
+    __this = __this_01;
+    unaff_r8 = iVar5;
   } while( true );
 }
 
@@ -706,299 +799,159 @@ LAB_0002f1f2:
 // void UIButtonPlayAnimation__OnSelect (UIButtonPlayAnimation_o* __this, bool isSelected, const MethodInfo* method);
 // RVA 0x2b2dc
 
-void UIButtonPlayAnimation::OnSelect(int param_1,int param_2)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnSelect(UIButtonPlayAnimation *__this,bool isSelected,void *method)
 
 {
   undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
+  bool bVar2;
+  undefined4 uVar3;
+  UIOrthoCamera *x;
+  UnityEngine_GameObject *y;
+  UnityEngine_Animation *anim;
+  ActiveAnimation *__this_00;
+  UIButtonPlayAnimation *__this_01;
   int iVar4;
   int iVar5;
   int iVar6;
-  undefined4 uVar7;
-  int unaff_r4;
-  int unaff_r5;
-  undefined4 unaff_r6;
+  void *method_00;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  UnityEngine_GameObject *unaff_r6;
   undefined4 unaff_r7;
   int unaff_r8;
-  undefined4 uVar8;
+  System_String *pSVar7;
   undefined4 unaff_lr;
-  undefined8 uVar9;
+  undefined8 uVar8;
   
-  iVar5 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar5 != 1) {
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar2) {
     return;
   }
-  iVar5 = *(int *)(param_1 + 0x18);
-  if (iVar5 != 0xb) {
-    if (iVar5 == 0xc) {
-      if (param_2 == 0) {
+  iVar4 = __this->trigger;
+  if (iVar4 != 0xb) {
+    if (iVar4 == 0xc) {
+      if (!isSelected) {
         return;
       }
     }
-    else if (iVar5 != 0xd || param_2 != 0) {
+    else if (iVar4 != 0xd || isSelected) {
       return;
     }
   }
-  iVar5 = 1;
+  iVar4 = 1;
   do {
-    iVar6 = iVar5;
+    iVar5 = iVar4;
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
     *(undefined4 *)((int)register0x00000054 + -8) = unaff_r7;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(int *)((int)register0x00000054 + -0x10) = unaff_r5;
-    *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
+    *(UnityEngine_GameObject **)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(undefined4 *)((int)register0x00000054 + -0x14) = unaff_r4;
     *(int *)((int)register0x00000054 + -0x18) = unaff_r8;
     if (cRam0141be04 == '\0') {
-      uVar2 = func_0x00e8e7f8(0x38);
-      unaff_r6 = 1;
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
-      uVar2 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-      uVar2 = func_0x00e8e864(0x8000005f);
+      uVar3 = func_0x00e8e7f8(0x38);
+      unaff_r6 = (UnityEngine_GameObject *)0x1;
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+      uVar3 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+      uVar3 = func_0x00e8e864(0x8000005f);
       cRam0141be04 = '\x01';
-      *(undefined4 *)PTR_DAT_0127c65c = uVar2;
+      *(undefined4 *)PTR_DAT_0127c65c = uVar3;
     }
-    iVar5 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(param_1 + 0x10),0,0);
-    if (iVar5 == 0) {
-      uVar2 = *(undefined4 *)(param_1 + 0x10);
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
+      x = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                    ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c65c);
+      __this->target = (UnityEngine_Animation *)x;
     }
     else {
-      uVar2 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                        (param_1,*(undefined4 *)PTR_DAT_0127c65c);
-      *(undefined4 *)(param_1 + 0x10) = uVar2;
+      x = (UIOrthoCamera *)__this->target;
     }
-    iVar5 = UnityEngine.Object::op_Inequality(0,uVar2,0,0);
+    bVar2 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
     puVar1 = PTR_DAT_0127c7fc;
-    if (iVar5 != 1) {
+    if (!bVar2) {
       return;
     }
-    if (*(char *)(param_1 + 0x21) != '\0') {
+    if (__this->clearSelection != false) {
       if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
          (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
         func_0x00e97f1c();
       }
-      unaff_r6 = UICamera::get_selectedObject(0,0);
-      uVar2 = UnityEngine.Component::get_gameObject(param_1,0);
-      iVar5 = UnityEngine.Object::op_Equality(0,unaff_r6,uVar2,0);
-      if (iVar5 == 1) {
+      unaff_r6 = UICamera::get_selectedObject((void *)0x0,(void *)0x0);
+      y = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+      bVar2 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)unaff_r6,(UnityEngine_Object *)y,
+                         (void *)0x0);
+      if (bVar2) {
         if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
         {
           func_0x00e97f1c();
         }
-        UICamera::set_selectedObject(0,0,0);
+        UICamera::set_selectedObject((void *)0x0,(UnityEngine_GameObject *)0x0,(void *)0x0);
       }
     }
-    uVar2 = *(undefined4 *)(param_1 + 0x10);
-    uVar8 = *(undefined4 *)(param_1 + 0x14);
-    iVar5 = *(int *)(param_1 + 0x1c);
-    uVar7 = *(undefined4 *)(param_1 + 0x28);
-    *(undefined4 *)((int)register0x00000054 + -0x24) = *(undefined4 *)(param_1 + 0x24);
-    *(undefined4 *)((int)register0x00000054 + -0x20) = uVar7;
-    if (iVar6 == 0) {
-      iVar5 = -iVar5;
-    }
-    iVar3 = ActiveAnimation::Play(uVar2,uVar2,uVar8,iVar5);
-    iVar5 = UnityEngine.Object::op_Equality(0,iVar3,0,0);
-    if (iVar5 != 0) {
-      return;
-    }
-    if (*(char *)(param_1 + 0x20) == '\0') {
-      if (iVar3 != 0) goto LAB_0002f1f2;
-    }
-    else if (iVar3 != 0) {
-      ActiveAnimation::Reset(iVar3);
-LAB_0002f1f2:
-      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(param_1 + 0x34);
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(param_1 + 0x2c),0,0);
-      if (iVar5 == 1) {
-        uVar2 = *(undefined4 *)(param_1 + 0x30);
-        if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
-           (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
-          func_0x00e97f1c();
-        }
-        iVar5 = System.String::IsNullOrEmpty(0,uVar2,0);
-        if (iVar5 == 0) {
-          *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(param_1 + 0x2c);
-          *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)(param_1 + 0x30);
-          return;
-        }
-      }
-      *(undefined4 *)(iVar3 + 0x28) = 0;
-      return;
-    }
-    uVar9 = func_0x00e899f0();
-    iVar5 = (int)((ulonglong)uVar9 >> 0x20);
-    iVar4 = (int)uVar9;
-    *(undefined4 *)((int)register0x00000054 + -0x28) = 0x2f257;
-    *(undefined1 **)((int)register0x00000054 + -0x2c) = (undefined1 *)((int)register0x00000054 + -8)
-    ;
-    *(int *)((int)register0x00000054 + -0x30) = iVar3;
-    *(int *)((int)register0x00000054 + -0x34) = param_1;
-    iVar3 = UnityEngine.Behaviour::get_enabled(iVar4,0);
-    if (iVar3 != 1) {
-      return;
-    }
-    iVar3 = *(int *)(iVar4 + 0x18);
-    if (iVar3 != 2) {
-      if (iVar3 == 5) {
-        if (iVar5 == 0) {
-          return;
-        }
-      }
-      else if (iVar3 != 6 || iVar5 != 0) {
-        return;
-      }
-    }
-    unaff_r4 = *(int *)((int)register0x00000054 + -0x34);
-    unaff_r5 = *(int *)((int)register0x00000054 + -0x30);
-    unaff_r7 = *(undefined4 *)((int)register0x00000054 + -0x2c);
-    unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
-    param_1 = iVar4;
-    unaff_r8 = iVar6;
-  } while( true );
-}
-
-
-
-// void UIButtonPlayAnimation__OnActivate (UIButtonPlayAnimation_o* __this, bool isActive, const MethodInfo* method);
-// RVA 0x2b318
-
-void UIButtonPlayAnimation::OnActivate(int param_1,int param_2)
-
-{
-  undefined *puVar1;
-  undefined4 uVar2;
-  int iVar3;
-  int iVar4;
-  int iVar5;
-  int iVar6;
-  undefined4 uVar7;
-  int unaff_r4;
-  int unaff_r5;
-  undefined4 unaff_r6;
-  undefined4 unaff_r7;
-  int unaff_r8;
-  undefined4 uVar8;
-  undefined4 unaff_lr;
-  undefined8 uVar9;
-  
-  uVar9 = CONCAT44(param_2,param_1);
-  iVar6 = UnityEngine.Behaviour::get_enabled(param_1,0);
-  if (iVar6 != 1) {
-    return;
-  }
-  iVar6 = *(int *)(param_1 + 0x18);
-  if (iVar6 != 7) {
-    if (iVar6 == 8) {
-      if (param_2 == 0) {
-        return;
-      }
-    }
-    else if (iVar6 != 9 || param_2 != 0) {
-      return;
-    }
-  }
-  do {
-    iVar5 = (int)((ulonglong)uVar9 >> 0x20);
-    iVar6 = (int)uVar9;
-    *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
-    *(undefined4 *)((int)register0x00000054 + -8) = unaff_r7;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r6;
-    *(int *)((int)register0x00000054 + -0x10) = unaff_r5;
-    *(int *)((int)register0x00000054 + -0x14) = unaff_r4;
-    *(int *)((int)register0x00000054 + -0x18) = unaff_r8;
-    if (cRam0141be04 == '\0') {
-      uVar2 = func_0x00e8e7f8(0x38);
-      unaff_r6 = 1;
-      *(undefined4 *)PTR_DAT_0127c7fc = uVar2;
-      uVar2 = func_0x00e8e7f8(1);
-      *(undefined4 *)PTR_DAT_0127c380 = uVar2;
-      uVar2 = func_0x00e8e864(0x8000005f);
-      cRam0141be04 = '\x01';
-      *(undefined4 *)PTR_DAT_0127c65c = uVar2;
-    }
-    iVar3 = UnityEngine.Object::op_Equality(0,*(undefined4 *)(iVar6 + 0x10),0,0);
-    if (iVar3 == 0) {
-      uVar2 = *(undefined4 *)(iVar6 + 0x10);
-    }
-    else {
-      uVar2 = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
-                        (iVar6,*(undefined4 *)PTR_DAT_0127c65c);
-      *(undefined4 *)(iVar6 + 0x10) = uVar2;
-    }
-    iVar3 = UnityEngine.Object::op_Inequality(0,uVar2,0,0);
-    puVar1 = PTR_DAT_0127c7fc;
-    if (iVar3 != 1) {
-      return;
-    }
-    if (*(char *)(iVar6 + 0x21) != '\0') {
-      if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
-         (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
-        func_0x00e97f1c();
-      }
-      unaff_r6 = UICamera::get_selectedObject(0,0);
-      uVar2 = UnityEngine.Component::get_gameObject(iVar6,0);
-      iVar3 = UnityEngine.Object::op_Equality(0,unaff_r6,uVar2,0);
-      if (iVar3 == 1) {
-        if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
-        {
-          func_0x00e97f1c();
-        }
-        UICamera::set_selectedObject(0,0,0);
-      }
-    }
-    uVar2 = *(undefined4 *)(iVar6 + 0x10);
-    uVar8 = *(undefined4 *)(iVar6 + 0x14);
-    iVar3 = *(int *)(iVar6 + 0x1c);
-    uVar7 = *(undefined4 *)(iVar6 + 0x28);
-    *(undefined4 *)((int)register0x00000054 + -0x24) = *(undefined4 *)(iVar6 + 0x24);
-    *(undefined4 *)((int)register0x00000054 + -0x20) = uVar7;
+    anim = __this->target;
+    pSVar7 = __this->clipName;
+    iVar4 = __this->playDirection;
+    iVar6 = __this->disableWhenFinished;
+    *(int *)((int)register0x00000054 + -0x24) = __this->ifDisabledOnPlay;
+    *(int *)((int)register0x00000054 + -0x20) = iVar6;
     if (iVar5 == 0) {
-      iVar3 = -iVar3;
+      iVar4 = -iVar4;
     }
-    iVar3 = ActiveAnimation::Play(uVar2,uVar2,uVar8,iVar3);
-    iVar4 = UnityEngine.Object::op_Equality(0,iVar3,0,0);
-    if (iVar4 != 0) {
+    __this_00 = ActiveAnimation::Play
+                          (anim,anim,pSVar7,iVar4,*(int *)((int)register0x00000054 + -0x24),
+                           *(int *)((int)register0x00000054 + -0x20),
+                           *(void **)((int)register0x00000054 + -0x1c));
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this_00,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
       return;
     }
-    if (*(char *)(iVar6 + 0x20) == '\0') {
-      if (iVar3 != 0) goto LAB_0002f1f2;
+    if (__this->resetOnPlay == false) {
+      if (__this_00 != (ActiveAnimation *)0x0) goto LAB_0002f1f2;
     }
-    else if (iVar3 != 0) {
-      ActiveAnimation::Reset(iVar3);
+    else if (__this_00 != (ActiveAnimation *)0x0) {
+      ActiveAnimation::Reset(__this_00,method_00);
 LAB_0002f1f2:
-      *(undefined4 *)(iVar3 + 0x24) = *(undefined4 *)(iVar6 + 0x34);
-      iVar5 = UnityEngine.Object::op_Inequality(0,*(undefined4 *)(iVar6 + 0x2c),0,0);
-      if (iVar5 == 1) {
-        uVar2 = *(undefined4 *)(iVar6 + 0x30);
+      __this_00->onFinished = __this->onFinished;
+      bVar2 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar2) {
+        pSVar7 = __this->callWhenFinished;
         if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
            (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
           func_0x00e97f1c();
         }
-        iVar5 = System.String::IsNullOrEmpty(0,uVar2,0);
-        if (iVar5 == 0) {
-          *(undefined4 *)(iVar3 + 0x28) = *(undefined4 *)(iVar6 + 0x2c);
-          *(undefined4 *)(iVar3 + 0x2c) = *(undefined4 *)(iVar6 + 0x30);
+        bVar2 = System.String::IsNullOrEmpty((void *)0x0,pSVar7,(void *)0x0);
+        if (!bVar2) {
+          __this_00->eventReceiver = __this->eventReceiver;
+          __this_00->callWhenFinished = __this->callWhenFinished;
           return;
         }
       }
-      *(undefined4 *)(iVar3 + 0x28) = 0;
+      __this_00->eventReceiver = (UnityEngine_GameObject *)0x0;
       return;
     }
-    uVar9 = func_0x00e899f0();
-    iVar4 = (int)((ulonglong)uVar9 >> 0x20);
+    uVar8 = func_0x00e899f0();
+    iVar4 = (int)((ulonglong)uVar8 >> 0x20);
+    __this_01 = (UIButtonPlayAnimation *)uVar8;
     *(undefined4 *)((int)register0x00000054 + -0x28) = 0x2f257;
     *(undefined1 **)((int)register0x00000054 + -0x2c) = (undefined1 *)((int)register0x00000054 + -8)
     ;
-    *(int *)((int)register0x00000054 + -0x30) = iVar3;
-    *(int *)((int)register0x00000054 + -0x34) = iVar6;
-    iVar6 = UnityEngine.Behaviour::get_enabled((int)uVar9,0);
-    if (iVar6 != 1) {
+    *(undefined4 *)((int)register0x00000054 + -0x30) = __this_00;
+    *(undefined4 *)((int)register0x00000054 + -0x34) = __this;
+    bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+    if (!bVar2) {
       return;
     }
-    iVar6 = *(int *)((int)uVar9 + 0x18);
+    iVar6 = __this_01->trigger;
     if (iVar6 != 2) {
       if (iVar6 == 5) {
         if (iVar4 == 0) {
@@ -1009,12 +962,192 @@ LAB_0002f1f2:
         return;
       }
     }
-    unaff_r4 = *(int *)((int)register0x00000054 + -0x34);
-    unaff_r5 = *(int *)((int)register0x00000054 + -0x30);
+    unaff_r4 = *(undefined4 *)((int)register0x00000054 + -0x34);
+    unaff_r5 = *(undefined4 *)((int)register0x00000054 + -0x30);
     unaff_r7 = *(undefined4 *)((int)register0x00000054 + -0x2c);
     unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
     register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
+    __this = __this_01;
     unaff_r8 = iVar5;
+  } while( true );
+}
+
+
+
+// void UIButtonPlayAnimation__OnActivate (UIButtonPlayAnimation_o* __this, bool isActive, const MethodInfo* method);
+// RVA 0x2b318
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIButtonPlayAnimation::OnActivate(UIButtonPlayAnimation *__this,bool isActive,void *method)
+
+{
+  undefined *puVar1;
+  bool bVar2;
+  undefined4 uVar3;
+  UIOrthoCamera *x;
+  UnityEngine_GameObject *y;
+  UnityEngine_Animation *anim;
+  ActiveAnimation *__this_00;
+  UIButtonPlayAnimation *__this_01;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  void *method_00;
+  uint uVar7;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  UnityEngine_GameObject *unaff_r6;
+  undefined4 unaff_r7;
+  uint unaff_r8;
+  System_String *pSVar8;
+  undefined4 unaff_lr;
+  undefined8 uVar9;
+  
+  uVar7 = (uint)isActive;
+  bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar2) {
+    return;
+  }
+  iVar4 = __this->trigger;
+  if (iVar4 != 7) {
+    if (iVar4 == 8) {
+      if (uVar7 == 0) {
+        return;
+      }
+    }
+    else if (iVar4 != 9 || uVar7 != 0) {
+      return;
+    }
+  }
+  do {
+    uVar5 = uVar7;
+    *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
+    *(undefined4 *)((int)register0x00000054 + -8) = unaff_r7;
+    *(UnityEngine_GameObject **)((int)register0x00000054 + -0xc) = unaff_r6;
+    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r5;
+    *(undefined4 *)((int)register0x00000054 + -0x14) = unaff_r4;
+    *(uint *)((int)register0x00000054 + -0x18) = unaff_r8;
+    if (cRam0141be04 == '\0') {
+      uVar3 = func_0x00e8e7f8(0x38);
+      unaff_r6 = (UnityEngine_GameObject *)0x1;
+      *(undefined4 *)PTR_DAT_0127c7fc = uVar3;
+      uVar3 = func_0x00e8e7f8(1);
+      *(undefined4 *)PTR_DAT_0127c380 = uVar3;
+      uVar3 = func_0x00e8e864(0x8000005f);
+      cRam0141be04 = '\x01';
+      *(undefined4 *)PTR_DAT_0127c65c = uVar3;
+    }
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this->target,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
+      x = UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                    ((UnityEngine_Component *)__this,*(void **)PTR_DAT_0127c65c);
+      __this->target = (UnityEngine_Animation *)x;
+    }
+    else {
+      x = (UIOrthoCamera *)__this->target;
+    }
+    bVar2 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+    puVar1 = PTR_DAT_0127c7fc;
+    if (!bVar2) {
+      return;
+    }
+    if (__this->clearSelection != false) {
+      if (((*(byte *)(*(int *)PTR_DAT_0127c7fc + 0xad) & 1) != 0) &&
+         (*(int *)(*(int *)PTR_DAT_0127c7fc + 0x60) == 0)) {
+        func_0x00e97f1c();
+      }
+      unaff_r6 = UICamera::get_selectedObject((void *)0x0,(void *)0x0);
+      y = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+      bVar2 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)unaff_r6,(UnityEngine_Object *)y,
+                         (void *)0x0);
+      if (bVar2) {
+        if (((*(byte *)(*(int *)puVar1 + 0xad) & 1) != 0) && (*(int *)(*(int *)puVar1 + 0x60) == 0))
+        {
+          func_0x00e97f1c();
+        }
+        UICamera::set_selectedObject((void *)0x0,(UnityEngine_GameObject *)0x0,(void *)0x0);
+      }
+    }
+    anim = __this->target;
+    pSVar8 = __this->clipName;
+    iVar4 = __this->playDirection;
+    iVar6 = __this->disableWhenFinished;
+    *(int *)((int)register0x00000054 + -0x24) = __this->ifDisabledOnPlay;
+    *(int *)((int)register0x00000054 + -0x20) = iVar6;
+    if (uVar5 == 0) {
+      iVar4 = -iVar4;
+    }
+    __this_00 = ActiveAnimation::Play
+                          (anim,anim,pSVar8,iVar4,*(int *)((int)register0x00000054 + -0x24),
+                           *(int *)((int)register0x00000054 + -0x20),
+                           *(void **)((int)register0x00000054 + -0x1c));
+    bVar2 = UnityEngine.Object::op_Equality
+                      ((void *)0x0,(UnityEngine_Object *)__this_00,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar2) {
+      return;
+    }
+    if (__this->resetOnPlay == false) {
+      if (__this_00 != (ActiveAnimation *)0x0) goto LAB_0002f1f2;
+    }
+    else if (__this_00 != (ActiveAnimation *)0x0) {
+      ActiveAnimation::Reset(__this_00,method_00);
+LAB_0002f1f2:
+      __this_00->onFinished = __this->onFinished;
+      bVar2 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this->eventReceiver,
+                         (UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar2) {
+        pSVar8 = __this->callWhenFinished;
+        if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+           (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+          func_0x00e97f1c();
+        }
+        bVar2 = System.String::IsNullOrEmpty((void *)0x0,pSVar8,(void *)0x0);
+        if (!bVar2) {
+          __this_00->eventReceiver = __this->eventReceiver;
+          __this_00->callWhenFinished = __this->callWhenFinished;
+          return;
+        }
+      }
+      __this_00->eventReceiver = (UnityEngine_GameObject *)0x0;
+      return;
+    }
+    uVar9 = func_0x00e899f0();
+    uVar7 = (uint)((ulonglong)uVar9 >> 0x20);
+    __this_01 = (UIButtonPlayAnimation *)uVar9;
+    *(undefined4 *)((int)register0x00000054 + -0x28) = 0x2f257;
+    *(undefined1 **)((int)register0x00000054 + -0x2c) = (undefined1 *)((int)register0x00000054 + -8)
+    ;
+    *(undefined4 *)((int)register0x00000054 + -0x30) = __this_00;
+    *(undefined4 *)((int)register0x00000054 + -0x34) = __this;
+    bVar2 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this_01,(void *)0x0);
+    if (!bVar2) {
+      return;
+    }
+    iVar4 = __this_01->trigger;
+    if (iVar4 != 2) {
+      if (iVar4 == 5) {
+        if (uVar7 == 0) {
+          return;
+        }
+      }
+      else if (iVar4 != 6 || uVar7 != 0) {
+        return;
+      }
+    }
+    unaff_r4 = *(undefined4 *)((int)register0x00000054 + -0x34);
+    unaff_r5 = *(undefined4 *)((int)register0x00000054 + -0x30);
+    unaff_r7 = *(undefined4 *)((int)register0x00000054 + -0x2c);
+    unaff_lr = *(undefined4 *)((int)register0x00000054 + -0x28);
+    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
+    __this = __this_01;
+    unaff_r8 = uVar5;
   } while( true );
 }
 
