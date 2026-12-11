@@ -1,0 +1,14 @@
+{
+  "version": "2.99",
+  "released": "2021-09-07",
+  "platform": "Android",
+  "min_os": "Android 4.1",
+  "bundle_id": "com.ifreyrgames.starwarfare",
+  "version_code": 37,
+  "backend": "il2cpp",
+  "binary": "libil2cpp.so",
+  "code": "signatures-only C#; logic in libil2cpp.so (armeabi-v7a, ELF, Thumb); see versions/v2.99/ghidra/",
+  "source": "APKPure XAPK Star_Warfare_Alien_Invasion_2_99_APKPure.xapk (APK inside: com.ifreyrgames.starwarfare.apk)",
+  "signer": "O=Freyr, cert SHA-256 39:9F:EB:C4:51:4F:5E:AF:EB:E8:0D:FF:B4:3A:4E:FA:C6:2A:2F:E8:B4:C0:92:0F:B5:D5:A8:1C:62:58:B9:2A; jarsigner verified",
+  "notes": "Android, IL2CPP (armeabi-v7a + arm64-v8a). 2021 relaunch build."
+}
