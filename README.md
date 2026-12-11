@@ -24,12 +24,13 @@ Game bugs are **documented, not fixed**.
 | 2.80 | 2014-04-21 | iOS, Clutch-decrypted IPA (archive.org) | Mono, AOT | Signatures + consts (bodies stripped) |
 | 2.92 | 2015-01-29 | iOS, Clutch-decrypted IPA (archive.org) | Mono, AOT (last on iOS) | Signatures + consts (bodies stripped) |
 | 2.95 | 2016-01-29 | iOS, Clutch-decrypted IPA (archive.org) | IL2CPP, armv7, `cryptid 0` | Signatures + Il2CppDumper output + typed Ghidra decompile (`versions/v2.95/ghidra/`) |
+| 2.94 | 2016-01-07 | Android XAPK: DLLs from the OBB; APK and OBB signed O=Freyr, jarsigner-verified | Mono | **Full C#** |
 | 2.97 | 2018-11-29 | Android APK (APKPure XAPK), signed O=Freyr, jarsigner-verified | Mono | **Full C#** |
 | 2.99 | 2021-09-07 | Android APK (APKPure XAPK), signed O=Freyr, jarsigner-verified | IL2CPP, armv7 ELF | Signatures + Il2CppDumper output + typed Ghidra decompile |
 
 **iOS builds have no method bodies.** Unity's iOS AOT build strips the IL from `Data/Managed/*.dll`, so 2.80 and 2.92 give class/field/method signatures and `const` values only; the logic is ARM code in the app executable, readable only in Ghidra. **Full C# needs Android builds** (Mono JIT keeps the IL).
 
-Wanted: older Android builds **as XAPK** (APK + OBB): 2.96, 2.94, 2.93, 2.90, 2.80.01, 2.40. Before 2.97 the code ships in the OBB, so a bare APK (e.g. Uptodown) has no `Assembly-CSharp.dll`, anything from 2012–2013 (1.x, 2.0–2.72), and the `starwarfarehd` Android package.
+Wanted: older Android builds **as XAPK** (APK + OBB): 2.96, 2.93, 2.90, 2.80.01, 2.40. Before 2.97 the code ships in the OBB, so a bare APK (e.g. Uptodown) has no `Assembly-CSharp.dll`, anything from 2012–2013 (1.x, 2.0–2.72), and the `starwarfarehd` Android package.
 
 ## Diffing versions
 

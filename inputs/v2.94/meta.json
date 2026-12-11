@@ -1,0 +1,13 @@
+{
+  "version": "2.94",
+  "released": "2016-01-07",
+  "platform": "Android",
+  "min_os": "Android 2.2",
+  "bundle_id": "com.ifreyrgames.starwarfare",
+  "version_code": 25,
+  "backend": "mono",
+  "code": "full",
+  "source": "APKPure XAPK Star_Warfare_Alien_Invasion_2_94_APKPure.xapk: managed DLLs from OBB main.25.com.ifreyrgames.starwarfare.obb (APK sha256 4ff9e76f...d88e, same as the Uptodown 2.94 APK)",
+  "signer": "APK and OBB both signed O=Freyr, cert SHA-256 39:9F:EB:C4:51:4F:5E:AF:EB:E8:0D:FF:B4:3A:4E:FA:C6:2A:2F:E8:B4:C0:92:0F:B5:D5:A8:1C:62:58:B9:2A; jarsigner verified",
+  "notes": "Android, Mono. Code ships in the OBB (split binary), not the APK."
+}
