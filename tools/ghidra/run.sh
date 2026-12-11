@@ -16,13 +16,14 @@ if [ -f "$out/ghidra/.stamp" ] && [ "$(cat "$out/ghidra/.stamp")" = "$stamp" ]; 
 fi
 
 tmp=$(mktemp -d); mkdir -p "$tmp/proj"
+label="$(jq -r '.version + " (" + .platform + ", IL2CPP armv7)"' "$d/meta.json")"
 python3 "$root/tools/ghidra/game_classes.py" "$dump" > "$tmp/classes.txt"
 rm -rf "$out/ghidra"; mkdir -p "$out/ghidra"
 
 "$GHIDRA_HOME/support/analyzeHeadless" "$tmp/proj" sw \
   -import "$bin" -noanalysis \
   -scriptPath "$root/tools/ghidra" \
-  -postScript ApplyIl2CppNames.java "$json" "$tmp/classes.txt" "$out/ghidra" "$dump" \
+  -postScript ApplyIl2CppNames.java "$json" "$tmp/classes.txt" "$out/ghidra" "$dump" "$label" \
   -deleteProject 2>&1 | tee "$out/ghidra/headless.log"
 
 if [ -f "$out/ghidra/INDEX.tsv" ] && grep -q "decompiled ok:" "$out/ghidra/headless.log"; then

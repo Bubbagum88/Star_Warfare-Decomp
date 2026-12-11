@@ -3,7 +3,7 @@
 //
 // Headless:
 //   analyzeHeadless <proj> sw -import <binary> -noanalysis -scriptPath tools/ghidra \
-//     -postScript ApplyIl2CppNames.java <script.json> <classes.txt> <outDir> [dump.cs]
+//     -postScript ApplyIl2CppNames.java <script.json> <classes.txt> <outDir> [dump.cs] [label]
 // With dump.cs, structs are built from its field offsets and typed signatures are applied
 // (Il2CppTypes.java) before decompiling.
 //
@@ -73,6 +73,7 @@ public class ApplyIl2CppNames extends GhidraScript {
         File jsonFile = new File(args[0]);
         Set<String> gameClasses = new HashSet<>(Files.readAllLines(new File(args[1]).toPath(), StandardCharsets.UTF_8));
         File outDir = new File(args[2]);
+        String label = args.length >= 5 ? args[4] : currentProgram.getName();
         outDir.mkdirs();
 
         JsonObject root;
@@ -241,7 +242,7 @@ public class ApplyIl2CppNames extends GhidraScript {
                 ms.sort(Comparator.comparingLong(m -> m.rva));
                 String file = e.getKey().replaceAll("[^A-Za-z0-9_.-]", "_") + ".c";
                 try (PrintWriter w = new PrintWriter(new File(outDir, file), StandardCharsets.UTF_8)) {
-                    w.println("// " + e.getKey() + " - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)");
+                    w.println("// " + e.getKey() + " - Star Warfare: Alien Invasion " + label);
                     w.println("// Ghidra decompilation; names and types applied from Il2CppDumper output. Generated, do not edit.");
                     w.println();
                     for (Method m : ms) {
