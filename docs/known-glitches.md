@@ -6,7 +6,7 @@ Sources: ChapterCheats glitch list, the Star Warfare fandom wiki, the TouchArcad
 | # | Map | Glitch | How (as reported) | Mode | Reported | Status |
 |---|---|---|---|---|---|---|
 | 1 | Fire in the Hole (Double Rages) | Clip into the center "skinny rock" / pillar between the two tunnels | Sword or turret; go to the dark side and run straight into the corner that sticks out. Also: keep slashing it with a sword or firing a railgun | PvE | 2013-05 | open |
-| 2 | Fire in the Hole (Double Rages) | Climb the big mithril rock at spawn | Climb partway up the side, equip a rocket launcher (tri-shot preferred) and it slides you up | PvE | 2014-07 | open |
+| 2 | Fire in the Hole (Double Rages) | Climb the big mithril rock at spawn | Climb partway up the side, equip a rocket launcher (tri-shot preferred) and it slides you up | PvE | 2014-07 | open — no weapon moves the player in code (2.97); must be CharacterController vs rock collider. Needs scene colliders + weapon speedDrag data |
 | 3 | Fire in the Hole (Double Rages) | 14,000 mithril on top of that rock | 2nd sword (not Cutter / Wind Blade), hit it 17 times; once per account | PvE | 2014-07 | open |
 | 4 | Lair (Siegfried) | Safe spot on the big mountain rock | Go to the edge of the spike, drop down a bit; aliens can't reach you | PvE | 2013-01 | open |
 | 5 | Crazy Carnival (Xmas Surprise) | Squeeze into a gap beside the 4-door garage | Squeeze in on its right side; safe, but can't get back out | PvE | — | open |
@@ -14,7 +14,7 @@ Sources: ChapterCheats glitch list, the Star Warfare fandom wiki, the TouchArcad
 | 7 | Air Crash (underground tunnel) | Behind the small box in a corner; scoped sniper shoots through the wall | Squeeze behind the box | PvP | 2012-11 | open |
 | 8 | Garage | Between the car and the wall by the stairs | Stand on the car by the wall, back to its edge, "push while you shake". Also by a lone car's wheel and a broken truck | PvP | 2013-06 | open |
 | 9 | Microwave | Into the stairs, middle of map | Minigun walk speed, edge left/right on the stairs | PvP | 2013-07 | open |
-| 10 | Any | Rocket launcher "flying" | Rocket launcher only | Any | 2019-02 (Q) | open |
+| 10 | Any | Rocket launcher "flying" | Rocket launcher only | Any | 2019-02 (Q) | open — not a scripted push (2.97); check FLY skill / backpack and collider behaviour |
 | 11 | Any | Explosives detonate at point-blank in PvE (not PvP) | All explosives except grenade launchers and White Drill | PvE | wiki | open |
 | 12 | Any | Overload: recoil stops; RPG/GL overload hides the player and spawns projectiles at a fixed map point | Fire fast enough to overload | Any | 2012-12 | open |
 | 13 | Any | Explosion damage through walls | Spherical explosion hitbox overlaps walls | Any | 2012-12 | open |

@@ -3,7 +3,11 @@
 Findings from the code. Each item says where it was read; anything from the Unity 2017 recomp
 (Decomp-And-Recomp, based on 2.96) still has to be confirmed in the original builds here.
 
-## Player movement — read in the recomp (2.96)
+## Player movement
+
+Confirmed in Freyr's original code: Android 2.97 C# (`versions/v2.97/src/Assembly-CSharp/Player.cs`, `InputController.cs`) and the iOS 2.95 Ghidra output. Gameplay code is identical from 2.94 (Jan 2016) to 2.97 (Nov 2018).
+
+### Details (first read in the recomp, all confirmed in 2.97)
 
 - All player movement goes through `CharacterController.Move` (`Player.Move`, `GetKnocked`, `DoGravityForce`).
   Nothing writes `transform.position` directly, so clips need another explanation (collider seams, slide behaviour).
@@ -22,6 +26,28 @@ Findings from the code. Each item says where it was read; anything from the Unit
 
 With a small constant downward push and collide-and-slide, pushing into a steep collider can project motion upward faster
 than gravity cancels it. Test in the editor on the Fire in the Hole and Lair rocks.
+
+- The player has exactly three movement paths, all through `CharacterController.Move`:
+  `Player.Move` (input + gravity), `Player.GetKnocked` (knockback) and `Player.DoGravityForce`
+  (pulled toward a target at 20 units/s). Nothing writes the player's `transform.position` during play.
+- Knockback (`OnKnocked`) only comes from enemies (`Enemy`, `SatanMachine`) and remote PvP players.
+  **No weapon moves the player in code** — so the rocket-launcher "slide up the rock" (glitch #2) and the
+  sword/railgun pillar clip (#1) are CharacterController/collider behaviour, not a scripted push.
+- In PvE the move vector is not normalised (only VS/PvP mode normalises x/z and scales backward motion by 0.9),
+  so horizontal input is at most 1 against the constant 1.9 downward term.
+- Weapon `speedDrag` comes from the weapon data table (`unitDataTable`, column 7, /10), not code. Weapon
+  stats need the game's data assets, not just the DLLs.
+
+## Original bugs found in the code (documented, not fixed)
+
+- `UserState` save-version check (2.94 and 2.97): the first comparison uses `text.Equals(Record291.version)`
+  but the rest compare `version.Equals(...)`, so those branches test the wrong variable.
+- `Player.GetKnocked`: knockback distance is per frame, not per second (no `Time.deltaTime`).
+
+## 2.94 → 2.97 changes (no gameplay changes)
+
+Server IP `174.36.196.91` replaced by `sw1.freyrgames.com`; IPv6-capable multiplayer socket; save version
+`294` → `296`; Google Play OBB downloader added; small IAP/timer/network tweaks.
 
 ## To read next
 
