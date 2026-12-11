@@ -9,8 +9,11 @@ on:
 permissions:
   contents: write
 
+# Own queue: ILSpy/Il2CppDumper take about a minute and must not wait behind a
+# multi-hour Ghidra run. commit_outputs.sh rebases before pushing, so the two
+# workflows can commit to main independently.
 concurrency:
-  group: decompile
+  group: decompile-inputs
   cancel-in-progress: false
 
 env:
