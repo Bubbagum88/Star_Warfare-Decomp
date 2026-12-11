@@ -34,3 +34,8 @@ done
 url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
 git -C "$tmp" push -q --force "$url" history
 git -C "$tmp" push -q --force "$url" --tags
+# Drop remote v* tags for versions no longer on history (e.g. builds reclassified as signatures-only).
+keep=$(printf '%s\n' "${ordered[@]}" | xargs -n1 basename)
+for t in $(git -C "$tmp" ls-remote --tags "$url" 'v*' | awk '{print $2}' | sed 's#refs/tags/##' | grep -v '\^{}$'); do
+  echo "$keep" | grep -qx "$t" || git -C "$tmp" push -q "$url" ":refs/tags/$t"
+done
