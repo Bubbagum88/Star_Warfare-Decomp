@@ -38,6 +38,19 @@ than gravity cancels it. Test in the editor on the Fire in the Hole and Lair roc
 - Weapon `speedDrag` comes from the weapon data table (`unitDataTable`, column 7, /10), not code. Weapon
   stats need the game's data assets, not just the DLLs.
 
+## Weapon data (2.97, `versions/v2.97/data/weapons.csv`)
+
+Decoded from the `UI/res` + `UI/resDataSets` TextAssets in the 2.97 OBB (`tools/assets/`), columns labelled from
+`Weapon.LoadConfig`. Base player speed is 7 (`Player.speed`); `Speed = max(3.5, 7 + speedDrag + ...)`, ×0.7 while attacking.
+
+Weapons that slow the player (speedDrag): RPG-24 −2.5; RPG-21, RPG-31, M-27B1, R100-RAILGUN, M-Z7B2 −2.0;
+MCP76, BLACK STARS, U.F.O −1.5; Vox-07, M347, Ge09x, Laser Cannon, Trinity, R700-AA, XMAX-TREE, J.O.K.E −1.0.
+
+**Every weapon named in the clip reports is a slowing weapon**: rocket launchers (mithril-rock slide, #2),
+the railgun (pillar clip, #1), the MCP76 minigun ("minigun walking method", Microwave stairs, #9). The sword
+(#1, #3) has no drag, but attacking applies ×0.7. Because gravity is `1.9 × Speed`, moving slower shrinks both the
+per-frame step and the downward push — the working theory for all the climbs/clips. Test against the scene colliders.
+
 ## Original bugs found in the code (documented, not fixed)
 
 - `UserState` save-version check (2.94 and 2.97): the first comparison uses `text.Equals(Record291.version)`

@@ -14,6 +14,7 @@ Game bugs are **documented, not fixed**.
 | `versions/<version>/src/` | Decompiled C#, written by CI. Android Mono builds = full source; iOS builds = signatures only |
 | `versions/<version>/il2cpp/` | Il2CppDumper output for IL2CPP builds (`dump.cs`, `script.json` for Ghidra, …) |
 | `history` branch | Rebuilt by CI: one commit per Mono version in release order, tagged `v<version>` |
+| `versions/<version>/data/` | Game data decoded from the build's assets (e.g. `weapons.csv`, all 76 data tables) |
 | `docs/` | Findings: glitches, mechanics |
 | `tools/` | Scripts the workflow runs |
 

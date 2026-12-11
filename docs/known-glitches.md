@@ -1,6 +1,8 @@
 # Known glitches
 
 Player reports, to be confirmed against the code and scene data. **Status** is filled in from the decomp.
+Common factor (from the 2.97 weapon table): every reported method uses a slowing weapon or attacks while moving — see `docs/mechanics.md`.
+
 Sources: ChapterCheats glitch list, the Star Warfare fandom wiki, the TouchArcade thread.
 
 | # | Map | Glitch | How (as reported) | Mode | Reported | Status |
