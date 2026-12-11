@@ -1,0 +1,13 @@
+{
+  "version": "2.97",
+  "released": "2018-11-29",
+  "platform": "Android",
+  "min_os": "Android 2.3 (SDK 9)",
+  "bundle_id": "com.ifreyrgames.starwarfare",
+  "version_code": 35,
+  "backend": "mono",
+  "code": "full",
+  "source": "APKPure XAPK Star_Warfare_Alien_Invasion_2_97_APKPure.xapk (APK inside: com.ifreyrgames.starwarfare.apk)",
+  "signer": "O=Freyr, cert SHA-256 39:9F:EB:C4:51:4F:5E:AF:EB:E8:0D:FF:B4:3A:4E:FA:C6:2A:2F:E8:B4:C0:92:0F:B5:D5:A8:1C:62:58:B9:2A (valid from 2012-05-24); jarsigner verified",
+  "notes": "Android, Mono (libmono.so, armeabi-v7a + x86). Full IL method bodies."
+}

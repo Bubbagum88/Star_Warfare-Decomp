@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild the `history` branch from scratch: one commit per full-source (mono) version,
+# Rebuild the `history` branch from scratch: one commit per full-source version (Mono with IL bodies),
 # in release-date order, tagged v<version>. Rebuilt every run so an older version found
 # later (e.g. 2.40) lands in the right place. Use it for:  git diff v2.80 v2.92 -- Player.cs
 set -euo pipefail
@@ -12,6 +12,8 @@ git -C "$tmp" config user.email "41898282+github-actions[bot]@users.noreply.gith
 mapfile -t ordered < <(
   for m in "$root"/versions/v*/meta.json; do
     [ "$(jq -r .backend "$m")" = mono ] || continue
+    # Only builds with real method bodies; iOS AOT builds are signatures-only.
+    case "$(jq -r '.code // "full"' "$m")" in signatures*) continue;; esac
     [ -d "$(dirname "$m")/src" ] || continue
     printf '%s\t%s\n' "$(jq -r .released "$m")" "$(dirname "$m")"
   done | sort | cut -f2)
