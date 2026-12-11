@@ -1,4 +1,4 @@
-INFO  REPORT: Execute script: ApplyIl2CppNames.java '/home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/versions/v2.95/il2cpp/script.json' '/tmp/tmp.x0fDXLkA0N/classes.txt' '/home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/versions/v2.95/ghidra' '/home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/versions/v2.95/il2cpp/dump.cs'  (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: ApplyIl2CppNames.java '/home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/versions/v2.95/il2cpp/script.json' '/tmp/tmp.oLsU3113fX/classes.txt' '/home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/versions/v2.95/ghidra' '/home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/versions/v2.95/il2cpp/dump.cs' '2.95 (iOS, IL2CPP armv7)'  (HeadlessAnalyzer)  
 INFO  SCRIPT: /home/runner/work/Star_Warfare-Decomp/Star_Warfare-Decomp/tools/ghidra/ApplyIl2CppNames.java (HeadlessAnalyzer)  
 INFO  ApplyIl2CppNames.java> methods: 30560 mapped, 0 unmapped (GhidraScript)  
 INFO  ApplyIl2CppNames.java> TMode set; failures: 0 (GhidraScript)  

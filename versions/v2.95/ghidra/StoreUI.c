@@ -494,8 +494,8 @@ void StoreUI::_cctor(void *__this,void *method)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 uVar66;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 scale;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 rotation_00;
   undefined1 auStackY_940 [16];
   undefined *puStackY_930;
@@ -12499,9 +12499,9 @@ void StoreUI::Close(StoreUI *__this,void *method)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 uVar67;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 scale;
-  UnityEngine_Vector3 rotation;
-  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 rotation_00;
   undefined1 auStackY_920 [16];
   undefined *puStackY_910;
   int *piStackY_90c;
@@ -15384,14 +15384,14 @@ LAB_0020e6b4:
                                                       scale.y = (float)extraout_s8;
                                                       scale.x = (float)extraout_s7_02;
                                                       scale.z = extraout_s9;
-                                                      rotation.y = (float)extraout_s11;
-                                                      rotation.x = (float)extraout_s10;
-                                                      rotation.z = extraout_s12;
+                                                      rotation_00.y = (float)extraout_s11;
+                                                      rotation_00.x = (float)extraout_s10;
+                                                      rotation_00.z = extraout_s12;
                                                       pos.y = (float)extraout_s5_02;
                                                       pos.x = (float)extraout_s4_08;
                                                       pos.z = extraout_s6_02;
                                                       UIAvatar3D::_ctor((UIAvatar3D *)pNVar48,rect,
-                                                                        pos,scale,rotation,
+                                                                        pos,scale,rotation_00,
                                                                         (void *)auStack_470._0_4_);
                                                       pNStack_ac->m_UIHandler = pNVar48;
                                                       unaff_r10 = (NavigationMenuUI *)
@@ -16593,15 +16593,15 @@ LAB_0020df48:
                                                   pNStack_a0 = (NavigationMenuUI *)0xffffffff;
                                                   unaff_r8 = (NavigationMenuUI *)
                                                              (auStack_660 + 0x54);
-                                                  rotation_00.x = __this_28.m_Height;
-                                                  rotation_00.y = (float)extraout_s4_09;
-                                                  rotation_00.w = (float)extraout_s6_03;
-                                                  rotation_00.z = (float)extraout_s5_03;
+                                                  rotation.x = __this_28.m_Height;
+                                                  rotation.y = (float)extraout_s4_09;
+                                                  rotation.w = (float)extraout_s6_03;
+                                                  rotation.z = (float)extraout_s5_03;
                                                   __this_02 = UnityEngine.Object::Instantiate
                                                                         ((void *)0x0,
                                                                          (UnityEngine_Object *)
                                                                          unaff_r10,__this_28._0_12_,
-                                                                         rotation_00,pvStack_520);
+                                                                         rotation,pvStack_520);
                                                   if ((__this_02 == (UnityEngine_Object *)0x0) ||
                                                      (__this_02->klass != *(void **)PTR_DAT_0127c750
                                                      )) goto LAB_0020e708;
@@ -18398,8 +18398,8 @@ void StoreUI::Create(StoreUI *__this,void *method)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 uVar62;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 scale;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 rotation_00;
   undefined1 auStackY_910 [16];
   undefined *puStackY_900;

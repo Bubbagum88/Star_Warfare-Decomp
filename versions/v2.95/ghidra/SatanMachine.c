@@ -4056,12 +4056,12 @@ void SatanMachine::LaunchMissile(SatanMachine *__this,void *method)
   undefined8 uVar45;
   undefined8 unaff_d9;
   undefined8 uVar46;
+  undefined8 uVar47;
+  ulonglong uVar48;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
-  undefined8 uVar47;
-  ulonglong uVar48;
   UnityEngine_GameObject *pUStackY_560;
   undefined4 *puStackY_55c;
   undefined4 *puStackY_558;
@@ -6108,10 +6108,10 @@ void SatanMachine::LaunchMissile(SatanMachine *__this,int missileIndex,int targe
   undefined8 uVar34;
   undefined8 unaff_d9;
   undefined8 uVar35;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   undefined4 uVar36;
   undefined4 uVar37;
   undefined4 uVar38;

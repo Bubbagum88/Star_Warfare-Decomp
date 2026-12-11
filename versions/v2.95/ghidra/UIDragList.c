@@ -2615,9 +2615,9 @@ bool UIDragList::RefreshList(UIDragList *__this,void *method)
   undefined8 extraout_d2_03;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
+  UnityEngine_Vector3 b;
   undefined8 uVar27;
   undefined8 uVar28;
-  UnityEngine_Vector3 b;
   UnityEngine_Vector2 step_02;
   UnityEngine_Vector2 step_03;
   UnityEngine_Vector2 step_04;
@@ -5357,10 +5357,10 @@ void UIDragList::Format(UIDragList *__this,bool immediately,void *method)
   float extraout_s4;
   float extraout_s4_00;
   float extraout_s4_01;
+  undefined8 uVar11;
   UnityEngine_Vector2 step;
   UnityEngine_Vector2 step_00;
   UnityEngine_Vector2 step_01;
-  undefined8 uVar11;
   void *pvStack_b8;
   UIDragList *pUStack_b4;
   UIDragList *pUStack_ac;

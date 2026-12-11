@@ -8483,11 +8483,11 @@ void StartMenuScript::FrUpdate(StartMenuScript *__this,int phase,void *method)
   UnityEngine_Color color_00;
   undefined1 extraout_var_08 [12];
   undefined8 unaff_d8;
-  System_DateTime __this_12;
+  System_TimeSpan __this_12;
   System_TimeSpan __this_13;
   System_TimeSpan __this_14;
-  System_TimeSpan __this_15;
   undefined8 uVar60;
+  System_DateTime __this_15;
   undefined4 uStack_144;
   undefined4 *puStack_140;
   undefined1 auStack_134 [4];
@@ -8886,11 +8886,11 @@ LAB_0026f58c:
                     (&SStack_7c,(void *)0x0,d1,*(System_DateTime *)&pSVar31[1]._items,(void *)0x0);
           uStack_64 = SStack_7c._ticks._4_4_;
           uStack_68 = (undefined4)SStack_7c._ticks;
-          __this_13._ticks._4_4_ = 0;
-          __this_13._ticks._0_4_ = &uStack_68;
-          System.TimeSpan::get_TotalSeconds(__this_13,method_08);
+          __this_12._ticks._4_4_ = 0;
+          __this_12._ticks._0_4_ = &uStack_68;
+          System.TimeSpan::get_TotalSeconds(__this_12,method_08);
           puVar2 = PTR_DAT_0127cb14;
-          if ((float)(double)CONCAT44(__this_13._ticks._4_4_,extraout_r0) <= 1.0) {
+          if ((float)(double)CONCAT44(__this_12._ticks._4_4_,extraout_r0) <= 1.0) {
             return;
           }
           if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
@@ -8899,22 +8899,22 @@ LAB_0026f58c:
           }
           pGVar23 = GameApp::GetInstance((void *)0x0,(void *)0x0);
           pvVar29 = pSVar31[2].monitor;
-          __this_14._ticks._4_4_ = 0;
-          __this_14._ticks._0_4_ = &uStack_68;
-          System.TimeSpan::get_TotalSeconds(__this_14,method_09);
+          __this_13._ticks._4_4_ = 0;
+          __this_13._ticks._0_4_ = &uStack_68;
+          System.TimeSpan::get_TotalSeconds(__this_13,method_09);
           if (pGVar23 != (GameApp *)0x0) {
             uVar60 = FixedToFP(CONCAT44(pvVar29,pvVar29),0,0,0,0x20);
             pGVar23->AverageSendPacket =
-                 (float)uVar60 / (float)(double)CONCAT44(__this_14._ticks._4_4_,extraout_r0_00);
+                 (float)uVar60 / (float)(double)CONCAT44(__this_13._ticks._4_4_,extraout_r0_00);
             pGVar23 = GameApp::GetInstance((void *)0x0,(void *)0x0);
             iVar26 = pSVar31[2]._size;
-            __this_15._ticks._4_4_ = 0;
-            __this_15._ticks._0_4_ = &uStack_68;
-            System.TimeSpan::get_TotalSeconds(__this_15,method_10);
+            __this_14._ticks._4_4_ = 0;
+            __this_14._ticks._0_4_ = &uStack_68;
+            System.TimeSpan::get_TotalSeconds(__this_14,method_10);
             if (pGVar23 != (GameApp *)0x0) {
               uVar60 = FixedToFP(CONCAT44(iVar26,iVar26),0,0,0,0x20);
               pGVar23->AverageSendByte =
-                   (float)uVar60 / (float)(double)CONCAT44(__this_15._ticks._4_4_,extraout_r0_01);
+                   (float)uVar60 / (float)(double)CONCAT44(__this_14._ticks._4_4_,extraout_r0_01);
               pGVar23 = GameApp::GetInstance((void *)0x0,(void *)0x0);
               if (pGVar23 != (GameApp *)0x0) {
                 if (50.0 < pGVar23->AverageSendPacket) {
@@ -10741,10 +10741,10 @@ LAB_001eb5d6:
     System.DateTime::get_Now((System_DateTime *)(puVar55 + -0x1c),(void *)0x0,(void *)0x0);
     puVar55[-0x17] = puVar55[-0x1a];
     *(undefined8 *)(puVar55 + -0x19) = *(undefined8 *)(puVar55 + -0x1c);
-    __this_12.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f038;
-    __this_12.ticks._ticks._0_4_ = puVar55 + -0x19;
-    __this_12.kind = 0;
-    pSVar7 = System.DateTime::ToString(__this_12,format,(void *)puVar55[-0x1c]);
+    __this_15.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f038;
+    __this_15.ticks._ticks._0_4_ = puVar55 + -0x19;
+    __this_15.kind = 0;
+    pSVar7 = System.DateTime::ToString(__this_15,format,(void *)puVar55[-0x1c]);
     if (pUVar48 != (UserState *)0x0) {
       UserState::SetShowMovieDate(pUVar48,pSVar7,(void *)0x0);
       if (*(UserState **)(iVar46 + 0x10) != (UserState *)0x0) {
@@ -11718,11 +11718,11 @@ void StartMenuScript::UpdateNetwork(StartMenuScript *__this,void *method)
   UnityEngine_Color color_00;
   undefined1 extraout_var_08 [12];
   undefined8 unaff_d8;
-  System_DateTime __this_10;
+  System_TimeSpan __this_10;
   System_TimeSpan __this_11;
   System_TimeSpan __this_12;
-  System_TimeSpan __this_13;
   undefined8 uVar58;
+  System_DateTime __this_13;
   undefined4 uStack_124;
   undefined4 *puStack_120;
   undefined1 auStack_114 [4];
@@ -11883,11 +11883,11 @@ void StartMenuScript::UpdateNetwork(StartMenuScript *__this,void *method)
                     (&SStack_54,(void *)0x0,d1,*(System_DateTime *)&pSVar30[1]._items,(void *)0x0);
           uStack_3c = SStack_54._ticks._4_4_;
           uStack_40 = (undefined4)SStack_54._ticks;
-          __this_11._ticks._4_4_ = 0;
-          __this_11._ticks._0_4_ = &uStack_40;
-          System.TimeSpan::get_TotalSeconds(__this_11,method_08);
+          __this_10._ticks._4_4_ = 0;
+          __this_10._ticks._0_4_ = &uStack_40;
+          System.TimeSpan::get_TotalSeconds(__this_10,method_08);
           puVar3 = PTR_DAT_0127cb14;
-          if ((float)(double)CONCAT44(__this_11._ticks._4_4_,extraout_r0) <= 1.0) {
+          if ((float)(double)CONCAT44(__this_10._ticks._4_4_,extraout_r0) <= 1.0) {
             return;
           }
           if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
@@ -11896,22 +11896,22 @@ void StartMenuScript::UpdateNetwork(StartMenuScript *__this,void *method)
           }
           pGVar27 = GameApp::GetInstance((void *)0x0,(void *)0x0);
           pvVar9 = pSVar30[2].monitor;
-          __this_12._ticks._4_4_ = 0;
-          __this_12._ticks._0_4_ = &uStack_40;
-          System.TimeSpan::get_TotalSeconds(__this_12,method_09);
+          __this_11._ticks._4_4_ = 0;
+          __this_11._ticks._0_4_ = &uStack_40;
+          System.TimeSpan::get_TotalSeconds(__this_11,method_09);
           if (pGVar27 != (GameApp *)0x0) {
             uVar58 = FixedToFP(CONCAT44(pvVar9,pvVar9),0,0,0,0x20);
             pGVar27->AverageSendPacket =
-                 (float)uVar58 / (float)(double)CONCAT44(__this_12._ticks._4_4_,extraout_r0_00);
+                 (float)uVar58 / (float)(double)CONCAT44(__this_11._ticks._4_4_,extraout_r0_00);
             pGVar27 = GameApp::GetInstance((void *)0x0,(void *)0x0);
             iVar26 = pSVar30[2]._size;
-            __this_13._ticks._4_4_ = 0;
-            __this_13._ticks._0_4_ = &uStack_40;
-            System.TimeSpan::get_TotalSeconds(__this_13,method_10);
+            __this_12._ticks._4_4_ = 0;
+            __this_12._ticks._0_4_ = &uStack_40;
+            System.TimeSpan::get_TotalSeconds(__this_12,method_10);
             if (pGVar27 != (GameApp *)0x0) {
               uVar58 = FixedToFP(CONCAT44(iVar26,iVar26),0,0,0,0x20);
               pGVar27->AverageSendByte =
-                   (float)uVar58 / (float)(double)CONCAT44(__this_13._ticks._4_4_,extraout_r0_01);
+                   (float)uVar58 / (float)(double)CONCAT44(__this_12._ticks._4_4_,extraout_r0_01);
               pGVar27 = GameApp::GetInstance((void *)0x0,(void *)0x0);
               if (pGVar27 != (GameApp *)0x0) {
                 if (50.0 < pGVar27->AverageSendPacket) {
@@ -13736,10 +13736,10 @@ LAB_001eb5d6:
     System.DateTime::get_Now((System_DateTime *)(puVar53 + -0x1c),(void *)0x0,(void *)0x0);
     puVar53[-0x17] = puVar53[-0x1a];
     *(undefined8 *)(puVar53 + -0x19) = *(undefined8 *)(puVar53 + -0x1c);
-    __this_10.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f038;
-    __this_10.ticks._ticks._0_4_ = puVar53 + -0x19;
-    __this_10.kind = 0;
-    pSVar10 = System.DateTime::ToString(__this_10,format,(void *)puVar53[-0x1c]);
+    __this_13.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f038;
+    __this_13.ticks._ticks._0_4_ = puVar53 + -0x19;
+    __this_13.kind = 0;
+    pSVar10 = System.DateTime::ToString(__this_13,format,(void *)puVar53[-0x1c]);
     if (pUVar19 != (UserState *)0x0) {
       UserState::SetShowMovieDate(pUVar19,pSVar10,(void *)0x0);
       if (*(UserState **)(iVar45 + 0x10) != (UserState *)0x0) {

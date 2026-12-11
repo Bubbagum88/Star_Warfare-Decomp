@@ -5081,10 +5081,10 @@ void MainMantis::CoopFlyIdle(MainMantis *__this,void *method)
   undefined8 uVar30;
   undefined8 uVar31;
   undefined8 uVar32;
+  ulonglong uVar33;
   UnityEngine_Vector3 speed;
   UnityEngine_Vector3 speed_00;
   UnityEngine_Vector3 speed_01;
-  ulonglong uVar33;
   EnemyBoss *pEStackY_c0;
   EnemyStateRequest *pEStackY_b8;
   EnemyStateRequest *pEStackY_b4;

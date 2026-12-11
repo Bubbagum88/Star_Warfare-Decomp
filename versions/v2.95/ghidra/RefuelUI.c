@@ -5635,11 +5635,11 @@ void RefuelUI::HandleEvent
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar61;
+  UnityEngine_Rect rct;
+  UnityEngine_Rect rct_00;
   undefined8 uVar62;
   ulonglong uVar63;
   longlong lVar64;
-  UnityEngine_Rect rct;
-  UnityEngine_Rect rct_00;
   undefined1 auStack_6a0 [32];
   undefined1 auStack_680 [20];
   void *pvStack_66c;

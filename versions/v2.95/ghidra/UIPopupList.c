@@ -2952,9 +2952,9 @@ void UIPopupList::OnItemHover
   float a_00;
   void *pvVar31;
   undefined8 unaff_d8;
-  UnityEngine_Vector3 b_00;
-  UnityEngine_Vector3 pos;
   undefined8 uVar32;
+  UnityEngine_Vector3 pos;
+  UnityEngine_Vector3 b_00;
   UnityEngine_Color color;
   UnityEngine_Color color_00;
   void *apvStack_64 [3];

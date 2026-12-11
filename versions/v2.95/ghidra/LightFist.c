@@ -231,11 +231,11 @@ void LightFist::Init(LightFist *__this,Player *player,void *method)
   undefined8 unaff_d8;
   undefined8 uVar40;
   undefined8 uVar41;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
+  UnityEngine_Quaternion rotation;
   undefined4 uStackY_318;
   undefined4 *puStackY_314;
   UnityEngine_Object *pUStackY_310;
@@ -1271,11 +1271,11 @@ void LightFist::DamageBoothByArmor(LightFist *__this,void *method)
   undefined8 unaff_d8;
   undefined8 uVar36;
   undefined8 uVar37;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
-  UnityEngine_Quaternion rotation;
   undefined4 uStackY_2f8;
   undefined4 *puStackY_2f4;
   UnityEngine_Object *pUStackY_2f0;
@@ -2234,11 +2234,11 @@ float LightFist::GetDamageAfterBoothByArmor(LightFist *__this,PlayerSkill *skill
   undefined8 unaff_d8;
   undefined8 uVar37;
   undefined8 uVar38;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
-  UnityEngine_Quaternion rotation;
   undefined4 uStackY_2e8;
   undefined4 *puStackY_2e4;
   UnityEngine_Object *pUStackY_2e0;

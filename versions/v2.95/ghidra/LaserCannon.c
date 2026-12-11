@@ -2563,10 +2563,10 @@ void LaserCannon::CreateTrajectory(LaserCannon *__this,void *method)
   undefined4 extraout_s6_00;
   undefined4 extraout_s6_01;
   float extraout_s7;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 axis;
   UnityEngine_Collider *pUVar26;
   float fVar27;
@@ -3544,10 +3544,10 @@ void LaserCannon::Attack(LaserCannon *__this,float deltaTime,void *method)
   float extraout_s5_01;
   undefined4 extraout_s5_02;
   undefined4 extraout_s6;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Collider *pUVar21;
   float fVar22;
   UnityEngine_RaycastHit *hitInfo;

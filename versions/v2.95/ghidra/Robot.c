@@ -621,8 +621,8 @@ void Robot::Move(Robot *__this,void *method)
   undefined4 extraout_s3_00;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 b;
   UnityEngine_Vector3 UVar11;
+  UnityEngine_Vector3 b;
   undefined4 uStack_94;
   undefined4 *puStack_90;
   undefined4 uStack_8c;

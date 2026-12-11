@@ -5859,8 +5859,8 @@ void BattleHUD::ExitRoom(BattleHUD *__this,void *method)
   undefined8 uVar147;
   undefined8 uVar148;
   undefined8 uVar149;
-  undefined8 uVar150;
   UnityEngine_Rect rct;
+  undefined8 uVar150;
   undefined1 auStackY_48 [36];
   void *in_stack_ffffffdc;
   undefined4 uStack_20;
@@ -14349,8 +14349,8 @@ void BattleHUD::HideUI(BattleHUD *__this,void *method)
   undefined8 uVar97;
   undefined8 uVar98;
   undefined8 uVar99;
-  UnityEngine_Rect rct;
   undefined8 uVar100;
+  UnityEngine_Rect rct;
   byte *pbStackY_940;
   undefined4 uStackY_93c;
   undefined4 uStackY_900;

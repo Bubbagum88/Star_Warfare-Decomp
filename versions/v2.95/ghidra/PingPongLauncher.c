@@ -1029,12 +1029,12 @@ void PingPongLauncher::Attack(PingPongLauncher *__this,float deltaTime,void *met
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar25;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   PingPongLauncher *pPVar26;
   float fVar27;
   PingPongLauncher *pPVar28;

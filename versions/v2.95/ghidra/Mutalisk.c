@@ -1508,7 +1508,6 @@ void Mutalisk::Init(Mutalisk *__this,UnityEngine_GameObject *gObject,void *metho
   float t;
   undefined8 unaff_d9;
   undefined8 uVar58;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 speed;
   UnityEngine_Vector3 rhs;
   UnityEngine_Vector3 b;
@@ -1519,6 +1518,7 @@ void Mutalisk::Init(Mutalisk *__this,UnityEngine_GameObject *gObject,void *metho
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 to;
+  UnityEngine_Quaternion rotation;
   undefined4 in_stack_000000a8;
   void *apvStackY_3dc [3];
   undefined4 uStackY_3d0;
@@ -2658,7 +2658,6 @@ void Mutalisk::SetInGrave(Mutalisk *__this,bool inGrave,void *method)
   float t;
   undefined8 unaff_d9;
   undefined8 uVar52;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 speed;
   UnityEngine_Vector3 rhs;
   UnityEngine_Vector3 b;
@@ -2669,6 +2668,7 @@ void Mutalisk::SetInGrave(Mutalisk *__this,bool inGrave,void *method)
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 to;
+  UnityEngine_Quaternion rotation;
   undefined4 in_stack_000000c8;
   void *apvStackY_3bc [3];
   undefined4 uStackY_3b0;
@@ -3706,7 +3706,6 @@ bool Mutalisk::MoveFromGrave(Mutalisk *__this,float deltaTime,void *method)
   float t;
   void *pvVar51;
   undefined8 unaff_d9;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 speed;
   UnityEngine_Vector3 rhs;
   UnityEngine_Vector3 b;
@@ -3717,6 +3716,7 @@ bool Mutalisk::MoveFromGrave(Mutalisk *__this,float deltaTime,void *method)
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 to;
+  UnityEngine_Quaternion rotation;
   undefined4 in_stack_00000108;
   void *apvStackY_37c [3];
   undefined4 uStackY_370;

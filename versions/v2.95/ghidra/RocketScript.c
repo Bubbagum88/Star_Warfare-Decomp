@@ -226,9 +226,9 @@ void RocketScript::Update(RocketScript *__this,void *method)
   float extraout_s5_00;
   undefined4 extraout_s5_01;
   undefined4 extraout_s6;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 a;
   undefined1 auStack_c4 [16];
   undefined1 auStack_b4 [12];

@@ -2079,13 +2079,13 @@ float EnemyBoss::GetPlayerHorizontalAngle(EnemyBoss *__this,void *method)
   float extraout_s5;
   float z_00;
   float extraout_s5_00;
-  undefined8 uVar12;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 to;
   UnityEngine_Vector3 rhs;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 to_00;
   UnityEngine_Vector3 rhs_00;
+  undefined8 uVar12;
   void *pvStack_120;
   code *pcStack_118;
   int iStack_114;
@@ -2634,8 +2634,8 @@ void EnemyBoss::Init(EnemyBoss *__this,UnityEngine_GameObject *gObject,void *met
   undefined4 extraout_s5;
   undefined4 extraout_s6;
   undefined8 uVar17;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 axis;
+  UnityEngine_Quaternion rotation;
   undefined1 auStack_74 [16];
   undefined1 auStack_64 [12];
   undefined1 auStack_58 [24];

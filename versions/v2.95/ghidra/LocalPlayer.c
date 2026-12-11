@@ -327,6 +327,7 @@ void LocalPlayer::Init(LocalPlayer *__this,void *method)
   float a_01;
   float a_02;
   Weapon *pWVar38;
+  ulonglong uVar39;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 b_05;
@@ -348,7 +349,6 @@ void LocalPlayer::Init(LocalPlayer *__this,void *method)
   UnityEngine_Quaternion rotation_06;
   UnityEngine_Quaternion rotation_07;
   UnityEngine_Quaternion rotation_08;
-  ulonglong uVar39;
   Weapon *pWStack_570;
   Weapon *pWStack_56c;
   Weapon *pWStack_568;
@@ -6717,6 +6717,8 @@ void LocalPlayer::ImpactWave(LocalPlayer *__this,void *method)
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar53;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -6730,8 +6732,6 @@ void LocalPlayer::ImpactWave(LocalPlayer *__this,void *method)
   System_TimeSpan __this_11;
   System_TimeSpan __this_12;
   System_TimeSpan __this_13;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   undefined1 auStackY_530 [128];
   undefined4 uStack_484;
   undefined4 *puStack_480;
@@ -9021,11 +9021,11 @@ void LocalPlayer::GravityForce(LocalPlayer *__this,void *method)
   undefined4 extraout_s3;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 speed;
   undefined8 uVar19;
   System_TimeSpan __this_04;
   System_TimeSpan __this_05;
   System_TimeSpan __this_06;
+  UnityEngine_Vector3 speed;
   undefined1 auStackY_240 [128];
   undefined4 uStack_194;
   undefined4 *puStack_190;

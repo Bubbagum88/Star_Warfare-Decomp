@@ -605,8 +605,8 @@ void GiftBombScript::Explode(GiftBombScript *__this,void *method)
   float fVar25;
   undefined8 unaff_d8;
   undefined8 unaff_d10;
-  UnityEngine_Quaternion rotation;
   undefined8 uVar26;
+  UnityEngine_Quaternion rotation;
   
   do {
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;

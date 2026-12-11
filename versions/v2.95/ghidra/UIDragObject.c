@@ -2887,7 +2887,6 @@ void UIDragObject::OnDrag(UIDragObject *__this,UnityEngine_Vector2 delta,void *m
   float extraout_s5_05;
   float extraout_s5_06;
   float t;
-  undefined8 uVar19;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 scale;
   UnityEngine_Vector3 b_00;
@@ -2898,6 +2897,7 @@ void UIDragObject::OnDrag(UIDragObject *__this,UnityEngine_Vector2 delta,void *m
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 b_05;
   UnityEngine_Vector3 b_06;
+  undefined8 uVar19;
   undefined1 auStackY_1f4 [116];
   float *pfVar20;
   void *apvStack_138 [3];

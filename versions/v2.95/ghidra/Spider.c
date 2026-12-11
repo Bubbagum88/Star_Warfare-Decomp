@@ -11271,12 +11271,12 @@ void Spider::Shot(Spider *__this,float angleH,float angleV,float scale,void *met
   undefined8 uVar44;
   undefined8 uVar45;
   undefined8 uVar46;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 axis;
   UnityEngine_Vector3 axis_00;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 a;
   UnityEngine_Vector3 a_00;
   UnityEngine_GameObject *pUStackY_6b0;
@@ -16873,7 +16873,7 @@ bool Spider::NeedMoveDown(Spider *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 uVar29;
-  undefined8 uVar30;
+  UnityEngine_Vector3 a_02;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -16881,7 +16881,7 @@ bool Spider::NeedMoveDown(Spider *__this,void *method)
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 b_05;
-  UnityEngine_Vector3 a_02;
+  undefined8 uVar30;
   UnityEngine_GameObject *pUStackY_660;
   undefined4 *puStackY_65c;
   undefined4 *puStackY_658;
@@ -18674,6 +18674,8 @@ void Spider::DoLogic(Spider *__this,float deltaTime,void *method)
   float fVar24;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
+  undefined8 uVar25;
+  undefined8 uVar26;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -18681,8 +18683,6 @@ void Spider::DoLogic(Spider *__this,float deltaTime,void *method)
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 b_05;
-  undefined8 uVar25;
-  undefined8 uVar26;
   UnityEngine_Vector3 a_02;
   UnityEngine_GameObject *pUStackY_640;
   undefined4 *puStackY_63c;
@@ -20411,11 +20411,11 @@ void Spider::StartRush(Spider *__this,void *method)
   float fVar22;
   undefined8 unaff_d13;
   undefined8 unaff_d14;
+  undefined8 uVar23;
+  undefined8 uVar24;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
-  undefined8 uVar23;
-  undefined8 uVar24;
   UnityEngine_Vector3 a_02;
   UnityEngine_GameObject *pUStackY_530;
   undefined4 *puStackY_52c;
@@ -21920,11 +21920,11 @@ void Spider::StartJump(Spider *__this,void *method)
   undefined8 uVar12;
   undefined8 unaff_d9;
   float fVar13;
+  undefined8 uVar14;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 a_02;
-  undefined8 uVar14;
   undefined1 auStack_194 [4];
   float fStack_190;
   undefined1 auStack_188 [12];
@@ -26650,9 +26650,9 @@ void Spider::OnHitResponse(Spider *__this,void *method)
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar21;
-  UnityEngine_Vector3 speed;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 speed;
   undefined1 auStack_cc [12];
   UnityEngine_Transform UStack_c0;
   undefined4 *puStack_b0;

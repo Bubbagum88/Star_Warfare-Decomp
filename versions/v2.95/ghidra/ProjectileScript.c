@@ -7314,10 +7314,6 @@ void ProjectileScript::OnTriggerStay
   undefined4 extraout_s6_01;
   undefined4 extraout_s6_02;
   undefined8 unaff_d8;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
-  UnityEngine_Quaternion rotation_01;
-  UnityEngine_Quaternion rotation_02;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -7331,6 +7327,10 @@ void ProjectileScript::OnTriggerStay
   UnityEngine_Vector3 b_06;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 direction_00;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Quaternion rotation_01;
+  UnityEngine_Quaternion rotation_02;
   undefined1 auStackY_9c0 [128];
   float fVar55;
   UnityEngine_RaycastHit *pUVar56;
@@ -15346,6 +15346,10 @@ void ProjectileScript::OnTriggerEnter
   undefined4 extraout_s6_01;
   undefined4 extraout_s6_02;
   undefined8 unaff_d8;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Quaternion rotation_01;
+  UnityEngine_Quaternion rotation_02;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
@@ -15358,10 +15362,6 @@ void ProjectileScript::OnTriggerEnter
   UnityEngine_Vector3 b_05;
   UnityEngine_Vector3 b_06;
   UnityEngine_Vector3 direction_00;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
-  UnityEngine_Quaternion rotation_01;
-  UnityEngine_Quaternion rotation_02;
   undefined1 auStackY_690 [128];
   float fVar49;
   UnityEngine_RaycastHit *pUVar50;
@@ -18346,11 +18346,11 @@ void ProjectileScript::DoVSDamage(ProjectileScript *__this,void *method)
   float extraout_s5_00;
   float extraout_s5_01;
   float layerMask;
-  undefined8 uVar31;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 direction;
+  undefined8 uVar31;
   undefined1 auStackY_2c0 [128];
   undefined4 uVar32;
   float fVar33;

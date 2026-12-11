@@ -454,7 +454,7 @@ void TrackingGrenadeShotScript::Explode(TrackingGrenadeShotScript *__this,void *
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined1 auVar54 [16];
-  UnityEngine_Quaternion rotation;
+  undefined8 uVar55;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_00;
@@ -467,7 +467,7 @@ void TrackingGrenadeShotScript::Explode(TrackingGrenadeShotScript *__this,void *
   UnityEngine_Vector3 b_05;
   UnityEngine_Vector3 b_06;
   UnityEngine_Vector3 dir;
-  undefined8 uVar55;
+  UnityEngine_Quaternion rotation;
   
   do {
     *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
@@ -2264,7 +2264,6 @@ void TrackingGrenadeShotScript::OnTriggerEnter
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined1 in_q8 [16];
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_00;
@@ -2277,6 +2276,7 @@ void TrackingGrenadeShotScript::OnTriggerEnter
   UnityEngine_Vector3 b_06;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 dir;
+  UnityEngine_Quaternion rotation;
   
   uVar43 = CONCAT44(other,__this);
 code_r0x000df334:

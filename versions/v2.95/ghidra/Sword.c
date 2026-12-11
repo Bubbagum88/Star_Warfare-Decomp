@@ -2339,11 +2339,11 @@ void Sword::Init(Sword *__this,Player *player,void *method)
   float extraout_s5_01;
   float extraout_s5_02;
   undefined8 unaff_d9;
+  undefined8 uVar29;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
-  undefined8 uVar29;
   undefined1 auStackY_2f0 [128];
   undefined *puStack_244;
   UnityEngine_Transform UStack_230;

@@ -159,12 +159,12 @@ void MantisBoomerangScript::Update(MantisBoomerangScript *__this,void *method)
   undefined8 unaff_d8;
   undefined4 *unaff_s20;
   undefined8 uVar30;
-  UnityEngine_Vector3 b_00;
-  UnityEngine_Vector3 to;
   undefined8 uVar31;
   System_TimeSpan __this_07;
   System_TimeSpan __this_08;
   System_TimeSpan __this_09;
+  UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 to;
   undefined1 auStackY_260 [128];
   undefined4 uStack_1b4;
   undefined4 *puStack_1b0;

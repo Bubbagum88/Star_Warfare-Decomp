@@ -478,9 +478,9 @@ void CustomizeUI::_cctor(void *__this,void *method)
   UserState *pUVar55;
   undefined8 uVar56;
   undefined8 uVar57;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 scale;
-  UnityEngine_Vector3 rotation;
-  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 rotation_00;
   undefined4 uStackY_674;
   undefined4 *puStackY_670;
   UserState *pUStackY_66c;
@@ -3157,14 +3157,14 @@ LAB_001d3b1e:
                                                     scale.y = (float)extraout_s8;
                                                     scale.x = (float)extraout_s7_02;
                                                     scale.z = extraout_s9;
-                                                    rotation.y = (float)extraout_s11;
-                                                    rotation.x = (float)extraout_s10;
-                                                    rotation.z = extraout_s12;
+                                                    rotation_00.y = (float)extraout_s11;
+                                                    rotation_00.x = (float)extraout_s10;
+                                                    rotation_00.z = extraout_s12;
                                                     pos.y = (float)extraout_s5_02;
                                                     pos.x = (float)extraout_s4_08;
                                                     pos.z = extraout_s6_02;
                                                     UIAvatar3D::_ctor((UIAvatar3D *)pUVar41,rect,pos
-                                                                      ,scale,rotation,
+                                                                      ,scale,rotation_00,
                                                                       (void *)auStack_4e0._0_4_);
                                                     pUVar42->storageInfo = pUVar41;
                                                     unaff_r8 = (UserState *)auStack_4e0._12_4_;
@@ -4170,17 +4170,16 @@ LAB_001d3718:
                                                                   get_identity(auStack_5a0,
                                                                                (void *)0x0);
                                                       __this_14 = pUStack_588;
-                                                      rotation_00.x = __this_46.m_Height;
-                                                      rotation_00.y = (float)extraout_s4_09;
-                                                      rotation_00.w = (float)extraout_s6_03;
-                                                      rotation_00.z = (float)extraout_s5_03;
+                                                      rotation.x = __this_46.m_Height;
+                                                      rotation.y = (float)extraout_s4_09;
+                                                      rotation.w = (float)extraout_s6_03;
+                                                      rotation.z = (float)extraout_s5_03;
                                                       __this_12 = UnityEngine.Object::Instantiate
                                                                             ((void *)0x0,
                                                                              (UnityEngine_Object *)
                                                                              unaff_r8,__this_46.
                                                                                       _0_12_,
-                                                                             rotation_00,pvStack_590
-                                                                            );
+                                                                             rotation,pvStack_590);
                                                       if ((__this_12 == (UnityEngine_Object *)0x0)
                                                          || (__this_12->klass !=
                                                              *(void **)PTR_DAT_0127c750))
@@ -9319,8 +9318,8 @@ void CustomizeUI::Close(CustomizeUI *__this,void *method)
   undefined8 uVar57;
   undefined8 uVar58;
   UnityEngine_Vector3 scale;
-  UnityEngine_Vector3 rotation;
-  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 rotation_00;
   undefined4 uStackY_654;
   undefined4 *puStackY_650;
   UserState *pUStackY_64c;
@@ -11893,14 +11892,14 @@ LAB_001d3b1e:
                                                     scale.y = (float)extraout_s8;
                                                     scale.x = (float)extraout_s7_02;
                                                     scale.z = extraout_s9;
-                                                    rotation.y = (float)extraout_s11;
-                                                    rotation.x = (float)extraout_s10;
-                                                    rotation.z = extraout_s12;
+                                                    rotation_00.y = (float)extraout_s11;
+                                                    rotation_00.x = (float)extraout_s10;
+                                                    rotation_00.z = extraout_s12;
                                                     pos.y = (float)extraout_s5_02;
                                                     pos.x = (float)extraout_s4_08;
                                                     pos.z = extraout_s6_02;
                                                     UIAvatar3D::_ctor((UIAvatar3D *)pUVar42,rect,pos
-                                                                      ,scale,rotation,
+                                                                      ,scale,rotation_00,
                                                                       (void *)auStack_4c0._0_4_);
                                                     pUVar43->storageInfo = pUVar42;
                                                     unaff_r8 = (UserState *)auStack_4c0._12_4_;
@@ -12906,17 +12905,16 @@ LAB_001d3718:
                                                                   get_identity(auStack_580,
                                                                                (void *)0x0);
                                                       __this_14 = pUStack_568;
-                                                      rotation_00.x = __this_46.m_Height;
-                                                      rotation_00.y = (float)extraout_s4_09;
-                                                      rotation_00.w = (float)extraout_s6_03;
-                                                      rotation_00.z = (float)extraout_s5_03;
+                                                      rotation.x = __this_46.m_Height;
+                                                      rotation.y = (float)extraout_s4_09;
+                                                      rotation.w = (float)extraout_s6_03;
+                                                      rotation.z = (float)extraout_s5_03;
                                                       __this_12 = UnityEngine.Object::Instantiate
                                                                             ((void *)0x0,
                                                                              (UnityEngine_Object *)
                                                                              unaff_r8,__this_46.
                                                                                       _0_12_,
-                                                                             rotation_00,pvStack_570
-                                                                            );
+                                                                             rotation,pvStack_570);
                                                       if ((__this_12 == (UnityEngine_Object *)0x0)
                                                          || (__this_12->klass !=
                                                              *(void **)PTR_DAT_0127c750))
@@ -40940,8 +40938,8 @@ void CustomizeUI::ShowMovieMsg(CustomizeUI *__this,void *method)
   undefined1 extraout_var_02 [12];
   UnityEngine_Color color;
   undefined1 extraout_var_03 [12];
-  System_DateTime __this_04;
   undefined8 uVar14;
+  System_DateTime __this_04;
   System_DateTime aSStackY_6e4 [128];
   void *in_stack_ffffff1c;
   undefined8 uStack_d8;

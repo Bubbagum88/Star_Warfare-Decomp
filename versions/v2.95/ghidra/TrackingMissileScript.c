@@ -109,12 +109,12 @@ void TrackingMissileScript::Start(TrackingMissileScript *__this,void *method)
   float maxMagnitudeDelta;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
+  undefined8 uVar29;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Quaternion rotation;
-  undefined8 uVar29;
   undefined8 uStack_230;
   undefined4 uStack_228;
   undefined8 uStack_224;

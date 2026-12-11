@@ -529,8 +529,6 @@ void Player::InitSkills(Player *__this,void *method)
   float a_01;
   float a_02;
   UnityEngine_GameObject *pUVar32;
-  undefined8 uVar33;
-  ulonglong uVar34;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 b_05;
@@ -552,6 +550,8 @@ void Player::InitSkills(Player *__this,void *method)
   UnityEngine_Quaternion rotation_06;
   UnityEngine_Quaternion rotation_07;
   UnityEngine_Quaternion rotation_08;
+  undefined8 uVar33;
+  ulonglong uVar34;
   undefined1 *puStack00000000;
   UnityEngine_GameObject *pUStack_530;
   UnityEngine_GameObject *pUStack_52c;
@@ -3402,16 +3402,6 @@ void Player::Init(Player *__this,void *method)
   float a_02;
   uint uVar29;
   UnityEngine_GameObject *pUVar30;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
-  UnityEngine_Quaternion rotation_01;
-  UnityEngine_Quaternion rotation_02;
-  UnityEngine_Quaternion rotation_03;
-  UnityEngine_Quaternion rotation_04;
-  UnityEngine_Quaternion rotation_05;
-  UnityEngine_Quaternion rotation_06;
-  UnityEngine_Quaternion rotation_07;
-  UnityEngine_Quaternion rotation_08;
   ulonglong uVar31;
   undefined8 uVar32;
   UnityEngine_Vector3 b_03;
@@ -3425,6 +3415,16 @@ void Player::Init(Player *__this,void *method)
   UnityEngine_Vector3 b_11;
   UnityEngine_Vector3 b_12;
   UnityEngine_Vector3 b_13;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Quaternion rotation_01;
+  UnityEngine_Quaternion rotation_02;
+  UnityEngine_Quaternion rotation_03;
+  UnityEngine_Quaternion rotation_04;
+  UnityEngine_Quaternion rotation_05;
+  UnityEngine_Quaternion rotation_06;
+  UnityEngine_Quaternion rotation_07;
+  UnityEngine_Quaternion rotation_08;
   UnityEngine_GameObject *pUStack_410;
   UnityEngine_GameObject *pUStack_40c;
   UnityEngine_GameObject *pUStack_408;
@@ -15366,13 +15366,13 @@ void Player::UpdateNearestPoint(Player *__this,void *method)
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   float unaff_s20;
+  undefined8 uVar27;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
-  undefined8 uVar27;
-  UnityEngine_Quaternion rotation;
   undefined4 uStackY_390;
   undefined4 *puStackY_38c;
   int iStackY_388;
@@ -16079,9 +16079,9 @@ void Player::CreateDefent(Player *__this,void *method)
   undefined4 extraout_s5_01;
   undefined4 extraout_s6;
   undefined8 uVar18;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  UnityEngine_Quaternion rotation;
   undefined4 uStack_1c0;
   undefined4 *puStack_1bc;
   int iStack_1b8;
@@ -17466,9 +17466,9 @@ float Player::GetDefenceSkillByWeaponType(Player *__this,int wType,void *method)
   undefined8 unaff_d9;
   undefined8 unaff_d10;
   undefined8 uVar62;
+  undefined8 uVar63;
   UnityEngine_Vector3 up;
   UnityEngine_Vector3 up_00;
-  undefined8 uVar63;
   UnityEngine_Vector3 forward;
   UnityEngine_Vector3 forward_00;
   UnityEngine_Vector3 position;
@@ -24389,9 +24389,9 @@ void Player::PlayAnimationWithoutBlend(Player *__this,System_String *name,int mo
   undefined8 unaff_d9;
   float fVar55;
   undefined8 unaff_d10;
+  undefined8 uVar56;
   UnityEngine_Vector3 up;
   UnityEngine_Vector3 up_00;
-  undefined8 uVar56;
   UnityEngine_Vector3 forward;
   UnityEngine_Vector3 forward_00;
   UnityEngine_Vector3 position;
@@ -26249,9 +26249,9 @@ void Player::PlayAnimationAllLayers(Player *__this,System_String *name,int mode,
   undefined8 unaff_d9;
   float fVar56;
   undefined8 unaff_d10;
-  undefined8 uVar57;
   UnityEngine_Vector3 up;
   UnityEngine_Vector3 up_00;
+  undefined8 uVar57;
   UnityEngine_Vector3 forward;
   UnityEngine_Vector3 forward_00;
   UnityEngine_Vector3 position;
@@ -35068,8 +35068,8 @@ void Player::ReSpawnAtPoint(Player *__this,int index,void *method)
   undefined4 extraout_s5_00;
   undefined4 extraout_s6;
   UnityEngine_Transform UVar18;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
+  UnityEngine_Quaternion rotation;
   undefined1 auStack_a4 [16];
   void *apvStack_94 [3];
   undefined1 auStack_88 [12];
@@ -35788,11 +35788,11 @@ void Player::GetKnocked(Player *__this,void *method)
   float extraout_s5_00;
   float extraout_s5_01;
   float z;
-  undefined8 uVar22;
-  undefined8 uVar23;
-  UnityEngine_Vector3 UVar24;
+  UnityEngine_Vector3 UVar22;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  undefined8 uVar23;
+  undefined8 uVar24;
   undefined4 uStack_1a8;
   undefined4 *puStack_1a4;
   undefined8 uStack_1a0;
@@ -35886,13 +35886,13 @@ void Player::GetKnocked(Player *__this,void *method)
     UVar1 = UnityEngine.Transform::get_forward(&UStack_34,__this->playerTransform);
     iStack_58 = UStack_34.m_UnityRuntimeReferenceData.instanceID;
     fStack_54 = 0.0;
-    UVar24 = UnityEngine.Vector3::op_UnaryNegation(auStack_40,UVar1,(void *)0x0);
+    UVar22 = UnityEngine.Vector3::op_UnaryNegation(auStack_40,UVar1,(void *)0x0);
     fStack_54 = __this->knockedSpeed;
     uStack_50 = 0;
     iStack_58 = uStack_38;
-    UVar1.y = UVar24.y;
+    UVar1.y = UVar22.y;
     UVar1.x = fStack_54;
-    UVar1.z = UVar24.z;
+    UVar1.z = UVar22.z;
     UVar1 = UnityEngine.Vector3::op_Multiply(apvStack_4c,UVar1,d,(void *)0x0);
     if (__this_02 != (UnityEngine_CharacterController *)0x0) {
       iStack_58 = 0;
@@ -35936,8 +35936,8 @@ void Player::GetKnocked(Player *__this,void *method)
       }
     }
   }
-  uVar22 = func_0x00e899f0();
-  pPVar6 = (Player *)uVar22;
+  uVar23 = func_0x00e899f0();
+  pPVar6 = (Player *)uVar23;
   uStack_5c = 0x7c661;
   puVar18 = auStack_bc + 0x2c;
   puStack_60 = auStack_40 + 0x38;
@@ -35983,11 +35983,11 @@ void Player::GetKnocked(Player *__this,void *method)
     pvStack_158 = (void *)auStack_bc._4_4_;
     iStack_154 = auStack_bc._8_4_;
     uStack_150 = 0;
-    UVar24.y = (float)extraout_s4;
-    UVar24.x = (float)extraout_s3;
-    UVar24.z = extraout_s5;
+    UVar22.y = (float)extraout_s4;
+    UVar22.x = (float)extraout_s3;
+    UVar22.z = extraout_s5;
     puStack_160 = puVar18;
-    UVar1 = UnityEngine.Vector3::op_Subtraction(&uStack_c8,UVar1,UVar24,(void *)0x0);
+    UVar1 = UnityEngine.Vector3::op_Subtraction(&uStack_c8,UVar1,UVar22,(void *)0x0);
     uStack_9c = uStack_c0;
     uStack_a4 = uStack_c8;
     UnityEngine.Vector3::get_sqrMagnitude(UVar1,&uStack_a4);
@@ -35999,12 +35999,12 @@ void Player::GetKnocked(Player *__this,void *method)
 LAB_0007c9ce:
         UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
         puVar17 = PTR_DAT_0127cc68;
-        uVar22 = FloatVectorSub(CONCAT44(extraout_r0_02,extraout_r0_02),
+        uVar23 = FloatVectorSub(CONCAT44(extraout_r0_02,extraout_r0_02),
                                 CONCAT44(extraout_s1_00,pPVar6->mStartGravityForceTime),2,0x20);
-        if (0.0 < (float)uVar22) {
+        if (0.0 < (float)uVar23) {
           iVar4 = *(int *)PTR_DAT_0127cc68;
           if (((*(byte *)(iVar4 + 0xad) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
-            func_0x00e97f1c((float)uVar22,(int)((ulonglong)uVar22 >> 0x20),0,0);
+            func_0x00e97f1c((float)uVar23,(int)((ulonglong)uVar23 >> 0x20),0,0);
             iVar4 = *(int *)puVar17;
           }
           uVar3 = **(undefined4 **)(iVar4 + 0x50);
@@ -36032,7 +36032,7 @@ LAB_0007c9ce:
       UVar1 = UnityEngine.Vector3::op_Multiply(auStack_e0,UVar1,d_00,(void *)0x0);
       pvStack_158 = (void *)0x0;
       puStack_160 = puStack_d8;
-      pvStack_15c = (void *)((ulonglong)uVar22 >> 0x20);
+      pvStack_15c = (void *)((ulonglong)uVar23 >> 0x20);
       UVar1 = UnityEngine.Vector3::op_Multiply(apvStack_ec,UVar1,d_01,(void *)0x0);
       if (pUVar7 != (UnityEngine_Transform *)0x0) {
         puStack_160 = (undefined1 *)0x0;
@@ -36221,9 +36221,9 @@ LAB_0007cade:
     }
   }
 LAB_0007cb72:
-  uVar22 = func_0x00e899f0();
-  puVar16 = (undefined *)((ulonglong)uVar22 >> 0x20);
-  pPVar6 = (Player *)uVar22;
+  uVar23 = func_0x00e899f0();
+  puVar16 = (undefined *)((ulonglong)uVar23 >> 0x20);
+  pPVar6 = (Player *)uVar23;
   puStack_174 = (undefined1 *)0x7cb77;
   pUVar7 = (UnityEngine_Transform *)0x141c580;
   puVar17 = puVar16;
@@ -36246,9 +36246,9 @@ LAB_0007cb72:
   bVar2 = InPlayingState(pPVar6,puVar17);
   if (!bVar2) goto LAB_0007cd06;
   func_0x00e97d5c(&uStack_18c,4,pPVar6);
-  uVar23 = (*(code *)*puStack_188)(uStack_18c);
-  pvVar15 = (void *)((ulonglong)uVar23 >> 0x20);
-  if ((int)uVar23 == 1) {
+  uVar24 = (*(code *)*puStack_188)(uStack_18c);
+  pvVar15 = (void *)((ulonglong)uVar24 >> 0x20);
+  if ((int)uVar24 == 1) {
     pUVar11 = UnityEngine.Camera::get_mainCamera((void *)0x0,(void *)0x0);
     if ((pUVar11 != (UnityEngine_Camera *)0x0) &&
        (pUVar8 = UnityEngine.Component::get_transform((UnityEngine_Component *)pUVar11,(void *)0x0),
@@ -36265,8 +36265,8 @@ LAB_0007cb72:
                                 ((UnityEngine_Component *)pUVar7,*(void **)PTR_DAT_0127ca80),
            pSVar12 == (ScreenBloodScript *)0x0)) goto LAB_0007cd10;
         iVar4 = pPVar6-><Hp>k__BackingField - (int)puVar16;
-        uVar23 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
-        ScreenBloodScript::NewBlood(pSVar12,(float)uVar23,(void *)(float)uVar23);
+        uVar24 = FixedToFP(CONCAT44(iVar4,iVar4),0,0,0,0x20);
+        ScreenBloodScript::NewBlood(pSVar12,(float)uVar24,(void *)(float)uVar24);
         pvVar15 = extraout_r1_02;
       }
       goto LAB_0007cc96;
@@ -36302,14 +36302,14 @@ LAB_0007cd06:
     }
   }
 LAB_0007cd10:
-  uVar23 = func_0x00e899f0();
-  puVar16 = (undefined *)((ulonglong)uVar23 >> 0x20);
-  pPVar6 = (Player *)uVar23;
+  uVar24 = func_0x00e899f0();
+  puVar16 = (undefined *)((ulonglong)uVar24 >> 0x20);
+  pPVar6 = (Player *)uVar24;
   uStack_190 = 0x7cd15;
   puVar17 = puVar16;
   pUStack_198 = pUVar7;
   ppppuStack_194 = &pppuStack_178;
-  uStack_1a0 = uVar22;
+  uStack_1a0 = uVar23;
   if (cRam0141c584 == '\0') {
     uVar3 = func_0x00e8e7f8(0xd7);
     *(undefined4 *)PTR_DAT_0127cc68 = uVar3;
@@ -36365,17 +36365,17 @@ LAB_0007ce82:
                   UnityEngine.Component::GetComponent<GUILayer>
                             ((UnityEngine_Component *)pUVar7,*(void **)PTR_DAT_0127ca80);
         if (pSVar12 != (ScreenBloodScript *)0x0) {
-          uVar22 = FixedToFP(CONCAT44(puVar16,puVar16),0,0,0,0x20);
-          ScreenBloodScript::NewBlood(pSVar12,(float)uVar22,(void *)(float)uVar22);
+          uVar23 = FixedToFP(CONCAT44(puVar16,puVar16),0,0,0,0x20);
+          ScreenBloodScript::NewBlood(pSVar12,(float)uVar23,(void *)(float)uVar23);
           goto LAB_0007ce82;
         }
       }
     }
   }
 LAB_0007ce8c:
-  uVar22 = func_0x00e899f0();
-  iVar4 = (int)uVar22;
-  iVar14 = *(int *)(iVar4 + 0x124) - (int)((ulonglong)uVar22 >> 0x20);
+  uVar23 = func_0x00e899f0();
+  iVar4 = (int)uVar23;
+  iVar14 = *(int *)(iVar4 + 0x124) - (int)((ulonglong)uVar23 >> 0x20);
   *(int *)(iVar4 + 0x124) = iVar14;
   iVar14 = UnityEngine.Mathf::Clamp((void *)0x0,iVar14,0,*(int *)(iVar4 + 0x128),(void *)0x0);
   *(int *)(iVar4 + 0x124) = iVar14;
@@ -39700,11 +39700,11 @@ void Player::OnLose(Player *__this,void *method)
   undefined4 extraout_s5_02;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   undefined8 uVar15;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   undefined6 uVar16;
   undefined2 auStack_d0 [2];
   int iStack_cc;
@@ -40012,10 +40012,10 @@ void Player::OnPickUp(Player *__this,int lootType,int amount,void *method)
   undefined4 extraout_s5_02;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
-  UnityEngine_Vector3 b;
-  UnityEngine_Vector3 b_00;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 b_00;
   undefined6 uVar13;
   undefined2 auStack_bc [2];
   Player *pPStack_b8;

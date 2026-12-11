@@ -300,6 +300,7 @@ void GrenadeShotScript::Explode(GrenadeShotScript *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined1 auVar47 [16];
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_00;
@@ -307,7 +308,6 @@ void GrenadeShotScript::Explode(GrenadeShotScript *__this,void *method)
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 direction_00;
-  UnityEngine_Quaternion rotation;
   undefined8 uVar48;
   
   do {

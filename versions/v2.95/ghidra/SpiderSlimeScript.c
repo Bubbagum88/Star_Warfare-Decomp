@@ -621,9 +621,9 @@ void SpiderSlimeScript::PlayDiffusionEffect(SpiderSlimeScript *__this,void *meth
   float fVar28;
   undefined8 unaff_d8;
   undefined8 in_d16;
+  undefined8 uVar29;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
-  undefined8 uVar29;
   undefined1 auStack_128 [16];
   UnityEngine_Transform UStack_118;
   SpiderSlimeScript *pSStack_108;

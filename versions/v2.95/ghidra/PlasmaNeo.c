@@ -1840,9 +1840,9 @@ float PlasmaNeo::GetDamageAfterBoothByArmor(PlasmaNeo *__this,PlayerSkill *skill
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 uVar35;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 lookAtRotation;
   UnityEngine_Vector3 b;
-  UnityEngine_Quaternion rotation;
   undefined4 uStackY_224;
   undefined4 *puStackY_220;
   undefined8 uStackY_21c;
@@ -2097,13 +2097,13 @@ LAB_000c4d98:
     unaff_r11 = method_02;
     if (__this_07 != (ObjectPool *)0x0) {
       pEStack_120 = (Enemy *)0xffffffff;
-      lookAtRotation.x = UVar33.w;
-      lookAtRotation.y = (undefined4)extraout_d2_00;
-      lookAtRotation.z = (float)((ulonglong)extraout_d2_00 >> 0x20);
       rotation.y = (float)extraout_s7;
       rotation.x = (float)extraout_s6;
       rotation.w = (float)extraout_s9;
       rotation.z = (float)extraout_s8;
+      lookAtRotation.x = UVar33.w;
+      lookAtRotation.y = (undefined4)extraout_d2_00;
+      lookAtRotation.z = (float)((ulonglong)extraout_d2_00 >> 0x20);
       ObjectPool::CreateObject(__this_07,UVar33._0_12_,lookAtRotation,rotation,method_01);
       pGVar24 = pGStack_158;
       pvVar22 = pvStack_154;
@@ -4137,6 +4137,7 @@ void PlasmaNeo::StopFire(PlasmaNeo *__this,void *method)
   undefined4 extraout_s9_01;
   float fVar45;
   undefined8 uVar46;
+  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 lookAtRotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 lookAtRotation_00;
@@ -4150,7 +4151,6 @@ void PlasmaNeo::StopFire(PlasmaNeo *__this,void *method)
   UnityEngine_Vector3 b_06;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 lookAtRotation_01;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
   void *pvVar47;
@@ -7268,9 +7268,9 @@ void PlasmaNeo::CreateTrajectory(PlasmaNeo *__this,void *method)
   UnityEngine_Vector3 b_06;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 lookAtRotation_01;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 axis;
   void *pvVar46;
   undefined4 uVar47;
   undefined4 in_stack_fffffb74;

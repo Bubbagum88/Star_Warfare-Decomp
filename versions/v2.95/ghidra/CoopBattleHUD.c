@@ -1858,9 +1858,9 @@ void CoopBattleHUD::UpdateAimIcon(CoopBattleHUD *__this,void *method)
   float z;
   float extraout_s5;
   float extraout_s5_00;
-  UnityEngine_Vector3 a;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 a;
   undefined4 uStackY_148;
   undefined4 *puStackY_144;
   float fStackY_140;

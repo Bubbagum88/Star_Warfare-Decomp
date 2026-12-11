@@ -1214,8 +1214,8 @@ void UIButtonOffset::OnDisable(UIButtonOffset *__this,void *method)
   float extraout_s5_00;
   float fVar8;
   undefined8 unaff_d8;
-  UnityEngine_Vector3 pos;
   UnityEngine_Vector3 b;
+  UnityEngine_Vector3 pos;
   undefined1 auStack_ac [8];
   UnityEngine_AudioSource *pUStack_a4;
   undefined8 uStack_a0;

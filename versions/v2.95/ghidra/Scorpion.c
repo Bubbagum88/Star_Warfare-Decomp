@@ -282,12 +282,12 @@ void Scorpion::Init(Scorpion *__this,UnityEngine_GameObject *gObject,void *metho
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 uVar35;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 speed;
-  UnityEngine_Quaternion rotation;
   undefined4 uStack_244;
   undefined4 *puStack_240;
   undefined *puStack_23c;
@@ -1255,12 +1255,12 @@ void Scorpion::CheckHit(Scorpion *__this,void *method)
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 uVar32;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 speed;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_224;
   undefined4 *puStack_220;
   undefined *puStack_21c;

@@ -221,10 +221,10 @@ void Boomer::OnDead(Boomer *__this,void *method)
   undefined8 unaff_d8;
   float fVar22;
   undefined8 unaff_d9;
-  UnityEngine_Vector3 b;
-  UnityEngine_Vector3 toDirection;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 toDirection;
   UnityEngine_Quaternion rotation_01;
   UnityEngine_Object *pUStack_1c4;
   void *apvStack_1c0 [4];
@@ -1009,9 +1009,9 @@ void Boomer::CheckHit(Boomer *__this,void *method)
   undefined4 extraout_s4_00;
   float extraout_s5;
   float extraout_s5_00;
+  undefined8 uVar15;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar15;
   undefined4 uStack_100;
   undefined4 *puStack_fc;
   undefined *puStack_f8;

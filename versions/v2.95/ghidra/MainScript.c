@@ -1526,14 +1526,14 @@ void MainScript::Update(MainScript *__this,void *method)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
+  ulonglong uVar29;
+  undefined8 uVar30;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
-  ulonglong uVar29;
-  undefined8 uVar30;
   UnityEngine_Transform UStack_280;
   undefined4 uStack_270;
   RemotePlayer *pRStack_268;

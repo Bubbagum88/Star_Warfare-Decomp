@@ -201,9 +201,9 @@ void FireLineScript::Update(FireLineScript *__this,void *method)
   float extraout_s5_00;
   float fVar3;
   undefined8 unaff_d8;
+  undefined8 uVar4;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar4;
   UnityEngine_Vector3 a_00;
   undefined8 uStack_84;
   undefined4 uStack_7c;

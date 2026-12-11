@@ -59,9 +59,9 @@ void UIScrollBar::set_alpha(UIScrollBar *__this,float value,void *method)
   float extraout_s5;
   float extraout_s5_00;
   float fVar15;
+  undefined8 uVar16;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar16;
   void *pvStackY_138;
   void *pvStackY_134;
   void *apvStackY_128 [3];

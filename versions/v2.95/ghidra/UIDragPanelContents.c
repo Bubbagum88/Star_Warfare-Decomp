@@ -272,11 +272,11 @@ void UIDragPanelContents::OnPress(UIDragPanelContents *__this,bool pressed,void 
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 uVar39;
+  undefined8 uVar40;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 scale;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 to;
-  undefined8 uVar40;
   UnityEngine_Vector3 inPoint;
   undefined1 *puStackY_244;
   UnityEngine_Bounds *pUStackY_240;

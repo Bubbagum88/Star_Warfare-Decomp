@@ -7096,11 +7096,11 @@ void TrackingGrenadeScript::CreatePoisonZone(TrackingGrenadeScript *__this,void 
   float extraout_s5_01;
   float extraout_s5_02;
   float extraout_s5_03;
+  undefined8 uVar18;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 toDirection;
   UnityEngine_Vector3 dir;
-  undefined8 uVar18;
   undefined4 uVar19;
   float fVar20;
   UnityEngine_RaycastHit *hitInfo;

@@ -89,11 +89,11 @@ void * PathFinding::FindPath
   float extraout_s5_00;
   float extraout_s5_01;
   float fVar18;
+  undefined8 uVar19;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 direction;
-  undefined8 uVar19;
   UnityEngine_Object *pUStackY_140;
   UnityEngine_Object UStackY_138;
   void *pvStackY_128;

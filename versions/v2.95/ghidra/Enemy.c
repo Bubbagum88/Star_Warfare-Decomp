@@ -839,9 +839,9 @@ int Enemy::GetRandomPlayer(Enemy *__this,void *method)
   float extraout_s5;
   float extraout_s5_00;
   float fVar21;
+  undefined8 uVar22;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar22;
   void *pvStack_230;
   void *pvStack_22c;
   Enemy *pEStack_228;
@@ -2020,9 +2020,9 @@ void Enemy::OnDead(Enemy *__this,void *method)
   undefined8 unaff_d8;
   float fVar22;
   undefined8 unaff_d9;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 toDirection;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
   UnityEngine_Object *pUStack_174;
   void *apvStack_170 [4];
@@ -2225,12 +2225,12 @@ LAB_0010af74:
         UVar16 = UnityEngine.Quaternion::Euler
                            (&UStack_c8.m_UnityRuntimeReferenceData.cachedPtr,auVar18._0_4_,
                             auVar18._4_4_,auVar18._8_4_,(void *)0x0);
-        rotation_00.x = UVar16.w;
-        rotation_00.y = (float)extraout_s4_01;
-        rotation_00.w = (float)extraout_s6_00;
-        rotation_00.z = (float)extraout_s5_01;
+        rotation.x = UVar16.w;
+        rotation.y = (float)extraout_s4_01;
+        rotation.w = (float)extraout_s6_00;
+        rotation.z = (float)extraout_s5_01;
         pUVar13 = UnityEngine.Object::Instantiate
-                            ((void *)0x0,pUVar13,UVar16._0_12_,rotation_00,pvStack_ac);
+                            ((void *)0x0,pUVar13,UVar16._0_12_,rotation,pvStack_ac);
         pUVar12 = (UnityEngine_GameObject *)0x0;
         if (pUVar13 != (UnityEngine_Object *)0x0) {
           if (pUVar13->klass != *(void **)PTR_DAT_0127c750) {
@@ -2297,10 +2297,10 @@ LAB_0010af74:
                                     UVar15.z,(void *)0x0);
                 if ((__this_04 == (ObjectPool *)0x0) ||
                    (UVar15.x = UVar16.w, UVar15.y = (float)extraout_s4_04, UVar15.z = extraout_s5_04
-                   , rotation.y = (float)extraout_s7_00, rotation.x = (float)extraout_s6_02,
-                   rotation.w = (float)extraout_s9, rotation.z = (float)extraout_s8,
+                   , rotation_00.y = (float)extraout_s7_00, rotation_00.x = (float)extraout_s6_02,
+                   rotation_00.w = (float)extraout_s9, rotation_00.z = (float)extraout_s8,
                    pUVar12 = ObjectPool::CreateObject
-                                       (__this_04,UVar16._0_12_,UVar15,rotation,pvStack_134),
+                                       (__this_04,UVar16._0_12_,UVar15,rotation_00,pvStack_134),
                    pUVar12 == (UnityEngine_GameObject *)0x0)) goto LAB_0010b44c;
                 pUVar9 = UnityEngine.GameObject::get_transform(pUVar12,(void *)0x0);
                 pUVar10 = UnityEngine.GameObject::get_transform(pUVar12,(void *)0x0);
@@ -3815,8 +3815,8 @@ bool Enemy::AnimationPlayed(Enemy *__this,System_String *name,float percent,void
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 in_d16;
-  UnityEngine_Vector3 b;
   UnityEngine_Vector3 axis;
+  UnityEngine_Vector3 b;
   UnityEngine_Quaternion rotation;
   Enemy *pEStack_40;
   Enemy *pEStack_3c;
@@ -6169,8 +6169,8 @@ float Enemy::GetHorizontalSqrDistanceFromPlayer(Enemy *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 uVar57;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 axis;
   
 code_r0x00112a28:
@@ -8679,8 +8679,8 @@ float Enemy::get_SqrDistanceFromPlayer(Enemy *__this,void *method)
   undefined4 extraout_s3;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 b;
   undefined8 uVar6;
+  UnityEngine_Vector3 b;
   undefined8 uStack_44;
   undefined4 uStack_3c;
   undefined1 auStack_38 [24];
@@ -15571,7 +15571,6 @@ float Enemy::GetNearestDistanceToTargetPlayer(Enemy *__this,void *method)
   undefined8 extraout_d2_13;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
-  undefined8 uVar24;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -15586,6 +15585,7 @@ float Enemy::GetNearestDistanceToTargetPlayer(Enemy *__this,void *method)
   UnityEngine_Vector3 b_08;
   UnityEngine_Vector3 b_09;
   UnityEngine_Vector3 direction_00;
+  undefined8 uVar24;
   UnityEngine_RaycastHit *in_stack_000000f4;
   undefined1 auStackY_7ffffffe [2147482694];
   void *pvVar25;
@@ -17972,13 +17972,13 @@ void Enemy::FindPath(Enemy *__this,void *method)
   undefined8 extraout_d2_04;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
+  undefined8 uVar18;
   UnityEngine_Vector3 rhs;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 direction;
-  undefined8 uVar18;
   undefined4 uVar19;
   void *pvVar20;
   undefined4 uVar21;
@@ -18625,11 +18625,11 @@ void Enemy::DoMove(Enemy *__this,float deltaTime,void *method)
   undefined4 extraout_s9;
   undefined8 unaff_d8;
   undefined8 uVar34;
-  undefined8 uVar35;
   UnityEngine_Vector3 toDirection;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
+  undefined8 uVar35;
   UnityEngine_RaycastHit *pUVar36;
   undefined4 uVar37;
   undefined4 uVar38;
@@ -19384,10 +19384,10 @@ float Enemy::GetSqrDistanceFromPlayer(Enemy *__this,void *method)
   undefined4 extraout_s9;
   undefined8 unaff_d8;
   undefined8 uVar33;
-  undefined8 uVar34;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
+  undefined8 uVar34;
   UnityEngine_Quaternion rotation;
   UnityEngine_RaycastHit *pUVar35;
   undefined4 uVar36;
@@ -21694,8 +21694,8 @@ void Enemy::SlowDownEffect(Enemy *__this,void *method)
   undefined4 extraout_s3_01;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 b;
   undefined8 uVar3;
+  UnityEngine_Vector3 b;
   undefined1 auStack_54 [12];
   undefined1 auStack_48 [12];
   undefined1 auStack_3c [12];
@@ -21974,6 +21974,7 @@ void Enemy::StartGravityForceEffect(Enemy *__this,void *method)
   undefined8 unaff_d8;
   undefined8 unaff_d10;
   undefined8 uVar31;
+  UnityEngine_Vector3 a;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -21981,7 +21982,6 @@ void Enemy::StartGravityForceEffect(Enemy *__this,void *method)
   UnityEngine_Vector3 toDirection;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
-  UnityEngine_Vector3 a;
   undefined8 uStack_2cc;
   undefined4 uStack_2c4;
   undefined8 uStack_2c0;

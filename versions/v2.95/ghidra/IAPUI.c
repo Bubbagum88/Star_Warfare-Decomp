@@ -4177,8 +4177,8 @@ void IAPUI::Close(IAPUI *__this,void *method)
   float height_01;
   undefined1 auVar28 [16];
   undefined8 uVar29;
-  undefined8 uVar30;
   UnityEngine_Rect rct_00;
+  undefined8 uVar30;
   int iStack_234;
   undefined1 auStack_230 [20];
   void *pvStack_21c;

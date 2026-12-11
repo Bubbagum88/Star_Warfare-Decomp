@@ -358,10 +358,10 @@ void CoopHUDBattle::UpdateEnergy(CoopHUDBattle *__this,void *method)
   float extraout_s5_00;
   undefined8 uVar28;
   undefined8 uVar29;
-  UnityEngine_Vector3 a;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
+  UnityEngine_Vector3 a;
   undefined1 auStackY_260 [4];
   RemotePlayer *pRStackY_25c;
   undefined *puStackY_258;
@@ -1223,11 +1223,11 @@ void CoopHUDBattle::UpdateCombo(CoopHUDBattle *__this,void *method)
   float extraout_s5;
   float extraout_s5_00;
   undefined8 uVar28;
-  undefined8 uVar29;
-  UnityEngine_Vector3 a;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
+  UnityEngine_Vector3 a;
+  undefined8 uVar29;
   undefined1 auStackY_250 [4];
   RemotePlayer *pRStackY_24c;
   undefined *puStackY_248;

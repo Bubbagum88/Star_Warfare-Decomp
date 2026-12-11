@@ -714,8 +714,8 @@ void Zergling::CheckHit(Zergling *__this,void *method)
   float extraout_s5;
   float z;
   undefined8 unaff_d8;
-  ulonglong uVar14;
   UnityEngine_Vector3 b;
+  ulonglong uVar14;
   undefined4 uStackY_144;
   undefined4 *puStackY_140;
   UnityEngine_Bounds *pUStackY_13c;

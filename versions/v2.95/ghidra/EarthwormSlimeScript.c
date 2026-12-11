@@ -425,8 +425,8 @@ void EarthwormSlimeScript::Update(EarthwormSlimeScript *__this,void *method)
   float fVar17;
   undefined8 unaff_d8;
   undefined1 auVar18 [16];
-  UnityEngine_Vector3 b;
   undefined8 uVar19;
+  UnityEngine_Vector3 b;
   undefined4 in_stack_ffffff48;
   undefined4 in_stack_ffffff4c;
   void *method_00;

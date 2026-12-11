@@ -121,8 +121,8 @@ void TutorialUIScript::InitUIManager(TutorialUIScript *__this,void *method)
   float z;
   undefined4 extraout_s5;
   undefined4 extraout_s6;
-  UnityEngine_Quaternion rotation;
   undefined8 uVar16;
+  UnityEngine_Quaternion rotation;
   undefined1 auStackY_e8 [48];
   undefined1 auStackY_b8 [32];
   undefined4 uStackY_98;

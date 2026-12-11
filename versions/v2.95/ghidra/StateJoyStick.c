@@ -158,13 +158,13 @@ void StateJoyStick::Update(StateJoyStick *__this,void *method)
   undefined8 uVar28;
   undefined8 uVar29;
   undefined8 uVar30;
-  undefined8 uVar31;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
+  undefined8 uVar31;
   undefined1 auStackY_18c [12];
   undefined1 auStackY_180 [12];
   undefined1 auStackY_174 [12];

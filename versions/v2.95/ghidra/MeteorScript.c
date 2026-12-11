@@ -51,11 +51,11 @@ void MeteorScript::Start(MeteorScript *__this,void *method)
   float extraout_s5_01;
   void *pvVar4;
   undefined8 unaff_d8;
-  UnityEngine_Vector3 UVar5;
+  undefined8 uVar5;
+  UnityEngine_Vector3 a;
+  UnityEngine_Vector3 UVar6;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar6;
-  UnityEngine_Vector3 a;
   undefined8 uStack_104;
   undefined4 uStack_fc;
   undefined1 auStack_f8 [24];
@@ -103,10 +103,10 @@ void MeteorScript::Start(MeteorScript *__this,void *method)
         pvStack_54 = (void *)auStack_3c._4_4_;
         iStack_50 = auStack_3c._8_4_;
         uStack_4c = 0;
-        UVar5.y = (float)extraout_s4;
-        UVar5.x = (float)extraout_s3;
-        UVar5.z = extraout_s5;
-        UVar1 = UnityEngine.Vector3::op_Subtraction(apvStack_48,UVar1,UVar5,(void *)0x0);
+        UVar6.y = (float)extraout_s4;
+        UVar6.x = (float)extraout_s3;
+        UVar6.z = extraout_s5;
+        UVar1 = UnityEngine.Vector3::op_Subtraction(apvStack_48,UVar1,UVar6,(void *)0x0);
         if (pUVar2 != (UnityEngine_Transform *)0x0) {
           uStack_5c = 0;
           UnityEngine.Transform::set_up(pUVar2,UVar1,apvStack_48[0]);
@@ -124,10 +124,10 @@ void MeteorScript::Start(MeteorScript *__this,void *method)
   pvVar4 = __this_00[2].klass;
   ppvStack_64 = apvStack_24 + 7;
   UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
-  uVar6 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),pvVar4),
+  uVar5 = FloatVectorAdd(CONCAT44((int)((ulonglong)unaff_d8 >> 0x20),pvVar4),
                          CONCAT44(extraout_r0_00,extraout_r0_00),2);
-  __this_00[2].klass = (void *)uVar6;
-  if ((float)(void *)uVar6 < 0.03) {
+  __this_00[2].klass = (void *)uVar5;
+  if ((float)(void *)uVar5 < 0.03) {
     return;
   }
   pUVar2 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
@@ -147,10 +147,10 @@ void MeteorScript::Start(MeteorScript *__this,void *method)
       a.z = extraout_s3_01;
       a.x = UVar1.y;
       a.y = UVar1.z;
-      UVar5 = UnityEngine.Vector3::op_Multiply(auStack_d4,UVar1.x,a,(void *)0x0);
-      UVar1.y = UVar5.y;
+      UVar6 = UnityEngine.Vector3::op_Multiply(auStack_d4,UVar1.x,a,(void *)0x0);
+      UVar1.y = UVar6.y;
       UVar1.x = (float)__this_00[2].klass;
-      UVar1.z = UVar5.z;
+      UVar1.z = UVar6.z;
       UVar1 = UnityEngine.Vector3::op_Multiply(&pvStack_e0,UVar1,a.z,(void *)0x0);
       if (pUVar2 != (UnityEngine_Transform *)0x0) {
         UnityEngine.Transform::Translate(pUVar2,UVar1,(int)pvStack_e0,pvStack_dc);
@@ -178,8 +178,8 @@ void MeteorScript::Start(MeteorScript *__this,void *method)
       }
     }
   }
-  uVar6 = func_0x00e899f0();
-  *extraout_r2 = uVar6;
+  uVar5 = func_0x00e899f0();
+  *extraout_r2 = uVar5;
   *(undefined8 **)(extraout_r2 + 1) = extraout_r2;
   *(undefined4 *)((int)extraout_r2 + 0xc) = extraout_r3;
   *(void ****)(extraout_r2 + 2) = &ppvStack_64;
@@ -193,13 +193,13 @@ void MeteorScript::Start(MeteorScript *__this,void *method)
   }
   __this_01 = (Timer *)func_0x00e919f4(uVar3);
   Timer::_ctor(__this_01,(void *)0x0);
-  *(Timer **)((int)uVar6 + 0x10) = __this_01;
+  *(Timer **)((int)uVar5 + 0x10) = __this_01;
   if (pcRam014249f4 == (code *)0x0) {
     pcRam014249f4 = (code *)func_0x00e8c184("UnityEngine.MonoBehaviour::.ctor()");
   }
                     /* WARNING: Could not recover jumptable at 0x0051b290. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (*pcRam014249f4)((int)uVar6);
+  (*pcRam014249f4)((int)uVar5);
   return;
 }
 

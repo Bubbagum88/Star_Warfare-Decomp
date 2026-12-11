@@ -108,9 +108,9 @@ void UpdatePositionState::Update(UpdatePositionState *__this,void *method)
   undefined8 extraout_d2_03;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
-  UnityEngine_Vector3 b;
   undefined8 uVar22;
   undefined8 uVar23;
+  UnityEngine_Vector3 b;
   UnityEngine_Vector2 step_02;
   UnityEngine_Vector2 step_03;
   UnityEngine_Vector2 step_04;

@@ -592,8 +592,8 @@ void SwBackgroundLoginRequest::ProcessLogic(SwBackgroundLoginRequest *__this,voi
   int extraout_r2;
   void *method_00;
   int iVar7;
-  System_DateTime __this_00;
   ulonglong uVar8;
+  System_DateTime __this_00;
   System_DateTime aSStackY_62c [128];
   void *in_stack_ffffffd4;
   undefined4 uStack_28;

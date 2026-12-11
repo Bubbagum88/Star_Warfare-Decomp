@@ -1264,11 +1264,11 @@ void RocketLauncher::DamageBoothByArmor(RocketLauncher *__this,void *method)
   undefined8 unaff_d8;
   undefined8 uVar29;
   undefined8 uVar30;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
-  UnityEngine_Quaternion rotation;
   undefined4 uStackY_2c8;
   undefined4 *puStackY_2c4;
   UnityEngine_Collider *pUStackY_2c0;
@@ -1968,11 +1968,11 @@ float RocketLauncher::GetDamageAfterBoothByArmor
   undefined8 unaff_d8;
   undefined8 uVar29;
   undefined8 uVar30;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
-  UnityEngine_Quaternion rotation;
   undefined4 uStackY_2b8;
   undefined4 *puStackY_2b4;
   UnityEngine_Collider *pUStackY_2b0;

@@ -2573,9 +2573,9 @@ void CoopMantis::OnDead(CoopMantis *__this,void *method)
   float fVar35;
   float extraout_s5_01;
   undefined8 unaff_d8;
+  undefined8 uVar36;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar36;
   EnemyBoss *pEStack_34;
   EnemyBoss *pEStack_30;
   EnemyBoss *pEStack_2c;
@@ -5472,9 +5472,9 @@ void CoopMantis::FlyUpHigh(CoopMantis *__this,void *method)
   float extraout_s5_00;
   float fVar27;
   float extraout_s5_01;
+  undefined8 uVar28;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar28;
   undefined1 auStack_1e0 [16];
   void *pvStack_1d0;
   undefined1 auStack_1c8 [16];
@@ -6355,9 +6355,9 @@ byte CoopMantis::GoToTargetPoint(CoopMantis *__this,void *method)
   float extraout_s5_00;
   float fVar26;
   float extraout_s5_01;
+  undefined8 uVar27;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar27;
   undefined1 auStack_160 [16];
   void *pvStack_150;
   undefined1 auStack_148 [16];
@@ -7119,8 +7119,8 @@ void CoopMantis::CoopFly(CoopMantis *__this,void *method)
   undefined4 extraout_s3;
   undefined4 extraout_s4;
   float extraout_s5;
-  undefined8 uVar24;
   UnityEngine_Vector3 b;
+  undefined8 uVar24;
   undefined1 auStack_110 [16];
   void *pvStack_100;
   undefined1 auStack_f8 [16];
@@ -9002,10 +9002,10 @@ void CoopMantis::FlyIdle(CoopMantis *__this,void *method)
   float angle_00;
   undefined8 unaff_d8;
   undefined8 in_d16;
-  UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 a;
   UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
-  UnityEngine_Vector3 a;
+  UnityEngine_Quaternion rotation;
   undefined4 uStackY_278;
   undefined4 uStackY_274;
   undefined4 uStackY_270;
@@ -10817,9 +10817,9 @@ void CoopMantis::CoopFlyLaserStart(CoopMantis *__this,void *method)
   float z_00;
   float angle;
   undefined8 in_d16;
+  UnityEngine_Vector3 a;
   UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
-  UnityEngine_Vector3 a;
   undefined4 uStack_130;
   undefined4 uStack_12c;
   undefined4 uStack_128;
@@ -11654,9 +11654,9 @@ void CoopMantis::OnHit(CoopMantis *__this,DamageProperty *dp,void *method)
   undefined8 uVar21;
   undefined8 in_d18;
   undefined8 uVar22;
+  undefined8 uVar23;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
-  undefined8 uVar23;
   undefined1 auStack_6c [16];
   UnityEngine_Transform UStack_5c;
   undefined8 uStack_40;

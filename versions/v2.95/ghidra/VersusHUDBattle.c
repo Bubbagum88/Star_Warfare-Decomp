@@ -1574,10 +1574,10 @@ void VersusHUDBattle::UpdateAim(VersusHUDBattle *__this,void *method)
   float extraout_s5_00;
   undefined8 uVar24;
   ulonglong uVar25;
+  UnityEngine_Vector3 a;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
-  UnityEngine_Vector3 a;
   UserState **ppUStackY_118;
   Player **ppPStackY_114;
   code *pcStackY_110;

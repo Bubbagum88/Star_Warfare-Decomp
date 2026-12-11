@@ -550,14 +550,14 @@ void CreateRoomUI::_cctor(void *__this,void *method)
   undefined8 unaff_d14;
   undefined8 uVar92;
   undefined8 uVar93;
-  ulonglong uVar94;
-  longlong lVar95;
   UnityEngine_Rect rct;
   UnityEngine_Rect rct_00;
   UnityEngine_Rect rct_01;
   UnityEngine_Rect rct_02;
   UnityEngine_Rect rct_03;
   UnityEngine_Rect rct_04;
+  ulonglong uVar94;
+  longlong lVar95;
   undefined4 uStackY_f18;
   undefined4 *puStackY_f14;
   void *pvStackY_f10;

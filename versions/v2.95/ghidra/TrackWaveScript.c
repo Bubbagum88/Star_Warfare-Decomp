@@ -116,11 +116,11 @@ void TrackWaveScript::Start(TrackWaveScript *__this,void *method)
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 unaff_d8;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_00;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   void *pvStack_13c;
   undefined4 uStack_138;
   undefined4 uStack_134;
@@ -1002,11 +1002,11 @@ void TrackWaveScript::OnTriggerEnter
   float extraout_s5_02;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   void *pvStack_ec;
   undefined4 uStack_e8;
   undefined4 uStack_e4;

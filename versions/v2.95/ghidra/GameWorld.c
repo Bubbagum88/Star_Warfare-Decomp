@@ -4477,9 +4477,9 @@ void GameWorld::PreCalculateWayPoints(GameWorld *__this,void *method)
   undefined4 extraout_s9;
   undefined4 extraout_s9_00;
   undefined4 uVar30;
+  UnityEngine_Quaternion rotation;
   ulonglong uVar31;
   undefined8 uVar32;
-  UnityEngine_Quaternion rotation;
   undefined1 auStack_610 [4];
   undefined4 *puStack_60c;
   int iStack_608;

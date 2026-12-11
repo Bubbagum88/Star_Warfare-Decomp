@@ -3846,11 +3846,11 @@ void VIPVersusBattleHUD::UpdateWinScore(VIPVersusBattleHUD *__this,void *method)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
-  undefined8 uVar52;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 direction;
+  undefined8 uVar52;
   undefined1 auStackY_168 [8];
   UIControl *pUStackY_160;
   UserState *pUStackY_15c;
@@ -5906,11 +5906,11 @@ void VIPVersusBattleHUD::UpdatePopulation(VIPVersusBattleHUD *__this,void *metho
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
+  undefined8 uVar52;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 direction;
-  undefined8 uVar52;
   undefined1 auStackY_138 [8];
   UIControl *pUStackY_130;
   UserState *pUStackY_12c;

@@ -500,8 +500,8 @@ void Spring::Init(Spring *__this,Player *player,void *method)
   undefined4 extraout_s5;
   undefined4 extraout_s6;
   undefined8 unaff_d8;
-  UnityEngine_Quaternion rotation;
   undefined8 uVar13;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_c4;
   undefined4 *puStack_c0;
   PlayerSkill *pPStack_bc;

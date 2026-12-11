@@ -177,8 +177,8 @@ void ShopAndCustomize::Start(ShopAndCustomize *__this,void *method)
   float z_00;
   undefined4 extraout_s5;
   undefined4 extraout_s6;
-  UnityEngine_Quaternion rotation;
   ulonglong uVar14;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_c8;
   undefined4 *puStack_c4;
   UIStateManager *pUStack_c0;

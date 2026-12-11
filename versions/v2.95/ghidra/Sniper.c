@@ -786,9 +786,9 @@ void Sniper::PlaySound(Sniper *__this,void *method)
   undefined4 extraout_s6_01;
   float extraout_s7;
   undefined8 in_d16;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 axis;
   undefined1 auStack_220 [4];
   int iStack_21c;

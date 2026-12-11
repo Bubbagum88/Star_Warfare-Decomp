@@ -331,13 +331,13 @@ void ReflectionEnemyResponse::ProcessLogic(ReflectionEnemyResponse *__this,void 
   undefined4 extraout_s5_04;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   undefined1 auStack_144 [16];
   void *apvStack_134 [3];
   undefined8 uStack_128;

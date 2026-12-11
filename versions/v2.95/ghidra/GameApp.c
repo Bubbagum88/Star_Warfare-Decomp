@@ -2158,14 +2158,14 @@ void GameApp::Loop(GameApp *__this,float deltaTime,void *method)
   float extraout_s7;
   float extraout_s7_00;
   float a;
+  ulonglong uVar28;
+  undefined8 uVar29;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
-  ulonglong uVar28;
-  undefined8 uVar29;
   undefined1 auStack_350 [8];
   void *pvStack_348;
   undefined4 *puStack_344;

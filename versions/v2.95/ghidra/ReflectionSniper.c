@@ -1096,14 +1096,6 @@ void ReflectionSniper::PlaySound(ReflectionSniper *__this,void *method)
   undefined8 unaff_d8;
   undefined8 unaff_d10;
   undefined1 in_q8 [16];
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
-  UnityEngine_Quaternion rotation_01;
-  UnityEngine_Quaternion rotation_02;
-  UnityEngine_Quaternion rotation_03;
-  UnityEngine_Quaternion rotation_04;
-  UnityEngine_Quaternion rotation_05;
-  UnityEngine_Quaternion rotation_06;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -1135,6 +1127,14 @@ void ReflectionSniper::PlaySound(ReflectionSniper *__this,void *method)
   UnityEngine_Vector3 direction_03;
   UnityEngine_Vector3 b_23;
   UnityEngine_Vector3 axis;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Quaternion rotation_01;
+  UnityEngine_Quaternion rotation_02;
+  UnityEngine_Quaternion rotation_03;
+  UnityEngine_Quaternion rotation_04;
+  UnityEngine_Quaternion rotation_05;
+  UnityEngine_Quaternion rotation_06;
   undefined1 auStackY_b20 [128];
   float fVar71;
   undefined4 uVar72;
@@ -4844,7 +4844,6 @@ void ReflectionSniper::CreateTrajectory(ReflectionSniper *__this,void *method)
   UnityEngine_Vector3 b_22;
   UnityEngine_Vector3 direction_03;
   UnityEngine_Vector3 b_23;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
   UnityEngine_Quaternion rotation_01;
@@ -4853,6 +4852,7 @@ void ReflectionSniper::CreateTrajectory(ReflectionSniper *__this,void *method)
   UnityEngine_Quaternion rotation_04;
   UnityEngine_Quaternion rotation_05;
   UnityEngine_Quaternion rotation_06;
+  UnityEngine_Vector3 axis;
   undefined1 auStackY_b10 [128];
   float fVar69;
   undefined4 uVar70;

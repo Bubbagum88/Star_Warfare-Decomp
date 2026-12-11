@@ -697,6 +697,7 @@ void AssaultRifle::PlaySound(AssaultRifle *__this,void *method)
   undefined4 extraout_s9_01;
   float fVar39;
   undefined8 uVar40;
+  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -709,7 +710,6 @@ void AssaultRifle::PlaySound(AssaultRifle *__this,void *method)
   UnityEngine_Vector3 lookAtRotation;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 lookAtRotation_00;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
   void *pvVar41;
@@ -2030,9 +2030,9 @@ void AssaultRifle::CreateTrajectory(AssaultRifle *__this,void *method)
   UnityEngine_Vector3 lookAtRotation;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 lookAtRotation_00;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 axis;
   void *pvVar41;
   undefined4 uVar42;
   undefined4 uVar43;

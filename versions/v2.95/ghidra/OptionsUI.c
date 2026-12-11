@@ -26114,8 +26114,8 @@ void OptionsUI::SetEnableForSoundPanel(OptionsUI *__this,bool enable,void *metho
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
-  UnityEngine_Rect rct;
   undefined8 uVar63;
+  UnityEngine_Rect rct;
   undefined4 *puStackY_380;
   undefined4 *puStackY_37c;
   undefined4 uStackY_378;

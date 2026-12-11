@@ -97,6 +97,7 @@ void ReStartGameResponse::ProcessLogic(ReStartGameResponse *__this,void *method)
   undefined4 extraout_s5_04;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
+  undefined8 uVar22;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
@@ -104,7 +105,6 @@ void ReStartGameResponse::ProcessLogic(ReStartGameResponse *__this,void *method)
   UnityEngine_Vector3 b_02;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
-  undefined8 uVar22;
   undefined4 in_stack_00000000;
   void *in_stack_00000004;
   undefined8 uStack00000008;

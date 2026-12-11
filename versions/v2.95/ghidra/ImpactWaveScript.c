@@ -4150,11 +4150,11 @@ void ImpactWaveScript::StealHP(ImpactWaveScript *__this,int maxDamage,void *meth
   undefined8 unaff_d15;
   undefined8 uVar52;
   longlong lVar53;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   System_TimeSpan __this_09;
   System_TimeSpan __this_10;
   System_TimeSpan __this_11;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;

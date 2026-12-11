@@ -186,11 +186,11 @@ void UIDraggablePanel::Press(UIDraggablePanel *__this,bool pressed,void *method)
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 uVar39;
+  undefined8 uVar40;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 scale;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 to;
-  undefined8 uVar40;
   UnityEngine_Vector3 inPoint;
   undefined1 *puStackY_244;
   UnityEngine_Bounds *pUStackY_240;
@@ -961,11 +961,11 @@ void UIDraggablePanel::Drag(UIDraggablePanel *__this,void *method)
   float t;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
+  undefined8 uVar22;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 scale;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 to;
-  undefined8 uVar22;
   undefined1 *puStackY_1b8;
   UnityEngine_Bounds *pUStackY_1b4;
   float fStackY_1b0;
@@ -2420,9 +2420,9 @@ void UIDraggablePanel::Start(UIDraggablePanel *__this,void *method)
   undefined8 unaff_d11;
   undefined8 unaff_d12;
   undefined8 uVar35;
+  undefined8 uVar36;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
-  undefined8 uVar36;
   void *pvStackY_138;
   void *pvStackY_134;
   void *apvStackY_128 [3];

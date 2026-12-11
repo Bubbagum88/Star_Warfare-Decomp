@@ -148,9 +148,9 @@ void Record280::SaveData(Record280 *__this,System_IO_BinaryWriter *bw,void *meth
   float fVar55;
   undefined8 unaff_d9;
   undefined8 uVar56;
-  System_DateTime __this_02;
   longlong lVar57;
   undefined8 uVar58;
+  System_DateTime __this_02;
   void *in_stack_fffffea0;
   System_DateTime SStack_94;
   undefined4 uStack_88;

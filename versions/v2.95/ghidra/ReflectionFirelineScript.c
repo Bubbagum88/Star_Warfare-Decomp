@@ -2986,10 +2986,6 @@ void ReflectionFirelineScript::ReflectionAttackEnemy
   float fVar52;
   undefined8 unaff_d8;
   undefined8 unaff_d10;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
-  UnityEngine_Quaternion rotation_01;
-  UnityEngine_Quaternion rotation_02;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 direction;
@@ -3011,6 +3007,10 @@ void ReflectionFirelineScript::ReflectionAttackEnemy
   UnityEngine_Vector3 b_14;
   UnityEngine_Vector3 direction_02;
   UnityEngine_Vector3 b_15;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
+  UnityEngine_Quaternion rotation_01;
+  UnityEngine_Quaternion rotation_02;
   undefined1 auStackY_6c0 [128];
   float fVar53;
   undefined4 uVar54;

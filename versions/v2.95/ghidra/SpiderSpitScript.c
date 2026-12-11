@@ -89,11 +89,11 @@ void SpiderSpitScript::Update(SpiderSpitScript *__this,void *method)
   float extraout_s5_03;
   undefined4 extraout_s6;
   float angle;
+  undefined8 uVar18;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 axis;
-  undefined8 uVar18;
   UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 a;
   UnityEngine_Transform UStack_10c;

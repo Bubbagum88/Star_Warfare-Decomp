@@ -118,9 +118,6 @@ void EnemyShotScript::Update(EnemyShotScript *__this,void *method)
   float extraout_s5_07;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
-  undefined8 uVar25;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -129,6 +126,9 @@ void EnemyShotScript::Update(EnemyShotScript *__this,void *method)
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_05;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
+  undefined8 uVar25;
   UnityEngine_Vector3 a;
   UnityEngine_RaycastHit *hitInfo;
   undefined4 uVar26;
@@ -741,13 +741,13 @@ void EnemyShotScript::OnTriggerEnter
   float extraout_s5_04;
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
-  UnityEngine_Quaternion rotation;
-  UnityEngine_Quaternion rotation_00;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 direction;
   UnityEngine_Vector3 b_02;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Quaternion rotation_00;
   float fVar18;
   UnityEngine_RaycastHit *hitInfo;
   undefined4 uVar19;

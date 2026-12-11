@@ -9210,11 +9210,11 @@ void RoomSearchUI::_cctor(void *__this,void *method)
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar58;
+  UnityEngine_Rect rct;
+  UnityEngine_Rect rct_00;
   undefined8 uVar59;
   ulonglong uVar60;
   longlong lVar61;
-  UnityEngine_Rect rct;
-  UnityEngine_Rect rct_00;
   undefined1 auStack_670 [32];
   undefined1 auStack_650 [20];
   void *pvStack_63c;
@@ -11569,11 +11569,11 @@ void RoomSearchUI::InitVSMode(RoomSearchUI *__this,void *method)
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar56;
-  UnityEngine_Rect rct;
-  UnityEngine_Rect rct_00;
   undefined8 uVar57;
   ulonglong uVar58;
   longlong lVar59;
+  UnityEngine_Rect rct;
+  UnityEngine_Rect rct_00;
   undefined1 auStack_660 [32];
   undefined1 auStack_640 [20];
   void *pvStack_62c;

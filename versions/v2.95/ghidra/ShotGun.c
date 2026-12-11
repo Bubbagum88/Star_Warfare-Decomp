@@ -3037,11 +3037,11 @@ void ShotGun::Attack(ShotGun *__this,float deltaTime,void *method)
   undefined8 unaff_d9;
   undefined8 uVar70;
   undefined8 uVar71;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
+  UnityEngine_Quaternion rotation;
   undefined1 auStackY_370 [128];
   void *pvVar72;
   UnityEngine_RaycastHit *hitInfo;

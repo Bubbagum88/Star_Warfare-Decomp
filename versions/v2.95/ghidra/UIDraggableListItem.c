@@ -108,14 +108,14 @@ void UIDraggableListItem::UpdatePosition(UIDraggableListItem *__this,void *metho
   undefined8 extraout_d2_03;
   undefined8 unaff_d8;
   undefined8 unaff_d9;
-  undefined8 uVar20;
-  undefined8 uVar21;
-  UnityEngine_Vector3 b;
   UnityEngine_Vector2 step_02;
   UnityEngine_Vector2 step_03;
   UnityEngine_Vector2 step_04;
   UnityEngine_Vector2 step_05;
   UnityEngine_Vector2 step_06;
+  undefined8 uVar20;
+  undefined8 uVar21;
+  UnityEngine_Vector3 b;
   void *pvStackY_24c;
   UIDragList *pUStackY_248;
   undefined4 uStackY_240;

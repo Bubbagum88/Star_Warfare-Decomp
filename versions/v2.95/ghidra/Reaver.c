@@ -814,11 +814,11 @@ void Reaver::CheckHit(Reaver *__this,void *method)
   undefined8 unaff_d8;
   undefined8 unaff_d9;
   undefined8 uVar26;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 speed;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_19c;
   undefined4 *puStack_198;
   EnemyShotRequest *pEStack_194;

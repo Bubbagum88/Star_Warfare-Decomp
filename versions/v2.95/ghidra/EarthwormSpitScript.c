@@ -94,8 +94,8 @@ void EarthwormSpitScript::Update(EarthwormSpitScript *__this,void *method)
   undefined8 uVar19;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  UnityEngine_Vector3 a;
   UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 a;
   undefined1 auStack_dc [16];
   UnityEngine_Transform UStack_cc;
   undefined4 uStack_bc;

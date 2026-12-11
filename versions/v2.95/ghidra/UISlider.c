@@ -1194,8 +1194,8 @@ void UISlider::Init(UISlider *__this,void *method)
   undefined4 extraout_s3_03;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 b;
   undefined8 uVar13;
+  UnityEngine_Vector3 b;
   float fStack_b4;
   float fStack_b0;
   UnityEngine_BoxCollider UStack_ac;
@@ -2124,10 +2124,10 @@ void UISlider::OnPress(UISlider *__this,bool pressed,void *method)
   undefined4 extraout_s7;
   undefined4 extraout_s8;
   float extraout_s9;
-  UnityEngine_Vector3 inPoint;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
+  UnityEngine_Vector3 inPoint;
   
   if (cRam0141bf78 == '\0') {
     uVar3 = func_0x00e8e7f8(0x38);

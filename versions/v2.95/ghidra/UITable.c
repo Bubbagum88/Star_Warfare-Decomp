@@ -171,9 +171,9 @@ int UITable::SortByName(void *__this,UnityEngine_Transform *a,UnityEngine_Transf
   undefined8 uVar35;
   undefined8 uVar36;
   undefined8 uVar37;
+  undefined8 uVar38;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
-  undefined8 uVar38;
   void *in_stack_fffffd44;
   void *in_stack_fffffd50;
   undefined4 in_stack_fffffd54;

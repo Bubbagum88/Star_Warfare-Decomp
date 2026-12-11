@@ -64,8 +64,8 @@ void RushState::NextState
   float d_00;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 speed_00;
   ulonglong uVar13;
+  UnityEngine_Vector3 speed_00;
   UnityEngine_Bounds aUStackY_ce8 [128];
   undefined4 in_stack_ffffff30;
   undefined8 in_stack_ffffff34;

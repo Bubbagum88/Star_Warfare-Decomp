@@ -2228,6 +2228,7 @@ void LaserRifle::PlaySound(LaserRifle *__this,void *method)
   float fVar44;
   undefined8 unaff_d10;
   undefined8 uVar45;
+  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -2241,7 +2242,6 @@ void LaserRifle::PlaySound(LaserRifle *__this,void *method)
   UnityEngine_Vector3 lookAtRotation_00;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
-  UnityEngine_Vector3 axis;
   uint uVar46;
   float fVar47;
   undefined4 uVar48;

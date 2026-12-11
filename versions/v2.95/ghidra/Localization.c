@@ -1433,8 +1433,8 @@ System_String * Localization::Get(Localization *__this,System_String *key,void *
   float z;
   float extraout_s5;
   undefined8 uVar11;
-  UnityEngine_Vector3 pos;
   UnityEngine_Vector3 b;
+  UnityEngine_Vector3 pos;
   void *apvStack_88 [3];
   undefined4 uStack_7c;
   undefined4 uStack_78;

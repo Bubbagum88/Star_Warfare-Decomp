@@ -203,11 +203,11 @@ void AdvancedMachineGun::Init(AdvancedMachineGun *__this,Player *player,void *me
   undefined8 unaff_d8;
   undefined4 uVar41;
   undefined8 uVar42;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
+  UnityEngine_Quaternion rotation;
   undefined4 uStackY_2d4;
   undefined4 *puStackY_2d0;
   undefined8 uStackY_2cc;
@@ -5395,9 +5395,9 @@ void AdvancedMachineGun::GunOn(AdvancedMachineGun *__this,void *method)
   undefined4 extraout_s7_00;
   undefined4 extraout_s8;
   undefined4 extraout_s9;
-  undefined8 uVar46;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  undefined8 uVar46;
   UnityEngine_Vector3 axis;
   undefined1 auStackY_800 [4];
   int iStackY_7fc;
@@ -13168,13 +13168,13 @@ void AdvancedMachineGun::LaunchRPG(AdvancedMachineGun *__this,void *method)
   float z_00;
   float extraout_s5_05;
   undefined4 extraout_s6;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 to;
+  UnityEngine_Quaternion rotation;
   undefined1 auStackY_1e4 [24];
   void *apvStackY_1cc [3];
   undefined1 auStackY_1c0 [24];

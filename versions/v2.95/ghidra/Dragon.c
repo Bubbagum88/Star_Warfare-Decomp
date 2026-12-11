@@ -2790,8 +2790,8 @@ void Dragon::Init(Dragon *__this,UnityEngine_GameObject *gObject,void *method)
   float z;
   undefined4 extraout_s5;
   undefined4 extraout_s6;
-  UnityEngine_Quaternion rotation;
   undefined8 uVar13;
+  UnityEngine_Quaternion rotation;
   int *piStack_84;
   UnityEngine_Transform *pUStack_80;
   int *piStack_7c;
@@ -3413,9 +3413,9 @@ bool Dragon::NearGround(Dragon *__this,void *method)
   UnityEngine_Vector3 b_09;
   UnityEngine_Vector3 b_10;
   UnityEngine_Vector3 b_11;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 a_01;
   UnityEngine_Vector3 axis;
-  UnityEngine_Quaternion rotation;
   int iStack_3e0;
   System_String *pSStack_3dc;
   undefined4 *******pppppppuStack_3d8;
@@ -6646,6 +6646,8 @@ void Dragon::Fly(Dragon *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   ulonglong uVar92;
+  UnityEngine_Vector3 a_01;
+  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -6660,8 +6662,6 @@ void Dragon::Fly(Dragon *__this,void *method)
   UnityEngine_Vector3 b_10;
   UnityEngine_Vector3 b_11;
   UnityEngine_Quaternion rotation;
-  UnityEngine_Vector3 a_01;
-  UnityEngine_Vector3 axis;
   int iStack_3b0;
   System_String *pSStack_3ac;
   undefined4 *******pppppppuStack_3a8;
@@ -9841,6 +9841,9 @@ void Dragon::OnDive(Dragon *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   ulonglong uVar88;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 a_01;
+  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -9854,9 +9857,6 @@ void Dragon::OnDive(Dragon *__this,void *method)
   UnityEngine_Vector3 b_09;
   UnityEngine_Vector3 b_10;
   UnityEngine_Vector3 b_11;
-  UnityEngine_Vector3 a_01;
-  UnityEngine_Vector3 axis;
-  UnityEngine_Quaternion rotation;
   int iStack_360;
   System_String *pSStack_35c;
   int ******ppppppiStack_358;
@@ -12938,6 +12938,7 @@ void Dragon::Dive(Dragon *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   ulonglong uVar84;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -12946,7 +12947,6 @@ void Dragon::Dive(Dragon *__this,void *method)
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 b_05;
   UnityEngine_Vector3 axis;
-  UnityEngine_Quaternion rotation;
   int iStack_240;
   System_String *pSStack_23c;
   undefined1 ******ppppppuStack_238;
@@ -18550,12 +18550,12 @@ void Dragon::Rush(Dragon *__this,void *method)
   undefined8 unaff_d15;
   undefined8 in_d16;
   undefined8 uVar76;
+  ulonglong uVar77;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 axis;
-  ulonglong uVar77;
   int iStack_130;
   System_String *pSStack_12c;
   undefined1 ****ppppuStack_128;
@@ -23670,8 +23670,8 @@ void Dragon::Pu(Dragon *__this,void *method)
   undefined8 uVar69;
   ulonglong uVar70;
   UnityEngine_Vector3 b;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 axis;
   int iStack_80;
   System_String *pSStack_7c;
   undefined1 **ppuStack_78;
@@ -28422,8 +28422,8 @@ void Dragon::EnableMouthFire(Dragon *__this,bool bEnable,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 uVar56;
-  UnityEngine_Vector3 b;
   undefined8 uVar57;
+  UnityEngine_Vector3 b;
   UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 axis;
   
@@ -30647,10 +30647,10 @@ void Dragon::StartFlyShot(Dragon *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 uVar56;
-  undefined8 uVar57;
-  UnityEngine_Vector3 b;
   UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 b;
   UnityEngine_Vector3 axis;
+  undefined8 uVar57;
   
   uVar56 = CONCAT44(method,__this);
 code_r0x001121a4:
@@ -32847,9 +32847,9 @@ void Dragon::FlyShot(Dragon *__this,void *method)
   undefined8 unaff_d15;
   undefined8 uVar56;
   undefined8 uVar57;
-  UnityEngine_Vector3 b;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 axis;
+  UnityEngine_Vector3 b;
   
   uVar56 = CONCAT44(method,__this);
 code_r0x00112224:
@@ -35043,10 +35043,10 @@ void Dragon::StartShot(Dragon *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 uVar55;
-  UnityEngine_Vector3 b;
-  UnityEngine_Vector3 b_00;
   undefined8 uVar56;
   UnityEngine_Quaternion rotation;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 b_00;
   
 code_r0x001124cc:
   *(undefined4 *)((int)register0x00000054 + -4) = unaff_lr;
@@ -37236,10 +37236,10 @@ void Dragon::Shot(Dragon *__this,void *method)
   undefined8 unaff_d14;
   undefined8 unaff_d15;
   undefined8 uVar56;
-  UnityEngine_Quaternion rotation;
+  undefined8 uVar57;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar57;
+  UnityEngine_Quaternion rotation;
   
   uVar56 = CONCAT44(method,__this);
 code_r0x0011254c:
@@ -41704,9 +41704,9 @@ void Dragon::OnRage(Dragon *__this,void *method)
   undefined8 unaff_d13;
   undefined8 unaff_d14;
   undefined8 unaff_d15;
-  UnityEngine_Vector3 b;
   UnityEngine_Quaternion rotation;
   undefined8 uVar58;
+  UnityEngine_Vector3 b;
   UnityEngine_Vector3 axis;
   
   uVar57 = CONCAT44(method,__this);
@@ -47506,8 +47506,8 @@ bool Dragon::NeedMoveDown(Dragon *__this,void *method)
   undefined4 extraout_s6;
   undefined8 unaff_d8;
   undefined8 uVar18;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_f0;
   undefined4 *puStack_ec;
   EnemyState *pEStack_e8;
@@ -47851,8 +47851,8 @@ void Dragon::DoLogic(Dragon *__this,float deltaTime,void *method)
   float z_00;
   undefined4 extraout_s5_00;
   undefined4 extraout_s6;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_cc;
   undefined4 *puStack_c8;
   EnemyState *pEStack_c4;
@@ -49673,9 +49673,9 @@ void Dragon::OnIdle(Dragon *__this,void *method)
   float extraout_s5_00;
   undefined8 unaff_d8;
   undefined8 uVar12;
+  undefined8 uVar13;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar13;
   ulonglong uStackY_e0;
   undefined4 uStackY_d8;
   undefined1 auStackY_d4 [12];
@@ -52086,9 +52086,9 @@ void Dragon::OnHitResponse(Dragon *__this,void *method)
   undefined4 extraout_s6;
   undefined4 extraout_s6_00;
   undefined8 uVar19;
-  UnityEngine_Vector3 b;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
+  UnityEngine_Vector3 b;
   ulonglong uStack_128;
   undefined4 uStack_120;
   undefined1 auStack_11c [24];

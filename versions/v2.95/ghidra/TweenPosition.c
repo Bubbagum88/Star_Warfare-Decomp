@@ -737,12 +737,12 @@ UnityEngine_Vector3 TweenPosition::get_position(TweenPosition *__this,void *meth
   undefined1 in_q4 [16];
   undefined4 uVar33;
   undefined1 auVar30 [16];
-  undefined8 uVar34;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 b_02;
   UnityEngine_Vector3 b_03;
+  undefined8 uVar34;
   void *apvStack_240 [4];
   UnityEngine_Transform UStack_230;
   void *apvStack_220 [3];

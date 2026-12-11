@@ -150,10 +150,10 @@ void MainMenuUI::_cctor(void *__this,void *method)
   Anim *pAVar40;
   Frame *pFVar41;
   undefined8 uVar42;
-  System_DateTime __this_07;
-  System_TimeSpan __this_08;
-  System_DateTime __this_09;
   UnityEngine_Quaternion rotation;
+  System_TimeSpan __this_07;
+  System_DateTime __this_08;
+  System_DateTime __this_09;
   Frame *pFVar43;
   void *pvVar44;
   undefined4 uVar45;
@@ -1205,27 +1205,27 @@ LAB_001e707e:
                 System.DateTime::get_Now(&SStack_2ec,(void *)0x0,(void *)0x0);
                 fStack_130 = (float)SStack_2ec.kind;
                 lStack_138 = SStack_2ec.ticks._ticks;
-                __this_07.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f02c;
-                __this_07.ticks._ticks._0_4_ = &lStack_138;
-                __this_07.kind = 0;
-                pSVar27 = System.DateTime::ToString(__this_07,format,pvVar44);
+                __this_09.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f02c;
+                __this_09.ticks._ticks._0_4_ = &lStack_138;
+                __this_09.kind = 0;
+                pSVar27 = System.DateTime::ToString(__this_09,format,pvVar44);
                 System.DateTime::Parse(&SStack_2f8,(void *)0x0,pSVar27,(void *)0x0);
                 iStack_8c = SStack_2f8.kind;
                 lStack_94 = SStack_2f8.ticks._ticks;
                 value.ticks._ticks._4_4_ = 0;
                 value.ticks._ticks._0_4_ = SStack_2e0.kind;
                 value.kind = iVar6;
-                __this_09.ticks._ticks._4_4_ = (undefined4)SStack_2e0.ticks._ticks;
-                __this_09.ticks._ticks._0_4_ = &lStack_94;
-                __this_09.kind = SStack_2e0.ticks._ticks._4_4_;
-                System.DateTime::Subtract(&SStack_300,__this_09,value,pvVar26);
+                __this_08.ticks._ticks._4_4_ = (undefined4)SStack_2e0.ticks._ticks;
+                __this_08.ticks._ticks._0_4_ = &lStack_94;
+                __this_08.kind = SStack_2e0.ticks._ticks._4_4_;
+                System.DateTime::Subtract(&SStack_300,__this_08,value,pvVar26);
                 uStack_98 = SStack_300._ticks._4_4_;
                 uStack_9c = (undefined4)SStack_300._ticks;
-                __this_08._ticks._4_4_ = 0;
-                __this_08._ticks._0_4_ = &uStack_9c;
-                iVar6 = System.TimeSpan::get_Days(__this_08,__this_09.ticks._ticks._4_4_);
+                __this_07._ticks._4_4_ = 0;
+                __this_07._ticks._0_4_ = &uStack_9c;
+                iVar6 = System.TimeSpan::get_Days(__this_07,__this_08.ticks._ticks._4_4_);
                 if (iVar6 != 0) {
-                  ClearDisCount(__this_01,__this_08._ticks._4_4_);
+                  ClearDisCount(__this_01,__this_07._ticks._4_4_);
                   if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) != 0) &&
                      (*(int *)(*(int *)puVar3 + 0x60) == 0)) {
                     func_0x00e97f1c();
@@ -1436,8 +1436,8 @@ void MainMenuUI::Init(MainMenuUI *__this,void *method)
   Frame *pFVar40;
   undefined8 uVar41;
   System_TimeSpan __this_07;
-  System_DateTime __this_08;
   UnityEngine_Quaternion rotation;
+  System_DateTime __this_08;
   System_DateTime __this_09;
   Frame *pFVar42;
   void *pvVar43;
@@ -2556,8 +2556,8 @@ void MainMenuUI::Close(MainMenuUI *__this,void *method)
   Frame *pFVar38;
   undefined8 uVar39;
   UnityEngine_Quaternion rotation;
-  System_DateTime __this_08;
-  System_TimeSpan __this_09;
+  System_TimeSpan __this_08;
+  System_DateTime __this_09;
   System_DateTime __this_10;
   Frame *pFVar40;
   void *pvVar41;
@@ -3395,27 +3395,27 @@ LAB_001e707e:
                 System.DateTime::get_Now(&SStack_2cc,(void *)0x0,(void *)0x0);
                 fStack_110 = (float)SStack_2cc.kind;
                 lStack_118 = SStack_2cc.ticks._ticks;
-                __this_08.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f02c;
-                __this_08.ticks._ticks._0_4_ = &lStack_118;
-                __this_08.kind = 0;
-                pSVar24 = System.DateTime::ToString(__this_08,format,pvVar41);
+                __this_10.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f02c;
+                __this_10.ticks._ticks._0_4_ = &lStack_118;
+                __this_10.kind = 0;
+                pSVar24 = System.DateTime::ToString(__this_10,format,pvVar41);
                 System.DateTime::Parse(&SStack_2d8,(void *)0x0,pSVar24,(void *)0x0);
                 iStack_6c = SStack_2d8.kind;
                 lStack_74 = SStack_2d8.ticks._ticks;
                 value.ticks._ticks._4_4_ = 0;
                 value.ticks._ticks._0_4_ = SStack_2c0.kind;
                 value.kind = iVar5;
-                __this_10.ticks._ticks._4_4_ = (undefined4)SStack_2c0.ticks._ticks;
-                __this_10.ticks._ticks._0_4_ = &lStack_74;
-                __this_10.kind = SStack_2c0.ticks._ticks._4_4_;
-                System.DateTime::Subtract(&SStack_2e0,__this_10,value,pvVar23);
+                __this_09.ticks._ticks._4_4_ = (undefined4)SStack_2c0.ticks._ticks;
+                __this_09.ticks._ticks._0_4_ = &lStack_74;
+                __this_09.kind = SStack_2c0.ticks._ticks._4_4_;
+                System.DateTime::Subtract(&SStack_2e0,__this_09,value,pvVar23);
                 uStack_78 = SStack_2e0._ticks._4_4_;
                 uStack_7c = (undefined4)SStack_2e0._ticks;
-                __this_09._ticks._4_4_ = 0;
-                __this_09._ticks._0_4_ = &uStack_7c;
-                iVar5 = System.TimeSpan::get_Days(__this_09,__this_10.ticks._ticks._4_4_);
+                __this_08._ticks._4_4_ = 0;
+                __this_08._ticks._0_4_ = &uStack_7c;
+                iVar5 = System.TimeSpan::get_Days(__this_08,__this_09.ticks._ticks._4_4_);
                 if (iVar5 != 0) {
-                  ClearDisCount(__this_01,__this_09._ticks._4_4_);
+                  ClearDisCount(__this_01,__this_08._ticks._4_4_);
                   if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) &&
                      (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
                     func_0x00e97f1c();
@@ -3622,10 +3622,10 @@ void MainMenuUI::Create(MainMenuUI *__this,void *method)
   Anim *pAVar37;
   Frame *pFVar38;
   undefined8 uVar39;
+  System_TimeSpan __this_06;
   UnityEngine_Quaternion rotation;
-  System_DateTime __this_06;
   System_DateTime __this_07;
-  System_TimeSpan __this_08;
+  System_DateTime __this_08;
   Frame *pFVar40;
   void *pvVar41;
   undefined4 uVar42;
@@ -4415,10 +4415,10 @@ LAB_001e707e:
                 System.DateTime::get_Now(&SStack_2bc,(void *)0x0,(void *)0x0);
                 fStack_100 = (float)SStack_2bc.kind;
                 lStack_108 = SStack_2bc.ticks._ticks;
-                __this_06.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f02c;
-                __this_06.ticks._ticks._0_4_ = &lStack_108;
-                __this_06.kind = 0;
-                pSVar24 = System.DateTime::ToString(__this_06,format,pvVar41);
+                __this_08.ticks._ticks._4_4_ = *(undefined4 *)PTR_DAT_0127f02c;
+                __this_08.ticks._ticks._0_4_ = &lStack_108;
+                __this_08.kind = 0;
+                pSVar24 = System.DateTime::ToString(__this_08,format,pvVar41);
                 System.DateTime::Parse(&SStack_2c8,(void *)0x0,pSVar24,(void *)0x0);
                 iStack_5c = SStack_2c8.kind;
                 lStack_64 = SStack_2c8.ticks._ticks;
@@ -4431,11 +4431,11 @@ LAB_001e707e:
                 System.DateTime::Subtract(&SStack_2d0,__this_07,value,pvVar23);
                 uStack_68 = SStack_2d0._ticks._4_4_;
                 uStack_6c = (undefined4)SStack_2d0._ticks;
-                __this_08._ticks._4_4_ = 0;
-                __this_08._ticks._0_4_ = &uStack_6c;
-                iVar15 = System.TimeSpan::get_Days(__this_08,__this_07.ticks._ticks._4_4_);
+                __this_06._ticks._4_4_ = 0;
+                __this_06._ticks._0_4_ = &uStack_6c;
+                iVar15 = System.TimeSpan::get_Days(__this_06,__this_07.ticks._ticks._4_4_);
                 if (iVar15 != 0) {
-                  ClearDisCount(__this,__this_08._ticks._4_4_);
+                  ClearDisCount(__this,__this_06._ticks._4_4_);
                   if (((*(byte *)(*(int *)puVar2 + 0xad) & 1) != 0) &&
                      (*(int *)(*(int *)puVar2 + 0x60) == 0)) {
                     func_0x00e97f1c();
@@ -15278,8 +15278,8 @@ void MainMenuUI::PopupQueryConFirm(MainMenuUI *__this,byte textIndex,byte eventI
   UnityEngine_Color color;
   undefined1 extraout_var_03 [12];
   undefined8 unaff_d8;
-  System_DateTime __this_06;
   undefined8 uVar41;
+  System_DateTime __this_06;
   
   pSVar9 = (System_String *)(uint)textIndex;
   while( true ) {
@@ -17458,8 +17458,8 @@ void MainMenuUI::ShowGift(MainMenuUI *__this,void *method)
   UnityEngine_Color color;
   undefined1 extraout_var_03 [12];
   undefined8 unaff_d8;
-  System_DateTime __this_06;
   undefined8 uVar41;
+  System_DateTime __this_06;
   
   uVar41 = CONCAT44(method,__this);
   while( true ) {

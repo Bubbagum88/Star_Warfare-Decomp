@@ -645,9 +645,9 @@ void MachineGun::GunOn(MachineGun *__this,void *method)
   undefined4 extraout_s9;
   undefined8 unaff_d11;
   undefined8 unaff_d12;
+  undefined8 uVar46;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar46;
   UnityEngine_Vector3 axis;
   undefined1 auStackY_7f0 [4];
   int iStackY_7ec;
@@ -2602,9 +2602,9 @@ void MachineGun::GunOff(MachineGun *__this,void *method)
   undefined4 extraout_s9;
   undefined8 unaff_d12;
   undefined8 unaff_d13;
+  undefined8 uVar44;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
-  undefined8 uVar44;
   UnityEngine_Vector3 axis;
   undefined1 auStackY_7e0 [4];
   int iStackY_7dc;
@@ -4533,9 +4533,9 @@ void MachineGun::CreateTrajectory(MachineGun *__this,void *method)
   undefined8 unaff_d11;
   undefined8 unaff_d12;
   undefined8 uVar44;
-  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 axis;
   undefined1 auStackY_7c0 [4];
   int iStackY_7bc;
   undefined1 auStackY_7b8 [4];

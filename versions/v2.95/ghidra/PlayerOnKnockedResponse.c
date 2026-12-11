@@ -511,9 +511,9 @@ void PlayerOnKnockedResponse::ProcessLogic(PlayerOnKnockedResponse *__this,void 
   float extraout_s5;
   float extraout_s5_00;
   float z;
-  UnityEngine_Vector3 a;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 a;
   UnityEngine_Transform UStack_130;
   undefined4 uStack_120;
   undefined4 uStack_11c;

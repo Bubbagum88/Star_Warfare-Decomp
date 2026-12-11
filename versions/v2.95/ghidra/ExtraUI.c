@@ -1803,8 +1803,8 @@ void ExtraUI::Init(ExtraUI *__this,void *method)
   float height_01;
   undefined1 auVar44 [16];
   undefined8 uVar45;
-  UnityEngine_Rect rct_00;
   undefined8 uVar46;
+  UnityEngine_Rect rct_00;
   int iStack_344;
   undefined1 auStack_340 [20];
   void *pvStack_32c;
@@ -3376,8 +3376,8 @@ void ExtraUI::Close(ExtraUI *__this,void *method)
   float height_01;
   undefined1 auVar42 [16];
   undefined8 uVar43;
-  UnityEngine_Rect rct_00;
   undefined8 uVar44;
+  UnityEngine_Rect rct_00;
   int iStack_334;
   undefined1 auStack_330 [20];
   void *pvStack_31c;
@@ -4900,8 +4900,8 @@ void ExtraUI::Create(ExtraUI *__this,void *method)
   float height_01;
   undefined1 auVar43 [16];
   undefined8 uVar44;
-  undefined8 uVar45;
   UnityEngine_Rect rct_00;
+  undefined8 uVar45;
   int iStack_324;
   undefined1 auStack_320 [20];
   void *pvStack_30c;
@@ -6371,8 +6371,8 @@ bool ExtraUI::Update(ExtraUI *__this,void *method)
   float height_01;
   undefined1 auVar40 [16];
   undefined8 uVar41;
-  UnityEngine_Rect rct_00;
   undefined8 uVar42;
+  UnityEngine_Rect rct_00;
   int iStack_2c4;
   undefined1 auStack_2c0 [20];
   void *pvStack_2ac;
@@ -7631,8 +7631,8 @@ void ExtraUI::HandleEvent
   float height_01;
   undefined1 auVar31 [16];
   undefined8 uVar32;
-  UnityEngine_Rect rct_00;
   undefined8 uVar33;
+  UnityEngine_Rect rct_00;
   undefined4 uStack00000000;
   undefined4 uStack00000004;
   undefined4 uStack0000000c;

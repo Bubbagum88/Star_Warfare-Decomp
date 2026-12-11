@@ -3725,11 +3725,11 @@ void LightBow::GunOff(LightBow *__this,void *method)
   undefined8 unaff_d8;
   undefined8 uVar32;
   undefined8 uVar33;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
   UnityEngine_Vector3 dir;
+  UnityEngine_Quaternion rotation;
   undefined4 uStackY_2c8;
   undefined4 *puStackY_2c4;
   UnityEngine_Object *pUStackY_2c0;

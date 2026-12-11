@@ -2286,10 +2286,10 @@ void SnowGun::Attack(SnowGun *__this,float deltaTime,void *method)
   undefined4 extraout_s5_02;
   undefined4 extraout_s6;
   undefined8 uVar16;
+  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Collider *pUVar17;
   float fVar18;
   float fVar19;

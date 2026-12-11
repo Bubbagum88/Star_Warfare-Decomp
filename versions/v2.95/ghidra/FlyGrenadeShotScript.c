@@ -1157,9 +1157,9 @@ void FlyGrenadeShotScript::Explode
   undefined4 extraout_s5_00;
   float extraout_s5_01;
   undefined4 extraout_s6;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Quaternion rotation;
   void *apvStack_98 [3];
   undefined1 auStack_8c [12];
   undefined1 auStack_80 [12];

@@ -280,9 +280,9 @@ void Worm::Init(Worm *__this,UnityEngine_GameObject *gObject,void *method)
   float extraout_s5_01;
   undefined4 extraout_s6;
   undefined8 unaff_d8;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
+  UnityEngine_Quaternion rotation;
   undefined4 uStack_1b4;
   undefined4 *puStack_1b0;
   undefined *puStack_1ac;
@@ -3692,8 +3692,8 @@ void Worm::OnHitResponse(Worm *__this,void *method)
   undefined4 extraout_s7;
   undefined4 extraout_s8;
   undefined4 extraout_s9;
-  UnityEngine_Vector3 lookAtRotation;
   undefined8 uVar5;
+  UnityEngine_Vector3 lookAtRotation;
   UnityEngine_Quaternion rotation;
   undefined1 auStack_50 [16];
   undefined1 auStack_40 [12];

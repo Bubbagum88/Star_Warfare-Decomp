@@ -196,6 +196,8 @@ void UIDraggableCamera::Press(UIDraggableCamera *__this,bool isPressed,void *met
   undefined1 auVar32 [16];
   undefined8 unaff_d11;
   undefined8 uVar33;
+  undefined8 uVar34;
+  undefined8 uVar35;
   UnityEngine_Vector3 b_03;
   UnityEngine_Vector3 b_04;
   UnityEngine_Vector3 rhs;
@@ -209,8 +211,6 @@ void UIDraggableCamera::Press(UIDraggableCamera *__this,bool isPressed,void *met
   UnityEngine_Vector3 size;
   UnityEngine_Vector3 size_00;
   UnityEngine_Vector3 b_05;
-  undefined8 uVar34;
-  undefined8 uVar35;
   undefined4 uStackY_33c;
   undefined4 uStackY_338;
   undefined4 uStackY_334;

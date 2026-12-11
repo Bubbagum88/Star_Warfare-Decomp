@@ -2046,6 +2046,7 @@ void AdvancedAssaultRifle::CreateTrajectory(AdvancedAssaultRifle *__this,void *m
   undefined4 extraout_s9_01;
   float fVar38;
   undefined8 uVar39;
+  UnityEngine_Vector3 axis;
   UnityEngine_Vector3 b;
   UnityEngine_Vector3 b_00;
   UnityEngine_Vector3 b_01;
@@ -2058,7 +2059,6 @@ void AdvancedAssaultRifle::CreateTrajectory(AdvancedAssaultRifle *__this,void *m
   UnityEngine_Vector3 lookAtRotation;
   UnityEngine_Vector3 b_07;
   UnityEngine_Vector3 lookAtRotation_00;
-  UnityEngine_Vector3 axis;
   UnityEngine_Quaternion rotation;
   UnityEngine_Quaternion rotation_00;
   void *pvVar40;

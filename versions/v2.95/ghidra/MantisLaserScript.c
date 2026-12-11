@@ -205,8 +205,8 @@ void MantisLaserScript::Update(MantisLaserScript *__this,void *method)
   undefined8 unaff_d8;
   undefined8 in_d16;
   UnityEngine_Vector3 b;
-  UnityEngine_Quaternion rotation;
   UnityEngine_Vector3 a;
+  UnityEngine_Quaternion rotation;
   undefined1 auStack_dc [16];
   void *apvStack_cc [3];
   undefined1 auStack_c0 [12];

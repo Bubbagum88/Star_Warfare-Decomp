@@ -366,8 +366,8 @@ void SpriteCamera::Initialize(SpriteCamera *__this,int layer,void *method)
   UnityEngine_Color value_00;
   undefined4 extraout_s4;
   float extraout_s5;
-  UnityEngine_Vector3 worldUp;
   undefined8 uVar8;
+  UnityEngine_Vector3 worldUp;
   void *apvStack_7c [4];
   undefined1 auStack_6c [12];
   void *apvStack_60 [3];
