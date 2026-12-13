@@ -97,10 +97,8 @@ levels = sorted([n for n in files if re.fullmatch(r'level\d+', n)], key=lambda n
 print('files loaded:', len(files), 'levels:', levels)
 index = []
 
-for lname in levels:
-    sf = files[lname]
-    out = os.path.join(out_root, lname)
-    os.makedirs(out, exist_ok=True)
+def extract(sf, out, lname, root_name=None):
+    """Write colliders for one serialized file; with root_name, only the subtree under that root GameObject."""
     log = []
     try:
         objs = sf.objects
@@ -140,6 +138,19 @@ for lname in levels:
 
         roots = sorted({go.get(d['m_GameObject']['m_PathID'], {}).get('m_Name', '?')
                         for pid, d in tf.items() if not d.get('m_Father', {}).get('m_PathID', 0)})
+        keep = None
+        if root_name:
+            rootpids = [pid for pid, d in tf.items() if not d.get('m_Father', {}).get('m_PathID', 0)
+                        and go.get(d['m_GameObject']['m_PathID'], {}).get('m_Name') == root_name]
+            if not rootpids:
+                return False
+            keep, stack = set(), list(rootpids)
+            while stack:
+                t_ = stack.pop()
+                keep.add(tf[t_]['m_GameObject']['m_PathID'])
+                stack += [c['m_PathID'] for c in tf[t_].get('m_Children', []) if c.get('m_PathID') in tf]
+            roots = [root_name]
+        os.makedirs(out, exist_ok=True)
         open(os.path.join(out, 'objects.txt'), 'w').write('\n'.join(roots) + '\n')
 
         colliders, obj_lines, vbase, tris2d = [], [], 1, []
@@ -147,6 +158,8 @@ for lname in levels:
             if t not in COLLIDERS:
                 continue
             gpid = d['m_GameObject']['m_PathID']
+            if keep is not None and gpid not in keep:
+                continue
             g = go.get(gpid, {})
             tpid = tf_of_go.get(gpid)
             m = world_of(tpid) if tpid else [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
@@ -215,14 +228,40 @@ for lname in levels:
             counts[c['type']] = counts.get(c['type'], 0) + 1
         index.append((lname, len(colliders), counts, ', '.join(roots[:6])))
         print(lname, counts)
+        ok = True
     except Exception:
         log.append(traceback.format_exc())
         index.append((lname, 0, {}, 'FAILED'))
+        ok = False
     if log:
+        os.makedirs(out, exist_ok=True)
         open(os.path.join(out, 'errors.log'), 'w').write('\n'.join(log) + '\n')
+    return ok
+
+
+for lname in levels:
+    extract(files[lname], os.path.join(out_root, lname), lname)
+
+# Boss arenas are prefabs in Resources (GameWorld loads Resources "Level/Boss1".."Level/Boss6" when a boss
+# fight starts), not part of the level scenes.
+for n in range(1, 7):
+    name = f'Boss{n}'
+    done = False
+    for fname, sf in files.items():
+        if fname in levels:
+            continue
+        try:
+            if any(o.type.name == 'GameObject' and o.read_typetree().get('m_Name') == name for o in sf.objects.values()):
+                if extract(sf, os.path.join(out_root, 'bosses', name), f'bosses/{name}', root_name=name):
+                    done = True
+                    break
+        except Exception as e:
+            print('boss scan', fname, e)
+    print(name, 'extracted' if done else 'NOT FOUND')
 
 with open(os.path.join(out_root, 'INDEX.md'), 'w') as fh:
     fh.write('# Level colliders (2.97)\n\nOBB `levelK` = build scene K+1 (Level1..Level8 = level5..level12, Level13..Level21 = level13..level21).\n\n')
+    fh.write('Boss arenas (`bosses/BossN`) are the Resources prefabs `Level/BossN` that GameWorld instantiates for boss fights: Boss4 = Double Rages (MainMantis + AssistMantis).\n\n')
     fh.write('| file | colliders | by type | root objects |\n|---|---|---|---|\n')
     for l, n, c, r in index:
         fh.write(f'| {l} | {n} | {", ".join(f"{k} {v}" for k, v in sorted(c.items()))} | {r} |\n')
