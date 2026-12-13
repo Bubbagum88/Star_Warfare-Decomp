@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Extract every collider from Star Warfare's level scenes (Unity 4.7.2 split build) with UnityPy.
+
+For each OBB level file (levelK pairs with sharedassets{K+1}.assets) writes <out>/levelK/:
+  colliders.json  every Box/Sphere/Capsule/Mesh/Terrain collider + CharacterController: GameObject path,
+                  layer, trigger/enabled flags, local params and the world matrix
+  colliders.obj   all collider geometry in world space (one object per collider)
+  topdown.png     top-down render of the geometry, coloured by height (to identify each map)
+  objects.txt     root GameObject names
+and <out>/INDEX.md. Usage: scenes.py <Data dir> <outdir>
+"""
+import glob, json, math, os, re, sys, traceback
+
+import UnityPy
+
+data_dir, out_root = sys.argv[1], sys.argv[2]
+os.makedirs(out_root, exist_ok=True)
+
+# Merge Unity's .splitN pieces back into whole files.
+for first in glob.glob(os.path.join(data_dir, '*.split0')):
+    base = first[:-len('.split0')]
+    parts = sorted(glob.glob(base + '.split*'), key=lambda p: int(p.rsplit('split', 1)[1]))
+    with open(base, 'wb') as w:
+        for p in parts:
+            w.write(open(p, 'rb').read())
+    for p in parts:
+        os.remove(p)
+
+COLLIDERS = {'BoxCollider', 'SphereCollider', 'CapsuleCollider', 'MeshCollider', 'TerrainCollider', 'CharacterController'}
+
+
+def quat_mat(q):
+    x, y, z, w = q['x'], q['y'], q['z'], q['w']
+    return [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+            [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+            [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]]
+
+
+def trs(t):
+    r = quat_mat(t['m_LocalRotation']); s = t['m_LocalScale']; p = t['m_LocalPosition']
+    m = [[r[i][j] * (s['x'], s['y'], s['z'])[j] for j in range(3)] + [(p['x'], p['y'], p['z'])[i]] for i in range(3)]
+    return m + [[0, 0, 0, 1]]
+
+
+def mul(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+
+def apply(m, v):
+    return tuple(m[i][0] * v[0] + m[i][1] * v[1] + m[i][2] * v[2] + m[i][3] for i in range(3))
+
+
+def box_tris(c, s):
+    hx, hy, hz = s['x'] / 2, s['y'] / 2, s['z'] / 2
+    cx, cy, cz = c['x'], c['y'], c['z']
+    v = [(cx + sx * hx, cy + sy * hy, cz + sz * hz) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    f = [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)]
+    return v, f
+
+
+def sphere_tris(c, r, n=8):
+    v, f = [], []
+    for i in range(n + 1):
+        th = math.pi * i / n
+        for j in range(n):
+            ph = 2 * math.pi * j / n
+            v.append((c['x'] + r * math.sin(th) * math.cos(ph), c['y'] + r * math.cos(th), c['z'] + r * math.sin(th) * math.sin(ph)))
+    for i in range(n):
+        for j in range(n):
+            a, b = i * n + j, i * n + (j + 1) % n
+            f += [(a, b, a + n), (b, b + n, a + n)]
+    return v, f
+
+
+def mesh_tris(mesh_obj):
+    """Vertices/faces of a Mesh via UnityPy's OBJ exporter (handles Unity 4 vertex streams)."""
+    m = mesh_obj.read()
+    text = m.export() if hasattr(m, 'export') else None
+    if text is None:
+        from UnityPy.export import MeshExporter
+        text = MeshExporter.export_mesh(m)
+    v, f = [], []
+    for line in text.splitlines():
+        if line.startswith('v '):
+            x, y, z = map(float, line.split()[1:4])
+            v.append((-x, y, z))  # UnityPy's OBJ export mirrors X; undo it
+        elif line.startswith('f '):
+            idx = [int(p.split('/')[0]) - 1 for p in line.split()[1:]]
+            for k in range(1, len(idx) - 1):
+                f.append((idx[0], idx[k + 1], idx[k]))
+    return v, f, getattr(m, 'm_Name', '')
+
+
+env = UnityPy.load(data_dir)
+files = {os.path.basename(getattr(f, 'name', '') or ''): f for f in env.files.values()}
+levels = sorted([n for n in files if re.fullmatch(r'level\d+', n)], key=lambda n: int(n[5:]))
+print('files loaded:', len(files), 'levels:', levels)
+index = []
+
+for lname in levels:
+    sf = files[lname]
+    out = os.path.join(out_root, lname)
+    os.makedirs(out, exist_ok=True)
+    log = []
+    try:
+        objs = sf.objects
+        tt = {}
+        for pid, o in objs.items():
+            tname = o.type.name
+            if tname in ('GameObject', 'Transform') or tname in COLLIDERS:
+                try:
+                    tt[pid] = (tname, o.read_typetree(), o)
+                except Exception as e:
+                    log.append(f'typetree {tname} {pid}: {e}')
+        go = {pid: d for pid, (t, d, _) in tt.items() if t == 'GameObject'}
+        tf = {pid: d for pid, (t, d, _) in tt.items() if t == 'Transform'}
+        tf_of_go = {d['m_GameObject']['m_PathID']: pid for pid, d in tf.items()}
+        world = {}
+
+        def world_of(tpid, depth=0):
+            if tpid in world:
+                return world[tpid]
+            d = tf[tpid]
+            m = trs(d)
+            fp = d.get('m_Father', {}).get('m_PathID', 0)
+            if fp and fp in tf and depth < 64:
+                m = mul(world_of(fp, depth + 1), m)
+            world[tpid] = m
+            return m
+
+        def path_of(gpid):
+            names, tpid = [], tf_of_go.get(gpid)
+            while tpid:
+                g = go.get(tf[tpid]['m_GameObject']['m_PathID'], {})
+                names.append(g.get('m_Name', '?'))
+                tpid = tf[tpid].get('m_Father', {}).get('m_PathID', 0) or None
+                if tpid not in tf:
+                    break
+            return '/'.join(reversed(names))
+
+        roots = sorted({go.get(d['m_GameObject']['m_PathID'], {}).get('m_Name', '?')
+                        for pid, d in tf.items() if not d.get('m_Father', {}).get('m_PathID', 0)})
+        open(os.path.join(out, 'objects.txt'), 'w').write('\n'.join(roots) + '\n')
+
+        colliders, obj_lines, vbase, tris2d = [], [], 1, []
+        for pid, (t, d, o) in tt.items():
+            if t not in COLLIDERS:
+                continue
+            gpid = d['m_GameObject']['m_PathID']
+            g = go.get(gpid, {})
+            tpid = tf_of_go.get(gpid)
+            m = world_of(tpid) if tpid else [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+            rec = dict(type=t, path=path_of(gpid), layer=g.get('m_Layer'), active=g.get('m_IsActive'),
+                       enabled=d.get('m_Enabled'), trigger=d.get('m_IsTrigger'), world_matrix=m)
+            v = f = None
+            try:
+                if t == 'BoxCollider':
+                    rec.update(center=d['m_Center'], size=d['m_Size']); v, f = box_tris(d['m_Center'], d['m_Size'])
+                elif t == 'SphereCollider':
+                    rec.update(center=d['m_Center'], radius=d['m_Radius']); v, f = sphere_tris(d['m_Center'], d['m_Radius'])
+                elif t == 'CapsuleCollider':
+                    rec.update(center=d['m_Center'], radius=d['m_Radius'], height=d['m_Height'], direction=d['m_Direction'])
+                    v, f = box_tris(d['m_Center'], {'x': 2 * d['m_Radius'], 'y': d['m_Height'], 'z': 2 * d['m_Radius']})
+                elif t == 'CharacterController':
+                    rec.update(center=d.get('m_Center'), radius=d.get('m_Radius'), height=d.get('m_Height'),
+                               slope_limit=d.get('m_SlopeLimit'), step_offset=d.get('m_StepOffset'), skin_width=d.get('m_SkinWidth'))
+                elif t == 'MeshCollider':
+                    rec.update(convex=d.get('m_Convex'), smooth_sphere=d.get('m_SmoothSphereCollisions'))
+                    ref = getattr(o.read(), 'm_Mesh', None)
+                    pid_ = getattr(ref, 'm_PathID', getattr(ref, 'path_id', 0)) if ref is not None else 0
+                    target = None
+                    if pid_:
+                        target = ref.deref() if hasattr(ref, 'deref') else (ref.get_obj() if hasattr(ref, 'get_obj') else None)
+                    if target is not None:
+                        v, f, mname = mesh_tris(target)
+                        rec.update(mesh=mname, mesh_vertices=len(v), mesh_triangles=len(f))
+                    else:
+                        rec.update(mesh=None)
+                elif t == 'TerrainCollider':
+                    rec.update(note='terrain heightmap not exported')
+            except Exception as e:
+                rec['error'] = str(e)
+                log.append(f'{t} {rec["path"]}: {e}')
+            if v:
+                wv = [apply(m, p) for p in v]
+                obj_lines.append(f'o {t}:{rec["path"]}'.replace(' ', '_'))
+                obj_lines += [f'v {x:.4f} {y:.4f} {z:.4f}' for x, y, z in wv]
+                obj_lines += [f'f {a + vbase} {b + vbase} {c + vbase}' for a, b, c in f]
+                vbase += len(wv)
+                xs = [p[0] for p in wv]; ys = [p[1] for p in wv]; zs = [p[2] for p in wv]
+                rec['world_bounds'] = dict(min=[min(xs), min(ys), min(zs)], max=[max(xs), max(ys), max(zs)])
+                if not d.get('m_IsTrigger') and t != 'CharacterController':
+                    for a, b, c in f:
+                        tris2d.append(([(wv[a][0], wv[a][2]), (wv[b][0], wv[b][2]), (wv[c][0], wv[c][2])],
+                                       max(wv[a][1], wv[b][1], wv[c][1])))
+            colliders.append(rec)
+
+        json.dump(dict(level=lname, roots=roots, colliders=colliders), open(os.path.join(out, 'colliders.json'), 'w'), indent=1)
+        open(os.path.join(out, 'colliders.obj'), 'w').write('\n'.join(obj_lines) + '\n')
+
+        if tris2d:
+            import matplotlib
+            matplotlib.use('Agg')
+            import matplotlib.pyplot as plt
+            from matplotlib.collections import PolyCollection
+            tris2d.sort(key=lambda t: t[1])
+            fig, ax = plt.subplots(figsize=(12, 12), dpi=110)
+            pc = PolyCollection([t[0] for t in tris2d], array=[t[1] for t in tris2d], cmap='viridis', linewidths=0.1, edgecolors='k')
+            ax.add_collection(pc); ax.autoscale(); ax.set_aspect('equal')
+            fig.colorbar(pc, ax=ax, shrink=0.6, label='height (y)')
+            ax.set_title(f'{lname}: colliders, top-down (x right, z up)')
+            fig.savefig(os.path.join(out, 'topdown.png'), bbox_inches='tight'); plt.close(fig)
+        counts = {}
+        for c in colliders:
+            counts[c['type']] = counts.get(c['type'], 0) + 1
+        index.append((lname, len(colliders), counts, ', '.join(roots[:6])))
+        print(lname, counts)
+    except Exception:
+        log.append(traceback.format_exc())
+        index.append((lname, 0, {}, 'FAILED'))
+    if log:
+        open(os.path.join(out, 'errors.log'), 'w').write('\n'.join(log) + '\n')
+
+with open(os.path.join(out_root, 'INDEX.md'), 'w') as fh:
+    fh.write('# Level colliders (2.97)\n\nOBB `levelK` = build scene K+1 (Level1..Level8 = level5..level12, Level13..Level21 = level13..level21).\n\n')
+    fh.write('| file | colliders | by type | root objects |\n|---|---|---|---|\n')
+    for l, n, c, r in index:
+        fh.write(f'| {l} | {n} | {", ".join(f"{k} {v}" for k, v in sorted(c.items()))} | {r} |\n')
