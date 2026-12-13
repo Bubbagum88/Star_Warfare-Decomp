@@ -38,6 +38,39 @@ than gravity cancels it. Test in the editor on the Fire in the Hole and Lair roc
 - Weapon `speedDrag` comes from the weapon data table (`unitDataTable`, column 7, /10), not code. Weapon
   stats need the game's data assets, not just the DLLs.
 
+## Level collision (2.97 data, `versions/v2.97/data/scenes/`)
+
+- Levels and boss arenas use **separate invisible collision objects**, named in pinyin: `PZ` = 碰撞 pèngzhuàng
+  ("collision"), `YPZ` = sphere collision, `YZPZ` = cylinder/capsule collision; `MOT` = rock. Visible rocks are
+  drawn by other meshes (e.g. `MPZ_MOT1`, `MPZ_MOT5` in the Double Rages arena), so collision is a hand-placed
+  approximation of what you see.
+- **Boss fights happen in separate arena prefabs**, not the level scene: `GameWorld.CreateBossLevel` instantiates
+  Resources `Level/Boss1`..`Level/Boss6`. `Boss4` = Double Rages (MainMantis + AssistMantis), player spawned at
+  (-3, 0.3, -3). Both Double Rages clips (#1 pillar, #2/#3 mithril rock) are in `bosses/Boss4`.
+- Map files identified so far: `level12` = **Crazy Carnival** (snow effect, carousel ring); `level11` likely
+  **Lair** (`flytower`/`brokentower` = the beacon tower). Exact stage→map names come from the wave data
+  (`EnemySpawnScript`: dataID = stage × 6 + sub-stage), still to decode.
+
+### Why rounded colliders get climbed (worked from the movement code)
+
+Pushing into a surface, the CharacterController slides the motion along it. Star Warfare's per-frame motion is
+`Speed·dt·(h, −1.9)` with stick input |h| ≤ 1 and constant gravity 1.9 (no fall velocity build-up). For a face whose
+normal is θ above horizontal, the slid vertical component is `Speed·dt·(−1.9·cos²θ + |h|·sinθ·cosθ)`, which is
+**upward when tanθ > 1.9/|h| — any face steeper than ≈62° at full stick**. Gravity wins on faces between the 45° slope
+limit and 62°.
+
+A half-buried sphere or a capsule presents exactly that profile: near-vertical lower sides lift you, the 45–62° band
+above stops you — "climb partway up the side". In the Double Rages arena the rock in front of the spawn-side stack
+(`YPZ_MOT1`) is a flat rock (10.6 × 6.0 × 4.9 visible) whose collider is a **sphere r = 5.28 centred at ground level,
+3 units behind the rock**; the tall pillar `YZPZ_MOT2` is a capsule r = 4, h = 24.4, and the "skinny rocks"
+`YZPZ_MOT3/4/5` are capsules r ≈ 1.15–1.48 inside irregular rock meshes.
+
+Unity 4.7 (the original game) used PhysX 2.8, whose controller had no "prevent climbing" mode on non-walkable
+slopes; Unity 2017's PhysX 3.3 controller does. **The recomp build may therefore not reproduce the climbs**; test
+clips against the original APK (emulator) as well. Still open: why the rocket launcher finishes the climb
+(its effect is only speedDrag, which scales gravity and input together) — candidates are contact-offset/skin effects
+at smaller per-frame steps, or the Attack-state 0.7× speed change mid-slide.
+
 ## Weapon data (2.97, `versions/v2.97/data/weapons.csv`)
 
 Decoded from the `UI/res` + `UI/resDataSets` TextAssets in the 2.97 OBB (`tools/assets/`), columns labelled from
