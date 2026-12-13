@@ -1,0 +1,1339 @@
+{
+ "level": "bosses/Boss6",
+ "roots": [
+  "Boss6"
+ ],
+ "colliders": [
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_05",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -101.13822937011719
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_05",
+   "mesh_vertices": 466,
+   "mesh_triangles": 295,
+   "world_bounds": {
+    "min": [
+     -50.91588977011719,
+     299.653858334,
+     -31.0074749
+    ],
+    "max": [
+     -6.820007370117182,
+     310.3755074,
+     29.8325367
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_017",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -101.13822937011719
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_017",
+   "mesh_vertices": 463,
+   "mesh_triangles": 294,
+   "world_bounds": {
+    "min": [
+     -43.41635897011719,
+     299.82629852,
+     -51.1658783
+    ],
+    "max": [
+     -13.335670470117194,
+     312.3518267,
+     -43.3169518
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_018",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -101.13822937011719
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_018",
+   "mesh_vertices": 434,
+   "mesh_triangles": 308,
+   "world_bounds": {
+    "min": [
+     -33.26882937011719,
+     299.893859252,
+     21.1609802
+    ],
+    "max": [
+     4.371299629882813,
+     304.91870785,
+     35.3498306
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_07",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_07",
+   "mesh_vertices": 268,
+   "mesh_triangles": 223,
+   "world_bounds": {
+    "min": [
+     -72.0505829,
+     298.91452169,
+     -55.2259331
+    ],
+    "max": [
+     59.1508522,
+     317.8723621,
+     44.187645
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_013",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_013",
+   "mesh_vertices": 184,
+   "mesh_triangles": 102,
+   "world_bounds": {
+    "min": [
+     -53.8300171,
+     299.329844117,
+     -54.4326057
+    ],
+    "max": [
+     50.3969727,
+     311.0958691,
+     13.2650776
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_09",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_09",
+   "mesh_vertices": 428,
+   "mesh_triangles": 240,
+   "world_bounds": {
+    "min": [
+     -47.3596573,
+     299.840275124,
+     8.90689182
+    ],
+    "max": [
+     3.88494134,
+     306.6070919,
+     30.7165184
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_08",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -101.13822937011719
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_08",
+   "mesh_vertices": 400,
+   "mesh_triangles": 206,
+   "world_bounds": {
+    "min": [
+     8.20479562988281,
+     299.87458466,
+     27.5645752
+    ],
+    "max": [
+     40.07571362988281,
+     308.40318584,
+     36.5648117
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_025",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_025",
+   "mesh_vertices": 345,
+   "mesh_triangles": 260,
+   "world_bounds": {
+    "min": [
+     -41.9138374,
+     295.93561268,
+     -51.1695023
+    ],
+    "max": [
+     53.7233009,
+     313.2480469,
+     31.1833057
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_020",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_020",
+   "mesh_vertices": 458,
+   "mesh_triangles": 240,
+   "world_bounds": {
+    "min": [
+     -49.551239,
+     299.767208099,
+     -22.7741795
+    ],
+    "max": [
+     -36.7835846,
+     307.0365653,
+     12.0094271
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_012",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_012",
+   "mesh_vertices": 60,
+   "mesh_triangles": 30,
+   "world_bounds": {
+    "min": [
+     56.2282982,
+     299.553866595,
+     -39.4099808
+    ],
+    "max": [
+     65.5545197,
+     309.10980225,
+     8.64541149
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_01",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_01",
+   "mesh_vertices": 132,
+   "mesh_triangles": 64,
+   "world_bounds": {
+    "min": [
+     -37.6931458,
+     310.1053982,
+     9.74459171
+    ],
+    "max": [
+     -28.0837746,
+     314.8206072,
+     18.8041725
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_016",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -5.231862545013428
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     302.6965856552124
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     31.363544464111328
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_016",
+   "mesh_vertices": 168,
+   "mesh_triangles": 90,
+   "world_bounds": {
+    "min": [
+     -44.68601754501343,
+     299.7051794552124,
+     -43.125949835888676
+    ],
+    "max": [
+     -40.28547434501343,
+     305.5293786552124,
+     -22.88947673588867
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_014",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     -0.25881916722023135,
+     2.4075651715554766e-16,
+     0.9659259689506641,
+     -36.75117874145508
+    ],
+    [
+     3.169619079842032e-17,
+     1.0,
+     -2.4075651715554766e-16,
+     306.5446848869324
+    ],
+    [
+     -0.9659259689506641,
+     -3.169619079842032e-17,
+     -0.25881916722023135,
+     -103.3255615234375
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_014",
+   "mesh_vertices": 955,
+   "mesh_triangles": 448,
+   "world_bounds": {
+    "min": [
+     22.94607094229022,
+     303.69755267693233,
+     -69.14909616064348
+    ],
+    "max": [
+     53.94551596993777,
+     314.0806760769324,
+     -52.80582654173125
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_019",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -101.13822937011719
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_019",
+   "mesh_vertices": 438,
+   "mesh_triangles": 248,
+   "world_bounds": {
+    "min": [
+     -13.398056070117192,
+     299.645970613,
+     -50.3608284
+    ],
+    "max": [
+     4.971740629882817,
+     303.63629746,
+     -43.7175903
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_06",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_06",
+   "mesh_vertices": 160,
+   "mesh_triangles": 128,
+   "world_bounds": {
+    "min": [
+     44.5912285,
+     299.378653586,
+     -50.0891876
+    ],
+    "max": [
+     55.3877335,
+     311.0070477,
+     -33.8079681
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_04",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     -101.13822937011719
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_04",
+   "mesh_vertices": 432,
+   "mesh_triangles": 232,
+   "world_bounds": {
+    "min": [
+     -52.258407570117186,
+     299.841323555,
+     -33.0518875
+    ],
+    "max": [
+     -44.234107970117186,
+     301.74710333,
+     -22.5803318
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_022",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_022",
+   "mesh_vertices": 172,
+   "mesh_triangles": 92,
+   "world_bounds": {
+    "min": [
+     -52.8259811,
+     299.875810705,
+     -7.80332136
+    ],
+    "max": [
+     8.83338928,
+     310.7431297,
+     38.8611794
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_010",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_010",
+   "mesh_vertices": 210,
+   "mesh_triangles": 219,
+   "world_bounds": {
+    "min": [
+     -103.370743,
+     297.37238646,
+     -104.191727
+    ],
+    "max": [
+     100.068703,
+     337.5085144,
+     64.1504669
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_015",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_015",
+   "mesh_vertices": 1526,
+   "mesh_triangles": 718,
+   "world_bounds": {
+    "min": [
+     45.1906128,
+     298.37643027,
+     -48.5567703
+    ],
+    "max": [
+     58.0308685,
+     314.7129393,
+     0.119643554
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_02",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_02",
+   "mesh_vertices": 64,
+   "mesh_triangles": 32,
+   "world_bounds": {
+    "min": [
+     51.5751686,
+     299.913680613,
+     -48.4659653
+    ],
+    "max": [
+     56.2631721,
+     301.31380105,
+     0.43122068
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_011",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_011",
+   "mesh_vertices": 108,
+   "mesh_triangles": 56,
+   "world_bounds": {
+    "min": [
+     -29.0563374,
+     299.76525715,
+     8.45058441
+    ],
+    "max": [
+     66.729126,
+     315.5296783,
+     46.2517891
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_03",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_03",
+   "mesh_vertices": 372,
+   "mesh_triangles": 210,
+   "world_bounds": {
+    "min": [
+     39.0577049,
+     298.92285275,
+     0.961465001
+    ],
+    "max": [
+     54.9946861,
+     310.83653830000003,
+     33.354599
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_024",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_024",
+   "mesh_vertices": 336,
+   "mesh_triangles": 172,
+   "world_bounds": {
+    "min": [
+     -2.73823881,
+     298.47289479,
+     29.7157898
+    ],
+    "max": [
+     29.123457,
+     307.67767906,
+     37.9999809
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_023",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     -169.19644165039062
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_023",
+   "mesh_vertices": 249,
+   "mesh_triangles": 215,
+   "world_bounds": {
+    "min": [
+     -52.3994331,
+     297.04065681,
+     -54.14224265039063
+    ],
+    "max": [
+     53.0279198,
+     310.4166451,
+     48.09237634960937
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Boss6/PZ_c_021",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     300.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_021",
+   "mesh_vertices": 2100,
+   "mesh_triangles": 900,
+   "world_bounds": {
+    "min": [
+     -73.5515594,
+     299.707345337,
+     -68.9362793
+    ],
+    "max": [
+     73.146553,
+     319.0877037,
+     38.7331619
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Boss6/ground_01",
+   "layer": 12,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     299.99999995313584
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": -1.9097715616226196,
+    "z": 0.0
+   },
+   "size": {
+    "x": 129.3308868408203,
+    "y": 3.8195431232452393,
+    "z": 132.96937561035156
+   },
+   "world_bounds": {
+    "min": [
+     -64.66544342041016,
+     296.1804568298906,
+     -66.48468780517578
+    ],
+    "max": [
+     64.66544342041016,
+     299.99999995313584,
+     66.48468780517578
+    ]
+   }
+  }
+ ]
+}

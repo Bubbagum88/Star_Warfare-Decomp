@@ -2,6 +2,8 @@
 
 OBB `levelK` = build scene K+1 (Level1..Level8 = level5..level12, Level13..Level21 = level13..level21).
 
+Boss arenas (`bosses/BossN`) are the Resources prefabs `Level/BossN` that GameWorld instantiates for boss fights: Boss4 = Double Rages (MainMantis + AssistMantis).
+
 | file | colliders | by type | root objects |
 |---|---|---|---|
 | level0 | 0 |  | CameraFade, IAP, Main Camera, MenuCamera, MithrilRewards, Popup |
@@ -26,3 +28,9 @@ OBB `levelK` = build scene K+1 (Level1..Level8 = level5..level12, Level13..Level
 | level19 | 75 | MeshCollider 75 | BladePad, CameraFade, FlagSpawnPoints, Game, GameUI, Main Camera |
 | level20 | 212 | BoxCollider 205, CapsuleCollider 1, MeshCollider 4, SphereCollider 2 | CameraFade, FlagSpawnPoints, Game, GameUI, Main Camera, Occlusion Area |
 | level21 | 99 | MeshCollider 99 | CameraFade, ChrisTree, FlagSpawnPoints, Game, GameUI, Main Camera |
+| bosses/Boss1 | 32 | BoxCollider 32 | Boss1 |
+| bosses/Boss2 | 11 | BoxCollider 11 | Boss2 |
+| bosses/Boss3 | 11 | BoxCollider 11 | Boss3 |
+| bosses/Boss4 | 23 | BoxCollider 5, CapsuleCollider 4, MeshCollider 13, SphereCollider 1 | Boss4 |
+| bosses/Boss5 | 19 | BoxCollider 19 | Boss5 |
+| bosses/Boss6 | 26 | BoxCollider 1, MeshCollider 25 | Boss6 |
