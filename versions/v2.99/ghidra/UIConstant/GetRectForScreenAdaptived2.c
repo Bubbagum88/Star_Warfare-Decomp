@@ -2,70 +2,66 @@
 // UnityEngine_Rect_o UIConstant__GetRectForScreenAdaptived2 (Il2CppObject* __this, UnityEngine_Rect_o rct, const MethodInfo* method);
 // RVA 0x49de40
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Rect
 UIConstant::GetRectForScreenAdaptived2(void *__this,UnityEngine_Rect rct,void *method)
 
 {
-  undefined4 *puVar1;
-  int in_r2;
+  UnityEngine_Rect UVar1;
   int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  int *unaff_r5;
-  undefined4 *puVar5;
-  int unaff_r6;
-  int unaff_r7;
-  undefined8 in_d7;
-  undefined8 uVar6;
-  undefined8 in_d24;
+  float fVar3;
+  int iVar4;
+  float fVar5;
+  undefined4 uVar6;
+  undefined4 uVar7;
+  uint in_fpscr;
+  float fVar8;
+  undefined4 extraout_s0;
+  undefined4 extraout_s1;
+  undefined4 extraout_s2;
+  float extraout_s3;
+  float fVar9;
+  float fVar10;
+  float fVar11;
+  float fVar12;
+  float fVar13;
+  float fVar14;
+  float fVar15;
+  undefined1 auStack_50 [16];
   
-  *(void **)__this = __this;
-  *(undefined2 *)(unaff_r6 + 0x36) = 0x3f38;
-  *(undefined2 *)(unaff_r7 + 0x34) = 0x30;
-  uRam96540037 = 0xd4;
-  iVar2 = *unaff_r5;
-  iVar3 = unaff_r5[1];
-  puVar5 = (undefined4 *)unaff_r5[2];
-  *(int *)(iVar2 + 100) = iVar3;
-  puVar4 = (undefined4 *)-(iVar3 >> 0x1f);
-  *(int *)in_r2 = in_r2;
-  *(int *)(in_r2 + 4) = iVar2;
-  *(undefined4 **)(in_r2 + 8) = puVar4;
-  *(undefined4 **)(in_r2 + 0xc) = puVar5;
-  *(int *)(in_r2 + 0x10) = in_r2 << 2;
-  *(short *)(in_r2 + 0x3e) = (short)puVar4;
-  *(short *)(iVar2 + 0x3c) = (short)puVar4;
-  puVar1 = (undefined4 *)(iVar2 * 4);
-  *puVar1 = 100;
-  puVar1[1] = iVar2;
-  puVar1[2] = puVar5;
-  puVar1[3] = unaff_r6;
-  *puVar5 = 100;
-  puVar5[1] = puVar4;
-  *puVar4 = 100;
-  puVar4[1] = iVar2;
-  puVar4[2] = puVar4;
-  puVar4[3] = unaff_r6;
-  puVar4[4] = 400;
-  uVar6 = VectorAdd(in_d24,in_d7,4,1);
-  uVar6 = SatQ(uVar6,4,1);
-  uVar6 = VectorAdd(uVar6,in_d7,8,1);
-  SatQ(uVar6,8,1);
-  if (puVar4 == (undefined4 *)0x0) {
-    *(undefined4 *)(iVar2 * 4) = puVar5 + 2;
-    ((undefined4 *)(iVar2 * 4))[1] = unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72f10 == '\0') {
+    func_0x00b9583c(rct.m_XMin,0x2c2a);
+    cRam00e72f10 = '\x01';
   }
-  if (puVar4 == (undefined4 *)0x0) {
-    *(short *)((int)puVar1 + 0x32) = (short)(iVar3 >> 0x1f) + 100;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (((*(byte *)(_DAT_00e64fdc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fdc + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  *(undefined4 **)(iVar2 * 4 + 0x28) = puVar4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar12 = *(float *)(*(int *)(_DAT_00e64fdc + 0x50) + 8);
+  iVar2 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+  fVar3 = (float)func_0x00ae9118(auStack_50,0);
+  fVar9 = (*(float **)(_DAT_00e64fdc + 0x50))[2];
+  fVar14 = **(float **)(_DAT_00e64fdc + 0x50);
+  iVar4 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+  fVar5 = (float)func_0x00ae9298(auStack_50,0);
+  fVar10 = (*(float **)(_DAT_00e64fdc + 0x50))[2];
+  fVar13 = **(float **)(_DAT_00e64fdc + 0x50);
+  fVar15 = (float)VectorSignedToFloat(iVar2 / 2,(byte)(in_fpscr >> 0x16) & 3);
+  iVar2 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+  fVar8 = (float)VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
+  fVar11 = (float)VectorSignedToFloat(iVar4,(byte)(in_fpscr >> 0x16) & 3);
+  uVar6 = func_0x00ae9138(auStack_50,0);
+  uVar7 = func_0x00ae92b8(auStack_50,0);
+  *(undefined4 *)__this = 0;
+  *(undefined4 *)((int)__this + 4) = 0;
+  *(undefined4 *)((int)__this + 8) = 0;
+  *(undefined4 *)((int)__this + 0xc) = 0;
+  func_0x00ae90c0(__this,(fVar15 - fVar14 * (fVar12 * 0.5 - fVar3 * fVar9)) / fVar11,uVar6,
+                  (fVar5 * fVar10 * fVar13) / fVar8,uVar7,0);
+  UVar1.m_YMin = (float)extraout_s1;
+  UVar1.m_XMin = (float)extraout_s0;
+  UVar1.m_Width = (float)extraout_s2;
+  UVar1.m_Height = extraout_s3;
+  return UVar1;
 }

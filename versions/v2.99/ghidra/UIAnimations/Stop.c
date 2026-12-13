@@ -2,6 +2,11 @@
 // void UIAnimations__Stop (UIAnimations_o* __this, const MethodInfo* method);
 // RVA 0x1a0c68
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x001b0506
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIAnimations::Stop(UIAnimations *__this,void *method)
+
+{
+  __this->translate_state = 0;
+  return;
+}

@@ -7,10 +7,43 @@
 void UserState::AddSuccSoloBossStage(UserState *__this,int level,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  undefined4 uVar1;
+  void *pvVar2;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(undefined2 *)(((int)method >> 0x20) + 0x6a) = 0xd668;
+  pvVar2 = __this->succSoloBoss;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (level < *(int *)((int)pvVar2 + 0xc)) {
+    pvVar2 = __this->succSoloBoss;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) <= (uint)level) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    *(char *)((int)pvVar2 + level + 0x10) = *(char *)((int)pvVar2 + level + 0x10) + '\x01';
+    pvVar2 = __this->succSoloBoss;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) <= (uint)level) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    if (*(byte *)((int)pvVar2 + level + 0x10) < 3) {
+      return;
+    }
+    pvVar2 = __this->succSoloBoss;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) <= (uint)level) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    *(undefined1 *)((int)pvVar2 + level + 0x10) = 2;
+  }
   return;
 }

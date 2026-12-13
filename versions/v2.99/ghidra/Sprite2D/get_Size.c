@@ -2,17 +2,16 @@
 // UnityEngine_Vector2_o Sprite2D__get_Size (Sprite2D_o* __this, const MethodInfo* method);
 // RVA 0x10d3bc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector2 Sprite2D::get_Size(Sprite2D *__this,void *method)
 
 {
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr8;
+  void *pvVar1;
+  UnityEngine_Vector2 in_d0;
   
-  coprocessor_function(0xc,1,6,in_cr2,in_cr1,in_cr8);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = *(void **)((int)method + 0x18);
+  __this->klass = *(void **)((int)method + 0x14);
+  __this->monitor = pvVar1;
+  return in_d0;
 }

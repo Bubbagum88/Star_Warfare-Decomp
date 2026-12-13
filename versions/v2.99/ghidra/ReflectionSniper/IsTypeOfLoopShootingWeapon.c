@@ -2,6 +2,10 @@
 // bool ReflectionSniper__IsTypeOfLoopShootingWeapon (ReflectionSniper_o* __this, const MethodInfo* method);
 // RVA 0x3907f4
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x003a553e
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool ReflectionSniper::IsTypeOfLoopShootingWeapon(ReflectionSniper *__this,void *method)
+
+{
+  return false;
+}

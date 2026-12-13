@@ -7,8 +7,16 @@
 void UITextButton::SetTextRect(UITextButton *__this,UnityEngine_Rect rect,void *method)
 
 {
-  FrUIText *unaff_r6;
+  FrUIText *__this_00;
+  undefined1 extraout_var [12];
   
-  FrUIText::set_Rect(unaff_r6,rect,method);
+  __this_00 = __this->m_Text;
+  if (__this_00 == (FrUIText *)0x0) {
+    rect.m_XMin = (float)func_0x00bbf674();
+    rect.m_YMin = (float)extraout_var._0_4_;
+    rect.m_Width = (float)extraout_var._4_4_;
+    rect.m_Height = (float)extraout_var._8_4_;
+  }
+  FrUIText::set_Rect(__this_00,rect,method);
   return;
 }

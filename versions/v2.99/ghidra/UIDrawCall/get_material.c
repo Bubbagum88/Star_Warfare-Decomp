@@ -2,12 +2,10 @@
 // UnityEngine_Material_o* UIDrawCall__get_material (UIDrawCall_o* __this, const MethodInfo* method);
 // RVA 0x4b5978
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Material * UIDrawCall::get_material(UIDrawCall *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->mSharedMat;
 }

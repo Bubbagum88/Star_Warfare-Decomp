@@ -7,67 +7,88 @@
 void AchievementState::CheckAchievement_KillBoss100(AchievementState *__this,void *method)
 
 {
-  undefined1 uVar1;
-  uint uVar2;
-  undefined4 uVar3;
+  undefined4 uVar1;
   void *extraout_r1;
   void *extraout_r1_00;
   void *extraout_r1_01;
-  int unaff_r4;
-  int iVar4;
-  uint uVar5;
-  int unaff_r7;
-  int iVar6;
-  int unaff_r8;
-  int *unaff_r9;
-  undefined8 uVar7;
+  void *extraout_r1_02;
+  void *pvVar2;
+  int iVar3;
   
-  uVar2 = 0xeb1f8843;
-  while( true ) {
-    iVar4 = *(int *)(unaff_r4 + unaff_r7 * 4);
-    if (unaff_r9 == (int *)0x0) {
-      func_0x00bbf674(uVar2,method);
-    }
-    uVar1 = (**(code **)(*unaff_r9 + 0x114))();
-    if (iVar4 == 0) {
-      func_0x00bbf674();
-    }
-    iVar6 = unaff_r7 + 1;
-    *(undefined1 *)(iVar4 + 0xd) = uVar1;
-    if (iVar6 == 0x1b) break;
-    iVar4 = *(int *)(unaff_r8 + 0x34);
-    uVar5 = unaff_r7 - 3;
-    if (iVar4 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(uint *)(iVar4 + 0xc) <= uVar5) {
-      uVar3 = func_0x00bc04b4();
-      func_0x00bbf534(uVar3,0);
-    }
-    iVar4 = *(int *)(iVar4 + iVar6 * 4);
-    if (unaff_r9 == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    uVar1 = (**(code **)(*unaff_r9 + 0x114))();
+  pvVar2 = __this->acheivements;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
     method = extraout_r1;
-    if (iVar4 == 0) {
+  }
+  if (*(uint *)((int)pvVar2 + 0xc) < 0x17) {
+    uVar1 = func_0x00bc04b4(*(uint *)((int)pvVar2 + 0xc),method);
+    func_0x00bbf534(uVar1,0);
+    method = extraout_r1_00;
+  }
+  iVar3 = *(int *)((int)pvVar2 + 0x68);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+    method = extraout_r1_01;
+  }
+  if (*(char *)(iVar3 + 0xd) == '\0') {
+    pvVar2 = __this->bossKills;
+    if (pvVar2 == (void *)0x0) {
       func_0x00bbf674();
-      method = extraout_r1_00;
+      method = extraout_r1_02;
     }
-    *(undefined1 *)(iVar4 + 0xc) = uVar1;
-    unaff_r4 = *(int *)(unaff_r8 + 0x34);
-    if (unaff_r4 == 0) {
+    if (*(int *)((int)pvVar2 + 0xc) == 0) {
+      uVar1 = func_0x00bc04b4(0,method);
+      func_0x00bbf534(uVar1,0);
+    }
+    if (*(int *)((int)pvVar2 + 0x10) != 100) {
+      pvVar2 = __this->bossKills;
+      if (pvVar2 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      if (*(uint *)((int)pvVar2 + 0xc) < 2) {
+        uVar1 = func_0x00bc04b4();
+        func_0x00bbf534(uVar1,0);
+      }
+      if (*(int *)((int)pvVar2 + 0x14) != 100) {
+        pvVar2 = __this->bossKills;
+        if (pvVar2 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        if (*(uint *)((int)pvVar2 + 0xc) < 3) {
+          uVar1 = func_0x00bc04b4();
+          func_0x00bbf534(uVar1,0);
+        }
+        if (*(int *)((int)pvVar2 + 0x18) != 100) {
+          return;
+        }
+      }
+    }
+    pvVar2 = __this->acheivements;
+    if (pvVar2 == (void *)0x0) {
       func_0x00bbf674();
-      method = extraout_r1_01;
     }
-    uVar2 = *(uint *)(unaff_r4 + 0xc);
-    unaff_r7 = iVar6;
-    if (uVar2 <= uVar5) {
-      uVar3 = func_0x00bc04b4();
-      uVar7 = func_0x00bbf534(uVar3,0);
-      method = (void *)((ulonglong)uVar7 >> 0x20);
-      uVar2 = (uint)uVar7;
+    if (*(uint *)((int)pvVar2 + 0xc) < 0x17) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
     }
+    iVar3 = *(int *)((int)pvVar2 + 0x68);
+    if (iVar3 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar3 + 0xc) = 1;
+    pvVar2 = __this->acheivements;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) < 0x17) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar3 = *(int *)((int)pvVar2 + 0x68);
+    if (iVar3 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar3 + 0xd) = 1;
   }
   return;
 }

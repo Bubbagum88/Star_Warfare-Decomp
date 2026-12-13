@@ -7,11 +7,5 @@
 void CoopMantisFlyDiveState::OnHit(CoopMantisFlyDiveState *__this,Enemy *enemy,void *method)
 
 {
-  undefined8 in_d3;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  VectorRoundHalvingAdd(in_d3,in_d31,2,1);
   return;
 }

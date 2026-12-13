@@ -7,7 +7,18 @@
 bool UIMarquee::HandleInput(UIMarquee *__this,UITouchInner touch,void *method)
 
 {
-  undefined1 unaff_r7;
+  UITouchInner touch_00;
+  bool bVar1;
+  void *in_stack_ffffffe4;
   
-  return (bool)unaff_r7;
+  touch_00.position.x = touch.position.x;
+  touch_00.fingerId = touch.fingerId;
+  touch_00.position.y = touch.position.y;
+  touch_00.deltaPosition.x = (float)touch.deltaPosition.x;
+  touch_00.deltaPosition.y = (float)touch.deltaPosition.y;
+  touch_00.deltaTime = touch.deltaTime;
+  touch_00.tapCount = touch.tapCount;
+  touch_00.phase = touch.phase;
+  bVar1 = UIPanelX::HandleInput((UIPanelX *)__this,touch_00,in_stack_ffffffe4);
+  return bVar1;
 }

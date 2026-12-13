@@ -7,23 +7,6 @@
 void UIImage::SetTexture(UIImage *__this,UnitUI *ui,int frame,void *module,void *method)
 
 {
-  int iVar1;
-  uint unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
-  undefined1 auStack_28 [32];
-  
-  software_bkpt(0x6f);
-  iVar1 = (unaff_lr >> 8) * 2;
-  *(short *)((int)&method + iVar1) = (short)auStack_28 + (short)iVar1;
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  UIControlVisible::SetSpriteTexture((UIControlVisible *)__this,0,ui,frame,module,(void *)0x0);
+  return;
 }

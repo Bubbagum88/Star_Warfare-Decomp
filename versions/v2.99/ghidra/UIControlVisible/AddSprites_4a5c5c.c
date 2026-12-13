@@ -9,33 +9,21 @@ void UIControlVisible::AddSprites
 
 {
   undefined4 uVar1;
-  int unaff_r6;
-  int iVar2;
   UISpriteSet *__this_00;
-  uint unaff_r7;
-  uint uVar3;
+  void *pvVar2;
   
-  uVar3 = 0;
-  while( true ) {
-    if (unaff_r6 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(int *)(unaff_r6 + 0xc) <= (int)uVar3) break;
-    iVar2 = *(int *)((unaff_r7 >> 2) + 0x34);
-    if (iVar2 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(uint *)(iVar2 + 0xc) <= uVar3) {
-      uVar1 = func_0x00bc04b4();
-      func_0x00bbf534(uVar1,0);
-    }
-    __this_00 = *(UISpriteSet **)(iVar2 + uVar3 * 4 + 0x10);
-    if (__this_00 == (UISpriteSet *)0x0) {
-      func_0x00bbf674();
-    }
-    UISpriteSet::SetScaleWithInt(__this_00,SUB41((int)__this >> 0x1f,0),(void *)0x0);
-    unaff_r6 = *(int *)((unaff_r7 >> 2) + 0x34);
-    uVar3 = uVar3 + 1;
+  pvVar2 = __this->m_SpriteSet;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
   }
+  if (*(uint *)((int)pvVar2 + 0xc) <= (uint)index) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  __this_00 = *(UISpriteSet **)((int)pvVar2 + index * 4 + 0x10);
+  if (__this_00 == (UISpriteSet *)0x0) {
+    func_0x00bbf674();
+  }
+  UISpriteSet::AddSprites(__this_00,ui,frame,module,(void *)0x0);
   return;
 }

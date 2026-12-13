@@ -2,12 +2,11 @@
 // void FrAssetBundleConfig__LoadRes (FrAssetBundleConfig_o* __this, const MethodInfo* method);
 // RVA 0x2443dc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FrAssetBundleConfig::LoadRes(FrAssetBundleConfig *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->m_loading = true;
+  return;
 }

@@ -2,40 +2,63 @@
 // void AchievementState__CheckAchievement_ThreeLevels (AchievementState_o* __this, const MethodInfo* method);
 // RVA 0x3cdadc
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x003e0b64) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AchievementState::CheckAchievement_ThreeLevels(AchievementState *__this,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  int in_r2;
-  int in_r3;
-  char unaff_r7;
-  int unaff_r8;
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr9;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  undefined4 uVar1;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
+  void *pvVar2;
+  int iVar3;
   
-  *(short *)(in_r2 + -0xf7) = (short)(in_r2 + -0xff);
-  iVar1 = in_r12 + unaff_r8 * 0x200000;
-  iVar2 = in_r12 + iVar1;
-  if (SCARRY4(in_r12,iVar1)) {
-    VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-    uRam00000000 = 0xb3;
-    *(char *)(in_r2 + -0xf7) = unaff_r7 + -0x80;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pvVar2 = __this->acheivements;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1;
   }
-  *(int *)(in_r2 + -0xff + in_r3) = iVar2;
-  *(undefined4 *)((int)method + -0x14e0794d) = 0x1c;
-  coprocessor_moveto(0,0,4,iVar2,in_cr9,in_cr0);
-  *(int *)(in_r3 + 0x28) = in_r3 >> 0x12;
-  *(int *)(in_r3 + 4) = in_r3 >> 0x12;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (*(uint *)((int)pvVar2 + 0xc) < 0xf) {
+    uVar1 = func_0x00bc04b4(*(uint *)((int)pvVar2 + 0xc),method);
+    func_0x00bbf534(uVar1,0);
+    method = extraout_r1_00;
+  }
+  iVar3 = *(int *)((int)pvVar2 + 0x48);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+    method = extraout_r1_01;
+  }
+  if (*(char *)(iVar3 + 0xd) != '\0') {
+    return;
+  }
+  pvVar2 = __this->acheivements;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1_02;
+  }
+  if (*(uint *)((int)pvVar2 + 0xc) < 0xf) {
+    uVar1 = func_0x00bc04b4(*(uint *)((int)pvVar2 + 0xc),method);
+    func_0x00bbf534(uVar1,0);
+  }
+  iVar3 = *(int *)((int)pvVar2 + 0x48);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+  }
+  *(undefined1 *)(iVar3 + 0xc) = 1;
+  pvVar2 = __this->acheivements;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar2 + 0xc) < 0xf) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  iVar3 = *(int *)((int)pvVar2 + 0x48);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+  }
+  *(undefined1 *)(iVar3 + 0xd) = 1;
+  return;
 }

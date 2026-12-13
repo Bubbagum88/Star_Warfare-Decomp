@@ -7,5 +7,9 @@
 void UIScroller::set_Velocity(UIScroller *__this,UnityEngine_Vector2 value,void *method)
 
 {
+  float in_r2;
+  
+  (__this->m_Velocity).x = (float)method;
+  (__this->m_Velocity).y = in_r2;
   return;
 }

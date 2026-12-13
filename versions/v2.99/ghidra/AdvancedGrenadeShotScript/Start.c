@@ -7,15 +7,12 @@
 void AdvancedGrenadeShotScript::Start(AdvancedGrenadeShotScript *__this,void *method)
 
 {
-  code *pcVar1;
-  int in_r3;
-  int unaff_r5;
-  undefined4 unaff_r6;
+  UnityEngine_Transform *pUVar1;
+  float extraout_r0;
   
-  *(undefined4 *)(unaff_r5 + 0x4c) = 0xe3a01000;
-  *(undefined4 *)(in_r3 + 0x14) = unaff_r6;
-  software_hlt(4);
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(8,0x3e70ac);
-  (*pcVar1)();
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->proTransform = pUVar1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->createdTime = extraout_r0;
+  return;
 }

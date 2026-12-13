@@ -2,12 +2,12 @@
 // void Record291___ctor (Record291_o* __this, UserState_o* user, const MethodInfo* method);
 // RVA 0x389a68
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Record291::_ctor(Record291 *__this,UserState *user,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->user = user;
+  return;
 }

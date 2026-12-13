@@ -8,109 +8,67 @@
 void NetworkManager::SendData(NetworkManager *__this,void *method)
 
 {
-  uint uVar1;
-  System_DateTime d1;
-  byte bVar2;
-  System_DateTime d2;
-  int *piVar3;
-  int iVar4;
-  GameApp *pGVar5;
-  void *arg1;
-  System_String *message;
-  int unaff_r5;
-  int unaff_r6;
-  undefined4 uVar6;
-  int unaff_r8;
-  uint uVar7;
-  uint in_fpscr;
-  float fVar8;
-  double dVar9;
-  undefined4 uStack00000004;
-  undefined4 uStack00000008;
-  int *piStack0000000c;
-  System_TimeSpan SStack00000010;
-  System_DateTime SStack00000018;
-  int in_stack_00000024;
-  undefined1 uStack00000028;
-  undefined4 uStack0000002c;
+  char cVar1;
+  uint uVar2;
+  Request *pRVar3;
+  undefined4 uVar4;
+  void *extraout_r1;
+  void *pvVar5;
+  RobotConnection *pRVar6;
+  SendPacketCache *pSVar7;
+  Request *request;
+  bool bVar8;
+  undefined4 uStack_1c;
   
-  piVar3 = *(int **)(unaff_r5 * 0x4000000 + 0x2eef8c);
-  *(uint *)(unaff_r8 + 0x3c) = unaff_r6 + (uint)*(byte *)(unaff_r5 + 0x11) + 2;
-  iVar4 = *piVar3;
-  if (((*(byte *)(iVar4 + 0xb2) & 1) != 0) && (*(int *)(iVar4 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  uVar2 = (uint)bRam00e7293c;
+  if (uVar2 == 0) {
+    func_0x00b9583c(0x1cf8);
+    uVar2 = 0xb83638;
+    method = (void *)0x1;
+    bRam00e7293c = 1;
   }
-  System.DateTime::get_Now(&SStack00000018,(void *)0x0,(void *)0x0);
-  uStack00000004 = *(undefined4 *)(unaff_r8 + 0x34);
-  piStack0000000c = (int *)(unaff_r8 + 0x30);
-  d1.ticks._ticks._4_4_ = SStack00000018.ticks._ticks._4_4_;
-  d1.ticks._ticks._0_4_ = (float)SStack00000018.ticks._ticks;
-  uStack00000008 = 0;
-  d1.kind = SStack00000018.kind;
-  d2.ticks._ticks._4_4_ = *(float *)(unaff_r8 + 0x28);
-  d2.ticks._ticks._0_4_ = in_stack_00000024;
-  d2.kind = *(int *)(unaff_r8 + 0x2c);
-  System.DateTime::op_Subtraction(&SStack00000010,(void *)0x0,d1,d2,(void *)*piStack0000000c);
-  uStack0000002c = SStack00000010._ticks._4_4_;
-  _uStack00000028 = (undefined4)SStack00000010._ticks;
-  dVar9 = (double)func_0x00946ae8(&uStack00000028,0);
-  fVar8 = (float)dVar9;
-  uVar1 = in_fpscr & 0xfffffff | (uint)(fVar8 < 1.0) << 0x1f | (uint)(fVar8 == 1.0) << 0x1e;
-  uVar7 = uVar1 | (uint)NAN(fVar8) << 0x1c;
-  bVar2 = (byte)(uVar1 >> 0x18);
-  if (!(bool)(bVar2 >> 6 & 1) && bVar2 >> 7 == ((byte)(uVar7 >> 0x1c) & 1)) {
-    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
-      func_0x00ba83b8();
+  pRVar6 = __this->robotConn;
+  if (pRVar6 == (RobotConnection *)0x0) {
+    func_0x00bbf674(uVar2,method);
+    method = extraout_r1;
+  }
+  bVar8 = pRVar6->IsConnected;
+  if (bVar8 != false) {
+    pSVar7 = __this->sendPacketCache;
+    if (pSVar7 == (SendPacketCache *)0x0) {
+      func_0x00bbf674(bVar8,method);
     }
-    pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
-    uVar6 = *(undefined4 *)(unaff_r8 + 0x38);
-    dVar9 = (double)func_0x00946ae8(&uStack00000028,0);
-    if (pGVar5 == (GameApp *)0x0) {
-      func_0x00bbf674();
+    cVar1 = SendPacketCache::isEmpty(pSVar7,(void *)0x0);
+    bVar8 = !(bool)cVar1;
+    if (bVar8) {
+      cVar1 = __this->sending;
     }
-    fVar8 = (float)VectorSignedToFloat(uVar6,(byte)(uVar7 >> 0x16) & 3);
-    pGVar5->AverageSendPacket = fVar8 / (float)dVar9;
-    pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
-    uVar6 = *(undefined4 *)(unaff_r8 + 0x3c);
-    dVar9 = (double)func_0x00946ae8(&uStack00000028,0);
-    if (pGVar5 == (GameApp *)0x0) {
-      func_0x00bbf674();
-    }
-    fVar8 = (float)VectorSignedToFloat(uVar6,(byte)(uVar7 >> 0x16) & 3);
-    pGVar5->AverageSendByte = fVar8 / (float)dVar9;
-    pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
-    if (pGVar5 == (GameApp *)0x0) {
-      func_0x00bbf674();
-    }
-    if (50.0 < pGVar5->AverageSendPacket) {
-      if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
-        func_0x00ba83b8();
-      }
-      pGVar5 = GameApp::GetInstance((void *)0x0,(void *)0x0);
-      if (pGVar5 == (GameApp *)0x0) {
+    if (bVar8 && cVar1 == '\0') {
+      pSVar7 = __this->sendPacketCache;
+      if (pSVar7 == (SendPacketCache *)0x0) {
         func_0x00bbf674();
       }
-      SStack00000018.ticks._ticks._0_4_ = pGVar5->AverageSendPacket;
-      arg1 = (void *)func_0x00bcd24c(_DAT_00e637f0,&SStack00000018);
-      if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
-        func_0x00ba83b8();
+      pRVar3 = SendPacketCache::SendPacket(pSVar7,(void *)0x0);
+      request = (Request *)0x0;
+      if (pRVar3 != (Request *)0x0) {
+        pvVar5 = pRVar3->klass;
+        if (((uint)*(byte *)((int)pvVar5 + 0xac) < (uint)*(byte *)(_DAT_00e657dc + 0xac)) ||
+           (request = pRVar3,
+           *(int *)(*(int *)((int)pvVar5 + 0x58) + (uint)*(byte *)(_DAT_00e657dc + 0xac) * 4 + -4)
+           != _DAT_00e657dc)) {
+          func_0x00bec858(&uStack_1c,*(undefined4 *)((int)pvVar5 + 0x18));
+          uVar4 = func_0x00bc0478(uStack_1c);
+          request = (Request *)0x0;
+          func_0x00bbf534(uVar4,0);
+          func_0x00bf260c(&uStack_1c);
+        }
       }
-      message = System.String::Concat((void *)0x0,_DAT_00e717d8,arg1,(void *)0x0);
-      if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
-        func_0x00ba83b8();
+      pRVar6 = __this->robotConn;
+      if (pRVar6 == (RobotConnection *)0x0) {
+        func_0x00bbf674();
       }
-      UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+      RobotConnection::SendData(pRVar6,request,(void *)0x0);
     }
-    *(undefined4 *)(unaff_r8 + 0x38) = 0;
-    *(undefined4 *)(unaff_r8 + 0x3c) = 0;
-    if (((*(byte *)(_DAT_00e63678 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e63678 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    System.DateTime::get_Now(&SStack00000018,(void *)0x0,(void *)0x0);
-    *(float *)(unaff_r8 + 0x28) = (float)SStack00000018.ticks._ticks;
-    *(undefined4 *)(unaff_r8 + 0x2c) = SStack00000018.ticks._ticks._4_4_;
-    *piStack0000000c = SStack00000018.kind;
-    piStack0000000c[1] = in_stack_00000024;
   }
   return;
 }

@@ -2,17 +2,23 @@
 // void GameUI__SetListener (GameUI_o* __this, GameUIListener_o* listener, const MethodInfo* method);
 // RVA 0x155d7c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GameUI::SetListener(GameUI *__this,void *listener,void *method)
 
 {
-  undefined4 unaff_r6;
-  int unaff_r7;
-  
-  uRamc25ffe3c = 0xe12fff1e;
-  *(undefined4 *)(unaff_r7 + 0x48) = unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e63007 == '\0') {
+    func_0x00b9583c(0x12e6);
+    cRam00e63007 = '\x01';
+  }
+  if (listener != (void *)0x0) {
+    __this->mGameUIListener = listener;
+    return;
+  }
+  if (((*(byte *)(_DAT_00e652f4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e652f4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this->mGameUIListener = (void *)**(undefined4 **)(_DAT_00e652f4 + 0x50);
+  return;
 }

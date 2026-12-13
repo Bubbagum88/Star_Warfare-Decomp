@@ -2,22 +2,56 @@
 // void GameUIManager__RemoveUI (GameUIManager_o* __this, int32_t status, const MethodInfo* method);
 // RVA 0x1578f8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GameUIManager::RemoveUI(GameUIManager *__this,int status,void *method)
 
 {
-  uint uVar1;
-  int in_r3;
-  int in_r12;
-  int in_stack_000001b0;
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  code *pcVar3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  void *pvVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
   
-  uVar1 = in_r3 << 10 & in_r12 << 3;
-  *(uint *)(in_r3 + 0x6c) = uVar1;
-  *(uint *)(in_stack_000001b0 + 100) = uVar1;
-  *(uint *)(uVar1 + in_r3 * 0x400) = uVar1;
-  *(uint *)(((int)uVar1 >> 1) + (int)method) = uVar1 << 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e63015 == '\0') {
+    func_0x00b9583c(0x12f5);
+    cRam00e63015 = '\x01';
+  }
+  pvVar4 = __this->mRemovedStatusList;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar6 = _DAT_00e68da4;
+  iVar5 = *(int *)((int)pvVar4 + 8);
+  iVar7 = *(int *)((int)pvVar4 + 0xc);
+  if (iVar5 == 0) {
+    func_0x00bbf674();
+  }
+  if (iVar7 == *(int *)(iVar5 + 0xc)) {
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    puVar2 = *(undefined4 **)(*(int *)(*(int *)(iVar6 + 0xc) + 0x54) + 0x44);
+    pcVar3 = (code *)*puVar2;
+    (*pcVar3)(pvVar4,1,puVar2,pcVar3,unaff_r4,unaff_r5);
+  }
+  iVar6 = *(int *)((int)pvVar4 + 8);
+  uVar8 = *(uint *)((int)pvVar4 + 0xc);
+  *(uint *)((int)pvVar4 + 0xc) = uVar8 + 1;
+  if (iVar6 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)(iVar6 + 0xc) <= uVar8) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  *(int *)(iVar6 + uVar8 * 4 + 0x10) = status;
+  *(int *)((int)pvVar4 + 0x10) = *(int *)((int)pvVar4 + 0x10) + 1;
+  return;
 }

@@ -2,21 +2,34 @@
 // void DownloadTexture___ctor (DownloadTexture_o* __this, const MethodInfo* method);
 // RVA 0x358934
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void DownloadTexture::_ctor(DownloadTexture *__this,void *method)
 
 {
-  undefined1 *in_r2;
-  undefined1 in_r3;
-  int unaff_r5;
-  int unaff_r6;
-  int in_stack_00000230;
+  undefined4 in_r2;
+  undefined4 extraout_r2;
+  undefined4 in_r3;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r10;
+  undefined4 unaff_r11;
+  undefined4 unaff_lr;
   
-  *in_r2 = (char)((uint)__this >> 8);
-  (&UNK_00368c64)[unaff_r5] = in_r3;
-  *(char *)(unaff_r6 + in_stack_00000230 * 4) = (char)(in_stack_00000230 * 4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72b00 == '\0') {
+    func_0x00b9583c(0xe00);
+    cRam00e72b00 = '\x01';
+    in_r2 = extraout_r2;
+    in_r3 = extraout_r3;
+  }
+  __this->url = _DAT_00e71104;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,in_r2,in_r3,unaff_r4,unaff_r10,unaff_r11,unaff_lr);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

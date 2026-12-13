@@ -2,17 +2,19 @@
 // void StateCombo___ctor (StateCombo_o* __this, const MethodInfo* method);
 // RVA 0x11a1e4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StateCombo::_ctor(StateCombo *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  undefined2 unaff_r7;
-  
-  *(undefined2 *)(in_r2 + in_r3) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->numLife = 2.0;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

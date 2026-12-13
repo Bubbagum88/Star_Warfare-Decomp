@@ -2,7 +2,6 @@
 // void EnemyShotRequest___ctor (EnemyShotRequest_o* __this, uint8_t enemyType, UnityEngine_Vector3_o pos, UnityEngine_Vector3_o speed, const MethodInfo* method);
 // RVA 0x22b364
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyShotRequest::_ctor
@@ -10,13 +9,19 @@ void EnemyShotRequest::_ctor
                UnityEngine_Vector3 speed,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr10;
-  undefined4 in_cr13;
+  float in_r3;
+  float in_stack_00000000;
+  float in_stack_00000004;
+  float in_stack_00000008;
+  float in_stack_0000000c;
   
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr0);
-  coprocessor_movefromRt(0,0,5,in_cr3,in_cr10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->enemyType = enemyType;
+  __this->x = (short)(int)((float)method * 10.0);
+  __this->y = (short)(int)(in_r3 * 10.0);
+  __this->z = (short)(int)(in_stack_00000000 * 10.0);
+  __this->sx = (short)(int)(in_stack_00000004 * 10.0);
+  __this->sy = (short)(int)(in_stack_00000008 * 10.0);
+  __this->sz = (short)(int)(in_stack_0000000c * 10.0);
+  return;
 }

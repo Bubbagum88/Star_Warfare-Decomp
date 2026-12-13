@@ -2,7 +2,6 @@
 // void UIStateManager__FrGoToPhase (UIStateManager_o* __this, int32_t phase, bool skipInit, bool skipClose, bool ignorePrevious, const MethodInfo* method);
 // RVA 0x51ee28
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIStateManager::FrGoToPhase
@@ -10,10 +9,10 @@ void UIStateManager::FrGoToPhase
                void *method)
 
 {
-  undefined4 in_cr0;
-  undefined1 auStack_10 [4];
-  
-  coprocessor_load(0,in_cr0,auStack_10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->bChangePhase = true;
+  __this->nPhaseNext = phase;
+  __this->bSkipInit = skipInit;
+  __this->bSkipClose = skipClose;
+  __this->bIgnorePrevious = ignorePrevious;
+  return;
 }

@@ -2,12 +2,10 @@
 // bool Mantis__get_NeedLandToRage (Mantis_o* __this, const MethodInfo* method);
 // RVA 0x28c418
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Mantis::get_NeedLandToRage(Mantis *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->needLandingToRage;
 }

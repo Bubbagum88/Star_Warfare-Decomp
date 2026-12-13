@@ -7,14 +7,32 @@
 void UILabelX::SetColor(UILabelX *__this,UnityEngine_Color color,void *method)
 
 {
-  System_Collections_ArrayList *__this_00;
-  UIControl *unaff_r4;
+  float in_r2;
+  float in_r3;
+  int index;
+  void *pvVar1;
+  undefined1 extraout_var [12];
+  float in_stack_00000000;
   
-  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(color.r,__this->klass);
-  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
-  unaff_r4[1].klass = __this_00;
-  UIControl::_ctor(unaff_r4,(void *)0x0);
-  UIControl::set_Visible(unaff_r4,false,(void *)0x0);
-  unaff_r4->m_Enable = false;
+  (__this->m_Color).r = (float)method;
+  (__this->m_Color).g = in_r2;
+  (__this->m_Color).b = in_r3;
+  (__this->m_Color).a = in_stack_00000000;
+  pvVar1 = __this->m_SpriteSet;
+  if (pvVar1 != (void *)0x0) {
+    index = 0;
+    while( true ) {
+      if (pvVar1 == (void *)0x0) {
+        color.r = (float)func_0x00bbf674();
+        color.g = (float)extraout_var._0_4_;
+        color.b = (float)extraout_var._4_4_;
+        color.a = (float)extraout_var._8_4_;
+      }
+      if (*(int *)((int)pvVar1 + 0xc) <= index) break;
+      UIControlVisible::SetSpriteColor((UIControlVisible *)__this,index,color,method);
+      pvVar1 = __this->m_SpriteSet;
+      index = index + 1;
+    }
+  }
   return;
 }

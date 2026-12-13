@@ -2,22 +2,34 @@
 // void UIWidget___ctor (UIWidget_o* __this, const MethodInfo* method);
 // RVA 0x2ad1e8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIWidget::_ctor(UIWidget *__this,void *method)
 
 {
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr9;
-  undefined4 in_cr11;
+  UIGeometry *__this_00;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  *(int *)in_r12 = in_r12;
-  *(int *)(in_r12 + 4) = in_r12;
-  coprocessor_movefromRt(10,1,0,in_cr9,in_cr0);
-  coprocessor_function(3,1,6,in_cr5,in_cr0,in_cr11);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7282a == '\0') {
+    func_0x00b9583c(0x2f1c);
+    cRam00e7282a = '\x01';
+  }
+  UnityEngine.Color::get_white(&fStack_20,(void *)0x0);
+  (__this->mColor).r = fStack_20;
+  (__this->mColor).g = fStack_1c;
+  (__this->mColor).b = fStack_18;
+  (__this->mColor).a = fStack_14;
+  __this->mPivot = 4;
+  __this->mChanged = true;
+  __this->mPlayMode = true;
+  __this->mVisibleFlag = -1;
+  __this_00 = (UIGeometry *)func_0x00bcd2dc(_DAT_00e65d58);
+  UIGeometry::_ctor(__this_00,(void *)0x0);
+  __this->mGeom = __this_00;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

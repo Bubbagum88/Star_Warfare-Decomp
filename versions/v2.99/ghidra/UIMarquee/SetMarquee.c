@@ -7,14 +7,11 @@
 void UIMarquee::SetMarquee(UIMarquee *__this,float min,float max,float spacing,void *method)
 
 {
-  code *UNRECOVERED_JUMPTABLE;
-  int in_r3;
-  int unaff_r5;
-  int unaff_lr;
+  float in_r2;
+  float in_r3;
   
-                    /* WARNING: Could not recover jumptable at 0x00424220. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)
-            (unaff_lr + (*(uint *)(in_r3 + 100) >> 0xc),*(undefined4 *)(unaff_r5 + 0x50));
+  __this->m_spacing = in_r3;
+  __this->m_min = (float)method;
+  __this->m_max = in_r2;
   return;
 }

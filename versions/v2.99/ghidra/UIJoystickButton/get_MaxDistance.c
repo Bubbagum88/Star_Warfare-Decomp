@@ -2,16 +2,12 @@
 // float UIJoystickButton__get_MaxDistance (UIJoystickButton_o* __this, const MethodInfo* method);
 // RVA 0x406434
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float UIJoystickButton::get_MaxDistance(UIJoystickButton *__this,void *method)
 
 {
-  undefined4 in_cr13;
-  undefined1 auStack_60 [96];
+  float in_s0;
   
-  coprocessor_store(0,in_cr13,auStack_60);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return in_s0;
 }

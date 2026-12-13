@@ -2,54 +2,77 @@
 // bool UIPanelX__HandleInput (UIPanelX_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x40ba18
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UIPanelX::HandleInput(UIPanelX *__this,UITouchInner touch,void *method)
 
 {
-  UIPanelX *pUVar1;
-  void *pvVar2;
+  bool bVar1;
+  bool bVar2;
   int iVar3;
-  undefined4 *unaff_r4;
+  UIControl *__this_00;
   void *pvVar4;
-  undefined4 unaff_r6;
-  uint uVar5;
-  int unaff_r8;
-  int in_r12;
-  int unaff_lr;
+  undefined4 uVar5;
+  int iVar6;
+  System_Collections_ArrayList *pSVar7;
+  undefined4 uStack_28;
   
-  do {
-    pUVar1 = __this;
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x41ba1e;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(int *)((int)register0x00000054 + -0xc) = in_r12;
-    *(undefined4 **)((int)register0x00000054 + -0x10) = unaff_r4;
-    *(float *)((int)register0x00000054 + -0x14) = touch.position.y;
-    *(float *)((int)register0x00000054 + -0x18) = touch.position.x;
-    *(char *)(touch.fingerId + 5) = (char)unaff_r6;
-    unaff_r6 = *(undefined4 *)((int)register0x00000054 + 0x98);
-    *(undefined4 *)((int)register0x00000054 + -0x1c) = 0x41bd1a;
-    *(undefined1 **)((int)register0x00000054 + -0x20) =
-         (undefined1 *)((int)register0x00000054 + -0x18);
-    *(int *)((int)register0x00000054 + -0x24) = in_r12;
-    *(float *)((int)register0x00000054 + -0x28) = touch.position.y;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x28);
-    pvVar2 = ((UIPanelX *)touch.position.y)->klass;
-    pvVar4 = ((UIPanelX *)touch.position.y)->monitor;
-    uVar5 = (uint)uRame5900030;
-    iVar3 = (int)&pUVar1->klass + unaff_lr;
-    *(int *)iVar3 = iVar3;
-    touch.fingerId = unaff_lr + (unaff_r8 >> 1);
-    *(void **)touch.fingerId = pvVar4;
-    iVar3 = (int)*(char *)((int)&pUVar1->klass + (int)pvVar2);
-    touch.position.x = (float)(iVar3 << 2);
-    *(uint *)(in_r12 + -4) = uVar5;
-    *(void **)(in_r12 + -8) = pvVar4;
-    __this = (UIPanelX *)(0xa1 - unaff_r8);
-    in_r12 = in_r12 + -8;
-    unaff_r4 = (undefined4 *)(iVar3 + -0x280);
-    *unaff_r4 = __this;
-    *(UIPanelX **)(iVar3 + -0x27c) = __this;
-    touch.position.y = (float)pUVar1;
-  } while( true );
+  if (cRam00e72de5 == '\0') {
+    func_0x00b9583c(0x2dc8);
+    cRam00e72de5 = '\x01';
+  }
+  pSVar7 = __this->m_Controls;
+  if (pSVar7 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar3 = (**(code **)((int)pSVar7->klass + 0x16c))
+                    (pSVar7,*(undefined4 *)((int)pSVar7->klass + 0x170));
+  iVar3 = iVar3 + -1;
+  if (-1 < iVar3) {
+    do {
+      pSVar7 = __this->m_Controls;
+      if (pSVar7 == (System_Collections_ArrayList *)0x0) {
+        func_0x00bbf674();
+      }
+      __this_00 = (UIControl *)
+                  (**(code **)((int)pSVar7->klass + 0x15c))
+                            (pSVar7,iVar3,*(undefined4 *)((int)pSVar7->klass + 0x160));
+      if (__this_00 == (UIControl *)0x0) {
+LAB_0041bb30:
+        func_0x00bbf674();
+        __this_00 = (UIControl *)0x0;
+        bVar1 = true;
+      }
+      else {
+        pvVar4 = __this_00->klass;
+        if (((uint)*(byte *)((int)pvVar4 + 0xac) < (uint)*(byte *)(_DAT_00e65cb8 + 0xac)) ||
+           (*(int *)(*(int *)((int)pvVar4 + 0x58) + (uint)*(byte *)(_DAT_00e65cb8 + 0xac) * 4 + -4)
+            != _DAT_00e65cb8)) {
+          func_0x00bec858(&uStack_28,*(undefined4 *)((int)pvVar4 + 0x18));
+          uVar5 = func_0x00bc0478(uStack_28);
+          func_0x00bbf534(uVar5,0);
+          func_0x00bf260c(&uStack_28);
+          goto LAB_0041bb30;
+        }
+        bVar1 = false;
+      }
+      bVar2 = UIControl::get_Enable(__this_00,(void *)0x0);
+      if (bVar2) {
+        if (bVar1) {
+          func_0x00bbf674();
+        }
+        iVar6 = (**(code **)((int)__this_00->klass + 0xf4))
+                          (__this_00,touch.fingerId,touch.position.x,touch.position.y,
+                           touch.deltaPosition.x,touch.deltaPosition.y,touch.deltaTime,
+                           touch.tapCount,touch.phase,*(undefined4 *)((int)__this_00->klass + 0xf8))
+        ;
+        if (iVar6 == 1) {
+          return true;
+        }
+      }
+      iVar3 = iVar3 + -1;
+    } while (-1 < iVar3);
+  }
+  return false;
 }

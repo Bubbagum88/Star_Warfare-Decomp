@@ -8,29 +8,141 @@
 void UnitUI::Free(UnitUI *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int *piVar2;
-  int unaff_r4;
+  uint uVar1;
+  undefined4 uVar2;
   int iVar3;
-  uint unaff_r6;
+  undefined4 *puVar4;
+  ushort uVar5;
+  Anim *__this_00;
+  Frame *__this_01;
+  void *pvVar6;
+  int *piVar7;
   
-  func_0x00bbf534(__this,0);
-  piVar2 = *(int **)(unaff_r4 + 0x10);
-  if (piVar2 != (int *)0x0) {
-    if (((uint)*(byte *)(_DAT_00e65d64 + 0xac) <= (uint)*(byte *)(*piVar2 + 0xac)) &&
-       (*(int *)(*(int *)(*piVar2 + 0x58) + (uint)*(byte *)(_DAT_00e65d64 + 0xac) * 4 + -4) ==
-        _DAT_00e65d64)) goto MImage_GetRotate;
+  uVar1 = (uint)bRam00e7284c;
+  if (uVar1 == 0) {
+    func_0x00b9583c(0x2f60);
+    uVar1 = 0xbb0db4;
+    method = (void *)0x1;
+    bRam00e7284c = 1;
   }
-  func_0x00bbf674();
-  piVar2 = (int *)0x0;
-MImage_GetRotate:
-  iVar3 = piVar2[2];
-  if (iVar3 == 0) {
+  __this_00 = __this->vAnim;
+  if (__this_00 == (Anim *)0x0) {
+    func_0x00bbf674(uVar1,method);
+  }
+  Anim::Free(__this_00,(void *)0x0);
+  __this_01 = __this->vFrame;
+  if (__this_01 == (Frame *)0x0) {
     func_0x00bbf674();
   }
-  if (*(uint *)(iVar3 + 0xc) <= unaff_r6) {
-    uVar1 = func_0x00bc04b4();
-    func_0x00bbf534(uVar1,0);
+  Frame::Free(__this_01,(void *)0x0);
+  pvVar6 = __this->vModule;
+  if (pvVar6 == (void *)0x0) {
+    func_0x00bbf674();
   }
+  if (*(int *)((int)pvVar6 + 0xc) == 0) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  piVar7 = *(int **)((int)pvVar6 + 0x10);
+  if (piVar7 == (int *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar3 = *piVar7;
+  if (*(ushort *)(iVar3 + 0xaa) != 0) {
+    uVar5 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8) == _DAT_00e65d68) {
+        puVar4 = (undefined4 *)
+                 (iVar3 + *(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8 + 4) * 8 + 0xbc);
+        goto LAB_002c1b68;
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(ushort *)(iVar3 + 0xaa));
+  }
+  puVar4 = (undefined4 *)func_0x00b8bcb4(piVar7,_DAT_00e65d68,1);
+LAB_002c1b68:
+  (*(code *)*puVar4)(piVar7,puVar4[1]);
+  pvVar6 = __this->vModule;
+  if (pvVar6 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar6 + 0xc) < 2) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  piVar7 = *(int **)((int)pvVar6 + 0x14);
+  if (piVar7 == (int *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar3 = *piVar7;
+  if (*(ushort *)(iVar3 + 0xaa) != 0) {
+    uVar5 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8) == _DAT_00e65d68) {
+        puVar4 = (undefined4 *)
+                 (iVar3 + *(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8 + 4) * 8 + 0xbc);
+        goto LAB_002c1c14;
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(ushort *)(iVar3 + 0xaa));
+  }
+  puVar4 = (undefined4 *)func_0x00b8bcb4(piVar7,_DAT_00e65d68,1);
+LAB_002c1c14:
+  (*(code *)*puVar4)(piVar7,puVar4[1]);
+  pvVar6 = __this->vModule;
+  if (pvVar6 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar6 + 0xc) < 3) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  piVar7 = *(int **)((int)pvVar6 + 0x18);
+  if (piVar7 == (int *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar3 = *piVar7;
+  if (*(ushort *)(iVar3 + 0xaa) != 0) {
+    uVar5 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8) == _DAT_00e65d68) {
+        puVar4 = (undefined4 *)
+                 (iVar3 + *(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8 + 4) * 8 + 0xbc);
+        goto LAB_002c1cc0;
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(ushort *)(iVar3 + 0xaa));
+  }
+  puVar4 = (undefined4 *)func_0x00b8bcb4(piVar7,_DAT_00e65d68,1);
+LAB_002c1cc0:
+  (*(code *)*puVar4)(piVar7,puVar4[1]);
+  pvVar6 = __this->vModule;
+  if (pvVar6 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar6 + 0xc) < 4) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  piVar7 = *(int **)((int)pvVar6 + 0x1c);
+  if (piVar7 == (int *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar3 = *piVar7;
+  if (*(ushort *)(iVar3 + 0xaa) != 0) {
+    uVar5 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8) == _DAT_00e65d68) {
+        puVar4 = (undefined4 *)
+                 (iVar3 + *(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8 + 4) * 8 + 0xbc);
+        goto LAB_002c1d6c;
+      }
+      uVar5 = uVar5 + 1;
+    } while (uVar5 < *(ushort *)(iVar3 + 0xaa));
+  }
+  puVar4 = (undefined4 *)func_0x00b8bcb4(piVar7,_DAT_00e65d68,1);
+LAB_002c1d6c:
+  (*(code *)*puVar4)(piVar7,puVar4[1]);
+  __this->sDibInfo = (void *)0x0;
   return;
 }

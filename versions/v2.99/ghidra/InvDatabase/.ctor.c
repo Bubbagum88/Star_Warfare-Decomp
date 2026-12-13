@@ -2,20 +2,31 @@
 // void InvDatabase___ctor (InvDatabase_o* __this, const MethodInfo* method);
 // RVA 0x1f6e48
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void InvDatabase::_ctor(InvDatabase *__this,void *method)
 
 {
-  undefined4 in_r3;
-  undefined4 in_r12;
-  undefined4 auStack_10 [4];
+  void *__this_00;
+  undefined4 extraout_r2;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x206e4e;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(undefined4 *)((int)register0x00000054 + -0x10) = in_r3;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + 0x10);
-  } while( true );
+  if (cRam00e72528 == '\0') {
+    func_0x00b9583c(0x16cc);
+    method = (void *)0x1;
+    cRam00e72528 = '\x01';
+  }
+  __this_00 = (void *)func_0x00bcd2dc(_DAT_00e655e0,method);
+  System.Collections.Generic.List<Renderer>::_ctor(__this_00,_DAT_00e68f40);
+  __this->items = __this_00;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,extraout_r2,extraout_r3,unaff_r4);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

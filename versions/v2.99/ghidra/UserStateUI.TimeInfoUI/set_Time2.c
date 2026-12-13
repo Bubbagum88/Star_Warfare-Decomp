@@ -7,5 +7,6 @@
 void UserStateUI.TimeInfoUI::set_Time2(UserStateUI_TimeInfoUI *__this,int value,void *method)
 
 {
+  __this-><Time2>k__BackingField = value;
   return;
 }

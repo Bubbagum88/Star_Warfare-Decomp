@@ -2,34 +2,117 @@
 // void StatisticsBaseUI___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x12658c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StatisticsBaseUI::_cctor(void *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  uint uVar1;
-  char in_OV;
-  undefined1 uStack00000100;
-  int in_stack_000002f0;
+  int iVar1;
+  uint uVar2;
+  undefined4 uVar3;
   
-  uRame1a00070 = 0xe1a00004;
-  *(short *)(in_r2 * 8 + 0x34) = (short)(in_r2 * 8);
-  if (in_OV == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e62f94 == '\0') {
+    func_0x00b9583c(0x2799);
+    method = (void *)0x1;
+    cRam00e62f94 = '\x01';
   }
-  uVar1 = *(uint *)(in_r3 + 0x54);
-  *(undefined1 **)(in_stack_000002f0 * 8) = &uStack00000100;
-  uRam00000058 = 0xe3500000;
-  uRam0000005c = 0x58;
-  iRam00000060 = in_stack_000002f0 << 3;
-  if ((uVar1 & 3) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8,method);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x2a;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x2c;
+  **(int **)(_DAT_00e65b7c + 0x50) = iVar1;
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x29;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x2b;
+  *(int *)(*(int *)(_DAT_00e65b7c + 0x50) + 4) = iVar1;
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x2f;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x31;
+  *(int *)(*(int *)(_DAT_00e65b7c + 0x50) + 8) = iVar1;
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x2d;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x30;
+  *(int *)(*(int *)(_DAT_00e65b7c + 0x50) + 0xc) = iVar1;
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x2e;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x30;
+  *(int *)(*(int *)(_DAT_00e65b7c + 0x50) + 0x10) = iVar1;
+  *(undefined1 *)(*(int *)(_DAT_00e65b7c + 0x50) + 0x14) = 3;
+  *(undefined1 *)(*(int *)(_DAT_00e65b7c + 0x50) + 0x15) = 0x12;
+  return;
 }

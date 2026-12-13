@@ -7,5 +7,10 @@
 void UILabel::set_effectStyle(UILabel *__this,int value,void *method)
 
 {
+  if (__this->mEffectStyle != value) {
+    __this->mEffectStyle = value;
+    __this->mChanged = true;
+    __this->mShouldBeProcessed = true;
+  }
   return;
 }

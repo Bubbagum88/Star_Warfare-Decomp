@@ -2,18 +2,15 @@
 // int32_t LightBow__get_BulletCount (LightBow_o* __this, const MethodInfo* method);
 // RVA 0x204d58
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int LightBow::get_BulletCount(LightBow *__this,void *method)
 
 {
-  int unaff_r11;
-  undefined4 unaff_pc;
-  undefined4 in_cr3;
-  
-  coprocessor_load(0,in_cr3,unaff_pc);
-  coprocessor_load(2,in_cr3,unaff_r11 + -0x120);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72576 == '\0') {
+    func_0x00b9583c(0x1833);
+    cRam00e72576 = '\x01';
+  }
+  return **(int **)(_DAT_00e65624 + 0x50);
 }

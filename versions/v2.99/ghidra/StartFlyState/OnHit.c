@@ -7,11 +7,5 @@
 void StartFlyState::OnHit(StartFlyState *__this,Enemy *enemy,void *method)
 
 {
-  int unaff_r4;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(int *)(unaff_r4 + ((int)__this >> 0x20)) = unaff_r4;
   return;
 }

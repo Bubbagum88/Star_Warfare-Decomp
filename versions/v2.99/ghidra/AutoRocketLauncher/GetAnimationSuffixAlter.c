@@ -2,48 +2,15 @@
 // System_String_o* AutoRocketLauncher__GetAnimationSuffixAlter (AutoRocketLauncher_o* __this, const MethodInfo* method);
 // RVA 0x3fefcc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * AutoRocketLauncher::GetAnimationSuffixAlter(AutoRocketLauncher *__this,void *method)
 
 {
-  undefined4 unaff_r5;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
-  undefined8 in_d18;
-  undefined8 in_d24;
-  uint in_stack_0000000c;
-  int in_stack_00000010;
-  
-  iRam00000008 = (int)__this << 1;
-  iRam00000010 = (int)__this << 3;
-  iRam00000004 = (int)__this * 8;
-  VectorAdd(in_d24,in_d18,4,0);
-  software_hlt(6);
-  uRam0000000c = unaff_r5;
-  pvRamc341601a = method;
-  *(int *)((unaff_lr + iRam00000004) * 2) = unaff_lr + iRam00000004;
-  if (((in_stack_0000000c & 0x40000000) == 0 || (in_stack_0000000c & 0x3fffffff) == 0) ||
-     ((in_stack_0000000c & 0x40000000) != 0 && (in_stack_0000000c & 0x3fffffff) != 0)) {
-    do {
-                    /* WARNING: Do nothing block with infinite loop */
-    } while( true );
+  if (cRam00e72d3f == '\0') {
+    func_0x00b9583c(0x60d);
+    cRam00e72d3f = '\x01';
   }
-  if (!SBORROW4(in_stack_00000010,6)) {
-    uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  return _DAT_00e70cf0;
 }

@@ -2,36 +2,30 @@
 // void UIStretch___ctor (UIStretch_o* __this, const MethodInfo* method);
 // RVA 0x51f330
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIStretch::_ctor(UIStretch *__this,void *method)
 
 {
-  int in_r2;
-  undefined4 *unaff_r5;
-  undefined4 unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr12;
-  undefined4 unaff_s18;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  coprocessor_function(10,8,6,in_cr3,in_cr0,in_cr2);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr5);
-  coprocessor_moveto(10,1,0,unaff_r7,in_cr1,in_cr0);
-  coprocessor_function(0,1,0,in_cr0,in_cr0,in_cr4);
-  coprocessor_moveto(10,1,0,unaff_s18,in_cr0,in_cr0);
-  coprocessor_function(0,1,1,in_cr5,in_cr0,in_cr12);
-  uRam0000002a = 0;
-  *unaff_r5 = __this;
-  unaff_r5[1] = in_r2 << 2;
-  unaff_r5[2] = unaff_r5;
-  *(int *)(in_r2 * 2) = in_r2 << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7318d == '\0') {
+    func_0x00b9583c(11999);
+    cRam00e7318d = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e6449c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6449c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector2::get_one(&fStack_18,(void *)0x0);
+  (__this->relativeSize).x = fStack_18;
+  (__this->relativeSize).y = fStack_14;
+  UnityEngine.Vector2::get_one(&fStack_20,(void *)0x0);
+  (__this->initialSize).x = fStack_20;
+  (__this->initialSize).y = fStack_1c;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

@@ -2,83 +2,128 @@
 // bool UIDraggablePanel__get_shouldMove (UIDraggablePanel_o* __this, const MethodInfo* method);
 // RVA 0x4abc1c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UIDraggablePanel::get_shouldMove(UIDraggablePanel *__this,void *method)
 
 {
-  int iVar1;
-  int in_r2;
-  int *piVar2;
-  uint uVar3;
-  int unaff_r7;
-  int unaff_r11;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  undefined4 in_cr11;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
-  undefined4 in_cr14;
-  undefined4 unaff_s17;
-  undefined4 in_stack_0000000c;
-  undefined4 in_stack_0000017c;
-  undefined1 auStack_4c [28];
-  undefined1 auStack_30 [4];
-  undefined4 uStack_2c;
-  undefined1 auStack_28 [32];
+  void *pvVar1;
+  bool bVar2;
+  UISprite *method_00;
+  int iVar3;
+  void *method_01;
+  bool bVar4;
+  UIPanel *x;
+  uint in_fpscr;
+  undefined8 uVar5;
+  UnityEngine_Vector4 UVar6;
+  undefined1 auVar10 [12];
+  undefined1 auVar7 [16];
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 auVar8 [16];
+  undefined1 extraout_var_01 [12];
+  undefined1 auVar9 [16];
+  float fVar11;
+  void *pvVar12;
+  float fVar13;
+  void *method_02;
+  void *pvStack_68;
+  void *pvStack_64;
+  void *pvStack_60;
+  float fStack_5c;
+  UnityEngine_Bounds UStack_58;
   
-  if (method != (void *)0x0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72f31 == '\0') {
+    func_0x00b9583c(0x2c52);
+    cRam00e72f31 = '\x01';
   }
-  *(undefined4 *)((int)__this * 2) = 0;
-  coprocessor_store(0,in_cr13,auStack_30);
-  coprocessor_loadlong(0xb,in_cr14,unaff_r11 + -0x3fc);
-  piVar2 = *(int **)(unaff_r7 << 2);
-  uVar3 = coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,2,in_cr0,in_cr1,in_cr9);
-  if ((int)uVar3 < 0 != ((uVar3 >> 0x1c & 1) != 0)) {
-    *piVar2 = (int)__this << 5;
+  func_0x00112de0(&UStack_58,0x18);
+  bVar4 = true;
+  if (__this->disableDragIfFits == false) {
+    return true;
   }
-  uVar3 = (uint)*(ushort *)((int)__this * 2);
-  coprocessor_function(0,8,0,in_cr0,in_cr8,in_cr0);
-  coprocessor_load(0,in_cr4,auStack_28);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,2,in_cr0,in_cr1,in_cr12);
-  coprocessor_function(0,0,0,in_cr0,in_cr8,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr9,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr3);
-  coprocessor_movefromRt(10,1,0,in_cr8,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(0,0,2,in_cr0,in_cr8);
-  if ((int)piVar2 << 2 < 0) {
-    uVar3 = 0;
+  x = __this->mPanel;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  else if (in_r2 != 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  bVar2 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar2) {
+    method_00 = UnityEngine.Component::GetComponent<UISprite>
+                          ((UnityEngine_Component *)__this,_DAT_00e68950);
+    __this->mPanel = (UIPanel *)method_00;
   }
-  iVar1 = (int)piVar2 * 0x40;
-  *(int *)((iVar1 >> 1) * 2) = iVar1;
-  if (iVar1 >> 1 == iVar1) {
-    uRam00000010 = CONCAT44(unaff_s17,in_stack_0000000c);
-    coprocessor_load(0xc,in_cr8,auStack_4c);
-    uRam00000000 = 0x68000000;
-    uRam00000004 = 0;
-    uRam00000008 = in_stack_0000017c;
-    uRam0000000c = uVar3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  else {
+    method_00 = (UISprite *)__this->mPanel;
   }
-  coprocessor_moveto(0xb,2,0,uStack_2c,in_cr3,in_cr11);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (method_00 == (UISprite *)0x0) {
+    func_0x00bbf674();
+  }
+  UVar6 = UIPanel::get_clipRange((UIPanel *)&pvStack_68,method_00);
+  pvVar1 = pvStack_64;
+  pvVar12 = pvStack_68;
+  get_bounds(&UStack_58,__this,method_01);
+  in_fpscr = in_fpscr & 0xfffffff;
+  if ((float)pvStack_60 == 0.0) {
+    iVar3 = UnityEngine.Screen::get_width((void *)0x0,(void *)0x0);
+    auVar10 = UVar6._4_12_;
+    fVar13 = (float)VectorSignedToFloat(iVar3,(byte)(in_fpscr >> 0x16) & 3);
+  }
+  else {
+    auVar10 = UVar6._4_12_;
+    fVar13 = (float)pvStack_60 * 0.5;
+  }
+  in_fpscr = in_fpscr & 0xfffffff;
+  if (fStack_5c == 0.0) {
+    iVar3 = UnityEngine.Screen::get_height((void *)0x0,(void *)0x0);
+    auVar7._4_12_ = auVar10;
+    auVar7._0_4_ = iVar3;
+    fVar11 = (float)VectorSignedToFloat(iVar3,(byte)(in_fpscr >> 0x16) & 3);
+  }
+  else {
+    auVar7._4_12_ = auVar10;
+    auVar7._0_4_ = 0x3f000000;
+    fVar11 = fStack_5c * 0.5;
+  }
+  method_02 = (void *)(__this->scale).x;
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    auVar7._0_4_ = func_0x00ba83b8();
+    auVar7._4_12_ = extraout_var;
+  }
+  bVar2 = UnityEngine.Mathf::Approximately((void *)0x0,auVar7._0_4_,auVar7._4_4_,method_02);
+  uVar5 = auVar7._0_8_;
+  if (!bVar2) {
+    func_0x00919df0(&pvStack_68,&UStack_58,0);
+    if ((float)pvStack_68 < (float)pvVar12 - fVar13) {
+      return true;
+    }
+    func_0x00919f38(&pvStack_68,&UStack_58,0);
+    auVar8._0_4_ = (float)pvVar12 + fVar13;
+    auVar8._4_12_ = extraout_var_00;
+    uVar5 = auVar8._0_8_;
+    if (auVar8._0_4_ < (float)pvStack_68) {
+      return true;
+    }
+  }
+  pvVar12 = (void *)(__this->scale).y;
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    auVar9._0_4_ = func_0x00ba83b8();
+    auVar9._4_12_ = extraout_var_01;
+    uVar5 = auVar9._0_8_;
+  }
+  bVar2 = UnityEngine.Mathf::Approximately
+                    ((void *)0x0,(float)uVar5,(float)((ulonglong)uVar5 >> 0x20),pvVar12);
+  if (bVar2) {
+    bVar4 = false;
+  }
+  else {
+    func_0x00919df0(&pvStack_68,&UStack_58,0);
+    if (((float)pvVar1 - fVar11 <= (float)pvStack_64) &&
+       (func_0x00919f38(&pvStack_68,&UStack_58,0), (float)pvStack_64 <= (float)pvVar1 + fVar11)) {
+      bVar4 = false;
+    }
+  }
+  return bVar4;
 }

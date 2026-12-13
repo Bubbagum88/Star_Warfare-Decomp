@@ -2,20 +2,26 @@
 // bool WaitVSRebirthHUD__HandleInput (WaitVSRebirthHUD_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x2cf784
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool WaitVSRebirthHUD::HandleInput(WaitVSRebirthHUD *__this,UITouchInner touch,void *method)
 
 {
-  undefined4 uVar1;
-  int unaff_r6;
+  bool bVar1;
+  int iVar2;
+  UIClickButton *pUVar3;
   
-  uVar1 = WayPoint::AddWayPointDistance;
-  *(undefined2 *)(touch.fingerId + 6) = 0;
-  *(int *)touch.position.x = unaff_r6 << 2;
-  *(int *)((int)touch.position.x + 4) = unaff_r6;
-  *(undefined4 *)((int)touch.position.x + 8) = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if ((__this->mReviveButton == (UIClickButton *)0x0) ||
+     (bVar1 = UIControl::get_Enable((UIControl *)__this->mReviveButton,(void *)0x0), !bVar1)) {
+    bVar1 = false;
+  }
+  else {
+    pUVar3 = __this->mReviveButton;
+    if (pUVar3 == (UIClickButton *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = (**(code **)((int)pUVar3->klass + 0xf4))(pUVar3);
+    bVar1 = iVar2 != 0;
+  }
+  return bVar1;
 }

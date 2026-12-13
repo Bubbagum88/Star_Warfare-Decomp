@@ -2,21 +2,20 @@
 // void WindowDragTilt___ctor (WindowDragTilt_o* __this, const MethodInfo* method);
 // RVA 0xb30788
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void WindowDragTilt::_ctor(WindowDragTilt *__this,void *method)
 
 {
-  int in_r3;
-  undefined1 unaff_r5;
-  undefined1 *unaff_r6;
-  undefined8 unaff_d12;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d12,in_d31,2,1);
-  *(undefined1 *)(in_r3 + (int)method) = unaff_r5;
-  *unaff_r6 = unaff_r5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->degrees = 30.0;
+  __this->mInit = true;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

@@ -9,5 +9,12 @@ void GuestLoginRequest::_ctor
                longlong bossDate,short bossKillTime,short bossDropMithrilTime,void *method)
 
 {
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->userName = userName;
+  __this->userID = userID;
+  __this->userType = userType;
+  __this->bossDate = bossDate;
+  __this->bossKillTime = bossKillTime;
+  __this->bossDropMithrilTime = bossDropMithrilTime;
   return;
 }

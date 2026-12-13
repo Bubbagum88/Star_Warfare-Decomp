@@ -2,7 +2,6 @@
 // System_IAsyncResult_o* UITweener_OnFinished__BeginInvoke (UITweener_OnFinished_o* __this, UITweener_o* tween, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x5274ac
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UITweener.OnFinished::BeginInvoke
@@ -10,6 +9,12 @@ void * UITweener.OnFinished::BeginInvoke
                  void *object,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  void *pvVar1;
+  UITweener *pUStack_10;
+  undefined4 uStack_c;
+  
+  uStack_c = 0;
+  pUStack_10 = tween;
+  pvVar1 = (void *)func_0x00ba2278(__this,&pUStack_10);
+  return pvVar1;
 }

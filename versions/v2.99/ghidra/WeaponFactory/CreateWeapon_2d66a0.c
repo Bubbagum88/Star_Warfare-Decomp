@@ -3,14 +3,12 @@
 // RVA 0x2d66a0
 
 /* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Type propagation algorithm not settling */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 Weapon * WeaponFactory::CreateWeapon(WeaponFactory *__this,int wType,byte wID,void *method)
 
 {
-  AutoBow *__this_00;
   void *arg1;
   System_String *message;
   undefined8 uVar1;
@@ -28,8 +26,9 @@ Weapon * WeaponFactory::CreateWeapon(WeaponFactory *__this,int wType,byte wID,vo
     default:
       goto LAB_002e6bb4;
     case 3:
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+      wType = func_0x00bcd2dc(_DAT_00e65e10);
+      AssaultRifle::_ctor((AssaultRifle *)wType,(void *)0x0);
+      break;
     case 4:
       wType = func_0x00bcd2dc(_DAT_00e65af0);
       ShotGun::_ctor((ShotGun *)wType,(void *)0x0);
@@ -69,19 +68,21 @@ Weapon * WeaponFactory::CreateWeapon(WeaponFactory *__this,int wType,byte wID,vo
       LightFist::_ctor((LightFist *)wType,(void *)0x0);
       break;
     case 0xd:
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+      wType = func_0x00bcd2dc(_DAT_00e65e18);
+      MachineGun::_ctor((MachineGun *)wType,(void *)0x0);
+      break;
     case 0xe:
       wType = func_0x00bcd2dc(_DAT_00e65e20);
       Sword::_ctor((Sword *)wType,(void *)0x0);
       break;
     case 0xf:
-      __this_00 = (AutoBow *)func_0x00bcd2dc(_DAT_00e650a8);
-      AutoBow::_ctor(__this_00,(void *)0x0);
-      halt_baddata();
+      wType = func_0x00bcd2dc(_DAT_00e650a8);
+      AutoBow::_ctor((AutoBow *)wType,(void *)0x0);
+      break;
     case 0x10:
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+      wType = func_0x00bcd2dc(_DAT_00e650b0);
+      AutoRocketLauncher::_ctor((AutoRocketLauncher *)wType,(void *)0x0);
+      break;
     case 0x11:
       wType = func_0x00bcd2dc(_DAT_00e65024);
       AdvancedShotGun::_ctor((AdvancedShotGun *)wType,(void *)0x0);
@@ -91,7 +92,9 @@ Weapon * WeaponFactory::CreateWeapon(WeaponFactory *__this,int wType,byte wID,vo
       AdvancedSword::_ctor((AdvancedSword *)wType,(void *)0x0);
       break;
     case 0x13:
-      halt_baddata();
+      wType = func_0x00bcd2dc(_DAT_00e65094);
+      Sniper::_ctor((Sniper *)wType,(void *)0x0);
+      break;
     case 0x14:
       wType = func_0x00bcd2dc(_DAT_00e65e28);
       AdvancedSniper::_ctor((AdvancedSniper *)wType,(void *)0x0);

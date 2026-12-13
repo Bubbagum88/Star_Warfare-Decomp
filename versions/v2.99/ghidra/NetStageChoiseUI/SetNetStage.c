@@ -7,6 +7,7 @@
 void NetStageChoiseUI::SetNetStage(NetStageChoiseUI *__this,int mode,byte stageIdx,void *method)
 
 {
-  do {
-  } while( true );
+  __this->gameMode = mode;
+  __this->stageIdx = stageIdx;
+  return;
 }

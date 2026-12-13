@@ -2,17 +2,19 @@
 // void UISliderNum_UINumIcon__Draw (UISliderNum_UINumIcon_o* __this, const MethodInfo* method);
 // RVA 0x504dc0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderNum.UINumIcon::Draw(UISliderNum_UINumIcon *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
+  UIImage *pUVar1;
   
-  coprocessor_function(0,3,0,in_cr0,in_cr1,in_cr3);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00514dec. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pUVar1->klass + 0xdc))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0xe0));
+  return;
 }

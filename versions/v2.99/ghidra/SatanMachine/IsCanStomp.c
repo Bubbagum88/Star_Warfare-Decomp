@@ -2,16 +2,26 @@
 // bool SatanMachine__IsCanStomp (SatanMachine_o* __this, const MethodInfo* method);
 // RVA 0x1c18dc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool SatanMachine::IsCanStomp(SatanMachine *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr12;
+  float extraout_r0;
+  float extraout_r0_00;
+  int targetID;
+  bool bVar1;
   
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr12);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bVar1 = false;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (__this->stompInterval <= extraout_r0 - __this->lastStompTime) {
+    bVar1 = false;
+    Enemy::GetNearestDistanceToPlayer((Enemy *)__this,(void *)0x0);
+    if (extraout_r0_00 < __this->startStompDistance) {
+      targetID = Enemy::GetNearestPlayer((Enemy *)__this,(void *)0x0);
+      Enemy::ChangeTargetPlayer((Enemy *)__this,targetID,(void *)0x0);
+      bVar1 = true;
+    }
+  }
+  return bVar1;
 }

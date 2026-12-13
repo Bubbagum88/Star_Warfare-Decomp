@@ -7,14 +7,5 @@
 UnityEngine_GameObject * HUDBattle::get_StateItem(HUDBattle *__this,void *method)
 
 {
-  int *piVar1;
-  int in_r2;
-  int unaff_r6;
-  
-  piVar1 = (int *)((in_r2 << 2) >> 1);
-  *piVar1 = in_r2;
-  piVar1[1] = unaff_r6;
-  software_bkpt(0xb8);
-  software_bkpt(0x34);
-  return (UnityEngine_GameObject *)(piVar1 + 2);
+  return __this->stateItem;
 }

@@ -2,57 +2,49 @@
 // void WWWManager__ProcessReceivedPackets (WWWManager_o* __this, const MethodInfo* method);
 // RVA 0xb31f8c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void WWWManager::ProcessReceivedPackets(WWWManager *__this,void *method)
 
 {
-  code *pcVar1;
+  bool bVar1;
   int *piVar2;
-  uint extraout_r1;
   undefined4 uVar3;
   int iVar4;
-  undefined4 *puVar5;
-  undefined4 uVar6;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr14;
-  undefined4 in_stack_00000030;
+  ReceivedPacketCache *pRVar5;
+  undefined4 uStack_14;
   
-  coprocessor_function2(0,10,1,in_cr0,in_cr4,in_cr14);
-  uVar3 = *(undefined4 *)((int)method + 4);
-  puVar5 = *(undefined4 **)((int)method + 8);
-  *puVar5 = *(undefined4 *)method;
-  puVar5[1] = in_stack_00000030;
-  puVar5[2] = uVar3;
-  puVar5[3] = puVar5;
-  puVar5[4] = uVar3;
-  func_0x00c4885c(0,(int)method + 0xc);
-  iVar4 = extraout_r1 + (uint)((extraout_r1 & 0x1000000) != 0) * -0x80000000;
-  piVar2 = (int *)((int)puVar5 * 0x200);
-  if (iVar4 == 0 || iVar4 < 0 != SBORROW4(iVar4,6)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e761e1 == '\0') {
+    func_0x00b9583c(0x3223);
+    cRam00e761e1 = '\x01';
   }
-  *piVar2 = (int)(piVar2 + -0x2f);
-  piVar2[1] = (int)(piVar2 + -0x2f);
-  puVar5 = (undefined4 *)(uint)*(byte *)(iVar4 + 4);
-  if (iVar4 == 0 || iVar4 < 0 != SBORROW4(iVar4,6)) {
-    uVar3 = *(undefined4 *)(iVar4 + 0x14);
-    uVar6 = *(undefined4 *)(iVar4 + 0x18);
-    *puVar5 = *(undefined4 *)(iVar4 + 0x10);
-    puVar5[1] = uVar3;
-    puVar5[2] = uVar6;
-    puVar5[3] = iVar4 + -6;
-    puVar5[4] = uVar3;
-    puVar5[5] = uVar3;
-    software_interrupt(0x30);
-                    /* WARNING: Does not return */
-    pcVar1 = (code *)software_udf(0x30,0xb44794);
-    (*pcVar1)();
+  while( true ) {
+    pRVar5 = __this->mReceivedPacketCache;
+    if (pRVar5 == (ReceivedPacketCache *)0x0) {
+      func_0x00bbf674();
+    }
+    bVar1 = ReceivedPacketCache::isEmpty(pRVar5,(void *)0x0);
+    if (bVar1) break;
+    pRVar5 = __this->mReceivedPacketCache;
+    if (pRVar5 == (ReceivedPacketCache *)0x0) {
+      func_0x00bbf674();
+    }
+    piVar2 = ReceivedPacketCache::RetrivePacket(pRVar5,(void *)0x0);
+    if (piVar2 != (int *)0x0) {
+      iVar4 = *piVar2;
+      if (((uint)*(byte *)(iVar4 + 0xac) < (uint)*(byte *)(_DAT_00e65e58 + 0xac)) ||
+         (*(int *)(*(int *)(iVar4 + 0x58) + (uint)*(byte *)(_DAT_00e65e58 + 0xac) * 4 + -4) !=
+          _DAT_00e65e58)) {
+        func_0x00bec858(&uStack_14,*(undefined4 *)(iVar4 + 0x18));
+        uVar3 = func_0x00bc0478(uStack_14);
+        func_0x00bbf534(uVar3,0);
+        func_0x00bf260c(&uStack_14);
+      }
+      else {
+        (**(code **)(iVar4 + 0xec))(piVar2,*(undefined4 *)(iVar4 + 0xf0));
+      }
+    }
   }
-  *(uint *)((int)puVar5 + extraout_r1) = extraout_r1 << 8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

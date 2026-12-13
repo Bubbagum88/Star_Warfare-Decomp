@@ -2,15 +2,23 @@
 // void TimeManager___ctor (TimeManager_o* __this, const MethodInfo* method);
 // RVA 0x1895f4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TimeManager::_ctor(TimeManager *__this,void *method)
 
 {
-  undefined4 in_r12;
+  undefined8 uVar1;
   
-  *(undefined4 *)method = in_r12;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e722f3 == '\0') {
+    func_0x00b9583c(0x2986);
+    cRam00e722f3 = '\x01';
+  }
+  __this->running = true;
+  __this->averagePingCount = 10;
+  uVar1 = func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor((Timer *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
+  __this->pingSendTimer = (Timer *)uVar1;
+  __this->InterplolationBackTime = 0x1c2;
+  return;
 }

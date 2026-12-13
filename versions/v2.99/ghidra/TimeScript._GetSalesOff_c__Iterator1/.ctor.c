@@ -2,12 +2,10 @@
 // void TimeScript__GetSalesOff_c__Iterator1___ctor (TimeScript__GetSalesOff_c__Iterator1_o* __this, const MethodInfo* method);
 // RVA 0x18bc94
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TimeScript.<GetSalesOff>c__Iterator1::_ctor(void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

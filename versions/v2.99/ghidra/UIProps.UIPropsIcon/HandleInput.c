@@ -2,91 +2,51 @@
 // bool UIProps_UIPropsIcon__HandleInput (UIProps_UIPropsIcon_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x422058
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UIProps.UIPropsIcon::HandleInput(UIProps_UIPropsIcon *__this,UITouchInner touch,void *method)
 
 {
-  code *pcVar1;
-  int *unaff_r4;
-  uint unaff_r5;
-  uint unaff_r6;
-  int unaff_r8;
-  uint unaff_r10;
-  uint uVar2;
-  undefined4 *puVar3;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr13;
-  undefined4 in_cr15;
-  undefined8 uVar4;
-  undefined8 unaff_d15;
-  undefined8 in_d20;
-  undefined4 uStack_b4;
-  uint uStack_b0;
-  undefined1 *puStack_ac;
-  undefined4 uStack_a8;
-  undefined1 auStack_a4 [96];
-  undefined4 uStack_44;
-  uint uStack_40;
-  undefined1 *puStack_3c;
-  undefined4 uStack_38;
-  undefined4 uStack_34;
-  uint uStack_30;
-  undefined1 *puStack_2c;
-  undefined4 uStack_28;
-  undefined4 uStack_24;
-  uint uStack_20;
-  undefined1 *puStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  int iVar1;
+  undefined4 *puVar2;
+  int *piVar3;
+  bool bVar4;
+  ushort uVar5;
   
-  uStack_14 = 0xe6ff6077;
-  puStack_1c = (undefined1 *)&uStack_14;
-  *unaff_r4 = touch.fingerId;
-  unaff_r4[1] = -0x19009f89;
-  uStack_40 = unaff_r10 & (uint)__this >> 0x10;
-  uStack_18 = 0x432586;
-  uStack_24 = 0xe6ff6077;
-  puStack_2c = (undefined1 *)&uStack_24;
-  uStack_28 = 0x432ab2;
-  uStack_34 = 0xe6ff6077;
-  puStack_3c = (undefined1 *)&uStack_34;
-  if (unaff_r5 >> 5 == 0) {
-    coprocessor_load(0xf,in_cr2,unaff_r8 + 0x3fc);
-    uRam00000000 = 0;
-    coprocessor_movefromRt(0,7,4,in_cr0,in_cr15);
-    coprocessor_movefromRt(0,4,4,in_cr4,in_cr15);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72e01 == '\0') {
+    func_0x00b9583c(0x2dee);
+    cRam00e72e01 = '\x01';
   }
-  uStack_38 = 0x432b86;
-  uStack_44 = 0xe6ff6077;
-  puVar3 = (undefined4 *)auStack_a4;
-  coprocessor_store(0,in_cr13,auStack_a4);
-  uVar2 = uStack_40;
-  if ((unaff_r6 & 0x3fffffff) != 0) {
-    uVar2 = unaff_r10 & (unaff_r6 & 0x3fffffff) >> 0xe;
-    uStack_a8 = 0x4348c6;
-    uStack_b4 = 0xe6ff6077;
-    puVar3 = &uStack_b4;
-    uStack_b0 = uVar2;
-    puStack_ac = auStack_a4;
+  bVar4 = false;
+  if (touch.phase == 3) {
+    if ((touch.fingerId == __this->m_TouchFingerId) &&
+       (iVar1 = (**(code **)((int)__this->klass + 0xd4))(__this), iVar1 == 1)) {
+      piVar3 = __this->m_Parent;
+      if (piVar3 == (int *)0x0) {
+        func_0x00bbf674();
+      }
+      iVar1 = *piVar3;
+      if (*(ushort *)(iVar1 + 0xaa) != 0) {
+        uVar5 = 0;
+        do {
+          if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar5 * 8) == _DAT_00e64fec) {
+            puVar2 = (undefined4 *)
+                     (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar5 * 8 + 4) * 8 + 0xbc);
+            goto LAB_00432164;
+          }
+          uVar5 = uVar5 + 1;
+        } while (uVar5 < *(ushort *)(iVar1 + 0xaa));
+      }
+      puVar2 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e64fec,1);
+LAB_00432164:
+      bVar4 = true;
+      (*(code *)*puVar2)(piVar3,__this,1,0,0,puVar2[1]);
+      __this->m_TouchFingerId = -1;
+    }
   }
-  uVar4 = VectorAdd(in_d20,unaff_d15,2,0);
-  SatQ(uVar4,2,0);
-  uRame6ff607b = *(undefined4 *)((int)puVar3 + 0x2f0);
-  uRame6ff607f = 0x9bfd81dc;
-  *(undefined4 *)((int)puVar3 + -4) = 0x434fbe;
-  *(undefined4 **)((int)puVar3 + -8) = puVar3;
-  *(uint *)((int)puVar3 + -0xc) = uVar2;
-  *(undefined4 *)((int)puVar3 + -0x10) = 0xeb1e293c;
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0x27,0x435628);
-  fRame6ff6077 = touch.position.x;
-  uStack_30 = uStack_40;
-  uStack_20 = uStack_40;
-  (*pcVar1)();
+  else if (touch.phase == 0) {
+    __this->m_TouchFingerId = touch.fingerId;
+  }
+  return bVar4;
 }

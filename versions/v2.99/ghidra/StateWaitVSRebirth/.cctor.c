@@ -2,23 +2,25 @@
 // void StateWaitVSRebirth___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x121e94
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StateWaitVSRebirth::_cctor(void *__this,void *method)
 
 {
-  int in_r3;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined1 auStack_20 [24];
+  undefined4 uVar1;
+  System_Array *array;
   
-  if ((int)__this < 0 == (bool)in_OV) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e62f81 == '\0') {
+    func_0x00b9583c(0x2786);
+    method = (void *)0x1;
+    cRam00e62f81 = '\x01';
   }
-  coprocessor_load(0,in_cr0,auStack_20);
-  *(int *)((in_r3 >> 1) * 2) = in_r3 >> 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar1 = _DAT_00e635fc;
+  func_0x00b89484(_DAT_00e635fc,method);
+  array = (System_Array *)func_0x00bd28a4(uVar1,3);
+  System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+            ((void *)0x0,array,_DAT_00e6bba4,(void *)0x0);
+  **(undefined4 **)(_DAT_00e65b70 + 0x50) = array;
+  return;
 }

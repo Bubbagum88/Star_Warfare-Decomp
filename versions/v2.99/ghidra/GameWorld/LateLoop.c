@@ -2,37 +2,45 @@
 // void GameWorld__LateLoop (GameWorld_o* __this, float deltaTime, const MethodInfo* method);
 // RVA 0x152210
 
-/* WARNING: Possible PIC construction at 0x00befd8e: Changing call to branch */
-/* WARNING: Removing unreachable block (ram,0x00befd94) */
-/* WARNING: Removing unreachable block (ram,0x00befda4) */
-/* WARNING: Removing unreachable block (ram,0x00befda8) */
-/* WARNING: Removing unreachable block (ram,0x00befdac) */
-/* WARNING: Removing unreachable block (ram,0x00befdb0) */
+/* WARNING: Removing unreachable block (ram,0x0016232c) */
+/* WARNING: Removing unreachable block (ram,0x00162334) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GameWorld::LateLoop(GameWorld *__this,float deltaTime,void *method)
 
 {
-  undefined4 *unaff_r7;
-  undefined4 *puVar1;
-  code *pcVar2;
-  undefined4 auStack_28 [4];
+  int iVar1;
+  Player *__this_00;
+  void *method_00;
+  float deltaTime_00;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
   
-  software_interrupt(0x60);
-  software_interrupt(0x20);
-  func_0x001127c8(2);
-  pcVar2 = GameApp::_cctor;
-  puVar1 = auStack_28 + 4;
-  do {
-    puVar1[-1] = pcVar2;
-    puVar1[-2] = unaff_r7;
-    func_0x00112088();
-    pcVar2 = (code *)func_0x00112540();
-    puVar1[-3] = &UNK_00befd89;
-    unaff_r7 = puVar1 + -4;
-    *unaff_r7 = puVar1 + -2;
-    (*pcVar2)();
-    pcVar2 = (code *)&UNK_00befd93;
-    puVar1 = unaff_r7;
-  } while( true );
+  if (cRam00e6303b == '\0') {
+    deltaTime = (float)func_0x00b9583c(0x1312);
+    cRam00e6303b = '\x01';
+  }
+  uStack_1c = 0;
+  uStack_20 = 0;
+  uStack_24 = 0;
+  uStack_28 = 0;
+  if (__this->player != (LocalPlayer *)0x0) {
+    Player::AdjustAnimationInLateUpdate((Player *)__this->player,deltaTime,method);
+  }
+  method_00 = __this->remotePlayerList;
+  if (method_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator(&uStack_28,method_00);
+  while (iVar1 = func_0x0097fc68(&uStack_28,_DAT_00e68928), iVar1 != 0) {
+    __this_00 = (Player *)func_0x0097fd2c(&uStack_28,_DAT_00e68924);
+    if (__this_00 != (Player *)0x0) {
+      Player::AdjustAnimationInLateUpdate(__this_00,deltaTime_00,method);
+    }
+  }
+  func_0x0097fc48(&uStack_28,_DAT_00e6892c);
+  return;
 }

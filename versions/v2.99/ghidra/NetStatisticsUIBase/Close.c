@@ -2,57 +2,55 @@
 // void NetStatisticsUIBase__Close (NetStatisticsUIBase_o* __this, const MethodInfo* method);
 // RVA 0x43b7f8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIBase::Close(NetStatisticsUIBase *__this,void *method)
 
 {
-  undefined2 uVar1;
-  int in_r3;
-  int iVar2;
-  undefined4 uVar3;
-  int unaff_r5;
-  int iVar4;
-  undefined4 uVar5;
-  uint uVar6;
-  uint unaff_r8;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr10;
-  undefined4 in_cr13;
-  undefined4 in_cr15;
-  undefined1 auStack_10 [8];
-  undefined1 auStack_2 [2];
+  uint uVar1;
+  void *pvVar2;
+  UIStateManager *pUVar3;
+  UIManager *pUVar4;
+  System_Array *array;
+  undefined8 uVar5;
   
-  *(char *)((uint)(auStack_10 + 10) >> 8) = (char)method;
-  *(char *)(in_r3 + 0x16) = (char)in_r3;
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr5);
-  iVar2 = *(int *)(unaff_r5 + 4);
-  uVar3 = *(undefined4 *)(unaff_r5 + 8);
-  iVar4 = *(int *)(unaff_r5 + 0xc);
-  uVar5 = *(undefined4 *)(unaff_r5 + 0x10);
-  coprocessor_movefromRt(10,1,4,in_cr0,in_cr10);
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr0);
-  coprocessor_function(0xf,1,5,in_cr0,in_cr0,in_cr0);
-  uVar6 = coprocessor_movefromRt(2,0,7,in_cr1,in_cr15);
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr0);
-  uVar6 = uVar6 >> 4;
-  uVar1 = (undefined2)uVar6;
-  *(undefined2 *)(iVar2 + 0x2a) = uVar1;
-  *(undefined2 *)(iVar4 + 0x1c) = uVar1;
-  *(undefined2 *)(uVar6 + 0x1c) = uVar1;
-  *(ushort *)(uVar6 + 0x16) = (ushort)uVar3 & (ushort)uVar5;
-  *(undefined2 *)(((uint)(auStack_10 + (unaff_r8 >> 0xc | unaff_r8 << 0x14)) >> 9) + 0x14) = uVar1;
-  *(undefined2 *)(iVar2 + 0xe) = uVar1;
-  *(undefined2 *)(iVar2 + 0xc) = uVar1;
-  *(undefined2 *)(iVar2 + 10) = uVar1;
-  *(undefined2 *)(PostTwitter + uVar6) = uVar1;
-  uRam8e800021 = 0xe59f00d0;
-  uRamc7401009 = 0xe59f00d0;
-  uRam8ec4cda0 = 1;
-  *(undefined4 *)(PostTwitter + bRam8e80003a) = 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar1 = (uint)bRam00e72e76;
+  if (uVar1 == 0) {
+    func_0x00b9583c(0x1c77);
+    uVar1 = 0xa2763e;
+    method = (void *)0x1;
+    bRam00e72e76 = 1;
+  }
+  uVar5 = CONCAT44(method,uVar1);
+  pUVar3 = __this->stateMgr;
+  if (pUVar3 == (UIStateManager *)0x0) {
+    uVar5 = func_0x00bbf674(uVar1,method);
+  }
+  pUVar4 = pUVar3->m_UIManager;
+  if (pUVar4 == (UIManager *)0x0) {
+    func_0x00bbf674((int)uVar5,(int)((ulonglong)uVar5 >> 0x20));
+  }
+  UIManager::RemoveAll(pUVar4,(void *)0x0);
+  pUVar3 = __this->stateMgr;
+  if (pUVar3 == (UIStateManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar4 = pUVar3->m_UIPopupManager;
+  if (pUVar4 == (UIManager *)0x0) {
+    func_0x00bbf674();
+  }
+  UIManager::RemoveAll(pUVar4,(void *)0x0);
+  pvVar2 = __this->players;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  array = *(System_Array **)((int)pvVar2 + 8);
+  if (array == (System_Array *)0x0) {
+    func_0x00bbf674(pvVar2,_DAT_00e6902c);
+  }
+  System.Array::Clear((void *)0x0,array,0,(int)array[1].monitor,(void *)0x0);
+  *(undefined4 *)((int)pvVar2 + 0xc) = 0;
+  *(int *)((int)pvVar2 + 0x10) = *(int *)((int)pvVar2 + 0x10) + 1;
+  return;
 }

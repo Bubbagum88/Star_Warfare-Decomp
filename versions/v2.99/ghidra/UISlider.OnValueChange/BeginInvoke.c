@@ -2,7 +2,7 @@
 // System_IAsyncResult_o* UISlider_OnValueChange__BeginInvoke (UISlider_OnValueChange_o* __this, float val, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x42a374
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UISlider.OnValueChange::BeginInvoke
@@ -10,17 +10,19 @@ void * UISlider.OnValueChange::BeginInvoke
                  void *object,void *method)
 
 {
-  int unaff_r6;
-  char unaff_r8;
-  char unaff_lr;
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
+  void *pvVar1;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  System_AsyncCallback *pSStack_1c;
   
-  coprocessor_function(0,8,0,in_cr0,in_cr1,in_cr0);
-  coprocessor_load(0,in_cr2,unaff_pc + 0xa0);
-  *(char *)(unaff_r6 + 1) = (unaff_lr + unaff_r8) * '\x04';
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pSStack_1c = callback;
+  if (cRam00e72e35 == '\0') {
+    val = (float)func_0x00b9583c(0x1e06);
+    cRam00e72e35 = '\x01';
+  }
+  uStack_24 = 0;
+  uStack_28 = 0;
+  uStack_28 = func_0x00bcd24c(val,_DAT_00e637f0,&pSStack_1c);
+  pvVar1 = (void *)func_0x00ba2278(__this,&uStack_28,object,method);
+  return pvVar1;
 }

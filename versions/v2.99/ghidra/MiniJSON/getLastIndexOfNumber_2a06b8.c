@@ -2,17 +2,39 @@
 // int32_t MiniJSON__getLastIndexOfNumber (Il2CppObject* __this, System_Char_array* json, int32_t index, const MethodInfo* method);
 // RVA 0x2a06b8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int MiniJSON::getLastIndexOfNumber(void *__this,void *json,int index,void *method)
 
 {
-  undefined4 unaff_r4;
-  int unaff_r6;
+  ushort value;
+  undefined4 uVar1;
+  int iVar2;
+  ushort *puVar3;
   
-  *(undefined4 *)(unaff_r6 + 4) = unaff_r4;
-  software_interrupt(0xa1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e727ed == '\0') {
+    func_0x00b9583c(0x1b44);
+    cRam00e727ed = '\x01';
+  }
+  puVar3 = (ushort *)((int)json + index * 2 + 0x10);
+  while( true ) {
+    if (json == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if ((int)*(uint *)((int)json + 0xc) <= index) break;
+    if (*(uint *)((int)json + 0xc) <= (uint)index) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    value = *puVar3;
+    if (_DAT_00e6eea8 == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = System.String::IndexOf(_DAT_00e6eea8,value,(void *)0x0);
+    if (iVar2 == -1) break;
+    puVar3 = puVar3 + 1;
+    index = index + 1;
+  }
+  return index - 1;
 }

@@ -8,14 +8,11 @@ short UserState::GetSuccBossStage(UserState *__this,void *method)
 
 {
   short sVar1;
-  code *UNRECOVERED_JUMPTABLE;
-  int in_stack_00000004;
-  int in_stack_00000010;
   
-  *(int *)(in_stack_00000004 + 0x14) = in_stack_00000004;
-                    /* WARNING: Could not recover jumptable at 0x002cd1dc. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  sVar1 = (*UNRECOVERED_JUMPTABLE)
-                    ((int)*(char *)(in_stack_00000010 * 5),method,in_stack_00000010 << 2);
+  sVar1 = __this->succBossStage;
+  if (2 < sVar1) {
+    sVar1 = 2;
+    __this->succBossStage = 2;
+  }
   return sVar1;
 }

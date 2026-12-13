@@ -2,26 +2,29 @@
 // void UserState__SetSuccCoopBossGetMithril (UserState_o* __this, int32_t levelId, int32_t timer, const MethodInfo* method);
 // RVA 0x2bd778
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserState::SetSuccCoopBossGetMithril(UserState *__this,int levelId,int timer,void *method)
 
 {
-  uint unaff_r6;
-  undefined1 *unaff_r7;
-  char in_ZR;
+  undefined4 uVar1;
+  void *pvVar2;
   
-  if (in_ZR == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pvVar2 = __this->succCoopBossGetMithril;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
   }
-  *unaff_r7 = 0xf8;
-  if ((unaff_r6 & 0x3fffffff) == 0) {
-    *(undefined4 *)(levelId + 0x78) = 0xe5941034;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (*(int *)((int)pvVar2 + 0xc) <= levelId) {
+    return;
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar2 = __this->succCoopBossGetMithril;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar2 + 0xc) <= (uint)levelId) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  *(char *)((int)pvVar2 + levelId + 0x10) = (char)timer;
+  return;
 }

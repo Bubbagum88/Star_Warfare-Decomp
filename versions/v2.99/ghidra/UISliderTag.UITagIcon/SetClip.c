@@ -8,25 +8,25 @@ void UISliderTag.UITagIcon::SetClip
                (UISliderTag_UITagIcon *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
-  char in_r2;
-  int unaff_r5;
-  int unaff_r10;
-  undefined1 *puVar1;
-  undefined4 in_cr5;
-  int in_stack_00000058;
-  int in_stack_0000006c;
-  undefined1 uStack00000070;
+  UIImage *pUVar1;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
   
-  coprocessor_load(0,in_cr5,unaff_r5 * 0x200000 + -0x14ee8316);
-  puVar1 = &uStack00000070;
-  *(char *)(in_stack_00000058 + 0x16) = in_r2 << 2;
-  *(undefined1 *)(in_stack_00000058 + 0x1d) = 0xea;
-  do {
-    in_stack_0000006c = unaff_r10 + in_stack_0000006c * 0x40;
-    *(undefined4 *)(puVar1 + -4) = 0x5215aa;
-    *(undefined1 **)(puVar1 + -8) = puVar1;
-    *(int *)(puVar1 + -0xc) = in_stack_0000006c;
-    *(undefined4 *)(puVar1 + -0x10) = 0x76;
-    puVar1 = puVar1 + -0x10;
-  } while( true );
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var._0_4_;
+    clip_rect.m_Width = (float)extraout_var._4_4_;
+    clip_rect.m_Height = (float)extraout_var._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)pUVar1,clip_rect,method);
+  pUVar1 = __this->m_tagIcon;
+  if (pUVar1 == (UIImage *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var_00._0_4_;
+    clip_rect.m_Width = (float)extraout_var_00._4_4_;
+    clip_rect.m_Height = (float)extraout_var_00._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)pUVar1,clip_rect,method);
+  return;
 }

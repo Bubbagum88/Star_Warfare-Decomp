@@ -7,8 +7,5 @@
 int UserState::GetUseMithril(UserState *__this,void *method)
 
 {
-  int in_stack_00000000;
-  
-  *(int *)method = (int)method << 3;
-  return in_stack_00000000;
+  return __this->usemithrils;
 }

@@ -2,8 +2,6 @@
 // void EnemyStateRequest___ctor (EnemyStateRequest_o* __this, int16_t enemyID, uint8_t state, UnityEngine_Vector3_o pos, UnityEngine_Vector3_o speed, const MethodInfo* method);
 // RVA 0x2317b8
 
-/* WARNING: Heritage AFTER dead removal. Example location: s1 : 0x002423b4 */
-/* WARNING: Restarted to delay deadcode elimination for space: register */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyStateRequest::_ctor
@@ -11,28 +9,20 @@ void EnemyStateRequest::_ctor
                UnityEngine_Vector3 speed,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  float fVar3;
-  float extraout_s3;
-  float fVar4;
-  float extraout_s4;
-  float fVar5;
-  float extraout_s5;
+  float in_stack_00000000;
+  float in_stack_00000004;
+  float in_stack_00000008;
+  float in_stack_0000000c;
+  float in_stack_00000010;
   
-  fVar5 = speed.z;
-  fVar4 = speed.y;
-  fVar3 = speed.x;
-  iVar1 = (int)enemyID;
-  uVar2 = 0xf0ea887f;
-  iRame1d510fe = iVar1;
-  do {
-    func_0xffef0a00(pos.x,pos.y,pos.z,fVar3,fVar4,fVar5,0,iVar1,uVar2,method);
-    iVar1 = 0x60;
-    uVar2 = 0x98;
-    method = (void *)0xb0;
-    fVar3 = extraout_s3;
-    fVar4 = extraout_s4;
-    fVar5 = extraout_s5;
-  } while( true );
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->enemyID = enemyID;
+  __this->state = state;
+  __this->x = (short)(int)((float)method * 10.0);
+  __this->y = (short)(int)(in_stack_00000000 * 10.0);
+  __this->z = (short)(int)(in_stack_00000004 * 10.0);
+  __this->sx = (short)(int)(in_stack_00000008 * 10.0);
+  __this->sy = (short)(int)(in_stack_0000000c * 10.0);
+  __this->sz = (short)(int)(in_stack_00000010 * 10.0);
+  return;
 }

@@ -2,12 +2,85 @@
 // void VIPVersusHUDBattle__UpdateWinTime (VIPVersusHUDBattle_o* __this, const MethodInfo* method);
 // RVA 0x2ca99c
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VIPVersusHUDBattle::UpdateWinTime(VIPVersusHUDBattle *__this,void *method)
 
 {
-  System.Object::_ctor((void *)0xe3500000,(void *)0x0);
-  uRame3500010 = 0x5dc;
+  GameApp *__this_00;
+  GameWorld *pGVar1;
+  VSClock *pVVar2;
+  int iVar3;
+  Player *__this_01;
+  int iVar4;
+  void *__this_02;
+  UserStateUI *__this_03;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *method_00;
+  int value;
+  uint in_fpscr;
+  float fVar5;
+  float extraout_s0;
+  float fVar6;
+  void *method_01;
+  
+  if (cRam00e728e2 == '\0') {
+    func_0x00b9583c(0x3137);
+    cRam00e728e2 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (GameApp *)0x0) {
+    func_0x00bbf674();
+  }
+  pGVar1 = GameApp::GetGameWorld(__this_00,(void *)0x0);
+  if (pGVar1 == (GameWorld *)0x0) {
+    func_0x00bbf674();
+  }
+  pVVar2 = GameWorld::get_VIPClock(pGVar1,(void *)0x0);
+  if (pVVar2 == (VSClock *)0x0) {
+    func_0x00bbf674();
+  }
+  pGVar1 = __this->mGameWorld;
+  in_fpscr = in_fpscr & 0xfffffff;
+  value = 0x31 - (int)pVVar2->currentTime;
+  if (pVVar2->currentTime < 0.5) {
+    value = 0x32;
+  }
+  if (pGVar1 == (GameWorld *)0x0) {
+    func_0x00bbf674();
+    iVar3 = GameWorld::get_VIPInPlayerID((GameWorld *)0x0,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    iVar3 = GameWorld::get_VIPInPlayerID(pGVar1,(void *)0x0);
+  }
+  __this_01 = GameWorld::GetPlayerByUserID(pGVar1,iVar3,(void *)0x0);
+  if (__this_01 == (Player *)0x0) {
+    method_01 = (void *)0x0;
+    iVar3 = -1;
+    value = -1;
+    __this_02 = (void *)0x0;
+    method_00 = extraout_r1;
+  }
+  else {
+    iVar3 = Player::get_Team(__this_01,(void *)0x0);
+    iVar4 = Player::get_Hp(__this_01,(void *)0x0);
+    __this_02 = (void *)Player::get_MaxHp(__this_01,(void *)0x0);
+    fVar5 = (float)VectorSignedToFloat(iVar4,(byte)(in_fpscr >> 0x16) & 3);
+    fVar6 = (float)VectorSignedToFloat(__this_02,(byte)(in_fpscr >> 0x16) & 3);
+    method_01 = (void *)(fVar5 / fVar6);
+    method_00 = extraout_r1_00;
+  }
+  __this_03 = UserStateUI::GetInstance(__this_02,method_00);
+  fVar5 = extraout_s0;
+  if (__this_03 == (UserStateUI *)0x0) {
+    fVar5 = (float)func_0x00bbf674();
+  }
+  UserStateUI::UpdateTimerInfo(__this_03,iVar3,value,fVar5,method_01);
   return;
 }

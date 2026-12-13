@@ -2,53 +2,35 @@
 // void LanguageSelection__Start (LanguageSelection_o* __this, const MethodInfo* method);
 // RVA 0x1fd030
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void LanguageSelection::Start(LanguageSelection *__this,void *method)
 
 {
-  short sVar1;
-  uint uVar2;
-  uint in_r2;
-  int in_r3;
-  uint uVar3;
-  uint uVar4;
-  int iVar5;
-  uint unaff_r7;
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  int in_stack_000000b0;
-  undefined1 auStack_10 [8];
+  UISprite *pUVar1;
+  UnityEngine_GameObject *pUVar2;
+  void *method_00;
+  UIPopupList *pUVar3;
   
-  uVar3 = in_r3 >> 1;
-  if (in_r12 + (int)__this * 0x100000 != 0) {
-    coprocessor_moveto(10,1,0,in_r2 >> 8,in_cr8,in_cr0);
-    coprocessor_load(0xc,in_cr8,auStack_10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72559 == '\0') {
+    func_0x00b9583c(0x17c9);
+    cRam00e72559 = '\x01';
   }
-  sVar1 = *(short *)((int)method + (in_r3 >> 2));
-  uVar4 = (uint)sVar1;
-  *(uint *)(uVar3 + 0x5c) = uVar3;
-  iVar5 = (unaff_r7 ^ uVar3) + 0x90;
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  uVar2 = (uint)*(byte *)(in_stack_000000b0 + 0x12);
-  *(uint *)(uVar4 + 0x244) = uVar2;
-  *(uint *)(*(byte *)(uVar4 + 0xe) ^ uVar4) = uVar2;
-  uVar4 = iVar5 >> 0x18;
-  if ((uVar4 & 0x1fffffff) == 0) {
-    *(int *)(uVar4 * 8 + 0x14) = (int)*(short *)(iVar5 + uVar2 * 8);
-    iVar5 = *(int *)((unaff_r7 ^ uVar3) + 0x100);
-    *(short *)(iVar5 + 6) = sVar1 + 0x240 + (short)iVar5 * 8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pUVar1 = UnityEngine.Component::GetComponent<UISprite>
+                     ((UnityEngine_Component *)__this,_DAT_00e68f80);
+  __this->mList = (UIPopupList *)pUVar1;
+  UpdateList(__this,method_00);
+  pUVar3 = __this->mList;
+  pUVar2 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if (pUVar3 == (UIPopupList *)0x0) {
+    func_0x00bbf674();
   }
-  *(uint *)(*(int *)(uVar2 * 8 + 8) + (in_r12 + (uint)*(ushort *)(uVar4 + 0x10) * 0x10000000) * 4) =
-       uVar4 << 3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar3->eventReceiver = pUVar2;
+  pUVar3 = __this->mList;
+  if (pUVar3 == (UIPopupList *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar3->functionName = _DAT_00e715a8;
+  return;
 }

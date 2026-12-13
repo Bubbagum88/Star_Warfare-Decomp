@@ -2,4 +2,16 @@
 // bool UISliderAds__GetScrollerState (UISliderAds_o* __this, const MethodInfo* method);
 // RVA 0x42a934
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UISliderAds::GetScrollerState(UISliderAds *__this,void *method)
+
+{
+  UIScroller *pUVar1;
+  
+  pUVar1 = __this->m_scroller;
+  if (pUVar1 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+  }
+  return pUVar1->m_Moving;
+}

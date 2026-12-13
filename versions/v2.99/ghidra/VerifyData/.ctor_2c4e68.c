@@ -2,17 +2,18 @@
 // void VerifyData___ctor (VerifyData_o* __this, int32_t gunId, int32_t gunDataId, float realValue, float verifyValue, const MethodInfo* method);
 // RVA 0x2c4e68
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VerifyData::_ctor(VerifyData *__this,int gunId,int gunDataId,float realValue,float verifyValue,
                       void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  float in_stack_00000000;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->mId = (short)gunId + 300;
+  __this->mType = (byte)gunDataId;
+  __this->mRealValue = (float)method;
+  __this->mVerifyValue = in_stack_00000000;
+  return;
 }

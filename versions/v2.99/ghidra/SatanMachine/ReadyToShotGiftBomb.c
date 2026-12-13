@@ -2,34 +2,23 @@
 // void SatanMachine__ReadyToShotGiftBomb (SatanMachine_o* __this, const MethodInfo* method);
 // RVA 0x1c181c
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x001d1108) */
-/* WARNING: Removing unreachable block (ram,0x001d110c) */
-/* WARNING: Removing unreachable block (ram,0x001d110e) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SatanMachine::ReadyToShotGiftBomb(SatanMachine *__this,void *method)
 
 {
-  int in_r3;
-  char in_ZR;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr12;
-  
-  if (in_ZR != '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7241e == '\0') {
+    func_0x00b9583c(0x238d);
+    cRam00e7241e = '\x01';
   }
-  if (in_r3 == 0) {
-    coprocessor_function(0,8,6,in_cr0,in_cr4,in_cr6);
-    coprocessor_function(0,5,6,in_cr0,in_cr12,in_cr6);
-    coprocessor_movefromRt(1,0,5,in_cr1,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  (**(code **)((int)__this->klass + 0x174))(__this,*(undefined4 *)((int)__this->klass + 0x178));
+  if (((*(byte *)(_DAT_00e6537c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6537c + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  (**(code **)((int)__this->klass + 0x11c))
+            (__this,*(undefined4 *)(*(int *)(_DAT_00e6537c + 0x50) + 0xc),
+             *(undefined4 *)((int)__this->klass + 0x120));
+  __this-><IsDoGiftBomb>k__BackingField = false;
+  return;
 }

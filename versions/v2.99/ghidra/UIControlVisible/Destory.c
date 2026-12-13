@@ -7,29 +7,48 @@
 void UIControlVisible::Destory(UIControlVisible *__this,void *method)
 
 {
-  undefined4 in_r3;
-  int unaff_r5;
-  undefined4 in_r12;
-  undefined4 *puVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr9;
-  undefined4 in_cr12;
-  undefined1 auStack_90 [128];
+  undefined4 uVar1;
+  uint uVar2;
+  UISpriteSet *__this_00;
+  int iVar3;
+  void *pvVar4;
   
-  puVar1 = (undefined4 *)(auStack_90 + 0x80);
-  do {
-    coprocessor_function(1,3,3,in_cr12,in_cr0,in_cr6);
-    coprocessor_function(0,1,0,in_cr3,in_cr9,in_cr0);
-    puVar1[8] = 0x4b8692;
-    puVar1[7] = puVar1 + 9;
-    puVar1[6] = in_r12;
-    puVar1[5] = *puVar1;
-    puVar1[4] = in_r3;
-    puVar1[3] = (int)method - unaff_r5;
-    puVar1 = puVar1 + 3;
-    coprocessor_function(0,1,0,in_cr0,in_cr9,in_cr4);
-  } while( true );
+  pvVar4 = __this->m_SpriteSet;
+  if (pvVar4 == (void *)0x0) {
+    return;
+  }
+  iVar3 = 4;
+  while( true ) {
+    uVar2 = iVar3 - 4;
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(int *)((int)pvVar4 + 0xc) <= (int)uVar2) break;
+    pvVar4 = __this->m_SpriteSet;
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar4 + 0xc) <= uVar2) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    if (*(int *)((int)pvVar4 + iVar3 * 4) != 0) {
+      pvVar4 = __this->m_SpriteSet;
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      if (*(uint *)((int)pvVar4 + 0xc) <= uVar2) {
+        uVar1 = func_0x00bc04b4();
+        func_0x00bbf534(uVar1,0);
+      }
+      __this_00 = *(UISpriteSet **)((int)pvVar4 + iVar3 * 4);
+      if (__this_00 == (UISpriteSet *)0x0) {
+        func_0x00bbf674();
+      }
+      UISpriteSet::Destory(__this_00,(void *)0x0);
+    }
+    pvVar4 = __this->m_SpriteSet;
+    iVar3 = iVar3 + 1;
+  }
+  return;
 }

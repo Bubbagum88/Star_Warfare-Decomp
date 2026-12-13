@@ -8,9 +8,13 @@ float AutoRocketLauncher::GetDamageAfterBoothByArmor
                 (AutoRocketLauncher *__this,PlayerSkill *skill,void *method)
 
 {
-  UnityEngine_Rect UVar1;
+  float extraout_r0;
+  float extraout_r0_00;
   
-  UVar1 = UIControlVisible::GetSpritesRect
-                    ((UIControlVisible *)__this,(uint)__this & (int)__this << 2,(void *)0x0);
-  return UVar1.m_XMin;
+  Weapon::GetDamageAfterBoothByArmor((Weapon *)__this,skill,(void *)0x0);
+  if (skill == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(skill,0xf,(void *)0x0);
+  return extraout_r0 * (extraout_r0_00 + 1.0);
 }

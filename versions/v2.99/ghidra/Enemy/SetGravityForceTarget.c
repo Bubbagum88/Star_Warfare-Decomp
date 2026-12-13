@@ -7,15 +7,11 @@
 void Enemy::SetGravityForceTarget(Enemy *__this,UnityEngine_Vector3 gfTarget,void *method)
 
 {
-  undefined1 *puVar1;
-  undefined1 unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
+  float in_r2;
+  float in_r3;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  puVar1 = (undefined1 *)coprocessor_movefromRt(1,7,4,in_cr1,in_cr3);
-  *puVar1 = unaff_r4;
+  (__this->mGravityForceTarget).x = (float)method;
+  (__this->mGravityForceTarget).y = in_r2;
+  (__this->mGravityForceTarget).z = in_r3;
   return;
 }

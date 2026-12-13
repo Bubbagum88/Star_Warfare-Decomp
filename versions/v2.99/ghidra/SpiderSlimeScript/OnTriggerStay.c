@@ -2,23 +2,87 @@
 // void SpiderSlimeScript__OnTriggerStay (SpiderSlimeScript_o* __this, UnityEngine_Collider_o* other, const MethodInfo* method);
 // RVA 0x106d8c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SpiderSlimeScript::OnTriggerStay
                (SpiderSlimeScript *__this,UnityEngine_Collider *other,void *method)
 
 {
-  if ((int)method << 3 == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  bool bVar1;
+  UnityEngine_GameObject *__this_00;
+  int iVar2;
+  GameApp *__this_01;
+  GameWorld *__this_02;
+  LocalPlayer *__this_03;
+  PlayerSkill *__this_04;
+  float extraout_r0;
+  float extraout_r0_00;
+  TimerInfo *pTVar3;
+  Timer *pTVar4;
+  
+  if (cRam00e62f0d == '\0') {
+    func_0x00b9583c(0x26aa);
+    cRam00e62f0d = '\x01';
   }
-  if (((uint)method & 0x1fffffff) == 0) {
-    *(undefined4 *)(((int)method << 3) >> 0x20) = 0xeb2aa1c7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pTVar4 = __this->slimeTimer;
+  if (pTVar4 == (Timer *)0x0) {
+    func_0x00bbf674();
   }
-  uRameb2aa1eb = (short)__this;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bVar1 = Timer::Ready(pTVar4,(void *)0x0);
+  if (bVar1) {
+    if (other == (UnityEngine_Collider *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_00 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)other,(void *)0x0);
+    if (__this_00 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = UnityEngine.GameObject::get_layer(__this_00,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64ff4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff4 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    if (iVar2 != *(int *)(*(int *)(_DAT_00e64ff4 + 0x50) + 0x14)) {
+      return;
+    }
+    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    __this_01 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_01 == (GameApp *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_02 = GameApp::GetGameWorld(__this_01,(void *)0x0);
+    if (__this_02 == (GameWorld *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_03 = GameWorld::GetPlayer(__this_02,(void *)0x0);
+    if (__this_03 == (LocalPlayer *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_04 = Player::GetSkills((Player *)__this_03,(void *)0x0);
+    if (__this_04 == (PlayerSkill *)0x0) {
+      func_0x00bbf674();
+    }
+    PlayerSkill::GetSkill(__this_04,0x1b,(void *)0x0);
+    if (extraout_r0 <= 0.0) {
+      iVar2 = __this->slimeDamage;
+      if (__this_03 == (LocalPlayer *)0x0) {
+        func_0x00bbf674();
+      }
+      Player::OnHit((Player *)__this_03,iVar2,(void *)0x0);
+    }
+    pTVar4 = __this->slimeTimer;
+    if (pTVar4 == (Timer *)0x0) {
+      func_0x00bbf674();
+    }
+    pTVar3 = pTVar4->info;
+    UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+    if (pTVar3 == (TimerInfo *)0x0) {
+      func_0x00bbf674();
+    }
+    pTVar3->lastDoTime = extraout_r0_00;
+    return;
+  }
+  return;
 }

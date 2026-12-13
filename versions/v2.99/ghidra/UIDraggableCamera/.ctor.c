@@ -2,20 +2,33 @@
 // void UIDraggableCamera___ctor (UIDraggableCamera_o* __this, const MethodInfo* method);
 // RVA 0x4aa544
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDraggableCamera::_ctor(UIDraggableCamera *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr8;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  coprocessor_function(0,0,0,in_cr3,in_cr0,in_cr0);
-  coprocessor_function(0,0xb,0,in_cr8,in_cr8,in_cr0);
-  *(char *)(*(int *)method + 0x15) = (char)((int)__this >> 0x1f);
-  uRam4800004a = 0x48;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72f26 == '\0') {
+    func_0x00b9583c(0x2c43);
+    cRam00e72f26 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e6449c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6449c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector2::get_one(&fStack_18,(void *)0x0);
+  (__this->scale).x = fStack_18;
+  (__this->scale).y = fStack_14;
+  __this->dragEffect = 2;
+  __this->smoothDragStart = true;
+  __this->momentumAmount = 35.0;
+  UnityEngine.Vector2::get_zero(&fStack_20,(void *)0x0);
+  (__this->mMomentum).x = fStack_20;
+  (__this->mMomentum).y = fStack_1c;
+  IgnoreTimeScale::_ctor((IgnoreTimeScale *)__this,(void *)0x0);
+  return;
 }

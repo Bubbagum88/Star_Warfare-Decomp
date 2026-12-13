@@ -7,6 +7,5 @@
 int AssaultRifle::GetWeaponType(AssaultRifle *__this,void *method)
 
 {
-  do {
-  } while( true );
+  return 1;
 }

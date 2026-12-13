@@ -2,9 +2,6 @@
 // void UIScrollBar_OnScrollBarChange__Invoke (UIScrollBar_OnScrollBarChange_o* __this, UIScrollBar_o* sb, const MethodInfo* method);
 // RVA 0x425744
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x004385a2) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIScrollBar.OnScrollBarChange::Invoke
@@ -13,50 +10,181 @@ void UIScrollBar.OnScrollBarChange::Invoke
 {
   ushort uVar1;
   int iVar2;
-  undefined4 *puVar3;
-  void *pvVar4;
-  uint uVar5;
-  undefined4 *unaff_r5;
-  void *pvVar6;
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr12;
-  undefined1 auStack_c [4];
+  int iVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  code *UNRECOVERED_JUMPTABLE;
+  void *pvVar7;
+  int *piVar8;
+  uint uVar9;
+  void *pvVar10;
   
-  pvVar4 = sb->monitor;
-  pvVar6 = sb->m_CachedPtr;
-  *unaff_r5 = 0;
-  unaff_r5[1] = method;
-  unaff_r5[2] = pvVar4;
-  unaff_r5[3] = unaff_r5;
-  unaff_r5[4] = pvVar6;
-  coprocessor_load(0,in_cr0,(int)pvVar6 * 2);
-  coprocessor_load(0,in_cr12,auStack_c);
-  iVar2 = coprocessor_movefromRt(0,1,3,in_cr3,in_cr12);
-  *(short *)(iVar2 + 0x12) = (short)((int)pvVar6 * 2);
-  uVar1 = uRame3500004;
-  if (((uint)pvVar6 & 0x20000000) == 0) {
-    uRame350000e = (short)((int)pvVar6 << 3);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if ((UIScrollBar_OnScrollBarChange *)__this->prev != (UIScrollBar_OnScrollBarChange *)0x0) {
+    Invoke((UIScrollBar_OnScrollBarChange *)__this->prev,sb,method);
   }
-                    /* WARNING: Read-only address (ram,0x0086eba0) is written */
-  _UNK_0086eba0 = &UNK_004375d0;
-                    /* WARNING: Read-only address (ram,0x004375d0) is written */
-  _UNK_004375d0 = 0x75d0;
-  uVar5 = (uint)uRame3500004;
-  *(char *)((int)method + 2) = (char)uRame3500004 << 2;
-  puVar3 = (undefined4 *)(uVar5 * 4);
-  *puVar3 = 0xe3500000;
-  puVar3[1] = uVar5;
-  puVar3[2] = pvVar6;
-  puVar3[3] = 0x8d400000;
-  *(ushort *)((int)method + 0x3c) = uVar1 << 2;
-                    /* WARNING: Read-only address (ram,0x00437608) is written */
-  _UNK_00437608 = uVar1;
-  *(ushort *)((int)pvVar6 + 0x34) = uVar1 << 2;
-  *(ushort *)((int)method + 0x2c) = uVar1;
-  *(char *)((int)pvVar6 + 1) = (char)method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar7 = __this->method;
+  UNRECOVERED_JUMPTABLE = __this->method_ptr;
+  piVar8 = __this->m_target;
+  func_0x00ba7b58(pvVar7);
+  iVar2 = func_0x00bd1c80(pvVar7);
+  if (iVar2 == 0) {
+    piVar4 = (int *)0x0;
+    if (*(char *)((int)pvVar7 + 0x2e) != '\x01') {
+                    /* WARNING: Could not recover jumptable at 0x00435858. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*UNRECOVERED_JUMPTABLE)(0,piVar8,sb,pvVar7);
+      return;
+    }
+  }
+  else {
+    uVar1 = *(ushort *)((int)pvVar7 + 0x2c);
+    if (*(char *)((int)pvVar7 + 0x2e) != '\x01') {
+      if (uVar1 != 0xffff) {
+        if (piVar8 != (int *)0x0) {
+          uVar1 = (ushort)*(byte *)(*piVar8 + 0x95);
+        }
+        if ((piVar8 == (int *)0x0 || (uVar1 & 1) == 0) && (__this->invoke_impl != (void *)0x0)) {
+          iVar2 = func_0x00bd1c68(pvVar7);
+          func_0x00bd1ce0(pvVar7);
+          iVar3 = func_0x00b89e38();
+          if (iVar2 == 1) {
+            if (iVar3 == 1) {
+              pvVar10 = sb->klass;
+              if (*(ushort *)((int)pvVar10 + 0xaa) != 0) {
+                uVar1 = 0;
+                do {
+                  if (*(int *)(*(int *)((int)pvVar10 + 0x4c) + (uint)uVar1 * 8) ==
+                      *(int *)((int)pvVar7 + 0xc)) {
+                    iVar2 = (int)pvVar10 +
+                            (*(int *)(*(int *)((int)pvVar10 + 0x4c) + (uint)uVar1 * 8 + 4) +
+                            (uint)*(ushort *)((int)pvVar7 + 0x2c)) * 8 + 0xb4;
+                    goto LAB_00435a78;
+                  }
+                  uVar1 = uVar1 + 1;
+                } while (uVar1 < *(ushort *)((int)pvVar10 + 0xaa));
+              }
+              iVar2 = func_0x00b8bcb4(sb);
+LAB_00435a78:
+              uVar5 = *(undefined4 *)(iVar2 + 4);
+            }
+            else {
+              uVar5 = *(undefined4 *)
+                       ((int)sb->klass + (uint)*(ushort *)((int)pvVar7 + 0x2c) * 8 + 0xb8);
+            }
+            puVar6 = (undefined4 *)func_0x00ba7a8c(uVar5,pvVar7);
+            UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+          }
+          else {
+            uVar9 = (uint)*(ushort *)((int)pvVar7 + 0x2c);
+            if (iVar3 == 1) {
+              iVar2 = func_0x00bd1ce0(pvVar7);
+              pvVar7 = sb->klass;
+              if (*(ushort *)((int)pvVar7 + 0xaa) != 0) {
+                uVar1 = 0;
+                do {
+                  if (*(int *)(*(int *)((int)pvVar7 + 0x4c) + (uint)uVar1 * 8) == iVar2) {
+                    puVar6 = (undefined4 *)
+                             ((int)pvVar7 +
+                             (*(int *)(*(int *)((int)pvVar7 + 0x4c) + (uint)uVar1 * 8 + 4) + uVar9)
+                             * 8 + 0xb4);
+                    goto LAB_00435ad0;
+                  }
+                  uVar1 = uVar1 + 1;
+                } while (uVar1 < *(ushort *)((int)pvVar7 + 0xaa));
+              }
+              puVar6 = (undefined4 *)func_0x00b8bcb4(sb,iVar2,uVar9);
+LAB_00435ad0:
+              UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+              puVar6 = (undefined4 *)puVar6[1];
+            }
+            else {
+              UNRECOVERED_JUMPTABLE = *(code **)((int)sb->klass + uVar9 * 8 + 0xb4);
+              puVar6 = *(undefined4 **)((int)sb->klass + uVar9 * 8 + 0xb8);
+            }
+          }
+                    /* WARNING: Could not recover jumptable at 0x00435ae0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+          (*UNRECOVERED_JUMPTABLE)(sb,puVar6);
+          return;
+        }
+      }
+                    /* WARNING: Could not recover jumptable at 0x00435924. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*UNRECOVERED_JUMPTABLE)(sb,pvVar7);
+      return;
+    }
+    if (uVar1 != 0xffff) {
+      if (piVar8 != (int *)0x0) {
+        uVar1 = (ushort)*(byte *)(*piVar8 + 0x95);
+      }
+      if ((piVar8 == (int *)0x0 || (uVar1 & 1) == 0) && (__this->invoke_impl != (void *)0x0)) {
+        iVar2 = func_0x00bd1c68(pvVar7);
+        func_0x00bd1ce0(pvVar7);
+        iVar3 = func_0x00b89e38();
+        if (iVar2 == 1) {
+          if (iVar3 == 1) {
+            iVar2 = *piVar8;
+            if (*(ushort *)(iVar2 + 0xaa) != 0) {
+              uVar1 = 0;
+              do {
+                if (*(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar1 * 8) ==
+                    *(int *)((int)pvVar7 + 0xc)) {
+                  iVar2 = iVar2 + (*(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar1 * 8 + 4) +
+                                  (uint)*(ushort *)((int)pvVar7 + 0x2c)) * 8 + 0xb4;
+                  goto LAB_00435a4c;
+                }
+                uVar1 = uVar1 + 1;
+              } while (uVar1 < *(ushort *)(iVar2 + 0xaa));
+            }
+            iVar2 = func_0x00b8bcb4(piVar8);
+LAB_00435a4c:
+            uVar5 = *(undefined4 *)(iVar2 + 4);
+          }
+          else {
+            uVar5 = *(undefined4 *)(*piVar8 + (uint)*(ushort *)((int)pvVar7 + 0x2c) * 8 + 0xb8);
+          }
+          puVar6 = (undefined4 *)func_0x00ba7a8c(uVar5,pvVar7);
+          UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+        }
+        else {
+          uVar9 = (uint)*(ushort *)((int)pvVar7 + 0x2c);
+          if (iVar3 == 1) {
+            iVar2 = func_0x00bd1ce0(pvVar7);
+            iVar3 = *piVar8;
+            if (*(ushort *)(iVar3 + 0xaa) != 0) {
+              uVar1 = 0;
+              do {
+                if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar1 * 8) == iVar2) {
+                  puVar6 = (undefined4 *)
+                           (iVar3 + (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar1 * 8 + 4) + uVar9)
+                                    * 8 + 0xb4);
+                  goto LAB_00435aa4;
+                }
+                uVar1 = uVar1 + 1;
+              } while (uVar1 < *(ushort *)(iVar3 + 0xaa));
+            }
+            puVar6 = (undefined4 *)func_0x00b8bcb4(piVar8,iVar2,uVar9);
+LAB_00435aa4:
+            UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+            puVar6 = (undefined4 *)puVar6[1];
+          }
+          else {
+            iVar2 = *piVar8 + uVar9 * 8;
+            UNRECOVERED_JUMPTABLE = *(code **)(iVar2 + 0xb4);
+            puVar6 = *(undefined4 **)(iVar2 + 0xb8);
+          }
+        }
+                    /* WARNING: Could not recover jumptable at 0x00435ab8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        (*UNRECOVERED_JUMPTABLE)(piVar8,sb,puVar6);
+        return;
+      }
+    }
+    piVar4 = piVar8;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00435910. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(piVar4,sb,pvVar7);
+  return;
 }

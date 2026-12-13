@@ -7,16 +7,8 @@
 void UIDialog::_ctor(UIDialog *__this,UIStateManager *stateMgr,int buttonNum,void *method)
 
 {
-  void *pvVar1;
-  void *pvVar2;
-  int iVar3;
-  
-  pvVar1 = (void *)stateMgr[2].nPhasePrevious;
-  pvVar2 = (void *)stateMgr[2].nPhaseCurrent;
-  iVar3 = stateMgr[2].nPhaseNext;
-  __this->klass = stateMgr[2].m_CachedPtr;
-  __this->monitor = pvVar1;
-  __this->m_Parent = pvVar2;
-  __this->m_Id = iVar3;
+  UIPanelX::_ctor((UIPanelX *)__this,(void *)0x0);
+  __this->stateMgr = stateMgr;
+  __this->mButtonNum = buttonNum;
   return;
 }

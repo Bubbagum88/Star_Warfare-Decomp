@@ -2,6 +2,12 @@
 // float UIScrollBar__get_barSize (UIScrollBar_o* __this, const MethodInfo* method);
 // RVA 0x425ae4
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    Instruction at (ram,0x004380f8) overlaps instruction at (ram,0x004380f6)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIScrollBar::get_barSize(UIScrollBar *__this,void *method)
+
+{
+  float in_s0;
+  
+  return in_s0;
+}

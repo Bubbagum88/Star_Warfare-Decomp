@@ -2,45 +2,34 @@
 // void UISliderIAP_UIIAPIcon__SetBackground (UISliderIAP_UIIAPIcon_o* __this, UnitUI_o* ui, int32_t frame, const MethodInfo* method);
 // RVA 0x4fe220
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderIAP.UIIAPIcon::SetBackground
                (UISliderIAP_UIIAPIcon *__this,UnitUI *ui,int frame,void *method)
 
 {
-  Anim *pAVar1;
-  undefined4 uVar2;
-  undefined4 *unaff_r6;
-  Frame *pFVar3;
-  uint in_fpscr;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr11;
-  undefined4 in_cr13;
-  undefined4 unaff_s26;
+  UIImage *pUVar1;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *apvStack_28 [4];
   
-  pFVar3 = (Frame *)*unaff_r6;
-  pAVar1 = *(Anim **)method;
-  uVar2 = *(undefined4 *)((int)method + 4);
-  coprocessor_movefromRt(10,1,0,in_cr8,in_cr11);
-  coprocessor_store(0,in_cr13,pAVar1 + 10);
-  *(undefined4 *)((int)&ui->klass + frame) = 0xdc;
-  *(undefined4 *)frame = 0;
-  *(int *)(frame + 4) = frame;
-  *(undefined4 *)(frame + 8) = uVar2;
-  *(UnitUI **)(frame + 0xc) = ui;
-  ui->klass = (void *)frame;
-  ui->monitor = method;
-  ui->vAnim = pAVar1;
-  ui->vFrame = pFVar3;
-  coprocessor_function(0,0,0,in_cr0,in_cr8,in_cr0);
-  VectorSignedToFloat(unaff_s26,(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0,0,in_cr0,in_cr8,in_cr7);
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIImage::AddObject(pUVar1,ui,frame,(void *)0x0);
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+    UIImage::GetObjectRect((UIImage *)apvStack_28,(void *)0x0);
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
+  }
+  else {
+    value = UIImage::GetObjectRect((UIImage *)apvStack_28,pUVar1);
+  }
+  UIImage::set_Rect(pUVar1,value,apvStack_28[0]);
+  return;
 }

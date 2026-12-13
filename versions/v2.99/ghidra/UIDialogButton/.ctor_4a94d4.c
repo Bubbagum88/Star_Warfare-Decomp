@@ -2,30 +2,23 @@
 // void UIDialogButton___ctor (UIDialogButton_o* __this, const MethodInfo* method);
 // RVA 0x4a94d4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDialogButton::_ctor(UIDialogButton *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  int unaff_r4;
-  int unaff_r5;
-  char in_OV;
-  undefined4 in_cr15;
-  undefined1 uStack000000dc;
+  System_Collections_ArrayList *__this_00;
   
-  coprocessor_store(0xf,in_cr15,&uStack000000dc);
-  if (in_r2 << 2 == 0 || in_r2 << 2 < 0 != (bool)in_OV) {
-    *(int *)(unaff_r4 + (uint)*(byte *)(unaff_r5 + 2)) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72de0 == '\0') {
+    func_0x00b9583c(0x2dc4,0);
+    cRam00e72de0 = '\x01';
   }
-  *(char *)(in_r2 + in_r3 * 4) = (char)*(undefined2 *)(in_r2 + 0x1a);
-  *(int *)in_r3 = in_r3;
-  *(int *)(in_r3 + 4) = in_r2 << 2;
-  do {
-    *(undefined1 *)(unaff_r5 << 3) = (char)(undefined1 *)(unaff_r5 << 3);
-  } while( true );
+  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(_DAT_00e635d0);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
+  return;
 }

@@ -7,27 +7,47 @@
 void UIPanel::OnEnable(UIPanel *__this,void *method)
 
 {
-  int iVar1;
-  int in_r2;
-  int extraout_r2;
-  int in_r3;
-  int extraout_r3;
-  int unaff_r5;
-  uint uVar2;
-  int unaff_r6;
-  int iVar3;
-  uint in_r12;
-  int unaff_lr;
+  undefined4 uVar1;
+  void *in_r2;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r2_01;
+  void *extraout_r2_02;
+  void *extraout_r2_03;
+  void *pvVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
   
-  iVar3 = *(int *)(unaff_r5 + in_r3);
-  *(int *)(in_r3 * 2) = in_r3;
-  *(short *)(unaff_r6 + in_r2) = (short)method;
-  iVar1 = func_0x003dab2c(0,method,in_r2,unaff_lr + (in_r12 >> 1));
-  iVar3 = iVar3 + 0x42a4f5;
-  *(int *)iVar3 = iVar3;
-  uVar2 = extraout_r3 + (iVar1 >> 0x20) & extraout_r2 << 0x14;
-  iVar3 = (iVar1 >> 0x20) + (uVar2 + 0x42a4f5 >> 3);
-  *(char *)(iVar3 >> 0x20) = (char)(iVar3 >> 0x1f);
-  *(char *)(uVar2 + 1) = (char)(iVar1 >> 0x1f);
+  pvVar2 = __this->mWidgets;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+    in_r2 = extraout_r2;
+  }
+  uVar3 = *(uint *)((int)pvVar2 + 0xc);
+  if (0 < (int)uVar3) {
+    uVar4 = 0;
+    do {
+      pvVar2 = __this->mWidgets;
+      if (pvVar2 == (void *)0x0) {
+        func_0x00bbf674();
+        in_r2 = extraout_r2_00;
+      }
+      iVar5 = *(int *)((int)pvVar2 + 8);
+      if (iVar5 == 0) {
+        func_0x00bbf674();
+        in_r2 = extraout_r2_01;
+      }
+      if (*(uint *)(iVar5 + 0xc) <= uVar4) {
+        uVar1 = func_0x00bc04b4();
+        func_0x00bbf534(uVar1,0);
+        in_r2 = extraout_r2_02;
+      }
+      AddWidget(__this,*(UIWidget **)(iVar5 + uVar4 * 4 + 0x10),in_r2);
+      uVar4 = uVar4 + 1;
+      in_r2 = extraout_r2_03;
+    } while (uVar3 != uVar4);
+  }
+  __this->mRebuildAll = true;
   return;
 }

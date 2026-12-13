@@ -2,36 +2,34 @@
 // void UIStateManager__exceptionCaught (Il2CppObject* __this, System_Exception_o* e, int32_t location, const MethodInfo* method);
 // RVA 0x51ebec
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIStateManager::exceptionCaught(void *__this,System_Exception *e,int location,void *method)
 
 {
-  undefined2 unaff_r4;
-  undefined4 *unaff_r5;
-  undefined4 unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr12;
-  undefined4 unaff_s18;
+  void *arg0;
+  void *arg2;
+  System_String *message;
+  int iStack_14;
   
-  coprocessor_function(10,8,6,in_cr3,in_cr0,in_cr2);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr5);
-  coprocessor_moveto(10,1,0,unaff_r7,in_cr1,in_cr0);
-  coprocessor_function(0,1,0,in_cr0,in_cr0,in_cr4);
-  coprocessor_moveto(10,1,0,unaff_s18,in_cr0,in_cr0);
-  coprocessor_function(0,1,1,in_cr5,in_cr0,in_cr12);
-  uRam0000002a = unaff_r4;
-  *unaff_r5 = 0;
-  unaff_r5[1] = location << 2;
-  unaff_r5[2] = unaff_r5;
-  *(int *)(location * 2) = location << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e73188 == '\0') {
+    func_0x00b9583c(0x2ed8);
+    cRam00e73188 = '\x01';
+  }
+  iStack_14 = location;
+  arg0 = (void *)func_0x00bcd24c(_DAT_00e635dc,&iStack_14);
+  if (e == (System_Exception *)0x0) {
+    func_0x00bbf674();
+  }
+  arg2 = (void *)(**(code **)((int)e->klass + 0xcc))(e,*(undefined4 *)((int)e->klass + 0xd0));
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  message = System.String::Concat((void *)0x0,arg0,_DAT_00e6c454,arg2,(void *)0x0);
+  if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+  return;
 }

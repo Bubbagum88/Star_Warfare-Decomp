@@ -2,34 +2,27 @@
 // System_Collections_Generic_IEnumerable_Vector3__o* Interpolate__NewCatmullRom (Il2CppObject* __this, UnityEngine_Vector3_array* points, int32_t slices, bool loop, const MethodInfo* method);
 // RVA 0x1f4c98
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * Interpolate::NewCatmullRom(void *__this,void *points,int slices,bool loop,void *method)
 
 {
-  undefined4 unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr11;
-  undefined4 in_cr14;
-  void *in_stack_000000ac;
-  undefined1 auStack_14 [4];
+  void *pvVar1;
+  void *pvVar2;
   
-  coprocessor_movefromRt(10,5,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr11);
-  coprocessor_moveto(10,4,0,unaff_r4,in_cr4,in_cr4);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr4);
-  coprocessor_function(0,2,0,in_cr0,in_cr3,in_cr7);
-  coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-  coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-  coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-  coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-  coprocessor_load(8,in_cr8,auStack_14);
-  return in_stack_000000ac;
+  if (cRam00e72511 == '\0') {
+    func_0x00b9583c(0x16aa);
+    cRam00e72511 = '\x01';
+  }
+  pvVar1 = _DAT_00e68f1c;
+  pvVar2 = *(void **)(*(int *)(_DAT_00e655c4 + 0x50) + 0x6c);
+  if (pvVar2 == (void *)0x0) {
+    pvVar2 = (void *)func_0x00bcd2dc(_DAT_00e655d0);
+    Interpolate.ToVector3<Vector3>::_ctor(pvVar2,(void *)0x0,pvVar1,_DAT_00e68f20);
+    *(void **)(*(int *)(_DAT_00e655c4 + 0x50) + 0x6c) = pvVar2;
+    pvVar2 = *(void **)(*(int *)(_DAT_00e655c4 + 0x50) + 0x6c);
+  }
+  pvVar1 = NewCatmullRom<Vector3>((void *)0x0,points,pvVar2,slices,loop,_DAT_00e68f2c);
+  return pvVar1;
 }

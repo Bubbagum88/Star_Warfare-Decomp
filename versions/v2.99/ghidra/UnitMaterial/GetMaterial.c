@@ -7,11 +7,5 @@
 UnityEngine_Material * UnitMaterial::GetMaterial(UnitMaterial *__this,void *method)
 
 {
-  uint unaff_r5;
-  int unaff_r7;
-  UnityEngine_Material *unaff_r9;
-  
-  *(uint *)((int)method * 0x10 + 0x10) =
-       *(uint *)((int)method * 0x10 + 0x10) | unaff_r7 << (unaff_r5 & 0xff);
-  return unaff_r9;
+  return __this->material;
 }

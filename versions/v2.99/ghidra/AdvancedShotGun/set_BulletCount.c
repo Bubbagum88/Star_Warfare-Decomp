@@ -2,15 +2,16 @@
 // void AdvancedShotGun__set_BulletCount (AdvancedShotGun_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x3de424
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AdvancedShotGun::set_BulletCount(AdvancedShotGun *__this,int value,void *method)
 
 {
-  int unaff_r7;
-  
-  *(undefined4 *)(unaff_r7 + 4) = 0xe5900000;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72cb1 == '\0') {
+    func_0x00b9583c(0x84);
+    cRam00e72cb1 = '\x01';
+  }
+  **(int **)(_DAT_00e65024 + 0x50) = value;
+  return;
 }

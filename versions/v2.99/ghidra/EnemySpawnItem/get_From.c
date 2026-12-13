@@ -2,12 +2,10 @@
 // int32_t EnemySpawnItem__get_From (EnemySpawnItem_o* __this, const MethodInfo* method);
 // RVA 0x22cd9c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int EnemySpawnItem::get_From(EnemySpawnItem *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this-><From>k__BackingField;
 }

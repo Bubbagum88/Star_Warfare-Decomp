@@ -2,16 +2,19 @@
 // void DragDropRoot__Awake (DragDropRoot_o* __this, const MethodInfo* method);
 // RVA 0x359710
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void DragDropRoot::Awake(DragDropRoot *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
+  UnityEngine_Transform *pUVar1;
   
-  *(short *)(in_r3 + in_r2) = (short)method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72b09 == '\0') {
+    func_0x00b9583c(0xe08);
+    cRam00e72b09 = '\x01';
+  }
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  **(undefined4 **)(_DAT_00e6525c + 0x50) = pUVar1;
+  return;
 }

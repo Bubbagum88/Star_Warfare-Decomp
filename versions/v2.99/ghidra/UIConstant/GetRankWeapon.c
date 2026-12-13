@@ -2,106 +2,128 @@
 // System_Collections_Generic_List_Weapon__o* UIConstant__GetRankWeapon (Il2CppObject* __this, int32_t rank, const MethodInfo* method);
 // RVA 0x49e164
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIConstant::GetRankWeapon(void *__this,int rank,void *method)
 
 {
-  byte bVar1;
-  undefined1 uVar2;
-  ushort uVar3;
-  short sVar4;
-  undefined4 *puVar5;
-  uint in_r3;
-  undefined4 *unaff_r4;
-  uint uVar6;
-  undefined4 *unaff_r5;
-  int unaff_r6;
-  int iVar7;
-  bool in_ZR;
-  bool in_CY;
-  undefined8 in_d7;
-  undefined8 uVar8;
-  undefined8 in_d24;
+  undefined4 *puVar1;
+  void *pvVar2;
+  undefined4 uVar3;
+  System_Collections_ArrayList *__this_00;
+  GameApp *__this_01;
+  UserState *__this_02;
+  void *__this_03;
+  int iVar4;
+  Weapon *__this_04;
+  UnityEngine_Renderer *item;
+  System_String *__this_05;
+  uint uVar5;
+  int index;
+  int iStack_2c;
+  int iStack_28;
   
-  sVar4 = (short)__this;
-  if (in_CY && !in_ZR) {
-    in_r3 = 0x8c;
-    puVar5 = (undefined4 *)0x230;
+  if (cRam00e72f12 == '\0') {
+    func_0x00b9583c(0x2c28);
+    cRam00e72f12 = '\x01';
+  }
+  uVar3 = _DAT_00e635cc;
+  if ((uint)rank < 4) {
+    puVar1 = (undefined4 *)&DAT_00e71df4;
   }
   else {
-    if ((in_r3 & 0x40000000) == 0 || (in_r3 & 0x3fffffff) == 0) {
-      uVar2 = (undefined1)(in_r3 * 4);
-      *(undefined1 *)(unaff_r6 + in_r3 * 4) = uVar2;
-      *(undefined1 *)(in_r3 * 4 + -0x183fe089) = uVar2;
-      uVar6 = (uint)method >> 0xb;
-      iVar7 = (int)method * 4;
-      method = &UNK_0098665c;
-      _UNK_00986694 = (undefined2)uVar6;
-                    /* WARNING: Read-only address (ram,0x00986694) is written */
-      bVar1 = *(byte *)(in_r3 * 4 + 3);
-      uRame3a0103a = _UNK_00986694;
-      *(ushort *)(iVar7 + 0x24) = uVar3;
-      uVar3 = (ushort)bVar1;
-      *(ushort *)(in_r3 * 4 + 0x24) = uVar3;
-      *(short *)(unaff_r6 + 0x36) = (short)(in_r3 << 2);
-      *(short *)(iVar7 + 0x34) = (short)(in_r3 << 2);
-      *(undefined1 *)(in_r3 * 4 + 7) = 0xd4;
-      unaff_r5 = puRam00000070;
-      uVar6 = uRam0000006c;
-      in_r3 = uRam00000068;
-      *(uint *)(uRam00000068 + 100) = uRam0000006c;
-      unaff_r4 = (undefined4 *)(uVar6 >> 0x1f);
-                    /* WARNING: Read-only address (ram,0x0098665c) is written */
-                    /* WARNING: Read-only address (ram,0x00986660) is written */
-                    /* WARNING: Read-only address (ram,0x00986664) is written */
-                    /* WARNING: Read-only address (ram,0x00986668) is written */
-                    /* WARNING: Read-only address (ram,0x0098666c) is written */
-      _UNK_0098665c = &UNK_0098665c;
-      _UNK_00986660 = in_r3;
-      puRam00986668 = unaff_r5;
-      uRam0098666c = 0x2619970;
-      _UNK_00986664 = unaff_r4;
-    }
-    *(short *)((int)method + 0x3e) = (short)unaff_r4;
-    *(short *)(in_r3 + 0x3c) = (short)unaff_r4;
-    method = (void *)0x64;
-    puVar5 = (undefined4 *)(in_r3 * 4);
-    *puVar5 = 100;
-    puVar5[1] = in_r3;
-    puVar5[2] = unaff_r5;
-    puVar5[3] = unaff_r6;
-    puVar5 = puVar5 + 4;
-    *unaff_r5 = 100;
-    unaff_r5[1] = unaff_r4;
-    unaff_r5 = unaff_r5 + 2;
-    *unaff_r4 = 100;
-    unaff_r4[1] = in_r3;
-    unaff_r4[2] = unaff_r4;
-    unaff_r4[3] = unaff_r6;
-    unaff_r4[4] = 400;
-    uVar8 = VectorAdd(in_d24,in_d7,4,1);
-    uVar8 = SatQ(uVar8,4,1);
-    uVar8 = VectorAdd(uVar8,in_d7,8,1);
-    SatQ(uVar8,8,1);
-    if (unaff_r4 == (undefined4 *)0x0) goto LAB_004ae782;
-    sVar4 = 0;
-    if (unaff_r4 != (undefined4 *)0x0) {
-      *(undefined4 **)(in_r3 * 4 + 0x28) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
+    puVar1 = (undefined4 *)&DAT_00e71dfc;
+    if ((rank & 0xfffffffeU) == 4) {
+      puVar1 = (undefined4 *)&DAT_00e71df8;
     }
   }
-  if (!SBORROW4((int)method,0x80)) {
-    *(short *)((int)puVar5 + 0x22) = (short)method - sVar4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_05 = (System_String *)*puVar1;
+  func_0x00b89484(_DAT_00e635cc);
+  pvVar2 = (void *)func_0x00bd28a4(uVar3,1);
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
   }
-LAB_004ae782:
-  *(undefined4 *)(in_r3 * 4) = unaff_r5;
-  ((undefined4 *)(in_r3 * 4))[1] = unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (*(int *)((int)pvVar2 + 0xc) == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined2 *)((int)pvVar2 + 0x10) = 0x2c;
+  if (__this_05 == (System_String *)0x0) {
+    func_0x00bbf674();
+  }
+  uVar5 = 0;
+  pvVar2 = System.String::Split(__this_05,pvVar2,(void *)0x0);
+  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(_DAT_00e635d0);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  while( true ) {
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if ((int)*(uint *)((int)pvVar2 + 0xc) <= (int)uVar5) break;
+    if (*(uint *)((int)pvVar2 + 0xc) <= uVar5) {
+      uVar3 = func_0x00bc04b4();
+      func_0x00bbf534(uVar3,0);
+    }
+    iStack_28 = System.Int32::Parse((void *)0x0,*(System_String **)((int)pvVar2 + uVar5 * 4 + 0x10),
+                                    (void *)0x0);
+    uVar3 = func_0x00bcd24c(_DAT_00e635dc,&iStack_28);
+    if (__this_00 == (System_Collections_ArrayList *)0x0) {
+      func_0x00bbf674();
+    }
+    (**(code **)((int)__this_00->klass + 0x1a4))
+              (__this_00,uVar3,*(undefined4 *)((int)__this_00->klass + 0x1a8));
+    uVar5 = uVar5 + 1;
+  }
+  pvVar2 = (void *)func_0x00bcd2dc(_DAT_00e65204);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar2,_DAT_00e68ab0);
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_01 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_01 == (GameApp *)0x0) {
+    func_0x00bbf674();
+  }
+  index = 0;
+  __this_02 = GameApp::GetUserState(__this_01,(void *)0x0);
+  if (__this_02 == (UserState *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_03 = UserState::GetWeapons(__this_02,(void *)0x0);
+  while( true ) {
+    if (__this_03 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(__this_03,_DAT_00e689e8)
+    ;
+    if (iVar4 <= index) break;
+    if (__this_03 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_04 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                          (__this_03,index,_DAT_00e689ec);
+    if (__this_04 == (Weapon *)0x0) {
+      func_0x00bbf674();
+    }
+    iStack_2c = Weapon::get_GunID(__this_04,(void *)0x0);
+    uVar3 = func_0x00bcd24c(_DAT_00e635dc,&iStack_2c);
+    if (__this_00 == (System_Collections_ArrayList *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar4 = (**(code **)((int)__this_00->klass + 0x1b4))
+                      (__this_00,uVar3,*(undefined4 *)((int)__this_00->klass + 0x1b8));
+    if (iVar4 == 1) {
+      if (__this_03 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      item = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                       (__this_03,index,_DAT_00e689ec);
+      if (pvVar2 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      System.Collections.Generic.List<Renderer>::Add(pvVar2,item,_DAT_00e68ab4);
+    }
+    index = index + 1;
+  }
+  return pvVar2;
 }

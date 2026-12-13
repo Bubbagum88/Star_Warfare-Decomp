@@ -2,13 +2,83 @@
 // void UIButtonOffset__OnDisable (UIButtonOffset_o* __this, const MethodInfo* method);
 // RVA 0x1a9538
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIButtonOffset::OnDisable(UIButtonOffset *__this,void *method)
 
 {
-  software_hlt(4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bool bVar1;
+  UISprite *__this_00;
+  code *pcVar2;
+  undefined4 uVar3;
+  UnityEngine_Object *x;
+  UnityEngine_Component *__this_01;
+  void *method_00;
+  UnityEngine_Vector3 in_q0;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  UnityEngine_Vector3 value;
+  
+  if (cRam00e7239f == '\0') {
+    in_q0.x = (float)func_0x00b9583c(0x2bd0);
+    in_q0.y = (float)(int)extraout_var;
+    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    cRam00e7239f = '\x01';
+  }
+  if (__this->mStarted != false) {
+    x = (UnityEngine_Object *)__this->tweenTarget;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      in_q0.x = (float)func_0x00ba83b8();
+      in_q0.y = (float)(int)extraout_var_00;
+      in_q0.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+    }
+    bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar1) {
+      __this_01 = (UnityEngine_Component *)__this->tweenTarget;
+      if (__this_01 == (UnityEngine_Component *)0x0) {
+        in_q0.x = (float)func_0x00bbf674();
+        in_q0.y = (float)(int)extraout_var_01;
+        in_q0.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+      }
+      __this_00 = UnityEngine.Component::GetComponent<UISprite>(__this_01,_DAT_00e6947c);
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+        in_q0.x = (float)func_0x00ba83b8();
+        in_q0.y = (float)(int)extraout_var_02;
+        in_q0.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+      }
+      bVar1 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this_00,(UnityEngine_Object *)0x0,
+                         (void *)0x0);
+      if (bVar1) {
+        method_00 = (void *)(__this->mPos).x;
+        if (__this_00 == (UISprite *)0x0) {
+          value.x = (float)func_0x00bbf674();
+          value.y = (float)(int)extraout_var_03;
+          value.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
+          TweenPosition::set_position((TweenPosition *)0x0,value,method_00);
+          func_0x00bbf674();
+        }
+        else {
+          TweenPosition::set_position((TweenPosition *)__this_00,in_q0,method_00);
+        }
+        if (pcRam00e74c7c == (code *)0x0) {
+          pcVar2 = (code *)func_0x00bebd04(&UNK_00c4556c);
+          if (pcVar2 == (code *)0x0) {
+            uVar3 = func_0x00bc07f0(&UNK_00c4556c);
+            func_0x00bbf534(uVar3,0);
+          }
+          pcRam00e74c7c = pcVar2;
+        }
+                    /* WARNING: Could not recover jumptable at 0x00919858. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        (*pcRam00e74c7c)(__this_00,0);
+        return;
+      }
+    }
+  }
+  return;
 }

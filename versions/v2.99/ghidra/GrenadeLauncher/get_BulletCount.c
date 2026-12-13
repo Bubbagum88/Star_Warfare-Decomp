@@ -7,7 +7,5 @@
 int GrenadeLauncher::get_BulletCount(GrenadeLauncher *__this,void *method)
 
 {
-  int in_stack_00000000;
-  
-  return in_stack_00000000;
+  return 0;
 }

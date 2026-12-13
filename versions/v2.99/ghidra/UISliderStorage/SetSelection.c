@@ -2,17 +2,33 @@
 // void UISliderStorage__SetSelection (UISliderStorage_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0x50aa2c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderStorage::SetSelection(UISliderStorage *__this,int index,void *method)
 
 {
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr11;
+  float extraout_r0;
+  float extraout_r0_00;
+  void *method_00;
+  UIScroller *__this_00;
+  uint in_fpscr;
+  float fVar1;
+  float fVar2;
   
-  coprocessor_function(7,7,6,in_cr3,in_cr1,in_cr11);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = __this->m_scroller;
+  if (__this_00 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+    UIScroller::get_Spacing((UIScroller *)0x0,(void *)0x0);
+    func_0x00bbf674();
+    fVar2 = extraout_r0_00;
+  }
+  else {
+    UIScroller::get_Spacing(__this_00,(void *)0x0);
+    fVar2 = extraout_r0;
+  }
+  fVar1 = (float)VectorSignedToFloat(index,(byte)(in_fpscr >> 0x16) & 3);
+  UIScroller::set_ScrollerPos(__this_00,fVar1 * fVar2,(void *)(fVar1 * fVar2));
+  SetEnable(__this,index,true,method_00);
+  __this->m_selectPanel = index;
+  return;
 }

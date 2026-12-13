@@ -8,45 +8,35 @@
 void UserState::UnLockAllLevels(UserState *__this,void *method)
 
 {
-  void *__this_00;
-  uint index;
-  UnityEngine_Renderer *item;
-  void *extraout_r2;
-  void *extraout_r2_00;
-  void *extraout_r2_01;
-  void *extraout_r2_02;
-  UserState *unaff_r4;
-  void *pvVar1;
-  void *pvVar2;
-  int bagIndex;
+  int iVar1;
+  int stage_Idx;
+  int subStage_Idx;
+  void *in_stack_ffffffd8;
   
-  __this_00 = (void *)func_0x00bcd2dc(__this->klass);
-  System.Collections.Generic.List<Renderer>::_ctor(__this_00,_DAT_00e68ab0);
-  bagIndex = 0;
-  pvVar2 = extraout_r2;
+  if (cRam00e72877 == '\0') {
+    func_0x00b9583c(0x3036);
+    cRam00e72877 = '\x01';
+  }
+  stage_Idx = 0;
+  iVar1 = _DAT_00e6504c;
   while( true ) {
-    pvVar1 = unaff_r4->bagPosition;
-    if (pvVar1 == (void *)0x0) {
-      func_0x00bbf674();
-      pvVar2 = extraout_r2_00;
+    if (((*(byte *)(iVar1 + 0xb2) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
+      func_0x00ba83b8();
+      iVar1 = _DAT_00e6504c;
     }
-    if (*(int *)((int)pvVar1 + 0xc) <= bagIndex) break;
-    index = GetPropertyID(unaff_r4,bagIndex,pvVar2);
-    pvVar2 = extraout_r2_01;
-    if (index < 0x50) {
-      pvVar2 = unaff_r4->weaponList;
-      if (pvVar2 == (void *)0x0) {
-        func_0x00bbf674();
+    subStage_Idx = 0;
+    if (*(int *)(*(int *)(iVar1 + 0x50) + 0x50) + -1 <= stage_Idx) break;
+    while( true ) {
+      if (((*(byte *)(iVar1 + 0xb2) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
+        func_0x00ba83b8();
+        iVar1 = _DAT_00e6504c;
       }
-      item = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                       (pvVar2,index,_DAT_00e689ec);
-      if (__this_00 == (void *)0x0) {
-        func_0x00bbf674();
-      }
-      System.Collections.Generic.List<Renderer>::Add(__this_00,item,_DAT_00e68ab4);
-      pvVar2 = extraout_r2_02;
+      if (*(int *)(*(int *)(iVar1 + 0x50) + 0x54) <= subStage_Idx) break;
+      SetStageState(__this,stage_Idx,subStage_Idx,1,in_stack_ffffffd8);
+      subStage_Idx = subStage_Idx + 1;
+      iVar1 = _DAT_00e6504c;
     }
-    bagIndex = bagIndex + 1;
+    stage_Idx = stage_Idx + 1;
   }
   return;
 }

@@ -2,34 +2,32 @@
 // System_String_o* WWWRequest__ToBase64String (WWWRequest_o* __this, System_String_o* text, const MethodInfo* method);
 // RVA 0xb32580
 
-/* WARNING: Instruction at (ram,0x00b42dec) overlaps instruction at (ram,0x00b42dea)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * WWWRequest::ToBase64String(WWWRequest *__this,System_String *text,void *method)
 
 {
-  int iVar1;
-  int unaff_r5;
-  uint extraout_r12;
-  uint in_r12;
-  uint uVar2;
-  char cVar3;
-  undefined4 in_cr0;
+  System_Text_Encoding *pSVar1;
+  void *inArray;
+  System_String *pSVar2;
   
-  iVar1 = -0x1a700000;
-  *(short *)&__this->klass = (short)__this;
-  do {
-    cVar3 = SBORROW4((int)text,iVar1);
-    uVar2 = in_r12 - 0xbc;
-    coprocessor_loadlong(0,in_cr0,in_r12);
-    while (iVar1 = (int)text << 0x1a, -1 < unaff_r5) {
-      text = (System_String *)
-             func_0x00808958(iVar1 >> 1,(int)&text->klass + (uVar2 >> 2 | uVar2 << 0x1e));
-      uVar2 = extraout_r12;
-    }
-    do {
-      in_r12 = uVar2;
-    } while (cVar3 != '\0');
-  } while( true );
+  if (cRam00e761e5 == '\0') {
+    func_0x00b9583c(0x3229);
+    cRam00e761e5 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e63670 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e63670 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pSVar1 = System.Text.Encoding::get_UTF8((void *)0x0,(void *)0x0);
+  if (pSVar1 == (System_Text_Encoding *)0x0) {
+    func_0x00bbf674();
+  }
+  inArray = (void *)(**(code **)((int)pSVar1->klass + 0x104))
+                              (pSVar1,text,*(undefined4 *)((int)pSVar1->klass + 0x108));
+  if (((*(byte *)(_DAT_00e63674 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e63674 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pSVar2 = System.Convert::ToBase64String((void *)0x0,inArray,(void *)0x0);
+  return pSVar2;
 }

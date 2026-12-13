@@ -2,28 +2,23 @@
 // void UISliderTag_UITagIcon___ctor (UISliderTag_UITagIcon_o* __this, const MethodInfo* method);
 // RVA 0x510de8
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderTag.UITagIcon::_ctor(UISliderTag_UITagIcon *__this,void *method)
 
 {
-  int iVar1;
-  uint unaff_r7;
-  int unaff_r10;
-  int in_r12;
-  undefined1 *puVar2;
-  int aiStack_20 [4];
-  undefined1 auStack_10 [8];
+  System_Collections_ArrayList *__this_00;
   
-  iVar1 = -0x1c5fefff;
-  puVar2 = auStack_10;
-  do {
-    *(undefined4 *)(puVar2 + -4) = 0x5215aa;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(int *)(puVar2 + -0xc) = in_r12;
-    *(int *)(puVar2 + -0x10) = iVar1;
-    puVar2 = puVar2 + -0x10;
-    in_r12 = unaff_r10 + in_r12 * 0x40;
-    iVar1 = (unaff_r7 >> 0x19) + 1;
-  } while( true );
+  if (cRam00e72de0 == '\0') {
+    func_0x00b9583c(0x2dc4,0);
+    cRam00e72de0 = '\x01';
+  }
+  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(_DAT_00e635d0);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
+  return;
 }

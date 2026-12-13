@@ -2,30 +2,30 @@
 // void UISprite__OnStart (UISprite_o* __this, const MethodInfo* method);
 // RVA 0x512fcc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISprite::OnStart(UISprite *__this,void *method)
 
 {
-  int iVar1;
-  uint unaff_r4;
-  int unaff_r5;
-  uint *unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr8;
-  undefined4 in_cr11;
-  undefined4 in_cr12;
-  undefined4 in_cr14;
+  bool bVar1;
+  UIAtlas *x;
   
-  *(uint *)(unaff_r5 + (int)method) = unaff_r4;
-  *unaff_r6 = unaff_r4 >> 9;
-  coprocessor_function(0,3,0,in_cr1,in_cr8,in_cr0);
-  iVar1 = coprocessor_movefromRt(0,1,5,in_cr14,in_cr11);
-  coprocessor_function(0,1,0,in_cr8,in_cr8,in_cr0);
-  coprocessor_function(0,1,3,in_cr0,in_cr12,in_cr8);
-  coprocessor_store(0,in_cr0,*(int *)(iVar1 + 0x7c) + 0x28);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e73163 == '\0') {
+    func_0x00b9583c(0x2eaf);
+    cRam00e73163 = '\x01';
+  }
+  x = __this->mAtlas;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar1) {
+                    /* WARNING: Could not recover jumptable at 0x00523068. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (**(code **)((int)__this->klass + 0x164))(__this,1,*(undefined4 *)((int)__this->klass + 0x168));
+    return;
+  }
+  return;
 }

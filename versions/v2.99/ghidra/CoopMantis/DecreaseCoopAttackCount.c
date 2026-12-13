@@ -7,6 +7,6 @@
 void CoopMantis::DecreaseCoopAttackCount(CoopMantis *__this,void *method)
 
 {
-  do {
-  } while( true );
+  __this-><CoopAttackCount>k__BackingField = __this-><CoopAttackCount>k__BackingField + -1;
+  return;
 }

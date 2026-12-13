@@ -2,6 +2,10 @@
 // int32_t Item__get_Mithril (Item_o* __this, const MethodInfo* method);
 // RVA 0x1fa230
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x0020a5c6
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int Item::get_Mithril(Item *__this,void *method)
+
+{
+  return __this->mithril;
+}

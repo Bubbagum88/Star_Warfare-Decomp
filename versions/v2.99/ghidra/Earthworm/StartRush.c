@@ -2,37 +2,59 @@
 // void Earthworm__StartRush (Earthworm_o* __this, const MethodInfo* method);
 // RVA 0x36a9ec
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Earthworm::StartRush(Earthworm *__this,void *method)
 
 {
-  ushort uVar1;
-  uint uVar2;
-  int iVar3;
-  int in_r2;
-  int in_r3;
-  int unaff_r6;
-  int unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr15;
-  undefined1 auStack_10 [8];
+  AudioManager *__this_00;
+  UnityEngine_AnimationState *__this_01;
+  UnityEngine_Animation *__this_02;
+  UnityEngine_Transform *method_00;
+  System_String *pSVar1;
+  float value;
+  UnityEngine_Vector3 pos;
+  undefined8 extraout_var;
+  undefined1 in_q0 [12];
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 extraout_var_02;
+  UnityEngine_Transform UStack_24;
   
-  uVar2 = coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  iVar3 = coprocessor_movefromRt(1,7,6,in_cr1,in_cr15);
-  if ((int)uVar2 < 0 != ((uVar2 >> 0x1c & 1) != 0)) {
-    *(undefined2 *)(iVar3 + in_r3) = 0x12af;
+  if (cRam00e72b5e == '\0') {
+    in_q0._0_4_ = func_0x00b9583c(0xf17);
+    in_q0._4_8_ = extraout_var_00;
+    cRam00e72b5e = '\x01';
   }
-  iVar3 = coprocessor_movefromRt(0,7,0,in_cr1,in_cr3);
-  uVar1 = *(ushort *)(iVar3 * 2);
-  *(undefined4 *)(in_r2 + 4) = 0xeb2112af;
-  if (unaff_r6 << 2 < 0 != SCARRY4((int)auStack_10,(uint)uVar1)) {
-    *(undefined2 *)(unaff_r7 + in_r2) = 0x8957;
+  __this_02 = __this->animation;
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    in_q0._0_4_ = func_0x00ba83b8();
+    in_q0._4_8_ = extraout_var_01;
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pSVar1 = *(System_String **)(*(int *)(_DAT_00e65040 + 0x50) + 0x128);
+  if (__this_02 == (UnityEngine_Animation *)0x0) {
+    in_q0._0_4_ = func_0x00bbf674();
+    in_q0._4_8_ = extraout_var_02;
+  }
+  __this_01 = UnityEngine.Animation::get_Item(__this_02,pSVar1,(void *)0x0);
+  value = in_q0._0_4_;
+  if (__this_01 == (UnityEngine_AnimationState *)0x0) {
+    value = (float)func_0x00bbf674();
+  }
+  UnityEngine.AnimationState::set_time(__this_01,value,(void *)0x0);
+  pSVar1 = _DAT_00e711a0;
+  __this_00 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+  method_00 = __this->enemyTransform;
+  if (method_00 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
+  }
+  pos = UnityEngine.Transform::get_position(&UStack_24,method_00);
+  if (__this_00 == (AudioManager *)0x0) {
+    pos.x = (float)func_0x00bbf674();
+    pos.y = (float)(int)extraout_var;
+    pos.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  }
+  AudioManager::PlaySoundSingleAt(__this_00,pSVar1,pos,UStack_24.klass);
+  return;
 }

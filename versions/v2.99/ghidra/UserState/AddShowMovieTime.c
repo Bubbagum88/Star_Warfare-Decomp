@@ -7,11 +7,6 @@
 void UserState::AddShowMovieTime(UserState *__this,void *method)
 
 {
-  code *UNRECOVERED_JUMPTABLE;
-  int unaff_r4;
-  
-                    /* WARNING: Could not recover jumptable at 0x002cd1dc. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(unaff_r4 >> 3);
+  __this->showmovietime = __this->showmovietime + 1;
   return;
 }

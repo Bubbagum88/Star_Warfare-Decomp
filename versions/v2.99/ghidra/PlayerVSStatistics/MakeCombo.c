@@ -2,13 +2,16 @@
 // void PlayerVSStatistics__MakeCombo (PlayerVSStatistics_o* __this, const MethodInfo* method);
 // RVA 0x313824
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerVSStatistics::MakeCombo(PlayerVSStatistics *__this,void *method)
 
 {
-  *(PlayerVSStatistics **)((int)__this * 2) = __this;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  float extraout_r0;
+  
+  __this-><Combo>k__BackingField = __this-><Combo>k__BackingField + 1;
+  __this-><TotalCombo>k__BackingField = __this-><TotalCombo>k__BackingField + 1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastKillTime = extraout_r0;
+  return;
 }

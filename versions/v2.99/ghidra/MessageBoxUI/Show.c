@@ -2,20 +2,28 @@
 // void MessageBoxUI__Show (MessageBoxUI_o* __this, const MethodInfo* method);
 // RVA 0x29c014
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x002ac53e) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MessageBoxUI::Show(MessageBoxUI *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  undefined4 unaff_r6;
-  int unaff_r7;
+  UIStateManager *pUVar1;
+  UIManager *__this_00;
+  undefined8 uVar2;
   
-  *(undefined4 *)(in_r3 + 0x5c) = unaff_r6;
-  *(char *)(unaff_r7 * 4 + in_r2) = (char)unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar2 = CONCAT44(method,__this);
+  pUVar1 = __this->stateMgr;
+  if (pUVar1 == (UIStateManager *)0x0) {
+    uVar2 = func_0x00bbf674();
+  }
+  __this_00 = pUVar1->m_UIManager;
+  if (__this_00 == (UIManager *)0x0) {
+    func_0x00bbf674((int)uVar2,(int)((ulonglong)uVar2 >> 0x20));
+  }
+  UIManager::SetEnable(__this_00,false,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,true,(void *)0x0);
+  UIControl::set_Enable((UIControl *)__this,true,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,true,(void *)0x0);
+  __this->m_Enable = true;
+  return;
 }

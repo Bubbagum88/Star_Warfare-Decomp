@@ -2,13 +2,25 @@
 // void UILabel__set_multiLine (UILabel_o* __this, bool value, const MethodInfo* method);
 // RVA 0x406d5c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UILabel::set_multiLine(UILabel *__this,bool value,void *method)
 
 {
-  uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uint uVar1;
+  
+  uVar1 = (uint)value;
+  if ((__this->mMaxLineCount != 1) == uVar1) {
+    return;
+  }
+  __this->mMaxLineCount = uVar1 ^ 1;
+  if (uVar1 == 1) {
+    value = false;
+  }
+  __this->mChanged = true;
+  __this->mShouldBeProcessed = true;
+  if (uVar1 == 1) {
+    __this->mPassword = value;
+  }
+  return;
 }

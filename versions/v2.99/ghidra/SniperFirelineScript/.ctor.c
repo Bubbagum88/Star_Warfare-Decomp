@@ -2,18 +2,20 @@
 // void SniperFirelineScript___ctor (SniperFirelineScript_o* __this, const MethodInfo* method);
 // RVA 0x1da35c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SniperFirelineScript::_ctor(SniperFirelineScript *__this,void *method)
 
 {
-  int unaff_r4;
-  int unaff_r5;
-  int *in_stack_00000008;
-  
-  *(short *)(unaff_r5 + 6) = (short)unaff_r4;
-  *in_stack_00000008 = (uint)*(ushort *)(unaff_r4 + 0x10) << 3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->growing = true;
+  __this->destroyTime = 0.5;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

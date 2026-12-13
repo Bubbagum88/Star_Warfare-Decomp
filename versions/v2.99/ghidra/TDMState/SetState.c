@@ -3,18 +3,48 @@
 // RVA 0x183a98
 
 /* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TDMState::SetState(TDMState *__this,void *state,void *method)
 
 {
-  int in_r3;
-  int unaff_r5;
-  int unaff_r6;
-  undefined4 unaff_r7;
+  int iVar1;
+  undefined4 uVar2;
+  undefined4 uStack_14;
   
-  *(int *)(in_r3 + 0x24) = unaff_r5 << 0xd;
-  *(undefined4 *)(in_r3 + unaff_r6) = unaff_r7;
+  if (cRam00e722d3 == '\0') {
+    func_0x00b9583c(0x2919);
+    cRam00e722d3 = '\x01';
+  }
+  if (state != (void *)0x0) {
+    iVar1 = *(int *)state;
+    if (((uint)*(byte *)(_DAT_00e64fc0 + 0xac) <= (uint)*(byte *)(iVar1 + 0xac)) &&
+       (*(int *)(*(int *)(iVar1 + 0x58) + (uint)*(byte *)(_DAT_00e64fc0 + 0xac) * 4 + -4) ==
+        _DAT_00e64fc0)) {
+      __this->maxKills = *(int *)((int)state + 8);
+      __this->maxTotalKills = *(int *)((int)state + 0xc);
+      __this->wins = *(int *)((int)state + 0x10);
+      __this->loses = *(int *)((int)state + 0x14);
+      __this->score = *(int *)((int)state + 0x18);
+      return;
+    }
+    func_0x00bec858(&uStack_14,*(undefined4 *)(iVar1 + 0x18));
+    uVar2 = func_0x00bc0478(uStack_14);
+    func_0x00bbf534(uVar2,0);
+    func_0x00bf260c(&uStack_14);
+  }
+  func_0x00bbf674();
+  __this->maxKills = iRam00000008;
+  func_0x00bbf674();
+  __this->maxTotalKills = iRam0000000c;
+  func_0x00bbf674();
+  __this->wins = iRam00000010;
+  func_0x00bbf674();
+  __this->loses = iRam00000014;
+  uVar2 = func_0x00bbf674();
+  func_0x00bf260c(&uStack_14);
+  func_0x00112bc8(uVar2);
                     /* WARNING: Bad instruction - Truncating control flow here */
   halt_baddata();
 }

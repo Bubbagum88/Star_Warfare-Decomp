@@ -2,15 +2,16 @@
 // void VSClock__StopAtEnd (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x2caf5c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VSClock::StopAtEnd(VSClock *__this,void *method)
 
 {
-  undefined4 in_cr1;
+  uint in_fpscr;
+  float fVar1;
   
-  coprocessor_load(0,in_cr1,__this);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar1 = (float)VectorSignedToFloat(__this->totalGameSeconds,(byte)(in_fpscr >> 0x16) & 3);
+  __this->currentTime = fVar1;
+  __this->clockRunning = false;
+  return;
 }

@@ -2,4 +2,10 @@
 // int32_t Spring__GetWeaponType (Spring_o* __this, const MethodInfo* method);
 // RVA 0x108788
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int Spring::GetWeaponType(Spring *__this,void *method)
+
+{
+  return 0x13;
+}

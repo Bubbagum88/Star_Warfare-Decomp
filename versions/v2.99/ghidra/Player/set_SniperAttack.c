@@ -2,27 +2,11 @@
 // void Player__set_SniperAttack (Player_o* __this, bool value, const MethodInfo* method);
 // RVA 0x2facd0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Player::set_SniperAttack(Player *__this,bool value,void *method)
 
 {
-  int iVar1;
-  short in_r3;
-  undefined4 unaff_r4;
-  undefined4 unaff_r5;
-  int unaff_r6;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  iVar1 = unaff_r6 * 4;
-  *(int *)iVar1 = iVar1;
-  *(undefined4 *)(iVar1 + 4) = unaff_r4;
-  *(undefined4 *)(iVar1 + 8) = unaff_r5;
-  *(undefined4 *)(unaff_r6 * 4 + 0x28) = unaff_r4;
-  *(short *)(unaff_r6 + 6) = in_r3 << 3;
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><SniperAttack>k__BackingField = value;
+  return;
 }

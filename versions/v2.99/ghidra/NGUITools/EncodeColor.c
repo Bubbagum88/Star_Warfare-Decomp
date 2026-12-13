@@ -2,24 +2,24 @@
 // System_String_o* NGUITools__EncodeColor (Il2CppObject* __this, UnityEngine_Color_o c, const MethodInfo* method);
 // RVA 0x2e65fc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * NGUITools::EncodeColor(void *__this,UnityEngine_Color c,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  uint unaff_r5;
-  int *unaff_pc;
-  char in_ZR;
+  System_String *pSVar1;
+  uint uVar2;
+  void *in_stack_00000000;
+  uint uStack_14;
   
-  if (in_ZR == '\0') {
-    *unaff_pc = in_r3;
-    *(ushort *)(in_r3 + in_r2) = (ushort)((unaff_r5 & 0xff) << 8) | (ushort)(unaff_r5 >> 8) & 0xff;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  uVar2 = NGUIMath::ColorToInt(in_stack_00000000,c,method);
+  if (cRam00e7294a == '\0') {
+    uStack_14 = uVar2 >> 8;
+    func_0x00b9583c(0x1d1a);
+    cRam00e7294a = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_14 = uVar2 >> 8;
+  pSVar1 = (System_String *)func_0x00886a40(&uStack_14,_DAT_00e717e4,0);
+  return pSVar1;
 }

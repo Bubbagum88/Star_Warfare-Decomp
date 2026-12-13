@@ -2,38 +2,47 @@
 // void EnemyOnHitResponse__ProcessRobotLogic (EnemyOnHitResponse_o* __this, Robot_o* robot, const MethodInfo* method);
 // RVA 0x22b200
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyOnHitResponse::ProcessRobotLogic(EnemyOnHitResponse *__this,Robot *robot,void *method)
 
 {
-  int iVar1;
-  undefined4 *in_r3;
-  int unaff_r6;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  undefined4 in_cr6;
-  undefined1 auStack_10 [8];
+  short enemyID;
+  bool bVar1;
+  void *arg1;
+  System_String *message;
+  Lobby *__this_00;
+  short sStack_1a;
   
-  puVar2 = auStack_10;
-  if (robot != (Robot *)0x0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7260d == '\0') {
+    func_0x00b9583c(0xfb7);
+    cRam00e7260d = '\x01';
   }
-  coprocessor_store(0,in_cr6,auStack_10);
-  iVar1 = -0x8a1529e;
-  *in_r3 = method;
-  do {
-    *(undefined4 *)(puVar2 + -4) = 0x23bf92;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(undefined4 *)(puVar2 + -0xc) = in_r12;
-    *(undefined4 *)(puVar2 + -0x10) = 0xeebd5ac5;
-    *(undefined4 **)(puVar2 + -0x14) = in_r3;
-    *(void **)(puVar2 + -0x18) = method;
-    puVar2 = puVar2 + -0x18;
-    method = (void *)((int)method + 0xc4);
-    in_r3 = (undefined4 *)(iVar1 << 6);
-    iVar1 = *(int *)(*(int *)(unaff_r6 + 0x1c) + 0x7c) << 6;
-  } while( true );
+  if (robot == (Robot *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = robot->lobby;
+  if (__this_00 == (Lobby *)0x0) {
+    func_0x00bbf674();
+  }
+  bVar1 = Lobby::get_IsMasterPlayer(__this_00,(void *)0x0);
+  if ((bVar1) && (__this->m_hp < 1)) {
+    enemyID = __this->m_enemyID;
+    if (robot == (Robot *)0x0) {
+      func_0x00bbf674();
+    }
+    Robot::RemoveEnemy(robot,enemyID,(void *)0x0);
+    sStack_1a = __this->m_enemyID;
+    arg1 = (void *)func_0x00bcd24c(_DAT_00e6385c,&sStack_1a);
+    if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    message = System.String::Concat((void *)0x0,_DAT_00e7122c,arg1,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+  }
+  return;
 }

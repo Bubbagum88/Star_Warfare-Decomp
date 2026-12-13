@@ -7,21 +7,13 @@
 float Sword::GetDamageAfterBoothByArmor(Sword *__this,PlayerSkill *skill,void *method)
 
 {
-  code *pcVar1;
-  int iVar2;
-  int unaff_r7;
-  undefined4 in_cr13;
-  undefined1 auStack_10 [8];
+  float extraout_r0;
+  float extraout_r0_00;
   
-  *(char *)&__this->klass = (char)skill;
-  iVar2 = (int)__this >> 0x20;
-  *(undefined2 *)((int)method + 0x12) = 0xa00;
-  *(short *)((int)skill * 8 + 0x12) = (short)((int)__this >> 0x1f);
-  *(undefined2 *)(unaff_r7 + 0x10) = 0xa00;
-  *(undefined4 *)(unaff_r7 + iVar2) = 0xee280a00;
-  coprocessor_load(0,in_cr13,auStack_10);
-  *(int *)(iVar2 + (int)skill * 8) = iVar2;
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0xac,0x18f13c);
-  (*pcVar1)();
+  Weapon::GetDamageAfterBoothByArmor((Weapon *)__this,skill,(void *)0x0);
+  if (skill == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(skill,0x1d,(void *)0x0);
+  return extraout_r0 * (extraout_r0_00 + 1.0);
 }

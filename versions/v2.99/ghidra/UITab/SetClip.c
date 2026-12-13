@@ -7,5 +7,6 @@
 void UITab::SetClip(UITab *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
+  UIControlVisible::SetClip((UIControlVisible *)__this,clip_rect,method);
   return;
 }

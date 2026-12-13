@@ -2,12 +2,10 @@
 // void LootConfig___ctor (LootConfig_o* __this, const MethodInfo* method);
 // RVA 0x213ae8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void LootConfig::_ctor(LootConfig *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

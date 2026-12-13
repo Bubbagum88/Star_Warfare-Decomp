@@ -2,36 +2,42 @@
 // void UISliderProps__SetAllEnable (UISliderProps_o* __this, bool enable, const MethodInfo* method);
 // RVA 0x507668
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00516d22) */
-/* WARNING: Removing unreachable block (ram,0x00517a2e) */
-/* WARNING: Removing unreachable block (ram,0x00517124) */
+/* WARNING: Removing unreachable block (ram,0x00517778) */
+/* WARNING: Removing unreachable block (ram,0x00517780) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderProps::SetAllEnable(UISliderProps *__this,bool enable,void *method)
 
 {
   int iVar1;
-  undefined4 unaff_r4;
-  int unaff_r8;
-  int unaff_r10;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  int in_stack_0000038c;
+  UIControl *__this_00;
+  void *method_00;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
   
-  coprocessor_function(0,0,0,in_cr0,in_cr9,in_cr0);
-  iVar1 = unaff_r10 + unaff_r8 * 8;
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,1,in_cr0,in_cr1,in_cr1);
-  iRam00005176 = iVar1;
-  *(int *)(uint)enable = iVar1;
-  ((int *)(uint)enable)[1] = in_stack_0000038c;
-  iRam00005176 = CONCAT31(iRam00005176._1_3_,(char)iVar1);
-  coprocessor_load(0,in_cr0,unaff_r4);
-  coprocessor_movefromRt(10,0,3,in_cr0,in_cr8);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7311f == '\0') {
+    func_0x00b9583c(0x2e6f);
+    cRam00e7311f = '\x01';
+  }
+  uStack_24 = 0;
+  uStack_28 = 0;
+  uStack_2c = 0;
+  uStack_30 = 0;
+  method_00 = __this->m_propsIcons;
+  if (method_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator(&uStack_30,method_00);
+  while (iVar1 = func_0x0097fc68(&uStack_30,_DAT_00e69870), iVar1 != 0) {
+    __this_00 = (UIControl *)func_0x0097fd2c(&uStack_30,_DAT_00e6986c);
+    if (__this_00 == (UIControl *)0x0) {
+      func_0x00bbf674();
+    }
+    UIControl::set_Enable(__this_00,enable,(void *)0x0);
+  }
+  func_0x0097fc48(&uStack_30,_DAT_00e69874);
+  return;
 }

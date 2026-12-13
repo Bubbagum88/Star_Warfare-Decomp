@@ -2,25 +2,34 @@
 // void UINode__set_visibleFlag (UINode_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x4156f4
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UINode::set_visibleFlag(UINode *__this,int value,void *method)
 
 {
-  undefined1 *puVar1;
-  uint uVar2;
-  int unaff_r6;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr12;
-  undefined1 auStack_10 [8];
+  bool bVar1;
+  UIWidget *pUVar2;
   
-  coprocessor_function(0,0,0,in_cr5,in_cr1,in_cr12);
-  puVar1 = (undefined1 *)0xd000000;
-  do {
-    uVar2 = (uint)puVar1 & unaff_r6 << 6;
-    *puVar1 = (char)puVar1;
-    *(undefined1 **)(puVar1 + uVar2) = puVar1;
-    puVar1 = auStack_10 + uVar2 * 4;
-  } while( true );
+  if (cRam00e72db4 == '\0') {
+    func_0x00b9583c(0x2d54);
+    cRam00e72db4 = '\x01';
+  }
+  pUVar2 = __this->widget;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar2,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar2 = __this->widget;
+    if (pUVar2 == (UIWidget *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar2->mVisibleFlag = value;
+    return;
+  }
+  __this->mVisibleFlag = value;
+  return;
 }

@@ -2,12 +2,12 @@
 // void MultiMenuScript__GotoReadyGame (MultiMenuScript_o* __this, const MethodInfo* method);
 // RVA 0x2a6888
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MultiMenuScript::GotoReadyGame(MultiMenuScript *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  HideNetLoading(__this,method);
+  UIStateManager::FrGoToPhase((UIStateManager *)__this,0xc,false,false,false,(void *)0x0);
+  return;
 }

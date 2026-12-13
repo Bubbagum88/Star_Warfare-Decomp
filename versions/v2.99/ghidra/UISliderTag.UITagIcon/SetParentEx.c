@@ -7,21 +7,18 @@
 void UISliderTag.UITagIcon::SetParentEx(UISliderTag_UITagIcon *__this,void *parent,void *method)
 
 {
-  int unaff_r7;
-  int unaff_r10;
-  int in_r12;
-  undefined1 *puVar1;
-  int aiStack_20 [4];
-  undefined1 auStack_10 [8];
+  UIImage *pUVar1;
   
-  puVar1 = auStack_10;
-  *(undefined1 *)((int)parent + 0x1d) = *(undefined1 *)(unaff_r7 + 2);
-  do {
-    in_r12 = unaff_r10 + in_r12 * 0x40;
-    *(undefined4 *)(puVar1 + -4) = 0x5215aa;
-    *(undefined1 **)(puVar1 + -8) = puVar1;
-    *(int *)(puVar1 + -0xc) = in_r12;
-    *(undefined4 *)(puVar1 + -0x10) = 1;
-    puVar1 = puVar1 + -0x10;
-  } while( true );
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar1,parent,(void *)0x0);
+  pUVar1 = __this->m_tagIcon;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar1,parent,(void *)0x0);
+  __this->m_Parent = parent;
+  return;
 }

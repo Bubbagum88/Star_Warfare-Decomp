@@ -2,12 +2,11 @@
 // void EnemyBoss__ResetAttackCount (EnemyBoss_o* __this, const MethodInfo* method);
 // RVA 0x21a648
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyBoss::ResetAttackCount(EnemyBoss *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->attackCount = 0;
+  return;
 }

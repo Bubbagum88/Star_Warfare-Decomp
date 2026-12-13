@@ -9,5 +9,12 @@ void * UIInput.OnSubmit::BeginInvoke
                  ,void *object,void *method)
 
 {
-  return BeginInvoke;
+  void *pvVar1;
+  System_String *pSStack_10;
+  undefined4 uStack_c;
+  
+  uStack_c = 0;
+  pSStack_10 = inputString;
+  pvVar1 = (void *)func_0x00ba2278(__this,&pSStack_10);
+  return pvVar1;
 }

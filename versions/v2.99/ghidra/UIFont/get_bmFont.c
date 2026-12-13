@@ -2,25 +2,32 @@
 // BMFont_o* UIFont__get_bmFont (UIFont_o* __this, const MethodInfo* method);
 // RVA 0x4b99ac
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 BMFont * UIFont::get_bmFont(UIFont *__this,void *method)
 
 {
-  int iVar1;
-  int iVar2;
-  int unaff_r4;
-  int unaff_r5;
-  int unaff_r8;
-  int in_r12;
+  bool bVar1;
+  UIFont *x;
   
-  iVar1 = in_r12 + unaff_r4;
-  *(short *)(unaff_r5 + iVar1) = (short)iVar1;
-  *(int *)(iVar1 + 0x50) = (int)__this << 9;
-  iVar2 = *(int *)((int)__this * 0x80 + 0x44);
-  *(int *)(iVar1 + 8) = (int)__this * 0x80;
-  *(int *)(iVar2 + 0x50) = unaff_r8 + (iVar1 >> 0x20);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  while( true ) {
+    if (cRam00e72f7b == '\0') {
+      func_0x00b9583c(0x2c9a);
+      cRam00e72f7b = '\x01';
+    }
+    x = __this->mReplacement;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar1) break;
+    __this = __this->mReplacement;
+    if (__this == (UIFont *)0x0) {
+      func_0x00bbf674();
+      __this = (UIFont *)0x0;
+    }
+  }
+  return __this->mFont;
 }

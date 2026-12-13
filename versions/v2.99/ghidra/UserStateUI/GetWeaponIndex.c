@@ -2,13 +2,10 @@
 // int32_t UserStateUI__GetWeaponIndex (UserStateUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1320
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UserStateUI::GetWeaponIndex(UserStateUI *__this,void *method)
 
 {
-  software_bkpt(0xc9);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->mWeaponIndex;
 }

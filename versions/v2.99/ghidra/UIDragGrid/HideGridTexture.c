@@ -2,17 +2,32 @@
 // void UIDragGrid__HideGridTexture (UIDragGrid_o* __this, int32_t gridID, const MethodInfo* method);
 // RVA 0x4afb70
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDragGrid::HideGridTexture(UIDragGrid *__this,int gridID,void *method)
 
 {
-  undefined4 unaff_r4;
-  int unaff_r7;
+  int iVar1;
+  void *pvVar2;
   
-  uRame1a04001 = 0xe1a04001;
-  *(undefined4 *)(unaff_r7 + -0x1e5fbfff) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72f47 == '\0') {
+    func_0x00b9583c(0x2c69);
+    cRam00e72f47 = '\x01';
+  }
+  pvVar2 = __this->m_dragIcons;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar2,gridID,_DAT_00e68fb4);
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = *(int *)((int)pvVar2 + 0xc);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  *(undefined1 *)(iVar1 + 0x20) = 0;
+  return;
 }

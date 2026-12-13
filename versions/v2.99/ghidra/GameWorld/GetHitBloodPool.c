@@ -7,10 +7,5 @@
 ObjectPool * GameWorld::GetHitBloodPool(GameWorld *__this,void *method)
 
 {
-  ObjectPool *pOVar1;
-  int in_r2;
-  
-  pOVar1 = (ObjectPool *)((uint)__this & (int)__this << 4);
-  *(char *)((int)&pOVar1->life + 2) = (char)*(undefined2 *)(in_r2 + 0x32);
-  return pOVar1;
+  return __this->hitBloodPool;
 }

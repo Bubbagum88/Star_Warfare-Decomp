@@ -9,11 +9,28 @@ void UIDialog::AddBGFrame
                )
 
 {
-  char unaff_r5;
-  char *unaff_r7;
-  undefined1 *in_r12;
+  UIImage *pUVar1;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *apvStack_30 [4];
   
-  *unaff_r7 = unaff_r5 + -1;
-  *in_r12 = 4;
+  pUVar1 = __this->m_BGFrame;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIImage::AddObject(pUVar1,ui,frame,moduleBegin,moduleCount,(void *)0x0);
+  pUVar1 = __this->m_BGFrame;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+    UIImage::GetObjectRect((UIImage *)apvStack_30,(void *)0x0);
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
+  }
+  else {
+    value = UIImage::GetObjectRect((UIImage *)apvStack_30,pUVar1);
+  }
+  UIImage::set_Rect(pUVar1,value,apvStack_30[0]);
   return;
 }

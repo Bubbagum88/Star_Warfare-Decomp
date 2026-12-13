@@ -2,12 +2,12 @@
 // void CMIVersusHUDBattle__OnDestroy (CMIVersusHUDBattle_o* __this, const MethodInfo* method);
 // RVA 0x25a08c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CMIVersusHUDBattle::OnDestroy(CMIVersusHUDBattle *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  VersusHUDBattle::OnDestroy((VersusHUDBattle *)__this,(void *)0x0);
+  __this->mGameWorld = (GameWorld *)0x0;
+  return;
 }

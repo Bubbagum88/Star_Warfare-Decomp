@@ -2,16 +2,13 @@
 // void CoopHUDBattle__OnDestroy (CoopHUDBattle_o* __this, const MethodInfo* method);
 // RVA 0x262994
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CoopHUDBattle::OnDestroy(CoopHUDBattle *__this,void *method)
 
 {
-  int unaff_r5;
-  
-  uRame59f004c = 0xe59f004c;
-  *(undefined4 *)(unaff_r5 + -0x1a60ffb4) = 0xe59f004c;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  GameSubUI::OnDestroy((GameSubUI *)__this,(void *)0x0);
+  __this->mPlayer = (Player *)0x0;
+  __this->mUserState = (UserState *)0x0;
+  return;
 }

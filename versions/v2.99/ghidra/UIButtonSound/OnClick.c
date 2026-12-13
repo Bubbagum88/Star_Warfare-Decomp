@@ -2,28 +2,39 @@
 // void UIButtonSound__OnClick (UIButtonSound_o* __this, const MethodInfo* method);
 // RVA 0x1ab0d4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIButtonSound::OnClick(UIButtonSound *__this,void *method)
 
 {
-  ushort uVar1;
-  int iVar2;
-  int in_r2;
-  int in_r3;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr15;
+  bool bVar1;
+  uint uVar2;
+  UnityEngine_AudioClip *clip;
+  undefined4 extraout_s0;
+  undefined4 extraout_s1;
+  undefined8 uVar3;
+  void *method_00;
   
-  iVar2 = in_r2 >> 0x20;
-  uVar1 = *(ushort *)(iVar2 + 0x10);
-  coprocessor_load(0,in_cr0,0xe1a00004);
-  coprocessor_movefromRt(10,5,7,in_cr2,in_cr15);
-  *(char *)(((in_r3 << 5) >> 0x20) + iVar2 * 8) = (char)(iVar2 * 8);
-  software_interrupt(0x54);
-  *(undefined2 *)(in_r2 + iVar2) = 0;
-  *(undefined2 *)((uint)uVar1 + iVar2 * 8) = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e723b1 == '\0') {
+    func_0x00b9583c(0x2be2);
+    cRam00e723b1 = '\x01';
+  }
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  uVar2 = (uint)bVar1;
+  bVar1 = uVar2 == 1;
+  if (bVar1) {
+    uVar2 = __this->trigger;
+  }
+  if (bVar1 && uVar2 == 0) {
+    method_00 = (void *)__this->volume;
+    clip = __this->audioClip;
+    uVar3 = CONCAT44(extraout_s1,extraout_s0);
+    if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) &&
+       (uVar3 = CONCAT44(extraout_s1,extraout_s0), *(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+      uVar3 = func_0x00ba83b8();
+    }
+    NGUITools::PlaySound((void *)0x0,clip,(float)uVar3,(float)((ulonglong)uVar3 >> 0x20),method_00);
+  }
+  return;
 }

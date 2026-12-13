@@ -7,8 +7,19 @@
 void UISliderTag.UITagIcon::Destory(UISliderTag_UITagIcon *__this,void *method)
 
 {
-  int unaff_r6;
+  UIImage *pUVar1;
   
-  *(undefined4 *)(unaff_r6 + (int)method) = 0xe5d010b2;
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar1->klass + 0xec))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0xf0));
+  pUVar1 = __this->m_tagIcon;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00520f00. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pUVar1->klass + 0xec))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0xf0));
   return;
 }

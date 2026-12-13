@@ -7,17 +7,9 @@
 void UITextButton::SetAllSize(UITextButton *__this,UnityEngine_Vector2 size,float zoom,void *method)
 
 {
-  undefined4 in_r2;
-  int in_r3;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr13;
-  undefined1 uStack00000080;
+  UnityEngine_Vector2 size_00;
   
-  *(undefined4 *)(in_r3 << 4) = in_r2;
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr13);
-  coprocessor_load(0,in_cr13,&uStack00000080);
+  UIButtonBase::SetSize((UIButtonBase *)__this,0,size,method);
+  UIButtonBase::SetSize((UIButtonBase *)__this,1,size_00,method);
   return;
 }

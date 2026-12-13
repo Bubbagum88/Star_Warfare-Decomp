@@ -2,7 +2,7 @@
 // void AssistMantisInitState__NextState (AssistMantisInitState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x3f3b4c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AssistMantisInitState::NextState
@@ -10,10 +10,75 @@ void AssistMantisInitState::NextState
                void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  bool bVar1;
+  int iVar2;
+  float extraout_r0;
+  float extraout_r0_00;
+  System_String *pSVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  code *UNRECOVERED_JUMPTABLE;
+  float percent;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72d11 == '\0') {
+    deltaTime = (float)func_0x00b9583c(0x5a2);
+    cRam00e72d11 = '\x01';
+  }
+  if (enemy == (Enemy *)0x0) {
+    func_0x00bbf674(deltaTime);
+  }
+  iVar2 = Enemy::get_HP(enemy,(void *)0x0);
+  if (iVar2 < 1) {
+    if (enemy == (Enemy *)0x0) {
+      func_0x00bbf674();
+    }
+    (**(code **)((int)enemy->klass + 0x1ac))(enemy,*(undefined4 *)((int)enemy->klass + 0x1b0));
+    if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    UNRECOVERED_JUMPTABLE = *(code **)((int)enemy->klass + 0x11c);
+    uVar5 = *(undefined4 *)((int)enemy->klass + 0x120);
+    uVar4 = *(undefined4 *)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14);
+LAB_00403cd8:
+                    /* WARNING: Could not recover jumptable at 0x00403ce4. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*UNRECOVERED_JUMPTABLE)(enemy,uVar4,uVar5);
+    return;
+  }
+  if (enemy != (Enemy *)0x0) {
+    if (((uint)*(byte *)(_DAT_00e65060 + 0xac) <= (uint)*(byte *)((int)enemy->klass + 0xac)) &&
+       (*(int *)(*(int *)((int)enemy->klass + 0x58) + (uint)*(byte *)(_DAT_00e65060 + 0xac) * 4 + -4
+                ) == _DAT_00e65060)) {
+      Mantis::GetGroundIdleDuration((Mantis *)enemy,(void *)0x0);
+      CoopMantis::get_InitIdleTime((CoopMantis *)enemy,(void *)0x0);
+      if (extraout_r0 < extraout_r0_00) {
+        if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+                    /* WARNING: Could not recover jumptable at 0x00403c6c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        (**(code **)((int)enemy->klass + 0xe4))
+                  (enemy,**(undefined4 **)(_DAT_00e65040 + 0x50),2,
+                   *(undefined4 *)((int)enemy->klass + 0xe8));
+        return;
+      }
+      pSVar3 = CoopMantis::get_InitAniamtion((CoopMantis *)enemy,(void *)0x0);
+      (**(code **)((int)enemy->klass + 0xe4))
+                (enemy,pSVar3,8,*(undefined4 *)((int)enemy->klass + 0xe8));
+      Mantis::CriticalAttack((Mantis *)enemy,(void *)0x0);
+      pSVar3 = CoopMantis::get_InitAniamtion((CoopMantis *)enemy,(void *)0x0);
+      bVar1 = Enemy::AnimationPlayed(enemy,pSVar3,percent,(void *)0x3f800000);
+      if (bVar1) {
+        Mantis::SetGroundIdleTimeNow((Mantis *)enemy,(void *)0x0);
+        if (((*(byte *)(_DAT_00e65060 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65060 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        UNRECOVERED_JUMPTABLE = *(code **)((int)enemy->klass + 0x11c);
+        uVar5 = *(undefined4 *)((int)enemy->klass + 0x120);
+        uVar4 = **(undefined4 **)(_DAT_00e65060 + 0x50);
+        goto LAB_00403cd8;
+      }
+    }
+  }
+  return;
 }

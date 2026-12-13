@@ -2,17 +2,27 @@
 // void Spring__DamageBoothByArmor (Spring_o* __this, const MethodInfo* method);
 // RVA 0x108c90
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Spring::DamageBoothByArmor(Spring *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr13;
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(10,0,6,in_cr0,in_cr13);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(__this_00,0x31,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

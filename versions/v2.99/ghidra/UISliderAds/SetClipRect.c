@@ -7,13 +7,13 @@
 void UISliderAds::SetClipRect(UISliderAds *__this,UnityEngine_Rect clip,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr8;
-  int in_stack_00000130;
+  float in_r2;
+  float in_r3;
+  float in_stack_00000000;
   
-  coprocessor_function(1,0,4,in_cr0,in_cr0,in_cr8);
-  *(char *)((int)__this * 8 + in_stack_00000130) = (char)((int)__this * 8);
-  coprocessor_function(0,0,2,in_cr5,in_cr8,in_cr0);
+  (__this->m_showRect).m_XMin = (float)method;
+  (__this->m_showRect).m_YMin = in_r2;
+  (__this->m_showRect).m_Width = in_r3;
+  (__this->m_showRect).m_Height = in_stack_00000000;
   return;
 }

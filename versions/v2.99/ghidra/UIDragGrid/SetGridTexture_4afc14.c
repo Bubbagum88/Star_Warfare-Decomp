@@ -2,51 +2,114 @@
 // void UIDragGrid__SetGridTexture (UIDragGrid_o* __this, int32_t gridID, UnitUI_o* ui, int32_t frame, int32_t module, const MethodInfo* method);
 // RVA 0x4afc14
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDragGrid::SetGridTexture
                (UIDragGrid *__this,int gridID,UnitUI *ui,int frame,int module,void *method)
 
 {
-  undefined4 *puVar1;
-  UnitUI *unaff_r4;
-  int unaff_r7;
-  int unaff_r9;
-  undefined4 in_r12;
-  undefined4 unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr7;
-  undefined4 in_cr9;
-  undefined4 in_cr10;
-  undefined4 in_cr11;
-  undefined4 in_cr14;
+  void *pvVar1;
+  int iVar2;
+  UIImage *pUVar3;
+  void *pvVar4;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *pvStack_40;
+  void *pvStack_3c;
+  void *pvStack_38;
+  int iStack_34;
+  void *apvStack_30 [4];
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x4bfc1a;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(UnitUI **)((int)register0x00000054 + -0x10) = unaff_r4;
-    *(undefined4 *)((int)register0x00000054 + -0x14) = 0xe58d4000;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x14);
-    *(char *)&__this->klass = (char)__this;
-    coprocessor_loadlong(0xb,in_cr14,unaff_r9);
-    coprocessor_moveto(0xb,0,0,unaff_lr,in_cr10,in_cr11);
-    *(char *)gridID = (char)gridID;
-    coprocessor_moveto(0,0,2,gridID,in_cr9,in_cr0);
-    unaff_r9 = unaff_r9 + 0x48;
-    coprocessor_loadlong(0xb,in_cr14,unaff_r9);
-    coprocessor_function(0,0,0,in_cr0,in_cr11,in_cr5);
-    unaff_lr = coprocessor_movefromRt(0xb,1,0,in_cr9,in_cr11);
-    *(char *)&ui->klass = (char)ui;
-    puVar1 = (undefined4 *)coprocessor_movefromRt(0,4,4,in_cr0,in_cr7);
-    *puVar1 = ui;
-    puVar1[1] = ((gridID & gridID << 1) * 4 + 0x93) * 4;
-    puVar1[2] = gridID >> 0x1f;
-    puVar1[3] = 0;
-    puVar1[4] = unaff_r7;
-    __this = (UIDragGrid *)(puVar1 + 5);
-    unaff_r7 = (int)ui << 2;
-    unaff_r4 = ui;
-  } while( true );
+  if (cRam00e72f48 == '\0') {
+    func_0x00b9583c(0x2c6a);
+    cRam00e72f48 = '\x01';
+  }
+  pvVar1 = __this->m_dragIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar1,gridID,_DAT_00e68fb4);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = *(int *)((int)pvVar1 + 0xc);
+  if (iVar2 == 0) {
+    func_0x00bbf674();
+  }
+  *(undefined1 *)(iVar2 + 0x20) = 1;
+  pvVar1 = __this->m_dragIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar1,gridID,_DAT_00e68fb4);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar3 = *(UIImage **)((int)pvVar1 + 0xc);
+  if (pUVar3 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIImage::SetTexture(pUVar3,ui,frame,module,(void *)0x0);
+  pvVar1 = __this->m_dragIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar1,gridID,_DAT_00e68fb4);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar4 = __this->m_dragIcons;
+  pUVar3 = *(UIImage **)((int)pvVar1 + 0xc);
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar4,gridID,_DAT_00e68fb4);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = *(void **)((int)pvVar1 + 0x14);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  value = UIImage::get_Rect((UIImage *)apvStack_30,pvVar1);
+  if (pUVar3 == (UIImage *)0x0) {
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
+  }
+  UIImage::set_Rect(pUVar3,value,apvStack_30[0]);
+  pvVar1 = __this->m_dragIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar1,gridID,_DAT_00e68fb4);
+  pvVar4 = __this->m_dragIcons;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar4,gridID,_DAT_00e68fb4);
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar4 = *(void **)((int)pvVar4 + 0xc);
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  UIImage::GetObjectRect((UIImage *)&pvStack_40,pvVar4);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  *(void **)((int)pvVar1 + 0x1c) = pvStack_40;
+  *(void **)((int)pvVar1 + 0x20) = pvStack_3c;
+  *(void **)((int)pvVar1 + 0x24) = pvStack_38;
+  *(int *)((int)pvVar1 + 0x28) = iStack_34;
+  return;
 }

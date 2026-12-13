@@ -2,12 +2,10 @@
 // void PlayerOnHitResponse___ctor (PlayerOnHitResponse_o* __this, const MethodInfo* method);
 // RVA 0x31682c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerOnHitResponse::_ctor(PlayerOnHitResponse *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

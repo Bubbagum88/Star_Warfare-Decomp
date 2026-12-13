@@ -2,7 +2,6 @@
 // void EnemyStateRequest___ctor (EnemyStateRequest_o* __this, int16_t enemyID, uint8_t state, UnityEngine_Vector3_o pos, int32_t targetID, const MethodInfo* method);
 // RVA 0x21a5d0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyStateRequest::_ctor
@@ -10,10 +9,15 @@ void EnemyStateRequest::_ctor
                int targetID,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  float in_stack_00000004;
+  int in_stack_00000008;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->enemyID = enemyID;
+  __this->state = state;
+  __this->x = (short)(int)((float)targetID * 10.0);
+  __this->y = (short)(int)((float)method * 10.0);
+  __this->z = (short)(int)(in_stack_00000004 * 10.0);
+  __this->targetID = in_stack_00000008;
+  return;
 }

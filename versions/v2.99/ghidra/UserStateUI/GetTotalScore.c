@@ -7,5 +7,5 @@
 int UserStateUI::GetTotalScore(UserStateUI *__this,void *method)
 
 {
-  return iRam00000000;
+  return __this->mTotalScore;
 }

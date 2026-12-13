@@ -2,21 +2,39 @@
 // void Spring__CreateTrajectory (Spring_o* __this, const MethodInfo* method);
 // RVA 0x108850
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Spring::CreateTrajectory(Spring *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  undefined4 in_cr0;
-  undefined4 in_cr13;
+  AudioManager *__this_00;
+  UnityEngine_Transform *method_00;
+  Player *__this_01;
+  UnityEngine_Vector3 pos;
+  undefined8 extraout_var;
+  UnityEngine_Transform UStack_24;
   
-  *(char *)(in_r2 * 0x48) = (char)in_r2 * '@';
-  *(int *)(in_r3 + 0x1c) = in_r3;
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(10,0,6,in_cr0,in_cr13);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e62f1b == '\0') {
+    func_0x00b9583c(0x26b9);
+    cRam00e62f1b = '\x01';
+  }
+  Weapon::CreateTrajectory((Weapon *)__this,(void *)0x0);
+  __this_00 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+  __this_01 = __this->player;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  method_00 = Player::GetTransform(__this_01,(void *)0x0);
+  if (method_00 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
+  }
+  pos = UnityEngine.Transform::get_position(&UStack_24,method_00);
+  if (__this_00 == (AudioManager *)0x0) {
+    pos.x = (float)func_0x00bbf674();
+    pos.y = (float)(int)extraout_var;
+    pos.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  }
+  AudioManager::PlaySoundAt(__this_00,_DAT_00e71bd4,pos,UStack_24.klass);
+  return;
 }

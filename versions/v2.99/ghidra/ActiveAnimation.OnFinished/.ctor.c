@@ -2,13 +2,14 @@
 // void ActiveAnimation_OnFinished___ctor (ActiveAnimation_OnFinished_o* __this, Il2CppObject* object, intptr_t method, const MethodInfo* method);
 // RVA 0x3cf99c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ActiveAnimation.OnFinished::_ctor
                (ActiveAnimation_OnFinished *__this,void *object,void *method,void *method_3)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
+  return;
 }

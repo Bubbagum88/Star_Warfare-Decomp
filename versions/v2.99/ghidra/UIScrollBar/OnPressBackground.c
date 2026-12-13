@@ -2,8 +2,6 @@
 // void UIScrollBar__OnPressBackground (UIScrollBar_o* __this, UnityEngine_GameObject_o* go, bool isPressed, const MethodInfo* method);
 // RVA 0x4264b8
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x004385a2) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
@@ -12,57 +10,126 @@ void UIScrollBar::OnPressBackground
 
 {
   ushort uVar1;
-  int iVar2;
-  int *piVar3;
-  uint uVar4;
-  int iVar5;
-  uint unaff_r4;
-  uint *unaff_r5;
-  undefined4 *unaff_r6;
-  uint unaff_r7;
-  undefined4 in_cr3;
-  undefined4 in_cr12;
-  undefined1 auStack_7ffffffe [2147483638];
+  UIScrollBar_OnDragFinished *pUVar2;
+  int iVar3;
+  int iVar4;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  int *piVar7;
+  void *pvVar8;
+  uint uVar9;
+  code *UNRECOVERED_JUMPTABLE;
+  UnityEngine_Vector2 in_d0;
+  float extraout_s1;
+  float extraout_s1_00;
   
-  uVar4 = (uint)isPressed;
-  *unaff_r5 = uVar4;
-  unaff_r5[1] = unaff_r4;
-  unaff_r5[2] = unaff_r7;
-  iVar5 = unaff_r4 * 4;
-  if ((unaff_r4 & 0x3fffffff) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72e22 == '\0') {
+    in_d0.x = (float)func_0x00b9583c(0x2e10);
+    in_d0.y = extraout_s1;
+    cRam00e72e22 = '\x01';
   }
-  *unaff_r6 = 0;
-  unaff_r6[1] = go;
-  unaff_r6[2] = iVar5;
-  unaff_r6[3] = unaff_r7 << 10;
-  unaff_r6[4] = unaff_r7 + uVar4;
-  coprocessor_load(0,in_cr12,(int)register0x00000054 + 700);
-  iVar2 = coprocessor_movefromRt(0,1,3,in_cr3,in_cr12);
-  *(short *)(iVar2 + 0x12) = (short)(unaff_r7 << 10);
-  if ((unaff_r7 & 0x100000) == 0) {
-    *(short *)(iVar5 + 0xe) = (short)(unaff_r7 << 0xc);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (((*(byte *)(_DAT_00e65258 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65258 + 0x60) == 0)) {
+    in_d0.x = (float)func_0x00ba83b8();
+    in_d0.y = extraout_s1_00;
   }
-                    /* WARNING: Read-only address (ram,0x0086eba0) is written */
-  _UNK_0086eba0 = &UNK_004375d0;
-                    /* WARNING: Read-only address (ram,0x004375d0) is written */
-  _UNK_004375d0 = 0x75d0;
-  uVar1 = *(ushort *)(iVar5 + 4);
-  *(char *)(uVar4 + 2) = (char)uVar1 << 2;
-  piVar3 = (int *)((uint)uVar1 * 4);
-  *piVar3 = iVar5;
-  piVar3[1] = (uint)uVar1;
-  piVar3[2] = (int)(unaff_r6 + 5);
-  piVar3[3] = unaff_r4 << 4;
-  *(ushort *)(uVar4 + 0x3c) = uVar1 << 2;
-                    /* WARNING: Read-only address (ram,0x00437608) is written */
-  _UNK_00437608 = uVar1;
-  *(ushort *)(unaff_r6 + 0x12) = uVar1 << 2;
-  *(ushort *)(uVar4 + 0x2c) = uVar1;
-  *(bool *)((int)unaff_r6 + 0x15) = isPressed;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->mCam = *(UnityEngine_Camera **)(*(int *)(_DAT_00e65258 + 0x50) + 0x40);
+  Reposition(__this,in_d0,*(void **)(*(int *)(_DAT_00e65258 + 0x50) + 8));
+  if (isPressed) {
+    return;
+  }
+  pUVar2 = __this->onDragFinished;
+  if (pUVar2 == (UIScrollBar_OnDragFinished *)0x0) {
+    return;
+  }
+  if ((UIScrollBar_OnDragFinished *)pUVar2->prev != (UIScrollBar_OnDragFinished *)0x0) {
+    UIScrollBar.OnDragFinished::Invoke((UIScrollBar_OnDragFinished *)pUVar2->prev,(void *)0x0);
+  }
+  pvVar8 = pUVar2->method;
+  UNRECOVERED_JUMPTABLE = pUVar2->method_ptr;
+  piVar7 = pUVar2->m_target;
+  func_0x00ba7b58(pvVar8);
+  iVar3 = func_0x00bd1c80(pvVar8);
+  if (iVar3 == 0) {
+    if (*(char *)((int)pvVar8 + 0x2e) != '\0') {
+                    /* WARNING: Could not recover jumptable at 0x00436694. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*UNRECOVERED_JUMPTABLE)(0,piVar7,pvVar8);
+      return;
+    }
+    piVar7 = (int *)0x0;
+  }
+  else {
+    uVar1 = *(ushort *)((int)pvVar8 + 0x2c);
+    if (uVar1 != 0xffff) {
+      if (piVar7 != (int *)0x0) {
+        uVar1 = (ushort)*(byte *)(*piVar7 + 0x95);
+      }
+      if ((piVar7 == (int *)0x0 || (uVar1 & 1) == 0) && (pUVar2->invoke_impl != (void *)0x0)) {
+        iVar3 = func_0x00bd1c68(pvVar8);
+        func_0x00bd1ce0(pvVar8);
+        iVar4 = func_0x00b89e38();
+        if (iVar3 == 1) {
+          if (iVar4 == 1) {
+            iVar3 = *piVar7;
+            if (*(ushort *)(iVar3 + 0xaa) != 0) {
+              uVar1 = 0;
+              do {
+                if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar1 * 8) ==
+                    *(int *)((int)pvVar8 + 0xc)) {
+                  iVar3 = iVar3 + (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar1 * 8 + 4) +
+                                  (uint)*(ushort *)((int)pvVar8 + 0x2c)) * 8 + 0xb4;
+                  goto LAB_00436750;
+                }
+                uVar1 = uVar1 + 1;
+              } while (uVar1 < *(ushort *)(iVar3 + 0xaa));
+            }
+            iVar3 = func_0x00b8bcb4(piVar7);
+LAB_00436750:
+            uVar5 = *(undefined4 *)(iVar3 + 4);
+          }
+          else {
+            uVar5 = *(undefined4 *)(*piVar7 + (uint)*(ushort *)((int)pvVar8 + 0x2c) * 8 + 0xb8);
+          }
+          puVar6 = (undefined4 *)func_0x00ba7a8c(uVar5,pvVar8);
+          UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+        }
+        else {
+          uVar9 = (uint)*(ushort *)((int)pvVar8 + 0x2c);
+          if (iVar4 == 1) {
+            iVar3 = func_0x00bd1ce0(pvVar8);
+            iVar4 = *piVar7;
+            if (*(ushort *)(iVar4 + 0xaa) != 0) {
+              uVar1 = 0;
+              do {
+                if (*(int *)(*(int *)(iVar4 + 0x4c) + (uint)uVar1 * 8) == iVar3) {
+                  puVar6 = (undefined4 *)
+                           (iVar4 + (*(int *)(*(int *)(iVar4 + 0x4c) + (uint)uVar1 * 8 + 4) + uVar9)
+                                    * 8 + 0xb4);
+                  goto LAB_0043677c;
+                }
+                uVar1 = uVar1 + 1;
+              } while (uVar1 < *(ushort *)(iVar4 + 0xaa));
+            }
+            puVar6 = (undefined4 *)func_0x00b8bcb4(piVar7,iVar3,uVar9);
+LAB_0043677c:
+            UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+            puVar6 = (undefined4 *)puVar6[1];
+          }
+          else {
+            iVar3 = *piVar7 + uVar9 * 8;
+            UNRECOVERED_JUMPTABLE = *(code **)(iVar3 + 0xb4);
+            puVar6 = *(undefined4 **)(iVar3 + 0xb8);
+          }
+        }
+                    /* WARNING: Could not recover jumptable at 0x0043678c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        (*UNRECOVERED_JUMPTABLE)(piVar7,puVar6);
+        return;
+      }
+    }
+  }
+                    /* WARNING: Could not recover jumptable at 0x004366b0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(piVar7,pvVar8);
+  return;
 }

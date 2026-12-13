@@ -2,56 +2,54 @@
 // BetterList_UIDrawCall__o* UIPanel__get_drawCalls (UIPanel_o* __this, const MethodInfo* method);
 // RVA 0x417d04
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIPanel::get_drawCalls(UIPanel *__this,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
+  bool bVar1;
+  uint uVar2;
+  UIWidget *x;
   void *pvVar3;
-  int in_r3;
-  undefined4 *unaff_r4;
-  uint uVar4;
+  void *pvVar4;
   int iVar5;
-  uint unaff_r8;
-  int unaff_r11;
-  undefined4 *unaff_lr;
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined1 auStack_1c [12];
   
-  uVar1 = *unaff_r4;
-  iVar2 = unaff_r4[1];
-  iVar5 = unaff_r4[3];
-  *unaff_lr = unaff_r4[2];
-  unaff_lr[1] = unaff_r4;
-  pvVar3 = (void *)(int)*(short *)(((int)unaff_lr >> 0x20) * 2);
-  if (iVar5 != 0) {
-    coprocessor_load(0,in_cr0,auStack_1c);
-    uVar4 = (uint)*(byte *)((int)pvVar3 + iVar2 * 0x40000);
-    *(short *)(uVar4 * 2) = (short)uVar1;
-    iVar2 = (int)unaff_lr + (unaff_r8 >> 7);
-    *(void **)(iVar2 >> 0x20) = pvVar3;
-    *(short *)((int)pvVar3 + uVar4) = (short)(iVar2 >> 0x1f);
-    return pvVar3;
+  uVar2 = (uint)bRam00e72dc5;
+  if (uVar2 == 0) {
+    func_0x00b9583c(0x2dac);
+    uVar2 = 0xa4b07d;
+    method = (void *)0x1;
+    bRam00e72dc5 = 1;
   }
-  iVar2 = in_r3 << 4;
-  if (iVar2 < 0) {
-    *(int *)iVar2 = iVar2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pvVar3 = __this->mDrawCalls;
+  pvVar4 = pvVar3;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674(uVar2,method);
+    pvVar4 = __this->mDrawCalls;
   }
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(8,7,7,in_cr1,in_cr0);
-  coprocessor_movefromRt(10,1,4,in_cr1,in_cr6);
-  *(undefined4 *)(unaff_r11 + -0x2c) = 0xe594000c;
-  coprocessor_store(0,in_cr0,unaff_r11 + -0x14);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x1c);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (0 < *(int *)((int)pvVar3 + 0xc)) {
+    iVar5 = *(int *)((int)pvVar3 + 0xc) + 1;
+    do {
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      x = BetterList<UIWidget>::get_Item(pvVar4,iVar5 + -2,_DAT_00e696a8);
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        pvVar4 = __this->mDrawCalls;
+        if (pvVar4 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        BetterList<UpdateManager.DestroyEntry>::RemoveAt(pvVar4,iVar5 + -2,_DAT_00e696b4);
+      }
+      pvVar4 = __this->mDrawCalls;
+      iVar5 = iVar5 + -1;
+    } while (1 < iVar5);
+  }
+  return pvVar4;
 }

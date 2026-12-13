@@ -2,22 +2,57 @@
 // void UIInputSaved__set_text (UIInputSaved_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x404310
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIInputSaved::set_text(UIInputSaved *__this,System_String *value,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
+  bool bVar1;
+  void *__this_00;
+  System_Exception *__this_01;
+  undefined4 *puVar2;
+  void *method_00;
+  void *extraout_r3;
+  System_String *pSVar3;
+  undefined4 uStack_24;
+  System_Exception *pSStack_20;
+  int iStack_18;
+  undefined4 uStack_14;
   
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  UIInput::set_text((UIInput *)__this,value,method);
+  if (cRam00e72d5f == '\0') {
+    func_0x00b9583c(0x2d02);
+    cRam00e72d5f = '\x01';
+  }
+  pSVar3 = __this->playerPrefsField;
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = System.String::IsNullOrEmpty((void *)0x0,pSVar3,(void *)0x0);
+  if (bVar1) {
+    return;
+  }
+  pSVar3 = __this->playerPrefsField;
+  method_00 = (void *)0x0;
+  __this_00 = (void *)(uint)bRam00e75c78;
+  if (__this_00 == (void *)0x0) {
+    func_0x00b9583c(0x1f73);
+    __this_00 = (void *)0x38f184;
+    bRam00e75c78 = 1;
+    method_00 = extraout_r3;
+  }
+  bVar1 = UnityEngine.PlayerPrefs::TrySetSetString(__this_00,pSVar3,value,method_00);
+  if (bVar1) {
+    return;
+  }
+  __this_01 = (System_Exception *)func_0x00bcd2dc(_DAT_00e64484);
+  System.Exception::_ctor(__this_01,_DAT_00e6e9f8,(void *)0x0);
+  puVar2 = (undefined4 *)func_0x00bbf534(__this_01,_DAT_00e67a88);
+  uStack_14 = &UNK_00ae6b4c;
+  pSStack_20 = __this_01;
+  iStack_18 = (int)register0x00000054 + -8;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar2 = uStack_24;
+  return;
 }

@@ -2,12 +2,11 @@
 // void IAPItem__set_ID (IAPItem_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x172190
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void IAPItem::set_ID(IAPItem *__this,System_String *value,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><ID>k__BackingField = value;
+  return;
 }

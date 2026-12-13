@@ -7,14 +7,6 @@
 void UIJoystickButton::set_MinDistance(UIJoystickButton *__this,float value,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr9;
-  
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  __this->m_MinDistance = (float)method;
+  return;
 }

@@ -2,12 +2,44 @@
 // System_String_o* MiniJSON__jsonEncode (Il2CppObject* __this, Il2CppObject* json, const MethodInfo* method);
 // RVA 0x29ead4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * MiniJSON::jsonEncode(void *__this,void *json,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bool bVar1;
+  System_Text_StringBuilder *__this_00;
+  void *__this_01;
+  System_String *pSVar2;
+  void *extraout_r3;
+  void *extraout_r3_00;
+  void *method_00;
+  
+  if (cRam00e727e4 == '\0') {
+    func_0x00b9583c(0x1b49);
+    cRam00e727e4 = '\x01';
+  }
+  __this_00 = (System_Text_StringBuilder *)func_0x00bcd2dc(_DAT_00e63660);
+  System.Text.StringBuilder::_ctor(__this_00,2000,(void *)0x0);
+  __this_01 = _DAT_00e65724;
+  method_00 = extraout_r3;
+  if (((*(byte *)((int)_DAT_00e65724 + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e65724 + 0x60) == 0)) {
+    __this_01 = (void *)func_0x00ba83b8();
+    method_00 = extraout_r3_00;
+  }
+  bVar1 = serializeValue(__this_01,json,__this_00,method_00);
+  if (bVar1) {
+    if (__this_00 == (System_Text_StringBuilder *)0x0) {
+      func_0x00bbf674();
+    }
+                    /* WARNING: Could not recover jumptable at 0x002aeb90. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    pSVar2 = (System_String *)
+             (**(code **)((int)__this_00->klass + 0xcc))
+                       (__this_00,*(undefined4 *)((int)__this_00->klass + 0xd0));
+    return pSVar2;
+  }
+  return (System_String *)0x0;
 }

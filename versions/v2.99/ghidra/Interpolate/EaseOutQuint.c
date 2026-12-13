@@ -9,31 +9,14 @@ float Interpolate::EaseOutQuint
                 void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 in_r3;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr11;
-  undefined4 in_cr12;
-  undefined4 in_cr14;
-  undefined1 uStack00000000;
+  float in_r2;
+  float in_r3;
+  float fVar1;
+  float in_stack_00000000;
   
-  coprocessor_moveto(10,0,0,in_r3,in_cr1,in_cr1);
-  coprocessor_function(10,8,6,in_cr1,in_cr1,in_cr0);
-  uVar1 = coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_moveto(10,1,0,uVar1,in_cr0,in_cr0);
-  uVar1 = coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-  coprocessor_function(0,3,0,in_cr0,in_cr11,in_cr0);
-  coprocessor_moveto(10,4,1,uVar1,in_cr12,in_cr4);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr2);
-  coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-  coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-  coprocessor_load(8,in_cr8,&uStack00000000);
-  return elapsedTime * -9.385822e+22 + elapsedTime * elapsedTime + elapsedTime * elapsedTime;
+  fVar1 = in_r3 / in_stack_00000000 + -1.0;
+  if (in_stack_00000000 < in_r3) {
+    fVar1 = 0.0;
+  }
+  return (fVar1 * fVar1 * fVar1 * fVar1 * fVar1 + 1.0) * in_r2 + (float)method;
 }

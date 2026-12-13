@@ -8,11 +8,5 @@ byte UISliderCustomize.UISliderStruct::get_FGFrame
                (UISliderCustomize_UISliderStruct *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 uStack_14;
-  
-  puVar1 = (undefined4 *)func_0x00bbf534();
-  func_0x00111f0c(&uStack_14,0);
-  *puVar1 = uStack_14;
-  return (byte)puVar1;
+  return __this->m_fgFrame;
 }

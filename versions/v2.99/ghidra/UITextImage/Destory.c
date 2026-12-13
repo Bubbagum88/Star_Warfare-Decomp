@@ -7,24 +7,15 @@
 void UITextImage::Destory(UITextImage *__this,void *method)
 
 {
-  undefined1 *in_r2;
-  undefined4 in_r3;
-  int unaff_r6;
-  undefined4 unaff_r10;
-  undefined4 in_r12;
-  undefined1 *puVar1;
-  undefined1 auStack_10 [8];
+  FrUIText *pFVar1;
   
-  puVar1 = auStack_10;
-  do {
-    *in_r2 = (char)in_r3;
-    *(undefined4 *)(puVar1 + -4) = 0x532e36;
-    *(undefined1 **)(puVar1 + -8) = puVar1;
-    *(undefined4 *)(puVar1 + -0xc) = in_r12;
-    *(int *)(puVar1 + -0x10) = unaff_r6 << 2;
-    *(undefined4 *)(puVar1 + -0x14) = in_r3;
-    *(undefined1 **)(puVar1 + -0x18) = in_r2;
-    *(undefined4 *)(puVar1 + -0xc) = unaff_r10;
-    puVar1 = puVar1 + -0x18;
-  } while( true );
+  UIImage::Destory((UIImage *)__this,(void *)0x0);
+  pFVar1 = __this->m_Text;
+  if (pFVar1 == (FrUIText *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00532d50. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pFVar1->klass + 0xec))(pFVar1,*(undefined4 *)((int)pFVar1->klass + 0xf0));
+  return;
 }

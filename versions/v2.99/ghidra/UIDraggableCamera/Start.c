@@ -2,19 +2,24 @@
 // void UIDraggableCamera__Start (UIDraggableCamera_o* __this, const MethodInfo* method);
 // RVA 0x4aa7fc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDraggableCamera::Start(UIDraggableCamera *__this,void *method)
 
 {
-  undefined4 unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
+  UnityEngine_GameObject *go;
+  UIInput *pUVar1;
   
-  uRame1a0a001 = unaff_r4;
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72f28 == '\0') {
+    func_0x00b9583c(0x2c4a);
+    cRam00e72f28 = '\x01';
+  }
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pUVar1 = NGUITools::FindInParents<UIInput>((void *)0x0,go,_DAT_00e692cc);
+  __this->mRoot = (UIRoot *)pUVar1;
+  return;
 }

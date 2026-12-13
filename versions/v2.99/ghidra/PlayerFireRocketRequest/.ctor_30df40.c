@@ -2,7 +2,6 @@
 // void PlayerFireRocketRequest___ctor (PlayerFireRocketRequest_o* __this, uint8_t type, UnityEngine_Vector3_o pos, UnityEngine_Vector3_o dir, int32_t trackingID, const MethodInfo* method);
 // RVA 0x30df40
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerFireRocketRequest::_ctor
@@ -10,11 +9,21 @@ void PlayerFireRocketRequest::_ctor
                UnityEngine_Vector3 dir,int trackingID,void *method)
 
 {
-  undefined4 in_cr4;
-  undefined4 in_cr8;
+  float in_stack_00000000;
+  float in_stack_00000004;
+  float in_stack_00000008;
+  float in_stack_0000000c;
+  int in_stack_00000010;
   
-  coprocessor_moveto(0,1,0,0xe3a01000,in_cr4,in_cr8);
-  uRamc7402000 = (uint)type;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->type = type;
+  __this->x = (short)(int)((float)trackingID * 10.0);
+  __this->y = (short)(int)((float)method * 10.0);
+  __this->z = (short)(int)(in_stack_00000000 * 10.0);
+  __this->dx = (short)(int)(in_stack_00000004 * 10.0);
+  __this->dy = (short)(int)(in_stack_00000008 * 10.0);
+  __this->dz = (short)(int)(in_stack_0000000c * 10.0);
+  __this->trackingID = in_stack_00000010;
+  __this->damage = -1;
+  return;
 }

@@ -2,42 +2,28 @@
 // void Receiver___ctor (Receiver_o* __this, NetworkManager_o* networkMgr, const MethodInfo* method);
 // RVA 0x32d4c0
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Receiver::_ctor(Receiver *__this,NetworkManager *networkMgr,void *method)
 
 {
-  char cVar1;
-  int in_r3;
-  int unaff_r6;
-  int unaff_r7;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr11;
-  undefined1 auStack_10 [8];
+  System_DateTime SStack_20;
+  undefined4 uStack_14;
   
-  puVar2 = auStack_10;
-  do {
-    cVar1 = *(char *)(in_r3 + unaff_r6);
-    *(int *)(puVar2 + -4) = unaff_r7;
-    *(int *)(puVar2 + -8) = unaff_r6 << 2;
-    cVar1 = *(char *)(unaff_r6 + cVar1);
-    *(undefined4 *)(puVar2 + -0xc) = 0x33d3b2;
-    *(undefined1 **)(puVar2 + -0x10) = puVar2 + -8;
-    *(undefined4 *)(puVar2 + -0x14) = in_r12;
-    *(int *)(puVar2 + -0x18) = unaff_r6 << 2;
-    *(uint *)((int)&networkMgr->klass + ((uint)networkMgr & 0xe1a00005)) =
-         (uint)networkMgr & 0xe1a00005;
-    *(int *)(puVar2 + 0x68) = unaff_r6 << 2;
-    unaff_r7 = (int)cVar1 << 2;
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr4);
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_movefromRt(0,7,0,in_cr1,in_cr11);
-    in_r3 = 0;
-    puVar2 = puVar2 + -0x18;
-  } while( true );
+  if (cRam00e72a97 == '\0') {
+    func_0x00b9583c(0x21aa);
+    cRam00e72a97 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e63678 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e63678 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  System.DateTime::get_Now(&SStack_20,(void *)0x0,(void *)0x0);
+  *(undefined4 *)&(__this->lastTime).ticks._ticks = (undefined4)SStack_20.ticks._ticks;
+  *(undefined4 *)((int)&(__this->lastTime).ticks._ticks + 4) = SStack_20.ticks._ticks._4_4_;
+  (__this->lastTime).kind = SStack_20.kind;
+  *(undefined4 *)&__this->field_0x2c = uStack_14;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->networkMgr = networkMgr;
+  return;
 }

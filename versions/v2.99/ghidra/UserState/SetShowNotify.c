@@ -2,12 +2,11 @@
 // void UserState__SetShowNotify (UserState_o* __this, int32_t show, const MethodInfo* method);
 // RVA 0x2bdb78
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserState::SetShowNotify(UserState *__this,int show,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->shownotify = show;
+  return;
 }

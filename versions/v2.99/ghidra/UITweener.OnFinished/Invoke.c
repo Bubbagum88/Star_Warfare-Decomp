@@ -2,57 +2,188 @@
 // void UITweener_OnFinished__Invoke (UITweener_OnFinished_o* __this, UITweener_o* tween, const MethodInfo* method);
 // RVA 0x526e4c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITweener.OnFinished::Invoke(UITweener_OnFinished *__this,UITweener *tween,void *method)
 
 {
-  byte bVar1;
-  int *piVar2;
-  uint uVar3;
-  int iVar4;
-  int unaff_pc;
-  bool bVar5;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined8 in_d3;
-  undefined8 in_d31;
-  undefined1 uStack0000015c;
+  ushort uVar1;
+  int iVar2;
+  int iVar3;
+  int *piVar4;
+  undefined4 uVar5;
+  undefined4 *puVar6;
+  code *UNRECOVERED_JUMPTABLE;
+  void *pvVar7;
+  int *piVar8;
+  uint uVar9;
+  void *pvVar10;
   
-  software_bkpt(0xb0);
-  piVar2 = (int *)((int)method * 4);
-  if (piVar2 == (int *)0x0) {
-    return;
+  if ((UITweener_OnFinished *)__this->prev != (UITweener_OnFinished *)0x0) {
+    Invoke((UITweener_OnFinished *)__this->prev,tween,method);
   }
-  uVar3 = (int)method << 0x1a | (((uint)method & 0x3fffffff) >> 6 & 0xff) << 0x10 |
-          (((uint)method & 0x3fffffff) >> 0xe & 0xff) << 8 | ((uint)method & 0x3fffffff) >> 0x16;
-  bVar1 = (&uStack0000015c)[*(byte *)&tween->monitor];
-  iVar4 = uVar3 - 0xe4;
-  bVar5 = iVar4 == 0;
-  *(char *)((int)&tween->mTimeStart + 1) = (char)iVar4;
-  if (iVar4 < 0) {
-    iVar4 = uVar3 - 0x154;
-  }
-  if (bVar5) {
-    tween = (UITweener *)((int)&tween->method + 3);
+  pvVar7 = __this->method;
+  UNRECOVERED_JUMPTABLE = __this->method_ptr;
+  piVar8 = __this->m_target;
+  func_0x00ba7b58(pvVar7);
+  iVar2 = func_0x00bd1c80(pvVar7);
+  if (iVar2 == 0) {
+    piVar4 = (int *)0x0;
+    if (*(char *)((int)pvVar7 + 0x2e) != '\x01') {
+                    /* WARNING: Could not recover jumptable at 0x00536f60. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*UNRECOVERED_JUMPTABLE)(0,piVar8,tween,pvVar7);
+      return;
+    }
   }
   else {
-    iVar4 = iVar4 + -0x40;
+    uVar1 = *(ushort *)((int)pvVar7 + 0x2c);
+    if (*(char *)((int)pvVar7 + 0x2e) != '\x01') {
+      if (uVar1 != 0xffff) {
+        if (piVar8 != (int *)0x0) {
+          uVar1 = (ushort)*(byte *)(*piVar8 + 0x95);
+        }
+        if ((piVar8 == (int *)0x0 || (uVar1 & 1) == 0) && (__this->invoke_impl != (void *)0x0)) {
+          iVar2 = func_0x00bd1c68(pvVar7);
+          func_0x00bd1ce0(pvVar7);
+          iVar3 = func_0x00b89e38();
+          if (iVar2 == 1) {
+            if (iVar3 == 1) {
+              pvVar10 = tween->klass;
+              if (*(ushort *)((int)pvVar10 + 0xaa) != 0) {
+                uVar1 = 0;
+                do {
+                  if (*(int *)(*(int *)((int)pvVar10 + 0x4c) + (uint)uVar1 * 8) ==
+                      *(int *)((int)pvVar7 + 0xc)) {
+                    iVar2 = (int)pvVar10 +
+                            (*(int *)(*(int *)((int)pvVar10 + 0x4c) + (uint)uVar1 * 8 + 4) +
+                            (uint)*(ushort *)((int)pvVar7 + 0x2c)) * 8 + 0xb4;
+                    goto LAB_00537180;
+                  }
+                  uVar1 = uVar1 + 1;
+                } while (uVar1 < *(ushort *)((int)pvVar10 + 0xaa));
+              }
+              iVar2 = func_0x00b8bcb4(tween);
+LAB_00537180:
+              uVar5 = *(undefined4 *)(iVar2 + 4);
+            }
+            else {
+              uVar5 = *(undefined4 *)
+                       ((int)tween->klass + (uint)*(ushort *)((int)pvVar7 + 0x2c) * 8 + 0xb8);
+            }
+            puVar6 = (undefined4 *)func_0x00ba7a8c(uVar5,pvVar7);
+            UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+          }
+          else {
+            uVar9 = (uint)*(ushort *)((int)pvVar7 + 0x2c);
+            if (iVar3 == 1) {
+              iVar2 = func_0x00bd1ce0(pvVar7);
+              pvVar7 = tween->klass;
+              if (*(ushort *)((int)pvVar7 + 0xaa) != 0) {
+                uVar1 = 0;
+                do {
+                  if (*(int *)(*(int *)((int)pvVar7 + 0x4c) + (uint)uVar1 * 8) == iVar2) {
+                    puVar6 = (undefined4 *)
+                             ((int)pvVar7 +
+                             (*(int *)(*(int *)((int)pvVar7 + 0x4c) + (uint)uVar1 * 8 + 4) + uVar9)
+                             * 8 + 0xb4);
+                    goto LAB_005371d8;
+                  }
+                  uVar1 = uVar1 + 1;
+                } while (uVar1 < *(ushort *)((int)pvVar7 + 0xaa));
+              }
+              puVar6 = (undefined4 *)func_0x00b8bcb4(tween,iVar2,uVar9);
+LAB_005371d8:
+              UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+              puVar6 = (undefined4 *)puVar6[1];
+            }
+            else {
+              UNRECOVERED_JUMPTABLE = *(code **)((int)tween->klass + uVar9 * 8 + 0xb4);
+              puVar6 = *(undefined4 **)((int)tween->klass + uVar9 * 8 + 0xb8);
+            }
+          }
+                    /* WARNING: Could not recover jumptable at 0x005371e8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+          (*UNRECOVERED_JUMPTABLE)(tween,puVar6);
+          return;
+        }
+      }
+                    /* WARNING: Could not recover jumptable at 0x0053702c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*UNRECOVERED_JUMPTABLE)(tween,pvVar7);
+      return;
+    }
+    if (uVar1 != 0xffff) {
+      if (piVar8 != (int *)0x0) {
+        uVar1 = (ushort)*(byte *)(*piVar8 + 0x95);
+      }
+      if ((piVar8 == (int *)0x0 || (uVar1 & 1) == 0) && (__this->invoke_impl != (void *)0x0)) {
+        iVar2 = func_0x00bd1c68(pvVar7);
+        func_0x00bd1ce0(pvVar7);
+        iVar3 = func_0x00b89e38();
+        if (iVar2 == 1) {
+          if (iVar3 == 1) {
+            iVar2 = *piVar8;
+            if (*(ushort *)(iVar2 + 0xaa) != 0) {
+              uVar1 = 0;
+              do {
+                if (*(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar1 * 8) ==
+                    *(int *)((int)pvVar7 + 0xc)) {
+                  iVar2 = iVar2 + (*(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar1 * 8 + 4) +
+                                  (uint)*(ushort *)((int)pvVar7 + 0x2c)) * 8 + 0xb4;
+                  goto LAB_00537154;
+                }
+                uVar1 = uVar1 + 1;
+              } while (uVar1 < *(ushort *)(iVar2 + 0xaa));
+            }
+            iVar2 = func_0x00b8bcb4(piVar8);
+LAB_00537154:
+            uVar5 = *(undefined4 *)(iVar2 + 4);
+          }
+          else {
+            uVar5 = *(undefined4 *)(*piVar8 + (uint)*(ushort *)((int)pvVar7 + 0x2c) * 8 + 0xb8);
+          }
+          puVar6 = (undefined4 *)func_0x00ba7a8c(uVar5,pvVar7);
+          UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+        }
+        else {
+          uVar9 = (uint)*(ushort *)((int)pvVar7 + 0x2c);
+          if (iVar3 == 1) {
+            iVar2 = func_0x00bd1ce0(pvVar7);
+            iVar3 = *piVar8;
+            if (*(ushort *)(iVar3 + 0xaa) != 0) {
+              uVar1 = 0;
+              do {
+                if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar1 * 8) == iVar2) {
+                  puVar6 = (undefined4 *)
+                           (iVar3 + (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar1 * 8 + 4) + uVar9)
+                                    * 8 + 0xb4);
+                  goto LAB_005371ac;
+                }
+                uVar1 = uVar1 + 1;
+              } while (uVar1 < *(ushort *)(iVar3 + 0xaa));
+            }
+            puVar6 = (undefined4 *)func_0x00b8bcb4(piVar8,iVar2,uVar9);
+LAB_005371ac:
+            UNRECOVERED_JUMPTABLE = (code *)*puVar6;
+            puVar6 = (undefined4 *)puVar6[1];
+          }
+          else {
+            iVar2 = *piVar8 + uVar9 * 8;
+            UNRECOVERED_JUMPTABLE = *(code **)(iVar2 + 0xb4);
+            puVar6 = *(undefined4 **)(iVar2 + 0xb8);
+          }
+        }
+                    /* WARNING: Could not recover jumptable at 0x005371c0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        (*UNRECOVERED_JUMPTABLE)(piVar8,tween,puVar6);
+        return;
+      }
+    }
+    piVar4 = piVar8;
   }
-  VectorRoundHalvingAdd(in_d3,in_d31,2,1);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr1,in_cr1,in_cr1);
-  *(short *)(unaff_pc + -0x1e5fc000) = (short)unaff_pc;
-  *piVar2 = (int)tween << 0xb;
-  piVar2[1] = (int)tween;
-  piVar2[2] = -0x1e5fc000;
-  piVar2[3] = (uint)bVar1;
-  piVar2[4] = iVar4;
-  coprocessor_movefromRt(10,5,0,in_cr0,in_cr6);
-  coprocessor_store(0,in_cr0,0xe1a04010);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+                    /* WARNING: Could not recover jumptable at 0x00537018. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(piVar4,tween,pvVar7);
+  return;
 }

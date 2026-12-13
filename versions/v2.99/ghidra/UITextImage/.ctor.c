@@ -2,15 +2,54 @@
 // void UITextImage___ctor (UITextImage_o* __this, const MethodInfo* method);
 // RVA 0x5223dc
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITextImage::_ctor(UITextImage *__this,void *method)
 
 {
-  int unaff_r6;
+  FrUIText *__this_00;
+  float *pfVar1;
+  float fVar2;
+  int iVar3;
+  float fVar4;
+  float fVar5;
+  float fStack_18;
+  float fStack_14;
   
-                    /* WARNING: Could not recover jumptable at 0x00532902. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(unaff_r6 + 0x10))(0xe79f1001);
+  if (cRam00e7319d == '\0') {
+    func_0x00b9583c(0x2ef0);
+    method = (void *)0x1;
+    cRam00e7319d = '\x01';
+  }
+  __this_00 = (FrUIText *)func_0x00bcd2dc(_DAT_00e651dc,method);
+  FrUIText::_ctor(__this_00,(void *)0x0);
+  __this->m_Text = __this_00;
+  if (((*(byte *)(_DAT_00e65188 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65188 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pfVar1 = *(float **)(_DAT_00e65188 + 0x50);
+  fVar4 = pfVar1[1];
+  fVar5 = pfVar1[2];
+  fVar2 = pfVar1[3];
+  (__this->m_NormalColor).r = *pfVar1;
+  (__this->m_NormalColor).g = fVar4;
+  (__this->m_NormalColor).b = fVar5;
+  (__this->m_NormalColor).a = fVar2;
+  iVar3 = *(int *)(_DAT_00e65188 + 0x50);
+  fVar4 = *(float *)(iVar3 + 0x14);
+  fVar5 = *(float *)(iVar3 + 0x18);
+  fVar2 = *(float *)(iVar3 + 0x1c);
+  (__this->m_PressedColor).r = *(float *)(iVar3 + 0x10);
+  (__this->m_PressedColor).g = fVar4;
+  (__this->m_PressedColor).b = fVar5;
+  (__this->m_PressedColor).a = fVar2;
+  if (((*(byte *)(_DAT_00e6449c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6449c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector2::get_zero(&fStack_18,(void *)0x0);
+  (__this->m_offset).x = fStack_18;
+  (__this->m_offset).y = fStack_14;
+  UIImage::_ctor((UIImage *)__this,(void *)0x0);
   return;
 }

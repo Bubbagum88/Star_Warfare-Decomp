@@ -7,5 +7,6 @@
 void EnemyBoss::IncreaseAttackCount(EnemyBoss *__this,void *method)
 
 {
+  __this->attackCount = __this->attackCount + 1;
   return;
 }

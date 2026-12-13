@@ -2,19 +2,18 @@
 // bool MiniJSON__lastDecodeSuccessful (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0xb10cd4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool MiniJSON::lastDecodeSuccessful(void *__this,void *method)
 
 {
-  int in_r2;
-  undefined2 unaff_r4;
-  int unaff_r5;
-  
-  *(undefined2 *)(lastDecodeSuccessful + 6) = unaff_r4;
-  *(undefined2 *)(in_r2 + 4) = unaff_r4;
-  *(undefined2 *)(unaff_r5 + 2) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e760d5 == '\0') {
+    func_0x00b9583c(0x1b4b);
+    cRam00e760d5 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64f9c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64f9c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return **(int **)(_DAT_00e64f9c + 0x50) == -1;
 }

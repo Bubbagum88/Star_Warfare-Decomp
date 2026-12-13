@@ -2,15 +2,13 @@
 // bool Enemy__CouldMakeNextAttack (Enemy_o* __this, const MethodInfo* method);
 // RVA 0x21aa5c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Enemy::CouldMakeNextAttack(Enemy *__this,void *method)
 
 {
-  undefined2 *unaff_r4;
+  float extraout_r0;
   
-  *unaff_r4 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  return __this->attackFrequency <= extraout_r0 - __this->lastAttackTime;
 }

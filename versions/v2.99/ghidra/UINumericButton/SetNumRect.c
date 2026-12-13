@@ -7,18 +7,16 @@
 void UINumericButton::SetNumRect(UINumericButton *__this,UnityEngine_Rect rect,void *method)
 
 {
-  int *extraout_r2;
-  int extraout_r3;
-  int unaff_r6;
-  int unaff_r8;
+  UINumeric *__this_00;
+  undefined1 extraout_var [12];
   
-  func_0x005664e0(rect.m_XMin,__this);
-  *(undefined4 *)(extraout_r3 + 0x30) = 0;
-  do {
-    extraout_r2[7] = (int)extraout_r2;
-  } while (unaff_r6 << 1 == 0 || unaff_r6 << 1 < 0 != SCARRY4(unaff_r8 << 8,0x4270ad));
-  *extraout_r2 = unaff_r6 << 3;
-  extraout_r2[1] = extraout_r3;
-  extraout_r2[2] = unaff_r6;
+  __this_00 = __this->m_num;
+  if (__this_00 == (UINumeric *)0x0) {
+    rect.m_XMin = (float)func_0x00bbf674();
+    rect.m_YMin = (float)extraout_var._0_4_;
+    rect.m_Width = (float)extraout_var._4_4_;
+    rect.m_Height = (float)extraout_var._8_4_;
+  }
+  UINumeric::set_Rect(__this_00,rect,method);
   return;
 }

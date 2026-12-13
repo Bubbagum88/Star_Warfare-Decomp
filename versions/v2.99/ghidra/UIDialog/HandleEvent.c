@@ -10,50 +10,71 @@ void UIDialog::HandleEvent
                void *method)
 
 {
-  bool bVar1;
-  UnityEngine_GameObject *go;
-  float extraout_r0;
-  void *extraout_r0_00;
-  UnityEngine_Behaviour *unaff_r4;
-  void *unaff_r5;
-  undefined1 unaff_r11;
-  float extraout_s0;
-  float fVar2;
-  void *pvVar3;
+  int iVar1;
+  undefined4 *puVar2;
+  undefined4 uVar3;
+  int iVar4;
+  int *piVar5;
+  ushort uVar6;
+  code *pcVar7;
+  uint in_fpscr;
+  undefined8 uVar8;
+  undefined4 in_stack_00000000;
   
-  software_hlt(0x1b);
-  *(undefined1 *)(command + 0x13) = unaff_r11;
-  func_0x00b9583c(*(undefined4 *)((int)method * 0x40));
-  uRam00e72f2d = 1;
-  bVar1 = UnityEngine.Behaviour::get_enabled(unaff_r4,(void *)0x0);
-  if (bVar1) {
-    go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)unaff_r4,(void *)0x0);
-    if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    bVar1 = NGUITools::GetActive((void *)0x0,go,(void *)0x0);
-    if (bVar1) {
-      pvVar3 = unaff_r4[8].m_CachedPtr;
-      fVar2 = extraout_s0;
-      if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
-        fVar2 = (float)func_0x00ba83b8();
-      }
-      fVar2 = UnityEngine.Mathf::Sign((void *)0x0,fVar2,pvVar3);
-      UnityEngine.Mathf::Sign((void *)0x0,fVar2,unaff_r5);
-      bVar1 = extraout_r0 != (float)extraout_r0_00;
-      if (bVar1) {
-        unaff_r4[8].m_CachedPtr = (void *)0x0;
-      }
-      pvVar3 = extraout_r0_00;
-      if (bVar1) {
-        pvVar3 = (void *)0x0;
-      }
-      if (!bVar1) {
-        pvVar3 = unaff_r4[8].m_CachedPtr;
-      }
-      unaff_r4[8].m_CachedPtr =
-           (void *)((float)pvVar3 + (float)unaff_r4[3].m_CachedPtr * (float)unaff_r5);
-    }
+  uVar8 = CONCAT44(lparam,wparam);
+  if (cRam00e72f1e == '\0') {
+    uVar8 = func_0x00b9583c(0x2c3b);
+    cRam00e72f1e = '\x01';
   }
+  uVar3 = (undefined4)((ulonglong)uVar8 >> 0x20);
+  piVar5 = __this->m_Parent;
+  if ((UIScroller *)control == __this->m_scroller) {
+    if (piVar5 == (int *)0x0) {
+      func_0x00bbf674((int)uVar8,uVar3);
+    }
+    iVar4 = *piVar5;
+    if (*(ushort *)(iVar4 + 0xaa) != 0) {
+      uVar6 = 0;
+      do {
+        if (*(int *)(*(int *)(iVar4 + 0x4c) + (uint)uVar6 * 8) == _DAT_00e64fec) {
+          puVar2 = (undefined4 *)
+                   (iVar4 + *(int *)(*(int *)(iVar4 + 0x4c) + (uint)uVar6 * 8 + 4) * 8 + 0xbc);
+          goto LAB_004b948c;
+        }
+        uVar6 = uVar6 + 1;
+      } while (uVar6 < *(ushort *)(iVar4 + 0xaa));
+    }
+    puVar2 = (undefined4 *)func_0x00b8bcb4(piVar5,_DAT_00e64fec,1);
+LAB_004b948c:
+    pcVar7 = (code *)*puVar2;
+    uVar3 = puVar2[1];
+  }
+  else {
+    if (control == (UIControl *)0x0) {
+      uVar8 = func_0x00bbf674((int)uVar8,uVar3);
+    }
+    iVar4 = control->m_Id;
+    if (piVar5 == (int *)0x0) {
+      func_0x00bbf674((int)uVar8,(int)((ulonglong)uVar8 >> 0x20));
+    }
+    iVar1 = *piVar5;
+    method = (void *)VectorSignedToFloat(iVar4,(byte)(in_fpscr >> 0x16) & 3);
+    if (*(ushort *)(iVar1 + 0xaa) != 0) {
+      uVar6 = 0;
+      do {
+        if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8) == _DAT_00e64fec) {
+          puVar2 = (undefined4 *)
+                   (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8 + 4) * 8 + 0xbc);
+          goto LAB_004b9458;
+        }
+        uVar6 = uVar6 + 1;
+      } while (uVar6 < *(ushort *)(iVar1 + 0xaa));
+    }
+    puVar2 = (undefined4 *)func_0x00b8bcb4(piVar5,_DAT_00e64fec,1);
+LAB_004b9458:
+    pcVar7 = (code *)*puVar2;
+    uVar3 = puVar2[1];
+  }
+  (*pcVar7)(piVar5,__this,command,method,in_stack_00000000,uVar3);
   return;
 }

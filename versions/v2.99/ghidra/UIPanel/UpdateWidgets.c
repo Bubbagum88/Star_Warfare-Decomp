@@ -2,77 +2,129 @@
 // void UIPanel__UpdateWidgets (UIPanel_o* __this, const MethodInfo* method);
 // RVA 0x41ad24
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPanel::UpdateWidgets(UIPanel *__this,void *method)
 
 {
-  byte bVar1;
-  int iVar2;
-  int iVar3;
-  int unaff_r4;
-  int unaff_r5;
-  int unaff_r6;
+  bool bVar1;
+  bool bVar2;
+  uint uVar3;
   int iVar4;
-  undefined4 in_r12;
-  undefined1 *puVar5;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr7;
-  undefined1 uStack00000058;
-  undefined1 auStack_18 [8];
+  UINode *__this_00;
+  void *pvVar5;
+  undefined4 uVar6;
+  int iVar7;
+  UIWidget *item;
+  UpdateManager_DestroyEntry *item_00;
+  void *method_00;
+  void *extraout_r1;
+  System_Collections_Specialized_OrderedDictionary *pSVar8;
+  int index;
+  UIWidget *__this_01;
+  undefined4 uStack_28;
   
-  puVar5 = auStack_18;
-  iVar2 = unaff_lr + unaff_r4;
-  if (iVar2 == 0) {
-    *(int *)method = unaff_r4;
-    func_0x005295f8((int)(&uStack00000058 + unaff_r5 * 0x10) >> 0x20,
-                    (int)(&uStack00000058 + unaff_r5 * 0x10) >> 0x20);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  uVar3 = (uint)bRam00e72dd5;
+  if (uVar3 == 0) {
+    func_0x00b9583c(0x2dc2);
+    uVar3 = 0xa4806d;
+    method = (void *)0x1;
+    bRam00e72dd5 = 1;
   }
-  *(char *)((int)method + 1) = (char)unaff_r4;
-  iVar3 = (int)__this >> 0x16;
-  while( true ) {
-    *(char *)(unaff_r5 + 0x1b) = (char)iVar2;
-    iVar2 = (int)method * 0x100000;
-    *(int *)(iVar2 + 0x18) = iVar2;
-    *(undefined1 *)((int)method * 0x500000) = 0;
-    *(undefined2 *)((int)&__this[1].mClipRange.w + unaff_r5 + 3) = 0;
-    *(undefined2 *)(unaff_r6 + iVar2) = 0;
-    if (((uint)method & 0x400) != 0 && ((uint)method & 0x3ff) != 0) break;
-    iVar4 = *(int *)(puVar5 + 0x1f0);
-    *(undefined2 *)((int)__this * 2) = 0;
-    *(undefined2 *)(unaff_r6 + iVar3) = 0;
-    *(undefined2 *)(iVar2 + iVar3) = 0;
-    *(short *)(iVar4 + (int)method * 0x400000) = (short)(((uint)method & 0xfff) >> 3);
-    unaff_r6 = unaff_r6 + 0xc4;
-    bVar1 = *(byte *)(iVar3 + 0x1a);
-    method = (void *)((uint)bVar1 << 2);
-    *(undefined4 *)(puVar5 + -4) = 0x42bb9a;
-    *(undefined1 **)(puVar5 + -8) = puVar5;
-    *(undefined4 *)(puVar5 + -0xc) = in_r12;
-    *(uint *)(puVar5 + -0x10) = (uint)bVar1;
-    *(UIPanel **)(puVar5 + -0x14) = __this;
-    *(int *)(puVar5 + -0x18) = iVar3;
-    puVar5 = puVar5 + -0x18;
-    coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-    coprocessor_movefromRt(0,7,4,in_cr1,in_cr7);
-    iVar2 = 0;
-    *(undefined1 *)(iVar3 + 0x1c) = 0;
-    unaff_r5 = unaff_r5 + 0xfc;
+  pSVar8 = __this->mChildren;
+  if (pSVar8 == (System_Collections_Specialized_OrderedDictionary *)0x0) {
+    func_0x00bbf674(uVar3,method);
   }
-  coprocessor_load(0,in_cr0,unaff_r5 + 0x19c);
-  iVar3 = *(int *)(iVar2 + 8);
-  iVar2 = *(int *)(iVar2 + 0xc);
-  *(int *)(puVar5 + (int)method * 0x400000) = iVar3;
-  *(short *)(iVar3 + iVar2) = (short)(puVar5 + (int)method * 0x400000);
-  *(undefined4 *)(puVar5 + -4) = 0x42c77a;
-  *(undefined1 **)(puVar5 + -8) = puVar5;
-  *(undefined4 *)(puVar5 + -0xc) = in_r12;
-  *(int *)(puVar5 + -0x10) = iVar3;
+  iVar4 = System.Collections.Specialized.OrderedDictionary::get_Count(pSVar8,(void *)0x0);
+  if (0 < iVar4) {
+    index = 0;
+    do {
+      pSVar8 = __this->mChildren;
+      if (pSVar8 == (System_Collections_Specialized_OrderedDictionary *)0x0) {
+        func_0x00bbf674();
+      }
+      __this_00 = System.Collections.Specialized.OrderedDictionary::get_Item
+                            (pSVar8,index,(void *)0x0);
+      if (__this_00 == (UINode *)0x0) {
+LAB_0042ae5c:
+        func_0x00bbf674();
+        __this_01 = pURam00000010;
+        func_0x00bbf674();
+        __this_00 = (UINode *)0x0;
+        bVar1 = true;
+        method_00 = extraout_r1;
+      }
+      else {
+        pvVar5 = __this_00->klass;
+        if (((uint)*(byte *)((int)pvVar5 + 0xac) < (uint)*(byte *)((int)_DAT_00e65ce0 + 0xac)) ||
+           (method_00 = *(void **)(*(int *)((int)pvVar5 + 0x58) +
+                                   (uint)*(byte *)((int)_DAT_00e65ce0 + 0xac) * 4 + -4),
+           method_00 != _DAT_00e65ce0)) {
+          func_0x00bec858(&uStack_28,*(undefined4 *)((int)pvVar5 + 0x18));
+          uVar6 = func_0x00bc0478(uStack_28);
+          func_0x00bbf534(uVar6,0);
+          func_0x00bf260c(&uStack_28);
+          goto LAB_0042ae5c;
+        }
+        __this_01 = __this_00->widget;
+        bVar1 = false;
+      }
+      iVar7 = UINode::get_visibleFlag(__this_00,method_00);
+      if (iVar7 == 1) {
+        if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        bVar2 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,(UnityEngine_Object *)__this_01,(UnityEngine_Object *)0x0,
+                           (void *)0x0);
+        if (bVar2) {
+          if (bVar1) {
+            func_0x00bbf674();
+          }
+          bVar2 = __this->generateNormals;
+          iVar7 = __this_00->changeFlag;
+          if (__this_01 == (UIWidget *)0x0) {
+            func_0x00bbf674();
+          }
+          bVar2 = UIWidget::UpdateGeometry
+                            (__this_01,__this,&__this->mWorldToLocal,iVar7 == 1,bVar2 != false,
+                             (void *)0x0);
+          if (bVar2) {
+            pvVar5 = __this->mChanged;
+            if (__this_01 == (UIWidget *)0x0) {
+              func_0x00bbf674();
+            }
+            item = (UIWidget *)
+                   (**(code **)((int)__this_01->klass + 0xd4))
+                             (__this_01,*(undefined4 *)((int)__this_01->klass + 0xd8));
+            if (pvVar5 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            bVar2 = BetterList<UIWidget>::Contains(pvVar5,item,_DAT_00e696b8);
+            if (!bVar2) {
+              pvVar5 = __this->mChanged;
+              if (__this_01 == (UIWidget *)0x0) {
+                func_0x00bbf674();
+              }
+              item_00 = (UpdateManager_DestroyEntry *)
+                        (**(code **)((int)__this_01->klass + 0xd4))
+                                  (__this_01,*(undefined4 *)((int)__this_01->klass + 0xd8));
+              if (pvVar5 == (void *)0x0) {
+                func_0x00bbf674();
+              }
+              BetterList<UpdateManager.DestroyEntry>::Add(pvVar5,item_00,_DAT_00e696bc);
+              __this->mChangedLastFrame = true;
+            }
+          }
+        }
+      }
+      if (bVar1) {
+        func_0x00bbf674();
+      }
+      index = index + 1;
+      __this_00->changeFlag = 0;
+    } while (index < iVar4);
+  }
   return;
 }

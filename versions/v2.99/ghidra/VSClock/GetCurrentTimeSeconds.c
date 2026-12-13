@@ -2,19 +2,16 @@
 // int32_t VSClock__GetCurrentTimeSeconds (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x2c5e98
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int VSClock::GetCurrentTimeSeconds(VSClock *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
+  int iVar1;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,1,0,in_cr0,in_cr2,in_cr1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  iVar1 = (int)__this->currentTime + 1;
+  if (__this->currentTime < 0.5) {
+    iVar1 = 0;
+  }
+  return iVar1;
 }

@@ -2,9 +2,6 @@
 // void UISliderTab__SetScroller (UISliderTab_o* __this, float min, float max, float spacing, UnityEngine_Rect_o rct, const MethodInfo* method);
 // RVA 0x50e0e4
 
-/* WARNING: Removing unreachable block (ram,0x0051e47c) */
-/* WARNING: Removing unreachable block (ram,0x0051e484) */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderTab::SetScroller
@@ -12,70 +9,72 @@ void UISliderTab::SetScroller
                void *method)
 
 {
-  byte bVar1;
-  int iVar2;
-  int in_r2;
-  undefined4 *unaff_r4;
-  void *pvVar3;
-  int unaff_r8;
-  undefined4 unaff_r9;
+  UnityEngine_Rect value;
+  UIScroller *pUVar1;
   float extraout_s0;
   float extraout_s0_00;
+  float fVar2;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 uVar3;
   float extraout_s1;
   float extraout_s1_00;
+  float max_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 uVar4;
   float extraout_s2;
   float extraout_s2_00;
-  float fVar4;
+  float spacing_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 uVar5;
   float extraout_s3;
   float extraout_s3_00;
-  float fVar5;
-  float extraout_s4;
-  float extraout_s4_00;
-  float fVar6;
-  float extraout_s5;
-  float extraout_s5_00;
-  float fVar7;
-  float extraout_s6;
-  float extraout_s6_00;
-  undefined1 auStack_18 [8];
+  void *in_stack_00000000;
   
-  fVar7 = rct.m_Height;
-  fVar6 = rct.m_Width;
-  fVar5 = rct.m_YMin;
-  fVar4 = rct.m_XMin;
-  while (iVar2 = func_0x0097fc68(min,max,spacing,fVar4,fVar5,fVar6,fVar7,in_r2 << 2,*unaff_r4),
-        iVar2 != 0) {
-    iVar2 = func_0x0097fd2c(in_r2 << 2,uRame1a01005);
-    min = extraout_s0;
-    max = extraout_s1;
-    spacing = extraout_s2;
-    fVar4 = extraout_s3;
-    fVar5 = extraout_s4;
-    fVar6 = extraout_s5;
-    fVar7 = extraout_s6;
-    if (iVar2 == 0) {
-      func_0x00bbf674();
-      min = extraout_s0_00;
-      max = extraout_s1_00;
-      spacing = extraout_s2_00;
-      fVar4 = extraout_s3_00;
-      fVar5 = extraout_s4_00;
-      fVar6 = extraout_s5_00;
-      fVar7 = extraout_s6_00;
-    }
-    *(undefined4 *)(iVar2 + 0x38) = unaff_r9;
-  }
-  func_0x0097fc48(auStack_18,_DAT_00e698e0);
-  pvVar3 = *(void **)(unaff_r8 + 100);
-  bVar1 = *(byte *)(unaff_r8 + 0x50);
-  if (pvVar3 == (void *)0x0) {
+  pUVar1 = __this->m_scroller;
+  if (pUVar1 == (UIScroller *)0x0) {
     func_0x00bbf674();
   }
-  pvVar3 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                     (pvVar3,(uint)bVar1,_DAT_00e698e4);
-  if (pvVar3 == (void *)0x0) {
+  UIScroller::set_Loop(pUVar1,false,(void *)0x0);
+  pUVar1 = __this->m_scroller;
+  if (pUVar1 == (UIScroller *)0x0) {
     func_0x00bbf674();
   }
-  *(undefined4 *)((int)pvVar3 + 0x38) = 1;
+  UIScroller::set_NegativeDir(pUVar1,false,(void *)0x0);
+  pUVar1 = __this->m_scroller;
+  fVar2 = extraout_s0;
+  max_00 = extraout_s1;
+  spacing_00 = extraout_s2;
+  if (pUVar1 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+    fVar2 = extraout_s0_00;
+    max_00 = extraout_s1_00;
+    spacing_00 = extraout_s2_00;
+  }
+  UIScroller::SetScroller(pUVar1,0,fVar2,max_00,spacing_00,method);
+  pUVar1 = __this->m_scroller;
+  uVar3 = extraout_s0_01;
+  uVar4 = extraout_s1_01;
+  uVar5 = extraout_s2_01;
+  fVar2 = extraout_s3;
+  if (pUVar1 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+    uVar3 = extraout_s0_02;
+    uVar4 = extraout_s1_02;
+    uVar5 = extraout_s2_02;
+    fVar2 = extraout_s3_00;
+  }
+  value.m_YMin = (float)uVar4;
+  value.m_XMin = (float)uVar3;
+  value.m_Width = (float)uVar5;
+  value.m_Height = fVar2;
+  UIControl::set_Rect((UIControl *)pUVar1,value,in_stack_00000000);
+  pUVar1 = __this->m_scroller;
+  if (pUVar1 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1->m_Parent = __this;
   return;
 }

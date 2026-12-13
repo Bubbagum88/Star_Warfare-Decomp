@@ -2,20 +2,33 @@
 // void UIRoot__Awake (UIRoot_o* __this, const MethodInfo* method);
 // RVA 0x422da4
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIRoot::Awake(UIRoot *__this,void *method)
 
 {
-  undefined1 *puVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr13;
+  UnityEngine_Transform *pUVar1;
+  void *__this_00;
   
-  do {
-    puVar1 = (undefined1 *)coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-    coprocessor_store(0,in_cr13,0xa400ad);
-    *puVar1 = (char)method;
-    *(undefined1 **)puVar1 = puVar1;
-  } while( true );
+  if (cRam00e72e09 == '\0') {
+    func_0x00b9583c(0x2df8);
+    cRam00e72e09 = '\x01';
+  }
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->mTrans = pUVar1;
+  if (((*(byte *)(_DAT_00e65634 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65634 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = (void *)**(undefined4 **)(_DAT_00e65634 + 0x50);
+  if (__this_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Collections.Generic.List<Renderer>::Add
+            (__this_00,(UnityEngine_Renderer *)__this,_DAT_00e6975c);
+  if (__this->automatic != false) {
+    __this->scalingStyle = 0;
+    __this->automatic = false;
+  }
+  return;
 }

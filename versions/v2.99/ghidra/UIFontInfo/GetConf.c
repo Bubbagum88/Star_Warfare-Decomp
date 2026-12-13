@@ -7,9 +7,5 @@
 UnityEngine_TextAsset * UIFontInfo::GetConf(UIFontInfo *__this,void *method)
 
 {
-  code *pcVar1;
-  
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(8,0x4d1048);
-  (*pcVar1)();
+  return __this->m_Conf;
 }

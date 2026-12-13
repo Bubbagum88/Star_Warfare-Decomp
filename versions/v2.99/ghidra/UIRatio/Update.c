@@ -2,17 +2,15 @@
 // void UIRatio__Update (UIRatio_o* __this, const MethodInfo* method);
 // RVA 0x422958
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIRatio::Update(UIRatio *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  
-  uRamcb3e0318 = 0xe59f018c;
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (__this->refresh == false) {
+    return;
+  }
+  CalculateRatio(__this,method);
+  __this->refresh = false;
+  return;
 }

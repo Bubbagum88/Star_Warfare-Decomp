@@ -2,28 +2,25 @@
 // void UISliderTag___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x510d30
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderTag::_cctor(void *__this,void *method)
 
 {
-  int iVar1;
-  uint unaff_r7;
-  int unaff_r10;
-  int in_r12;
-  undefined1 *puVar2;
-  int aiStack_20 [4];
-  undefined1 auStack_10 [8];
+  System_Array *array;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
   
-  iVar1 = -0x1a72effc;
-  puVar2 = auStack_10;
-  do {
-    *(undefined4 *)(puVar2 + -4) = 0x5215aa;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(int *)(puVar2 + -0xc) = in_r12;
-    *(int *)(puVar2 + -0x10) = iVar1;
-    puVar2 = puVar2 + -0x10;
-    in_r12 = unaff_r10 + in_r12 * 0x40;
-    iVar1 = (unaff_r7 >> 0x19) + 1;
-  } while( true );
+  if (cRam00e73156 == '\0') {
+    func_0x00b9583c(0x2e9a);
+    cRam00e73156 = '\x01';
+  }
+  uStack_14 = 5;
+  uStack_18 = 1;
+  array = (System_Array *)func_0x00bd2970(_DAT_00e63d28,&uStack_18,0);
+  System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+            ((void *)0x0,array,_DAT_00e6bbfc,(void *)0x0);
+  **(undefined4 **)(_DAT_00e651f0 + 0x50) = array;
+  return;
 }

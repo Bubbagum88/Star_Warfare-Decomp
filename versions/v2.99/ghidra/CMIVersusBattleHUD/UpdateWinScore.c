@@ -2,25 +2,119 @@
 // void CMIVersusBattleHUD__UpdateWinScore (CMIVersusBattleHUD_o* __this, const MethodInfo* method);
 // RVA 0x25936c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CMIVersusBattleHUD::UpdateWinScore(CMIVersusBattleHUD *__this,void *method)
 
 {
-  int iVar1;
-  int in_r3;
+  Res2DManager *pRVar1;
+  undefined4 uVar2;
+  GameApp *pGVar3;
+  GameWorld *pGVar4;
+  VSBattleInformation *__this_00;
+  Lobby *__this_01;
+  System_String *pSVar5;
+  System_String *str2;
+  void *pvVar6;
+  UnitUI *ui;
+  int iVar7;
+  UINumeric *__this_02;
+  int iStack_28;
+  short sStack_22;
   
-  *(char *)&__this->klass = (char)__this;
-  iVar1 = (int)__this * 8;
-  *(int *)(iVar1 + 0x20) = iVar1;
-                    /* WARNING: Read-only address (ram,0x009a4c52) is written */
-  _UNK_009a4c52 = 0x4c30;
-                    /* WARNING: Read-only address (ram,0x0026932c) is written */
-  _UNK_0026932c = 0x4c30;
-  *(undefined2 *)(iVar1 + 0x18) = 0x4c30;
-  *(undefined2 *)(in_r3 + 0x16) = 0x4c30;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e726f0 == '\0') {
+    func_0x00b9583c(0x832);
+    cRam00e726f0 = '\x01';
+  }
+  sStack_22 = 0;
+  iStack_28 = 0;
+  pRVar1 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar1 == (Res2DManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar6 = pRVar1->vUI;
+  if (pvVar6 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(int *)((int)pvVar6 + 0xc) == 0) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  ui = *(UnitUI **)((int)pvVar6 + 0x10);
+  if (ui != (UnitUI *)0x0) {
+    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar3 == (GameApp *)0x0) {
+      func_0x00bbf674();
+    }
+    pGVar4 = GameApp::GetGameWorld(pGVar3,(void *)0x0);
+    if (pGVar4 != (GameWorld *)0x0) {
+      if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      pGVar3 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+      if (pGVar3 == (GameApp *)0x0) {
+        func_0x00bbf674();
+      }
+      pGVar4 = GameApp::GetGameWorld(pGVar3,(void *)0x0);
+      if (pGVar4 == (GameWorld *)0x0) {
+        func_0x00bbf674();
+      }
+      __this_00 = GameWorld::get_BattleInfo(pGVar4,(void *)0x0);
+      if (__this_00 != (VSBattleInformation *)0x0) {
+        if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        __this_01 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+        if (__this_01 == (Lobby *)0x0) {
+          func_0x00bbf674();
+        }
+        sStack_22 = Lobby::get_WinValue(__this_01,(void *)0x0);
+        pvVar6 = VSBattleInformation::get_TeamScores(__this_00,(void *)0x0);
+        if (pvVar6 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        if (*(int *)((int)pvVar6 + 0xc) == 0) {
+          uVar2 = func_0x00bc04b4();
+          func_0x00bbf534(uVar2,0);
+        }
+        iVar7 = *(int *)((int)pvVar6 + 0x10);
+        iStack_28 = iVar7;
+        pvVar6 = VSBattleInformation::get_TeamScores(__this_00,(void *)0x0);
+        if (pvVar6 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        if (*(uint *)((int)pvVar6 + 0xc) < 2) {
+          uVar2 = func_0x00bc04b4();
+          func_0x00bbf534(uVar2,0);
+        }
+        if (iVar7 < *(int *)((int)pvVar6 + 0x14)) {
+          pvVar6 = VSBattleInformation::get_TeamScores(__this_00,(void *)0x0);
+          if (pvVar6 == (void *)0x0) {
+            func_0x00bbf674();
+          }
+          if (*(uint *)((int)pvVar6 + 0xc) < 2) {
+            uVar2 = func_0x00bc04b4();
+            func_0x00bbf534(uVar2,0);
+          }
+          iStack_28 = *(int *)((int)pvVar6 + 0x14);
+        }
+        __this_02 = __this->mWinValueNumeric;
+        pSVar5 = (System_String *)func_0x00891a7c(&iStack_28,0);
+        str2 = (System_String *)func_0x00899b50(&sStack_22,0);
+        if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        pSVar5 = System.String::Concat((void *)0x0,pSVar5,_DAT_00e6c5c8,str2,(void *)0x0);
+        if (__this_02 == (UINumeric *)0x0) {
+          func_0x00bbf674();
+        }
+        UINumeric::SetNumeric(__this_02,ui,5,pSVar5,(void *)0x0);
+      }
+    }
+  }
+  return;
 }

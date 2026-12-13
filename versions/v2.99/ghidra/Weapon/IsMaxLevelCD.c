@@ -7,13 +7,23 @@
 bool Weapon::IsMaxLevelCD(Weapon *__this,void *method)
 
 {
-  int unaff_r5;
-  int unaff_r6;
-  undefined4 in_cr0;
+  int iVar1;
+  WeaponConfig *pWVar2;
+  UpgradeConfig *pUVar3;
+  uint in_fpscr;
+  float fVar4;
+  undefined8 uVar5;
   
-                    /* WARNING: Read-only address (ram,0x002e2db0) is written */
-  iRam002e2db0 = unaff_r6 * 9;
-  coprocessor_store(0,in_cr0,(uint)((int)((uint)*(ushort *)(unaff_r5 + 0x28) * 0x100001) >> 0x20) >>
-                             8);
-  return (bool)(((char)(*(ushort *)(unaff_r5 + 0x28) / 0x10) >> 7) + '\x1c');
+  uVar5 = CONCAT44(method,__this);
+  pWVar2 = __this-><WConf>k__BackingField;
+  iVar1 = __this-><FrequencyLevel>k__BackingField;
+  if (pWVar2 == (WeaponConfig *)0x0) {
+    uVar5 = func_0x00bbf674();
+  }
+  pUVar3 = pWVar2->attackRateConf;
+  if (pUVar3 == (UpgradeConfig *)0x0) {
+    func_0x00bbf674((int)uVar5,(int)((ulonglong)uVar5 >> 0x20));
+  }
+  fVar4 = (float)VectorSignedToFloat(iVar1,(byte)(in_fpscr >> 0x16) & 3);
+  return pUVar3->maxLevel <= fVar4;
 }

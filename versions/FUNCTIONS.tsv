@@ -6,8 +6,8 @@ AStarPathFinding	get_Target	1	0x3f4cdc	ok	n/a	versions/v2.97/src/Assembly-CSharp
 AchievementInfo	.ctor	1	0x3cbaa0	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementInfo.cs	implicit
 AchievementState	.ctor	1	0x3cbaa8	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
 AchievementState	AddScore	1	0x3cd60c	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
-AchievementState	CheckAchievement_Blacksmith	1	0x3cc530	no-function	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
-AchievementState	CheckAchievement_BossKiller	1	0x3cd1bc	no-function	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
+AchievementState	CheckAchievement_Blacksmith	1	0x3cc530	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
+AchievementState	CheckAchievement_BossKiller	1	0x3cd1bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
 AchievementState	CheckAchievement_Combo	1	0x3cccc8	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
 AchievementState	CheckAchievement_Debugger	1	0x3cc7f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
 AchievementState	CheckAchievement_FirstLevel	1	0x3cda08	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
@@ -42,7 +42,7 @@ AchievementState	SubmitAllToGameCenter	1	0x3cbcf4	ok	n/a	versions/v2.97/src/Asse
 AchievementState	SubmitScore	1	0x3cbcd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
 AchievementState	TeamKillEnemy	1	0x3cc8cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
 AchievementState	WasteMoney	1	0x3ccf5c	ok	n/a	versions/v2.97/src/Assembly-CSharp/AchievementState.cs	yes
-ActiveAnimation	.ctor	1	0x3cdd58	no-function	n/a	versions/v2.97/src/Assembly-CSharp/ActiveAnimation.cs	implicit
+ActiveAnimation	.ctor	1	0x3cdd58	ok	n/a	versions/v2.97/src/Assembly-CSharp/ActiveAnimation.cs	implicit
 ActiveAnimation	Play	1	0x3cef8c	ok	n/a	versions/v2.97/src/Assembly-CSharp/ActiveAnimation.cs	yes
 ActiveAnimation	Play	2	0x3cf640	ok	n/a	versions/v2.97/src/Assembly-CSharp/ActiveAnimation.cs	yes
 ActiveAnimation	Play	3	0x3cf948	ok	n/a	versions/v2.97/src/Assembly-CSharp/ActiveAnimation.cs	yes
@@ -223,26 +223,26 @@ AnimationString	GetFlyAniString	1	0x3e7b38	ok	n/a	versions/v2.97/src/Assembly-CS
 AnimationTestScript	.ctor	1	0x3e866c	ok	n/a	versions/v2.97/src/Assembly-CSharp/AnimationTestScript.cs	implicit
 AnimationTestScript	Start	1	0x3e8674	ok	n/a	versions/v2.97/src/Assembly-CSharp/AnimationTestScript.cs	yes
 AnimationTestScript	Update	1	0x3e8678	ok	n/a	versions/v2.97/src/Assembly-CSharp/AnimationTestScript.cs	yes
-AntiCracking	.ctor	1	0x3e87a0	failed	n/a	versions/v2.97/src/Assembly-CSharp/AntiCracking.cs	implicit
+AntiCracking	.ctor	1	0x3e87a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/AntiCracking.cs	implicit
 AntiCracking	CryptBufferStr	1	0x3e87a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/AntiCracking.cs	yes
-AntiCracking	DecryptBufferStr	1	0x3e8a08	failed	n/a	versions/v2.97/src/Assembly-CSharp/AntiCracking.cs	yes
+AntiCracking	DecryptBufferStr	1	0x3e8a08	ok	n/a	versions/v2.97/src/Assembly-CSharp/AntiCracking.cs	yes
 Armor	.ctor	1	0x3e8c98	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	AddSkill	1	0x3ea6ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
-Armor	CreateArmor	1	0x3e8eb8	failed	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
+Armor	CreateArmor	1	0x3e8eb8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	GetArmorGroupID	1	0x3e8d34	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	GetArmorID	1	0x3ea7cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	GetArmorType	1	0x3ea7d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
-Armor	GetSkill	1	0x3e8d3c	failed	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
+Armor	GetSkill	1	0x3e8d3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	GetSkills	1	0x3ea818	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	LoadConfig	1	0x3e9088	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	yes
 Armor	get_BagNum	1	0x3ea840	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	get_Center	1	0x3ea7fc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
-Armor	get_Equipment	1	0x3ea7ec	failed	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
-Armor	get_Level	1	0x3ea7dc	failed	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
+Armor	get_Equipment	1	0x3ea7ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
+Armor	get_Level	1	0x3ea7dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	get_Mithril	1	0x3ea830	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	get_Name	1	0x3ea838	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	get_Price	1	0x3ea828	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
-Armor	get_UnlockLevel	1	0x3ea820	failed	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
+Armor	get_UnlockLevel	1	0x3ea820	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	set_Center	1	0x3ea80c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	set_Equipment	1	0x3ea7f4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
 Armor	set_Level	1	0x3ea7e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Armor.cs	no
@@ -342,7 +342,7 @@ AudioManager	PlaySoundAt	2	0x3fa568	ok	n/a	versions/v2.97/src/Assembly-CSharp/Au
 AudioManager	PlaySoundLoop	1	0x3f9dd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
 AudioManager	PlaySoundSingle	1	0x3da944	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
 AudioManager	PlaySoundSingle	2	0x3f9668	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
-AudioManager	PlaySoundSingleAt	1	0x3f8420	failed	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
+AudioManager	PlaySoundSingleAt	1	0x3f8420	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
 AudioManager	PlaySoundSingleAt	2	0x3fa150	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
 AudioManager	PlaySoundSingleLoop	1	0x3dd31c	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
 AudioManager	SetMusicMute	1	0x3fbd50	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioManager.cs	yes
@@ -357,7 +357,7 @@ AudioName	.cctor	1	0x3fcfac	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioName.
 AudioName	.ctor	1	0x3fcfa4	ok	n/a	versions/v2.97/src/Assembly-CSharp/AudioName.cs	implicit
 AutoBow	.ctor	1	0x3fd11c	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
 AutoBow	Attack	1	0x3fe9fc	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
-AutoBow	DamageBoothByArmor	1	0x3fd5a0	failed	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
+AutoBow	DamageBoothByArmor	1	0x3fd5a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
 AutoBow	GetAimEnemy	1	0x3fe7e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
 AutoBow	GetAimPlayer	1	0x3fe580	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
 AutoBow	GetAnimationSuffix	1	0x3fd164	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoBow.cs	yes
@@ -381,7 +381,7 @@ AutoDisableScript	OnEnable	1	0x3fec98	ok	n/a	versions/v2.97/src/Assembly-CSharp/
 AutoDisableScript	Update	1	0x3fecb8	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoDisableScript.cs	yes
 AutoNeonScript	.ctor	1	0x3fed1c	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoNeonScript.cs	implicit
 AutoNeonScript	Start	1	0x3fed24	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoNeonScript.cs	yes
-AutoNeonScript	Update	1	0x3fedd4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/AutoNeonScript.cs	yes
+AutoNeonScript	Update	1	0x3fedd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoNeonScript.cs	yes
 AutoRocketLauncher	.ctor	1	0x3fef28	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoRocketLauncher.cs	yes
 AutoRocketLauncher	Attack	1	0x3ffd74	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoRocketLauncher.cs	yes
 AutoRocketLauncher	DamageBoothByArmor	1	0x3ffca4	ok	n/a	versions/v2.97/src/Assembly-CSharp/AutoRocketLauncher.cs	yes
@@ -414,7 +414,7 @@ AvatarConfig	.ctor	1	0x24a7ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/AvatarCo
 BMFont	.ctor	1	0x250888	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	implicit
 BMFont	Clear	1	0x250ce8	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	yes
 BMFont	GetGlyph	1	0x250aa4	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	yes
-BMFont	GetGlyph	2	0x250ce0	failed	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	yes
+BMFont	GetGlyph	2	0x250ce0	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	yes
 BMFont	Trim	1	0x250d84	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	yes
 BMFont	get_baseOffset	1	0x2509dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	no
 BMFont	get_charSize	1	0x2509cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/BMFont.cs	no
@@ -468,7 +468,7 @@ BattleHUD	ResetUIWeapon	1	0x24df94	ok	n/a	versions/v2.97/src/Assembly-CSharp/Bat
 BattleHUD	SetAim	1	0x24ceec	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
 BattleHUD	SetAimOnFire	1	0x24d3c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
 BattleHUD	ShowUI	1	0x24ca0c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
-BattleHUD	Update	1	0x24bc3c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
+BattleHUD	Update	1	0x24bc3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
 BattleHUD	UpdateAimIcon	1	0x24eba0	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
 BattleHUD	UpdateAllHUD	1	0x24be7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
 BattleHUD	UpdateAllHUDWhenFinish	1	0x24beac	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleHUD.cs	yes
@@ -483,10 +483,10 @@ BattleRec250	.ctor	1	0x250414	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleRe
 BattleRec250	LoadData	1	0x250570	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleRec250.cs	yes
 BattleRec250	SaveData	1	0x250434	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleRec250.cs	yes
 BattleStateFactory	.ctor	1	0x2506ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleStateFactory.cs	yes
-BattleStateFactory	Create	1	0x250754	failed	n/a	versions/v2.97/src/Assembly-CSharp/BattleStateFactory.cs	yes
+BattleStateFactory	Create	1	0x250754	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleStateFactory.cs	yes
 BattleStateFactory	GetInstance	1	0x2506b4	ok	n/a	versions/v2.97/src/Assembly-CSharp/BattleStateFactory.cs	yes
 BoneInfoScript	.ctor	1	0x251754	ok	n/a	versions/v2.97/src/Assembly-CSharp/BoneInfoScript.cs	implicit
-BoneInfoScript	Start	1	0x25175c	failed	n/a	versions/v2.97/src/Assembly-CSharp/BoneInfoScript.cs	yes
+BoneInfoScript	Start	1	0x25175c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BoneInfoScript.cs	yes
 BoneInfoScript	Update	1	0x251864	ok	n/a	versions/v2.97/src/Assembly-CSharp/BoneInfoScript.cs	yes
 BoneName	.cctor	1	0x251870	ok	n/a	versions/v2.97/src/Assembly-CSharp/BoneName.cs	implicit
 BoneName	.ctor	1	0x251868	ok	n/a	versions/v2.97/src/Assembly-CSharp/BoneName.cs	implicit
@@ -513,22 +513,22 @@ ByteReader	get_canRead	1	0x2532d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Byte
 BytesBuffer	.ctor	1	0x25371c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	.ctor	2	0x2537a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddBool	1	0x253894	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
-BytesBuffer	AddByte	1	0x2538ac	failed	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
+BytesBuffer	AddByte	1	0x2538ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddBytes	1	0x253bc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddFloat	1	0x2537c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
-BytesBuffer	AddInt	1	0x2539d4	failed	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
+BytesBuffer	AddInt	1	0x2539d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddLong	1	0x253aa8	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddShort	1	0x253900	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddString	1	0x253c30	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	AddVector3	1	0x253b90	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	GetBytes	1	0x253e74	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
-BytesBuffer	GetIntByteLength	1	0x253dd0	failed	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
+BytesBuffer	GetIntByteLength	1	0x253dd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	GetStringByteLength	1	0x253d08	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
-BytesBuffer	ReadBool	1	0x253ecc	no-function	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
+BytesBuffer	ReadBool	1	0x253ecc	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	ReadByte	1	0x253e7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	ReadInt	1	0x253fe0	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	ReadLong	1	0x2540dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
-BytesBuffer	ReadShort	1	0x253ee4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
+BytesBuffer	ReadShort	1	0x253ee4	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	ReadString	1	0x2541d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesBuffer	ReadStringShortLength	1	0x254300	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesBuffer.cs	yes
 BytesTypeUtil	.ctor	1	0x25442c	ok	n/a	versions/v2.97/src/Assembly-CSharp/BytesTypeUtil.cs	implicit
@@ -569,7 +569,7 @@ CMIState	Load	1	0x25884c	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	y
 CMIState	ReadFromBuffer	1	0x2589f4	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	yes
 CMIState	Save	1	0x258770	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	yes
 CMIState	SetMaxKills	1	0x258bcc	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	yes
-CMIState	SetState	1	0x258a94	no-function	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	yes
+CMIState	SetState	1	0x258a94	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	yes
 CMIState	WriteToBuffer	1	0x25893c	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIState.cs	yes
 CMIVersusBattleHUD	.ctor	1	0x258ca4	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIVersusBattleHUD.cs	yes
 CMIVersusBattleHUD	AddWhoKillsWho	1	0x2592c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/CMIVersusBattleHUD.cs	yes
@@ -661,7 +661,7 @@ Configure	AddValueArray2	1	0x25b98c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Co
 Configure	AddValueSingle	1	0x25bfb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
 Configure	CountArray	1	0x25d234	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
 Configure	CountArray2	1	0x25d394	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
-Configure	CountArray2	2	0x25d3e4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
+Configure	CountArray2	2	0x25d3e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
 Configure	GetArray	1	0x25d284	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
 Configure	GetArray2	1	0x25d520	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
 Configure	GetSection	1	0x25d75c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Configure.cs	yes
@@ -699,7 +699,7 @@ CoopBattleHUD	UpdateAimIcon	1	0x25f754	ok	n/a	versions/v2.97/src/Assembly-CSharp
 CoopBattleHUD	UpdateAllHUD	1	0x25e6dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
 CoopBattleHUD	UpdateAllHUDWhenWaitingRebirth	1	0x25e708	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
 CoopBattleHUD	UpdateBossHP	1	0x260c2c	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
-CoopBattleHUD	UpdateCombo	1	0x2603ac	no-function	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
+CoopBattleHUD	UpdateCombo	1	0x2603ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
 CoopBattleHUD	UpdateEnergy	1	0x260350	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
 CoopBattleHUD	UpdateHP	1	0x25f750	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
 CoopBattleHUD	UpdateRebirthTimer	1	0x25e70c	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopBattleHUD.cs	yes
@@ -708,7 +708,7 @@ CoopHUDBattle	.ctor	1	0x252804	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUD
 CoopHUDBattle	InitEnergyMax	1	0x261e58	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
 CoopHUDBattle	OnCreate	1	0x252928	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
 CoopHUDBattle	OnDestroy	1	0x262994	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
-CoopHUDBattle	OnUpdate	1	0x252c14	no-function	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
+CoopHUDBattle	OnUpdate	1	0x252c14	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
 CoopHUDBattle	UpdateAim	1	0x261fd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
 CoopHUDBattle	UpdateCombo	1	0x261f50	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
 CoopHUDBattle	UpdateEnergy	1	0x261ef4	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopHUDBattle.cs	yes
@@ -755,10 +755,10 @@ CoopMantis	OnTouchPlayer	1	0x266f7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Co
 CoopMantis	RageForCoopDead	1	0x267d90	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	SetCoopAttackTargetPoint	1	0x262e30	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	SetCoopDiveAttackTargetPoint	1	0x262dd8	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
-CoopMantis	SetCoopFlyTimeNow	1	0x262b98	no-function	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
+CoopMantis	SetCoopFlyTimeNow	1	0x262b98	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	SetCoopIdleTimeNow	1	0x262b4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	SetCoopMantis	1	0x262c30	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
-CoopMantis	SetDefentTimeNow	1	0x262be4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
+CoopMantis	SetDefentTimeNow	1	0x262be4	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	SetDoubleSingleTimeNow	1	0x262b40	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	SetTargetPoint	1	0x262c44	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
 CoopMantis	ShowDefent	1	0x2674ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/CoopMantis.cs	yes
@@ -900,7 +900,7 @@ DampedVibration	SetParameter	1	0x3538f8	ok	n/a	versions/v2.97/src/Assembly-CShar
 DeadState	.ctor	1	0x353b18	ok	n/a	versions/v2.97/src/Assembly-CSharp/DeadState.cs	implicit
 DeadState	NextState	1	0x353b20	ok	n/a	versions/v2.97/src/Assembly-CSharp/DeadState.cs	yes
 DeadState	OnHit	1	0x353b50	ok	n/a	versions/v2.97/src/Assembly-CSharp/DeadState.cs	yes
-DebugCommands	.cctor	1	0x354768	failed	n/a		
+DebugCommands	.cctor	1	0x354768	ok	n/a		
 DebugCommands	.ctor	1	0x353b54	ok	n/a		
 DebugCommands	AddCommand	1	0x3544dc	ok	n/a		
 DebugCommands	ExecuteCommand	1	0x353ee0	ok	n/a		
@@ -921,13 +921,13 @@ DebugLogs	.ctor	1	0x3548ec	ok	n/a
 DebugLogs	AddLog	1	0x354b9c	ok	n/a		
 DebugLogs	ClearLogs	1	0x354c3c	ok	n/a		
 DebugLogs	LogCallback	1	0x354cc4	ok	n/a		
-DebugLogs	OnDestroy	1	0x354b04	failed	n/a		
+DebugLogs	OnDestroy	1	0x354b04	ok	n/a		
 DebugLogs	OnEnable	1	0x354a70	ok	n/a		
 DebugLogs	Touch	1	0x354b98	ok	n/a		
 DebugLogs	get_Instance	1	0x354978	ok	n/a		
 DebugLogs	get_Logs	1	0x354a68	ok	n/a		
 DebugLogs.Log	.ctor	1	0x354e0c	ok	n/a		
-DefentOneByOneScript	.ctor	1	0x354e14	no-function	n/a	versions/v2.97/src/Assembly-CSharp/DefentOneByOneScript.cs	implicit
+DefentOneByOneScript	.ctor	1	0x354e14	ok	n/a	versions/v2.97/src/Assembly-CSharp/DefentOneByOneScript.cs	implicit
 DefentOneByOneScript	Start	1	0x354e1c	ok	n/a	versions/v2.97/src/Assembly-CSharp/DefentOneByOneScript.cs	yes
 DefentOneByOneScript	Update	1	0x354eac	ok	n/a	versions/v2.97/src/Assembly-CSharp/DefentOneByOneScript.cs	yes
 DestoryScript	.ctor	1	0x354f5c	ok	n/a	versions/v2.97/src/Assembly-CSharp/DestoryScript.cs	implicit
@@ -1053,7 +1053,7 @@ Dragon	get_MaxGroundIdleTime	1	0x359e7c	ok	n/a	versions/v2.97/src/Assembly-CShar
 Dragon	get_MaxGroundTime	1	0x359ebc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	get_MaxShotTimes	1	0x359efc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	get_NeedLandToRage	1	0x359de4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
-Dragon	get_Probability1	1	0x359f7c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
+Dragon	get_Probability1	1	0x359f7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	get_Probability2	1	0x359fbc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	get_Probability3	1	0x359ffc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	get_Probability4	1	0x35a03c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
@@ -1068,7 +1068,7 @@ Dragon	loadParameters	1	0x35a6c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Drago
 Dragon	set_DiveTargetPos	1	0x359d64	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	set_NeedLandToRage	1	0x359dec	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
 Dragon	set_RushTargetPos	1	0x359d80	ok	n/a	versions/v2.97/src/Assembly-CSharp/Dragon.cs	no
-DragonColliderWallLandingScript	.ctor	1	0x361ae8	failed	n/a	versions/v2.97/src/Assembly-CSharp/DragonColliderWallLandingScript.cs	implicit
+DragonColliderWallLandingScript	.ctor	1	0x361ae8	ok	n/a	versions/v2.97/src/Assembly-CSharp/DragonColliderWallLandingScript.cs	implicit
 DragonColliderWallLandingScript	OnTriggerEnter	1	0x361af8	ok	n/a	versions/v2.97/src/Assembly-CSharp/DragonColliderWallLandingScript.cs	yes
 DragonColliderWallLandingScript	Start	1	0x361af0	ok	n/a	versions/v2.97/src/Assembly-CSharp/DragonColliderWallLandingScript.cs	yes
 DragonColliderWallLandingScript	Update	1	0x361af4	ok	n/a	versions/v2.97/src/Assembly-CSharp/DragonColliderWallLandingScript.cs	yes
@@ -1088,7 +1088,7 @@ DragonTouchPlayerScript	Start	1	0x362bcc	ok	n/a	versions/v2.97/src/Assembly-CSha
 DragonTouchPlayerScript	Update	1	0x362bd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/DragonTouchPlayerScript.cs	yes
 DrawArea	.ctor	1	0x362c1c	ok	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
 DrawArea	DrawCube	1	0x3637e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
-DrawArea	DrawDiamond	1	0x3632c4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
+DrawArea	DrawDiamond	1	0x3632c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
 DrawArea	DrawLine	1	0x362f38	ok	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
 DrawArea	DrawRay	1	0x362ff4	ok	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
 DrawArea	DrawRect	1	0x3630f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/DrawArea.cs	yes
@@ -1136,7 +1136,7 @@ Earthworm	LookAtTargetInNormalAttack	1	0x368ec8	ok	n/a	versions/v2.97/src/Assemb
 Earthworm	NearGround	1	0x367098	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	NeedMoveDown	1	0x36a718	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	NormalAttack	1	0x3691bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
-Earthworm	OnDead	1	0x3655ac	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
+Earthworm	OnDead	1	0x3655ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	OnHit	1	0x36e09c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	OnHitResponse	1	0x36e5c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	OnIdle	1	0x36da60	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
@@ -1149,7 +1149,7 @@ Earthworm	SetDrillIdleTimeNow	1	0x3654c8	ok	n/a	versions/v2.97/src/Assembly-CSha
 Earthworm	SetIdleTimeNow	1	0x36547c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	SetStartRushTimeNow	1	0x365560	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	SetState	1	0x3669c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
-Earthworm	SetSuperRushTimeNow	1	0x365514	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
+Earthworm	SetSuperRushTimeNow	1	0x365514	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	Shot	1	0x3683bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	Shot	2	0x368440	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
 Earthworm	StartContinuousShot	1	0x368eb0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Earthworm.cs	yes
@@ -1307,7 +1307,7 @@ Enemy	RemoveDeadBodyTimer	1	0x223f3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/E
 Enemy	SetAimEffect	1	0x2249ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
 Enemy	SetCriticalAttack	1	0x21d860	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
 Enemy	SetGravityForceTarget	1	0x224c6c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
-Enemy	SetInGrave	1	0x21ae2c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
+Enemy	SetInGrave	1	0x21ae2c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
 Enemy	SetStartGravityForceTimeNow	1	0x224c78	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
 Enemy	SetState	1	0x21d13c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
 Enemy	SlowDownEffect	1	0x224958	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
@@ -1325,7 +1325,7 @@ Enemy	get_IsElite	1	0x21a9dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	
 Enemy	get_LastTarget	1	0x21aa44	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
 Enemy	get_MaxHP	1	0x21aa14	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
 Enemy	get_RunAnimationName	1	0x21aa04	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
-Enemy	get_SqrDistanceFromPlayer	1	0x21aacc	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
+Enemy	get_SqrDistanceFromPlayer	1	0x21aacc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
 Enemy	get_WayPointSqrDistance	1	0x21aa54	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
 Enemy	isAllPlayerDead	1	0x223cdc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	yes
 Enemy	set_EnemyID	1	0x21a9d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Enemy.cs	no
@@ -1339,7 +1339,7 @@ EnemyAnimationScript	Start	1	0x226054	ok	n/a	versions/v2.97/src/Assembly-CSharp/
 EnemyAnimationScript	Update	1	0x226058	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyAnimationScript.cs	yes
 EnemyAttackState	.ctor	1	0x226044	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyAttackState.cs	implicit
 EnemyAttackState	NextState	1	0x226524	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyAttackState.cs	yes
-EnemyBoss	.cctor	1	0x229e5c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/EnemyBoss.cs	implicit
+EnemyBoss	.cctor	1	0x229e5c	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyBoss.cs	implicit
 EnemyBoss	.ctor	1	0x226c64	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyBoss.cs	implicit
 EnemyBoss	CanTurn	1	0x228da8	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyBoss.cs	yes
 EnemyBoss	CouldEnterAttackState	1	0x229adc	ok	n/a	versions/v2.97/src/Assembly-CSharp/EnemyBoss.cs	yes
@@ -1495,7 +1495,7 @@ FFAState	Save	1	0x2385a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAState.cs	y
 FFAState	SetMaxKills	1	0x238a44	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAState.cs	yes
 FFAState	SetState	1	0x23890c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAState.cs	yes
 FFAState	WriteToBuffer	1	0x23876c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAState.cs	yes
-FFAVersusBattleHUD	.ctor	1	0x238b1c	failed	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusBattleHUD.cs	yes
+FFAVersusBattleHUD	.ctor	1	0x238b1c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusBattleHUD.cs	yes
 FFAVersusBattleHUD	Close	1	0x238c3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusBattleHUD.cs	yes
 FFAVersusBattleHUD	Create	1	0x238b3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusBattleHUD.cs	yes
 FFAVersusBattleHUD	UpdateAllHUD	1	0x238c44	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusBattleHUD.cs	yes
@@ -1509,7 +1509,7 @@ FFAVersusHUDBattle	.ctor	1	0x23964c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FF
 FFAVersusHUDBattle	OnCreate	1	0x239654	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusHUDBattle.cs	yes
 FFAVersusHUDBattle	OnUpdate	1	0x239850	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusHUDBattle.cs	yes
 FFAVersusHUDBattle	UpdatePlayerScore	1	0x2399c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusHUDBattle.cs	yes
-FFAVersusHUDBattle	UpdateWinTime	1	0x2398a4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusHUDBattle.cs	yes
+FFAVersusHUDBattle	UpdateWinTime	1	0x2398a4	ok	n/a	versions/v2.97/src/Assembly-CSharp/FFAVersusHUDBattle.cs	yes
 FLyGrenadeCreateResponse	.ctor	1	0x23b1b0	ok	n/a	versions/v2.97/src/Assembly-CSharp/FLyGrenadeCreateResponse.cs	implicit
 FLyGrenadeCreateResponse	ProcessLogic	1	0x23b428	ok	n/a	versions/v2.97/src/Assembly-CSharp/FLyGrenadeCreateResponse.cs	yes
 FLyGrenadeCreateResponse	ReadData	1	0x23b1b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/FLyGrenadeCreateResponse.cs	yes
@@ -1643,16 +1643,16 @@ FrFont	GetTextWidth	1	0x147978	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.
 FrFont	GetTextWidth	2	0x147a00	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	yes
 FrFont	getCharWidth	1	0x147814	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	yes
 FrFont	getTexture	1	0x14780c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	yes
-FrFont	get_CellHeight	1	0x147aec	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
-FrFont	get_CellWidth	1	0x147adc	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	get_CellHeight	1	0x147aec	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	get_CellWidth	1	0x147adc	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
 FrFont	get_OffsetX	1	0x147afc	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
 FrFont	get_OffsetY	1	0x147b0c	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
-FrFont	get_TextureHeight	1	0x147acc	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
-FrFont	get_TextureWidth	1	0x147abc	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
-FrFont	set_CellHeight	1	0x147ae4	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	get_TextureHeight	1	0x147acc	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	get_TextureWidth	1	0x147abc	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	set_CellHeight	1	0x147ae4	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
 FrFont	set_CellWidth	1	0x147ad4	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
-FrFont	set_OffsetX	1	0x147af4	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
-FrFont	set_OffsetY	1	0x147b04	failed	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	set_OffsetX	1	0x147af4	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
+FrFont	set_OffsetY	1	0x147b04	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
 FrFont	set_TextureHeight	1	0x147ac4	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
 FrFont	set_TextureWidth	1	0x147ab4	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrFont.cs	no
 FrGameObject	.ctor	1	0x147b14	ok	n/a	versions/v2.97/src/Assembly-CSharp/FrGameObject.cs	implicit
@@ -1883,7 +1883,7 @@ GameUIScript.<Start>c__Iterator0	System.Collections.Generic.IEnumerator<object>.
 GameUIScript.<Start>c__Iterator0	System.Collections.IEnumerator.get_Current	1	0x158e18	ok	n/a		
 GameUITouchEvent	.ctor	1	0x158eb8	ok	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	implicit
 GameUITouchEvent	get_ArgObject	1	0x158ee0	ok	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	no
-GameUITouchEvent	get_EventAction	1	0x158ec0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	no
+GameUITouchEvent	get_EventAction	1	0x158ec0	ok	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	no
 GameUITouchEvent	get_EventID	1	0x158ed0	ok	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	no
 GameUITouchEvent	set_ArgObject	1	0x158ee8	ok	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	no
 GameUITouchEvent	set_EventAction	1	0x158ec8	ok	n/a	versions/v2.97/src/Assembly-CSharp/GameUITouchEvent.cs	no
@@ -2020,9 +2020,9 @@ GetTheFlagScoreResponse	ProcessLogic	1	0x165f64	ok	n/a	versions/v2.97/src/Assemb
 GetTheFlagScoreResponse	ReadData	1	0x165ed4	ok	n/a	versions/v2.97/src/Assembly-CSharp/GetTheFlagScoreResponse.cs	yes
 GetVIPSceneStateResponse	.ctor	1	0x166694	ok	n/a	versions/v2.97/src/Assembly-CSharp/GetVIPSceneStateResponse.cs	implicit
 GetVIPSceneStateResponse	ProcessLogic	1	0x16679c	ok	n/a	versions/v2.97/src/Assembly-CSharp/GetVIPSceneStateResponse.cs	yes
-GetVIPSceneStateResponse	ReadData	1	0x16669c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/GetVIPSceneStateResponse.cs	yes
+GetVIPSceneStateResponse	ReadData	1	0x16669c	ok	n/a	versions/v2.97/src/Assembly-CSharp/GetVIPSceneStateResponse.cs	yes
 GiftBombPhysicsScript	.ctor	1	0x166924	ok	n/a	versions/v2.97/src/Assembly-CSharp/GiftBombPhysicsScript.cs	implicit
-GiftBombPhysicsScript	AnimationPlayed	1	0x166dc8	no-function	n/a	versions/v2.97/src/Assembly-CSharp/GiftBombPhysicsScript.cs	yes
+GiftBombPhysicsScript	AnimationPlayed	1	0x166dc8	ok	n/a	versions/v2.97/src/Assembly-CSharp/GiftBombPhysicsScript.cs	yes
 GiftBombPhysicsScript	OnTriggerEnter	1	0x1670e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/GiftBombPhysicsScript.cs	yes
 GiftBombPhysicsScript	PlayDust	1	0x166f0c	ok	n/a	versions/v2.97/src/Assembly-CSharp/GiftBombPhysicsScript.cs	yes
 GiftBombPhysicsScript	Start	1	0x166998	ok	n/a	versions/v2.97/src/Assembly-CSharp/GiftBombPhysicsScript.cs	yes
@@ -2056,7 +2056,7 @@ GrenadeLauncher	GetAnimationSuffixAlter	1	0x1692cc	ok	n/a	versions/v2.97/src/Ass
 GrenadeLauncher	GetDamageAfterBoothByArmor	1	0x169444	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	yes
 GrenadeLauncher	GetWeaponType	1	0x169268	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	yes
 GrenadeLauncher	GunOn	1	0x16939c	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	yes
-GrenadeLauncher	Init	1	0x1693c4	failed	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	yes
+GrenadeLauncher	Init	1	0x1693c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	yes
 GrenadeLauncher	IsTypeOfLoopShootingWeapon	1	0x169328	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	yes
 GrenadeLauncher	get_BulletCount	1	0x169330	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	no
 GrenadeLauncher	set_BulletCount	1	0x169338	ok	n/a	versions/v2.97/src/Assembly-CSharp/GrenadeLauncher.cs	no
@@ -2142,7 +2142,7 @@ HttpRequest	Request	2	0x16cd9c	ok	n/a	versions/v2.97/src/Assembly-CSharp/HttpReq
 HttpRequestThread	.ctor	1	0x150158	ok	n/a	versions/v2.97/src/Assembly-CSharp/HttpRequestThread.cs	implicit
 HttpRequestThread	CryptMD5String	1	0x16e2cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/HttpRequestThread.cs	yes
 HttpRequestThread	DoWork	1	0x16e478	ok	n/a	versions/v2.97/src/Assembly-CSharp/HttpRequestThread.cs	yes
-IAP	.ctor	1	0x172178	no-function	n/a	versions/v2.97/src/Assembly-CSharp/IAP.cs	implicit
+IAP	.ctor	1	0x172178	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAP.cs	implicit
 IAPItem	.ctor	1	0x172180	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPItem.cs	implicit
 IAPItem	get_Desc	1	0x1721a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPItem.cs	no
 IAPItem	get_ID	1	0x172188	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPItem.cs	no
@@ -2176,7 +2176,7 @@ IAPUI	SetSelection	1	0x17a3d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUI.cs
 IAPUI	SetUIIAP	1	0x178e74	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUI.cs	yes
 IAPUI	Update	1	0x17b58c	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUI.cs	yes
 IAPUI	UpdatePrice	1	0x1796ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUI.cs	yes
-IAPUI	get_IapProcessing	1	0x179660	failed	n/a	versions/v2.97/src/Assembly-CSharp/IAPUI.cs	no
+IAPUI	get_IapProcessing	1	0x179660	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUI.cs	no
 IAPUIScript	.ctor	1	0x1e6b8c	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUIScript.cs	implicit
 IAPUIScript	GetPurchaseStatus	1	0x1e6c48	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUIScript.cs	yes
 IAPUIScript	OnGUI	1	0x1e6d3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/IAPUIScript.cs	yes
@@ -2288,7 +2288,7 @@ Interpolate	NewCounter	1	0x1f3214	ok	n/a	versions/v2.97/src/Assembly-CSharp/Inte
 Interpolate	NewEase	1	0x1f32dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Interpolate.cs	yes
 Interpolate	NewEase	2	0x1f3344	ok	n/a	versions/v2.97/src/Assembly-CSharp/Interpolate.cs	yes
 Interpolate	NewEase	3	0x1f3448	ok	n/a	versions/v2.97/src/Assembly-CSharp/Interpolate.cs	yes
-Interpolate	NewTimer	1	0x1f3168	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Interpolate.cs	yes
+Interpolate	NewTimer	1	0x1f3168	ok	n/a	versions/v2.97/src/Assembly-CSharp/Interpolate.cs	yes
 Interpolate	TransformDotPosition	1	0x1f3138	ok	n/a	versions/v2.97/src/Assembly-CSharp/Interpolate.cs	yes
 Interpolate.<NewCounter>c__Iterator1	.ctor	1	0x1f32d4	ok	n/a		
 Interpolate.<NewCounter>c__Iterator1	Dispose	1	0x1f5eac	ok	n/a		
@@ -2339,11 +2339,11 @@ InvEquipment	Unequip	1	0x1f7fa0	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvEqu
 InvEquipment	Unequip	2	0x1f7fec	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvEquipment.cs	yes
 InvEquipment	get_equippedItems	1	0x1f7864	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvEquipment.cs	no
 InvGameItem	.ctor	1	0x1f8174	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	yes
-InvGameItem	.ctor	2	0x1f81a8	failed	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	yes
+InvGameItem	.ctor	2	0x1f81a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	yes
 InvGameItem	CalculateStats	1	0x1f84ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	yes
-InvGameItem	get_baseItem	1	0x1f7c88	failed	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
+InvGameItem	get_baseItem	1	0x1f7c88	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
 InvGameItem	get_baseItemID	1	0x1f7f98	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
-InvGameItem	get_color	1	0x1f82ec	failed	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
+InvGameItem	get_color	1	0x1f82ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
 InvGameItem	get_name	1	0x1f7d1c	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
 InvGameItem	get_statMultiplier	1	0x1f81e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvGameItem.cs	no
 InvStat	.ctor	1	0x1f88a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/InvStat.cs	implicit
@@ -2357,7 +2357,7 @@ Item	CreateEmptyItem	1	0x1fa134	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.c
 Item	LoadConfig	1	0x1f9bd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	yes
 Item	get_Duration	1	0x1fa220	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
 Item	get_ItemID	1	0x1f9bb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
-Item	get_Mithril	1	0x1fa230	failed	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
+Item	get_Mithril	1	0x1fa230	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
 Item	get_Name	1	0x1fa218	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
 Item	get_Price	1	0x1fa228	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
 Item	get_Time	1	0x1f9bc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
@@ -2365,7 +2365,7 @@ Item	set_ItemID	1	0x1f9bbc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
 Item	set_Time	1	0x1f9bcc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Item.cs	no
 ItemEffect	.ctor	1	0x1f9b28	ok	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	implicit
 ItemEffect	AddEffect	1	0x1fa158	ok	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	yes
-ItemEffect	CreateEffects	1	0x1f9f64	failed	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	yes
+ItemEffect	CreateEffects	1	0x1f9f64	ok	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	yes
 ItemEffect	GetEffect	1	0x1fa238	ok	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	yes
 ItemEffect	GetEffect	2	0x1fa2c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	yes
 ItemEffect	HasSign	1	0x1fa6a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/ItemEffect.cs	yes
@@ -2637,7 +2637,7 @@ MainMantis	CoopFlyIdle	1	0x2772b4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Main
 MainMantis	CreateWallDefent	1	0x27609c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
 MainMantis	DecideCoopAttack	1	0x276894	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
 MainMantis	DecideCoopJoinPoint	1	0x276454	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
-MainMantis	DecideCoopStartPoint	1	0x276604	no-function	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
+MainMantis	DecideCoopStartPoint	1	0x276604	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
 MainMantis	DisableWallDefent	1	0x277eec	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
 MainMantis	EnableWallDefent	1	0x277e10	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
 MainMantis	GetDoubleSingleTimeDuration	1	0x275ee4	ok	n/a	versions/v2.97/src/Assembly-CSharp/MainMantis.cs	yes
@@ -2760,7 +2760,7 @@ Mantis	OnIdle	1	0x291094	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
 Mantis	OnRage	1	0x29174c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
 Mantis	RemoveDeadBodyTimer	1	0x28ccf0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
 Mantis	SetFlyIdleTimeNow	1	0x28c710	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
-Mantis	SetFlyTimeNow	1	0x279450	failed	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
+Mantis	SetFlyTimeNow	1	0x279450	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
 Mantis	SetGroundIdleTimeNow	1	0x2791ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
 Mantis	SetLandingTimeNow	1	0x28c788	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
 Mantis	SetState	1	0x28dc84	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
@@ -2779,7 +2779,7 @@ Mantis	get_NeedLandToRage	1	0x28c418	ok	n/a	versions/v2.97/src/Assembly-CSharp/M
 Mantis	get_Probability1	1	0x28c578	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
 Mantis	get_Probability2	1	0x28c5b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
 Mantis	get_Probability3	1	0x28c5f8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
-Mantis	get_Probability4	1	0x28c638	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
+Mantis	get_Probability4	1	0x28c638	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
 Mantis	get_Probability5	1	0x28c678	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
 Mantis	get_StartDiveDistance	1	0x28c428	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
 Mantis	isFlying	1	0x28df48	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	yes
@@ -2788,7 +2788,7 @@ Mantis	set_DiveTargetPos	1	0x28c40c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Ma
 Mantis	set_NeedLandToRage	1	0x28c420	ok	n/a	versions/v2.97/src/Assembly-CSharp/Mantis.cs	no
 MantisBoomerangScript	.ctor	1	0x29278c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MantisBoomerangScript.cs	implicit
 MantisBoomerangScript	OnTriggerEnter	1	0x292b60	ok	n/a	versions/v2.97/src/Assembly-CSharp/MantisBoomerangScript.cs	yes
-MantisBoomerangScript	Start	1	0x29279c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/MantisBoomerangScript.cs	yes
+MantisBoomerangScript	Start	1	0x29279c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MantisBoomerangScript.cs	yes
 MantisBoomerangScript	Update	1	0x2927c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/MantisBoomerangScript.cs	yes
 MantisCriticalAttackState	.ctor	1	0x29276c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MantisCriticalAttackState.cs	implicit
 MantisCriticalAttackState	NextState	1	0x293070	ok	n/a	versions/v2.97/src/Assembly-CSharp/MantisCriticalAttackState.cs	yes
@@ -2882,7 +2882,7 @@ MessageBoxUI	CreateQueryUpload	1	0x280950	ok	n/a	versions/v2.97/src/Assembly-CSh
 MessageBoxUI	CreateWeaponConfirm	1	0x29b97c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
 MessageBoxUI	DestoryMsg	1	0x29b288	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
 MessageBoxUI	Draw	1	0x29c080	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
-MessageBoxUI	GetEventID	1	0x282a10	no-function	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
+MessageBoxUI	GetEventID	1	0x282a10	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
 MessageBoxUI	HandleEvent	1	0x29c0c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
 MessageBoxUI	HandleInput	1	0x29c088	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
 MessageBoxUI	Hide	1	0x29bfa8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MessageBoxUI.cs	yes
@@ -3141,31 +3141,31 @@ NavigationMenuUI	.cctor	1	0x438480	ok	n/a	versions/v2.97/src/Assembly-CSharp/Nav
 NavigationMenuUI	.ctor	1	0x433614	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	Create	1	0x433634	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	Draw	1	0x437a4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
-NavigationMenuUI	HandleEvent	1	0x437bbc	failed	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
+NavigationMenuUI	HandleEvent	1	0x437bbc	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	HandleInput	1	0x437a54	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	IsWorkingIAP	1	0x437a24	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	SetNavVisable	1	0x437970	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	ShowIAP	1	0x437b38	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
-NavigationMenuUI	Update	1	0x436594	failed	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
+NavigationMenuUI	Update	1	0x436594	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	UpdateRoleName	1	0x43588c	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	yes
 NavigationMenuUI	get_Rect	1	0x436580	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	no
 NavigationMenuUI	set_Rect	1	0x435994	ok	n/a	versions/v2.97/src/Assembly-CSharp/NavigationMenuUI.cs	no
 NetLoadingUI	.cctor	1	0x4391d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	implicit
-NetLoadingUI	.ctor	1	0x4384f8	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
-NetLoadingUI	Close	1	0x4385a0	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
-NetLoadingUI	Create	1	0x4385a8	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
+NetLoadingUI	.ctor	1	0x4384f8	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
+NetLoadingUI	Close	1	0x4385a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
+NetLoadingUI	Create	1	0x4385a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
 NetLoadingUI	Draw	1	0x438eb0	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
 NetLoadingUI	HandleEvent	1	0x438eb8	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
 NetLoadingUI	Hide	1	0x438c14	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
 NetLoadingUI	IsVisiableMessage	1	0x438d80	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
-NetLoadingUI	SetMessage	1	0x438da8	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
+NetLoadingUI	SetMessage	1	0x438da8	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
 NetLoadingUI	Show	1	0x438c80	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
-NetLoadingUI	Update	1	0x438a60	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
+NetLoadingUI	Update	1	0x438a60	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetLoadingUI.cs	yes
 NetStageChoiseUI	.cctor	1	0x43b554	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	implicit
-NetStageChoiseUI	.ctor	1	0x439240	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	implicit
+NetStageChoiseUI	.ctor	1	0x439240	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	implicit
 NetStageChoiseUI	ConvertToStageIndex	1	0x43ae08	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
 NetStageChoiseUI	ConvertToUIIndex	1	0x43acc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
-NetStageChoiseUI	Create	1	0x4392cc	failed	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
+NetStageChoiseUI	Create	1	0x4392cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
 NetStageChoiseUI	Draw	1	0x43adc0	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
 NetStageChoiseUI	HandleEvent	1	0x43af04	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
 NetStageChoiseUI	HandleInput	1	0x43adc8	ok	n/a	versions/v2.97/src/Assembly-CSharp/NetStageChoiseUI.cs	yes
@@ -3559,13 +3559,13 @@ Player	GetBounsCash	1	0x2fadf4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.
 Player	GetCollider	1	0x2fb4f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetCombo	1	0x2fad8c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetDamageReduceItemAssist	1	0x300e68	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
-Player	GetDefenceSkillByWeaponType	1	0x303eb0	failed	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
+Player	GetDefenceSkillByWeaponType	1	0x303eb0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetExp	1	0x2fae34	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetGameObject	1	0x2fb4c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetGround	1	0x3016ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetHit	1	0x30aa0c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetInitEnegy	1	0x2fad7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
-Player	GetItemsCount	1	0x303244	failed	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
+Player	GetItemsCount	1	0x303244	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetKnocked	1	0x309768	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetLastBloodEffectTimer	1	0x2facd8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
 Player	GetMaxCombo	1	0x2fad94	ok	n/a	versions/v2.97/src/Assembly-CSharp/Player.cs	yes
@@ -3744,7 +3744,7 @@ PlayerKnockedState	.ctor	1	0x313aec	ok	n/a	versions/v2.97/src/Assembly-CSharp/Pl
 PlayerKnockedState	NextState	1	0x313af4	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerKnockedState.cs	yes
 PlayerLeaveGameResponse	.ctor	1	0x313c24	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLeaveGameResponse.cs	implicit
 PlayerLeaveGameResponse	ProcessLogic	1	0x313cbc	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLeaveGameResponse.cs	yes
-PlayerLeaveGameResponse	ReadData	1	0x313c2c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLeaveGameResponse.cs	yes
+PlayerLeaveGameResponse	ReadData	1	0x313c2c	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLeaveGameResponse.cs	yes
 PlayerLoginGameServerResponse	.ctor	1	0x313d84	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoginGameServerResponse.cs	implicit
 PlayerLoginGameServerResponse	ProcessLogic	1	0x314a44	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoginGameServerResponse.cs	yes
 PlayerLoginGameServerResponse	ProcessRobotLogic	1	0x315388	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoginGameServerResponse.cs	yes
@@ -3758,7 +3758,7 @@ PlayerLoginResponse	ProcessLogic	1	0x315a8c	ok	n/a	versions/v2.97/src/Assembly-C
 PlayerLoginResponse	ProcessRobotLogic	1	0x316588	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoginResponse.cs	yes
 PlayerLoginResponse	ReadData	1	0x315728	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoginResponse.cs	yes
 PlayerLoseState	.ctor	1	0x31658c	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoseState.cs	implicit
-PlayerLoseState	NextState	1	0x316594	no-function	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoseState.cs	yes
+PlayerLoseState	NextState	1	0x316594	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerLoseState.cs	yes
 PlayerOnHitRequest	.ctor	1	0x3166a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnHitRequest.cs	yes
 PlayerOnHitRequest	GetBytes	1	0x3166d0	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnHitRequest.cs	yes
 PlayerOnHitResponse	.ctor	1	0x31682c	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnHitResponse.cs	implicit
@@ -3768,7 +3768,7 @@ PlayerOnKnockedRequest	.ctor	1	0x316b98	ok	n/a	versions/v2.97/src/Assembly-CShar
 PlayerOnKnockedRequest	GetBytes	1	0x316bd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnKnockedRequest.cs	yes
 PlayerOnKnockedResponse	.ctor	1	0x316ccc	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnKnockedResponse.cs	implicit
 PlayerOnKnockedResponse	ProcessLogic	1	0x316d8c	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnKnockedResponse.cs	yes
-PlayerOnKnockedResponse	ReadData	1	0x316cd4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnKnockedResponse.cs	yes
+PlayerOnKnockedResponse	ReadData	1	0x316cd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerOnKnockedResponse.cs	yes
 PlayerRebirthRequest	.ctor	1	0x316f50	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerRebirthRequest.cs	yes
 PlayerRebirthRequest	GetBytes	1	0x316f70	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerRebirthRequest.cs	yes
 PlayerRebirthResponse	.ctor	1	0x31706c	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerRebirthResponse.cs	implicit
@@ -3783,7 +3783,7 @@ PlayerSkill	IsPercetage	1	0x317bc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Pla
 PlayerSkill	ToString	1	0x3177c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerSkill.cs	yes
 PlayerSpawnResponse	.ctor	1	0x317bfc	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerSpawnResponse.cs	implicit
 PlayerSpawnResponse	ProcessLogic	1	0x317e54	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerSpawnResponse.cs	yes
-PlayerSpawnResponse	ReadData	1	0x317c04	no-function	n/a	versions/v2.97/src/Assembly-CSharp/PlayerSpawnResponse.cs	yes
+PlayerSpawnResponse	ReadData	1	0x317c04	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerSpawnResponse.cs	yes
 PlayerState	.ctor	1	0x30dae8	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerState.cs	implicit
 PlayerTrackWaveRequest	.ctor	1	0x319230	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerTrackWaveRequest.cs	yes
 PlayerTrackWaveRequest	.ctor	2	0x3192e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerTrackWaveRequest.cs	yes
@@ -3843,7 +3843,7 @@ PlayerVSStatistics	set_Score	1	0x31a464	ok	n/a	versions/v2.97/src/Assembly-CShar
 PlayerVSStatistics	set_SecureFlags	1	0x31a4b4	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerVSStatistics.cs	no
 PlayerVSStatistics	set_TotalCombo	1	0x31a494	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerVSStatistics.cs	no
 PlayerVSStatistics	set_VIPAssist	1	0x313aa4	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerVSStatistics.cs	no
-PlayerWaitRebirthState	.ctor	1	0x31a7e0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/PlayerWaitRebirthState.cs	implicit
+PlayerWaitRebirthState	.ctor	1	0x31a7e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerWaitRebirthState.cs	implicit
 PlayerWaitRebirthState	NextState	1	0x31a7e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerWaitRebirthState.cs	yes
 PlayerWaitVSRebirthState	.ctor	1	0x31aa54	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerWaitVSRebirthState.cs	implicit
 PlayerWaitVSRebirthState	NextState	1	0x31aa5c	ok	n/a	versions/v2.97/src/Assembly-CSharp/PlayerWaitVSRebirthState.cs	yes
@@ -3991,7 +3991,7 @@ Record211	.cctor	1	0x375b08	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record211.
 Record211	.ctor	1	0x37327c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record211.cs	yes
 Record211	LoadData	1	0x374460	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record211.cs	yes
 Record211	SaveData	1	0x37329c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record211.cs	yes
-Record220	.cctor	1	0x378408	failed	n/a	versions/v2.97/src/Assembly-CSharp/Record220.cs	implicit
+Record220	.cctor	1	0x378408	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record220.cs	implicit
 Record220	.ctor	1	0x375b7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record220.cs	yes
 Record220	LoadData	1	0x376d60	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record220.cs	yes
 Record220	SaveData	1	0x375b9c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Record220.cs	yes
@@ -4051,7 +4051,7 @@ ReflectionSniper	GetWeaponType	1	0x390734	ok	n/a	versions/v2.97/src/Assembly-CSh
 ReflectionSniper	GunOff	1	0x390ea4	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
 ReflectionSniper	GunOn	1	0x390db8	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
 ReflectionSniper	Init	1	0x39099c	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
-ReflectionSniper	IsTypeOfLoopShootingWeapon	1	0x3907f4	failed	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
+ReflectionSniper	IsTypeOfLoopShootingWeapon	1	0x3907f4	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
 ReflectionSniper	Loop	1	0x390d7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
 ReflectionSniper	PlaySound	1	0x390fc8	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
 ReflectionSniper	StopFire	1	0x390f90	ok	n/a	versions/v2.97/src/Assembly-CSharp/ReflectionSniper.cs	yes
@@ -4080,7 +4080,7 @@ RequestFlagPositionResponse	.ctor	1	0x396314	ok	n/a	versions/v2.97/src/Assembly-
 RequestFlagPositionResponse	ProcessLogic	1	0x396320	ok	n/a	versions/v2.97/src/Assembly-CSharp/RequestFlagPositionResponse.cs	yes
 RequestFlagPositionResponse	ReadData	1	0x39631c	ok	n/a	versions/v2.97/src/Assembly-CSharp/RequestFlagPositionResponse.cs	yes
 RequestType	.ctor	1	0x396600	ok	n/a	versions/v2.97/src/Assembly-CSharp/RequestType.cs	implicit
-Res2DManager	.ctor	1	0x396608	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Res2DManager.cs	yes
+Res2DManager	.ctor	1	0x396608	ok	n/a	versions/v2.97/src/Assembly-CSharp/Res2DManager.cs	yes
 Res2DManager	CalcMaterial	1	0x398f90	ok	n/a	versions/v2.97/src/Assembly-CSharp/Res2DManager.cs	yes
 Res2DManager	CloseDataInputStream	1	0x3971a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Res2DManager.cs	yes
 Res2DManager	FreeDataTable	1	0x39958c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Res2DManager.cs	yes
@@ -4347,7 +4347,7 @@ SatanMachine	OnHitResponse	1	0x1c5768	ok	n/a	versions/v2.97/src/Assembly-CSharp/
 SatanMachine	OnIdle	1	0x1c0e20	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
 SatanMachine	ReadyToEndRage	1	0x1c1f90	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
 SatanMachine	ReadyToLaunchMissile	1	0x1c3534	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
-SatanMachine	ReadyToLaunchMissileA	1	0x1c1a60	no-function	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
+SatanMachine	ReadyToLaunchMissileA	1	0x1c1a60	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
 SatanMachine	ReadyToLaunchMissileB	1	0x1c1b0c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
 SatanMachine	ReadyToShotGiftBomb	1	0x1c181c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
 SatanMachine	ReadyToShotLaser	1	0x1c1c3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachine.cs	yes
@@ -4396,7 +4396,7 @@ SatanMachineBall	OnTouchGround	1	0x1c5f00	ok	n/a	versions/v2.97/src/Assembly-CSh
 SatanMachineCatchingState	.ctor	1	0x1c59d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineCatchingState.cs	implicit
 SatanMachineCatchingState	NextState	1	0x1c60b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineCatchingState.cs	yes
 SatanMachineGift	.ctor	1	0x1c61d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGift.cs	implicit
-SatanMachineGift	OnExplode	1	0x1c61f0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGift.cs	yes
+SatanMachineGift	OnExplode	1	0x1c61f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGift.cs	yes
 SatanMachineGift	OnLoot	1	0x1c63e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGift.cs	yes
 SatanMachineGift	OnTouchGround	1	0x1c641c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGift.cs	yes
 SatanMachineGift	SpawnItem	1	0x1c65cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGift.cs	yes
@@ -4404,7 +4404,7 @@ SatanMachineGiftBombRequest	.ctor	1	0x1c2b0c	ok	n/a	versions/v2.97/src/Assembly-
 SatanMachineGiftBombRequest	GetBytes	1	0x1c67d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombRequest.cs	yes
 SatanMachineGiftBombResponse	.ctor	1	0x1c6b4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombResponse.cs	implicit
 SatanMachineGiftBombResponse	ProcessLogic	1	0x1c6eb0	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombResponse.cs	yes
-SatanMachineGiftBombResponse	ReadData	1	0x1c6c0c	failed	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombResponse.cs	yes
+SatanMachineGiftBombResponse	ReadData	1	0x1c6c0c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombResponse.cs	yes
 SatanMachineGiftBombState	.ctor	1	0x1c59f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombState.cs	implicit
 SatanMachineGiftBombState	NextState	1	0x1c714c	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineGiftBombState.cs	yes
 SatanMachineIdleA	.ctor	1	0x1c59e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/SatanMachineIdleA.cs	implicit
@@ -4600,7 +4600,7 @@ ShotGun	GetDamageAfterBoothByArmor	1	0x1d34cc	ok	n/a	versions/v2.97/src/Assembly
 ShotGun	GetWeaponType	1	0x1d2cfc	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
 ShotGun	GunOff	1	0x1d578c	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
 ShotGun	GunOn	1	0x1d3130	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
-ShotGun	Init	1	0x1d3158	no-function	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
+ShotGun	Init	1	0x1d3158	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
 ShotGun	IsTypeOfLoopShootingWeapon	1	0x1d2dbc	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
 ShotGun	Loop	1	0x1d35a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
 ShotGun	PlayBlankShootSound	1	0x1d3528	ok	n/a	versions/v2.97/src/Assembly-CSharp/ShotGun.cs	yes
@@ -4687,7 +4687,7 @@ SoloMenuScript	InitUIManager	1	0x1de7a0	ok	n/a	versions/v2.97/src/Assembly-CShar
 SoloMenuScript	Start	1	0x1de3c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/SoloMenuScript.cs	yes
 SoloMenuScript	StartLoading	1	0x1dedd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/SoloMenuScript.cs	yes
 SpawnConfig	.ctor	1	0x1dfe10	ok	n/a	versions/v2.97/src/Assembly-CSharp/SpawnConfig.cs	implicit
-SpawnConfig	get_Rounds	1	0x1dfe18	no-function	n/a	versions/v2.97/src/Assembly-CSharp/SpawnConfig.cs	no
+SpawnConfig	get_Rounds	1	0x1dfe18	ok	n/a	versions/v2.97/src/Assembly-CSharp/SpawnConfig.cs	no
 SpawnConfig	set_Rounds	1	0x1dfe20	ok	n/a	versions/v2.97/src/Assembly-CSharp/SpawnConfig.cs	no
 Spider	.cctor	1	0x1e6954	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	implicit
 Spider	.ctor	1	0x1dfe28	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
@@ -4710,13 +4710,13 @@ Spider	Land	1	0x1e49a4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	NearGround	1	0x1e1734	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	NeedMoveDown	1	0x1e3d88	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	NormalAttack	1	0x1e28e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
-Spider	OnDead	1	0x1e0408	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
+Spider	OnDead	1	0x1e0408	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	OnHit	1	0x1e5b00	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	OnHitResponse	1	0x1e601c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	OnIdle	1	0x1e55fc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	OnLand	1	0x1e4d68	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	OnRush	1	0x1e19d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
-Spider	RemoveDeadBodyTimer	1	0x1e0860	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
+Spider	RemoveDeadBodyTimer	1	0x1e0860	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	Rush	1	0x1e1c78	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	SetIdleTimeNow	1	0x1e0370	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
 Spider	SetJumpIdleTimeNow	1	0x1e03bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spider.cs	yes
@@ -4809,7 +4809,7 @@ Spring	GetAimPlayer	1	0x10a0c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.
 Spring	GetAnimationSuffix	1	0x108790	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
 Spring	GetAnimationSuffixAlter	1	0x1087ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
 Spring	GetDamageAfterBoothByArmor	1	0x108d08	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
-Spring	GetWeaponType	1	0x108788	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
+Spring	GetWeaponType	1	0x108788	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
 Spring	GunOff	1	0x108d60	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
 Spring	Init	1	0x108930	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
 Spring	IsTypeOfLoopShootingWeapon	1	0x108848	ok	n/a	versions/v2.97/src/Assembly-CSharp/Spring.cs	yes
@@ -4867,7 +4867,7 @@ Sprite	set_Position	1	0x10c25c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.
 Sprite	set_Rotation	1	0x10c288	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.cs	no
 Sprite	set_ScaleWithInt	1	0x10c278	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.cs	no
 Sprite	set_Size	1	0x10c234	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.cs	no
-Sprite	set_TextureRect	1	0x10c308	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.cs	no
+Sprite	set_TextureRect	1	0x10c308	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.cs	no
 Sprite	set_UI	1	0x10c1f8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite.cs	no
 Sprite2D	.ctor	1	0x10d29c	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite2D.cs	yes
 Sprite2D	CalculateCollideInfo	1	0x10d634	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sprite2D.cs	yes
@@ -5040,7 +5040,7 @@ StateKillInfo	FadeOut	1	0x11d17c	ok	n/a	versions/v2.97/src/Assembly-CSharp/State
 StateKillInfo	GetActionSpriteName	1	0x11dafc	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfo.cs	yes
 StateKillInfo	GetSpriteName	1	0x11d9e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfo.cs	yes
 StateKillInfo	Set	1	0x11d2cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfo.cs	yes
-StateKillInfo	SetAlpha	1	0x11d1f0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfo.cs	yes
+StateKillInfo	SetAlpha	1	0x11d1f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfo.cs	yes
 StateKillInfoManager	.ctor	1	0x11dba8	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfoManager.cs	implicit
 StateKillInfoManager	OnDisable	1	0x11e4fc	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfoManager.cs	yes
 StateKillInfoManager	Update	1	0x11dc3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateKillInfoManager.cs	yes
@@ -5061,7 +5061,7 @@ StateRemotePlayer	Awake	1	0x11f4d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Sta
 StateRemotePlayer	InactiveSprite	1	0x11f4dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateRemotePlayer.cs	yes
 StateRemotePlayer	Update	1	0x11f7bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateRemotePlayer.cs	yes
 StateSeatId	.ctor	1	0x11f92c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateSeatId.cs	implicit
-StateSeatId	Update	1	0x11f93c	failed	n/a	versions/v2.97/src/Assembly-CSharp/StateSeatId.cs	yes
+StateSeatId	Update	1	0x11f93c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateSeatId.cs	yes
 StateSkill	.ctor	1	0x11fb84	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateSkill.cs	implicit
 StateSkill	OnClickThumb	1	0x120904	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateSkill.cs	yes
 StateSkill	OnInit	1	0x11fc10	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateSkill.cs	yes
@@ -5104,7 +5104,7 @@ StateWinTime	Update	1	0x123d34	ok	n/a	versions/v2.97/src/Assembly-CSharp/StateWi
 StatisticsBaseUI	.cctor	1	0x12658c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	implicit
 StatisticsBaseUI	.ctor	1	0x124654	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
 StatisticsBaseUI	Close	1	0x124734	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
-StatisticsBaseUI	Create	1	0x12479c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
+StatisticsBaseUI	Create	1	0x12479c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
 StatisticsBaseUI	HandleEvent	1	0x125bd8	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
 StatisticsBaseUI	Init	1	0x12467c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
 StatisticsBaseUI	ShowMsgFacebookPosted	1	0x125a5c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StatisticsBaseUI.cs	yes
@@ -5168,7 +5168,7 @@ StoreUI	GetPromotion	1	0x1440cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreU
 StoreUI	HandleEvent	1	0x144d5c	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
 StoreUI	Init	1	0x132fc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
 StoreUI	InitNavList	1	0x139004	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
-StoreUI	InitSkills	1	0x13a190	failed	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
+StoreUI	InitSkills	1	0x13a190	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
 StoreUI	ResetAvatarState	1	0x1445f8	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
 StoreUI	ResetUITag	1	0x139d84	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
 StoreUI	SetAvatars	1	0x13a624	ok	n/a	versions/v2.97/src/Assembly-CSharp/StoreUI.cs	yes
@@ -5449,12 +5449,12 @@ TrackingMissileScript	Explode	1	0x196cac	ok	n/a	versions/v2.97/src/Assembly-CSha
 TrackingMissileScript	Move	1	0x196a28	ok	n/a	versions/v2.97/src/Assembly-CSharp/TrackingMissileScript.cs	yes
 TrackingMissileScript	OnTriggerEnter	1	0x196c9c	ok	n/a	versions/v2.97/src/Assembly-CSharp/TrackingMissileScript.cs	yes
 TrackingMissileScript	Start	1	0x196658	ok	n/a	versions/v2.97/src/Assembly-CSharp/TrackingMissileScript.cs	yes
-TrackingMissileScript	Update	1	0x19677c	failed	n/a	versions/v2.97/src/Assembly-CSharp/TrackingMissileScript.cs	yes
+TrackingMissileScript	Update	1	0x19677c	ok	n/a	versions/v2.97/src/Assembly-CSharp/TrackingMissileScript.cs	yes
 TriggerEffectScript	.ctor	1	0x1980c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/TriggerEffectScript.cs	implicit
 TriggerEffectScript	OnTriggerEnter	1	0x1980cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/TriggerEffectScript.cs	yes
 TutorialUI	.ctor	1	0x1982dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
 TutorialUI	Close	1	0x198420	ok	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
-TutorialUI	Create	1	0x198488	no-function	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
+TutorialUI	Create	1	0x198488	ok	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
 TutorialUI	GotoSolo	1	0x199a48	ok	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
 TutorialUI	HandleEvent	1	0x199b48	ok	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
 TutorialUI	Init	1	0x198368	ok	n/a	versions/v2.97/src/Assembly-CSharp/TutorialUI.cs	yes
@@ -5491,7 +5491,7 @@ TweenFOV	get_fov	1	0x19b748	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenFOV.c
 TweenFOV	set_fov	1	0x19b774	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenFOV.cs	no
 TweenOrthoSize	.ctor	1	0x19b904	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	implicit
 TweenOrthoSize	Begin	1	0x19ba88	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	yes
-TweenOrthoSize	OnUpdate	1	0x19ba24	no-function	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	yes
+TweenOrthoSize	OnUpdate	1	0x19ba24	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	yes
 TweenOrthoSize	get_cachedCamera	1	0x19b90c	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	no
 TweenOrthoSize	get_orthoSize	1	0x19b9c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	no
 TweenOrthoSize	set_orthoSize	1	0x19b9f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenOrthoSize.cs	no
@@ -5522,7 +5522,7 @@ TweenVolume	Begin	1	0x19d3e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenVolu
 TweenVolume	OnUpdate	1	0x19d348	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenVolume.cs	yes
 TweenVolume	get_audioSource	1	0x19d120	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenVolume.cs	no
 TweenVolume	get_volume	1	0x19d2e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenVolume.cs	no
-TweenVolume	set_volume	1	0x19d314	no-function	n/a	versions/v2.97/src/Assembly-CSharp/TweenVolume.cs	no
+TweenVolume	set_volume	1	0x19d314	ok	n/a	versions/v2.97/src/Assembly-CSharp/TweenVolume.cs	no
 TwoUVAnimationScript	.ctor	1	0x19d4e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/TwoUVAnimationScript.cs	implicit
 TwoUVAnimationScript	Start	1	0x19d580	ok	n/a	versions/v2.97/src/Assembly-CSharp/TwoUVAnimationScript.cs	yes
 TwoUVAnimationScript	Update	1	0x19d5a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/TwoUVAnimationScript.cs	yes
@@ -5571,11 +5571,11 @@ UIAnimations	.ctor	1	0x1a0a94	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimat
 UIAnimations	GetRotate	1	0x1a0eac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations	GetTranslate	1	0x1a0c84	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations	IsRotating	1	0x1a0e9c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
-UIAnimations	IsRuning	1	0x1a0c18	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
+UIAnimations	IsRuning	1	0x1a0c18	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations	IsTranslating	1	0x1a0c74	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations	Reset	1	0x1a0ba8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations	Start	1	0x1a0c44	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
-UIAnimations	Stop	1	0x1a0c68	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
+UIAnimations	Stop	1	0x1a0c68	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations	Update	1	0x1a0fa0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAnimations.cs	yes
 UIAnimations.ControlData	.ctor	1	0x1a1108	ok	n/a		
 UIAtlas	.ctor	1	0x1a115c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIAtlas.cs	implicit
@@ -5629,7 +5629,7 @@ UIButtonBase	AddObject	4	0x1a6ad4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIBu
 UIButtonBase	Destory	1	0x1a7548	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
 UIButtonBase	Draw	1	0x1a6ff4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
 UIButtonBase	DrawSpriteSet	1	0x1a72ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
-UIButtonBase	GetObjectRect	1	0x1a6a4c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
+UIButtonBase	GetObjectRect	1	0x1a6a4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
 UIButtonBase	GetRotate	1	0x1a6c08	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
 UIButtonBase	GetSize	1	0x1a6ba8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
 UIButtonBase	SetClip	1	0x1a6fa0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIButtonBase.cs	yes
@@ -5764,7 +5764,7 @@ UICheckbox.OnStateChange	Invoke	1	0x497758	ok	n/a
 UICheckboxControlledComponent	.ctor	1	0x497a34	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledComponent.cs	implicit
 UICheckboxControlledComponent	OnActivate	1	0x497cb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledComponent.cs	yes
 UICheckboxControlledComponent	OnActivateDelegate	1	0x497bd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledComponent.cs	yes
-UICheckboxControlledComponent	Start	1	0x497a3c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledComponent.cs	yes
+UICheckboxControlledComponent	Start	1	0x497a3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledComponent.cs	yes
 UICheckboxControlledObject	.ctor	1	0x497cc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledObject.cs	implicit
 UICheckboxControlledObject	OnActivate	1	0x497d94	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledObject.cs	yes
 UICheckboxControlledObject	OnEnable	1	0x497ccc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICheckboxControlledObject.cs	yes
@@ -5867,7 +5867,7 @@ UICursor	.ctor	1	0x4a6544	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	
 UICursor	Awake	1	0x4a654c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
 UICursor	Clear	1	0x4a6b54	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
 UICursor	OnDestroy	1	0x4a65b0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
-UICursor	Set	1	0x4a6bf4	failed	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
+UICursor	Set	1	0x4a6bf4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
 UICursor	Start	1	0x4a6618	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
 UICursor	Update	1	0x4a67a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UICursor.cs	yes
 UIDialog	.ctor	1	0x4a6da0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
@@ -5875,7 +5875,7 @@ UIDialog	.ctor	2	0x4a6dc0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	
 UIDialog	AddBGFrame	1	0x4a764c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	AddBGFrame	2	0x4a76f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	AddBGFrame	3	0x4a7794	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
-UIDialog	AddBGImage	1	0x4a7840	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
+UIDialog	AddBGImage	1	0x4a7840	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	AddButton	1	0x4a7c20	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	AddButton	2	0x4a7d90	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	AddButton	3	0x4a7f00	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
@@ -5891,7 +5891,7 @@ UIDialog	SetBlock	1	0x4a8f54	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.
 UIDialog	SetButton	1	0x4a7940	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetButton	2	0x4a7ab0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetButtonPosition	1	0x4a8320	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
-UIDialog	SetButtonText	1	0x4a83e4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
+UIDialog	SetButtonText	1	0x4a83e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetButtonText	2	0x4a8460	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetButtonText	3	0x4a853c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetButtonTextAlignment	1	0x4a8884	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
@@ -5901,35 +5901,35 @@ UIDialog	SetButtonTextRect	1	0x4a8744	ok	n/a	versions/v2.97/src/Assembly-CSharp/
 UIDialog	SetDisImage	1	0x4a7594	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetScroller	1	0x4a7168	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetScrollerRect	1	0x4a71e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
-UIDialog	SetSelection	1	0x4a7224	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
+UIDialog	SetSelection	1	0x4a7224	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetText	1	0x4a8ae4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
-UIDialog	SetText	2	0x4a8b40	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
+UIDialog	SetText	2	0x4a8b40	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetText	3	0x4a8ef4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetTextPosition	1	0x4a7348	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetTextShowRect	1	0x4a7290	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetTipText	1	0x4a8900	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	SetTipTextPosition	1	0x4a72f4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialog	Update	1	0x4a91c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
-UIDialog	createButton	1	0x4a7114	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
+UIDialog	createButton	1	0x4a7114	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialog.cs	yes
 UIDialogButton	.ctor	1	0x4a708c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	.ctor	2	0x4a94d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	AddButton	1	0x4a7c54	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	AddButton	2	0x4a7dc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	AddButton	3	0x4a7f38	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	AddButton	4	0x4a8120	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
-UIDialogButton	CreateButtons	1	0x4a739c	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
+UIDialogButton	CreateButtons	1	0x4a739c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	Destory	1	0x4a94dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	GetButtonTop	1	0x4a9614	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	HandleEvent	1	0x4a9720	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
-UIDialogButton	SetButton	1	0x4a7974	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
+UIDialogButton	SetButton	1	0x4a7974	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetButton	2	0x4a7ae4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetButtonPosition	1	0x4a8354	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetEnable	1	0x4a9554	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetText	1	0x4a83f4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
-UIDialogButton	SetText	2	0x4a84a0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
+UIDialogButton	SetText	2	0x4a84a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetText	3	0x4a8584	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetTextAlignment	1	0x4a8894	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
-UIDialogButton	SetTextColor	1	0x4a868c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
+UIDialogButton	SetTextColor	1	0x4a868c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetTextFont	1	0x4a8818	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetTextRect	1	0x4a8778	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
 UIDialogButton	SetVisible	1	0x4a95b4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIDialogButton.cs	yes
@@ -6096,7 +6096,7 @@ UIEventListener.ObjectDelegate	.ctor	1	0x4b9688	ok	n/a
 UIEventListener.ObjectDelegate	BeginInvoke	1	0x4b969c	ok	n/a		
 UIEventListener.ObjectDelegate	EndInvoke	1	0x4b96d8	ok	n/a		
 UIEventListener.ObjectDelegate	Invoke	1	0x4b8780	ok	n/a		
-UIEventListener.StringDelegate	.ctor	1	0x4b96e4	no-function	n/a		
+UIEventListener.StringDelegate	.ctor	1	0x4b96e4	ok	n/a		
 UIEventListener.StringDelegate	BeginInvoke	1	0x4b96f8	ok	n/a		
 UIEventListener.StringDelegate	EndInvoke	1	0x4b9734	ok	n/a		
 UIEventListener.StringDelegate	Invoke	1	0x4b8b80	ok	n/a		
@@ -6170,10 +6170,10 @@ UIFontInfo	GetConf	1	0x4c0ca4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFontIn
 UIFontInfo	GetHeight	1	0x4c0d34	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFontInfo.cs	yes
 UIFontInfo	GetMaterial	1	0x4c0c9c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFontInfo.cs	yes
 UIFontInfo	GetTextWidth	1	0x4c0db8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFontInfo.cs	yes
-UIFontInfo	GetUVRect	1	0x4c0cac	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIFontInfo.cs	yes
+UIFontInfo	GetUVRect	1	0x4c0cac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFontInfo.cs	yes
 UIFontInfo	GetWidth	1	0x4c0d3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFontInfo.cs	yes
-UIForwardEvents	.ctor	1	0x4c0e3c	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	implicit
-UIForwardEvents	OnClick	1	0x4c1054	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	yes
+UIForwardEvents	.ctor	1	0x4c0e3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	implicit
+UIForwardEvents	OnClick	1	0x4c1054	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	yes
 UIForwardEvents	OnDoubleClick	1	0x4c112c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	yes
 UIForwardEvents	OnDrag	1	0x4c130c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	yes
 UIForwardEvents	OnDrop	1	0x4c141c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIForwardEvents.cs	yes
@@ -6187,7 +6187,7 @@ UIFrame	.ctor	1	0x4c17d0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	ye
 UIFrame	AddObject	1	0x4c1830	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	AddObject	2	0x4c185c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	AddObject	3	0x4c1888	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
-UIFrame	Destory	1	0x4c1cc4	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
+UIFrame	Destory	1	0x4c1cc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	Draw	1	0x4c1a7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	GetDuration	1	0x4c1814	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	GetObjectRect	1	0x4c181c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
@@ -6195,7 +6195,7 @@ UIFrame	GetRotate	1	0x4c198c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.c
 UIFrame	HandleInput	1	0x4c1d4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	SetColor	1	0x4c194c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	SetDuration	1	0x4c180c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
-UIFrame	SetRotate	1	0x4c1980	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
+UIFrame	SetRotate	1	0x4c1980	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	SetSize	1	0x4c1928	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	SetTexture	1	0x4c18ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
 UIFrame	SetTexture	2	0x4c18d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIFrame.cs	yes
@@ -6245,7 +6245,7 @@ UIImage	Free	1	0x4008fc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
 UIImage	GetObjectRect	1	0x40068c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
 UIImage	GetRotation	1	0x400880	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
 UIImage	GetSize	1	0x400804	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
-UIImage	GetSize	2	0x40081c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
+UIImage	GetSize	2	0x40081c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
 UIImage	GetSpriteSet	1	0x4008c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
 UIImage	HandleInput	1	0x400cc4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
 UIImage	SetColor	1	0x40088c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIImage.cs	yes
@@ -6437,12 +6437,12 @@ UIMarquee	Add	1	0x414224	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	
 UIMarquee	Clear	1	0x41415c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	Create	1	0x414064	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	Destory	1	0x4144d0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
-UIMarquee	Draw	1	0x414380	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
+UIMarquee	Draw	1	0x414380	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	GetMarqueeMaxPos	1	0x41469c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	GetMarqueePos	1	0x414694	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
-UIMarquee	GetSelection	1	0x414684	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
+UIMarquee	GetSelection	1	0x414684	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	GetVelocity	1	0x41468c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
-UIMarquee	HandleEvent	1	0x414cb4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
+UIMarquee	HandleEvent	1	0x414cb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	HandleInput	1	0x414c78	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	Hide	1	0x414328	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
 UIMarquee	Play	1	0x4146d0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMarquee.cs	yes
@@ -6470,7 +6470,7 @@ UIMesh	Remove	1	0x414ea4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMesh.cs	yes
 UIMesh	RemoveAll	1	0x411c24	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMesh.cs	yes
 UIMove	.ctor	1	0x414edc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	yes
 UIMove	HandleInput	1	0x414f54	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	yes
-UIMove	get_MinX	1	0x414f34	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	no
+UIMove	get_MinX	1	0x414f34	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	no
 UIMove	get_MinY	1	0x414f44	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	no
 UIMove	set_MinX	1	0x414f3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	no
 UIMove	set_MinY	1	0x414f4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIMove.cs	no
@@ -6497,7 +6497,7 @@ UINumeric	get_Rect	1	0x416460	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumeri
 UINumeric	get_SpacingOffsetX	1	0x4160a4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumeric.cs	no
 UINumeric	set_AlignStyle	1	0x41608c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumeric.cs	no
 UINumeric	set_Rect	1	0x416474	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumeric.cs	no
-UINumeric	set_SpacingOffsetX	1	0x41609c	failed	n/a	versions/v2.97/src/Assembly-CSharp/UINumeric.cs	no
+UINumeric	set_SpacingOffsetX	1	0x41609c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumeric.cs	no
 UINumericButton	.cctor	1	0x416fac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumericButton.cs	implicit
 UINumericButton	.ctor	1	0x4166bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumericButton.cs	implicit
 UINumericButton	Add	1	0x416d18	ok	n/a	versions/v2.97/src/Assembly-CSharp/UINumericButton.cs	yes
@@ -6630,10 +6630,10 @@ UIPushButton	HandleInput	1	0x42231c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UI
 UIPushButton	Reset	1	0x4221d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIPushButton.cs	yes
 UIPushButton	Set	1	0x4221e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIPushButton.cs	yes
 UIPushButton	get_Rect	1	0x422200	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIPushButton.cs	no
-UIPushButton	set_Rect	1	0x422214	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIPushButton.cs	no
+UIPushButton	set_Rect	1	0x422214	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIPushButton.cs	no
 UIRatio	.cctor	1	0x422984	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIRatio.cs	implicit
 UIRatio	.ctor	1	0x422570	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIRatio.cs	implicit
-UIRatio	Awake	1	0x422580	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UIRatio.cs	yes
+UIRatio	Awake	1	0x422580	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIRatio.cs	yes
 UIRatio	CalculateRatio	1	0x4225b4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIRatio.cs	yes
 UIRatio	Update	1	0x422958	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIRatio.cs	yes
 UIRoot	.cctor	1	0x4236dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIRoot.cs	implicit
@@ -6661,7 +6661,7 @@ UISavedOption	OnDestroy	1	0x424180	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIS
 UISavedOption	OnDisable	1	0x4246e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISavedOption.cs	yes
 UISavedOption	OnEnable	1	0x424418	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISavedOption.cs	yes
 UISavedOption	SaveSelection	1	0x424898	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISavedOption.cs	yes
-UISavedOption	SaveState	1	0x4248c0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UISavedOption.cs	yes
+UISavedOption	SaveState	1	0x4248c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISavedOption.cs	yes
 UISavedOption	get_key	1	0x423dbc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISavedOption.cs	no
 UIScrollBar	.ctor	1	0x4248e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	implicit
 UIScrollBar	CenterOnPos	1	0x425f20	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
@@ -6671,13 +6671,13 @@ UIScrollBar	OnDragForeground	1	0x4269f0	ok	n/a	versions/v2.97/src/Assembly-CShar
 UIScrollBar	OnPressBackground	1	0x4264b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
 UIScrollBar	OnPressForeground	1	0x426848	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
 UIScrollBar	Reposition	1	0x4261c0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
-UIScrollBar	Start	1	0x426b20	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
+UIScrollBar	Start	1	0x426b20	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
 UIScrollBar	Update	1	0x4270a4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	yes
 UIScrollBar	get_alpha	1	0x425bb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
 UIScrollBar	get_background	1	0x424b4c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
-UIScrollBar	get_barSize	1	0x425ae4	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
+UIScrollBar	get_barSize	1	0x425ae4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
 UIScrollBar	get_cachedCamera	1	0x424a44	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
-UIScrollBar	get_cachedTransform	1	0x424998	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
+UIScrollBar	get_cachedTransform	1	0x424998	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
 UIScrollBar	get_direction	1	0x424ca4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
 UIScrollBar	get_foreground	1	0x424bf8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
 UIScrollBar	get_inverted	1	0x42564c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrollBar.cs	no
@@ -6706,16 +6706,16 @@ UIScroller	Update	1	0x427b44	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScrolle
 UIScroller	get_BeginOffsetPos	1	0x42725c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_DeltaTime	1	0x42726c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_DestIndex	1	0x427244	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
-UIScroller	get_Diff	1	0x4273cc	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
+UIScroller	get_Diff	1	0x4273cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_Dir	1	0x427254	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_LastVelocity	1	0x4272ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_Loop	1	0x4272cc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_MinSpeed	1	0x42729c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_MinX	1	0x4273ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
-UIScroller	get_MinY	1	0x4273bc	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
+UIScroller	get_MinY	1	0x4273bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_Moving	1	0x4272dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_NegativeDir	1	0x427234	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
-UIScroller	get_QuickMoved	1	0x427224	failed	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
+UIScroller	get_QuickMoved	1	0x427224	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_ScrollerPos	1	0x4272ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_Spacing	1	0x4273a4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
 UIScroller	get_Velocity	1	0x42727c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIScroller.cs	no
@@ -6766,7 +6766,7 @@ UISliderAds	Clear	1	0x42a648	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderA
 UISliderAds	Create	1	0x42a4c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
 UISliderAds	Destory	1	0x42aab4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
 UISliderAds	Draw	1	0x42a954	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
-UISliderAds	GetScrollerState	1	0x42a934	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
+UISliderAds	GetScrollerState	1	0x42a934	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
 UISliderAds	HandleEvent	1	0x42b20c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
 UISliderAds	HandleInput	1	0x42af88	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
 UISliderAds	SetClipRect	1	0x42a7d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
@@ -6775,7 +6775,7 @@ UISliderAds	SetSelection	1	0x42a8e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UI
 UISliderAds	Update	1	0x42ac18	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAds.cs	yes
 UISliderAds.UIIAPIcon	.ctor	1	0x42b430	ok	n/a		
 UISliderAds.UIIAPIcon	Destory	1	0x42b734	ok	n/a		
-UISliderAds.UIIAPIcon	Draw	1	0x42b704	no-function	n/a		
+UISliderAds.UIIAPIcon	Draw	1	0x42b704	ok	n/a		
 UISliderAds.UIIAPIcon	HandleInput	1	0x42b4c4	ok	n/a		
 UISliderAds.UIIAPIcon	SetBackground	1	0x42b550	ok	n/a		
 UISliderAds.UIIAPIcon	SetBuyBtn	1	0x42b5e4	ok	n/a		
@@ -6800,7 +6800,7 @@ UISliderAvatar	SetScroller	1	0x42b8b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/
 UISliderAvatar	SetSelection	1	0x42b99c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
 UISliderAvatar	SetState	1	0x42b848	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
 UISliderAvatar	ToMeterScreen	1	0x42baa0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
-UISliderAvatar	ToMeterX	1	0x42b9f0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
+UISliderAvatar	ToMeterX	1	0x42b9f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
 UISliderAvatar	ToPixelScreen	1	0x42bbb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
 UISliderAvatar	Update	1	0x42bfc0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderAvatar.cs	yes
 UISliderAvatar.Avatar3D	.ctor	1	0x42e3c8	ok	n/a		
@@ -6824,7 +6824,7 @@ UISliderCustomize	SetSelection	1	0x42ef3c	ok	n/a	versions/v2.97/src/Assembly-CSh
 UISliderCustomize	SetWidthFactor	1	0x42efe0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderCustomize.cs	yes
 UISliderCustomize	Update	1	0x42f054	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderCustomize.cs	yes
 UISliderCustomize.UISliderStruct	.ctor	1	0x4fb118	ok	n/a		
-UISliderCustomize.UISliderStruct	get_BGFrame	1	0x4fb160	no-function	n/a		
+UISliderCustomize.UISliderStruct	get_BGFrame	1	0x4fb160	ok	n/a		
 UISliderCustomize.UISliderStruct	get_BGModule	1	0x4fb168	ok	n/a		
 UISliderCustomize.UISliderStruct	get_FGFrame	1	0x4fb170	ok	n/a		
 UISliderCustomize.UISliderStruct	get_FGModule	1	0x4fb178	ok	n/a		
@@ -6843,13 +6843,13 @@ UISliderIAP	SetClipRect	1	0x4fb5f8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIS
 UISliderIAP	SetScroller	1	0x4fb608	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderIAP.cs	yes
 UISliderIAP	SetSelection	1	0x4fb6f8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderIAP.cs	yes
 UISliderIAP	Update	1	0x4fbd40	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderIAP.cs	yes
-UISliderIAP.UIIAPIcon	.ctor	1	0x4fd628	failed	n/a		
+UISliderIAP.UIIAPIcon	.ctor	1	0x4fd628	ok	n/a		
 UISliderIAP.UIIAPIcon	Destory	1	0x4ff778	ok	n/a		
 UISliderIAP.UIIAPIcon	Draw	1	0x4ff578	ok	n/a		
 UISliderIAP.UIIAPIcon	HandleInput	1	0x4fd7f4	ok	n/a		
 UISliderIAP.UIIAPIcon	ResetBackground	1	0x4fe35c	ok	n/a		
 UISliderIAP.UIIAPIcon	ResetBuyBtn	1	0x4feb30	ok	n/a		
-UISliderIAP.UIIAPIcon	ResetDecorate	1	0x4fe5f0	no-function	n/a		
+UISliderIAP.UIIAPIcon	ResetDecorate	1	0x4fe5f0	ok	n/a		
 UISliderIAP.UIIAPIcon	ResetRank	1	0x4fda78	ok	n/a		
 UISliderIAP.UIIAPIcon	RestRankDes	1	0x4fe1d8	ok	n/a		
 UISliderIAP.UIIAPIcon	SetBackground	1	0x4fe220	ok	n/a		
@@ -6926,7 +6926,7 @@ UISliderNum	SetClipRect	1	0x503ae8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIS
 UISliderNum	SetEnable	1	0x503d50	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderNum.cs	yes
 UISliderNum	SetRangePos	1	0x503984	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderNum.cs	yes
 UISliderNum	SetScroller	1	0x503b38	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderNum.cs	yes
-UISliderNum	SetSelection	1	0x503cd0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UISliderNum.cs	yes
+UISliderNum	SetSelection	1	0x503cd0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderNum.cs	yes
 UISliderNum	Update	1	0x50416c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderNum.cs	yes
 UISliderNum.UINumIcon	.ctor	1	0x504db0	ok	n/a		
 UISliderNum.UINumIcon	Destory	1	0x504df0	ok	n/a		
@@ -6945,7 +6945,7 @@ UISliderProps	Draw	1	0x5058b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISlider
 UISliderProps	GetScrollerState	1	0x505890	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
 UISliderProps	HandleEvent	1	0x507a48	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
 UISliderProps	HandleInput	1	0x5077b0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
-UISliderProps	IsRectIntersectsWithRect	1	0x5060f4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
+UISliderProps	IsRectIntersectsWithRect	1	0x5060f4	failed	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
 UISliderProps	SetAllEnable	1	0x507668	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
 UISliderProps	SetClipRect	1	0x505628	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
 UISliderProps	SetEnable	1	0x5057f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderProps.cs	yes
@@ -6995,8 +6995,8 @@ UISliderStorage	HandleEvent	1	0x50c9bc	ok	n/a	versions/v2.97/src/Assembly-CSharp
 UISliderStorage	HandleInput	1	0x50c230	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
 UISliderStorage	SetAllEnable	1	0x50bf14	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
 UISliderStorage	SetClipRect	1	0x50a8ec	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
-UISliderStorage	SetEnable	1	0x50aab0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
-UISliderStorage	SetScroller	1	0x50a93c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
+UISliderStorage	SetEnable	1	0x50aab0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
+UISliderStorage	SetScroller	1	0x50a93c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
 UISliderStorage	SetSelected	1	0x50d084	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
 UISliderStorage	SetSelection	1	0x50aa2c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
 UISliderStorage	Sort	1	0x50bc7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UISliderStorage.cs	yes
@@ -7186,7 +7186,7 @@ UITab	GetRotate	1	0x51ff88	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	ye
 UITab	GetSize	1	0x51ff3c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
 UITab	HandleInput	1	0x520434	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
 UITab	SetClip	1	0x51ff94	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
-UITab	SetColor	1	0x51fef0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
+UITab	SetColor	1	0x51fef0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
 UITab	SetRotate	1	0x51ff50	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
 UITab	SetSize	1	0x51ff1c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
 UITab	SetState	1	0x50e500	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITab.cs	yes
@@ -7225,7 +7225,7 @@ UITextButton	SetTextOffset	1	0x521c88	ok	n/a	versions/v2.97/src/Assembly-CSharp/
 UITextButton	SetTextRect	1	0x521cfc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextButton.cs	yes
 UITextButton	get_Rect	1	0x521b48	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextButton.cs	no
 UITextButton	set_Rect	1	0x522094	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextButton.cs	no
-UITextImage	.cctor	1	0x5231e8	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UITextImage.cs	implicit
+UITextImage	.cctor	1	0x5231e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextImage.cs	implicit
 UITextImage	.ctor	1	0x5223dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextImage.cs	implicit
 UITextImage	Add	1	0x522f40	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextImage.cs	yes
 UITextImage	Destory	1	0x522d18	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITextImage.cs	yes
@@ -7255,7 +7255,7 @@ UITextList.Paragraph	.ctor	1	0x523d2c	ok	n/a
 UITexture	.ctor	1	0x524100	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	implicit
 UITexture	MakePixelPerfect	1	0x524db4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	yes
 UITexture	OnDestroy	1	0x524d28	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	yes
-UITexture	OnFill	1	0x524fb4	failed	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	yes
+UITexture	OnFill	1	0x524fb4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	yes
 UITexture	get_hasDynamicMaterial	1	0x5244c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
 UITexture	get_keepMaterial	1	0x524554	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
 UITexture	get_mainTexture	1	0x524a80	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
@@ -7266,7 +7266,7 @@ UITexture	get_uvRect	1	0x524178	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIText
 UITexture	set_mainTexture	1	0x524b28	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
 UITexture	set_material	1	0x52478c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
 UITexture	set_shader	1	0x5243a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
-UITexture	set_uvRect	1	0x52418c	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
+UITexture	set_uvRect	1	0x52418c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITexture.cs	no
 UITiledSprite	.ctor	1	0x5254b4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITiledSprite.cs	implicit
 UITiledSprite	get_type	1	0x5254bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITiledSprite.cs	no
 UITooltip	.ctor	1	0x5254c4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	implicit
@@ -7275,7 +7275,7 @@ UITooltip	OnDestroy	1	0x525544	ok	n/a	versions/v2.97/src/Assembly-CSharp/UIToolt
 UITooltip	SetAlpha	1	0x52574c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	yes
 UITooltip	SetText	1	0x525ac8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	yes
 UITooltip	ShowText	1	0x526454	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	yes
-UITooltip	Start	1	0x5255ac	failed	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	yes
+UITooltip	Start	1	0x5255ac	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	yes
 UITooltip	Update	1	0x52581c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITooltip.cs	yes
 UITweenX	.ctor	1	0x5274e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITweenX.cs	implicit
 UITweenX	OnEnable	1	0x5275bc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UITweenX.cs	yes
@@ -7423,14 +7423,14 @@ UpdateManager	AddDestroy	1	0x2b4080	ok	n/a	versions/v2.97/src/Assembly-CSharp/Up
 UpdateManager	AddLateUpdate	1	0x2b3f28	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	AddUpdate	1	0x2b3e7c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	Compare	1	0x2b2ec4	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
-UpdateManager	CoroutineFunction	1	0x2b3628	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
+UpdateManager	CoroutineFunction	1	0x2b3628	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	CoroutineUpdate	1	0x2b38a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	CreateInstance	1	0x2b2f28	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	LateUpdate	1	0x2b3858	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	OnApplicationQuit	1	0x2b36a8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	Start	1	0x2b35dc	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager	Update	1	0x2b3740	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
-UpdateManager	UpdateList	1	0x2b319c	failed	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
+UpdateManager	UpdateList	1	0x2b319c	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdateManager.cs	yes
 UpdateManager.<CoroutineFunction>c__Iterator0	.ctor	1	0x2b3bec	ok	n/a		
 UpdateManager.<CoroutineFunction>c__Iterator0	Dispose	1	0x2b4334	ok	n/a		
 UpdateManager.<CoroutineFunction>c__Iterator0	MoveNext	1	0x2b4294	ok	n/a		
@@ -7444,10 +7444,10 @@ UpdateManager.OnUpdate	EndInvoke	1	0x2b448c	ok	n/a
 UpdateManager.OnUpdate	Invoke	1	0x2b33cc	ok	n/a		
 UpdateManager.UpdateEntry	.ctor	1	0x2b3e74	ok	n/a		
 UpdatePositionState	.ctor	1	0x2b4498	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdatePositionState.cs	yes
-UpdatePositionState	Update	1	0x2b44a0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UpdatePositionState.cs	yes
+UpdatePositionState	Update	1	0x2b44a0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpdatePositionState.cs	yes
 UpgradeConfig	.ctor	1	0x2b44e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/UpgradeConfig.cs	implicit
 UploadArmorAndBagRequest	.ctor	1	0x2b44e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/UploadArmorAndBagRequest.cs	yes
-UploadArmorAndBagRequest	GetBytes	1	0x2b4508	no-function	n/a	versions/v2.97/src/Assembly-CSharp/UploadArmorAndBagRequest.cs	yes
+UploadArmorAndBagRequest	GetBytes	1	0x2b4508	ok	n/a	versions/v2.97/src/Assembly-CSharp/UploadArmorAndBagRequest.cs	yes
 UploadBattleStateRequest	.ctor	1	0x2b5a34	ok	n/a	versions/v2.97/src/Assembly-CSharp/UploadBattleStateRequest.cs	yes
 UploadBattleStateRequest	GetBytes	1	0x2b5a54	ok	n/a	versions/v2.97/src/Assembly-CSharp/UploadBattleStateRequest.cs	yes
 UploadDataRequest	.ctor	1	0x2b5c74	ok	n/a	versions/v2.97/src/Assembly-CSharp/UploadDataRequest.cs	yes
@@ -7806,8 +7806,8 @@ Util	CreateMatrixPosition	1	0x2c3d84	ok	n/a	versions/v2.97/src/Assembly-CSharp/U
 Util	CyclicDiff	1	0x2c2058	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	CyclicDiff	2	0x2c20e4	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	CyclicDiff	3	0x2c2140	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
-Util	CyclicDiff	4	0x2c21b8	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
-Util	CyclicDiff	5	0x2c2200	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
+Util	CyclicDiff	4	0x2c21b8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
+Util	CyclicDiff	5	0x2c2200	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	CyclicDiff	6	0x2c2278	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	CyclicIsLower	1	0x2c2280	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	CyclicIsLower	2	0x2c2320	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
@@ -7822,7 +7822,7 @@ Util	MatrixFromQuaternion	1	0x2c3424	ok	n/a	versions/v2.97/src/Assembly-CSharp/U
 Util	MatrixFromQuaternionPosition	1	0x2c3808	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	MatrixSlerp	1	0x2c3934	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	Mod	1	0x2c1fb8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
-Util	Mod	2	0x2c1ff0	no-function	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
+Util	Mod	2	0x2c1ff0	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	Mod	3	0x2c2018	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	Mod	4	0x2c2050	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
 Util	ProjectOntoPlane	1	0x2c24c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/Util.cs	yes
@@ -7874,7 +7874,7 @@ VSClock	.ctor	1	0x2caecc	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	ye
 VSClock	GetCurrentTime	1	0x2c9c58	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
 VSClock	GetCurrentTimeSeconds	1	0x2c5e98	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
 VSClock	GetTimeLeft	1	0x2caf28	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
-VSClock	IsGameOver	1	0x2cafd4	no-function	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
+VSClock	IsGameOver	1	0x2cafd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
 VSClock	Reset	1	0x2caf04	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
 VSClock	Restart	1	0x2caeec	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
 VSClock	ResumeTime	1	0x2caf74	ok	n/a	versions/v2.97/src/Assembly-CSharp/VSClock.cs	yes
@@ -7922,7 +7922,7 @@ VerifyData	get_Type	1	0x2c4ef8	ok	n/a	versions/v2.97/src/Assembly-CSharp/VerifyD
 VerifyData	get_VerifyValue	1	0x2c4f08	ok	n/a	versions/v2.97/src/Assembly-CSharp/VerifyData.cs	no
 VersusBattleHUD	.ctor	1	0x2c4f10	ok	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	implicit
 VersusBattleHUD	AddWhoKillsWho	1	0x2c5ec0	ok	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	yes
-VersusBattleHUD	Close	1	0x2c50d8	no-function	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	yes
+VersusBattleHUD	Close	1	0x2c50d8	ok	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	yes
 VersusBattleHUD	Create	1	0x2c4f94	ok	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	yes
 VersusBattleHUD	CreateForCTF	1	0x2c4fac	ok	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	yes
 VersusBattleHUD	CreateForTMDGift	1	0x2c5074	ok	n/a	versions/v2.97/src/Assembly-CSharp/VersusBattleHUD.cs	yes

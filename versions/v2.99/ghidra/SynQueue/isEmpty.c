@@ -2,18 +2,20 @@
 // bool SynQueue__isEmpty (SynQueue_o* __this, const MethodInfo* method);
 // RVA 0x180e78
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool SynQueue::isEmpty(SynQueue *__this,void *method)
 
 {
-  int in_r3;
+  int extraout_r1;
+  int iVar1;
+  void *pvVar2;
   
-  if (in_r3 == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pvVar2 = __this->elements;
+  iVar1 = __this->head;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  func_0x00112ae4(iVar1 + 1,*(undefined4 *)((int)pvVar2 + 0xc));
+  return extraout_r1 == __this->tail;
 }

@@ -2,60 +2,96 @@
 // void DragonInitState__NextState (DragonInitState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x362440
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0036ff4a) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void DragonInitState::NextState
                (DragonInitState *__this,Enemy *enemy,float deltaTime,Player *player,void *method)
 
 {
-  int unaff_r5;
-  undefined4 in_r12;
-  char in_NG;
-  undefined1 in_ZR;
-  char in_OV;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  bool bVar1;
+  int iVar2;
+  float extraout_r0;
+  float extraout_r0_00;
+  void *method_00;
+  float percent;
   
-  while( true ) {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x372446;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(void **)((int)register0x00000054 + -0x10) = method;
-    while( true ) {
-      if ((bool)in_ZR || in_NG != in_OV) {
-        if (SBORROW4((int)__this,(int)__this)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-          halt_baddata();
-        }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      if (unaff_r5 << 2 < 0 == (bool)in_OV) break;
-      in_OV = SBORROW4((int)(__this + -0x1e),200);
-      __this = __this + -0x37;
-      in_NG = unaff_r5 << 2 < 0;
-      in_ZR = unaff_r5 << 2 == 0;
+  if (cRam00e72b37 == '\0') {
+    deltaTime = (float)func_0x00b9583c(0xe36);
+    cRam00e72b37 = '\x01';
+  }
+  if (enemy == (Enemy *)0x0) {
+    func_0x00bbf674(deltaTime);
+  }
+  iVar2 = Enemy::get_HP(enemy,(void *)0x0);
+  if (iVar2 < 1) {
+    if (enemy == (Enemy *)0x0) {
+      func_0x00bbf674();
     }
-    if (unaff_r5 << 2 < 0 == (bool)in_OV) break;
-    __this = (DragonInitState *)((unaff_r5 << 2) >> 1);
-    in_NG = unaff_r5 << 2 < 0;
-    in_ZR = unaff_r5 << 2 == 0;
-    unaff_d14 = VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-  }
-  if (unaff_r5 << 2 < 0 != (bool)in_OV) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  *(undefined4 *)((int)register0x00000054 + -0x14) = 0x372982;
-  *(undefined1 **)((int)register0x00000054 + -0x18) =
-       (undefined1 *)((int)register0x00000054 + -0x10);
-  *(undefined4 *)((int)register0x00000054 + -0x1c) = in_r12;
-  *(void **)((int)register0x00000054 + -0x20) = method;
-                    /* WARNING: Could not recover jumptable at 0x00372fe2. Too many branches */
+    (**(code **)((int)enemy->klass + 0x1ac))(enemy,*(undefined4 *)((int)enemy->klass + 0x1b0));
+    if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+                    /* WARNING: Could not recover jumptable at 0x003725dc. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)method)(__this,&enemy[-1].ray.m_Direction.y);
+    (**(code **)((int)enemy->klass + 0x11c))
+              (enemy,*(undefined4 *)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14),
+               *(undefined4 *)((int)enemy->klass + 0x120));
+    return;
+  }
+  if (enemy != (Enemy *)0x0) {
+    if ((uint)*(byte *)(_DAT_00e65268 + 0xac) <= (uint)*(byte *)((int)enemy->klass + 0xac)) {
+      if (*(int *)(*(int *)((int)enemy->klass + 0x58) + (uint)*(byte *)(_DAT_00e65268 + 0xac) * 4 +
+                  -4) != _DAT_00e65268) {
+        enemy = (Enemy *)0x0;
+      }
+      if ((Dragon *)enemy != (Dragon *)0x0) {
+        UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+        if (extraout_r0 - ((Dragon *)enemy)->lastGroundIdleTime < 2.0) {
+          if (((*(ushort *)(_DAT_00e65040 + 0xb1) & 0x100) != 0) &&
+             (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+            func_0x00ba83b8();
+          }
+                    /* WARNING: Could not recover jumptable at 0x00372564. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+          (**(code **)((int)((Dragon *)enemy)->klass + 0xe4))
+                    (enemy,**(undefined4 **)(_DAT_00e65040 + 0x50),2,
+                     *(undefined4 *)((int)((Dragon *)enemy)->klass + 0xe8));
+          return;
+        }
+        if (((*(ushort *)(_DAT_00e65040 + 0xb1) & 0x100) != 0) &&
+           (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        (**(code **)((int)((Dragon *)enemy)->klass + 0xe4))
+                  (enemy,*(undefined4 *)(*(int *)(_DAT_00e65040 + 0x50) + 0xbc),8,
+                   *(undefined4 *)((int)((Dragon *)enemy)->klass + 0xe8));
+        Dragon::OnRage((Dragon *)enemy,method_00);
+        bVar1 = Enemy::AnimationPlayed
+                          (enemy,*(System_String **)(*(int *)(_DAT_00e65040 + 0x50) + 0xbc),percent,
+                           (void *)0x3f800000);
+        if (!bVar1) {
+          return;
+        }
+        iVar2 = Enemy::GetFarthestPlayer(enemy,(void *)0x0);
+        Enemy::ChangeTargetPlayer(enemy,iVar2,(void *)0x0);
+        (**(code **)((int)((Dragon *)enemy)->klass + 0x174))
+                  (enemy,*(undefined4 *)((int)((Dragon *)enemy)->klass + 0x178));
+        UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+        ((Dragon *)enemy)->lastFlyTime = extraout_r0_00;
+        if (((*(byte *)(_DAT_00e65268 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65268 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        (**(code **)((int)((Dragon *)enemy)->klass + 0x11c))
+                  (enemy,**(undefined4 **)(_DAT_00e65268 + 0x50),
+                   *(undefined4 *)((int)((Dragon *)enemy)->klass + 0x120));
+                    /* WARNING: Could not recover jumptable at 0x00372700. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+        (**(code **)((int)((Dragon *)enemy)->klass + 0x24c))
+                  (enemy,0,*(undefined4 *)((int)((Dragon *)enemy)->klass + 0x250));
+        return;
+      }
+    }
+  }
   return;
 }

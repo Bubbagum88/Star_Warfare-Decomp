@@ -2,38 +2,44 @@
 // void UIPanel__MarkMaterialAsChanged (UIPanel_o* __this, UnityEngine_Material_o* mat, bool sort, const MethodInfo* method);
 // RVA 0x417990
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPanel::MarkMaterialAsChanged
                (UIPanel *__this,UnityEngine_Material *mat,bool sort,void *method)
 
 {
-  int iVar1;
-  int unaff_r5;
-  int unaff_r7;
-  uint unaff_r8;
-  int unaff_r11;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
+  bool bVar1;
+  void *pvVar2;
   
-  *(int *)((unaff_r5 >> 0x20) + 4) = unaff_r5 >> 0x20;
-  if (unaff_r11 == 0x3ef3fe0) {
-    *(UnityEngine_Material **)(unaff_r7 + 0x18) = mat;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72dc9 == '\0') {
+    func_0x00b9583c(0x2db3);
+    cRam00e72dc9 = '\x01';
   }
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr4);
-  coprocessor_load(0,in_cr5,0xe0860104);
-  *(undefined2 *)((int)method + -0x7de7fbf0) = 0x410;
-  uRame3a00000 = 0;
-  *(short *)(unaff_r5 * 2) = (short)*(char *)(unaff_r5 + 0x8601040) << 2;
-  iVar1 = unaff_lr + (unaff_r8 >> 7);
-  *(undefined **)(iVar1 >> 0x20) = &UNK_00429f34;
-  *(short *)(&UNK_00429f34 + unaff_r5) = (short)(iVar1 >> 0x1f);
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)mat,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar1) {
+    if (sort) {
+      __this->mDepthChanged = true;
+    }
+    pvVar2 = __this->mChanged;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    bVar1 = BetterList<UIWidget>::Contains(pvVar2,(UIWidget *)mat,_DAT_00e696b8);
+    if (bVar1) {
+      return;
+    }
+    pvVar2 = __this->mChanged;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    BetterList<UpdateManager.DestroyEntry>::Add
+              (pvVar2,(UpdateManager_DestroyEntry *)mat,_DAT_00e696bc);
+    __this->mChangedLastFrame = true;
+  }
   return;
 }

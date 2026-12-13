@@ -2,12 +2,16 @@
 // bool NavigationMenuUI__IsWorkingIAP (NavigationMenuUI_o* __this, const MethodInfo* method);
 // RVA 0x437a24
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool NavigationMenuUI::IsWorkingIAP(NavigationMenuUI *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  IAPUI *pIVar1;
+  
+  pIVar1 = __this->iapUI;
+  if (pIVar1 == (IAPUI *)0x0) {
+    func_0x00bbf674();
+  }
+  return pIVar1->m_Visible;
 }

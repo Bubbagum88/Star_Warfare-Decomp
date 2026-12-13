@@ -8,8 +8,8 @@ void SpringPosition.OnFinished::_ctor
                (SpringPosition_OnFinished *__this,void *object,void *method,void *method_3)
 
 {
-  do {
-    *(short *)(((int)method >> 0x17) + 2) = (short)((int)method << 3);
-    *(int *)((int)method >> 0x16) = (int)method << 3;
-  } while( true );
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
+  return;
 }

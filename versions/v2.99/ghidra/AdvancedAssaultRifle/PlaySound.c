@@ -2,50 +2,63 @@
 // void AdvancedAssaultRifle__PlaySound (AdvancedAssaultRifle_o* __this, const MethodInfo* method);
 // RVA 0x3d1ef4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AdvancedAssaultRifle::PlaySound(AdvancedAssaultRifle *__this,void *method)
 
 {
-  char cVar1;
-  int in_r2;
-  int *in_r3;
-  undefined4 *puVar2;
-  int unaff_r5;
-  undefined4 unaff_r7;
-  int in_r12;
-  undefined4 unaff_lr;
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
-  undefined4 in_cr14;
-  undefined4 in_cr15;
-  undefined1 auStack_28 [24];
+  bool bVar1;
+  uint uVar2;
+  AudioManager *__this_00;
+  System_String *pSVar3;
+  UnityEngine_Transform *method_00;
+  void *method_01;
+  Timer *pTVar4;
+  Player *__this_01;
+  UnityEngine_Vector3 pos;
+  undefined8 extraout_var;
+  UnityEngine_Transform UStack_24;
   
-  *(char *)((int)in_r3 + 0x16) = (char)unaff_r7;
-  *(char *)(unaff_r5 + 0xb) = (char)in_r3;
-  puVar2 = (undefined4 *)((unaff_pc + in_r12) * -0x80000000);
-  *puVar2 = unaff_r7;
-  *in_r3 = in_r2 + -0xa8;
-  in_r3[1] = (int)(puVar2 + 1);
-  in_r3[2] = 0x10;
-  in_r3[3] = 0;
-  cVar1 = (&UNK_003e31cc)[unaff_r5 * 4];
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0xe,0xf,5,in_cr15,in_cr1,in_cr14);
-  coprocessor_storelong(0xb,in_cr14,unaff_lr);
-  coprocessor_function(0,0,0,in_cr0,in_cr8,in_cr0);
-  *(undefined2 *)(int)cVar1 = 0;
-  coprocessor_load(0,in_cr13,auStack_28);
-  puRam00000000 = (undefined2 *)(int)cVar1;
-  uRam0000005c = 0;
-  uRam00000008 = 0;
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0xc,7,0,in_cr1,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar2 = (uint)bRam00e72c93;
+  if (uVar2 == 0) {
+    func_0x00b9583c(0x62);
+    uVar2 = 0xa90d5b;
+    method = (void *)0x1;
+    bRam00e72c93 = 1;
+  }
+  pTVar4 = __this->playSoundTimer;
+  if (pTVar4 == (Timer *)0x0) {
+    func_0x00bbf674(uVar2,method);
+  }
+  bVar1 = Timer::Ready(pTVar4,(void *)0x0);
+  if (bVar1) {
+    __this_00 = AudioManager::GetInstance((void *)0x1,method_01);
+    pSVar3 = Weapon::get_Name((Weapon *)__this,(void *)0x0);
+    if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    pSVar3 = System.String::Concat((void *)0x0,_DAT_00e70a10,pSVar3,_DAT_00e70a14,(void *)0x0);
+    __this_01 = __this->player;
+    if (__this_01 == (Player *)0x0) {
+      func_0x00bbf674();
+    }
+    method_00 = Player::GetTransform(__this_01,(void *)0x0);
+    if (method_00 == (UnityEngine_Transform *)0x0) {
+      func_0x00bbf674();
+    }
+    pos = UnityEngine.Transform::get_position(&UStack_24,method_00);
+    if (__this_00 == (AudioManager *)0x0) {
+      pos.x = (float)func_0x00bbf674();
+      pos.y = (float)(int)extraout_var;
+      pos.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    }
+    AudioManager::PlaySoundAt(__this_00,pSVar3,pos,UStack_24.klass);
+    pTVar4 = __this->playSoundTimer;
+    if (pTVar4 == (Timer *)0x0) {
+      func_0x00bbf674();
+    }
+    Timer::Do(pTVar4,(void *)0x0);
+  }
+  return;
 }

@@ -2,42 +2,37 @@
 // void MeleeWeaponTrail___ctor (MeleeWeaponTrail_o* __this, const MethodInfo* method);
 // RVA 0x297e7c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MeleeWeaponTrail::_ctor(MeleeWeaponTrail *__this,void *method)
 
 {
-  undefined4 in_r2;
-  int in_r3;
-  undefined4 *unaff_r4;
-  int unaff_r6;
-  uint unaff_r7;
-  undefined4 in_cr0;
-  undefined2 auStack_7ffffffe [1073741815];
+  void *pvVar1;
   
-  if ((unaff_r7 & 0x40000000) == 0) {
-    _UNK_002aa6c4 = (undefined *)0xe28a0010;
-    _UNK_002aa6c8 = 0xe88000b0;
-    iRam002b96a7 = 0xa01001e5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e727c7 == '\0') {
+    func_0x00b9583c(0x1ab6);
+    cRam00e727c7 = '\x01';
   }
-                    /* WARNING: Read-only address (ram,0x002aa6c4) is written */
-                    /* WARNING: Read-only address (ram,0x002aa6c8) is written */
-  _UNK_002aa6c4 = &UNK_002aa6c4;
-  *(short *)((int)register0x00000054 + unaff_r7 * 4 + 0x2e0) = (short)unaff_r4;
-  _UNK_002aa6c8 = in_r2;
-  *unaff_r4 = in_r2;
-  unaff_r4[1] = unaff_r6;
-  *(undefined4 **)(in_r3 + unaff_r7) = unaff_r4 + 2;
-  coprocessor_loadlong(0,in_cr0,unaff_r7 * 4);
-  *(undefined4 **)(unaff_r7 * 4 + -0x2dc + unaff_r6) = unaff_r4 + 2;
-  iRam002b96a7 = unaff_r7 << 2;
-                    /* WARNING: Read-only address (ram,0x002b96a7) is written */
-  *(int *)(unaff_r7 * 4) = in_r3 << 0x19;
-  *(short *)(in_r3 * 2) = (short)in_r3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->_emit = true;
+  __this->_use = true;
+  __this->_lifeTime = 1.0;
+  __this->_minVertexDistance = 0.1;
+  __this->_maxVertexDistance = 10.0;
+  __this->_maxAngle = 3.0;
+  __this->subdivisions = 4;
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65708);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e68fdc);
+  __this->_points = pvVar1;
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65708);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e68fdc);
+  __this->_smoothedPoints = pvVar1;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

@@ -8,37 +8,77 @@ void DrawArea::DrawRect(DrawArea *__this,UnityEngine_Vector3 a,UnityEngine_Vecto
                        UnityEngine_Color c,void *method)
 
 {
-  undefined4 in_r2;
-  undefined4 *in_r3;
-  undefined4 unaff_r6;
-  undefined4 unaff_r7;
-  undefined4 in_r12;
-  undefined1 *puVar1;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
-  undefined8 unaff_d12;
-  undefined8 in_d31;
-  undefined4 auStack_24 [4];
-  undefined1 auStack_14 [4];
+  UnityEngine_Color c_00;
+  undefined8 extraout_var;
+  UnityEngine_Vector3 v;
+  undefined8 extraout_var_00;
+  UnityEngine_Vector3 v_00;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 v_01;
+  undefined8 extraout_var_02;
+  UnityEngine_Vector3 v_02;
+  undefined4 in_stack_00000000;
+  undefined4 in_stack_00000004;
+  void *in_stack_0000000c;
+  void *apvStack_84 [3];
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 uStack_70;
+  void *apvStack_6c [3];
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  void *apvStack_54 [3];
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  void *apvStack_3c [3];
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
   
-  puVar1 = auStack_14;
-  *(DrawArea **)((int)__this * 2) = __this;
-  do {
-    coprocessor_function(0,0xb,0,in_cr6,in_cr13,in_cr8);
-    VectorRoundHalvingAdd(unaff_d12,in_d31,2,1);
-    *in_r3 = in_r3;
-    in_r3[1] = unaff_r7;
-    *in_r3 = in_r2;
-    in_r3[1] = 0x8a34c030;
-    in_r3[2] = in_r2;
-    in_r3[3] = 0x8a34c030;
-    in_r3[4] = unaff_r6;
-    in_r3 = in_r3 + 5;
-    *(undefined4 *)(puVar1 + -4) = 0x37410e;
-    *(undefined1 **)(puVar1 + -8) = puVar1;
-    *(undefined4 *)(puVar1 + -0xc) = in_r12;
-    *(undefined4 *)(puVar1 + -0x10) = 0xe5900000;
-    puVar1 = puVar1 + -0x10;
-  } while( true );
+  c_00.a = b.x;
+  c_00._0_12_ = a;
+  UnityEngine.GL::Color((void *)0x0,c_00,in_stack_0000000c);
+  uStack_28 = 0;
+  uStack_2c = 0;
+  uStack_30 = 0;
+  func_0x00ae7d38(&uStack_30,method);
+  v.x = (float)(**(code **)((int)__this->klass + 0xd4))
+                         (apvStack_3c,__this,uStack_30,uStack_2c,uStack_28,
+                          *(undefined4 *)((int)__this->klass + 0xd8));
+  v.y = (float)(int)extraout_var;
+  v.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  UnityEngine.GL::Vertex((void *)0x0,v,apvStack_3c[0]);
+  uStack_40 = 0;
+  uStack_44 = 0;
+  uStack_48 = 0;
+  func_0x00ae7d38(&uStack_48,method,in_stack_00000004,0,0);
+  v_00.x = (float)(**(code **)((int)__this->klass + 0xd4))
+                            (apvStack_54,__this,uStack_48,uStack_44,uStack_40,
+                             *(undefined4 *)((int)__this->klass + 0xd8));
+  v_00.y = (float)(int)extraout_var_00;
+  v_00.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+  UnityEngine.GL::Vertex((void *)0x0,v_00,apvStack_54[0]);
+  uStack_58 = 0;
+  uStack_5c = 0;
+  uStack_60 = 0;
+  func_0x00ae7d38(&uStack_60,in_stack_00000000,in_stack_00000004,0,0);
+  v_01.x = (float)(**(code **)((int)__this->klass + 0xd4))
+                            (apvStack_6c,__this,uStack_60,uStack_5c,uStack_58,
+                             *(undefined4 *)((int)__this->klass + 0xd8));
+  v_01.y = (float)(int)extraout_var_01;
+  v_01.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  UnityEngine.GL::Vertex((void *)0x0,v_01,apvStack_6c[0]);
+  uStack_70 = 0;
+  uStack_74 = 0;
+  uStack_78 = 0;
+  func_0x00ae7d38(&uStack_78,in_stack_00000000);
+  v_02.x = (float)(**(code **)((int)__this->klass + 0xd4))
+                            (apvStack_84,__this,uStack_78,uStack_74,uStack_70,
+                             *(undefined4 *)((int)__this->klass + 0xd8));
+  v_02.y = (float)(int)extraout_var_02;
+  v_02.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+  UnityEngine.GL::Vertex((void *)0x0,v_02,apvStack_84[0]);
+  return;
 }

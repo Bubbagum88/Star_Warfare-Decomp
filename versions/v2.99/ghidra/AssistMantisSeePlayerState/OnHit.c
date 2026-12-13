@@ -7,12 +7,5 @@
 void AssistMantisSeePlayerState::OnHit(AssistMantisSeePlayerState *__this,Enemy *enemy,void *method)
 
 {
-  undefined4 in_cr4;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  undefined1 auStack_10 [8];
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  coprocessor_load(0xc,in_cr4,auStack_10);
   return;
 }

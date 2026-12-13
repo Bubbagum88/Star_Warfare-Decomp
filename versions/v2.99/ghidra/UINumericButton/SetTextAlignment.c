@@ -7,26 +7,24 @@
 void UINumericButton::SetTextAlignment(UINumericButton *__this,int type,void *method)
 
 {
-  UnityEngine_Vector2 position;
-  float fVar1;
-  float fVar2;
-  float fVar3;
-  undefined4 in_r3;
-  float unaff_r6;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr12;
-  float unaff_s16;
-  undefined1 uStack00000000;
-  undefined1 auStack_c [4];
+  UINumeric *pUVar1;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *apvStack_28 [4];
   
-  fVar1 = fRame6ff60c4;
-  coprocessor_function(0,0xb,2,in_cr4,in_cr8,in_cr12);
-  fVar2 = (float)func_0x00ae9138(__this,0,method,in_r3,0xe6ff6074);
-  fVar3 = (float)func_0x00ae92b8();
-  position = (UnityEngine_Vector2)
-             func_0x00ae916c(auStack_c + 4,unaff_r6 + fVar1 * unaff_s16,fVar2 + fVar3 * unaff_s16,0)
-  ;
-  UIControlVisible::SetSpritePosition((UIControlVisible *)0xe6ff6074,0,position,&uStack00000000);
+  pUVar1 = __this->m_num;
+  if (pUVar1 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1->m_AlignStyle = type;
+  pUVar1 = __this->m_num;
+  value = UIClickButton::get_Rect((UIClickButton *)apvStack_28,__this);
+  if (pUVar1 == (UINumeric *)0x0) {
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
+  }
+  UINumeric::set_Rect(pUVar1,value,apvStack_28[0]);
   return;
 }

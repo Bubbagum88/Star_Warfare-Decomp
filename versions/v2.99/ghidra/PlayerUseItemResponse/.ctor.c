@@ -2,12 +2,10 @@
 // void PlayerUseItemResponse___ctor (PlayerUseItemResponse_o* __this, const MethodInfo* method);
 // RVA 0x31a180
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerUseItemResponse::_ctor(PlayerUseItemResponse *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

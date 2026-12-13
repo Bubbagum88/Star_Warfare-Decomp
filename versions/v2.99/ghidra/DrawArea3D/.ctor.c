@@ -8,37 +8,28 @@ void DrawArea3D::_ctor(DrawArea3D *__this,UnityEngine_Vector3 min,UnityEngine_Ve
                       UnityEngine_Matrix4x4 matrix,void *method)
 
 {
-  float *pfVar1;
-  int unaff_r5;
-  float unaff_r6;
-  float unaff_r7;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
-  undefined8 unaff_d12;
-  undefined8 in_d31;
-  undefined4 auStack_24 [4];
-  undefined1 auStack_14 [4];
+  float in_stack_00000038;
+  float in_stack_0000003c;
+  float in_stack_00000040;
+  float in_stack_00000044;
+  float in_stack_00000048;
   
-  pfVar1 = (float *)0xeb20d10d;
-  puVar2 = auStack_14;
-  do {
-    coprocessor_function(0,0xb,0,in_cr6,in_cr13,in_cr8);
-    VectorRoundHalvingAdd(unaff_d12,in_d31,2,1);
-    *pfVar1 = (float)pfVar1;
-    pfVar1[1] = unaff_r7;
-    *pfVar1 = matrix.m10;
-    pfVar1[1] = (float)(unaff_r5 << 2);
-    pfVar1[2] = matrix.m10;
-    pfVar1[3] = (float)(unaff_r5 << 2);
-    pfVar1[4] = unaff_r6;
-    pfVar1 = pfVar1 + 5;
-    *(undefined4 *)(puVar2 + -4) = 0x37410e;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(undefined4 *)(puVar2 + -0xc) = in_r12;
-    *(undefined4 *)(puVar2 + -0x10) = 0xe5900000;
-    puVar2 = puVar2 + -0x10;
-  } while( true );
+  DrawArea::_ctor((DrawArea *)__this,min,max,(void *)matrix.m00);
+  (__this->matrix).m00 = matrix.m21;
+  (__this->matrix).m10 = matrix.m31;
+  (__this->matrix).m20 = matrix.m02;
+  (__this->matrix).m30 = matrix.m12;
+  (__this->matrix).m01 = matrix.m22;
+  (__this->matrix).m11 = matrix.m32;
+  (__this->matrix).m21 = matrix.m03;
+  (__this->matrix).m31 = matrix.m13;
+  (__this->matrix).m02 = matrix.m23;
+  (__this->matrix).m12 = matrix.m33;
+  (__this->matrix).m22 = (float)method;
+  (__this->matrix).m32 = in_stack_00000038;
+  (__this->matrix).m03 = in_stack_0000003c;
+  (__this->matrix).m13 = in_stack_00000040;
+  (__this->matrix).m23 = in_stack_00000044;
+  (__this->matrix).m33 = in_stack_00000048;
+  return;
 }

@@ -7,7 +7,5 @@
 Room * Lobby::GetCurrentRoom(Lobby *__this,void *method)
 
 {
-  Room *in_r3;
-  
-  return in_r3;
+  return __this->currentRoom;
 }

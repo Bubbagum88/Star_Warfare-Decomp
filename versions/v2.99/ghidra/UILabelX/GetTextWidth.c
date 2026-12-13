@@ -7,12 +7,33 @@
 int UILabelX::GetTextWidth(UILabelX *__this,System_String *text,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
+  ushort ch;
+  UIFontInfo *__this_00;
+  float extraout_r0;
+  int iVar1;
+  void *method_00;
+  int index;
+  int iVar2;
   
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  __this_00 = __this->m_Font;
+  if (__this_00 == (UIFontInfo *)0x0) {
+    return 0;
+  }
+  index = 0;
+  iVar2 = 0;
+  while( true ) {
+    if (text == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar1 = System.String::get_Length(text,(void *)0x0);
+    if (iVar1 <= index) break;
+    if (text == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    ch = System.String::get_Chars(text,index,(void *)0x0);
+    UIFontInfo::GetWidth(__this_00,ch,method_00);
+    index = index + 1;
+    iVar2 = (int)extraout_r0 + iVar2;
+  }
+  return iVar2;
 }

@@ -7,14 +7,9 @@
 System_String * HttpRequest::Post(void *__this,System_String *url,System_String *msg,void *method)
 
 {
-  undefined4 *puVar1;
-  int unaff_r4;
-  undefined4 unaff_r6;
+  System_String *pSVar1;
+  void *in_stack_fffffff0;
   
-  puVar1 = (undefined4 *)(unaff_r4 >> 1);
-  *puVar1 = msg;
-  puVar1[1] = unaff_r6;
-  software_bkpt(0xb8);
-  software_bkpt(0x34);
-  return (System_String *)(puVar1 + 2);
+  pSVar1 = Request(__this,url,msg,2,in_stack_fffffff0);
+  return pSVar1;
 }

@@ -2,47 +2,35 @@
 // void UISliderProps__Clear (UISliderProps_o* __this, const MethodInfo* method);
 // RVA 0x505580
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderProps::Clear(UISliderProps *__this,void *method)
 
 {
-  uint uVar1;
-  byte bVar2;
-  int *in_r2;
-  int unaff_r5;
-  int unaff_r6;
-  uint unaff_r8;
-  int unaff_r9;
-  int unaff_r10;
-  undefined4 unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
+  void *pvVar1;
+  System_Array *array;
   
-  uVar1 = unaff_r8 >> 0x1c | unaff_r8 << 4;
-  if (unaff_r10 + uVar1 == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7311a == '\0') {
+    func_0x00b9583c(0x2e6a);
+    cRam00e7311a = '\x01';
   }
-  *(undefined4 *)(unaff_r6 + 0x58) = 0;
-  if ((int)in_r2 * 4 < 0 == SCARRY4(unaff_r10,uVar1)) {
-    *(short *)((int)in_r2 * 0x10 + 0x36) = (short)unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  UIPanelX::Clear((UIPanelX *)__this,(void *)0x0);
+  pvVar1 = __this->m_propsIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
   }
-  iRam00000000._2_2_ = (ushort)((uint)unaff_r6 >> 0x10);
-  *in_r2 = unaff_r6;
-  iRam00000000 = (uint)iRam00000000._2_2_ << 0x10;
-  *(int *)((int)in_r2 * 4 + 0xc) = unaff_r6;
-  bVar2 = *(byte *)(unaff_r5 + 0xc);
-  coprocessor_function(0,0,0,in_cr5,in_cr8,in_cr0);
-  coprocessor_load(0,in_cr9,unaff_pc);
-  *(uint *)(unaff_r6 + (int)in_r2 * 0x10) = (uint)*(byte *)((int)in_r2 * 0x10 + 8);
-  *(int *)((unaff_r10 + ((uint)(unaff_r10 + ((int)(uint)bVar2 >> 1)) >> 1)) * 2) =
-       unaff_r9 + (unaff_r6 >> 0x20);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System.Collections.Generic.List<WhoKillsWho>::Clear(pvVar1,_DAT_00e69864);
+  pvVar1 = __this->m_drawPropsIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  array = *(System_Array **)((int)pvVar1 + 8);
+  if (array == (System_Array *)0x0) {
+    func_0x00bbf674(pvVar1,_DAT_00e69864);
+  }
+  System.Array::Clear((void *)0x0,array,0,(int)array[1].monitor,(void *)0x0);
+  *(undefined4 *)((int)pvVar1 + 0xc) = 0;
+  *(int *)((int)pvVar1 + 0x10) = *(int *)((int)pvVar1 + 0x10) + 1;
+  return;
 }

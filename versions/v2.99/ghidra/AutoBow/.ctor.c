@@ -2,12 +2,14 @@
 // void AutoBow___ctor (AutoBow_o* __this, const MethodInfo* method);
 // RVA 0x3fd11c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AutoBow::_ctor(AutoBow *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->rocketFlySpeed = 22.0;
+  Weapon::_ctor((Weapon *)__this,(void *)0x0);
+  __this->maxCapacity = 9999;
+  __this-><IsSelectedForBattle>k__BackingField = false;
+  return;
 }

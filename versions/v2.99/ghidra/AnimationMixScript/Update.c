@@ -2,22 +2,27 @@
 // void AnimationMixScript__Update (AnimationMixScript_o* __this, const MethodInfo* method);
 // RVA 0x3e7444
 
-/* WARNING: Removing unreachable block (ram,0x003f7cb6) */
-/* WARNING: Removing unreachable block (ram,0x003f7cba) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AnimationMixScript::Update(AnimationMixScript *__this,void *method)
 
 {
-  undefined2 uVar1;
-  int in_r3;
-  int unaff_r5;
-  int unaff_pc;
+  UISprite *__this_00;
+  float extraout_s0;
+  float fadeLength;
   
-  uVar1 = (undefined2)(unaff_pc + unaff_r5);
-  *(undefined2 *)(unaff_r5 + 0x3c) = uVar1;
-  *(undefined2 *)(in_r3 + 0x3e) = 0x4000;
-  *(undefined2 *)(unaff_pc + unaff_r5 + 0x3a) = uVar1;
-  uRame59f7524 = 0xe59f7524;
+  if (cRam00e72ce4 == '\0') {
+    func_0x00b9583c(0xfd);
+    cRam00e72ce4 = '\x01';
+  }
+  __this_00 = UnityEngine.Component::GetComponent<UISprite>
+                        ((UnityEngine_Component *)__this,_DAT_00e688f0);
+  fadeLength = extraout_s0;
+  if (__this_00 == (UISprite *)0x0) {
+    fadeLength = (float)func_0x00bbf674();
+  }
+  UnityEngine.Animation::CrossFade
+            ((UnityEngine_Animation *)__this_00,_DAT_00e70b68,fadeLength,0x3e99999a,(void *)0x0);
   return;
 }

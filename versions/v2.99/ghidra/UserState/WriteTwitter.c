@@ -2,53 +2,36 @@
 // void UserState__WriteTwitter (UserState_o* __this, BytesBuffer_o* buffer, const MethodInfo* method);
 // RVA 0x2b4c58
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserState::WriteTwitter(UserState *__this,BytesBuffer *buffer,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  undefined2 unaff_r4;
-  undefined4 *puVar5;
-  int unaff_r5;
-  int unaff_r6;
-  longlong lVar6;
-  undefined4 in_cr7;
+  undefined4 uVar1;
+  undefined4 in_r3;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  void *pvVar2;
+  uint uVar3;
+  bool bVar4;
   
-  if ((int)buffer < 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  bVar4 = __this->bTwitter;
+  if (buffer == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    in_r3 = extraout_r3;
   }
-  *(undefined2 *)(unaff_r5 + 6) = unaff_r4;
-  if (unaff_r6 << 2 < 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  bVar4 = bVar4 != false;
+  pvVar2 = buffer->bytes;
+  uVar3 = buffer->offset;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674(buffer,bVar4,0,in_r3,unaff_r4,unaff_r5);
   }
-  puVar5 = (undefined4 *)(unaff_r6 * 0x40000000);
-  puVar1 = (undefined4 *)0x3f8;
-  puVar2 = (undefined4 *)0x400;
-  puVar3 = (undefined4 *)0x408;
-  puVar4 = (undefined4 *)0x410;
-  lVar6 = 2;
-  while( true ) {
-    *puVar5 = *puVar1;
-    puVar5[1] = *puVar2;
-    puVar5[2] = *puVar3;
-    puVar5[3] = *puVar4;
-    puVar5 = puVar5 + 4;
-    lVar6 = lVar6 + -1;
-    if (lVar6 == 0) break;
-    puVar1 = puVar1 + 1;
-    puVar2 = puVar2 + 1;
-    puVar3 = puVar3 + 1;
-    puVar4 = puVar4 + 1;
+  if (*(uint *)((int)pvVar2 + 0xc) <= uVar3) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
   }
-  coprocessor_movefromRt(0,0xb,in_cr7);
-  coprocessor_movefromRt2(0,0xb,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  *(bool *)((int)pvVar2 + uVar3 + 0x10) = bVar4;
+  buffer->offset = buffer->offset + 1;
+  return;
 }

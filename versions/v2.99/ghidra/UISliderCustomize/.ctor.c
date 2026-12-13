@@ -2,44 +2,33 @@
 // void UISliderCustomize___ctor (UISliderCustomize_o* __this, const MethodInfo* method);
 // RVA 0x42e8f0
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderCustomize::_ctor(UISliderCustomize *__this,void *method)
 
 {
-  int iVar1;
-  code *UNRECOVERED_JUMPTABLE;
-  uint in_r2;
-  int unaff_r4;
-  undefined4 unaff_r5;
-  int unaff_r6;
-  int unaff_r7;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  int unaff_lr;
-  bool bVar3;
-  undefined4 in_cr0;
-  undefined4 in_cr9;
+  System_Collections_ArrayList *__this_00;
+  undefined8 uVar1;
   
-  coprocessor_moveto(0,0,2,unaff_r5,in_cr9,in_cr0);
-  iVar1 = unaff_lr + ((in_r2 & 0x7fffffff) >> 0x17 | in_r2 << 9);
-  puVar2 = (undefined1 *)((int)register0x00000054 + 0x10);
-  bVar3 = iVar1 < 0;
-  while (!bVar3) {
-    unaff_r4 = -0x14e2aa5f;
-    *(undefined4 *)(puVar2 + -4) = 0x43fff2;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(undefined4 *)(puVar2 + -0xc) = in_r12;
-    *(undefined4 *)(puVar2 + -0x10) = 0xeb1d55a1;
-    puVar2 = puVar2 + -0x10;
-    iVar1 = -0x538b;
-    uRamffffac75 = 0x75;
-    uRamffff58ea = 0xffffac75;
-    bVar3 = true;
+  if (cRam00e72e4d == '\0') {
+    func_0x00b9583c(0x2e3e);
+    method = (void *)0x1;
+    cRam00e72e4d = '\x01';
   }
-  UNRECOVERED_JUMPTABLE = (code *)(unaff_r6 * 0x800 + 0x30);
-                    /* WARNING: Could not recover jumptable at 0x0043ffc0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(iVar1,UNRECOVERED_JUMPTABLE,unaff_r7 << 2,unaff_r4 << 2);
+  uVar1 = func_0x00bcd2dc(_DAT_00e65bc0,method);
+  UIScroller::_ctor((UIScroller *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
+  __this->m_scroller = (UIScroller *)uVar1;
+  __this->sliderWidthFactor = 0.5;
+  if (cRam00e72de0 == '\0') {
+    func_0x00b9583c(0x2dc4);
+    cRam00e72de0 = '\x01';
+  }
+  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(_DAT_00e635d0);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
   return;
 }

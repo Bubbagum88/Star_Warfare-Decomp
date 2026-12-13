@@ -2,18 +2,13 @@
 // void UIAnimation__StopAnimation (UIAnimation_o* __this, const MethodInfo* method);
 // RVA 0x1a0308
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIAnimation::StopAnimation(UIAnimation *__this,void *method)
 
 {
-  int iVar1;
-  
-  iVar1 = (int)__this >> 0x20;
-  *(int *)(iVar1 * 2) = iVar1;
-  *(void **)(iVar1 * 2) = method;
-  *(int *)(iVar1 * 2) = iVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->m_CurrentAnimation = (UIAnimation_Animation *)0x0;
+  __this->m_AnimationTime = 0.0;
+  __this->m_currentFrame = 0;
+  return;
 }

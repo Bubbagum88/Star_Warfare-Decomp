@@ -9,40 +9,22 @@ UIControlVisible::GetSpritePosition(UIControlVisible *__this,int index,void *met
 
 {
   undefined4 uVar1;
-  uint uVar2;
-  int unaff_r5;
-  int unaff_r6;
-  int iVar3;
-  UISpriteSet *__this_00;
-  uint unaff_r7;
-  UnityEngine_Vector2 extraout_d0;
-  float extraout_s1;
-  UnityEngine_Vector2 UVar4;
+  void *method_00;
+  int iVar2;
+  UnityEngine_Vector2 UVar3;
   
-  uVar2 = 0xd7ffff1;
-  while( true ) {
-    if (uVar2 <= unaff_r7) {
-      uVar1 = func_0x00bc04b4();
-      func_0x00bbf534(uVar1,0);
-    }
-    __this_00 = *(UISpriteSet **)(unaff_r6 + unaff_r7 * 4 + 0x10);
-    if (__this_00 == (UISpriteSet *)0x0) {
-      func_0x00bbf674();
-    }
-    UISpriteSet::SetScaleWithInt(__this_00,true,(void *)0x0);
-    iVar3 = *(int *)(unaff_r5 + 0x34);
-    unaff_r7 = unaff_r7 + 1;
-    UVar4 = extraout_d0;
-    if (iVar3 == 0) {
-      UVar4.x = (float)func_0x00bbf674();
-      UVar4.y = extraout_s1;
-    }
-    if (*(int *)(iVar3 + 0xc) <= (int)unaff_r7) break;
-    unaff_r6 = *(int *)(unaff_r5 + 0x34);
-    if (unaff_r6 == 0) {
-      func_0x00bbf674();
-    }
-    uVar2 = *(uint *)(unaff_r6 + 0xc);
+  iVar2 = *(int *)(index + 0x34);
+  if (iVar2 == 0) {
+    func_0x00bbf674();
   }
-  return UVar4;
+  if (*(void **)(iVar2 + 0xc) <= method) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  method_00 = *(void **)(iVar2 + (int)method * 4 + 0x10);
+  if (method_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  UVar3 = UISpriteSet::GetCenter((UISpriteSet *)__this,method_00);
+  return UVar3;
 }

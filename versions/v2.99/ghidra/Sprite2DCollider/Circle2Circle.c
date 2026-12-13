@@ -9,5 +9,5 @@ bool Sprite2DCollider::Circle2Circle
                UnityEngine_Vector2 *collide_position,void *method)
 
 {
-  return SUB41(method,0);
+  return false;
 }

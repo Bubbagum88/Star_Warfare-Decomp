@@ -2,21 +2,27 @@
 // void AdvancedShotGun__DamageBoothByArmor (AdvancedShotGun_o* __this, const MethodInfo* method);
 // RVA 0x3decf4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AdvancedShotGun::DamageBoothByArmor(AdvancedShotGun *__this,void *method)
 
 {
-  uint in_r2;
-  int unaff_r4;
-  undefined4 in_cr8;
-  undefined8 unaff_d8;
-  undefined1 auStack_10 [8];
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  *(undefined8 *)(unaff_r4 + 8) = unaff_d8;
-  coprocessor_load(8,in_cr8,auStack_10);
-  *(uint *)((in_r2 >> 0x1d) + 0x40) = in_r2 >> 0x1d;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(__this_00,0xe,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

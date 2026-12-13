@@ -2,30 +2,34 @@
 // void UISliderIAP_UIIAPIcon__SetBackground (UISliderIAP_UIIAPIcon_o* __this, UnitUI_o* ui, int32_t frame, int32_t type, const MethodInfo* method);
 // RVA 0x4fe2b8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderIAP.UIIAPIcon::SetBackground
                (UISliderIAP_UIIAPIcon *__this,UnitUI *ui,int frame,int type,void *method)
 
 {
-  int unaff_r4;
-  int *unaff_r7;
-  int unaff_r10;
-  uint in_r12;
-  undefined4 in_cr13;
+  UIImage *pUVar1;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *apvStack_30 [4];
   
-  coprocessor_store(0,in_cr13,unaff_r4 + 0x80);
-  if (unaff_r4 == 0) {
-    *unaff_r7 = unaff_r10 + ((int)unaff_r7 + (in_r12 >> 0x14 | in_r12 << 0xc)) * 0x40;
-    unaff_r7[1] = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
   }
-  if (*(int *)(unaff_r4 + 0x10) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  UIImage::AddObject(pUVar1,ui,frame,type,(void *)0x0);
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+    UIImage::GetObjectRect((UIImage *)apvStack_30,(void *)0x0);
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  else {
+    value = UIImage::GetObjectRect((UIImage *)apvStack_30,pUVar1);
+  }
+  UIImage::set_Rect(pUVar1,value,apvStack_30[0]);
+  return;
 }

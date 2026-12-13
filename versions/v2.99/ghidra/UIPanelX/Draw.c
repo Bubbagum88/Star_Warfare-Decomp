@@ -2,101 +2,124 @@
 // void UIPanelX__Draw (UIPanelX_o* __this, const MethodInfo* method);
 // RVA 0x40b008
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x0041b314) */
+/* WARNING: Removing unreachable block (ram,0x0041b31c) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPanelX::Draw(UIPanelX *__this,void *method)
 
 {
-  uint uVar1;
-  uint *puVar2;
-  int iVar3;
-  undefined2 uVar4;
-  int *in_r3;
-  uint unaff_r4;
-  int *piVar5;
-  uint unaff_r5;
-  undefined4 uVar6;
+  bool bVar1;
+  bool bVar2;
+  int *piVar3;
+  UIControl *__this_00;
+  void *pvVar4;
+  undefined4 uVar5;
+  int iVar6;
   undefined4 *puVar7;
-  uint unaff_r8;
-  uint in_r12;
-  uint *puVar8;
-  int *unaff_lr;
-  uint *puVar9;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr11;
-  undefined4 in_cr12;
-  undefined1 auStack_18 [8];
+  System_Collections_ArrayList *pSVar8;
+  ushort uVar9;
+  undefined4 uStack_28;
   
-  puVar7 = (undefined4 *)0xa000034;
-  piVar5 = (int *)(unaff_r4 & (uint)__this);
-  puVar2 = (uint *)((int)method >> 0x20);
-  puVar8 = (uint *)auStack_18;
-  do {
-    uVar1 = (uint)puVar2 >> 8;
-    *(uint *)((int)method >> 0x20) = in_r12;
-    in_r12 = *puVar2;
-    *(uint *)((int)puVar8 + -4) = unaff_r5;
-    *(int **)((int)puVar8 + -8) = piVar5;
-    puVar9 = (uint *)((int)puVar8 + -0xc);
-    *puVar9 = (uint)puVar2;
-    while (uVar4 = uRam00000004, piVar5 != (int *)0x0) {
-      if (uVar1 == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      piVar5 = (int *)((uint)puVar7 & 0xff);
-      puVar7 = puVar7 + -0x20;
-      *puVar2 = (uint)in_r3;
-      puVar2[1] = (uint)piVar5;
-      puVar2[2] = unaff_r5;
-      puVar2[3] = (uint)puVar7;
-      puVar2 = puVar2 + 4;
-      if ((uVar1 & 0xffff) != 0) {
-        if (piVar5 != (int *)0x0) {
-          if ((uVar1 & 0xffff) != 0) {
-            unaff_r5 = unaff_r5 - 0x28;
-          }
-          puVar2 = (uint *)((int)piVar5 << 2);
+  if (cRam00e72de1 == '\0') {
+    func_0x00b9583c(0x2dc6);
+    cRam00e72de1 = '\x01';
+  }
+  UIControl::Draw((UIControl *)__this,(void *)0x0);
+  bVar1 = UIControl::get_Visible((UIControl *)__this,(void *)0x0);
+  if (bVar1) {
+    pSVar8 = __this->m_Controls;
+    if (pSVar8 == (System_Collections_ArrayList *)0x0) {
+      func_0x00bbf674();
+    }
+    piVar3 = (int *)(**(code **)((int)pSVar8->klass + 0x20c))
+                              (pSVar8,*(undefined4 *)((int)pSVar8->klass + 0x210));
+LAB_0041b1cc:
+    if (piVar3 == (int *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar6 = *piVar3;
+    if (*(ushort *)(iVar6 + 0xaa) != 0) {
+      uVar9 = 0;
+      do {
+        if (*(int *)(*(int *)(iVar6 + 0x4c) + (uint)uVar9 * 8) == _DAT_00e63654) {
+          puVar7 = (undefined4 *)
+                   (iVar6 + *(int *)(*(int *)(iVar6 + 0x4c) + (uint)uVar9 * 8 + 4) * 8 + 0xbc);
+          goto LAB_0041b234;
         }
-        puVar9 = (uint *)((int)puVar8 + 0x114);
-        method = (void *)((int)piVar5 << 2);
-        piVar5 = (int *)((int)piVar5 * 8);
-        uVar4 = (undefined2)piVar5[4];
-        puVar7 = (undefined4 *)(uint)(ushort)puVar2[10];
-        *(int **)((int)puVar8 + 0x404) = unaff_lr;
-        goto LAB_0041c2ac;
+        uVar9 = uVar9 + 1;
+      } while (uVar9 < *(ushort *)(iVar6 + 0xaa));
+    }
+    puVar7 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e63654,1);
+LAB_0041b234:
+    iVar6 = (*(code *)*puVar7)(piVar3,puVar7[1]);
+    if (iVar6 != 0) {
+      if (piVar3 == (int *)0x0) {
+        func_0x00bbf674();
       }
-      *puVar7 = piVar5;
-      uVar1 = 0;
+      iVar6 = *piVar3;
+      if (*(ushort *)(iVar6 + 0xaa) != 0) {
+        uVar9 = 0;
+        do {
+          if (*(int *)(*(int *)(iVar6 + 0x4c) + (uint)uVar9 * 8) == _DAT_00e63654) {
+            puVar7 = (undefined4 *)
+                     (iVar6 + *(int *)(*(int *)(iVar6 + 0x4c) + (uint)uVar9 * 8 + 4) * 8 + 0xb4);
+            goto LAB_0041b114;
+          }
+          uVar9 = uVar9 + 1;
+        } while (uVar9 < *(ushort *)(iVar6 + 0xaa));
+      }
+      puVar7 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e63654,0);
+LAB_0041b114:
+      __this_00 = (UIControl *)(*(code *)*puVar7)(piVar3,puVar7[1]);
+      if (__this_00 == (UIControl *)0x0) {
+LAB_0041b180:
+        func_0x00bbf674();
+        __this_00 = (UIControl *)0x0;
+        bVar1 = true;
+      }
+      else {
+        pvVar4 = __this_00->klass;
+        if (((uint)*(byte *)((int)pvVar4 + 0xac) < (uint)*(byte *)(_DAT_00e65cb8 + 0xac)) ||
+           (*(int *)(*(int *)((int)pvVar4 + 0x58) + (uint)*(byte *)(_DAT_00e65cb8 + 0xac) * 4 + -4)
+            != _DAT_00e65cb8)) {
+          func_0x00bec858(&uStack_28,*(undefined4 *)((int)pvVar4 + 0x18));
+          uVar5 = func_0x00bc0478(uStack_28);
+          func_0x00bbf534(uVar5,0);
+          func_0x00bf260c(&uStack_28);
+          goto LAB_0041b180;
+        }
+        bVar1 = false;
+      }
+      bVar2 = UIControl::get_Visible(__this_00,(void *)0x0);
+      if (bVar2) {
+        if (bVar1) {
+          func_0x00bbf674();
+        }
+        (**(code **)((int)__this_00->klass + 0xdc))
+                  (__this_00,*(undefined4 *)((int)__this_00->klass + 0xe0));
+      }
+      goto LAB_0041b1cc;
     }
-    *(short *)((int)puVar7 + 0x26) = (short)puVar2;
-    uVar1 = unaff_r8 >> 0x13;
-    iVar3 = 0;
-    piVar5 = unaff_lr + (int)puVar7 * 4;
-    while (uVar6 = coprocessor_movefromRt(0,1,6,in_cr12,in_cr4), CARRY4((uint)unaff_lr,uVar1)) {
-      *(short *)((int)puVar2 + 0x26) = (short)uVar6;
-      uRam0000001c = SUB42(piVar5,0);
-      in_r12 = (int)unaff_lr + (unaff_r8 >> 2);
-      coprocessor_function(0,3,4,in_cr5,in_cr11,in_cr0);
-      uRam00000028 = 0;
-      uVar1 = in_r12 >> 0x18 | in_r12 * 0x100;
-      iVar3 = (int)unaff_lr + uVar1;
-      piVar5 = (int *)0x0;
+    piVar3 = (int *)func_0x00bcd4d4(piVar3,_DAT_00e6365c);
+    if (piVar3 != (int *)0x0) {
+      iVar6 = *piVar3;
+      if (*(ushort *)(iVar6 + 0xaa) != 0) {
+        uVar9 = 0;
+        do {
+          if (*(int *)(*(int *)(iVar6 + 0x4c) + (uint)uVar9 * 8) == _DAT_00e6365c) {
+            puVar7 = (undefined4 *)
+                     (iVar6 + *(int *)(*(int *)(iVar6 + 0x4c) + (uint)uVar9 * 8 + 4) * 8 + 0xb4);
+            goto LAB_0041b300;
+          }
+          uVar9 = uVar9 + 1;
+        } while (uVar9 < *(ushort *)(iVar6 + 0xaa));
+      }
+      puVar7 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e6365c,0);
+LAB_0041b300:
+      (*(code *)*puVar7)(piVar3,puVar7[1]);
     }
-    *(int *)(iVar3 * 2) = iVar3;
-    method = (void *)0x0;
-LAB_0041c2ac:
-    *(undefined2 *)(puVar7 + 0xd) = uVar4;
-    *(short *)(unaff_r5 + 0x3e) = (short)piVar5;
-    iVar3 = *unaff_lr;
-    puVar7 = (undefined4 *)unaff_lr[2];
-    *puVar7 = 0;
-    *(char *)(iVar3 + 1) = (char)iVar3;
-    puVar2 = (uint *)0x0;
-    in_r3 = unaff_lr;
-    puVar8 = puVar9;
-  } while( true );
+  }
+  return;
 }

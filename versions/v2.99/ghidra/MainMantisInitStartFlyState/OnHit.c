@@ -8,11 +8,5 @@ void MainMantisInitStartFlyState::OnHit
                (MainMantisInitStartFlyState *__this,Enemy *enemy,void *method)
 
 {
-  undefined1 *unaff_r5;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *unaff_r5 = (char)__this;
   return;
 }

@@ -7,5 +7,6 @@
 void VIPState::AtomicLoses(VIPState *__this,void *method)
 
 {
+  __this->loses = __this->loses + 1;
   return;
 }

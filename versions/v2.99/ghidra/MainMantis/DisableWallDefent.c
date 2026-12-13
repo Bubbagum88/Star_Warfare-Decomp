@@ -2,38 +2,52 @@
 // void MainMantis__DisableWallDefent (MainMantis_o* __this, const MethodInfo* method);
 // RVA 0x277eec
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x002883f0) */
-/* WARNING: Removing unreachable block (ram,0x002889f0) */
-/* WARNING: Removing unreachable block (ram,0x002889fc) */
-/* WARNING: Removing unreachable block (ram,0x00276d08) */
-/* WARNING: Removing unreachable block (ram,0x00276d2c) */
-/* WARNING: Removing unreachable block (ram,0x00276d48) */
-/* WARNING: Removing unreachable block (ram,0x00276d68) */
-/* WARNING: Removing unreachable block (ram,0x00276d6c) */
-/* WARNING: Removing unreachable block (ram,0x00276d78) */
-/* WARNING: Removing unreachable block (ram,0x00276d84) */
-/* WARNING: Removing unreachable block (ram,0x00276dc0) */
-/* WARNING: Removing unreachable block (ram,0x00276dc4) */
-/* WARNING: Removing unreachable block (ram,0x00276df0) */
-/* WARNING: Removing unreachable block (ram,0x00276dfc) */
-/* WARNING: Removing unreachable block (ram,0x00276e00) */
-/* WARNING: Removing unreachable block (ram,0x00287cea) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MainMantis::DisableWallDefent(MainMantis *__this,void *method)
 
 {
-  code *pcVar1;
-  undefined2 uVar2;
-  int unaff_r4;
-  int unaff_r6;
+  undefined *puVar1;
+  WWWBehaviorScript *pWVar2;
+  code *pcVar3;
+  undefined4 uVar4;
+  UnityEngine_GameObject *pUVar5;
   
-  uVar2 = (undefined2)unaff_r4;
-  *(undefined2 *)(unaff_r4 + 0x10) = uVar2;
-  *(undefined2 *)(unaff_r6 + 0xc) = uVar2;
-  *(undefined2 *)((int)method + 0xc) = uVar2;
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0xac,0x2883c8);
-  (*pcVar1)();
+  puVar1 = (undefined *)(uint)bRam00e7275e;
+  if (puVar1 == (undefined *)0x0) {
+    func_0x00b9583c(0x19ed);
+    puVar1 = &UNK_00bea832;
+    method = (void *)0x1;
+    bRam00e7275e = 1;
+  }
+  pUVar5 = __this->wallDefentObject;
+  if (pUVar5 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674(puVar1,method);
+  }
+  pWVar2 = UnityEngine.GameObject::GetComponent<WWWBehaviorScript>(pUVar5,_DAT_00e688f4);
+  if (pWVar2 == (WWWBehaviorScript *)0x0) {
+    func_0x00bbf674();
+  }
+  UnityEngine.Renderer::set_enabled((UnityEngine_Renderer *)pWVar2,false,(void *)0x0);
+  pUVar5 = __this->wallDefentObject;
+  if (pUVar5 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  pWVar2 = UnityEngine.GameObject::GetComponent<WWWBehaviorScript>(pUVar5,_DAT_00e68fac);
+  if (pWVar2 == (WWWBehaviorScript *)0x0) {
+    func_0x00bbf674();
+  }
+  if (pcRam00e7661c == (code *)0x0) {
+    pcVar3 = (code *)func_0x00bebd04(&UNK_00cc2491);
+    if (pcVar3 == (code *)0x0) {
+      uVar4 = func_0x00bc07f0(&UNK_00cc2491);
+      func_0x00bbf534(uVar4,0);
+    }
+    pcRam00e7661c = pcVar3;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00b84e34. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*pcRam00e7661c)(pWVar2,0);
+  return;
 }

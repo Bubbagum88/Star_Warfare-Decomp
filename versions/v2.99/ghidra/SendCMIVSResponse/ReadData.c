@@ -2,25 +2,32 @@
 // void SendCMIVSResponse__ReadData (SendCMIVSResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1cc444
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SendCMIVSResponse::ReadData(SendCMIVSResponse *__this,void *data,void *method)
 
 {
+  BytesBuffer *__this_00;
   int iVar1;
-  int unaff_r5;
-  uint unaff_r7;
-  uint in_r12;
   
-  iVar1 = -0x1e5ffffa;
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x1dc44a;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(uint *)((int)register0x00000054 + -0xc) = in_r12;
-    *(int *)((int)register0x00000054 + -0x10) = iVar1;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-    *(char *)method = (char)iVar1;
-    iVar1 = unaff_r5 << 0x12;
-    in_r12 = unaff_r7 & ((uint)__this >> 0x11 | (int)__this << 0xf);
-  } while( true );
+  if (cRam00e7245a == '\0') {
+    func_0x00b9583c(0x2463);
+    cRam00e7245a = '\x01';
+  }
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->m_redScore = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->m_redScore = iVar1;
+  }
+  iVar1 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+  __this->m_blueScore = iVar1;
+  return;
 }

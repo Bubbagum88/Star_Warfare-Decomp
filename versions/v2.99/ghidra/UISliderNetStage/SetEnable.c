@@ -2,30 +2,27 @@
 // void UISliderNetStage__SetEnable (UISliderNetStage_o* __this, int32_t index, bool enable, const MethodInfo* method);
 // RVA 0x502d90
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00513104) */
-/* WARNING: Removing unreachable block (ram,0x00512c3c) */
-/* WARNING: Removing unreachable block (ram,0x00512788) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderNetStage::SetEnable(UISliderNetStage *__this,int index,bool enable,void *method)
 
 {
-  uint uVar1;
-  int iVar2;
-  int unaff_r5;
-  int unaff_r8;
-  int unaff_r10;
-  uint in_r12;
+  void *pvVar1;
   
-  uVar1 = (uint)__this >> 8;
-  *(uint *)(uVar1 + 0xe24bd018) = uVar1;
-  if (uVar1 + (unaff_r8 >> 1) == 0) {
-    iVar2 = unaff_r10 + unaff_r5 + (in_r12 >> 0x14 | in_r12 << 0xc);
-    *(int *)iVar2 = iVar2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e73107 == '\0') {
+    func_0x00b9583c(0x2e5c);
+    cRam00e73107 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = __this->m_StageIcons;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar1,index,_DAT_00e68a7c);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  *(bool *)((int)pvVar1 + 0x21) = enable;
+  return;
 }

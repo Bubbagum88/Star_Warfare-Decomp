@@ -2,23 +2,29 @@
 // void TweenOrthoSize__set_orthoSize (TweenOrthoSize_o* __this, float value, const MethodInfo* method);
 // RVA 0x19b9f0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TweenOrthoSize::set_orthoSize(TweenOrthoSize *__this,float value,void *method)
 
 {
-  int in_r3;
-  int unaff_r5;
-  undefined8 in_d2;
-  undefined8 in_d23;
-  undefined8 uVar1;
+  UnityEngine_Camera *pUVar1;
+  code *pcVar2;
+  undefined4 uVar3;
   
-  *(int *)(unaff_r5 + 0x4c) = unaff_r5;
-  *(char *)(in_r3 + 1) = (char)((int)method << 3);
-  uVar1 = VectorDoubleMultiplyHighHalf(in_d2,in_d23,2,0);
-  SatQ(uVar1,2,0);
-  uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar1 = get_cachedCamera(__this,method);
+  if (pUVar1 == (UnityEngine_Camera *)0x0) {
+    func_0x00bbf674();
+  }
+  if (pcRam00e74cac == (code *)0x0) {
+    pcVar2 = (code *)func_0x00bebd04(&UNK_00c4570b);
+    if (pcVar2 == (code *)0x0) {
+      uVar3 = func_0x00bc07f0(&UNK_00c4570b);
+      func_0x00bbf534(uVar3,0);
+    }
+    pcRam00e74cac = pcVar2;
+  }
+                    /* WARNING: Could not recover jumptable at 0x0091acd8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*pcRam00e74cac)(pUVar1,method);
+  return;
 }

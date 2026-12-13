@@ -10,33 +10,59 @@ void NetStatisticsUIForCTFFFA::Add
                NetStatisticsUIForCTFFFA_UIPlayerScoreIcon *playerIcon,void *method)
 
 {
-  int iVar1;
-  int in_r3;
-  int unaff_r4;
-  int unaff_r5;
-  int *in_r12;
-  undefined1 auStack_7ffffffe [2147483630];
-  undefined1 auStack_10 [8];
+  undefined4 uVar1;
+  NetStatisticsUIForCTFFFA_UIPlayerScoreIcon *method_00;
+  NetStatisticsUIForCTFFFA_UIPlayerScoreIcon *extraout_r1;
+  undefined4 *puVar2;
+  code *pcVar3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  void *pvVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
   
-  *(int *)((int)method + (int)playerIcon) = unaff_r4;
-  *in_r12 = in_r3;
-  in_r12[1] = unaff_r4;
-  in_r12[2] = unaff_r5;
-  iVar1 = unaff_r5 + ((int)(auStack_7ffffffe + -0x12) >> 0x20);
-  _UNK_0045e58c = iVar1 * 4;
-  *(int *)(_UNK_0045e58c + 0x68) = _UNK_0045e58c;
-                    /* WARNING (jumptable): Read-only address (ram,0x0045e58c) is written */
-                    /* WARNING: Read-only address (ram,0x0045e58c) is written */
-  *(int *)(_UNK_0045e58c + 0x74) = in_r3 >> 0x20;
-  *(int *)(in_r3 + 0x60) = in_r3 >> 0x20;
-  *(uint *)((int)method + 0x58) = (uint)method >> 0xf;
-  *(uint *)(in_r3 * 4 + 0x54) = (uint)method >> 0xf;
-  _UNK_0045e540 = (uint)*(ushort *)(in_r3 + 0x36);
-  *(uint *)(_UNK_0045e540 + 0x1c) = _UNK_0045e540;
-                    /* WARNING (jumptable): Read-only address (ram,0x0045e540) is written */
-                    /* WARNING: Read-only address (ram,0x0045e540) is written */
-                    /* WARNING: Could not recover jumptable at 0x0045e28c. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*(code *)auStack_10)((in_r3 << 2) >> 0x20,iVar1 * 0x10);
+  method_00 = playerIcon;
+  if (cRam00e72ea4 == '\0') {
+    func_0x00b9583c(0x1c9e);
+    method_00 = (NetStatisticsUIForCTFFFA_UIPlayerScoreIcon *)0x1;
+    cRam00e72ea4 = '\x01';
+  }
+  if (playerIcon == (NetStatisticsUIForCTFFFA_UIPlayerScoreIcon *)0x0) {
+    func_0x00bbf674();
+    method_00 = extraout_r1;
+  }
+  NetStatisticsUIForCTFFFA.UIPlayerScoreIcon::SetParentEx(playerIcon,method_00);
+  pvVar4 = __this->playerScore;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar6 = _DAT_00e6907c;
+  iVar5 = *(int *)((int)pvVar4 + 8);
+  iVar7 = *(int *)((int)pvVar4 + 0xc);
+  if (iVar5 == 0) {
+    func_0x00bbf674();
+  }
+  if (iVar7 == *(int *)(iVar5 + 0xc)) {
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    puVar2 = *(undefined4 **)(*(int *)(*(int *)(iVar6 + 0xc) + 0x54) + 0x44);
+    pcVar3 = (code *)*puVar2;
+    (*pcVar3)(pvVar4,1,puVar2,pcVar3,unaff_r4,unaff_r5);
+  }
+  iVar6 = *(int *)((int)pvVar4 + 8);
+  uVar8 = *(uint *)((int)pvVar4 + 0xc);
+  *(uint *)((int)pvVar4 + 0xc) = uVar8 + 1;
+  if (iVar6 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)(iVar6 + 0xc) <= uVar8) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  *(NetStatisticsUIForCTFFFA_UIPlayerScoreIcon **)(iVar6 + uVar8 * 4 + 0x10) = playerIcon;
+  *(int *)((int)pvVar4 + 0x10) = *(int *)((int)pvVar4 + 0x10) + 1;
   return;
 }

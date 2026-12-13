@@ -8,80 +8,148 @@
 void UISpriteAnimation::RebuildSpriteList(UISpriteAnimation *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 uVar2;
-  undefined4 in_r2;
-  undefined4 in_r3;
-  Sprite *unaff_r4;
-  int iVar3;
-  int unaff_r11;
-  undefined4 in_r12;
-  undefined1 auStack_a8 [128];
-  undefined1 *puStack_20;
-  undefined4 uStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  bool bVar1;
+  int iVar2;
+  void *pvVar3;
+  undefined4 *puVar4;
+  undefined4 unaff_r4;
+  UISprite *pUVar5;
+  void *pvVar6;
+  UIAtlas *pUVar7;
+  System_String *pSVar8;
+  void *__this_00;
+  undefined4 unaff_r5;
+  System_String *__this_01;
+  undefined4 uVar9;
+  undefined4 unaff_r6;
+  UnityEngine_Renderer *item;
+  undefined4 uVar10;
+  undefined4 unaff_r7;
+  int iVar11;
+  undefined4 unaff_r8;
+  undefined4 uVar12;
+  undefined4 unaff_r10;
+  undefined4 unaff_r11;
+  undefined4 unaff_lr;
   
-  puStack_20 = (undefined1 *)&uStack_18;
-  uStack_1c = 0x5288fe;
-  puVar1 = &uStack_18;
-  uStack_18 = in_r2;
-  uStack_14 = in_r3;
-  if (iRam0a000069 == 0) {
-    func_0x00ba83b8();
-    puVar1 = (undefined4 *)puStack_20;
+  if (cRam00e7316d == '\0') {
+    func_0x00b9583c(0x2eba);
+    cRam00e7316d = '\x01';
   }
-  puStack_20 = (undefined1 *)puVar1;
-  Sprite::_ctor(unaff_r4,(void *)0x0);
-  Sprite::set_Layer(unaff_r4,0,(void *)0x0);
-  unaff_r4->m_bScaleWithInt = false;
-  iVar3 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar3 == 0) {
-    func_0x00bbf674();
-  }
-  if (((*(byte *)(_DAT_00e6449c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6449c + 0x60) == 0)) {
+  pUVar5 = __this->mSprite;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  UnityEngine.Vector2::get_zero((void *)(unaff_r11 + -0x10),(void *)0x0);
-  if (*(int *)(iVar3 + 0xc) == 0) {
-    uVar2 = func_0x00bc04b4();
-    func_0x00bbf534(uVar2,0);
+  bVar1 = UnityEngine.Object::op_Equality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar5 = UnityEngine.Component::GetComponent<UISprite>
+                       ((UnityEngine_Component *)__this,_DAT_00e69918);
+    __this->mSprite = pUVar5;
   }
-  uVar2 = *(undefined4 *)(unaff_r11 + -0xc);
-  *(undefined4 *)(iVar3 + 0x10) = *(undefined4 *)(unaff_r11 + -0x10);
-  *(undefined4 *)(iVar3 + 0x14) = uVar2;
-  iVar3 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar3 == 0) {
+  pvVar6 = __this->mSpriteNames;
+  if (pvVar6 == (void *)0x0) {
     func_0x00bbf674();
   }
-  UnityEngine.Vector2::get_zero(&uStack_18,(void *)0x0);
-  if (*(uint *)(iVar3 + 0xc) < 2) {
-    uVar2 = func_0x00bc04b4();
-    func_0x00bbf534(uVar2,0);
+  System.Collections.Generic.List<WhoKillsWho>::Clear(pvVar6,_DAT_00e67828);
+  pUVar5 = __this->mSprite;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  *(undefined4 *)(iVar3 + 0x18) = uStack_18;
-  *(undefined4 *)(iVar3 + 0x1c) = uStack_14;
-  iVar3 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar3 == 0) {
-    func_0x00bbf674();
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar5 = __this->mSprite;
+    if (pUVar5 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar7 = pUVar5->mAtlas;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pUVar7,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar1) {
+      pUVar5 = __this->mSprite;
+      if (pUVar5 == (UISprite *)0x0) {
+        func_0x00bbf674();
+      }
+      pUVar7 = pUVar5->mAtlas;
+      if (pUVar7 == (UIAtlas *)0x0) {
+        func_0x00bbf674();
+      }
+      pvVar6 = UIAtlas::get_spriteList(pUVar7,(void *)0x0);
+      if (pvVar6 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar6,_DAT_00e69454);
+      if (0 < iVar2) {
+        iVar11 = 0;
+        do {
+          if (pvVar6 == (void *)0x0) {
+            func_0x00bbf674();
+          }
+          pvVar3 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                             (pvVar6,iVar11,_DAT_00e69458);
+          pSVar8 = __this->mPrefix;
+          if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0))
+          {
+            func_0x00ba83b8();
+          }
+          bVar1 = System.String::IsNullOrEmpty((void *)0x0,pSVar8,(void *)0x0);
+          if (bVar1) {
+LAB_00528650:
+            __this_00 = __this->mSpriteNames;
+            if (pvVar3 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            item = *(UnityEngine_Renderer **)((int)pvVar3 + 8);
+            if (__this_00 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            System.Collections.Generic.List<Renderer>::Add(__this_00,item,_DAT_00e66e10);
+          }
+          else {
+            if (pvVar3 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            __this_01 = *(System_String **)((int)pvVar3 + 8);
+            pSVar8 = __this->mPrefix;
+            if (__this_01 == (System_String *)0x0) {
+              func_0x00bbf674();
+            }
+            bVar1 = System.String::StartsWith(__this_01,pSVar8,(void *)0x0);
+            if (bVar1) goto LAB_00528650;
+          }
+          iVar11 = iVar11 + 1;
+        } while (iVar2 != iVar11);
+      }
+      pvVar6 = __this->mSpriteNames;
+      if (pvVar6 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      iVar2 = _DAT_00e6991c;
+      uVar10 = *(undefined4 *)((int)pvVar6 + 8);
+      uVar12 = *(undefined4 *)((int)pvVar6 + 0xc);
+      iVar11 = *(int *)(*(int *)(*(int *)(_DAT_00e6991c + 0xc) + 0x54) + 0x84);
+      func_0x00b89484(iVar11);
+      if (((*(byte *)(iVar11 + 0xb2) & 1) != 0) &&
+         (iVar11 = *(int *)(*(int *)(*(int *)(iVar2 + 0xc) + 0x54) + 0x84), func_0x00b89484(iVar11),
+         *(int *)(iVar11 + 0x60) == 0)) {
+        uVar9 = *(undefined4 *)(*(int *)(*(int *)(iVar2 + 0xc) + 0x54) + 0x84);
+        func_0x00b89484(uVar9);
+        func_0x00ba83b8(uVar9);
+      }
+      uVar9 = (*(code *)**(undefined4 **)(*(int *)(*(int *)(iVar2 + 0xc) + 0x54) + 0x80))(0);
+      puVar4 = *(undefined4 **)(*(int *)(*(int *)(iVar2 + 0xc) + 0x54) + 0x88);
+      (*(code *)*puVar4)(0,uVar10,0,uVar12,uVar9,puVar4,unaff_r4,unaff_r5,unaff_r6,unaff_r7,unaff_r8
+                         ,unaff_r10,unaff_r11,unaff_lr);
+      *(int *)((int)pvVar6 + 0x10) = *(int *)((int)pvVar6 + 0x10) + 1;
+      return;
+    }
   }
-  UnityEngine.Vector2::get_zero(&puStack_20,(void *)0x0);
-  if (*(uint *)(iVar3 + 0xc) < 3) {
-    uVar2 = func_0x00bc04b4();
-    func_0x00bbf534(uVar2,0);
-  }
-  *(undefined1 **)(iVar3 + 0x20) = puStack_20;
-  *(undefined4 *)(iVar3 + 0x24) = uStack_1c;
-  iVar3 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar3 == 0) {
-    func_0x00bbf674();
-  }
-  UnityEngine.Vector2::get_zero(auStack_a8 + 0x80,(void *)0x0);
-  if (*(uint *)(iVar3 + 0xc) < 4) {
-    uVar2 = func_0x00bc04b4();
-    func_0x00bbf534(uVar2,0);
-  }
-  *(Sprite **)(iVar3 + 0x28) = unaff_r4;
-  *(undefined4 *)(iVar3 + 0x2c) = in_r12;
   return;
 }

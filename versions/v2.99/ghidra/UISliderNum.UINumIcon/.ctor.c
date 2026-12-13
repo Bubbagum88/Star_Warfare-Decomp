@@ -2,24 +2,24 @@
 // void UISliderNum_UINumIcon___ctor (UISliderNum_UINumIcon_o* __this, const MethodInfo* method);
 // RVA 0x504db0
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderNum.UINumIcon::_ctor(UISliderNum_UINumIcon *__this,void *method)
 
 {
-  int iVar1;
-  uint in_r2;
-  undefined4 in_cr8;
-  undefined1 auStack_7ffffffe [2147483646];
+  System_Collections_ArrayList *__this_00;
   
-  if ((in_r2 & 0x40000000) == 0 || (in_r2 & 0x3fffffff) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this->m_TouchFingerId = -1;
+  if (cRam00e72de0 == '\0') {
+    func_0x00b9583c(0x2dc4,0);
+    cRam00e72de0 = '\x01';
   }
-  iVar1 = func_0x001fbe7c();
-  *(int *)(iVar1 * 2) = iVar1;
-  coprocessor_store(6,in_cr8,(int)register0x00000054 + 0x31c);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(_DAT_00e635d0);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
+  return;
 }

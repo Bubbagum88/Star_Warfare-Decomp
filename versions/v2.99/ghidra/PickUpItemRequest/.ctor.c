@@ -7,12 +7,7 @@
 void PickUpItemRequest::_ctor(PickUpItemRequest *__this,short sequenceID,void *method)
 
 {
-  code *pcVar1;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0x14,0x305d4c);
-  (*pcVar1)();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->sequenceID = sequenceID;
+  return;
 }

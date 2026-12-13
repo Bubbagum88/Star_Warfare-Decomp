@@ -2,20 +2,24 @@
 // void UISliderAds_UIIAPIcon__SetParentEx (UISliderAds_UIIAPIcon_o* __this, UIContainer_o* parent, const MethodInfo* method);
 // RVA 0x42a774
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderAds.UIIAPIcon::SetParentEx(UISliderAds_UIIAPIcon *__this,void *parent,void *method)
 
 {
-  int unaff_r8;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
+  UINumericButton *__this_00;
+  UIImage *__this_01;
   
-  *(UISliderAds_UIIAPIcon **)((int)__this * 2) = __this;
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr6);
-  coprocessor_store(0,in_cr8,unaff_r8 + 0xe0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = __this->m_buyBtn;
+  if (__this_00 == (UINumericButton *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)__this_00,parent,(void *)0x0);
+  __this_01 = __this->m_background;
+  if (__this_01 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)__this_01,parent,(void *)0x0);
+  __this->m_Parent = parent;
+  return;
 }

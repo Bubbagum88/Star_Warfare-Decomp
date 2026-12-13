@@ -7,8 +7,17 @@
 float UIConstant::GetRankDisCount(void *__this,int rank,void *method)
 
 {
+  float in_s0;
   float fVar1;
   
-  fVar1 = (float)(*(code *)0x4aec2c)(0,rank,__this);
+  if ((uint)rank < 4) {
+    fVar1 = 0.5;
+  }
+  else {
+    if ((rank & 0xfffffffeU) != 4) {
+      return in_s0;
+    }
+    fVar1 = 0.75;
+  }
   return fVar1;
 }

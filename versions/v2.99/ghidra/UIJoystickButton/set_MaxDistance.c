@@ -7,9 +7,6 @@
 void UIJoystickButton::set_MaxDistance(UIJoystickButton *__this,float value,void *method)
 
 {
-  undefined1 in_r3;
-  int unaff_r4;
-  
-  *(undefined1 *)(unaff_r4 >> 1) = in_r3;
+  __this->m_MaxDistance = (float)method;
   return;
 }

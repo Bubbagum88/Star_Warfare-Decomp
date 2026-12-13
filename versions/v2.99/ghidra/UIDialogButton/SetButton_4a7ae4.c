@@ -9,29 +9,59 @@ void UIDialogButton::SetButton
                void *method)
 
 {
-  undefined4 in_r12;
-  undefined4 *puVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr9;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
-  undefined1 auStack_18 [8];
+  undefined4 uVar1;
+  int state_00;
+  UITextButton *__this_00;
+  void *pvVar2;
+  UIButtonBase *__this_01;
+  void *pvVar3;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *apvStack_34 [4];
   
-  puVar1 = (undefined4 *)(auStack_18 + 0x10);
-  coprocessor_load(0,in_cr13,auStack_18);
-  do {
-    coprocessor_function(1,3,3,in_cr12,in_cr0,in_cr6);
-    coprocessor_function(0,1,0,in_cr3,in_cr9,in_cr0);
-    puVar1[8] = 0x4b8692;
-    puVar1[7] = puVar1 + 9;
-    puVar1[6] = in_r12;
-    puVar1[5] = *puVar1;
-    puVar1[4] = ui;
-    puVar1[3] = 0x61;
-    puVar1 = puVar1 + 3;
-    coprocessor_function(0,1,0,in_cr0,in_cr9,in_cr4);
-  } while( true );
+  if (buttonId < __this->mButtonNum) {
+    pvVar2 = __this->mButtons;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) <= (uint)buttonId) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    __this_01 = *(UIButtonBase **)((int)pvVar2 + buttonId * 4 + 0x10);
+    if (__this_01 == (UIButtonBase *)0x0) {
+      func_0x00bbf674();
+    }
+    UIButtonBase::SetTexture(__this_01,state,ui,frame,module,(void *)0x0);
+    pvVar2 = __this->mButtons;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) <= (uint)buttonId) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    pvVar3 = __this->mButtons;
+    __this_00 = *(UITextButton **)((int)pvVar2 + buttonId * 4 + 0x10);
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) <= (uint)buttonId) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    state_00 = *(int *)((int)pvVar3 + buttonId * 4 + 0x10);
+    if (state_00 == 0) {
+      func_0x00bbf674();
+    }
+    value = UIButtonBase::GetObjectRect((UIButtonBase *)apvStack_34,state_00,(void *)0x0);
+    if (__this_00 == (UITextButton *)0x0) {
+      value.m_XMin = (float)func_0x00bbf674();
+      value.m_YMin = (float)extraout_var._0_4_;
+      value.m_Width = (float)extraout_var._4_4_;
+      value.m_Height = (float)extraout_var._8_4_;
+    }
+    UITextButton::set_Rect(__this_00,value,apvStack_34[0]);
+  }
+  return;
 }

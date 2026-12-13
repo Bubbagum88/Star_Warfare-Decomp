@@ -2,12 +2,11 @@
 // void PlayerVSStatistics__set_Score (PlayerVSStatistics_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x31a464
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerVSStatistics::set_Score(PlayerVSStatistics *__this,int value,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><Score>k__BackingField = value;
+  return;
 }

@@ -7,15 +7,5 @@
 int UIStateManager::FrGetNextPhase(UIStateManager *__this,void *method)
 
 {
-  int extraout_r0;
-  void *in_r2;
-  UnityEngine_Vector2 in_d0;
-  undefined1 *puStack00000008;
-  undefined4 uStack0000000c;
-  undefined1 uStack00000010;
-  
-  puStack00000008 = &uStack00000010;
-  uStack0000000c = 0x52fef6;
-  UIControlVisible::SetSpritePosition((UIControlVisible *)0x0,1,in_d0,in_r2);
-  return extraout_r0;
+  return __this->nPhaseNext;
 }

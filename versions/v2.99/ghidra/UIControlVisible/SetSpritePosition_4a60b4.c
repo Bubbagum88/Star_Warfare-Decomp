@@ -9,31 +9,28 @@ void UIControlVisible::SetSpritePosition
                void *method)
 
 {
-  int iVar1;
-  undefined4 unaff_r4;
-  int iVar2;
-  int *piVar3;
-  int unaff_r6;
-  int unaff_r11;
-  int in_r12;
-  float fVar4;
-  void *pvStack_14;
+  undefined4 uVar1;
+  UISpriteSet *__this_00;
+  void *pvVar2;
+  float extraout_s1;
+  float extraout_s1_00;
+  float extraout_s1_01;
   
-  fVar4 = position.x;
-  iVar1 = unaff_r11 + (in_r12 >> 0x20) + 8;
-  *(undefined4 *)(unaff_r6 + iVar1) = unaff_r4;
-  iVar1 = in_r12 + iVar1 * 0x10;
-  iVar2 = *(int *)(iVar1 + 0x10);
-  pvStack_14 = method;
-  if (iVar2 == 0) {
-    fVar4 = (float)func_0x00bbf674(iVar1,index,&pvStack_14);
+  pvVar2 = __this->m_SpriteSet;
+  if (pvVar2 == (void *)0x0) {
+    position.x = (float)func_0x00bbf674();
+    position.y = extraout_s1;
   }
-  piVar3 = *(int **)(iVar2 + 8);
-  if (piVar3 == (int *)0x0) {
-    fVar4 = (float)func_0x00bbf674(iVar2,0);
+  if (*(uint *)((int)pvVar2 + 0xc) <= (uint)index) {
+    uVar1 = func_0x00bc04b4();
+    position.x = (float)func_0x00bbf534(uVar1,0);
+    position.y = extraout_s1_00;
   }
-                    /* WARNING: Could not recover jumptable at 0x005291b8. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar3 + 0x1ac))(fVar4,piVar3,*(undefined4 *)(*piVar3 + 0x1b0));
+  __this_00 = *(UISpriteSet **)((int)pvVar2 + index * 4 + 0x10);
+  if (__this_00 == (UISpriteSet *)0x0) {
+    position.x = (float)func_0x00bbf674();
+    position.y = extraout_s1_01;
+  }
+  UISpriteSet::SetSpritePosition(__this_00,subIndex,position,method);
   return;
 }

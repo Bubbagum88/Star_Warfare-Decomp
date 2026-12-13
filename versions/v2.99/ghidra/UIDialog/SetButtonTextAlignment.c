@@ -7,13 +7,35 @@
 void UIDialog::SetButtonTextAlignment(UIDialog *__this,int buttonId,int type,void *method)
 
 {
-  undefined4 uVar1;
-  undefined1 *unaff_r7;
-  int in_r12;
+  UIDialogButton *pUVar1;
+  undefined4 uVar2;
+  int iVar3;
+  int iVar4;
+  void *pvVar5;
   
-  uVar1 = *(undefined4 *)method;
-  *(short *)buttonId = (short)((int)__this << 1);
-  *unaff_r7 = (char)((int)__this << 5);
-  *(char *)(in_r12 * 2) = (char)uVar1;
+  pUVar1 = __this->m_ownBtn;
+  if (pUVar1 == (UIDialogButton *)0x0) {
+    return;
+  }
+  if (pUVar1->mButtonNum <= buttonId) {
+    return;
+  }
+  pvVar5 = pUVar1->mButtons;
+  if (pvVar5 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar5 + 0xc) <= (uint)buttonId) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  iVar3 = *(int *)((int)pvVar5 + buttonId * 4 + 0x10);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+  }
+  iVar4 = *(int *)(iVar3 + 0x4c);
+  if (iVar4 == 0) {
+    func_0x00bbf674(iVar3,type,0);
+  }
+  *(int *)(iVar4 + 100) = type;
   return;
 }

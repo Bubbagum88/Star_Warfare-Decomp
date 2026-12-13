@@ -2,32 +2,44 @@
 // System_Byte_array* SendPlayerInputRequest__GetBytes (SendPlayerInputRequest_o* __this, const MethodInfo* method);
 // RVA 0x1cd370
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * SendPlayerInputRequest::GetBytes(SendPlayerInputRequest *__this,void *method)
 
 {
-  int in_r2;
-  int unaff_r5;
-  int *unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
+  bool bVar1;
+  BytesBuffer *__this_00;
   
-  *unaff_r6 = in_r2;
-  unaff_r6[1] = unaff_r5;
-  unaff_r6[2] = (int)unaff_r6;
-  unaff_r6[3] = (unaff_r5 << 1) >> 1;
-  if (__this == (SendPlayerInputRequest *)0x0) {
-    software_hlt(0x30);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72466 == '\0') {
+    func_0x00b9583c(0x2473);
+    method = (void *)0x1;
+    cRam00e72466 = '\x01';
   }
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr0);
-  coprocessor_movefromRt(0,0,5,in_cr2,in_cr8);
-  *(short *)(in_r2 + 0x18) = (short)in_r2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108,method);
+  BytesBuffer::_ctor(__this_00,4,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    BytesBuffer::AddByte((BytesBuffer *)0x0,0x67,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    BytesBuffer::AddByte(__this_00,0x67,(void *)0x0);
+  }
+  BytesBuffer::AddByte(__this_00,2,(void *)0x0);
+  bVar1 = __this->m_Fire;
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+  }
+  BytesBuffer::AddBool(__this_00,bVar1 != false,(void *)0x0);
+  bVar1 = __this->m_IsMoving;
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    BytesBuffer::AddBool((BytesBuffer *)0x0,bVar1 != false,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    BytesBuffer::AddBool(__this_00,bVar1 != false,(void *)0x0);
+  }
+  return __this_00->bytes;
 }

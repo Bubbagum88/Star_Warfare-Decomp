@@ -2,12 +2,14 @@
 // void MantisHookScript__Start (MantisHookScript_o* __this, const MethodInfo* method);
 // RVA 0x295b58
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MantisHookScript::Start(MantisHookScript *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  float fVar1;
+  
+  fVar1 = (float)func_0x00af8f10(&__this->speed,0);
+  __this->speedValue = fVar1;
+  return;
 }

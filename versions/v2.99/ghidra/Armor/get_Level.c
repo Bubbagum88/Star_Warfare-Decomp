@@ -2,6 +2,10 @@
 // uint8_t Armor__get_Level (Armor_o* __this, const MethodInfo* method);
 // RVA 0x3ea7dc
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    Instruction at (ram,0x003fa1c6) overlaps instruction at (ram,0x003fa1c4)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte Armor::get_Level(Armor *__this,void *method)
+
+{
+  return __this->level;
+}

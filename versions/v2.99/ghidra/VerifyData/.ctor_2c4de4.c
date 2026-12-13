@@ -2,20 +2,23 @@
 // void VerifyData___ctor (VerifyData_o* __this, int32_t bodyType, uint8_t armorId, int32_t skillsType, float realValue, float verifyValue, const MethodInfo* method);
 // RVA 0x2c4de4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VerifyData::_ctor(VerifyData *__this,int bodyType,byte armorId,int skillsType,float realValue,
                       float verifyValue,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
+  short sVar1;
+  float in_stack_00000004;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,1,0,in_cr0,in_cr2,in_cr1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System.Object::_ctor(__this,(void *)0x0);
+  sVar1 = (short)bodyType + (ushort)armorId * 4;
+  if (bodyType == 4) {
+    sVar1 = armorId + 100;
+  }
+  __this->mId = sVar1;
+  __this->mType = (byte)skillsType;
+  __this->mRealValue = (float)method;
+  __this->mVerifyValue = in_stack_00000004;
+  return;
 }

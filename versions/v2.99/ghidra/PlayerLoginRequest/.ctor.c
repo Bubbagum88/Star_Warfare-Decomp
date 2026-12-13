@@ -2,12 +2,10 @@
 // void PlayerLoginRequest___ctor (PlayerLoginRequest_o* __this, const MethodInfo* method);
 // RVA 0x3154d4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerLoginRequest::_ctor(PlayerLoginRequest *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

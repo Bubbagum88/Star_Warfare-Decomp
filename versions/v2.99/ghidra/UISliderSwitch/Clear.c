@@ -7,9 +7,14 @@
 void UISliderSwitch::Clear(UISliderSwitch *__this,void *method)
 
 {
-  int in_r3;
+  System_Collections_ArrayList *pSVar1;
   
-  do {
-    *(short *)(in_r3 + 0x32) = (short)in_r3;
-  } while( true );
+  pSVar1 = __this->m_Controls;
+  if (pSVar1 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674(__this,0);
+  }
+                    /* WARNING: Could not recover jumptable at 0x00424220. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pSVar1->klass + 0x1ac))(pSVar1,*(undefined4 *)((int)pSVar1->klass + 0x1b0));
+  return;
 }

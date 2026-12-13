@@ -7,12 +7,20 @@
 float Weapon::GetNextLevelFrequency(Weapon *__this,void *method)
 
 {
-  int unaff_r6;
-  undefined4 in_cr0;
-  float in_s0;
+  WeaponConfig *pWVar1;
+  UpgradeConfig *pUVar2;
+  float fVar3;
+  undefined8 uVar4;
   
-                    /* WARNING: Read-only address (ram,0x002e2db0) is written */
-  iRam002e2db0 = unaff_r6 * 9;
-  coprocessor_store(0,in_cr0,(uint)((int)__this >> 0x20) >> 8);
-  return in_s0;
+  uVar4 = CONCAT44(method,__this);
+  pWVar1 = __this-><WConf>k__BackingField;
+  fVar3 = __this->attackFrenquency;
+  if (pWVar1 == (WeaponConfig *)0x0) {
+    uVar4 = func_0x00bbf674();
+  }
+  pUVar2 = pWVar1->attackRateConf;
+  if (pUVar2 == (UpgradeConfig *)0x0) {
+    func_0x00bbf674((int)uVar4,(int)((ulonglong)uVar4 >> 0x20));
+  }
+  return fVar3 - fVar3 * pUVar2->upFactor;
 }

@@ -2,44 +2,36 @@
 // void UIForwardEvents__OnDoubleClick (UIForwardEvents_o* __this, const MethodInfo* method);
 // RVA 0x4c112c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIForwardEvents::OnDoubleClick(UIForwardEvents *__this,void *method)
 
 {
-  int *piVar1;
-  undefined4 in_r2;
-  char *pcVar2;
-  int iVar3;
-  int unaff_r4;
-  int unaff_r5;
-  int unaff_r11;
-  uint in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
+  bool bVar1;
+  void *unaff_r4;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Object *x;
   
-  *(undefined4 *)((unaff_r4 >> 1) * 2) = in_r2;
-  piVar1 = (int *)(unaff_r11 + (in_r12 >> 2 | in_r12 << 0x1e));
-  iVar3 = unaff_r4 + 5;
-  pcVar2 = (char *)(iVar3 * 4);
-  if ((int)pcVar2 < 0 != SCARRY4(unaff_r4,5)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72fae == '\0') {
+    func_0x00b9583c(0x2cc7);
+    cRam00e72fae = '\x01';
   }
-  *piVar1 = iVar3;
-  piVar1[1] = unaff_r5;
-  if (unaff_r4 == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (__this->onDoubleClick == false) {
+    return;
   }
-  *pcVar2 = (char)unaff_r11 + (char)in_r12;
-  *(int *)(pcVar2 + 0xc) = unaff_r4;
-  *(short *)(iVar3 * 0x400 + 8) = (short)(iVar3 * 0x400);
-  coprocessor_function(0xd,1,6,in_cr5,in_cr0,in_cr4);
-  *(void **)method = method;
-  software_interrupt(0x10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  x = (UnityEngine_Object *)__this->target;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  __this_00 = __this->target;
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  UnityEngine.GameObject::SendMessage(__this_00,_DAT_00e71dac,(void *)0x0,1,unaff_r4);
+  return;
 }

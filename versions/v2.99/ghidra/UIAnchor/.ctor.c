@@ -2,25 +2,27 @@
 // void UIAnchor___ctor (UIAnchor_o* __this, const MethodInfo* method);
 // RVA 0x19e534
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIAnchor::_ctor(UIAnchor *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr10;
-  undefined4 in_cr14;
+  float fStack_18;
+  float fStack_14;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,5,in_cr1,in_cr14);
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_function(0xd,3,2,in_cr8,in_cr10,in_cr2);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7235e == '\0') {
+    func_0x00b9583c(0x2b90);
+    cRam00e7235e = '\x01';
+  }
+  __this->side = 8;
+  __this->halfPixelOffset = true;
+  if (((*(byte *)(_DAT_00e6449c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6449c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector2::get_zero(&fStack_18,(void *)0x0);
+  (__this->relativeOffset).x = fStack_18;
+  (__this->relativeOffset).y = fStack_14;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

@@ -2,20 +2,34 @@
 // UnityEngine_Vector2_o UISliderAvatar__ToPixelScreen (UISliderAvatar_o* __this, UnityEngine_Vector2_o val, const MethodInfo* method);
 // RVA 0x42bbb4
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector2
 UISliderAvatar::ToPixelScreen(UISliderAvatar *__this,UnityEngine_Vector2 val,void *method)
 
 {
-  undefined4 in_r12;
+  UnityEngine_Vector2 UVar1;
+  float in_r2;
+  float in_r3;
+  void *pvStack_20;
+  void *pvStack_1c;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x43bbba;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(undefined **)((int)register0x00000054 + -0x10) = &UNK_00a37167;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-    software_bkpt(0x80);
-  } while( true );
+  if (cRam00e72e42 == '\0') {
+    func_0x00b9583c(val.x,0x2e38);
+    cRam00e72e42 = '\x01';
+  }
+  pvStack_1c = (void *)0x0;
+  pvStack_20 = (void *)0x0;
+  if (((*(byte *)(_DAT_00e64fdc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fdc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UVar1 = (UnityEngine_Vector2)
+          func_0x00ae916c(&pvStack_20,
+                          (in_r2 + 3.0) * (*(float *)(*(int *)(_DAT_00e64fdc + 0x50) + 8) / 6.0),
+                          (in_r3 + 1.0) * *(float *)(*(int *)(_DAT_00e64fdc + 0x50) + 0xc) * 0.25,0)
+  ;
+  __this->klass = pvStack_20;
+  __this->monitor = pvStack_1c;
+  return UVar1;
 }

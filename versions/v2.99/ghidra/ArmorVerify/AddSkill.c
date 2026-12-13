@@ -2,43 +2,74 @@
 // void ArmorVerify__AddSkill (ArmorVerify_o* __this, int32_t type, float val, const MethodInfo* method);
 // RVA 0x3eee94
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x003fee5e) */
-/* WARNING: Removing unreachable block (ram,0x003ffd04) */
-/* WARNING: Removing unreachable block (ram,0x003ffd08) */
-/* WARNING: Removing unreachable block (ram,0x003ffd24) */
-/* WARNING: Removing unreachable block (ram,0x003ffd28) */
-/* WARNING: Removing unreachable block (ram,0x003ffd54) */
-/* WARNING: Removing unreachable block (ram,0x003ffd60) */
-/* WARNING: Removing unreachable block (ram,0x003ffd64) */
-/* WARNING: Removing unreachable block (ram,0x003ffdc0) */
-/* WARNING: Removing unreachable block (ram,0x003ffdc4) */
-/* WARNING: Removing unreachable block (ram,0x003ffde0) */
-/* WARNING: Removing unreachable block (ram,0x003ffde4) */
-/* WARNING: Removing unreachable block (ram,0x003ffe04) */
-/* WARNING: Removing unreachable block (ram,0x003ffe08) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ArmorVerify::AddSkill(ArmorVerify *__this,int type,float val,void *method)
 
 {
-  int iVar1;
-  int unaff_r5;
-  int unaff_r7;
-  int unaff_lr;
+  Skill *__this_00;
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  code *pcVar3;
+  undefined4 unaff_r4;
+  void *pvVar4;
+  undefined4 unaff_r5;
+  int iVar5;
+  undefined4 unaff_r6;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
+  undefined8 uVar9;
   
-  __this[4].klass = __this;
-  if ((uint)type >> 5 == 0 || SBORROW4(unaff_r7,0x24)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72cf8 == '\0') {
+    val = (float)func_0x00b9583c(0x137);
+    cRam00e72cf8 = '\x01';
   }
-  iVar1 = ((uint)type >> 5) << 4;
-  if (SBORROW4(unaff_r7,0x24)) {
-    iVar1 = 0;
+  if ((float)method == 0.0) {
+    return;
   }
-  func_0x005347e8(val,0,unaff_lr + unaff_r5 >> 4,0x7126e7f8,iVar1 << 2,iVar1 << 2);
-  func_0x0052a810(0,0x20);
-  func_0x00016c5c(0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (Skill *)func_0x00bcd2dc(val,_DAT_00e65048);
+  Skill::_ctor(__this_00,(void *)0x0);
+  if (__this_00 == (Skill *)0x0) {
+    func_0x00bbf674();
+    iRam00000008 = type;
+    func_0x00bbf674();
+  }
+  else {
+    __this_00->skillType = type;
+  }
+  __this_00->data = (float)method;
+  pvVar4 = __this->skills;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar6 = _DAT_00e6896c;
+  uVar9 = CONCAT44(unaff_r5,unaff_r4);
+  iVar5 = *(int *)((int)pvVar4 + 8);
+  iVar7 = *(int *)((int)pvVar4 + 0xc);
+  if (iVar5 == 0) {
+    func_0x00bbf674();
+  }
+  if (iVar7 == *(int *)(iVar5 + 0xc)) {
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    puVar2 = *(undefined4 **)(*(int *)(*(int *)(iVar6 + 0xc) + 0x54) + 0x44);
+    pcVar3 = (code *)*puVar2;
+    (*pcVar3)(pvVar4,1,puVar2,pcVar3,uVar9,unaff_r6);
+  }
+  iVar6 = *(int *)((int)pvVar4 + 8);
+  uVar8 = *(uint *)((int)pvVar4 + 0xc);
+  *(uint *)((int)pvVar4 + 0xc) = uVar8 + 1;
+  if (iVar6 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)(iVar6 + 0xc) <= uVar8) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  *(Skill **)(iVar6 + uVar8 * 4 + 0x10) = __this_00;
+  *(int *)((int)pvVar4 + 0x10) = *(int *)((int)pvVar4 + 0x10) + 1;
+  return;
 }

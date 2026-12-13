@@ -2,12 +2,18 @@
 // bool GameMode__IsCatchTheFlagMode (GameMode_o* __this, const MethodInfo* method);
 // RVA 0x15598c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool GameMode::IsCatchTheFlagMode(GameMode *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bool bVar1;
+  
+  if (__this-><TypeOfNetwork>k__BackingField == 0) {
+    bVar1 = false;
+  }
+  else {
+    bVar1 = __this-><ModePlay>k__BackingField - 5U < 2;
+  }
+  return bVar1;
 }

@@ -2,18 +2,35 @@
 // void UIButtonRotation___ctor (UIButtonRotation_o* __this, const MethodInfo* method);
 // RVA 0x1a9f30
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIButtonRotation::_ctor(UIButtonRotation *__this,void *method)
 
 {
-  undefined4 in_r3;
-  undefined4 unaff_r5;
-  undefined4 *in_r12;
+  float fStack_28;
+  float fStack_24;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  *in_r12 = in_r3;
-  in_r12[1] = unaff_r5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e723a4 == '\0') {
+    func_0x00b9583c(0x2bd7);
+    cRam00e723a4 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector3::get_zero(&fStack_1c,(void *)0x0);
+  (__this->hover).x = fStack_1c;
+  (__this->hover).y = fStack_18;
+  (__this->hover).z = fStack_14;
+  UnityEngine.Vector3::get_zero(&fStack_28,(void *)0x0);
+  (__this->pressed).x = fStack_28;
+  (__this->pressed).y = fStack_24;
+  (__this->pressed).z = fStack_20;
+  __this->duration = 0.2;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

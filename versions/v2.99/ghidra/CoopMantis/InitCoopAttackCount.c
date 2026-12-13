@@ -2,12 +2,11 @@
 // void CoopMantis__InitCoopAttackCount (CoopMantis_o* __this, const MethodInfo* method);
 // RVA 0x262d88
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CoopMantis::InitCoopAttackCount(CoopMantis *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><CoopAttackCount>k__BackingField = __this->mMaxCoopAttackTimes;
+  return;
 }

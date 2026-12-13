@@ -2,24 +2,47 @@
 // void WinState__NextState (WinState_o* __this, Player_o* player, float deltaTime, const MethodInfo* method);
 // RVA 0xb30aa0
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void WinState::NextState(WinState *__this,Player *player,float deltaTime,void *method)
 
 {
-  int iVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr10;
-  undefined4 in_cr15;
+  bool bVar1;
+  int iVar2;
+  GameApp *__this_00;
+  GameWorld *pGVar3;
   
-  do {
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    iVar1 = coprocessor_movefromRt(0,7,0,in_cr1,in_cr10);
-    *(ushort *)(uint)*(ushort *)(iVar1 * 2) = *(ushort *)(iVar1 * 2);
-    coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-    coprocessor_movefromRt(0,7,0,in_cr1,in_cr15);
-  } while( true );
+  if (cRam00e761d2 == '\0') {
+    deltaTime = (float)func_0x00b9583c(0x31fb);
+    cRam00e761d2 = '\x01';
+  }
+  if (player == (Player *)0x0) {
+    func_0x00bbf674(deltaTime);
+  }
+  bVar1 = Player::DoWin(player,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  if (player == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = (**(code **)((int)player->klass + 0xd4))
+                    (player,*(undefined4 *)((int)player->klass + 0xd8));
+  if (iVar2 != 1) {
+    return;
+  }
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (GameApp *)0x0) {
+    func_0x00bbf674();
+  }
+  pGVar3 = GameApp::GetGameWorld(__this_00,(void *)0x0);
+  if (pGVar3 == (GameWorld *)0x0) {
+    func_0x00bbf674();
+  }
+  pGVar3-><State>k__BackingField = 2;
+  return;
 }

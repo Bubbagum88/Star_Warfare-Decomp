@@ -2,7 +2,6 @@
 // System_Collections_Generic_IEnumerable_Vector3__o* Interpolate__NewBezier_Vector3_ (Il2CppObject* __this, Interpolate_Function_o* ease, System_Collections_IList_o* nodes, Interpolate_ToVector3_T__o* toVector3, float maxStep, System_Collections_Generic_IEnumerable_float__o* steps, const MethodInfo_6D217C* method);
 // RVA 0x6d217c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * Interpolate::NewBezier<Vector3>
@@ -10,16 +9,34 @@ void * Interpolate::NewBezier<Vector3>
                  void *steps,void *method)
 
 {
-  if (__this == (void *)0x0) {
-    *(undefined1 *)((int)nodes + 0x1d) = 4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  void *pvVar1;
+  undefined4 uVar2;
+  int in_stack_00000008;
+  
+  uVar2 = **(undefined4 **)(in_stack_00000008 + 0x18);
+  func_0x00b89484(uVar2);
+  pvVar1 = (void *)func_0x00bcd2dc(uVar2);
+  (*(code *)**(undefined4 **)(*(int *)(in_stack_00000008 + 0x18) + 4))(pvVar1);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+    pvRam00000008 = nodes;
+    func_0x00bbf674();
+    pvRam00000010 = method;
+    func_0x00bbf674();
+    pvRam0000001c = toVector3;
+    func_0x00bbf674();
+    pIRam00000020 = ease;
+    func_0x00bbf674();
+    pvRam00000024 = steps;
+    func_0x00bbf674();
   }
-  if (ease == (Interpolate_Function *)0x0) {
-    uRam00000030 = 0x2004;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  else {
+    *(void **)((int)pvVar1 + 8) = nodes;
+    *(void **)((int)pvVar1 + 0x10) = method;
+    *(void **)((int)pvVar1 + 0x24) = steps;
+    *(void **)((int)pvVar1 + 0x1c) = toVector3;
+    *(Interpolate_Function **)((int)pvVar1 + 0x20) = ease;
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  *(undefined4 *)((int)pvVar1 + 0x38) = 0xfffffffe;
+  return pvVar1;
 }

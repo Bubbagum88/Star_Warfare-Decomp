@@ -2,12 +2,10 @@
 // bool Lobby__get_IsPostingScoreToSocialNetwork (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x20ab6c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Lobby::get_IsPostingScoreToSocialNetwork(Lobby *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this-><IsPostingScoreToSocialNetwork>k__BackingField;
 }

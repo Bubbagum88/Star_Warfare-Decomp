@@ -9,6 +9,12 @@ void UIDialog::AddButton(UIDialog *__this,int buttonId,UnitUI *ui,int normalFram
                         void *method)
 
 {
-  *(char *)&__this->klass = (char)normalFrame;
+  void *in_stack_ffffffe4;
+  
+  if (__this->m_ownBtn != (UIDialogButton *)0x0) {
+    UIDialogButton::AddButton
+              (__this->m_ownBtn,buttonId,ui,normalFrame,normalModule,pressedFrame,pressedModule,
+               disableFrame,disableModule,in_stack_ffffffe4);
+  }
   return;
 }

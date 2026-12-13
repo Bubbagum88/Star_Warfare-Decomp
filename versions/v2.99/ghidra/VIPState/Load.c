@@ -2,12 +2,41 @@
 // void VIPState__Load (VIPState_o* __this, System_IO_BinaryReader_o* br, const MethodInfo* method);
 // RVA 0x2c8ab0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VIPState::Load(VIPState *__this,System_IO_BinaryReader *br,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  int iVar1;
+  
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+  __this->maxKills = iVar1;
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+    iVar1 = (**(code **)(iRam00000000 + 0x14c))(0,*(undefined4 *)(iRam00000000 + 0x150));
+    __this->maxTotalKills = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+    __this->maxTotalKills = iVar1;
+  }
+  iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+  __this->wins = iVar1;
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+    iVar1 = (**(code **)(iRam00000000 + 0x14c))(0,*(undefined4 *)(iRam00000000 + 0x150));
+    __this->loses = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+    __this->loses = iVar1;
+  }
+  iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+  __this->score = iVar1;
+  return;
 }

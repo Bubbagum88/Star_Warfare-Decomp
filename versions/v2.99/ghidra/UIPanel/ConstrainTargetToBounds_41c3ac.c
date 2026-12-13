@@ -8,12 +8,23 @@ bool UIPanel::ConstrainTargetToBounds
                (UIPanel *__this,UnityEngine_Transform *target,bool immediate,void *method)
 
 {
-  undefined4 *puVar1;
-  int unaff_r5;
-  int unaff_lr;
+  bool bVar1;
+  UnityEngine_Transform *root;
+  void *method_00;
+  void *method_01;
+  UnityEngine_Bounds UStack_58;
+  UnityEngine_Bounds UStack_40;
   
-  puVar1 = (undefined4 *)((int)&__this->klass + unaff_lr);
-  *puVar1 = 0xe3a01000;
-  *(short *)(unaff_r5 + -0x1c5ff000) = (short)puVar1;
-  return false;
+  func_0x00112de0(&UStack_40,0x18);
+  root = get_cachedTransform(__this,method_00);
+  method_01 = (void *)0x0;
+  NGUIMath::CalculateRelativeWidgetBounds(&UStack_58,(void *)0x0,root,target,(void *)0x0);
+  UStack_40.m_Center.x = UStack_58.m_Center.x;
+  UStack_40.m_Center.y = UStack_58.m_Center.y;
+  UStack_40.m_Center.z = UStack_58.m_Center.z;
+  UStack_40.m_Extents.x = UStack_58.m_Extents.x;
+  UStack_40.m_Extents.y = UStack_58.m_Extents.y;
+  UStack_40.m_Extents.z = UStack_58.m_Extents.z;
+  bVar1 = ConstrainTargetToBounds(__this,target,&UStack_40,immediate,method_01);
+  return bVar1;
 }

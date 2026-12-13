@@ -2,18 +2,69 @@
 // void AchievementState__CheckAchievement_KillFirstEnemy (AchievementState_o* __this, const MethodInfo* method);
 // RVA 0x3cc714
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AchievementState::CheckAchievement_KillFirstEnemy(AchievementState *__this,void *method)
 
 {
-  int in_r3;
-  undefined4 unaff_r4;
-  undefined4 *unaff_r6;
+  undefined4 uVar1;
+  uint uVar2;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
+  void *pvVar3;
+  int iVar4;
+  bool bVar5;
   
-  *(undefined4 *)(in_r3 + (int)method) = 0xe3540000;
-  *unaff_r6 = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar3 = __this->acheivements;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1;
+  }
+  if (*(int *)((int)pvVar3 + 0xc) == 0) {
+    uVar1 = func_0x00bc04b4(0,method);
+    func_0x00bbf534(uVar1,0);
+    method = extraout_r1_00;
+  }
+  iVar4 = *(int *)((int)pvVar3 + 0x10);
+  if (iVar4 == 0) {
+    func_0x00bbf674();
+    method = extraout_r1_01;
+  }
+  uVar2 = (uint)*(byte *)(iVar4 + 0xd);
+  bVar5 = uVar2 == 0;
+  if (bVar5) {
+    uVar2 = __this->enemyKills;
+  }
+  if (bVar5 && uVar2 == 1) {
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+      method = extraout_r1_02;
+    }
+    if (*(int *)((int)pvVar3 + 0xc) == 0) {
+      uVar1 = func_0x00bc04b4(0,method);
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x10);
+    if (iVar4 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar4 + 0xc) = 1;
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(int *)((int)pvVar3 + 0xc) == 0) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x10);
+    if (iVar4 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar4 + 0xd) = 1;
+  }
+  return;
 }

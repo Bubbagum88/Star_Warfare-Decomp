@@ -7,11 +7,5 @@
 int UserState::GetShowMovieTime(UserState *__this,void *method)
 
 {
-  int unaff_r4;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(void **)(unaff_r4 * 8 + 0x3c) = method;
-  return unaff_r4 * 8;
+  return __this->showmovietime;
 }

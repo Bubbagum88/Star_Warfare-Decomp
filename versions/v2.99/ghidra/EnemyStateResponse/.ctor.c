@@ -7,7 +7,5 @@
 void EnemyStateResponse::_ctor(EnemyStateResponse *__this,void *method)
 
 {
-  do {
-    func_0xffef0a00(0,0x60,0x98,0xb0);
-  } while( true );
+  return;
 }

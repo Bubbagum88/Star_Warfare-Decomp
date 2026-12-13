@@ -2,12 +2,17 @@
 // void GrenadeShotScript__Start (GrenadeShotScript_o* __this, const MethodInfo* method);
 // RVA 0x16a280
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GrenadeShotScript::Start(GrenadeShotScript *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UnityEngine_Transform *pUVar1;
+  float extraout_r0;
+  
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->proTransform = pUVar1;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->createdTime = extraout_r0;
+  return;
 }

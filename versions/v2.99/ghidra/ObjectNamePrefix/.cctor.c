@@ -2,23 +2,19 @@
 // void ObjectNamePrefix___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x2ea898
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ObjectNamePrefix::_cctor(void *__this,void *method)
 
 {
-  int in_r2;
-  int unaff_r5;
-  int unaff_r6;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  *(short *)(in_r2 + 0x30) = (short)(unaff_r6 << 2);
-  *(uint *)((int)method + -0x14dd921a) = (uint)*(byte *)(unaff_r5 * 0x8000 + 0x10);
-  *(int *)(unaff_r6 * 4 + 0x4c) = unaff_r6 << 2;
-  uRameb226d08 = (char)(unaff_r6 << 2);
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7298e == '\0') {
+    func_0x00b9583c(0x1dd5);
+    cRam00e7298e = '\x01';
+  }
+  **(undefined4 **)(_DAT_00e6567c + 0x50) = _DAT_00e71800;
+  *(undefined4 *)(*(int *)(_DAT_00e6567c + 0x50) + 4) = _DAT_00e71804;
+  *(undefined4 *)(*(int *)(_DAT_00e6567c + 0x50) + 8) = _DAT_00e71808;
+  *(undefined4 *)(*(int *)(_DAT_00e6567c + 0x50) + 0xc) = _DAT_00e7180c;
+  return;
 }

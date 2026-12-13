@@ -2,58 +2,66 @@
 // void WayPoint__AddAdjacentWayPoint (WayPoint_o* __this, WayPoint_o* point, const MethodInfo* method);
 // RVA 0x2cfa94
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x002e18b0) */
-/* WARNING: Removing unreachable block (ram,0x002e1824) */
-/* WARNING: Removing unreachable block (ram,0x002e0e30) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void WayPoint::AddAdjacentWayPoint(WayPoint *__this,WayPoint *point,void *method)
 
 {
-  UnityEngine_GameObject *__this_00;
-  UnityEngine_Transform *pUVar1;
-  UISprite *pUVar2;
-  int unaff_r6;
-  undefined1 *puStack00000004;
-  undefined4 uStack00000008;
-  undefined1 uStack0000000c;
-  int in_stack_0000003c;
+  bool bVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  code *pcVar4;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  int iVar5;
+  undefined4 unaff_r6;
+  void *pvVar6;
+  int iVar7;
+  int iVar8;
+  uint uVar9;
   
-  if ((int)__this < 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e728fc == '\0') {
+    func_0x00b9583c(0x3154);
+    cRam00e728fc = '\x01';
   }
-  puStack00000004 = &uStack0000000c;
-  *(undefined4 *)(in_stack_0000003c * 4 + -0x1a6fdfff) = 0xe5902001;
-  __this_00 = (UnityEngine_GameObject *)(unaff_r6 * 4 - (int)method);
-  uStack00000008 = 0x2e08c2;
-  func_0x00bbf674(0,in_stack_0000003c << 2,method,0xe5900000,0xe5900000,&UNK_00b82b40);
-  pUVar1 = UnityEngine.Transform::Find
-                     ((UnityEngine_Transform *)&UNK_002e0ad0,_DAT_00e721c8,(void *)0x0);
-  if (pUVar1 == (UnityEngine_Transform *)0x0) {
+  pvVar6 = __this->adjacentWayPoints;
+  if (pvVar6 == (void *)0x0) {
     func_0x00bbf674();
   }
-  pUVar2 = UnityEngine.Component::GetComponent<UISprite>
-                     ((UnityEngine_Component *)pUVar1,_DAT_00e68948);
-  System.Collections.Generic.List<Renderer>::Add
-            (&UNK_00b82b40,(UnityEngine_Renderer *)pUVar2,_DAT_00e69a0c);
-  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+  bVar1 = System.Collections.Generic.List<WayPoint>::Contains(pvVar6,point,_DAT_00e699f4);
+  if (bVar1) {
+    return;
+  }
+  pvVar6 = __this->adjacentWayPoints;
+  if (pvVar6 == (void *)0x0) {
     func_0x00bbf674();
   }
-  pUVar1 = UnityEngine.GameObject::get_transform(__this_00,(void *)0x0);
-  if (pUVar1 == (UnityEngine_Transform *)0x0) {
+  iVar7 = _DAT_00e68dd4;
+  iVar5 = *(int *)((int)pvVar6 + 8);
+  iVar8 = *(int *)((int)pvVar6 + 0xc);
+  if (iVar5 == 0) {
     func_0x00bbf674();
   }
-  pUVar1 = UnityEngine.Transform::Find(pUVar1,_DAT_00e721cc,(void *)0x0);
-  if (pUVar1 == (UnityEngine_Transform *)0x0) {
+  if (iVar8 == *(int *)(iVar5 + 0xc)) {
+    if (pvVar6 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    puVar3 = *(undefined4 **)(*(int *)(*(int *)(iVar7 + 0xc) + 0x54) + 0x44);
+    pcVar4 = (code *)*puVar3;
+    (*pcVar4)(pvVar6,1,puVar3,pcVar4,unaff_r4,unaff_r5,unaff_r6);
+  }
+  iVar7 = *(int *)((int)pvVar6 + 8);
+  uVar9 = *(uint *)((int)pvVar6 + 0xc);
+  *(uint *)((int)pvVar6 + 0xc) = uVar9 + 1;
+  if (iVar7 == 0) {
     func_0x00bbf674();
   }
-  pUVar2 = UnityEngine.Component::GetComponent<UISprite>
-                     ((UnityEngine_Component *)pUVar1,_DAT_00e68948);
-  System.Collections.Generic.List<Renderer>::Add
-            (&UNK_00b82b40,(UnityEngine_Renderer *)pUVar2,_DAT_00e69a0c);
-  System.Collections.Generic.List<Renderer>::ToArray(&UNK_00b82b40,_DAT_00e69a10);
+  if (*(uint *)(iVar7 + 0xc) <= uVar9) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  *(WayPoint **)(iVar7 + uVar9 * 4 + 0x10) = point;
+  *(int *)((int)pvVar6 + 0x10) = *(int *)((int)pvVar6 + 0x10) + 1;
   return;
 }

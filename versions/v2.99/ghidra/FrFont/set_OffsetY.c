@@ -2,6 +2,11 @@
 // void FrFont__set_OffsetY (FrFont_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x147b04
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x001570a2
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FrFont::set_OffsetY(FrFont *__this,int value,void *method)
+
+{
+  __this->_cellyOffset = value;
+  return;
+}

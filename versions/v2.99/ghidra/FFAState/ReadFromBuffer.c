@@ -2,12 +2,39 @@
 // void FFAState__ReadFromBuffer (FFAState_o* __this, BytesBuffer_o* buffer, const MethodInfo* method);
 // RVA 0x238848
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FFAState::ReadFromBuffer(FFAState *__this,BytesBuffer *buffer,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  int iVar1;
+  
+  if (buffer == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->maxKills = iVar1;
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->maxTotalKills = iVar1;
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->wins = iVar1;
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->loses = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->maxKills = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->maxTotalKills = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->wins = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->loses = iVar1;
+  }
+  iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+  __this->score = iVar1;
+  return;
 }

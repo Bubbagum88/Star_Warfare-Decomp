@@ -2,7 +2,6 @@
 // void SendTransformStateRequest___ctor (SendTransformStateRequest_o* __this, UnityEngine_Vector3_o pos, UnityEngine_Vector3_o elurAngles, const MethodInfo* method);
 // RVA 0x1ce1e8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SendTransformStateRequest::_ctor
@@ -10,20 +9,22 @@ void SendTransformStateRequest::_ctor
                UnityEngine_Vector3 elurAngles,void *method)
 
 {
-  char in_OV;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr11;
-  undefined4 in_cr13;
+  TimeManager *__this_00;
+  int iVar1;
+  float in_r2;
+  float in_r3;
+  float in_stack_00000004;
   
-  coprocessor_movefromRt(0xb,7,7,in_cr5,in_cr13);
-  coprocessor_movefromRt(0xe,0,6,in_cr0,in_cr11);
-  if (in_OV == '\x01') {
-    coprocessor_function(0,1,0,in_cr0,in_cr0,in_cr4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->x = (short)(int)((float)method * 10.0);
+  __this->y = (short)(int)(in_r2 * 10.0);
+  __this->z = (short)(int)(in_r3 * 10.0);
+  __this->angleY = (short)(int)(in_stack_00000004 * 10.0);
+  __this_00 = TimeManager::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (TimeManager *)0x0) {
+    func_0x00bbf674();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  iVar1 = TimeManager::get_NetworkTime(__this_00,(void *)0x0);
+  __this->timeStamp = iVar1;
+  return;
 }

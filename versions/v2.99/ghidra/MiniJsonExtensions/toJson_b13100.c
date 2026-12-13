@@ -8,39 +8,46 @@
 System_String * MiniJsonExtensions::toJson(void *__this,void *obj,void *method)
 
 {
-  undefined4 *puVar1;
-  void *message;
-  System_String *extraout_r0;
-  uint uVar2;
-  int unaff_r8;
-  int unaff_r9;
-  int *unaff_r10;
+  bool bVar1;
+  System_Text_StringBuilder *__this_00;
+  void *__this_01;
+  System_String *pSVar2;
+  void *extraout_r3;
+  void *extraout_r3_00;
+  void *method_00;
   
-  if (method != (void *)0x0) {
-    uVar2 = 0;
-    do {
-      if (*(void **)(*(int *)((int)__this + 0x4c) + (uVar2 & 0xffff) * 8) == obj) {
-        puVar1 = (undefined4 *)
-                 ((int)__this +
-                 *(int *)(*(int *)((int)__this + 0x4c) + (uVar2 & 0xffff) * 8 + 4) * 8 + 0xb4);
-        goto LAB_00b23674;
-      }
-      uVar2 = uVar2 + 1;
-    } while ((void *)(uVar2 & 0xffff) < method);
+  if (cRam00e760ea == '\0') {
+    func_0x00b9583c(0x1b74);
+    cRam00e760ea = '\x01';
   }
-  puVar1 = (undefined4 *)func_0x00b8bcb4();
-LAB_00b23674:
-  (*(code *)*puVar1)();
-  if (unaff_r9 != 0x55 && unaff_r8 != 0) {
-    func_0x00bbf534();
-  }
-  if (unaff_r10 == (int *)0x0) {
-    func_0x00bbf674();
-  }
-  message = (void *)(**(code **)(*unaff_r10 + 0xcc))();
-  if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
+  if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
-  return extraout_r0;
+  if (cRam00e760d4 == '\0') {
+    func_0x00b9583c(0x1b48);
+    cRam00e760d4 = '\x01';
+  }
+  __this_00 = (System_Text_StringBuilder *)func_0x00bcd2dc(_DAT_00e63660);
+  System.Text.StringBuilder::_ctor(__this_00,2000,(void *)0x0);
+  __this_01 = _DAT_00e64f9c;
+  method_00 = extraout_r3;
+  if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+    __this_01 = (void *)func_0x00ba83b8();
+    method_00 = extraout_r3_00;
+  }
+  bVar1 = MiniJSON::serializeValue(__this_01,obj,__this_00,method_00);
+  if (bVar1) {
+    if (__this_00 == (System_Text_StringBuilder *)0x0) {
+      func_0x00bbf674();
+    }
+                    /* WARNING: Could not recover jumptable at 0x00b205c8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    pSVar2 = (System_String *)
+             (**(code **)((int)__this_00->klass + 0xcc))
+                       (__this_00,*(undefined4 *)((int)__this_00->klass + 0xd0));
+    return pSVar2;
+  }
+  return (System_String *)0x0;
 }

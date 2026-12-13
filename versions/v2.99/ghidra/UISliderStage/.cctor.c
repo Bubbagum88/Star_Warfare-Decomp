@@ -2,49 +2,58 @@
 // void UISliderStage___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x509fe4
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderStage::_cctor(void *__this,void *method)
 
 {
-  undefined4 uVar1;
+  int iVar1;
   uint uVar2;
-  undefined4 *puVar3;
-  int unaff_r7;
-  int unaff_r9;
-  uint in_fpscr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
-  float in_s0;
-  float in_s2;
-  float in_s6;
-  float unaff_s17;
-  float unaff_s21;
-  float unaff_s30;
-  float unaff_s31;
-  int iStack00000010;
-  int in_stack_00000254;
-  undefined4 in_stack_000002f4;
+  undefined4 uVar3;
   
-  *(void **)((int)method + (int)__this) = __this;
-  iStack00000010 = unaff_r9 + -0x1e5ffffc;
-  VectorSignedToFloat((int)(unaff_s30 * in_s2),(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_function(0,0xb,7,in_cr4,in_cr8,in_cr12);
-  puVar3 = (undefined4 *)coprocessor_movefromRt(0,7,1,in_cr8,in_cr0);
-  uVar1 = coprocessor_movefromRt(10,5,0,in_cr8,in_cr0);
-  coprocessor_function(0,3,0,in_cr0,in_cr1,in_cr8);
-  func_0x009196c8((*(float *)(unaff_r7 + 0xa4) - in_s6 * (unaff_s31 + unaff_s21)) -
-                  (unaff_s17 - (float)(int)-(unaff_s31 * in_s0)),uVar1,method,in_stack_000002f4);
-  uVar2 = puVar3[1];
-  *(undefined4 *)((int)(puVar3 + 5) + in_stack_00000254) = *puVar3;
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr8);
-  coprocessor_store(4,in_cr4,((uint)(puVar3 + 5) ^ uVar2) + 0xcc);
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr0);
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  if (cRam00e7312f == '\0') {
+    func_0x00b9583c(0x2e73);
+    method = (void *)0x1;
+    cRam00e7312f = '\x01';
+  }
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8,method);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x10;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x11;
+  **(int **)(_DAT_00e65770 + 0x50) = iVar1;
+  uVar3 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8);
+  iVar1 = func_0x00bd28a4(uVar3,2);
+  if (iVar1 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = *(uint *)(iVar1 + 0xc);
+  if (uVar2 == 0) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+    uVar2 = *(uint *)(iVar1 + 0xc);
+  }
+  *(undefined1 *)(iVar1 + 0x10) = 0x12;
+  if (uVar2 < 2) {
+    uVar3 = func_0x00bc04b4();
+    func_0x00bbf534(uVar3,0);
+  }
+  *(undefined1 *)(iVar1 + 0x11) = 0x13;
+  *(int *)(*(int *)(_DAT_00e65770 + 0x50) + 4) = iVar1;
+  return;
 }

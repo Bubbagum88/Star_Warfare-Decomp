@@ -2,12 +2,12 @@
 // void UIClickButton__Reset (UIClickButton_o* __this, const MethodInfo* method);
 // RVA 0x497f28
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIClickButton::Reset(UIClickButton *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->m_State = 0;
+  __this->m_FingerId = -1;
+  return;
 }

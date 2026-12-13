@@ -2,23 +2,24 @@
 // void CoopState__Save (CoopState_o* __this, System_IO_BinaryWriter_o* bw, const MethodInfo* method);
 // RVA 0x269840
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CoopState::Save(CoopState *__this,System_IO_BinaryWriter *bw,void *method)
 
 {
-  int unaff_r6;
-  undefined8 uVar1;
-  undefined8 in_d26;
-  undefined8 in_d28;
-  undefined1 uStack000000fc;
+  int iVar1;
   
-  *(undefined4 *)((int)method + 0x30) = 0x3a000009;
-  *(undefined4 *)(&uStack000000fc + unaff_r6) = 0x3a000009;
-  uVar1 = VectorAdd(in_d28,in_d26,2,1);
-  SatQ(uVar1,2,1);
-  uRamebffa5e4 = (short)method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  iVar1 = __this->maxKills;
+  if (bw == (System_IO_BinaryWriter *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)bw->klass + 0x11c))(bw,iVar1,*(undefined4 *)((int)bw->klass + 0x120));
+  iVar1 = __this->maxTotalKills;
+  if (bw == (System_IO_BinaryWriter *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x002798a0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)bw->klass + 0x11c))(bw,iVar1,*(undefined4 *)((int)bw->klass + 0x120));
+  return;
 }

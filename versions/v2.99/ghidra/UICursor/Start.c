@@ -2,52 +2,65 @@
 // void UICursor__Start (UICursor_o* __this, const MethodInfo* method);
 // RVA 0x4a6618
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UICursor::Start(UICursor *__this,void *method)
 
 {
-  int in_r2;
-  uint in_r3;
-  int unaff_r5;
-  undefined4 *unaff_r7;
-  int in_r12;
-  undefined4 *puVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr9;
-  undefined4 in_cr12;
-  undefined1 in_stack_00000120;
-  undefined1 auStack_10 [8];
+  bool bVar1;
+  UnityEngine_Transform *pUVar2;
+  UISprite *pUVar3;
+  UIAtlas *pUVar4;
+  System_String *pSVar5;
+  UnityEngine_GameObject *__this_00;
+  int layer;
+  UnityEngine_Camera *pUVar6;
+  UnityEngine_Object *x;
   
-  puVar1 = (undefined4 *)auStack_10;
-  *unaff_r7 = method;
-  unaff_r7[1] = in_r2;
-  unaff_r7[2] = unaff_r5;
-  *(undefined2 *)(in_r3 * 4 + 0x2c) = 0xbc;
-  *(short *)(in_r2 + 0x28) = (short)unaff_r7[0x10];
-  if (-1 < (int)(unaff_r7 + 3)) {
-    do {
-    } while ((in_r3 & 0x10000000) != 0);
-    *(undefined1 *)(in_r3 * 0x10) = in_stack_00000120;
-    *(int *)(in_r12 * 2) = in_r2;
-    *(int **)(in_r2 + 0x40) = (int *)(in_r12 * 2) + 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72f19 == '\0') {
+    func_0x00b9583c(0x2c37);
+    cRam00e72f19 = '\x01';
   }
-  do {
-    coprocessor_function(1,3,3,in_cr12,in_cr0,in_cr6);
-    coprocessor_function(0,1,0,in_cr3,in_cr9,in_cr0);
-    puVar1[8] = 0x4b8692;
-    puVar1[7] = puVar1 + 9;
-    puVar1[6] = in_r12;
-    puVar1[5] = *puVar1;
-    puVar1[4] = in_r3 * 4;
-    puVar1[3] = ((int)(in_r3 << 4) >> 0x20) - unaff_r5;
-    puVar1 = puVar1 + 3;
-    coprocessor_function(0,1,0,in_cr0,in_cr9,in_cr4);
-  } while( true );
+  pUVar2 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->mTrans = pUVar2;
+  pUVar3 = (UISprite *)
+           UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                     ((UnityEngine_Component *)__this,_DAT_00e69524);
+  __this->mSprite = pUVar3;
+  if (pUVar3 == (UISprite *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar4 = UISprite::get_atlas(pUVar3,(void *)0x0);
+  __this->mAtlas = pUVar4;
+  pUVar3 = __this->mSprite;
+  if (pUVar3 == (UISprite *)0x0) {
+    func_0x00bbf674();
+  }
+  pSVar5 = UISprite::get_spriteName(pUVar3,(void *)0x0);
+  __this->mSpriteName = pSVar5;
+  pUVar3 = __this->mSprite;
+  if (pUVar3 == (UISprite *)0x0) {
+    func_0x00bbf674();
+  }
+  UIWidget::set_depth((UIWidget *)pUVar3,100,(void *)0x0);
+  x = (UnityEngine_Object *)__this->uiCamera;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Equality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  __this_00 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  layer = UnityEngine.GameObject::get_layer(__this_00,(void *)0x0);
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pUVar6 = NGUITools::FindCameraForLayer((void *)0x0,layer,(void *)0x0);
+  __this->uiCamera = pUVar6;
+  return;
 }

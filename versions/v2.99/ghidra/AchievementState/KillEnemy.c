@@ -2,22 +2,63 @@
 // void AchievementState__KillEnemy (AchievementState_o* __this, const MethodInfo* method);
 // RVA 0x3cc6e8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AchievementState::KillEnemy(AchievementState *__this,void *method)
 
 {
-  int in_r3;
-  undefined4 *unaff_r6;
-  int in_r12;
-  int unaff_pc;
+  undefined4 uVar1;
+  uint uVar2;
+  void *pvVar3;
+  int iVar4;
+  bool bVar5;
   
-  *unaff_r6 = 0xeb1f8bd0;
-  *unaff_r6 = 0xeb1f8bd0;
-  *(undefined4 *)(in_r3 + unaff_pc + in_r12) = 0x3dc6ee;
-  *unaff_r6 = 0x3dc6ee;
-  *unaff_r6 = 0x3dc6ee;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->enemyKills = __this->enemyKills + 1;
+  CheckAchievement_KillFirstEnemy(__this,method);
+  pvVar3 = __this->acheivements;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar3 + 0xc) < 2) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  iVar4 = *(int *)((int)pvVar3 + 0x14);
+  if (iVar4 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = (uint)*(byte *)(iVar4 + 0xd);
+  bVar5 = uVar2 == 0;
+  if (bVar5) {
+    uVar2 = __this->enemyKills;
+  }
+  if (bVar5 && uVar2 == 100) {
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) < 2) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x14);
+    if (iVar4 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar4 + 0xc) = 1;
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) < 2) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x14);
+    if (iVar4 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar4 + 0xd) = 1;
+  }
+  return;
 }

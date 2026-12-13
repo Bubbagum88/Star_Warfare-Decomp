@@ -2,27 +2,18 @@
 // void StateSuvival___ctor (StateSuvival_o* __this, const MethodInfo* method);
 // RVA 0x120c5c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StateSuvival::_ctor(StateSuvival *__this,void *method)
 
 {
-  int *in_r2;
-  int unaff_r4;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined1 auStack_20 [24];
-  
-  *(int *)unaff_r4 = unaff_r4;
-  *(uint *)(unaff_r4 + 4) = (uint)method >> 0x17;
-  *(int *)(unaff_r4 + 8) = (int)method << 3;
-  if (*in_r2 << 3 < 0 == (bool)in_OV) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
   }
-  coprocessor_load(0,in_cr0,auStack_20);
-  *(int *)((in_r2[1] >> 1) * 2) = in_r2[1] >> 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

@@ -2,16 +2,50 @@
 // int16_t PasswordUI__PasswordToShort (PasswordUI_o* __this, const MethodInfo* method);
 // RVA 0x2f3c68
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 short PasswordUI::PasswordToShort(PasswordUI *__this,void *method)
 
 {
-  undefined1 *in_r2;
+  int iVar1;
+  undefined4 uVar2;
+  int iVar3;
+  void *pvVar4;
+  UISliderNum *__this_00;
+  short sVar5;
+  int iVar6;
+  int iVar7;
   
-  *(PasswordUI **)((int)__this * 2) = __this;
-  *in_r2 = (char)((uint)__this >> 8);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar4 = __this->passwordNum;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = *(int *)((int)pvVar4 + 0xc);
+  sVar5 = 0;
+  if (-1 < iVar1 + -1) {
+    iVar7 = 1;
+    iVar6 = 0;
+    iVar1 = iVar1 + 3;
+    do {
+      pvVar4 = __this->passwordNum;
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      if (*(uint *)((int)pvVar4 + 0xc) <= iVar1 - 4U) {
+        uVar2 = func_0x00bc04b4();
+        func_0x00bbf534(uVar2,0);
+      }
+      __this_00 = *(UISliderNum **)((int)pvVar4 + iVar1 * 4);
+      if (__this_00 == (UISliderNum *)0x0) {
+        func_0x00bbf674();
+      }
+      iVar3 = UISliderNum::GetSelectedIndex(__this_00,(void *)0x0);
+      iVar6 = iVar3 * iVar7 + iVar6;
+      sVar5 = (short)iVar6;
+      iVar7 = iVar7 * 10;
+      iVar3 = iVar1 + -5;
+      iVar1 = iVar1 + -1;
+    } while (-1 < iVar3);
+  }
+  return sVar5;
 }

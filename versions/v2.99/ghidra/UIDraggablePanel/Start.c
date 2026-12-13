@@ -2,29 +2,145 @@
 // void UIDraggablePanel__Start (UIDraggablePanel_o* __this, const MethodInfo* method);
 // RVA 0x4abf48
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x004bd97a) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDraggablePanel::Start(UIDraggablePanel *__this,void *method)
 
 {
-  uint in_r2;
-  undefined4 *puVar1;
-  undefined4 unaff_r7;
-  undefined4 in_cr8;
-  undefined8 unaff_d8;
-  undefined4 in_stack_000001a4;
-  undefined1 auStack_24 [20];
+  bool bVar1;
+  UIScrollBar_OnScrollBarChange *pUVar2;
+  undefined4 uVar3;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
+  void *extraout_r1_03;
+  void *extraout_r1_04;
+  void *pvVar4;
+  void *in_r2;
+  void *extraout_r2;
+  UIScrollBar *pUVar5;
+  UIScrollBar_OnScrollBarChange *pUVar6;
+  void *extraout_s0;
+  void *pvVar7;
+  void *extraout_s0_00;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
   
-  puVar1 = (undefined4 *)(in_r2 >> 0x16);
-  pvRam00000000 = method;
-  *(undefined8 *)(puVar1 + 4) = unaff_d8;
-  coprocessor_load(0xc,in_cr8,auStack_24);
-  *puVar1 = 0x2800000c;
-  puVar1[1] = puVar1;
-  puVar1[2] = in_stack_000001a4;
-  puVar1[3] = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72f33 == '\0') {
+    func_0x00b9583c(0x2c5c);
+    cRam00e72f33 = '\x01';
+    in_r2 = extraout_r2;
+  }
+  UpdateScrollbars(__this,true,in_r2);
+  pUVar5 = __this->horizontalScrollBar;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar5 = __this->horizontalScrollBar;
+    if (pUVar5 == (UIScrollBar *)0x0) {
+      func_0x00bbf674();
+    }
+    pvVar4 = _DAT_00e69538;
+    pUVar6 = pUVar5->onChange;
+    pUVar2 = (UIScrollBar_OnScrollBarChange *)func_0x00bcd2dc(_DAT_00e65c20);
+    UIScrollBar.OnScrollBarChange::_ctor(pUVar2,__this,pvVar4,(void *)0x0);
+    pUVar2 = (UIScrollBar_OnScrollBarChange *)
+             System.Delegate::Combine
+                       ((void *)0x0,(System_Delegate *)pUVar6,(System_Delegate *)pUVar2,(void *)0x0)
+    ;
+    pvVar4 = extraout_r1;
+    pvVar7 = extraout_s0;
+    if (pUVar5 == (UIScrollBar *)0x0) {
+      pvVar7 = (void *)func_0x00bbf674();
+      pvVar4 = extraout_r1_00;
+    }
+    pUVar6 = (UIScrollBar_OnScrollBarChange *)0x0;
+    if ((pUVar2 != (UIScrollBar_OnScrollBarChange *)0x0) &&
+       (pUVar6 = pUVar2, pUVar2->klass != _DAT_00e65c20)) {
+      func_0x00bec858(&uStack_2c,*(undefined4 *)((int)pUVar2->klass + 0x18));
+      uVar3 = func_0x00bc0478(uStack_2c);
+      pUVar6 = (UIScrollBar_OnScrollBarChange *)0x0;
+      func_0x00bbf534(uVar3,0);
+      pvVar7 = (void *)func_0x00bf260c(&uStack_2c);
+      pvVar4 = extraout_r1_01;
+    }
+    pUVar5->onChange = pUVar6;
+    pUVar5 = __this->horizontalScrollBar;
+    if (__this->showScrollBars == 0) {
+      pvVar4 = (void *)0x3f800000;
+    }
+    else {
+      bVar1 = get_shouldMoveHorizontally(__this,pvVar4);
+      pvVar7 = (void *)0x3f800000;
+      pvVar4 = (void *)0x0;
+      if (bVar1) {
+        pvVar4 = pvVar7;
+      }
+    }
+    if (pUVar5 == (UIScrollBar *)0x0) {
+      pvVar7 = (void *)func_0x00bbf674();
+    }
+    UIScrollBar::set_alpha(pUVar5,(float)pvVar7,pvVar4);
+  }
+  pUVar5 = __this->verticalScrollBar;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar5 = __this->verticalScrollBar;
+    if (pUVar5 == (UIScrollBar *)0x0) {
+      func_0x00bbf674();
+    }
+    pvVar4 = _DAT_00e6953c;
+    pUVar6 = pUVar5->onChange;
+    pUVar2 = (UIScrollBar_OnScrollBarChange *)func_0x00bcd2dc(_DAT_00e65c20);
+    UIScrollBar.OnScrollBarChange::_ctor(pUVar2,__this,pvVar4,(void *)0x0);
+    pUVar2 = (UIScrollBar_OnScrollBarChange *)
+             System.Delegate::Combine
+                       ((void *)0x0,(System_Delegate *)pUVar6,(System_Delegate *)pUVar2,(void *)0x0)
+    ;
+    pvVar4 = extraout_r1_02;
+    pvVar7 = extraout_s0_00;
+    if (pUVar5 == (UIScrollBar *)0x0) {
+      pvVar7 = (void *)func_0x00bbf674();
+      pvVar4 = extraout_r1_03;
+    }
+    pUVar6 = (UIScrollBar_OnScrollBarChange *)0x0;
+    if ((pUVar2 != (UIScrollBar_OnScrollBarChange *)0x0) &&
+       (pUVar6 = pUVar2, pUVar2->klass != _DAT_00e65c20)) {
+      func_0x00bec858(&uStack_30,*(undefined4 *)((int)pUVar2->klass + 0x18));
+      uVar3 = func_0x00bc0478(uStack_30);
+      pUVar6 = (UIScrollBar_OnScrollBarChange *)0x0;
+      func_0x00bbf534(uVar3,0);
+      pvVar7 = (void *)func_0x00bf260c(&uStack_30);
+      pvVar4 = extraout_r1_04;
+    }
+    pUVar5->onChange = pUVar6;
+    pUVar5 = __this->verticalScrollBar;
+    if (__this->showScrollBars == 0) {
+      pvVar4 = (void *)0x3f800000;
+    }
+    else {
+      bVar1 = get_shouldMoveVertically(__this,pvVar4);
+      pvVar7 = (void *)0x3f800000;
+      pvVar4 = (void *)0x0;
+      if (bVar1) {
+        pvVar4 = pvVar7;
+      }
+    }
+    if (pUVar5 == (UIScrollBar *)0x0) {
+      pvVar7 = (void *)func_0x00bbf674();
+    }
+    UIScrollBar::set_alpha(pUVar5,(float)pvVar7,pvVar4);
+  }
+  return;
 }

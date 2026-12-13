@@ -2,34 +2,39 @@
 // void EnemyBoss__EnableLeftArmTrail (EnemyBoss_o* __this, bool bEnable, const MethodInfo* method);
 // RVA 0x228460
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyBoss::EnableLeftArmTrail(EnemyBoss *__this,bool bEnable,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  undefined4 *puVar3;
-  undefined4 *unaff_r6;
-  int unaff_r7;
-  undefined4 in_r12;
-  undefined4 unaff_lr;
+  WWWBehaviorScript *pWVar1;
+  code *pcVar2;
+  undefined4 uVar3;
+  UnityEngine_GameObject *__this_00;
   
-  uVar1 = *(undefined4 *)(unaff_r7 + 8);
-  uVar2 = *(undefined4 *)(unaff_r7 + 0x10);
-  puVar3 = *(undefined4 **)(unaff_r7 + 0x14);
-  *unaff_r6 = uVar1;
-  unaff_r6[1] = uVar2;
-  unaff_r6[2] = unaff_r6;
-  unaff_r6[3] = in_r12;
-  unaff_r6[4] = unaff_lr;
-  uRam00000000 = 0;
-  *puVar3 = uVar1;
-  puVar3[1] = 0;
-  puVar3[2] = unaff_r6;
-  puVar3[3] = in_r12;
-  puVar3[4] = unaff_lr;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e725fc == '\0') {
+    func_0x00b9583c(0xfa4);
+    cRam00e725fc = '\x01';
+  }
+  __this_00 = __this->leftArmTrail;
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  pWVar1 = UnityEngine.GameObject::GetComponent<WWWBehaviorScript>(__this_00,_DAT_00e68b94);
+  if (pWVar1 == (WWWBehaviorScript *)0x0) {
+    func_0x00bbf674();
+  }
+  if (pcRam00e75d7c == (code *)0x0) {
+    pcVar2 = (code *)func_0x00bebd04(&UNK_00c4a8de);
+    if (pcVar2 == (code *)0x0) {
+      uVar3 = func_0x00bc07f0(&UNK_00c4a8de);
+      func_0x00bbf534(uVar3,0);
+    }
+    pcRam00e75d7c = pcVar2;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00aec3a0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*pcRam00e75d7c)(pWVar1,bEnable);
+  return;
 }

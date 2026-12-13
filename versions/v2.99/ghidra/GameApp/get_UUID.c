@@ -7,10 +7,5 @@
 System_String * GameApp::get_UUID(GameApp *__this,void *method)
 
 {
-  undefined1 unaff_r6;
-  
-  *(undefined1 *)((int)&__this->monitor + 2) = unaff_r6;
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  return __this-><UUID>k__BackingField;
 }

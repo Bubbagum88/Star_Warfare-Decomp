@@ -8,37 +8,27 @@ void SWUIDraggableItem::SetDepth(SWUIDraggableItem *__this,int depth,void *metho
 
 {
   undefined4 uVar1;
-  undefined4 extraout_r1;
-  undefined4 extraout_r1_00;
-  int unaff_r4;
-  int iVar2;
-  uint unaff_r6;
-  int iVar3;
-  int *unaff_r7;
-  bool in_ZR;
-  undefined8 uVar4;
+  uint uVar2;
+  UIWidget *__this_00;
+  void *pvVar3;
   
-  if (in_ZR) {
-    func_0x00bbf674();
+  pvVar3 = __this->Sprites;
+  uVar2 = 0;
+  while( true ) {
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if ((int)*(uint *)((int)pvVar3 + 0xc) <= (int)uVar2) break;
+    if (*(uint *)((int)pvVar3 + 0xc) <= uVar2) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    __this_00 = *(UIWidget **)((int)pvVar3 + uVar2 * 4 + 0x10);
+    if (__this_00 == (UIWidget *)0x0) {
+      func_0x00bbf674();
+    }
+    UIWidget::set_depth(__this_00,depth,(void *)0x0);
+    uVar2 = uVar2 + 1;
   }
-  uVar4 = func_0x00bcd4d4(0xe3a04000,*(undefined4 *)(*unaff_r7 + 0x18));
-  uVar1 = (undefined4)((ulonglong)uVar4 >> 0x20);
-  if ((int)uVar4 == 0) {
-    uVar1 = func_0x00bc061c();
-    func_0x00bbf534(uVar1,0);
-    uVar1 = extraout_r1;
-  }
-  if ((uint)unaff_r7[3] <= unaff_r6) {
-    uVar1 = func_0x00bc04b4(unaff_r7[3],uVar1);
-    func_0x00bbf534(uVar1,0);
-  }
-  unaff_r7[unaff_r6 + 4] = -0x1c5fc000;
-  iVar3 = *(int *)(unaff_r4 + 0x10);
-  iVar2 = *(int *)(unaff_r4 + 8);
-  if (iVar3 == 0) {
-    func_0x00bbf674();
-  }
-  func_0x00112ae4(iVar2 + 1,*(undefined4 *)(iVar3 + 0xc));
-  *(undefined4 *)(unaff_r4 + 8) = extraout_r1_00;
   return;
 }

@@ -2,39 +2,18 @@
 // void AutoDestroyScript___ctor (AutoDestroyScript_o* __this, const MethodInfo* method);
 // RVA 0x3fea34
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AutoDestroyScript::_ctor(AutoDestroyScript *__this,void *method)
 
 {
-  int unaff_r5;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
-  uint in_stack_00000014;
-  int in_stack_00000018;
-  
-  *(int *)((unaff_lr + unaff_r5) * 2) = unaff_lr + unaff_r5;
-  if (((in_stack_00000014 & 0x40000000) == 0 || (in_stack_00000014 & 0x3fffffff) == 0) ||
-     ((in_stack_00000014 & 0x40000000) != 0 && (in_stack_00000014 & 0x3fffffff) != 0)) {
-    do {
-                    /* WARNING: Do nothing block with infinite loop */
-    } while( true );
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
   }
-  if (!SBORROW4(in_stack_00000018,6)) {
-    uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  return;
 }

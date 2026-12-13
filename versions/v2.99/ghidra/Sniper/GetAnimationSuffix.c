@@ -2,12 +2,15 @@
 // System_String_o* Sniper__GetAnimationSuffix (Sniper_o* __this, const MethodInfo* method);
 // RVA 0x1d7530
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * Sniper::GetAnimationSuffix(Sniper *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e724a4 == '\0') {
+    func_0x00b9583c(0x2590);
+    cRam00e724a4 = '\x01';
+  }
+  return _DAT_00e71898;
 }

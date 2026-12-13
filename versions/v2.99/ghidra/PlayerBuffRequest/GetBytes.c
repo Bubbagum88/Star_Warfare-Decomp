@@ -2,36 +2,36 @@
 // System_Byte_array* PlayerBuffRequest__GetBytes (PlayerBuffRequest_o* __this, const MethodInfo* method);
 // RVA 0x30d478
 
-/* WARNING: Removing unreachable block (ram,0x0031fda0) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * PlayerBuffRequest::GetBytes(PlayerBuffRequest *__this,void *method)
 
 {
-  bool bVar1;
-  float extraout_r0;
-  undefined4 uVar2;
-  undefined4 unaff_r7;
-  undefined1 unaff_r8;
-  undefined4 unaff_r9;
-  int unaff_r11;
-  uint in_fpscr;
-  float fVar3;
-  float fVar4;
+  byte b;
+  BytesBuffer *__this_00;
   
-  uRam00eb2288 = 0xeb2288;
-  func_0x00bbf674();
-  Player::GetAttackItemAssist((Player *)0xeb22884c,(void *)0x0);
-  uVar2 = *(undefined4 *)(unaff_r11 + 8);
-  bVar1 = Player::IsPowerUp((Player *)0xeb22884c,0,(void *)0x0);
-  fVar3 = (float)VectorSignedToFloat(unaff_r7,(byte)(in_fpscr >> 0x16) & 3);
-  fVar4 = extraout_r0 + 1.0;
-  if (bVar1) {
-    fVar4 = (extraout_r0 + 1.0) * 1.5;
+  if (cRam00e72a04 == '\0') {
+    func_0x00b9583c(0x1f34);
+    method = (void *)0x1;
+    cRam00e72a04 = '\x01';
   }
-  uRam00eb2290 = (short)(void *)(int)(fVar3 * fVar4);
-  uRam00eb2294 = unaff_r9;
-  uRam00eb2298 = unaff_r8;
-  uRam00eb2299 = (char)uVar2;
-  return (void *)(int)(fVar3 * fVar4);
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108,method);
+  BytesBuffer::_ctor(__this_00,3,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    BytesBuffer::AddByte((BytesBuffer *)0x0,0x7b,(void *)0x0);
+    func_0x00bbf674();
+    BytesBuffer::AddByte((BytesBuffer *)0x0,1,(void *)0x0);
+    b = __this->buffID;
+    func_0x00bbf674();
+    BytesBuffer::AddByte((BytesBuffer *)0x0,b,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    BytesBuffer::AddByte(__this_00,0x7b,(void *)0x0);
+    BytesBuffer::AddByte(__this_00,1,(void *)0x0);
+    BytesBuffer::AddByte(__this_00,__this->buffID,(void *)0x0);
+  }
+  return __this_00->bytes;
 }

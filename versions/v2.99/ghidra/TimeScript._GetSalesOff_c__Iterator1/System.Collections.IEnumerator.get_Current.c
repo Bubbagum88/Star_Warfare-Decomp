@@ -2,13 +2,11 @@
 // Il2CppObject* TimeScript__GetSalesOff_c__Iterator1__System_Collections_IEnumerator_get_Current (TimeScript__GetSalesOff_c__Iterator1_o* __this, const MethodInfo* method);
 // RVA 0x18d304
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * TimeScript.<GetSalesOff>c__Iterator1::System_Collections_IEnumerator_get_Current
                  (void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return *(void **)((int)__this + 0x34);
 }

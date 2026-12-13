@@ -2,17 +2,19 @@
 // void Timer__Do (Timer_o* __this, const MethodInfo* method);
 // RVA 0x185b34
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Timer::Do(Timer *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr11;
+  float extraout_r0;
+  TimerInfo *pTVar1;
   
-  coprocessor_function(0,3,0,in_cr1,in_cr11,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pTVar1 = __this->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar1 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar1->lastDoTime = extraout_r0;
+  return;
 }

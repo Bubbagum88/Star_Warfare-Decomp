@@ -9,27 +9,21 @@ float Interpolate::EaseInOutQuint
                 void *method)
 
 {
-  undefined4 unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  undefined4 in_cr13;
-  undefined4 in_cr14;
-  undefined1 uStack00000000;
+  float in_r2;
+  float in_r3;
+  float fVar1;
+  float in_stack_00000000;
   
-  coprocessor_movefromRt(10,5,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr13);
-  coprocessor_moveto(10,4,0,unaff_r4,in_cr4,in_cr8);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
-  coprocessor_function(0,2,0,in_cr0,in_cr3,in_cr9);
-  coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-  coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-  coprocessor_load(8,in_cr8,&uStack00000000);
-  return start * -1.1144502e+28;
+  fVar1 = 2.0;
+  if (in_r3 <= in_stack_00000000) {
+    fVar1 = in_r3 / (in_stack_00000000 * 0.5);
+    if (fVar1 < 1.0) {
+      fVar1 = fVar1 * fVar1 * fVar1 * fVar1 * in_r2 * 0.5 * fVar1;
+      goto LAB_002054a8;
+    }
+  }
+  fVar1 = fVar1 + -2.0;
+  fVar1 = in_r2 * 0.5 * (fVar1 * fVar1 * fVar1 * fVar1 * fVar1 + 2.0);
+LAB_002054a8:
+  return fVar1 + (float)method;
 }

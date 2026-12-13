@@ -9,5 +9,10 @@ void * SpringPanel.OnFinished::BeginInvoke
                  void *method)
 
 {
-  return BeginInvoke;
+  void *pvVar1;
+  undefined4 uStack_c;
+  
+  uStack_c = 0;
+  pvVar1 = (void *)func_0x00ba2278(__this,&uStack_c,callback,object);
+  return pvVar1;
 }

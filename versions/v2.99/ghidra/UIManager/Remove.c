@@ -7,7 +7,15 @@
 void UIManager::Remove(UIManager *__this,UIControl *control,void *method)
 
 {
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  System_Collections_ArrayList *pSVar1;
+  
+  pSVar1 = __this->m_Controls;
+  if (pSVar1 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x004210e0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pSVar1->klass + 0x1e4))
+            (pSVar1,control,*(undefined4 *)((int)pSVar1->klass + 0x1e8));
+  return;
 }

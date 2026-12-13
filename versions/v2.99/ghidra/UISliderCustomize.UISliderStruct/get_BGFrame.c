@@ -2,4 +2,11 @@
 // uint8_t UISliderCustomize_UISliderStruct__get_BGFrame (UISliderCustomize_UISliderStruct_o* __this, const MethodInfo* method);
 // RVA 0x4fb160
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+byte UISliderCustomize.UISliderStruct::get_BGFrame
+               (UISliderCustomize_UISliderStruct *__this,void *method)
+
+{
+  return __this->m_bgFrame;
+}

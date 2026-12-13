@@ -2,13 +2,11 @@
 // Il2CppObject* ProgramsRunAtStartScript__Start_c__Iterator0__System_Collections_IEnumerator_get_Current (ProgramsRunAtStartScript__Start_c__Iterator0_o* __this, const MethodInfo* method);
 // RVA 0x31c48c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * ProgramsRunAtStartScript.<Start>c__Iterator0::System_Collections_IEnumerator_get_Current
                  (void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return *(void **)((int)__this + 0xc);
 }

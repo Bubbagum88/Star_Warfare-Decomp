@@ -2,15 +2,22 @@
 // int32_t UIConstant__GetWidthForScreenAdaptived (Il2CppObject* __this, int32_t v, const MethodInfo* method);
 // RVA 0x49da08
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UIConstant::GetWidthForScreenAdaptived(void *__this,int v,void *method)
 
 {
-  *(char *)__this = (char)__this;
-  *GetCurrentScene = (char)GetCurrentScene;
-  pvRam00000000 = method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uint in_fpscr;
+  float fVar1;
+  
+  if (cRam00e72f0c == '\0') {
+    func_0x00b9583c(0x2c2c);
+    cRam00e72f0c = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fdc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fdc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  fVar1 = (float)VectorSignedToFloat(v,(byte)(in_fpscr >> 0x16) & 3);
+  return (int)(fVar1 * **(float **)(_DAT_00e64fdc + 0x50));
 }

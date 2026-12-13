@@ -2,7 +2,7 @@
 // float Interpolate__EaseOutExpo (Il2CppObject* __this, float start, float distance, float elapsedTime, float duration, const MethodInfo* method);
 // RVA 0x1f580c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Interpolate::EaseOutExpo
@@ -10,18 +10,29 @@ float Interpolate::EaseOutExpo
                 void *method)
 
 {
-  undefined4 unaff_r10;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  undefined4 in_cr10;
+  float fVar1;
+  float in_r2;
+  float in_r3;
+  float extraout_s0;
+  float extraout_s1;
+  float extraout_s2;
+  float extraout_s3;
+  float in_stack_00000000;
   
-  coprocessor_moveto(10,1,0,unaff_r10,in_cr10,in_cr4);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr2);
-  coprocessor_movefromRt(3,0,7,in_cr1,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72517 == '\0') {
+    func_0x00b9583c(0x16a3);
+    cRam00e72517 = '\x01';
+    start = extraout_s0;
+    distance = extraout_s1;
+    elapsedTime = extraout_s2;
+    duration = extraout_s3;
+  }
+  if (in_stack_00000000 < in_r3) {
+    in_r3 = in_stack_00000000;
+  }
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    func_0x00ba83b8(start,distance,elapsedTime,duration);
+  }
+  fVar1 = (float)func_0x001121f8((in_r3 * -10.0) / in_stack_00000000);
+  return (1.0 - fVar1) * in_r2 + (float)method;
 }

@@ -2,35 +2,30 @@
 // void InGameUIScript__GotoBattleUI (InGameUIScript_o* __this, const MethodInfo* method);
 // RVA 0x1ee790
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void InGameUIScript::GotoBattleUI(InGameUIScript *__this,void *method)
 
 {
-  int iVar1;
-  undefined8 uVar2;
+  UIManager *pUVar1;
+  BattleHUD *pBVar2;
   
-  func_0x00b9583c(0x19a3);
-  uRam00e72593 = 1;
-  if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  pUVar1 = __this->m_UIManager;
+  if (pUVar1 == (UIManager *)0x0) {
+    func_0x00bbf674();
   }
-  if (**(int **)(_DAT_00e65014 + 0x50) == 0) {
-    uVar2 = func_0x00bcd2dc();
-    Lobby::_ctor((Lobby *)uVar2,(void *)((ulonglong)uVar2 >> 0x20));
-    if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    **(undefined4 **)(_DAT_00e65014 + 0x50) = (Lobby *)uVar2;
-    iVar1 = **(int **)(_DAT_00e65014 + 0x50);
-    if (iVar1 == 0) {
-      func_0x00bbf674();
-    }
-    *(undefined1 *)(iVar1 + 0x18) = 0;
+  UIManager::SetEnable(pUVar1,true,(void *)0x0);
+  pUVar1 = __this->m_UIManager;
+  pBVar2 = __this->battleHUD;
+  if (pUVar1 == (UIManager *)0x0) {
+    func_0x00bbf674();
   }
-  if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  UIManager::SetUIHandler(pUVar1,pBVar2,(void *)0x0);
+  pUVar1 = __this->m_UIPopupManager;
+  pBVar2 = __this->battleHUD;
+  if (pUVar1 == (UIManager *)0x0) {
+    func_0x00bbf674();
   }
+  pUVar1->m_UIHandler = pBVar2;
   return;
 }

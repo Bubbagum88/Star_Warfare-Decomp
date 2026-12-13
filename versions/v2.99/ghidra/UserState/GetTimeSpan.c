@@ -7,7 +7,5 @@
 byte UserState::GetTimeSpan(UserState *__this,void *method)
 
 {
-  char unaff_r5;
-  
-  return unaff_r5 << 1;
+  return __this->timeSpan;
 }

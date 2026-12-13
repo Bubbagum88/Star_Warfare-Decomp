@@ -2,53 +2,47 @@
 // void UserState__EnterGodMode (UserState_o* __this, const MethodInfo* method);
 // RVA 0x2baf4c
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserState::EnterGodMode(UserState *__this,void *method)
 
 {
-  UnityEngine_Renderer *item;
-  uint index;
+  int iVar1;
   void *in_r2;
-  void *extraout_r2;
-  void *extraout_r2_00;
-  void *extraout_r2_01;
-  int in_r3;
-  UserState *__this_00;
-  void *pvVar1;
-  int unaff_r6;
-  int bagIndex;
-  void *unaff_r8;
-  undefined4 *unaff_r9;
-  undefined4 *unaff_r10;
+  void *method_00;
+  int stage_Idx;
+  int subStage_Idx;
+  void *in_stack_ffffffd8;
   
-  index = (uint)*(byte *)((int)in_r2 + 4);
-  bagIndex = unaff_r6 << 2;
-  *(byte *)(in_r3 + 0x1a) = *(byte *)((int)in_r2 + 4);
-  __this_00 = (UserState *)((int)method * 4);
+  SetMithril(__this,18000,in_r2);
+  __this-><Enegy>k__BackingField = 100000000;
+  SetCash(__this,100000000,method_00);
+  __this->exp = 100000000;
+  if (cRam00e72877 == '\0') {
+    func_0x00b9583c(0x3036);
+    cRam00e72877 = '\x01';
+  }
+  stage_Idx = 0;
+  iVar1 = _DAT_00e6504c;
   while( true ) {
-    if (index < 0x50) {
-      pvVar1 = __this_00->weaponList;
-      if (pvVar1 == (void *)0x0) {
-        func_0x00bbf674();
-      }
-      item = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                       (pvVar1,index,(void *)*unaff_r9);
-      if (unaff_r8 == (void *)0x0) {
-        func_0x00bbf674();
-      }
-      System.Collections.Generic.List<Renderer>::Add(unaff_r8,item,(void *)*unaff_r10);
-      in_r2 = extraout_r2_01;
+    if (((*(byte *)(iVar1 + 0xb2) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
+      func_0x00ba83b8();
+      iVar1 = _DAT_00e6504c;
     }
-    bagIndex = bagIndex + 1;
-    pvVar1 = __this_00->bagPosition;
-    if (pvVar1 == (void *)0x0) {
-      func_0x00bbf674();
-      in_r2 = extraout_r2;
+    subStage_Idx = 0;
+    if (*(int *)(*(int *)(iVar1 + 0x50) + 0x50) + -1 <= stage_Idx) break;
+    while( true ) {
+      if (((*(byte *)(iVar1 + 0xb2) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
+        func_0x00ba83b8();
+        iVar1 = _DAT_00e6504c;
+      }
+      if (*(int *)(*(int *)(iVar1 + 0x50) + 0x54) <= subStage_Idx) break;
+      SetStageState(__this,stage_Idx,subStage_Idx,1,in_stack_ffffffd8);
+      subStage_Idx = subStage_Idx + 1;
+      iVar1 = _DAT_00e6504c;
     }
-    if (*(int *)((int)pvVar1 + 0xc) <= bagIndex) break;
-    index = GetPropertyID(__this_00,bagIndex,in_r2);
-    in_r2 = extraout_r2_00;
+    stage_Idx = stage_Idx + 1;
   }
   return;
 }

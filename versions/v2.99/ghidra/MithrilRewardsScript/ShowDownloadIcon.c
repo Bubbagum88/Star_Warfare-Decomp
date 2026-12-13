@@ -2,20 +2,16 @@
 // void MithrilRewardsScript__ShowDownloadIcon (MithrilRewardsScript_o* __this, const MethodInfo* method);
 // RVA 0x2a1c94
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x002b1b44) */
-/* WARNING: Removing unreachable block (ram,0x002b257e) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MithrilRewardsScript::ShowDownloadIcon(MithrilRewardsScript *__this,void *method)
 
 {
-  int in_r2;
-  undefined4 unaff_r7;
-  
-  *(int *)method = in_r2;
-  *(int *)((int)method + 4) = in_r2 << 1;
-  *(undefined4 *)((int)method + 8) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72800 == '\0') {
+    func_0x00b9583c(0x1b88);
+    cRam00e72800 = '\x01';
+  }
+  **(undefined1 **)(_DAT_00e65728 + 0x50) = 1;
+  return;
 }

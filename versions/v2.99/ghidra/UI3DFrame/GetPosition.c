@@ -2,15 +2,19 @@
 // UnityEngine_Vector3_o UI3DFrame__GetPosition (UI3DFrame_o* __this, const MethodInfo* method);
 // RVA 0x19df74
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector3 UI3DFrame::GetPosition(UI3DFrame *__this,void *method)
 
 {
-  int unaff_r6;
+  void *pvVar1;
+  void *pvVar2;
+  UnityEngine_Vector3 in_q0;
   
-  *(int *)((int)&__this->klass + unaff_r6) = (int)__this >> 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = *(void **)((int)method + 0x48);
+  pvVar2 = *(void **)((int)method + 0x4c);
+  __this->klass = *(void **)((int)method + 0x44);
+  __this->monitor = pvVar1;
+  __this->m_Parent = pvVar2;
+  return in_q0;
 }

@@ -2,27 +2,42 @@
 // void TweenColor__Awake (TweenColor_o* __this, const MethodInfo* method);
 // RVA 0x19b3f8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TweenColor::Awake(TweenColor *__this,void *method)
 
 {
-  uint uVar1;
-  int in_r3;
-  undefined4 unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
+  bool bVar1;
+  UIWidget *pUVar2;
+  UISprite *pUVar3;
+  UnityEngine_Material *pUVar4;
   
-  coprocessor_load(0,in_cr4,unaff_r6);
-  *(uint *)((uint)*(ushort *)(in_r3 + 0x10) * 2) = (uint)*(ushort *)(in_r3 + 0x10);
-  uVar1 = coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr1,in_cr1,in_cr1);
-  if ((uVar1 >> 0x1e & 1) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72341 == '\0') {
+    func_0x00b9583c(0x2a8e);
+    cRam00e72341 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar2 = (UIWidget *)
+           UnityEngine.Component::GetComponentInChildren<UIOrthoCamera>
+                     ((UnityEngine_Component *)__this,_DAT_00e69420);
+  __this->mWidget = pUVar2;
+  pUVar3 = UnityEngine.Component::GetComponent<UISprite>
+                     ((UnityEngine_Component *)__this,_DAT_00e68948);
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar3,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    if (pUVar3 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar4 = UnityEngine.Renderer::get_material((UnityEngine_Renderer *)pUVar3,(void *)0x0);
+    __this->mMat = pUVar4;
+  }
+  pUVar3 = UnityEngine.Component::GetComponent<UISprite>
+                     ((UnityEngine_Component *)__this,_DAT_00e69428);
+  __this->mLight = (UnityEngine_Light *)pUVar3;
+  return;
 }

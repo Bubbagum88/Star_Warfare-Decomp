@@ -2,17 +2,28 @@
 // void EnemyBoss__PlaySound (EnemyBoss_o* __this, System_String_o* name, const MethodInfo* method);
 // RVA 0x2289fc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyBoss::PlaySound(EnemyBoss *__this,System_String *name,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr9;
+  AudioManager *__this_00;
+  UnityEngine_Transform *method_00;
+  UnityEngine_Vector3 pos;
+  undefined8 extraout_var;
+  UnityEngine_Transform UStack_24;
   
-  coprocessor_function(0,3,0,in_cr5,in_cr9,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = AudioManager::GetInstance((void *)0x0,(void *)0x0);
+  method_00 = __this->enemyTransform;
+  if (method_00 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
+  }
+  pos = UnityEngine.Transform::get_position(&UStack_24,method_00);
+  if (__this_00 == (AudioManager *)0x0) {
+    pos.x = (float)func_0x00bbf674();
+    pos.y = (float)(int)extraout_var;
+    pos.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  }
+  AudioManager::PlaySoundAt(__this_00,name,pos,UStack_24.klass);
+  return;
 }

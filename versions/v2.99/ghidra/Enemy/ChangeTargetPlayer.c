@@ -2,37 +2,56 @@
 // void Enemy__ChangeTargetPlayer (Enemy_o* __this, int32_t targetID, const MethodInfo* method);
 // RVA 0x21a474
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Enemy::ChangeTargetPlayer(Enemy *__this,int targetID,void *method)
 
 {
-  byte bVar1;
-  char cVar2;
-  int iVar3;
-  int extraout_r2;
-  int in_r3;
-  int iVar4;
-  int unaff_r6;
-  int unaff_r7;
-  code *unaff_r8;
-  int in_r12;
-  undefined4 in_stack_000000d8;
-  undefined4 in_stack_00000178;
+  Lobby *__this_00;
+  int iVar1;
+  GameApp *__this_01;
+  GameWorld *__this_02;
+  UnityEngine_Transform *pUVar2;
+  RemotePlayer *__this_03;
   
-  bVar1 = *(byte *)((uint)*(ushort *)(unaff_r6 + 0x36) * 8 + 0x18);
-  cVar2 = *(char *)((uint)*(ushort *)(unaff_r6 + 0x36) * 2);
-  *(undefined2 *)(in_r12 + 0x2e) = *(undefined2 *)(in_r3 + unaff_r7);
-  if (cVar2 == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e725d7 == '\0') {
+    func_0x00b9583c(0xf7c);
+    cRam00e725d7 = '\x01';
   }
-  iVar4 = unaff_r7 << 6;
-  iVar3 = (*unaff_r8)(unaff_r7 << 3,unaff_r7 << 6,in_stack_00000178,in_stack_000000d8);
-  *(short *)(iVar3 + 0x14) = (short)iVar3;
-  *(int *)iVar4 = iVar4;
-  *(int *)(extraout_r2 + (uint)bVar1) = iVar4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (targetID == 0) {
+    return;
+  }
+  if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (Lobby *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = Lobby::GetChannelID(__this_00,(void *)0x0);
+  if (iVar1 == targetID) {
+    __this_03 = (RemotePlayer *)__this->player;
+  }
+  else {
+    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    __this_01 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_01 == (GameApp *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_02 = GameApp::GetGameWorld(__this_01,(void *)0x0);
+    if (__this_02 == (GameWorld *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_03 = GameWorld::GetRemotePlayerByUserID(__this_02,targetID,(void *)0x0);
+  }
+  __this->targetPlayer = (Player *)__this_03;
+  if (__this_03 == (RemotePlayer *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2 = Player::GetTransform((Player *)__this_03,(void *)0x0);
+  __this->target = pUVar2;
+  return;
 }

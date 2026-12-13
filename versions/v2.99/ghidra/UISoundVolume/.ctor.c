@@ -2,26 +2,18 @@
 // void UISoundVolume___ctor (UISoundVolume_o* __this, const MethodInfo* method);
 // RVA 0x510f04
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISoundVolume::_ctor(UISoundVolume *__this,void *method)
 
 {
-  undefined4 in_r3;
-  int unaff_r4;
-  undefined4 *puVar1;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  
-  puVar1 = (undefined4 *)(unaff_r4 * 2);
-  *puVar1 = method;
-  puVar1[1] = in_r3;
-  puVar1[2] = unaff_r5;
-  puVar1[3] = unaff_r7;
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

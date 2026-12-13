@@ -7,11 +7,5 @@
 void * UserState::GetSuccSoloBoss(UserState *__this,void *method)
 
 {
-  int in_r2;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(undefined2 *)((in_r2 >> 0x20) + 0x6a) = 0xd668;
-  return (void *)(in_r2 >> 0x20);
+  return __this->succSoloBoss;
 }

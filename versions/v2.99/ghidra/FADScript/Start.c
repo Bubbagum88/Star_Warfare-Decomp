@@ -2,17 +2,24 @@
 // System_Collections_IEnumerator_o* FADScript__Start (FADScript_o* __this, const MethodInfo* method);
 // RVA 0x238154
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * FADScript::Start(FADScript *__this,void *method)
 
 {
-  int in_r2;
-  void *in_r3;
-  undefined8 in_d3;
-  undefined8 in_d31;
+  void *__this_00;
   
-  VectorRoundHalvingAdd(in_d3,in_d31,2,1);
-  *(int *)(in_r2 * 4) = in_r2 << 1;
-  return in_r3;
+  if (cRam00e72638 == '\0') {
+    func_0x00b9583c(0x11b2);
+    method = (void *)0x1;
+    cRam00e72638 = '\x01';
+  }
+  __this_00 = (void *)func_0x00bcd2dc(_DAT_00e65390,method);
+  System.Object::_ctor(__this_00,(void *)0x0);
+  if (__this_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  *(FADScript **)((int)__this_00 + 0xc) = __this;
+  return __this_00;
 }

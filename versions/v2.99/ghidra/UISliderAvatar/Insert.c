@@ -2,85 +2,78 @@
 // void UISliderAvatar__Insert (UISliderAvatar_o* __this, int32_t id, UISliderAvatar_Avatar3D_o* avatar3D, const MethodInfo* method);
 // RVA 0x42bd88
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderAvatar::Insert
                (UISliderAvatar *__this,int id,UISliderAvatar_Avatar3D *avatar3D,void *method)
 
 {
-  undefined1 *puVar1;
-  code cVar2;
-  byte bVar3;
-  undefined2 uVar4;
-  ushort uVar5;
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  code *pcVar3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  int iVar4;
+  undefined4 unaff_r6;
+  void *pvVar5;
+  undefined4 unaff_r7;
+  UI3DFrame *__this_00;
+  UIImage *__this_01;
   int iVar6;
-  code *UNRECOVERED_JUMPTABLE;
   int iVar7;
-  uint extraout_r2;
-  uint uVar8;
-  uint uVar9;
-  undefined4 extraout_r12;
-  bool bVar10;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  undefined4 in_cr10;
-  undefined4 in_cr11;
-  undefined4 in_cr12;
-  float in_s4;
-  float unaff_s16;
-  uint uStack00000000;
-  UISliderAvatar_Avatar3D *pUStack00000010;
-  undefined1 uStack00000164;
   
-  coprocessor_function(3,3,1,in_cr11,in_cr1,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  iVar6 = coprocessor_movefromRt(0,7,0,in_cr1,in_cr8);
-  UNRECOVERED_JUMPTABLE = (code *)(uint)*(ushort *)(iVar6 * 2);
-  puVar1 = &uStack00000164;
-  coprocessor_function(0,2,3,in_cr3,in_cr12,in_cr4);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr0,in_cr6);
-  iVar7 = coprocessor_movefromRt(10,1,0,in_cr10,in_cr2);
-  coprocessor_load(0,in_cr10,(*(ushort *)(iVar6 * 2) >> 5) + 0x14);
-  uVar4 = *(undefined2 *)((int)method + 0x18);
-  uVar5 = *(ushort *)(iVar7 + 0x18);
-  *(ushort *)(uVar5 + 0xc) = uVar5;
-  *(undefined2 *)((int)method + 0xc) = uVar4;
-  *(ushort *)(iVar7 + 0xc) = uVar5;
-  *(undefined2 *)(uVar5 + 0x2a) = uVar4;
-  cVar2 = UNRECOVERED_JUMPTABLE[2];
-  uVar8 = (uint)(byte)cVar2;
-  pUStack00000010 = avatar3D;
-  iVar6 = (*UNRECOVERED_JUMPTABLE)
-                    (unaff_s16 - in_s4,uVar8 << 2,iVar7,avatar3D,(int)method * 4 >> 0x11);
-  bVar3 = *(byte *)(uVar8 + 0xb);
-  *(ushort *)(iVar6 >> 0x20) = (ushort)(byte)cVar2;
-  *(code *)((iVar6 >> 0x20) + 0x19) = cVar2;
-  uStack00000000 = (uint)*(byte *)((uint)bVar3 + (int)method * 4 + -0x84);
-  coprocessor_moveto(0,0,2,UNRECOVERED_JUMPTABLE,in_cr9,in_cr0);
-  iVar6 = ((extraout_r2 & 0x7fffffff) >> 0x17 | extraout_r2 << 9) + 0x43d2a5;
-  bVar10 = iVar6 < 0;
-  uVar9 = uStack00000000;
-  while (!bVar10) {
-    uVar9 = 0xeb1d55a1;
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x43fff2;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = extraout_r12;
-    *(undefined4 *)((int)register0x00000054 + -0x10) = 0xeb1d55a1;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-    iVar6 = -0x538b;
-    uRamffffac75 = 0x75;
-    uRamffff58ea = 0xffffac75;
-    bVar10 = true;
+  if (cRam00e72e44 == '\0') {
+    func_0x00b9583c(0x2e35);
+    cRam00e72e44 = '\x01';
   }
-  UNRECOVERED_JUMPTABLE = (code *)((int)puVar1 * 0x800 + 0x30);
-                    /* WARNING: Could not recover jumptable at 0x0043ffc0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(iVar6,UNRECOVERED_JUMPTABLE,uVar8 << 6,uVar9 << 2);
+  if (avatar3D == (UISliderAvatar_Avatar3D *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = avatar3D->m_obj;
+  if (__this_00 == (UI3DFrame *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)__this_00,__this,(void *)0x0);
+  __this_01 = avatar3D->m_Lock;
+  if (__this_01 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)__this_01,__this,(void *)0x0);
+  pvVar5 = __this->m_avatar3D;
+  iVar7 = _DAT_00e697c0;
+  if (pvVar5 == (void *)0x0) {
+    func_0x00bbf674();
+    iVar7 = _DAT_00e697c0;
+    func_0x00bbf674();
+  }
+  puVar2 = *(undefined4 **)(*(int *)(*(int *)(iVar7 + 0xc) + 0x54) + 0x30);
+  pcVar3 = (code *)*puVar2;
+  (*pcVar3)(pvVar5,id,puVar2,pcVar3,unaff_r4,unaff_r5,unaff_r6,unaff_r7);
+  iVar6 = *(int *)((int)pvVar5 + 8);
+  iVar4 = *(int *)((int)pvVar5 + 0xc);
+  if (iVar6 == 0) {
+    func_0x00bbf674();
+  }
+  if (iVar4 == *(int *)(iVar6 + 0xc)) {
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    (*(code *)**(undefined4 **)(*(int *)(*(int *)(iVar7 + 0xc) + 0x54) + 0x44))(pvVar5,1);
+  }
+  if (pvVar5 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  (*(code *)**(undefined4 **)(*(int *)(*(int *)(iVar7 + 0xc) + 0x54) + 0x74))(pvVar5,id,1);
+  iVar7 = *(int *)((int)pvVar5 + 8);
+  if (iVar7 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)(iVar7 + 0xc) <= (uint)id) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  *(UISliderAvatar_Avatar3D **)(iVar7 + id * 4 + 0x10) = avatar3D;
+  *(int *)((int)pvVar5 + 0x10) = *(int *)((int)pvVar5 + 0x10) + 1;
   return;
 }

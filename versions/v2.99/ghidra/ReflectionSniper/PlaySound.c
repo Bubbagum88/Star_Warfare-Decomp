@@ -2,22 +2,33 @@
 // void ReflectionSniper__PlaySound (ReflectionSniper_o* __this, const MethodInfo* method);
 // RVA 0x390fc8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ReflectionSniper::PlaySound(ReflectionSniper *__this,void *method)
 
 {
-  int unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  bool bVar1;
+  float extraout_r0;
+  TimerInfo *pTVar2;
+  Timer *pTVar3;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  coprocessor_function(0,0xf,5,in_cr0,in_cr4,in_cr8);
-  coprocessor_load(0,in_cr0,*(undefined4 *)(unaff_r6 << 0x13));
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pTVar3 = __this->playSoundTimer;
+  if (pTVar3 == (Timer *)0x0) {
+    func_0x00bbf674();
+  }
+  bVar1 = Timer::Ready(pTVar3,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  pTVar3 = __this->playSoundTimer;
+  if (pTVar3 == (Timer *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2 = pTVar3->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar2 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2->lastDoTime = extraout_r0;
+  return;
 }

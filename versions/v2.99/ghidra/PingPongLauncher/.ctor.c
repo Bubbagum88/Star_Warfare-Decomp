@@ -2,29 +2,24 @@
 // void PingPongLauncher___ctor (PingPongLauncher_o* __this, const MethodInfo* method);
 // RVA 0x2f5ce0
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PingPongLauncher::_ctor(PingPongLauncher *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 in_r2;
-  undefined4 in_r3;
-  undefined4 unaff_r5;
-  undefined4 unaff_r6;
-  undefined8 uVar2;
-  undefined8 in_d18;
-  undefined8 in_d20;
+  Timer *__this_00;
   
-  puVar1 = (undefined4 *)((int)__this >> 0x20);
-  *puVar1 = in_r2;
-  puVar1[1] = in_r3;
-  puVar1[2] = unaff_r5;
-  puVar1[3] = unaff_r6;
-  *puVar1 = method;
-  uVar2 = VectorAdd(in_d20,in_d18,8,0);
-  SatQ(uVar2,8,0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->rocketFlySpeed = 12.0;
+  if (cRam00e728ff == '\0') {
+    func_0x00b9583c(0x3159,0);
+    cRam00e728ff = '\x01';
+  }
+  __this->gunID = 1;
+  __this->enegyConsume = 5;
+  __this_00 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->playSoundTimer = __this_00;
+  __this->waitForAttackAnimationStop = true;
+  return;
 }

@@ -2,24 +2,23 @@
 // void UIAnimation___ctor (UIAnimation_o* __this, UIManager_o* uiMgr, const MethodInfo* method);
 // RVA 0x19f690
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x001afeac) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIAnimation::_ctor(UIAnimation *__this,UIManager *uiMgr,void *method)
 
 {
-  int iVar1;
-  int unaff_r9;
-  uint in_stack_00000000;
+  System_Collections_Hashtable *__this_00;
   
-  iVar1 = unaff_r9 + (in_stack_00000000 >> 2 | in_stack_00000000 << 0x1e);
-  *(int *)(iVar1 + -0x14d78960) = iVar1;
-  if (iVar1 == 0) {
-    iRame5915008 = iVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72362 == '\0') {
+    func_0x00b9583c(0x2b94);
+    cRam00e72362 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->m_TouchFingerId = -1;
+  __this_00 = (System_Collections_Hashtable *)func_0x00bcd2dc(_DAT_00e63758);
+  System.Collections.Hashtable::_ctor(__this_00,(void *)0x0);
+  __this->m_Animations = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  __this->m_Parent = uiMgr;
+  return;
 }

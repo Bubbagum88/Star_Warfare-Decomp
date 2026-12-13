@@ -2,30 +2,33 @@
 // void UIButtonScale___ctor (UIButtonScale_o* __this, const MethodInfo* method);
 // RVA 0x1aa768
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIButtonScale::_ctor(UIButtonScale *__this,void *method)
 
 {
-  byte bVar1;
-  int iVar2;
-  int in_r2;
-  undefined4 uVar3;
-  int *piVar4;
-  undefined4 *unaff_r4;
-  undefined4 in_cr11;
-  undefined4 in_cr15;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
   
-  bVar1 = *(byte *)(in_r2 + 0xb);
-  piVar4 = (int *)((int)method * 8);
-  *piVar4 = in_r2;
-  piVar4[1] = (int)piVar4;
-  piVar4[2] = (uint)bVar1;
-  uVar3 = *unaff_r4;
-  iVar2 = coprocessor_movefromRt(0xb,5,7,in_cr11,in_cr15);
-  *(undefined4 *)((int)method + iVar2) = 0xdb29140a;
-  uRam6ca4502c = (char)uVar3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fStack_18 = 0.0;
+  fStack_1c = 0.0;
+  fStack_20 = 0.0;
+  func_0x00ae7d38(&fStack_20,0x3f8ccccd,0x3f8ccccd,0x3f8ccccd,0);
+  (__this->hover).x = fStack_20;
+  (__this->hover).y = fStack_1c;
+  (__this->hover).z = fStack_18;
+  fStack_28 = 0.0;
+  fStack_2c = 0.0;
+  fStack_30 = 0.0;
+  func_0x00ae7d38(&fStack_30,0x3f866666,0x3f866666,0x3f866666,0);
+  (__this->pressed).x = fStack_30;
+  (__this->pressed).y = fStack_2c;
+  (__this->pressed).z = fStack_28;
+  __this->duration = 0.2;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

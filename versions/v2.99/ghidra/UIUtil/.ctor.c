@@ -7,13 +7,10 @@
 void UIUtil::_ctor(UIUtil *__this,void *method)
 
 {
-  uint uVar1;
-  byte *pbVar2;
-  int unaff_r6;
-  
-  uVar1 = unaff_r6 + (int)method * 0x100000;
-  pbVar2 = (byte *)(uVar1 >> 8);
-  *pbVar2 = (byte)uVar1 & (byte)(((unaff_r6 << 1) >> 0x20) << 6);
-  *(byte **)((int)pbVar2 * 2) = pbVar2;
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->loadNoBreak = false;
+  __this->armorIndex = 0;
+  __this->subArmorIndex = 0;
+  __this->weaponIndex = 0;
   return;
 }

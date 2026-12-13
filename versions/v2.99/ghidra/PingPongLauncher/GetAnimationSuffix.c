@@ -2,12 +2,15 @@
 // System_String_o* PingPongLauncher__GetAnimationSuffix (PingPongLauncher_o* __this, const MethodInfo* method);
 // RVA 0x2f5cfc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * PingPongLauncher::GetAnimationSuffix(PingPongLauncher *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e729b3 == '\0') {
+    func_0x00b9583c(0x1e9f);
+    cRam00e729b3 = '\x01';
+  }
+  return _DAT_00e70a1c;
 }

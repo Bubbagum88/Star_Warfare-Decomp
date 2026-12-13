@@ -2,12 +2,11 @@
 // void Weapon__set_Name (Weapon_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x2d03a8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Weapon::set_Name(Weapon *__this,System_String *value,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><Name>k__BackingField = value;
+  return;
 }

@@ -2,30 +2,34 @@
 // void StartMenuScript___ctor (StartMenuScript_o* __this, const MethodInfo* method);
 // RVA 0x116a84
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StartMenuScript::_ctor(StartMenuScript *__this,void *method)
 
 {
-  uint in_r2;
-  undefined4 in_r3;
-  undefined4 *unaff_r4;
-  undefined4 unaff_r5;
+  Timer *__this_00;
+  undefined4 extraout_r2;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
   
-  *unaff_r4 = method;
-  unaff_r4[1] = in_r2;
-  unaff_r4[2] = in_r3;
-  unaff_r4[3] = unaff_r5;
-  unaff_r4[4] = (int)method << 1;
-  unaff_r4[5] = method;
-  unaff_r4[6] = in_r2;
-  unaff_r4[7] = (int)method << 1;
-  if ((in_r2 & 0x20000000) == 0 || (in_r2 & 0x1fffffff) == 0) {
-    unaff_r4[0xc] = 0xe3a01000;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e62f4a == '\0') {
+    func_0x00b9583c(0x2753);
+    method = (void *)0x1;
+    cRam00e62f4a = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (Timer *)func_0x00bcd2dc(_DAT_00e65008,method);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->fadeTimer = __this_00;
+  __this->nPhasePrevious = -1;
+  __this->nPhaseCurrent = -1;
+  __this->nPhaseNext = -1;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,extraout_r2,extraout_r3,unaff_r4);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

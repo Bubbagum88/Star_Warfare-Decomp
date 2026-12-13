@@ -2,15 +2,16 @@
 // void IgnoreTimeScale__OnEnable (IgnoreTimeScale_o* __this, const MethodInfo* method);
 // RVA 0x1e7ee0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void IgnoreTimeScale::OnEnable(IgnoreTimeScale *__this,void *method)
 
 {
-  int in_r2;
+  float extraout_r0;
   
-  *(undefined4 *)(in_r2 + (int)method) = 0xe59f01bc;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->mTimeStarted = true;
+  __this->mTimeDelta = 0.0;
+  UnityEngine.Time::get_realtimeSinceStartup((void *)0x0,(void *)0x0);
+  __this->mTimeStart = extraout_r0;
+  return;
 }

@@ -7,52 +7,34 @@
 void UIMarquee::Create(UIMarquee *__this,UnitUI *ui,void *method)
 
 {
-  int iVar1;
-  float fVar2;
-  float fVar3;
-  float fVar4;
-  UIControlVisible *unaff_r4;
-  float unaff_r6;
-  float unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  float in_s0;
-  UnityEngine_Vector2 position;
-  float unaff_s16;
-  float unaff_s18;
-  float fVar5;
-  float fVar6;
-  undefined1 *puStack_1c;
-  undefined4 uStack_18;
-  undefined4 uStack_14;
+  float fVar1;
+  UnitUI UStack_40;
+  Anim *pAStack_28;
+  Frame *pFStack_24;
   
-  uStack_14 = 0xe1a00005;
-  puStack_1c = (undefined1 *)&uStack_14;
-  iVar1 = (int)&uStack_14 + (((int)__this >> 0x20) + 8U >> 1);
-  *(int *)(iVar1 * 2) = iVar1;
-  coprocessor_function(0,1,0,in_cr0,in_cr8,in_cr0);
-  uStack_18 = 0x425fde;
-  position = (UnityEngine_Vector2)
-             func_0x00ae916c((int)ui << 1,unaff_r6 + unaff_s18 * unaff_s16,
-                             unaff_r7 + in_s0 * unaff_s16,0,0xe1a00005);
-  if (unaff_r4[1].monitor == (void *)0x2) {
-    fVar2 = (float)func_0x00ae9118(&uStack_14,0);
-    fVar5 = (float)func_0x00ae9298(&uStack_14,0);
-    fVar6 = unaff_r4[1].m_Rect.m_Width;
-    fVar3 = (float)func_0x00ae9138(&uStack_14,0);
-    fVar4 = (float)func_0x00ae92b8(&uStack_14,0);
-    fVar2 = (fVar2 + fVar5) - fVar6 * unaff_s16;
+  pFStack_24 = (Frame *)0x0;
+  pAStack_28 = (Anim *)0x0;
+  UStack_40.sDibInfo = (void *)0x0;
+  UStack_40.vModule = (void *)0x0;
+  if (ui == (UnitUI *)0x0) {
+    func_0x00bbf674();
   }
-  else {
-    if (unaff_r4[1].monitor != (void *)0x0) goto LAB_004265fc;
-    fVar2 = (float)func_0x00ae9118(&uStack_14,0);
-    fVar5 = unaff_r4[1].m_Rect.m_Width;
-    fVar3 = (float)func_0x00ae9138(&uStack_14,0);
-    fVar4 = (float)func_0x00ae92b8(&uStack_14,0);
-    fVar2 = fVar2 + fVar5 * unaff_s16;
-  }
-  position = (UnityEngine_Vector2)func_0x00ae916c(&puStack_1c,fVar2,fVar3 + fVar4 * unaff_s16,0);
-LAB_004265fc:
-  UIControlVisible::SetSpritePosition(unaff_r4,0,position,puStack_1c);
+  UnitUI::GetModulePositionRect(&UStack_40,(int)ui,0,1,(void *)0x0);
+  UStack_40.vModule = UStack_40.klass;
+  UStack_40.sDibInfo = UStack_40.monitor;
+  pAStack_28 = UStack_40.vAnim;
+  pFStack_24 = UStack_40.vFrame;
+  fVar1 = (float)func_0x00ae9298(&UStack_40.vModule,0);
+  __this->m_IconWidth = (int)fVar1;
+  fVar1 = (float)func_0x00ae92b8(&UStack_40.vModule,0);
+  __this->m_IconHeight = (int)fVar1;
+  __this->m_deltaTime = 0.016;
+  __this->m_velocity = 0.0;
+  __this->m_velocityMin = -20.0;
+  __this->m_velocityMax = -1.0;
+  __this->m_destIndex = -1;
+  __this->m_bStop = true;
+  __this->m_UIHandler = __this;
+  (**(code **)((int)__this->klass + 0x124))(__this,*(undefined4 *)((int)__this->klass + 0x128));
   return;
 }

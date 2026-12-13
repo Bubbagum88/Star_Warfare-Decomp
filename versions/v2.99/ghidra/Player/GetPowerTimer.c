@@ -2,12 +2,21 @@
 // Timer_o* Player__GetPowerTimer (Player_o* __this, int32_t initiativeSkillIndex, const MethodInfo* method);
 // RVA 0x303428
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 Timer * Player::GetPowerTimer(Player *__this,int initiativeSkillIndex,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined4 uVar1;
+  void *pvVar2;
+  
+  pvVar2 = __this->powerTimer;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar2 + 0xc) <= (uint)initiativeSkillIndex) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  return *(Timer **)((int)pvVar2 + initiativeSkillIndex * 4 + 0x10);
 }

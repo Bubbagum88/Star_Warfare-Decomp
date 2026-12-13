@@ -2,12 +2,10 @@
 // int32_t LaserRifle__GetWeaponType (LaserRifle_o* __this, const MethodInfo* method);
 // RVA 0x200e74
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int LaserRifle::GetWeaponType(LaserRifle *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return 5;
 }

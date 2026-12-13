@@ -7,18 +7,11 @@
 UnityEngine_Vector2 UIPanel::get_clipSoftness(UIPanel *__this,void *method)
 
 {
-  int *in_r2;
-  int in_r3;
-  int unaff_r6;
-  int unaff_r8;
-  int unaff_lr;
+  void *pvVar1;
   UnityEngine_Vector2 in_d0;
   
-  do {
-    in_r2[7] = (int)in_r2;
-  } while (unaff_r6 << 1 == 0 || unaff_r6 << 1 < 0 != SCARRY4(unaff_lr,unaff_r8 << 8));
-  *in_r2 = unaff_r6 << 3;
-  in_r2[1] = in_r3;
-  in_r2[2] = unaff_r6;
+  pvVar1 = *(void **)((int)method + 0x30);
+  __this->klass = *(void **)((int)method + 0x2c);
+  __this->monitor = pvVar1;
   return in_d0;
 }

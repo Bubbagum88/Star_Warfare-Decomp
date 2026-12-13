@@ -2,17 +2,19 @@
 // void UIMesh__RemoveAll (UIMesh_o* __this, const MethodInfo* method);
 // RVA 0x411c24
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIMesh::RemoveAll(UIMesh *__this,void *method)
 
 {
-  undefined1 in_r2;
-  int unaff_r6;
+  System_Collections_ArrayList *pSVar1;
   
-  uRame58d805d = 0x44;
-  *(undefined1 *)((*(uint *)(unaff_r6 + 4) >> 2) + 0x15) = in_r2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pSVar1 = __this->m_Sprites;
+  if (pSVar1 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00421c50. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pSVar1->klass + 0x1ac))(pSVar1,*(undefined4 *)((int)pSVar1->klass + 0x1b0));
+  return;
 }

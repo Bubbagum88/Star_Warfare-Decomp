@@ -9,61 +9,33 @@ System_Collections_Hashtable *
 MiniJsonExtensions::hashtableFromJson(void *__this,System_String *json,void *method)
 
 {
-  int *piVar1;
-  int iVar2;
-  undefined4 *puVar3;
-  System_Collections_Hashtable *pSVar4;
-  System_Text_StringBuilder *__this_00;
-  void *__this_01;
-  undefined4 uVar5;
-  void *method_00;
-  ushort uVar6;
-  ulonglong uVar7;
+  void *__this_00;
+  System_Collections_Hashtable *pSVar1;
+  System_Collections_Hashtable *pSVar2;
+  void *extraout_r2;
+  void *extraout_r2_00;
   
-  func_0x00b9583c(0x22ce);
-  uRam00e760f0 = 1;
-  __this_00 = (System_Text_StringBuilder *)func_0x00bcd2dc(_DAT_00e63660);
-  System.Text.StringBuilder::_ctor(__this_00,(void *)0x0);
-  ResultLogger::addHashtableToString
-            (__this_01,__this_00,(System_Collections_Hashtable *)0xe5900000,method_00);
-  if (__this_00 == (System_Text_StringBuilder *)0x0) {
-    func_0x00bbf674();
+  if (cRam00e760ec == '\0') {
+    func_0x00b9583c(0x1b72);
+    cRam00e760ec = '\x01';
+    method = extraout_r2;
   }
-  uVar5 = (**(code **)((int)__this_00->klass + 0xcc))
-                    (__this_00,*(undefined4 *)((int)__this_00->klass + 0xd0));
-  if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  __this_00 = _DAT_00e64f9c;
+  if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+    __this_00 = (void *)func_0x00ba83b8();
+    method = extraout_r2_00;
   }
-  if (cRam00e74d88 == '\0') {
-    func_0x00b9583c(0xbae,uVar5,0);
-    cRam00e74d88 = '\x01';
-  }
-  uVar7 = (ulonglong)CONCAT14(*(byte *)(_DAT_00e64360 + 0xb2),_DAT_00e64360);
-  if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) &&
-     (uVar7 = CONCAT44(*(int *)(_DAT_00e64360 + 0x60),_DAT_00e64360),
-     *(int *)(_DAT_00e64360 + 0x60) == 0)) {
-    uVar7 = func_0x00ba83b8();
-  }
-  piVar1 = UnityEngine.Debug::get_unityLogger((void *)uVar7,(void *)(uVar7 >> 0x20));
-  if (piVar1 == (int *)0x0) {
-    func_0x00bbf674();
-  }
-  iVar2 = *piVar1;
-  if (*(ushort *)(iVar2 + 0xaa) != 0) {
-    uVar6 = 0;
-    do {
-      if (*(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar6 * 8) == _DAT_00e643d0) {
-        puVar3 = (undefined4 *)
-                 (iVar2 + *(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar6 * 8 + 4) * 8 + 0xb4);
-        goto LAB_0090e5b8;
+  pSVar1 = MiniJSON::jsonDecode(__this_00,json,method);
+  pSVar2 = (System_Collections_Hashtable *)0x0;
+  if (pSVar1 != (System_Collections_Hashtable *)0x0) {
+    if ((uint)*(byte *)(_DAT_00e63758 + 0xac) <= (uint)*(byte *)((int)pSVar1->klass + 0xac)) {
+      if (*(int *)(*(int *)((int)pSVar1->klass + 0x58) + (uint)*(byte *)(_DAT_00e63758 + 0xac) * 4 +
+                  -4) != _DAT_00e63758) {
+        pSVar1 = (System_Collections_Hashtable *)0x0;
       }
-      uVar6 = uVar6 + 1;
-    } while (uVar6 < *(ushort *)(iVar2 + 0xaa));
+      pSVar2 = pSVar1;
+    }
   }
-  puVar3 = (undefined4 *)func_0x00b8bcb4(piVar1,_DAT_00e643d0,0);
-LAB_0090e5b8:
-                    /* WARNING: Could not recover jumptable at 0x0090e5d0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  pSVar4 = (System_Collections_Hashtable *)(*(code *)*puVar3)(piVar1,3,uVar5,puVar3[1]);
-  return pSVar4;
+  return pSVar2;
 }

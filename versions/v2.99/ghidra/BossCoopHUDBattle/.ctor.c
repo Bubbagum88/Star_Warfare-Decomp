@@ -2,12 +2,19 @@
 // void BossCoopHUDBattle___ctor (BossCoopHUDBattle_o* __this, const MethodInfo* method);
 // RVA 0x2527fc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void BossCoopHUDBattle::_ctor(BossCoopHUDBattle *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e63004 == '\0') {
+    func_0x00b9583c(0x12e0,0);
+    cRam00e63004 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e652f4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e652f4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this->mGameUIListener = (void *)**(undefined4 **)(_DAT_00e652f4 + 0x50);
+  return;
 }

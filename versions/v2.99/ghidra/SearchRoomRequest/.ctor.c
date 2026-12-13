@@ -2,15 +2,12 @@
 // void SearchRoomRequest___ctor (SearchRoomRequest_o* __this, System_String_o* text, const MethodInfo* method);
 // RVA 0x1cbfc8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SearchRoomRequest::_ctor(SearchRoomRequest *__this,System_String *text,void *method)
 
 {
-  undefined2 unaff_r7;
-  
-  uRame284c020 = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->mSearchText = text;
+  return;
 }

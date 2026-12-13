@@ -2,31 +2,40 @@
 // bool MainMantis__AreBothDead (MainMantis_o* __this, const MethodInfo* method);
 // RVA 0x2762b0
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool MainMantis::AreBothDead(MainMantis *__this,void *method)
 
 {
-  uint uVar1;
-  undefined4 uVar2;
-  int unaff_r5;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
+  bool bVar1;
+  CoopMantis *__this_00;
+  EnemyState *pEVar2;
   
-  uVar1 = coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  uVar2 = coprocessor_movefromRt(2,7,2,in_cr1,in_cr0);
-  if ((int)uVar1 < 0 != ((uVar1 >> 0x1c & 1) != 0)) {
-    *(short *)(unaff_r5 * 2) = (short)uVar2;
+  if (cRam00e72758 == '\0') {
+    func_0x00b9583c(0x19e8);
+    cRam00e72758 = '\x01';
   }
-  *(undefined2 *)(unaff_r5 * 2) = 0;
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,2,in_cr0,in_cr1,in_cr6);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,1,in_cr0,in_cr1,in_cr2);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bVar1 = false;
+  if (__this->mCoopMantis != (CoopMantis *)0x0) {
+    pEVar2 = __this->state;
+    if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    if (pEVar2 == *(EnemyState **)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14)) {
+      __this_00 = __this->mCoopMantis;
+      if (__this_00 == (CoopMantis *)0x0) {
+        func_0x00bbf674();
+      }
+      bVar1 = false;
+      pEVar2 = Enemy::GetState((Enemy *)__this_00,(void *)0x0);
+      if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      if (pEVar2 == *(EnemyState **)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14)) {
+        bVar1 = true;
+      }
+    }
+  }
+  return bVar1;
 }

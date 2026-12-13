@@ -2,12 +2,19 @@
 // int32_t NGUIMath__RepeatIndex (Il2CppObject* __this, int32_t val, int32_t max, const MethodInfo* method);
 // RVA 0x2e1fe0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int NGUIMath::RepeatIndex(void *__this,int val,int max,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (max < 1) {
+    return 0;
+  }
+  do {
+    val = val + max;
+  } while (val - max < 0);
+  do {
+    val = val - max;
+  } while (max <= val);
+  return val;
 }

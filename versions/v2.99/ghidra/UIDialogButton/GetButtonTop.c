@@ -7,34 +7,66 @@
 float UIDialogButton::GetButtonTop(UIDialogButton *__this,void *method)
 
 {
-  undefined4 in_r2;
-  undefined4 in_r3;
-  undefined4 in_r12;
-  undefined4 *puVar1;
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr7;
-  undefined4 in_cr9;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
-  undefined1 auStack_38 [40];
+  uint uVar1;
+  undefined4 uVar2;
+  float fVar3;
+  undefined4 extraout_r1;
+  void *pvVar4;
+  int iVar5;
+  uint uVar6;
+  float in_s0;
+  float fVar7;
+  undefined8 uVar8;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
   
-  puVar1 = (undefined4 *)auStack_38;
-  coprocessor_store(0,in_cr13,auStack_38);
-  coprocessor_load(0,in_cr7,unaff_pc + 0x70);
-  do {
-    coprocessor_function(1,3,3,in_cr12,in_cr0,in_cr6);
-    coprocessor_function(0,1,0,in_cr3,in_cr9,in_cr0);
-    puVar1[8] = 0x4b8692;
-    puVar1[7] = puVar1 + 9;
-    puVar1[6] = in_r12;
-    puVar1[5] = *puVar1;
-    puVar1[4] = in_r3;
-    puVar1[3] = in_r2;
-    puVar1 = puVar1 + 3;
-    coprocessor_function(0,1,0,in_cr0,in_cr9,in_cr4);
-  } while( true );
+  uVar8 = CONCAT44(method,__this);
+  uVar6 = 0;
+  uStack_3c = 0;
+  uStack_40 = 0;
+  uStack_44 = 0;
+  uStack_4c = 0;
+  uStack_50 = 0;
+  uStack_54 = 0;
+  uStack_48 = 0;
+  uStack_58 = 0;
+  pvVar4 = __this->mButtons;
+  fVar7 = 0.0;
+  while( true ) {
+    uVar2 = (undefined4)((ulonglong)uVar8 >> 0x20);
+    if (pvVar4 == (void *)0x0) {
+      in_s0 = (float)func_0x00bbf674((int)uVar8,uVar2);
+      uVar2 = extraout_r1;
+    }
+    uVar1 = *(uint *)((int)pvVar4 + 0xc);
+    uVar8 = CONCAT44(uVar2,uVar1);
+    if ((int)uVar1 <= (int)uVar6) break;
+    if (uVar1 <= uVar6) {
+      uVar2 = func_0x00bc04b4();
+      uVar8 = func_0x00bbf534(uVar2,0);
+    }
+    iVar5 = *(int *)((int)pvVar4 + uVar6 * 4 + 0x10);
+    if (iVar5 == 0) {
+      func_0x00bbf674((int)uVar8,(int)((ulonglong)uVar8 >> 0x20));
+    }
+    func_0x00111e3c(&uStack_48,iVar5 + 0x10,0x10);
+    fVar3 = (float)func_0x00ae9138(&uStack_48,0);
+    if (iVar5 == 0) {
+      func_0x00bbf674();
+    }
+    func_0x00111e3c(&uStack_58,iVar5 + 0x10,0x10);
+    uVar8 = func_0x00ae92b8(&uStack_58,0);
+    uVar6 = uVar6 + 1;
+    in_s0 = fVar3 + (float)uVar8;
+    if (fVar7 < in_s0) {
+      fVar7 = in_s0;
+    }
+  }
+  return in_s0;
 }

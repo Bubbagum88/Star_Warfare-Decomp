@@ -2,85 +2,102 @@
 // bool Zergling__JumpInOne (Zergling_o* __this, float deltaTime, const MethodInfo* method);
 // RVA 0xb34ea8
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00b48174) */
-/* WARNING: Removing unreachable block (ram,0x00b47ca6) */
-/* WARNING: Removing unreachable block (ram,0x00b46a28) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Zergling::JumpInOne(Zergling *__this,float deltaTime,void *method)
 
 {
-  char cVar1;
-  byte bVar2;
-  int iVar3;
-  byte *pbVar4;
-  undefined4 *puVar5;
-  System_InvalidOperationException *__this_00;
-  undefined4 uVar6;
-  undefined4 *unaff_r4;
-  undefined4 *unaff_r5;
-  int unaff_r7;
-  undefined4 *puVar7;
-  int in_r12;
-  undefined4 in_cr0;
-  int in_stack_0000018c;
-  undefined4 uStack_48;
-  System_InvalidOperationException *pSStack_44;
+  bool bVar1;
+  WWWBehaviorScript *pWVar2;
+  UnityEngine_GameObject *__this_00;
+  WWWBehaviorScript *x;
+  float fVar3;
+  undefined8 in_register_00000304;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  undefined8 extraout_var_01;
+  undefined8 extraout_var_02;
+  undefined8 extraout_var_03;
+  undefined8 extraout_var_04;
+  UnityEngine_Vector3 a;
+  undefined8 extraout_var_05;
+  float extraout_s3;
+  float extraout_s3_00;
+  void *apvStack_34 [3];
   
-  iVar3 = ((uint)__this >> 8) + 0x4c;
-  *(int *)(iVar3 * 2) = iVar3;
-  puVar5 = (undefined4 *)((int)method + in_r12);
-  *unaff_r4 = 0xe1a05000;
-  unaff_r4[1] = unaff_r4;
-  unaff_r4[2] = unaff_r5;
-  unaff_r4[3] = unaff_r7;
-  *unaff_r4 = unaff_r4;
-  unaff_r4[1] = unaff_r5;
-  unaff_r4[2] = unaff_r7;
-  puVar5[0x13] = puVar5;
-  uRame1a05000 = 0xe1a05000;
-  coprocessor_store(0,in_cr0,in_r12 + -0xb8);
-  puRame1a05004 = unaff_r4;
-  iRame1a05008 = unaff_r7;
-  puVar5[0xf] = unaff_r4;
-  puVar7 = (undefined4 *)(unaff_r7 + -0xa0);
-  *(Zergling **)method = __this;
-  *(undefined4 *)((int)method + 4) = 0xe1a05000;
-  *(undefined4 **)((int)method + 8) = unaff_r5;
-  *(undefined4 **)((int)method + 0xc) = puVar7;
-  *puVar7 = puVar5;
-  *puVar5 = __this;
-  puVar5[1] = unaff_r5;
-  puVar5[2] = puVar7;
-  pbVar4 = (byte *)(int)*(char *)((int)unaff_r5 + (int)(puVar5 + 3));
-  if (in_stack_0000018c == 0) {
-    do {
-      software_bkpt(0x20);
-      *(uint *)(*pbVar4 + 0x58) = (uint)*pbVar4;
-      pbVar4 = (byte *)0x0;
-    } while( true );
+  a._4_8_ = in_register_00000304;
+  a.x = deltaTime;
+  if (cRam00e761f5 == '\0') {
+    a.x = (float)func_0x00b9583c(0x3832);
+    a.y = (float)(int)extraout_var;
+    a.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    cRam00e761f5 = '\x01';
   }
-  bVar2 = *(byte *)((int)unaff_r5 + (int)pbVar4);
-  uVar6 = *unaff_r5;
-  iVar3 = unaff_r5[1];
-  puVar5 = (undefined4 *)unaff_r5[2];
-  *(int *)(iVar3 + 0x18) = iVar3;
-  puVar5[5] = iVar3;
-  if (cRam00e7622e == '\0') {
-    deltaTime = (float)func_0x00b9583c(0x2fd1,(int)method + 0x10,uVar6,*puVar5);
-    cRam00e7622e = '\x01';
+  __this_00 = __this->enemyObject;
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+    a.x = (float)func_0x00bbf674();
+    a.y = (float)(int)extraout_var_00;
+    a.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
   }
-  cVar1 = *(char *)((char)bVar2 + 0x2e);
-  if (cVar1 == '\0') {
-    __this_00 = (System_InvalidOperationException *)func_0x00bcd2dc(deltaTime,_DAT_00e6377c);
-    System.InvalidOperationException::_ctor(__this_00,_DAT_00e6e824,(void *)0x0);
-    puVar5 = (undefined4 *)func_0x00bbf534(__this_00,_DAT_00e678ac);
-    pSStack_44 = __this_00;
-    func_0x00111f0c(&uStack_48,0);
-    *puVar5 = uStack_48;
-    return SUB41(puVar5,0);
+  pWVar2 = UnityEngine.GameObject::GetComponent<WWWBehaviorScript>(__this_00,_DAT_00e68a5c);
+  x = (WWWBehaviorScript *)0x0;
+  if (pWVar2 != (WWWBehaviorScript *)0x0) {
+    if (pWVar2->klass != _DAT_00e65140) {
+      pWVar2 = (WWWBehaviorScript *)0x0;
+    }
+    x = pWVar2;
   }
-  return (bool)cVar1;
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    a.x = (float)func_0x00ba83b8();
+    a.y = (float)(int)extraout_var_01;
+    a.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  }
+  bVar1 = Enemy::AnimationPlayed
+                    ((Enemy *)__this,*(System_String **)(*(int *)(_DAT_00e65040 + 0x50) + 0x84),a.x,
+                     (void *)0x3e4ccccd);
+  if (bVar1) {
+    if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+      a.x = (float)func_0x00ba83b8();
+      a.y = (float)(int)extraout_var_02;
+      a.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
+    }
+    bVar1 = Enemy::AnimationPlayed
+                      ((Enemy *)__this,*(System_String **)(*(int *)(_DAT_00e65040 + 0x50) + 0x84),
+                       a.x,(void *)0x3f28f5c3);
+    if (!bVar1) {
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+        a.x = (float)func_0x00ba83b8();
+        a.y = (float)(int)extraout_var_03;
+        a.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
+      }
+      bVar1 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        fVar3 = extraout_s3;
+        if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+          a.x = (float)func_0x00ba83b8();
+          a.y = (float)(int)extraout_var_04;
+          a.z = (float)(int)((ulonglong)extraout_var_04 >> 0x20);
+          fVar3 = extraout_s3_00;
+        }
+        a = UnityEngine.Vector3::op_Multiply(apvStack_34,a,fVar3,(void *)0x0);
+        if (x == (WWWBehaviorScript *)0x0) {
+          a.x = (float)func_0x00bbf674();
+          a.y = (float)(int)extraout_var_05;
+          a.z = (float)(int)((ulonglong)extraout_var_05 >> 0x20);
+        }
+        UnityEngine.CharacterController::Move((UnityEngine_CharacterController *)x,a,apvStack_34[0])
+        ;
+      }
+    }
+  }
+  fVar3 = a.x;
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    fVar3 = (float)func_0x00ba83b8();
+  }
+  bVar1 = Enemy::AnimationPlayed
+                    ((Enemy *)__this,*(System_String **)(*(int *)(_DAT_00e65040 + 0x50) + 0x84),
+                     fVar3,(void *)0x3f800000);
+  return bVar1;
 }

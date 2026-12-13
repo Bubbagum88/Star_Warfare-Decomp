@@ -2,16 +2,19 @@
 // void ThirdPersonCameraScript__Awake (ThirdPersonCameraScript_o* __this, const MethodInfo* method);
 // RVA 0x186448
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00196528) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ThirdPersonCameraScript::Awake(ThirdPersonCameraScript *__this,void *method)
 
 {
-  undefined4 *in_r3;
+  UnityEngine_Camera *__this_00;
+  UnityEngine_Transform *pUVar1;
   
-  *in_r3 = &UNK_00c9dc80;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = UnityEngine.Camera::get_main((void *)0x0,(void *)0x0);
+  if (__this_00 == (UnityEngine_Camera *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this_00,(void *)0x0);
+  __this->cameraTransform = pUVar1;
+  return;
 }

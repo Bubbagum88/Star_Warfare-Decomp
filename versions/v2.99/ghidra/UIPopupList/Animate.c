@@ -8,11 +8,10 @@ void UIPopupList::Animate
                (UIPopupList *__this,UIWidget *widget,bool placeAbove,float bottom,void *method)
 
 {
-  code *pcVar1;
-  UIPopupList *pUStack00000070;
+  UIPopupList *__this_00;
+  float bottom_00;
   
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0x11,0x42eb88);
-  pUStack00000070 = __this;
-  (*pcVar1)();
+  AnimateColor(__this,widget,(void *)(uint)placeAbove);
+  AnimatePosition(__this_00,widget,placeAbove,bottom_00,method);
+  return;
 }

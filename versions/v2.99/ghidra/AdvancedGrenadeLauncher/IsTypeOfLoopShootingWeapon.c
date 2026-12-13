@@ -8,12 +8,5 @@ bool AdvancedGrenadeLauncher::IsTypeOfLoopShootingWeapon
                (AdvancedGrenadeLauncher *__this,void *method)
 
 {
-  int unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr13;
-  
-  *(void **)((int)__this * 2) = method;
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(0xc,0,6,in_cr0,in_cr13);
-  return SUB41(unaff_r7 >> 1,0);
+  return false;
 }

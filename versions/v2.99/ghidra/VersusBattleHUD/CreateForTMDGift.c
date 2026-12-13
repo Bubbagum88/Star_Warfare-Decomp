@@ -2,19 +2,27 @@
 // bool VersusBattleHUD__CreateForTMDGift (VersusBattleHUD_o* __this, const MethodInfo* method);
 // RVA 0x2c5074
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool VersusBattleHUD::CreateForTMDGift(VersusBattleHUD *__this,void *method)
 
 {
-  undefined8 unaff_d13;
-  undefined8 uVar1;
-  undefined8 in_d16;
+  Res2DManager *pRVar1;
+  undefined4 uVar2;
+  void *pvVar3;
   
-  uVar1 = VectorDoubleMultiplyHighHalf(unaff_d13,in_d16,2,0);
-  SatQ(uVar1,2,0);
-  *(VersusBattleHUD **)((int)__this * 2) = __this;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  BattleHUD::Create((BattleHUD *)__this,(void *)0x0);
+  pRVar1 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar1 == (Res2DManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar3 = pRVar1->vUI;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(int *)((int)pvVar3 + 0xc) == 0) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  return *(int *)((int)pvVar3 + 0x10) != 0;
 }

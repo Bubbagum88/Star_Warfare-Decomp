@@ -8,24 +8,55 @@
 void CTFVersusHUDBattle::UpdateWinTime(CTFVersusHUDBattle *__this,void *method)
 
 {
-  undefined8 uVar1;
+  GameApp *__this_00;
+  GameWorld *pGVar1;
+  VSClock *__this_01;
+  int iVar2;
+  int iVar3;
+  Player *__this_02;
+  UserStateUI *__this_03;
+  float extraout_s0;
+  float fillAmount;
   
-  __this->klass = __this;
-  func_0x00b9583c(0xb04);
-  uRam00e72abc = 1;
-  if (((*(byte *)(_DAT_00e65028 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65028 + 0x60) == 0)) {
+  if (cRam00e72aba == '\0') {
+    func_0x00b9583c(0xae1);
+    cRam00e72aba = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  if (**(int **)(_DAT_00e65028 + 0x50) == 0) {
-    uVar1 = func_0x00bcd2dc();
-    CurrentActivity::_ctor((CurrentActivity *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
-    if (((*(byte *)(_DAT_00e65028 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65028 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    **(undefined4 **)(_DAT_00e65028 + 0x50) = (CurrentActivity *)uVar1;
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (GameApp *)0x0) {
+    func_0x00bbf674();
   }
-  if (((*(byte *)(_DAT_00e65028 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65028 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  pGVar1 = GameApp::GetGameWorld(__this_00,(void *)0x0);
+  if (pGVar1 == (GameWorld *)0x0) {
+    func_0x00bbf674();
   }
+  __this_01 = GameWorld::get_FlagClock(pGVar1,(void *)0x0);
+  if (__this_01 == (VSClock *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = VSClock::GetCurrentTimeSeconds(__this_01,(void *)0x0);
+  pGVar1 = __this->mGameWorld;
+  if (pGVar1 == (GameWorld *)0x0) {
+    func_0x00bbf674();
+    iVar3 = GameWorld::get_FlagInPlayerID((GameWorld *)0x0,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    iVar3 = GameWorld::get_FlagInPlayerID(pGVar1,(void *)0x0);
+  }
+  __this_02 = GameWorld::GetPlayerByUserID(pGVar1,iVar3,(void *)0x0);
+  iVar3 = -1;
+  if (__this_02 != (Player *)0x0) {
+    iVar3 = Player::get_Team(__this_02,(void *)0x0);
+  }
+  __this_03 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  fillAmount = extraout_s0;
+  if (__this_03 == (UserStateUI *)0x0) {
+    fillAmount = (float)func_0x00bbf674();
+  }
+  UserStateUI::UpdateTimerInfo(__this_03,iVar3,0x28 - iVar2,fillAmount,(void *)0x0);
   return;
 }

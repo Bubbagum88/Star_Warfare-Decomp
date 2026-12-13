@@ -2,21 +2,43 @@
 // void StatisticsBaseUI__Init (StatisticsBaseUI_o* __this, const MethodInfo* method);
 // RVA 0x12467c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StatisticsBaseUI::Init(StatisticsBaseUI *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr13;
+  UIStateManager *pUVar1;
+  UIManager *pUVar2;
+  float in_s0;
   
-  coprocessor_function(10,8,2,in_cr0,in_cr0,in_cr1);
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr0);
-  coprocessor_function(0xf,1,5,in_cr0,in_cr0,in_cr0);
-  coprocessor_movefromRt(0xe,0,4,in_cr1,in_cr3);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UnityEngine.Time::set_timeScale((void *)0x0,in_s0,(void *)0x0);
+  __this->state = 0;
+  pUVar1 = __this->stateMgr;
+  if (pUVar1 == (UIStateManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2 = pUVar1->m_UIManager;
+  if (pUVar2 == (UIManager *)0x0) {
+    func_0x00bbf674();
+  }
+  UIManager::SetEnable(pUVar2,true,(void *)0x0);
+  pUVar1 = __this->stateMgr;
+  if (pUVar1 == (UIStateManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2 = pUVar1->m_UIManager;
+  if (pUVar2 == (UIManager *)0x0) {
+    func_0x00bbf674();
+  }
+  UIManager::SetUIHandler(pUVar2,__this,(void *)0x0);
+  pUVar1 = __this->stateMgr;
+  if (pUVar1 == (UIStateManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2 = pUVar1->m_UIPopupManager;
+  if (pUVar2 == (UIManager *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2->m_UIHandler = __this;
+  return;
 }

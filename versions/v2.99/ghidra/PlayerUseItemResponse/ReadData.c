@@ -2,18 +2,38 @@
 // void PlayerUseItemResponse__ReadData (PlayerUseItemResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x31a188
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerUseItemResponse::ReadData(PlayerUseItemResponse *__this,void *data,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr13;
-  float in_s1;
+  byte bVar1;
+  BytesBuffer *__this_00;
+  int iVar2;
   
-  coprocessor_function(0,0xb,1,in_cr0,in_cr13,in_cr13);
-  func_0x0010927c(-(in_s1 * -2.9252831e+28),0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72a4c == '\0') {
+    func_0x00b9583c(0x1f89);
+    cRam00e72a4c = '\x01';
+  }
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    iVar2 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->playerID = iVar2;
+    func_0x00bbf674();
+    bVar1 = BytesBuffer::ReadByte((BytesBuffer *)0x0,(void *)0x0);
+    __this->itemID = bVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar2 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->playerID = iVar2;
+    bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->itemID = bVar1;
+  }
+  bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+  __this->buffValue = bVar1;
+  return;
 }

@@ -2,21 +2,10 @@
 // void FlyRushEndState__OnHit (FlyRushEndState_o* __this, Enemy_o* enemy, const MethodInfo* method);
 // RVA 0x242210
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FlyRushEndState::OnHit(FlyRushEndState *__this,Enemy *enemy,void *method)
 
 {
-  int unaff_pc;
-  undefined4 in_cr1;
-  undefined8 unaff_d14;
-  undefined8 uVar1;
-  undefined8 in_d31;
-  
-  uVar1 = VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  VectorRoundHalvingAdd(uVar1,in_d31,2,1);
-  coprocessor_load(0,in_cr1,unaff_pc + 0xc0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

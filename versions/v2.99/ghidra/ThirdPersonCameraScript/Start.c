@@ -2,20 +2,21 @@
 // void ThirdPersonCameraScript__Start (ThirdPersonCameraScript_o* __this, const MethodInfo* method);
 // RVA 0x186484
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ThirdPersonCameraScript::Start(ThirdPersonCameraScript *__this,void *method)
 
 {
-  undefined4 *unaff_r5;
-  undefined4 unaff_r6;
-  undefined1 in_register_00000386;
+  UnityEngine_Shader *pUVar1;
   
-  *(undefined1 *)&__this->klass = in_register_00000386;
-  *unaff_r5 = 0xe79f0000;
-  unaff_r5[1] = unaff_r5;
-  unaff_r5[2] = unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e722e7 == '\0') {
+    func_0x00b9583c(0x296b);
+    cRam00e722e7 = '\x01';
+  }
+  pUVar1 = UnityEngine.Shader::Find((void *)0x0,_DAT_00e71d18,(void *)0x0);
+  __this->solidShader = pUVar1;
+  pUVar1 = UnityEngine.Shader::Find((void *)0x0,_DAT_00e71d1c,(void *)0x0);
+  __this->transparentShader = pUVar1;
+  return;
 }

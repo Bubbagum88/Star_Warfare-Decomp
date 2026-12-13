@@ -2,12 +2,11 @@
 // void GameWorld__set_OtherTeamSkill (GameWorld_o* __this, TeamSkill_o* value, const MethodInfo* method);
 // RVA 0x158f20
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GameWorld::set_OtherTeamSkill(GameWorld *__this,TeamSkill *value,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><OtherTeamSkill>k__BackingField = value;
+  return;
 }

@@ -7,8 +7,5 @@
 void StartGameRequest::_ctor(StartGameRequest *__this,void *method)
 
 {
-  int unaff_r4;
-  
-  *(int *)(unaff_r4 + ((int)__this >> 0x20)) = unaff_r4;
   return;
 }

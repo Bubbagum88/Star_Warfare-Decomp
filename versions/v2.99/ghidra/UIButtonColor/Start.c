@@ -2,12 +2,15 @@
 // void UIButtonColor__Start (UIButtonColor_o* __this, const MethodInfo* method);
 // RVA 0x1a76e8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIButtonColor::Start(UIButtonColor *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (__this->mStarted == false) {
+    Init(__this,method);
+    __this->mStarted = true;
+    return;
+  }
+  return;
 }

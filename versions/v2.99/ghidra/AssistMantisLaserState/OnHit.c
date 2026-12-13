@@ -7,15 +7,5 @@
 void AssistMantisLaserState::OnHit(AssistMantisLaserState *__this,Enemy *enemy,void *method)
 
 {
-  int unaff_r8;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(undefined2 *)(*(int *)(unaff_r8 + -0x10) + 0x1a000000) = 0;
-  software_bkpt(0xe4);
-  software_bkpt(0xbc);
-  software_bkpt(0x68);
-  software_bkpt(0x40);
   return;
 }

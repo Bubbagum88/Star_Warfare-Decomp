@@ -7,5 +7,7 @@
 void TimeScript.<GetLocalNotification>c__Iterator0::Dispose(void *__this,void *method)
 
 {
+  *(undefined1 *)((int)__this + 0x38) = 1;
+  *(undefined4 *)((int)__this + 0x3c) = 0xffffffff;
   return;
 }

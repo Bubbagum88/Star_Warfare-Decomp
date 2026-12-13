@@ -7,10 +7,5 @@
 System_String * Weapon::get_Info(Weapon *__this,void *method)
 
 {
-  System_String *extraout_r0;
-  UnityEngine_Transform *unaff_r4;
-  void *unaff_r5;
-  
-  UnityEngine.Transform::get_position(unaff_r4,unaff_r5);
-  return extraout_r0;
+  return __this-><Name>k__BackingField;
 }

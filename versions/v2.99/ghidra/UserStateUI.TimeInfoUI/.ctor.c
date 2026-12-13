@@ -2,16 +2,17 @@
 // void UserStateUI_TimeInfoUI___ctor (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x2c0db8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserStateUI.TimeInfoUI::_ctor(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System.Object::_ctor(__this,(void *)0x0);
+  __this-><Type>k__BackingField = 1;
+  __this-><Time1>k__BackingField = 0;
+  __this-><Time2>k__BackingField = 0;
+  __this-><Team>k__BackingField = -1;
+  __this-><IconFillAmount>k__BackingField = 0.0;
+  __this-><IsIconFillAmountOn>k__BackingField = true;
+  return;
 }

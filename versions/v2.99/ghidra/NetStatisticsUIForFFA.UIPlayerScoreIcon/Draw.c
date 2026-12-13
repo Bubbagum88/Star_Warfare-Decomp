@@ -2,13 +2,56 @@
 // void NetStatisticsUIForFFA_UIPlayerScoreIcon__Draw (NetStatisticsUIForFFA_UIPlayerScoreIcon_o* __this, const MethodInfo* method);
 // RVA 0x457a34
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIForFFA.UIPlayerScoreIcon::Draw
                (NetStatisticsUIForFFA_UIPlayerScoreIcon *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIImage *pUVar1;
+  UINumeric *pUVar2;
+  
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar1->klass + 0xdc))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0xe0));
+  pUVar1 = __this->m_ranking;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar1->klass + 0xdc))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0xe0));
+  pUVar1 = __this->m_flagIcon;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar1->klass + 0xdc))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0xe0));
+  pUVar2 = __this->m_killsNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar2->klass + 0xdc))(pUVar2,*(undefined4 *)((int)pUVar2->klass + 0xe0));
+  pUVar2 = __this->m_deathNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar2->klass + 0xdc))(pUVar2,*(undefined4 *)((int)pUVar2->klass + 0xe0));
+  pUVar2 = __this->m_assistsNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar2->klass + 0xdc))(pUVar2,*(undefined4 *)((int)pUVar2->klass + 0xe0));
+  pUVar2 = __this->m_scoreNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar2->klass + 0xdc))(pUVar2,*(undefined4 *)((int)pUVar2->klass + 0xe0));
+  pUVar2 = __this->m_cashNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00467b60. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pUVar2->klass + 0xdc))(pUVar2,*(undefined4 *)((int)pUVar2->klass + 0xe0));
+  return;
 }

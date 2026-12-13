@@ -2,7 +2,7 @@
 // void UITextButton__SendEvent (UITextButton_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x521f80
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITextButton::SendEvent
@@ -10,38 +10,36 @@ void UITextButton::SendEvent
                void *method)
 
 {
-  int *piVar1;
-  int *piVar2;
-  int unaff_r5;
-  int in_r12;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr10;
+  int iVar1;
+  undefined4 *puVar2;
+  ushort uVar3;
+  int *piVar4;
+  undefined8 uVar5;
+  undefined4 in_stack_00000000;
   
-  *(UITextButton **)((int)&__this->klass + command) = __this;
-  piVar1 = (int *)(command << 2);
-  if ((piVar1 == (int *)0x0) &&
-     (piVar1 = (int *)((command & 0x3fffU) << 2 | 0x88f0000), in_OV == '\0')) {
-    coprocessor_function(0,2,0,in_cr0,in_cr0,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  uVar5 = CONCAT44(lparam,wparam);
+  if (cRam00e7319b == '\0') {
+    uVar5 = func_0x00b9583c(0x2eee);
+    cRam00e7319b = '\x01';
   }
-  *(int **)(command + (int)piVar1) = piVar1;
-  *(int **)((int)piVar1 * 2) = piVar1;
-  piVar2 = (int *)(command + (in_r12 >> 0x11));
-  *piVar2 = command;
-  piVar2[1] = (int)method;
-  piVar2[2] = unaff_r5;
-  piVar2 = (int *)*piVar1;
-  *piVar2 = (int)piVar2 << 2;
-  piVar2[1] = (int)(piVar1 + 2);
-  piVar2[2] = unaff_r5;
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr10);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
+  piVar4 = __this->m_Parent;
+  if (piVar4 == (int *)0x0) {
+    func_0x00bbf674((int)uVar5,(int)((ulonglong)uVar5 >> 0x20));
+  }
+  iVar1 = *piVar4;
+  if (*(ushort *)(iVar1 + 0xaa) != 0) {
+    uVar3 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar3 * 8) == _DAT_00e64fec) {
+        puVar2 = (undefined4 *)
+                 (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar3 * 8 + 4) * 8 + 0xbc);
+        goto LAB_0053204c;
+      }
+      uVar3 = uVar3 + 1;
+    } while (uVar3 < *(ushort *)(iVar1 + 0xaa));
+  }
+  puVar2 = (undefined4 *)func_0x00b8bcb4(piVar4,_DAT_00e64fec,1);
+LAB_0053204c:
+  (*(code *)*puVar2)(piVar4,control,command,method,in_stack_00000000,puVar2[1]);
   return;
 }

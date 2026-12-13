@@ -2,21 +2,33 @@
 // bool FadeAnimationScript__FadeInComplete (FadeAnimationScript_o* __this, const MethodInfo* method);
 // RVA 0x2374dc
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool FadeAnimationScript::FadeInComplete(FadeAnimationScript *__this,void *method)
 
 {
-  undefined1 uVar1;
-  int in_r2;
-  int unaff_r6;
-  int unaff_r11;
-  int unaff_pc;
-  code *UNRECOVERED_JUMPTABLE;
+  UISprite *__this_00;
+  System_String *name;
+  void *method_00;
+  UnityEngine_Material UStack_28;
+  float fStack_1c;
   
-  *(undefined1 *)(unaff_r6 + in_r2) = 8;
-                    /* WARNING: Could not recover jumptable at 0x00247a06. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  uVar1 = (*UNRECOVERED_JUMPTABLE)(unaff_r11 + unaff_pc,method,0xe1a00008);
-  return (bool)uVar1;
+  if (cRam00e7262f == '\0') {
+    func_0x00b9583c(0x11a5);
+    cRam00e7262f = '\x01';
+  }
+  __this_00 = UnityEngine.Component::GetComponent<UISprite>
+                        ((UnityEngine_Component *)__this,_DAT_00e68948);
+  if (__this_00 == (UISprite *)0x0) {
+    func_0x00bbf674();
+  }
+  name = (System_String *)
+         UnityEngine.Renderer::get_material((UnityEngine_Renderer *)__this_00,(void *)0x0);
+  method_00 = __this->colorPropertyName;
+  if (name == (System_String *)0x0) {
+    func_0x00bbf674();
+  }
+  UnityEngine.Material::GetColor(&UStack_28,name,method_00);
+  return fStack_1c == 1.0;
 }

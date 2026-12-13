@@ -2,15 +2,29 @@
 // void UserState__ClearItem (UserState_o* __this, uint8_t bagIndex, const MethodInfo* method);
 // RVA 0x2bcaa4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserState::ClearItem(UserState *__this,byte bagIndex,void *method)
 
 {
-  int in_r3;
+  int iVar1;
+  undefined4 uVar2;
+  uint bagIndex_00;
+  void *pvVar3;
   
-  *(undefined4 *)(in_r3 + 8) = 0xe5d01011;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bagIndex_00 = (uint)bagIndex;
+  iVar1 = GetPropertyID(__this,bagIndex_00,method);
+  if (iVar1 < 0x51) {
+    return;
+  }
+  pvVar3 = __this->bagPosition;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar3 + 0xc) <= bagIndex_00) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  *(undefined4 *)((int)pvVar3 + bagIndex_00 * 4 + 0x10) = 0;
+  return;
 }

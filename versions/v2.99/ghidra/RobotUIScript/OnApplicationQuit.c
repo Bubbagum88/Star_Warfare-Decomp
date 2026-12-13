@@ -2,57 +2,69 @@
 // void RobotUIScript__OnApplicationQuit (RobotUIScript_o* __this, const MethodInfo* method);
 // RVA 0x1b5ac8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x001c5c88) */
+/* WARNING: Removing unreachable block (ram,0x001c5c90) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void RobotUIScript::OnApplicationQuit(RobotUIScript *__this,void *method)
 
 {
-  uint uVar1;
-  char *in_r2;
-  int in_r3;
-  int *piVar2;
-  uint unaff_r4;
-  int unaff_r5;
-  undefined4 in_r12;
-  char in_OV;
-  undefined4 in_cr0;
+  int iVar1;
+  void *method_00;
+  System_String *pSVar2;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
   
-  while( true ) {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x1c5ace;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(uint *)((int)register0x00000054 + -0x10) = unaff_r4;
-    *(int *)((int)register0x00000054 + -0x14) = in_r3;
-    *(char **)((int)register0x00000054 + -0x18) = in_r2;
-    *(undefined2 *)&__this->klass = 0xc780;
-    *(RobotUIScript **)((int)register0x00000054 + -0x18) = __this;
-    *(RobotUIScript **)((int)register0x00000054 + -0x18) = __this;
-    in_r2 = (char *)((int)method * 8);
-    if ((int)in_r2 < 0 == (bool)in_OV) break;
-    uVar1 = (uint)uRam2fff1e1a;
-    coprocessor_load(0,in_cr0,uVar1);
-    *(uint *)(uVar1 * 8 + (int)method) = uVar1;
-    piVar2 = (int *)(in_r3 + 2);
-    *(int **)((int)register0x00000054 + 0x388) = piVar2;
-    *(int **)((int)register0x00000054 + 0x348) = piVar2;
-    *piVar2 = in_r3;
-    *(uint *)(in_r3 + 6) = uVar1 << 3;
-    in_OV = SCARRY4(in_r3 + 10,in_r3 + 10);
-    __this = (RobotUIScript *)(uint)*(byte *)(*in_r2 + 0x1f);
-    unaff_r4 = (uint)*(byte *)(*(ushort *)(unaff_r5 + 0xba) + 0x14);
-    unaff_r5 = unaff_r5 + 0x7c;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x18);
+  if (cRam00e723e5 == '\0') {
+    func_0x00b9583c(0x2317);
+    method = (void *)0x1;
+    cRam00e723e5 = '\x01';
   }
-  *(char **)((int)register0x00000054 + 0x188) = in_r2;
-  *(undefined4 *)((int)register0x00000054 + -0x1c) = 0x1c46da;
-  *(undefined1 **)((int)register0x00000054 + -0x20) =
-       (undefined1 *)((int)register0x00000054 + -0x18);
-  *(undefined4 *)((int)register0x00000054 + -0x24) = in_r12;
-  *(undefined1 **)((int)register0x00000054 + -0x28) = (undefined1 *)((int)register0x00000054 + 0xd8)
-  ;
-  *(int *)((int)register0x00000054 + -0x2c) = in_r3;
-  *(char **)((int)register0x00000054 + -0x30) = in_r2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_2c = 0;
+  uStack_30 = 0;
+  uStack_34 = 0;
+  uStack_38 = 0;
+  method_00 = __this->robots;
+  if (method_00 == (void *)0x0) {
+    func_0x00bbf674(0,method);
+  }
+  System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator(&uStack_48,method_00);
+  uStack_38 = uStack_48;
+  uStack_34 = uStack_44;
+  uStack_30 = uStack_40;
+  uStack_2c = uStack_3c;
+  while (iVar1 = func_0x0097fc68(&uStack_38,_DAT_00e6927c), iVar1 != 0) {
+    iVar1 = func_0x0097fd2c(&uStack_38,_DAT_00e69278);
+    if (iVar1 == 0) {
+      func_0x00bbf674();
+    }
+    if (*(NetworkManager **)(iVar1 + 8) != (NetworkManager *)0x0) {
+      NetworkManager::CloseRobotConnection(*(NetworkManager **)(iVar1 + 8),(void *)0x0);
+      pSVar2 = *(System_String **)(iVar1 + 0xc);
+      if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      pSVar2 = System.String::Concat((void *)0x0,_DAT_00e7159c,pSVar2,_DAT_00e71a4c,(void *)0x0);
+      if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      UnityEngine.Debug::Log((void *)0x0,pSVar2,(void *)0x0);
+    }
+  }
+  func_0x0097fc48(&uStack_38,_DAT_00e69280);
+  if (cRam00e723da == '\0') {
+    func_0x00b9583c(0x2310);
+    cRam00e723da = '\x01';
+  }
+  if (__this->running != false) {
+    __this->running = false;
+  }
+  return;
 }

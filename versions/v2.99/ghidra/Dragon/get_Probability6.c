@@ -2,15 +2,25 @@
 // int32_t Dragon__get_Probability6 (Dragon_o* __this, const MethodInfo* method);
 // RVA 0x35a0bc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int Dragon::get_Probability6(Dragon *__this,void *method)
 
 {
-  int unaff_r5;
+  undefined4 uVar1;
+  void *extraout_r1;
+  uint uVar2;
+  void *pvVar3;
   
-  *(char *)((int)method + unaff_r5) = (char)unaff_r5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar3 = __this->probability6;
+  uVar2 = __this->mindState;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1;
+  }
+  if (*(uint *)((int)pvVar3 + 0xc) <= uVar2) {
+    uVar1 = func_0x00bc04b4(*(uint *)((int)pvVar3 + 0xc),method);
+    func_0x00bbf534(uVar1,0);
+  }
+  return *(int *)((int)pvVar3 + uVar2 * 4 + 0x10);
 }

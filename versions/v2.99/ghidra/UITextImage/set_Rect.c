@@ -7,21 +7,70 @@
 void UITextImage::set_Rect(UITextImage *__this,UnityEngine_Rect value,void *method)
 
 {
-  uint uVar1;
-  int in_r3;
-  int unaff_r6;
-  undefined4 *unaff_r7;
-  int unaff_r10;
-  int unaff_pc;
-  undefined4 in_cr13;
-  undefined1 auStack_14 [4];
+  UnityEngine_Vector2 position;
+  UnityEngine_Rect value_00;
+  float fVar1;
+  float fVar2;
+  float fVar3;
+  float fVar4;
+  undefined4 uVar5;
+  undefined4 uVar6;
+  FrUIText *__this_00;
+  undefined4 extraout_s0;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 uVar7;
+  float extraout_s3;
+  float extraout_s3_00;
+  void *pvStack_68;
+  undefined4 uStack_64;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  void *pvStack_58;
+  undefined4 uStack_54;
+  void *apvStack_50 [4];
   
-  coprocessor_load(8,in_cr13,unaff_pc + 0x180);
-  uVar1 = unaff_r6 + (uint)*(ushort *)((int)&(__this->m_Rect).m_XMin + 2) * 0x10000000 &
-          (uint)auStack_14;
-  *unaff_r7 = 0;
-  *(uint *)(in_r3 + uVar1) = uVar1;
-  uRam00000000 = 0;
-  *(int *)((int)unaff_r7 + (int)method) = unaff_r10 + unaff_r6;
+  uStack_54 = 0;
+  pvStack_58 = (void *)0x0;
+  apvStack_50[0] = method;
+  UIImage::set_Rect((UIImage *)__this,value,method);
+  fVar1 = (float)func_0x00ae9118(apvStack_50,0);
+  fVar2 = (float)func_0x00ae9298(apvStack_50,0);
+  fVar3 = (float)func_0x00ae9138(apvStack_50,0);
+  fVar4 = (float)func_0x00ae92b8(apvStack_50,0);
+  position = (UnityEngine_Vector2)
+             func_0x00ae916c(&pvStack_58,fVar1 + fVar2 * 0.5,fVar3 + fVar4 * 0.5,0);
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,0,position,pvStack_58);
+  __this_00 = __this->m_Text;
+  fVar1 = (float)func_0x00ae9118(apvStack_50,0);
+  fVar3 = (__this->m_offset).x;
+  fVar2 = (float)func_0x00ae9138(apvStack_50,0);
+  fVar4 = (__this->m_offset).y;
+  uVar5 = func_0x00ae9298(apvStack_50,0);
+  uVar6 = func_0x00ae92b8(apvStack_50,0);
+  uStack_5c = 0;
+  uStack_60 = 0;
+  uStack_64 = 0;
+  pvStack_68 = (void *)0x0;
+  func_0x00ae90c0(&pvStack_68,fVar1 + fVar3,fVar2 + fVar4,uVar5,uVar6,0);
+  uVar5 = extraout_s0;
+  uVar6 = extraout_s1;
+  uVar7 = extraout_s2;
+  fVar1 = extraout_s3;
+  if (__this_00 == (FrUIText *)0x0) {
+    func_0x00bbf674();
+    uVar5 = extraout_s0_00;
+    uVar6 = extraout_s1_00;
+    uVar7 = extraout_s2_00;
+    fVar1 = extraout_s3_00;
+  }
+  value_00.m_YMin = (float)uVar6;
+  value_00.m_XMin = (float)uVar5;
+  value_00.m_Width = (float)uVar7;
+  value_00.m_Height = fVar1;
+  FrUIText::set_Rect(__this_00,value_00,pvStack_68);
   return;
 }

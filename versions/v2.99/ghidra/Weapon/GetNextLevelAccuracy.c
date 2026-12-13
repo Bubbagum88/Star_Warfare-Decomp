@@ -2,12 +2,25 @@
 // float Weapon__GetNextLevelAccuracy (Weapon_o* __this, const MethodInfo* method);
 // RVA 0x2d2a28
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Weapon::GetNextLevelAccuracy(Weapon *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  WeaponConfig *pWVar1;
+  UpgradeConfig *pUVar2;
+  float fVar3;
+  undefined8 uVar4;
+  
+  uVar4 = CONCAT44(method,__this);
+  pWVar1 = __this-><WConf>k__BackingField;
+  fVar3 = __this->accuracy;
+  if (pWVar1 == (WeaponConfig *)0x0) {
+    uVar4 = func_0x00bbf674();
+  }
+  pUVar2 = pWVar1->accuracyConf;
+  if (pUVar2 == (UpgradeConfig *)0x0) {
+    func_0x00bbf674((int)uVar4,(int)((ulonglong)uVar4 >> 0x20));
+  }
+  return fVar3 + fVar3 * pUVar2->upFactor;
 }

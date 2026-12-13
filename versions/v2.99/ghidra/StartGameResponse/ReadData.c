@@ -2,29 +2,38 @@
 // void StartGameResponse__ReadData (StartGameResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x1165cc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StartGameResponse::ReadData(StartGameResponse *__this,void *data,void *method)
 
 {
-  undefined4 in_r3;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
+  byte bVar1;
+  short sVar2;
+  BytesBuffer *__this_00;
   
-  pvRameb2a63b7 = data;
-  pvRameb2a63bb = method;
-  uRameb2a63bf = in_r3;
-  uRameb2a63c3 = unaff_r5;
-  uRameb2a63c7 = unaff_r7;
-  pvRameb2a63cb = data;
-  pvRameb2a63cf = method;
-  uRameb2a63d3 = unaff_r7;
-  if (((uint)method & 0x20000000) == 0 || ((uint)method & 0x1fffffff) == 0) {
-    uRameb2a63e7 = 0xe3a01000;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e62f47 == '\0') {
+    func_0x00b9583c(0x2750);
+    cRam00e62f47 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    sVar2 = BytesBuffer::ReadShort((BytesBuffer *)0x0,(void *)0x0);
+    __this->roomID = sVar2;
+    func_0x00bbf674();
+    bVar1 = BytesBuffer::ReadByte((BytesBuffer *)0x0,(void *)0x0);
+    __this->gameMode = bVar1;
+    func_0x00bbf674();
+  }
+  else {
+    sVar2 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    __this->roomID = sVar2;
+    bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->gameMode = bVar1;
+  }
+  bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+  __this->mapID = bVar1;
+  return;
 }

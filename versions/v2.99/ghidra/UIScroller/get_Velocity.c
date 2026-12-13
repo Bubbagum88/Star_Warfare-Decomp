@@ -2,16 +2,16 @@
 // UnityEngine_Vector2_o UIScroller__get_Velocity (UIScroller_o* __this, const MethodInfo* method);
 // RVA 0x42727c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector2 UIScroller::get_Velocity(UIScroller *__this,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  void *pvVar1;
+  UnityEngine_Vector2 in_d0;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = *(void **)((int)method + 0x60);
+  __this->klass = *(void **)((int)method + 0x5c);
+  __this->monitor = pvVar1;
+  return in_d0;
 }

@@ -7,5 +7,34 @@
 void TDMState::ReadFromBuffer(TDMState *__this,BytesBuffer *buffer,void *method)
 
 {
+  int iVar1;
+  
+  if (buffer == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->maxKills = iVar1;
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->maxTotalKills = iVar1;
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->wins = iVar1;
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->loses = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->maxKills = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->maxTotalKills = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->wins = iVar1;
+    iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+    __this->loses = iVar1;
+  }
+  iVar1 = BytesBuffer::ReadInt(buffer,(void *)0x0);
+  __this->score = iVar1;
   return;
 }

@@ -2,18 +2,25 @@
 // float Util__CyclicDiff (Il2CppObject* __this, float high, float low, float period, const MethodInfo* method);
 // RVA 0x2c2140
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Util::CyclicDiff(void *__this,float high,float low,float period,void *method)
 
 {
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr9;
+  float fVar1;
+  float fVar2;
+  float in_r3;
   
-  coprocessor_function(10,0xb,2,in_cr9,in_cr5,in_cr1);
-  software_bkpt(0xb0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar1 = (float)func_0x00112558(method);
+  fVar2 = (float)func_0x00112558();
+  if (fVar1 < 0.0) {
+    fVar1 = fVar1 + in_r3;
+  }
+  if (fVar2 < 0.0) {
+    fVar2 = fVar2 + in_r3;
+  }
+  if (fVar1 < fVar2) {
+    fVar1 = fVar1 + in_r3;
+  }
+  return fVar1 - fVar2;
 }

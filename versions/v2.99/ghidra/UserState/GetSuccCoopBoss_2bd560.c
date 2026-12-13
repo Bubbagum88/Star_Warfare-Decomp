@@ -2,21 +2,33 @@
 // int32_t UserState__GetSuccCoopBoss (UserState_o* __this, int32_t level, const MethodInfo* method);
 // RVA 0x2bd560
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UserState::GetSuccCoopBoss(UserState *__this,int level,void *method)
 
 {
-  uint unaff_r6;
-  int unaff_r7;
+  uint uVar1;
+  undefined4 uVar2;
+  void *pvVar3;
   
-  *(char *)(unaff_r6 * 4) = (char)(level >> 3);
-  if ((unaff_r6 & 0x3fffffff) == 0) {
-    *(int *)(level + 0x78) = unaff_r7 >> 0x14;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pvVar3 = __this->succCoopBoss;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar1 = 0;
+  if (level < *(int *)((int)pvVar3 + 0xc)) {
+    pvVar3 = __this->succCoopBoss;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) <= (uint)level) {
+      uVar2 = func_0x00bc04b4();
+      func_0x00bbf534(uVar2,0);
+    }
+    uVar1 = (uint)*(byte *)((int)pvVar3 + level + 0x10);
+  }
+  if (2 < uVar1) {
+    uVar1 = 2;
+  }
+  return uVar1;
 }

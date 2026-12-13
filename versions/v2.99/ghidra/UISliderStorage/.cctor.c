@@ -2,19 +2,25 @@
 // void UISliderStorage___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x50d1cc
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderStorage::_cctor(void *__this,void *method)
 
 {
-  int iVar1;
-  UnityEngine_Rect in_q0;
+  System_Array *array;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
   
-  UIControl::set_Rect(__this,in_q0,method);
-  iVar1 = iRame58d1040;
-  if (iRame58d1040 == 0) {
-    func_0x00bbf674();
+  if (cRam00e73140 == '\0') {
+    func_0x00b9583c(0x2e7f);
+    cRam00e73140 = '\x01';
   }
-  *(undefined4 *)(iVar1 + 8) = 0xe58d1004;
+  uStack_14 = 5;
+  uStack_18 = 1;
+  array = (System_Array *)func_0x00bd2970(_DAT_00e63d28,&uStack_18,0);
+  System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+            ((void *)0x0,array,_DAT_00e6bbf8,(void *)0x0);
+  **(undefined4 **)(_DAT_00e656c0 + 0x50) = array;
   return;
 }

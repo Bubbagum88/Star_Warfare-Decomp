@@ -2,12 +2,22 @@
 // bool NGUITools__get_fileAccess (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x2e55a4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool NGUITools::get_fileAccess(void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  int iVar1;
+  bool bVar2;
+  
+  bVar2 = false;
+  iVar1 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+  if (iVar1 != 2) {
+    bVar2 = false;
+    iVar1 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+    if (iVar1 != 1) {
+      bVar2 = true;
+    }
+  }
+  return bVar2;
 }

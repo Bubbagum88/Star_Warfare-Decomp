@@ -9,15 +9,33 @@ System_Collections_ArrayList *
 MiniJsonExtensions::arrayListFromJson(void *__this,System_String *json,void *method)
 
 {
-  void *message;
-  System_Collections_ArrayList *extraout_r0;
-  int *unaff_r10;
+  void *__this_00;
+  System_Collections_ArrayList *pSVar1;
+  System_Collections_ArrayList *pSVar2;
+  void *extraout_r2;
+  void *extraout_r2_00;
   
-  func_0x00bbf674();
-  message = (void *)(**(code **)(*unaff_r10 + 0xcc))();
-  if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  if (cRam00e760eb == '\0') {
+    func_0x00b9583c(0x1b70);
+    cRam00e760eb = '\x01';
+    method = extraout_r2;
   }
-  UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
-  return extraout_r0;
+  __this_00 = _DAT_00e64f9c;
+  if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+    __this_00 = (void *)func_0x00ba83b8();
+    method = extraout_r2_00;
+  }
+  pSVar1 = MiniJSON::jsonDecode(__this_00,json,method);
+  pSVar2 = (System_Collections_ArrayList *)0x0;
+  if (pSVar1 != (System_Collections_ArrayList *)0x0) {
+    if ((uint)*(byte *)(_DAT_00e635d0 + 0xac) <= (uint)*(byte *)((int)pSVar1->klass + 0xac)) {
+      if (*(int *)(*(int *)((int)pSVar1->klass + 0x58) + (uint)*(byte *)(_DAT_00e635d0 + 0xac) * 4 +
+                  -4) != _DAT_00e635d0) {
+        pSVar1 = (System_Collections_ArrayList *)0x0;
+      }
+      pSVar2 = pSVar1;
+    }
+  }
+  return pSVar2;
 }

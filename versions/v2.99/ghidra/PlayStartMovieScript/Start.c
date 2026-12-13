@@ -2,18 +2,21 @@
 // void PlayStartMovieScript__Start (PlayStartMovieScript_o* __this, const MethodInfo* method);
 // RVA 0x31b554
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayStartMovieScript::Start(PlayStartMovieScript *__this,void *method)
 
 {
-  int in_r2;
-  int unaff_r5;
-  int unaff_r6;
+  UnityEngine_Color bgColor;
+  int iStack_28;
+  void *pvStack_24;
   
-  *(int *)(unaff_r6 * 2) = unaff_r6;
-  *(undefined1 *)(unaff_r6 + 8) = *(undefined1 *)(unaff_r5 + in_r2);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72a57 == '\0') {
+    func_0x00b9583c(0x1f93);
+    cRam00e72a57 = '\x01';
+  }
+  bgColor = UnityEngine.Color::get_black(&iStack_28,(void *)0x0);
+  UnityEngine.Handheld::PlayFullScreenMovie((void *)0x0,_DAT_00e71918,bgColor,iStack_28,pvStack_24);
+  return;
 }

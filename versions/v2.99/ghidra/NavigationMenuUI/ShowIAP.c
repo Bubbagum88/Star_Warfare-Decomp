@@ -2,34 +2,56 @@
 // void NavigationMenuUI__ShowIAP (NavigationMenuUI_o* __this, const MethodInfo* method);
 // RVA 0x437b38
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00448002) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NavigationMenuUI::ShowIAP(NavigationMenuUI *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  uint in_r3;
-  int unaff_r6;
-  undefined4 in_r12;
-  char in_OV;
+  UIImage *__this_00;
+  IAPUI *pIVar1;
+  UITextButton *pUVar2;
+  FrUIText *__this_01;
   
-  puVar1 = (undefined4 *)(uint)*(ushort *)(unaff_r6 + 0x3e);
-  if (in_OV == '\0') {
-    *(undefined4 **)((int)(puVar1 + -0x60c3c00) * 2) = puVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_00 = __this->shadowImg;
+  if (__this_00 == (UIImage *)0x0) {
+    func_0x00bbf674();
   }
-  if (in_OV != '\0') {
-    *puVar1 = in_r12;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  UIControl::set_Visible((UIControl *)__this_00,true,(void *)0x0);
+  pIVar1 = __this->iapUI;
+  if (pIVar1 == (IAPUI *)0x0) {
+    func_0x00bbf674();
   }
-  if ((in_r3 & 0x40000000) == 0 || (in_r3 & 0x3fffffff) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  IAPUI::Create(pIVar1,(void *)0x0);
+  pIVar1 = __this->iapUI;
+  if (pIVar1 == (IAPUI *)0x0) {
+    func_0x00bbf674();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  (**(code **)((int)pIVar1->klass + 0x124))(pIVar1,*(undefined4 *)((int)pIVar1->klass + 0x128));
+  __this->m_state = 5;
+  pUVar2 = __this->optionTxtBtn;
+  if (pUVar2 == (UITextButton *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::set_Visible((UIControl *)pUVar2,false,(void *)0x0);
+  pUVar2 = __this->roleNameBtn;
+  if (pUVar2 == (UITextButton *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::set_Visible((UIControl *)pUVar2,false,(void *)0x0);
+  __this_01 = __this->roleNameTxt;
+  if (__this_01 == (FrUIText *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::set_Visible((UIControl *)__this_01,false,(void *)0x0);
+  pUVar2 = __this->customizeTxtBtn;
+  if (pUVar2 == (UITextButton *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::set_Visible((UIControl *)pUVar2,false,(void *)0x0);
+  pUVar2 = __this->shopTxtBtn;
+  if (pUVar2 == (UITextButton *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2->m_Visible = false;
+  return;
 }

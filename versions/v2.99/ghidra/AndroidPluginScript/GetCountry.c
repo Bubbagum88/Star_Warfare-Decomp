@@ -2,108 +2,67 @@
 // System_String_o* AndroidPluginScript__GetCountry (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x3e5988
 
-/* WARNING: Instruction at (ram,0x003f6d26) overlaps instruction at (ram,0x003f6d24)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * AndroidPluginScript::GetCountry(void *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  int *piVar2;
-  System_String *pSVar3;
-  uint uVar4;
-  undefined4 uVar5;
-  undefined4 in_r2;
-  int *piVar6;
-  int *in_r3;
-  int iVar7;
-  int iVar8;
-  int unaff_r5;
-  int iVar9;
-  int iVar10;
-  undefined4 unaff_r7;
-  uint in_r12;
-  int unaff_lr;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 uStack00000018;
+  undefined4 uVar1;
+  bool bVar2;
+  int *piVar3;
+  System_String *pSVar4;
+  CurrentActivity *pCVar5;
+  void *args;
+  UnityEngine_AndroidJavaObject *__this_00;
+  int iStack_1c;
   
-  puVar1 = DoStart;
-  iVar9 = iRam00000010;
-  if (in_OV == '\0') {
-    uStack00000018 = 0xa0100500;
-    *DoStart = 0x80401400;
-    puVar1[1] = unaff_r7;
-    func_0x00bbf534(puVar1 + 2,method,in_r2,0x80401400,0xe5900000);
-    iVar9 = *(int *)(unaff_r5 + 0x10);
-    if (iVar9 == 0) {
+  if (cRam00e72cd3 == '\0') {
+    func_0x00b9583c(0xde);
+    method = (void *)0x1;
+    cRam00e72cd3 = '\x01';
+  }
+  iStack_1c = 0;
+  bVar2 = IsPC((void *)0x0,method);
+  if (bVar2) {
+    if (((*(ushort *)(_DAT_00e64360 + 0xb1) & 0x100) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0))
+    {
+      func_0x00ba83b8();
+    }
+    UnityEngine.Debug::Log((void *)0x0,_DAT_00e70b38,(void *)0x0);
+    iStack_1c = UnityEngine.Application::get_systemLanguage((void *)0x0,(void *)0x0);
+    piVar3 = (int *)func_0x00bcd24c(_DAT_00e6502c,&iStack_1c);
+    if (piVar3 == (int *)0x0) {
       func_0x00bbf674();
     }
-    if (*(uint *)(iVar9 + 0xc) < 0xe5900001) {
-      uVar5 = func_0x00bc04b4();
-      func_0x00bbf534(uVar5,0);
+    pSVar4 = (System_String *)(**(code **)(*piVar3 + 0xcc))(piVar3,*(undefined4 *)(*piVar3 + 0xd0));
+    if (piVar3 == (int *)0x0) {
+      func_0x00bbf674();
     }
-    pSVar3 = (System_String *)(uint)(*(ushort *)(iVar9 + -0x34dffff0) >> 4);
+    func_0x00bcd704(piVar3);
   }
   else {
-    piVar2 = (int *)(unaff_lr + 0x14);
-    uVar4 = 0;
-    piVar6 = piRam00000000;
-    iVar8 = iRam00000004;
-    iVar10 = iRam0000000c;
-    if (piVar2 != (int *)0x0) {
-      iVar10 = 0x67;
-      *in_r3 = (int)piVar2;
-      in_r3[1] = iVar9;
-      in_r3 = in_r3 + 2;
-      iVar8 = unaff_lr + (in_r12 >> 1);
-      method = *(void **)((int)method + 4);
-      coprocessor_function(0,0xb,0,in_cr1,in_cr8,in_cr4);
-      uVar4 = in_r12;
-      piVar6 = piVar2;
+    if (((*(ushort *)(_DAT_00e64360 + 0xb1) & 0x100) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0))
+    {
+      func_0x00ba83b8();
     }
-    *piVar6 = (int)piVar6;
-    piVar6[1] = (int)in_r3;
-    piVar6[2] = iVar8;
-    piVar6[3] = iVar9;
-    if (piVar2 != (int *)0x0 || !SCARRY4(unaff_lr,0x14)) {
-      iVar7 = iVar8 * 4;
-      *(int *)method = iVar8 << 2;
-      *(int *)((int)method + 4) = iVar7;
-      *(int *)((int)method + 8) = iVar9;
-      *piVar6 = iVar8 << 4;
-      piVar6[1] = iVar7;
-      piVar6[2] = iVar10 + -0xd8;
-      piVar6[3] = iVar9;
-      coprocessor_load(0,in_cr0,iVar7);
-      iVar9 = iVar10 + -0xd8 >> 0xe;
-      iVar8 = *(int *)((int)method + 0x18);
-      if (iVar8 == 0) {
-        func_0x00bbf674();
-      }
-      if (*(int *)(iVar8 + 0xc) == 0) {
-        uVar5 = func_0x00bc04b4();
-        func_0x00bbf534(uVar5,0);
-      }
-      iVar8 = *(int *)(iVar8 + 0x10);
-      if (iVar8 == 0) {
-        func_0x00bbf674();
-      }
-      if (*(uint *)(iVar8 + 0xc) <= (uint)(iVar9 * 4)) {
-        uVar5 = func_0x00bc04b4();
-        func_0x00bbf534(uVar5,0);
-      }
-      iVar8 = iVar8 + iVar9 * 0x20;
-      pSRam00000064 = *(System_String **)(iVar8 + 0x14);
-      uRam00000060 = *(undefined4 *)(iVar8 + 0x10);
-      return pSRam00000064;
+    UnityEngine.Debug::Log((void *)0x0,_DAT_00e70b38,(void *)0x0);
+    if (((*(byte *)(_DAT_00e65028 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65028 + 0x60) == 0)) {
+      func_0x00ba83b8();
     }
-    pSVar3 = (System_String *)(uVar4 >> 8);
-    coprocessor_function(0,0xb,0,in_cr0,in_cr8,in_cr4);
+    pCVar5 = CurrentActivity::getInstance((void *)0x0,(void *)0x0);
+    if (pCVar5 == (CurrentActivity *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_00 = pCVar5->JavaObject;
+    if (__this_00 == (UnityEngine_AndroidJavaObject *)0x0) {
+      func_0x00bbf674();
+    }
+    pSVar4 = _DAT_00e70b38;
+    uVar1 = _DAT_00e63614;
+    func_0x00b89484(_DAT_00e63614);
+    args = (void *)func_0x00bd28a4(uVar1,0);
+    pSVar4 = UnityEngine.AndroidJavaObject::Call<string>(__this_00,pSVar4,args,_DAT_00e67900);
   }
-  return pSVar3;
+  return pSVar4;
 }

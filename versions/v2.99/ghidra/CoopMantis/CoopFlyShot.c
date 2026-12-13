@@ -8,82 +8,255 @@
 void CoopMantis::CoopFlyShot(CoopMantis *__this,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 uVar2;
-  void *extraout_r1;
-  Mantis *unaff_r4;
-  int unaff_r5;
+  UnityEngine_Object *pUVar1;
+  int *piVar2;
+  UnityEngine_GameObject *pUVar3;
+  int iVar4;
+  undefined4 uVar5;
   UnityEngine_Transform *method_00;
-  uint unaff_r6;
-  int unaff_r11;
-  UnityEngine_Vector3 in_q0;
-  undefined8 extraout_var;
-  undefined8 extraout_var_00;
-  UnityEngine_Vector3 a;
-  undefined8 extraout_var_01;
+  WWWBehaviorScript *pWVar6;
+  UnityEngine_Transform *pUVar7;
+  System_String *name;
+  void *pvVar8;
+  uint uVar9;
+  uint in_fpscr;
+  float fVar10;
+  UnityEngine_Quaternion UVar11;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 auVar12 [16];
+  undefined1 extraout_var_01 [12];
+  undefined1 auVar13 [16];
   undefined4 extraout_s3;
-  undefined4 extraout_s3_00;
+  undefined1 auVar17 [12];
+  undefined1 auVar14 [16];
+  undefined1 extraout_var_02 [12];
+  undefined1 auVar15 [16];
+  undefined1 extraout_var_03 [12];
+  undefined1 auVar16 [16];
   undefined4 extraout_s4;
   undefined4 extraout_s4_00;
-  undefined4 uVar3;
-  float extraout_s5;
-  float extraout_s5_00;
-  float fVar4;
-  UnityEngine_Vector3 b;
-  float in_stack_00000000;
-  float in_stack_00000004;
-  undefined4 uStack00000008;
-  undefined4 in_stack_0000000c;
-  undefined4 in_stack_00000010;
-  UnityEngine_Transform UStack00000018;
-  undefined4 uVar5;
-  float fStack_4;
+  undefined4 extraout_s4_01;
+  undefined4 extraout_s4_02;
+  undefined4 extraout_s5;
+  undefined4 extraout_s5_00;
+  undefined4 uVar18;
+  float extraout_s5_01;
+  float extraout_s5_02;
+  float fVar19;
+  undefined4 extraout_s6;
+  undefined4 extraout_s6_00;
+  undefined4 uVar20;
+  float extraout_s6_01;
+  float extraout_s6_02;
+  float angle;
+  UnityEngine_Vector3 UVar21;
+  UnityEngine_Quaternion rotation;
+  UnityEngine_GameObject *pUStack_a0;
+  int iStack_9c;
+  WWWManager *pWStack_94;
+  void *pvStack_90;
+  void *pvStack_8c;
+  UnityEngine_Transform UStack_88;
+  undefined1 auStack_78 [12];
+  UnityEngine_Transform UStack_6c;
+  void *pvStack_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  UnityEngine_Transform UStack_50;
+  void *pvStack_40;
+  float fStack_3c;
+  void *pvStack_38;
   
-  fStack_4 = 3.617331e-39;
-  if (unaff_r5 == 0) {
-    in_q0.x = (float)func_0x00bbf674(0xeb2523c2);
-    in_q0.y = (float)(int)extraout_var;
-    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
-    method = extraout_r1;
+  if (cRam00e72725 == '\0') {
+    func_0x00b9583c(0xa89);
+    cRam00e72725 = '\x01';
   }
-  if (*(uint *)(unaff_r5 + 0xc) <= unaff_r6) {
-    uVar1 = func_0x00bc04b4(*(uint *)(unaff_r5 + 0xc),method);
-    in_q0.x = (float)func_0x00bbf534(uVar1,0);
-    in_q0.y = (float)(int)extraout_var_00;
-    in_q0.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+  pvStack_38 = (void *)0x0;
+  fStack_3c = 0.0;
+  pvStack_40 = (void *)0x0;
+  pUStack_a0 = (UnityEngine_GameObject *)0x0;
+  pUVar1 = UnityEngine.Resources::Load((void *)0x0,_DAT_00e70fb4,(void *)0x0);
+  if (pUVar1 != (UnityEngine_Object *)0x0) {
+    if (pUVar1->klass != _DAT_00e64608) {
+      pUVar1 = (UnityEngine_Object *)0x0;
+    }
+    pUStack_a0 = (UnityEngine_GameObject *)pUVar1;
   }
-  Mantis::set_DiveTargetPos(unaff_r4,in_q0,*(void **)(unaff_r5 + unaff_r6 * 0xc + 0x10));
-  Mantis::get_DiveTargetPos((Mantis *)(unaff_r11 + -0x2c),unaff_r4);
-  method_00 = unaff_r4->enemyTransform;
-  if (method_00 == (UnityEngine_Transform *)0x0) {
+  pUVar7 = __this->enemyTransform;
+  if (((*(byte *)(_DAT_00e650ac + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e650ac + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  name = *(System_String **)(*(int *)(_DAT_00e650ac + 0x50) + 0x48);
+  if (pUVar7 == (UnityEngine_Transform *)0x0) {
     func_0x00bbf674();
   }
-  a = UnityEngine.Transform::get_position(&UStack00000018,method_00);
-  uVar1 = extraout_s3;
-  uVar3 = extraout_s4;
-  fVar4 = extraout_s5;
-  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
-    a.x = (float)func_0x00ba83b8();
-    a.y = (float)(int)extraout_var_01;
-    a.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
-    uVar1 = extraout_s3_00;
-    uVar3 = extraout_s4_00;
-    fVar4 = extraout_s5_00;
+  pUVar7 = UnityEngine.Transform::Find(pUVar7,name,(void *)0x0);
+  if (pUVar7 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
   }
-  uVar2 = *(undefined4 *)(unaff_r11 + -0x24);
-  uVar5 = 0;
-  b.y = (float)uVar3;
-  b.x = (float)uVar1;
-  b.z = fVar4;
-  UnityEngine.Vector3::op_Subtraction(&uStack00000008,a,b,(void *)0x0);
-  *(undefined4 *)(unaff_r11 + -0x20) = uStack00000008;
-  *(undefined4 *)(unaff_r11 + -0x1c) = in_stack_0000000c;
-  *(undefined4 *)(unaff_r11 + -0x18) = in_stack_00000010;
-  func_0x00ae8d14(&fStack_4,(undefined4 *)(unaff_r11 + -0x20),0,in_stack_0000000c,uVar2,
-                  UStack00000018.klass,UStack00000018.monitor,UStack00000018.m_CachedPtr,uVar5);
-  (unaff_r4->dir).x = fStack_4;
-  (unaff_r4->dir).y = in_stack_00000000;
-  (unaff_r4->dir).z = in_stack_00000004;
-  (**(code **)((int)unaff_r4->klass + 0x23c))();
+  UnityEngine.Transform::get_position(&UStack_50,pUVar7);
+  uVar5 = _DAT_00e65144;
+  func_0x00b89484(_DAT_00e65144);
+  piVar2 = (int *)func_0x00bd28a4(uVar5,7);
+  iStack_9c = 3;
+  uVar9 = 0;
+  while( true ) {
+    if (piVar2 == (int *)0x0) {
+      func_0x00bbf674();
+    }
+    if (piVar2[3] <= (int)uVar9) break;
+    if (((*(byte *)(_DAT_00e6448c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6448c + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    UVar11 = UnityEngine.Quaternion::get_identity(&UStack_50,(void *)0x0);
+    uVar5 = extraout_s4;
+    uVar18 = extraout_s5;
+    uVar20 = extraout_s6;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      UVar11.x = (float)func_0x00ba83b8();
+      UVar11.y = (float)extraout_var._0_4_;
+      UVar11.z = (float)extraout_var._4_4_;
+      UVar11.w = (float)extraout_var._8_4_;
+      uVar5 = extraout_s4_00;
+      uVar18 = extraout_s5_00;
+      uVar20 = extraout_s6_00;
+    }
+    rotation.x = UVar11.w;
+    rotation.y = (float)uVar5;
+    rotation.w = (float)uVar20;
+    rotation.z = (float)uVar18;
+    pUVar3 = UnityEngine.Object::Instantiate<GameObject>
+                       ((void *)0x0,pUStack_a0,UVar11._0_12_,rotation,UStack_50.klass);
+    if (piVar2 == (int *)0x0) {
+      func_0x00bbf674();
+    }
+    if ((pUVar3 != (UnityEngine_GameObject *)0x0) &&
+       (iVar4 = func_0x00bcd4d4(pUVar3,*(undefined4 *)(*piVar2 + 0x18)), iVar4 == 0)) {
+      uVar5 = func_0x00bc061c();
+      func_0x00bbf534(uVar5,0);
+    }
+    if ((uint)piVar2[3] <= uVar9) {
+      uVar5 = func_0x00bc04b4();
+      func_0x00bbf534(uVar5,0);
+    }
+    piVar2[uVar9 + 4] = (int)pUVar3;
+    if ((uint)piVar2[3] <= uVar9) {
+      uVar5 = func_0x00bc04b4();
+      func_0x00bbf534(uVar5,0);
+      pUVar3 = (UnityEngine_GameObject *)piVar2[uVar9 + 4];
+    }
+    if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar7 = UnityEngine.GameObject::get_transform(pUVar3,(void *)0x0);
+    uStack_58 = 0;
+    uStack_5c = 0;
+    pvStack_60 = (void *)0x0;
+    auVar12._0_4_ =
+         func_0x00ae7d38(&pvStack_60,(__this->targetToLookAt).x,0,(__this->targetToLookAt).z,0);
+    auVar12._4_12_ = extraout_var_00;
+    UVar21 = auVar12._0_12_;
+    if (pUVar7 == (UnityEngine_Transform *)0x0) {
+      auVar13._0_4_ = func_0x00bbf674();
+      auVar13._4_12_ = extraout_var_01;
+      UVar21 = auVar13._0_12_;
+    }
+    UnityEngine.Transform::LookAt(pUVar7,UVar21,pvStack_60);
+    if (piVar2 == (int *)0x0) {
+      func_0x00bbf674();
+    }
+    if ((uint)piVar2[3] <= uVar9) {
+      uVar5 = func_0x00bc04b4();
+      func_0x00bbf534(uVar5,0);
+    }
+    pUVar3 = (UnityEngine_GameObject *)piVar2[uVar9 + 4];
+    if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar7 = UnityEngine.GameObject::get_transform(pUVar3,(void *)0x0);
+    if ((uint)piVar2[3] <= uVar9) {
+      uVar5 = func_0x00bc04b4();
+      func_0x00bbf534(uVar5,0);
+    }
+    pUVar3 = (UnityEngine_GameObject *)piVar2[uVar9 + 4];
+    if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    method_00 = UnityEngine.GameObject::get_transform(pUVar3,(void *)0x0);
+    if (method_00 == (UnityEngine_Transform *)0x0) {
+      func_0x00bbf674();
+    }
+    UnityEngine.Transform::get_position(&UStack_6c,method_00);
+    if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    auVar14._0_12_ = UnityEngine.Vector3::get_up(auStack_78,(void *)0x0);
+    auVar14._12_4_ = extraout_s3;
+    auVar17 = auVar14._4_12_;
+    uVar5 = extraout_s4_01;
+    fVar19 = extraout_s5_01;
+    angle = extraout_s6_01;
+    if (pUVar7 == (UnityEngine_Transform *)0x0) {
+      func_0x00bbf674();
+      uVar5 = extraout_s4_02;
+      fVar19 = extraout_s5_02;
+      angle = extraout_s6_02;
+      auVar17 = extraout_var_02;
+    }
+    fVar10 = (float)VectorSignedToFloat(iStack_9c,(byte)(in_fpscr >> 0x16) & 3);
+    auVar15._0_4_ = fVar10 * 25.0;
+    auVar15._4_12_ = auVar17;
+    UVar21.x = auVar17._8_4_;
+    UVar21.y = (float)uVar5;
+    UVar21.z = fVar19;
+    UnityEngine.Transform::RotateAround(pUVar7,auVar15._0_12_,UVar21,angle,UStack_6c.klass);
+    if (piVar2 == (int *)0x0) {
+      func_0x00bbf674();
+    }
+    if ((uint)piVar2[3] <= uVar9) {
+      uVar5 = func_0x00bc04b4();
+      func_0x00bbf534(uVar5,0);
+    }
+    pUVar3 = (UnityEngine_GameObject *)piVar2[uVar9 + 4];
+    if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    pWVar6 = UnityEngine.GameObject::GetComponent<WWWBehaviorScript>(pUVar3,_DAT_00e68a60);
+    if ((uint)piVar2[3] <= uVar9) {
+      uVar5 = func_0x00bc04b4();
+      func_0x00bbf534(uVar5,0);
+    }
+    pUVar3 = (UnityEngine_GameObject *)piVar2[uVar9 + 4];
+    if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar7 = UnityEngine.GameObject::get_transform(pUVar3,(void *)0x0);
+    if (pUVar7 == (UnityEngine_Transform *)0x0) {
+      func_0x00bbf674();
+    }
+    UnityEngine.Transform::get_forward(&UStack_88,pUVar7);
+    pvStack_40 = UStack_88.klass;
+    pvStack_38 = UStack_88.m_CachedPtr;
+    fStack_3c = (float)UStack_88.monitor + (float)UStack_88.monitor;
+    func_0x00af89c0(&pvStack_40,0);
+    auVar16._0_4_ = __this->mCoopHookSpeed;
+    auVar16._4_12_ = extraout_var_03;
+    UnityEngine.Vector3::op_Multiply(&pWStack_94,auVar16._0_12_,extraout_var_03._8_4_,(void *)0x0);
+    if (pWVar6 == (WWWBehaviorScript *)0x0) {
+      func_0x00bbf674();
+    }
+    pWVar6->mWWWManager = pWStack_94;
+    pWVar6[1].klass = pvStack_90;
+    pWVar6[1].monitor = pvStack_8c;
+    pvVar8 = (void *)__this->shotDamage;
+    if (pWVar6 == (WWWBehaviorScript *)0x0) {
+      func_0x00bbf674();
+    }
+    uVar9 = uVar9 + 1;
+    pWVar6[1].m_CachedPtr = pvVar8;
+    iStack_9c = iStack_9c + -1;
+  }
+  EnemyBoss::PlaySoundSingle((EnemyBoss *)__this,_DAT_00e70fb8,(void *)0x0);
   return;
 }

@@ -7,13 +7,6 @@
 void Weapon::set_Damage(Weapon *__this,float value,void *method)
 
 {
-  int unaff_r5;
-  int unaff_r6;
-  undefined4 in_cr0;
-  
-                    /* WARNING: Read-only address (ram,0x002e2db0) is written */
-  iRam002e2db0 = unaff_r6 * 9;
-  coprocessor_store(0,in_cr0,(uint)((int)((uint)*(ushort *)(unaff_r5 + 0x28) * 0x100001) >> 0x20) >>
-                             8);
+  __this->damage = (float)method;
   return;
 }

@@ -2,18 +2,15 @@
 // System_String_o* SnowGun__GetAnimationSuffix (SnowGun_o* __this, const MethodInfo* method);
 // RVA 0x1dad88
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * SnowGun::GetAnimationSuffix(SnowGun *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e724af == '\0') {
+    func_0x00b9583c(0x259b);
+    cRam00e724af = '\x01';
+  }
+  return _DAT_00e715b4;
 }

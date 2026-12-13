@@ -7,16 +7,5 @@
 void FlyState::_ctor(FlyState *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 uVar2;
-  undefined4 *in_r3;
-  int unaff_r5;
-  int unaff_r6;
-  
-  func_0x00bbf534((int)__this >> 0x20);
-  iVar1 = unaff_r6 + unaff_r5 * 8;
-  uVar2 = *(undefined4 *)(iVar1 + 0x14);
-  *in_r3 = *(undefined4 *)(iVar1 + 0x10);
-  in_r3[1] = uVar2;
   return;
 }

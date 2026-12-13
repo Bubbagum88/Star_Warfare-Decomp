@@ -7,7 +7,5 @@
 UISprite * UIScrollBar::get_foreground(UIScrollBar *__this,void *method)
 
 {
-  int unaff_r6;
-  
-  return (UISprite *)(uint)*(ushort *)(unaff_r6 + 0x3e);
+  return __this->mFG;
 }

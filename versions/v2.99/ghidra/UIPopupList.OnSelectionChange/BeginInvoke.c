@@ -2,7 +2,6 @@
 // System_IAsyncResult_o* UIPopupList_OnSelectionChange__BeginInvoke (UIPopupList_OnSelectionChange_o* __this, System_String_o* item, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x41ffbc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIPopupList.OnSelectionChange::BeginInvoke
@@ -10,10 +9,12 @@ void * UIPopupList.OnSelectionChange::BeginInvoke
                  System_AsyncCallback *callback,void *object,void *method)
 
 {
-  int unaff_pc;
-  undefined4 in_cr0;
+  void *pvVar1;
+  System_String *pSStack_10;
+  undefined4 uStack_c;
   
-  coprocessor_load(0,in_cr0,unaff_pc + 0x14);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_c = 0;
+  pSStack_10 = item;
+  pvVar1 = (void *)func_0x00ba2278(__this,&pSStack_10);
+  return pvVar1;
 }

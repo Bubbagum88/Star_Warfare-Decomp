@@ -2,35 +2,102 @@
 // int32_t NetStatisticsUIForBoss__GetValue (NetStatisticsUIForBoss_o* __this, int32_t val, int32_t index, const MethodInfo* method);
 // RVA 0x444408
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int NetStatisticsUIForBoss::GetValue(NetStatisticsUIForBoss *__this,int val,int index,void *method)
 
 {
-  int in_r12;
-  char in_OV;
+  float fVar1;
+  uint uVar2;
+  uint uVar3;
+  uint uVar4;
+  int iVar5;
+  uint extraout_r1;
+  uint uVar6;
+  uint uVar7;
+  bool bVar8;
   uint in_fpscr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  undefined4 in_cr11;
-  undefined4 in_cr14;
-  float in_s0;
-  float in_s1;
-  undefined1 auStack_28 [8];
+  undefined4 uVar9;
   
-  if (in_OV == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72e8a == '\0') {
+    func_0x00b9583c(0x1c85);
+    cRam00e72e8a = '\x01';
   }
-  VectorSignedToFloat(in_s0 - in_s1 * in_s0,(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,1,in_cr0,in_cr1,in_cr14);
-  *(int *)((int)(auStack_28 + in_r12 * 0x10000) >> 0x20) =
-       (int)(auStack_28 + in_r12 * 0x10000) >> 0x20;
-  coprocessor_function(0,3,0,in_cr7,in_cr11,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  uVar9 = VectorSignedToFloat(index,(byte)(in_fpscr >> 0x16) & 3);
+  fVar1 = (float)func_0x00111e24(0x41200000,uVar9);
+  uVar6 = (int)fVar1 / 10;
+  func_0x00112ae4(val);
+  if (uVar6 == 0) {
+    iVar5 = func_0x00111d2c(8);
+    return iVar5;
+  }
+  uVar7 = extraout_r1 ^ uVar6;
+  uVar3 = uVar6;
+  if ((int)uVar6 < 0) {
+    uVar3 = -uVar6;
+  }
+  if (uVar3 - 1 == 0) {
+    uVar3 = extraout_r1;
+    if ((int)uVar6 < 0) {
+      uVar3 = -extraout_r1;
+    }
+    return uVar3;
+  }
+  uVar6 = extraout_r1;
+  if ((int)extraout_r1 < 0) {
+    uVar6 = -extraout_r1;
+  }
+  if (uVar6 <= uVar3) {
+    uVar4 = extraout_r1;
+    if (uVar6 < uVar3) {
+      uVar4 = 0;
+    }
+    if (uVar6 == uVar3) {
+      uVar4 = (int)uVar7 >> 0x1f | 1;
+    }
+    return uVar4;
+  }
+  if ((uVar3 & uVar3 - 1) == 0) {
+    uVar6 = uVar6 >> (0x1fU - LZCOUNT(uVar3) & 0xff);
+    if ((int)uVar7 < 0) {
+      uVar6 = -uVar6;
+    }
+    return uVar6;
+  }
+  uVar4 = uVar3 << (LZCOUNT(uVar3) - LZCOUNT(uVar6) & 0xffU);
+  uVar3 = 1 << (LZCOUNT(uVar3) - LZCOUNT(uVar6) & 0xffU);
+  uVar2 = 0;
+  while( true ) {
+    if (uVar4 <= uVar6) {
+      uVar6 = uVar6 - uVar4;
+      uVar2 = uVar2 | uVar3;
+    }
+    if (uVar4 >> 1 <= uVar6) {
+      uVar6 = uVar6 - (uVar4 >> 1);
+      uVar2 = uVar2 | uVar3 >> 1;
+    }
+    if (uVar4 >> 2 <= uVar6) {
+      uVar6 = uVar6 - (uVar4 >> 2);
+      uVar2 = uVar2 | uVar3 >> 2;
+    }
+    if (uVar4 >> 3 <= uVar6) {
+      uVar6 = uVar6 - (uVar4 >> 3);
+      uVar2 = uVar2 | uVar3 >> 3;
+    }
+    bVar8 = uVar6 == 0;
+    if (!bVar8) {
+      uVar3 = uVar3 >> 4;
+      bVar8 = uVar3 == 0;
+    }
+    if (bVar8) break;
+    uVar4 = uVar4 >> 4;
+  }
+  if ((int)uVar7 < 0) {
+    uVar2 = -uVar2;
+  }
+  return uVar2;
 }

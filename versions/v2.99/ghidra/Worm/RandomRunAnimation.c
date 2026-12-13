@@ -2,16 +2,19 @@
 // void Worm__RandomRunAnimation (Worm_o* __this, const MethodInfo* method);
 // RVA 0xb30ccc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Worm::RandomRunAnimation(Worm *__this,void *method)
 
 {
-  undefined4 unaff_pc;
-  undefined4 in_cr14;
-  
-  coprocessor_store(0xb,in_cr14,unaff_pc);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e761d4 == '\0') {
+    func_0x00b9583c(0x3209);
+    cRam00e761d4 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this->runAnimationName = *(void **)(*(int *)(_DAT_00e65040 + 0x50) + 0x5c);
+  return;
 }

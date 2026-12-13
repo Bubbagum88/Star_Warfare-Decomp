@@ -2,12 +2,10 @@
 // int16_t Room__getRoomID (Room_o* __this, const MethodInfo* method);
 // RVA 0x1b7f7c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 short Room::getRoomID(Room *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->roomID;
 }

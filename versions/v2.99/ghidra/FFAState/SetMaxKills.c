@@ -2,17 +2,23 @@
 // void FFAState__SetMaxKills (FFAState_o* __this, int32_t kills, const MethodInfo* method);
 // RVA 0x238a44
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FFAState::SetMaxKills(FFAState *__this,int kills,void *method)
 
 {
-  if (SBORROW4((int)__this,(int)__this)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  int iVar1;
+  
+  if (cRam00e7263d == '\0') {
+    func_0x00b9583c(0x11b3);
+    cRam00e7263d = '\x01';
   }
-  uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  iVar1 = __this->maxKills;
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  iVar1 = UnityEngine.Mathf::Max((void *)0x0,iVar1,kills,(void *)0x0);
+  __this->maxKills = iVar1;
+  return;
 }

@@ -7,10 +7,6 @@
 void UserState::SetShowMovieDate(UserState *__this,System_String *date,void *method)
 
 {
-  code *UNRECOVERED_JUMPTABLE;
-  
-                    /* WARNING: Could not recover jumptable at 0x002cd1dc. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(__this);
+  __this->showmoviedate = date;
   return;
 }

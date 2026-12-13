@@ -2,15 +2,10 @@
 // void RobotIdleState___ctor (RobotIdleState_o* __this, const MethodInfo* method);
 // RVA 0x39bc48
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void RobotIdleState::_ctor(RobotIdleState *__this,void *method)
 
 {
-  undefined4 unaff_r4;
-  
-  *(undefined4 *)method = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

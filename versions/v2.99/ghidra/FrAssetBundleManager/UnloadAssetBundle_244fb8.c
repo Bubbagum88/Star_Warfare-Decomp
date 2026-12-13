@@ -2,6 +2,10 @@
 // void FrAssetBundleManager__UnloadAssetBundle (FrAssetBundleManager_o* __this, PrefabDependencys_o* pd, bool immediately, const MethodInfo* method);
 // RVA 0x244fb8
 
+/* WARNING: Removing unreachable block (ram,0x002549e4) */
+/* WARNING: Removing unreachable block (ram,0x00254734) */
+/* WARNING: Removing unreachable block (ram,0x00254744) */
+/* WARNING: Removing unreachable block (ram,0x002549ec) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
@@ -9,170 +13,227 @@ void FrAssetBundleManager::UnloadAssetBundle
                (FrAssetBundleManager *__this,PrefabDependencys *pd,bool immediately,void *method)
 
 {
-  uint uVar1;
-  bool bVar2;
-  undefined *puVar3;
+  bool bVar1;
+  int iVar2;
+  FrAssetBundleConfig *__this_00;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r3;
+  void *extraout_r3_00;
+  GlobalDependency *pGVar3;
   void *pvVar4;
-  int *value;
-  undefined4 uVar5;
-  System_String *a;
-  int iVar6;
-  System_String *b;
-  UnityEngine_Transform *context;
-  UnityEngine_Transform *pUVar7;
-  code *pcVar8;
-  void *__this_00;
-  UnityEngine_GameObject *unaff_r4;
-  undefined4 uVar9;
-  int iVar10;
-  undefined4 uVar11;
-  UnityEngine_Object *pUVar12;
-  undefined4 uVar13;
-  UnityEngine_SkinnedMeshRenderer *unaff_r7;
-  undefined4 *unaff_r11;
-  uint uStack00000000;
+  UnityEngine_Object *pUVar5;
+  UnityEngine_AssetBundle *pUVar6;
+  PrefabDependency *pPVar7;
+  undefined4 uStack_b0;
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined4 uStack_a4;
+  undefined4 uStack_a0;
+  undefined4 uStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  undefined4 uStack_90;
+  undefined4 uStack_8c;
+  undefined4 uStack_88;
+  undefined4 uStack_84;
+  undefined4 uStack_80;
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  undefined4 uStack_70;
+  undefined4 uStack_6c;
+  undefined4 uStack_68;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
   
-  __this_00 = (void *)(uint)immediately;
-  puVar3 = (undefined *)(uint)*(byte *)(FreyrUIScript::_ctor + 0x256490);
-  if (puVar3 == (undefined *)0x0) {
-    func_0x00b9583c(0x616);
-    puVar3 = &UNK_00c1c1cd;
-    pd = (PrefabDependencys *)0x1;
-    uRam00e72689 = 1;
+  pvVar4 = (void *)(uint)immediately;
+  if (pd == (PrefabDependencys *)0x0) {
+    func_0x00bbf674();
+    pvVar4 = extraout_r2;
   }
-  if (unaff_r7 == (UnityEngine_SkinnedMeshRenderer *)0x0) {
-    func_0x00bbf674(puVar3,pd);
+  pPVar7 = pd->m_prefab;
+  if (pPVar7 == (PrefabDependency *)0x0) {
+    func_0x00bbf674();
+    pvVar4 = extraout_r2_00;
   }
-  uStack00000000 = 0;
-  pvVar4 = UnityEngine.SkinnedMeshRenderer::get_bones(unaff_r7,(void *)0x0);
+  __this_00 = GetConfig(__this,pPVar7->m_name,pvVar4);
+  pvVar4 = extraout_r3;
+  if (__this_00 == (FrAssetBundleConfig *)0x0) {
+    func_0x00bbf674();
+    pvVar4 = extraout_r3_00;
+  }
+  FrAssetBundleConfig::UpdatRrefCount(__this_00,pd,false,pvVar4);
+  if ((void *)(uint)immediately != (void *)0x1) {
+    return;
+  }
+  if (__this_00 == (FrAssetBundleConfig *)0x0) {
+    func_0x00bbf674();
+  }
+  if (cRam00e72677 == '\0') {
+    func_0x00b9583c(0x1251);
+    cRam00e72677 = '\x01';
+  }
+  uStack_2c = 0;
+  uStack_30 = 0;
+  func_0x00112de0(&uStack_48,0x14);
+  uStack_4c = 0;
+  uStack_50 = 0;
+  uStack_54 = 0;
+  uStack_5c = 0;
+  uStack_58 = 0;
+  uStack_60 = 0;
+  func_0x00112de0(&uStack_78,0x14);
+  pGVar3 = __this_00->m_globalDependency;
+  if (pGVar3 == (GlobalDependency *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar4 = pGVar3->m_dependency;
   if (pvVar4 == (void *)0x0) {
     func_0x00bbf674();
   }
-  uVar5 = _DAT_00e650b8;
-  uVar9 = *(undefined4 *)((int)pvVar4 + 0xc);
-  func_0x00b89484(_DAT_00e650b8);
-  value = (int *)func_0x00bd28a4(uVar5,uVar9);
-  do {
-    if (unaff_r7 == (UnityEngine_SkinnedMeshRenderer *)0x0) {
-      func_0x00bbf674();
-    }
-    pvVar4 = UnityEngine.SkinnedMeshRenderer::get_bones(unaff_r7,(void *)0x0);
+  System.Collections.Generic.Dictionary<PrefabDependencyType,_object>::GetEnumerator
+            (&uStack_90,pvVar4);
+  uStack_48 = uStack_90;
+  uStack_44 = uStack_8c;
+  uStack_40 = uStack_88;
+  uStack_3c = uStack_84;
+  uStack_38 = uStack_80;
+  while( true ) {
+    iVar2 = func_0x00868050(&uStack_48,_DAT_00e68c48);
+    if (iVar2 == 0) break;
+    func_0x008682c8(&uStack_98,&uStack_48,_DAT_00e68c30);
+    uStack_2c = uStack_94;
+    uStack_30 = uStack_98;
+    pvVar4 = (void *)func_0x0097b5b0(&uStack_30,_DAT_00e68c34);
     if (pvVar4 == (void *)0x0) {
       func_0x00bbf674();
     }
-    iVar10 = *(int *)((int)pvVar4 + 0xc);
-    if (unaff_r7 == (UnityEngine_SkinnedMeshRenderer *)0x0) {
-      func_0x00bbf674();
-    }
-    if (iVar10 <= (int)uStack00000000) {
-      UnityEngine.SkinnedMeshRenderer::set_bones(unaff_r7,value,(void *)0x0);
-      if (unaff_r7 == (UnityEngine_SkinnedMeshRenderer *)0x0) {
+    System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator(&uStack_a8,pvVar4);
+    uStack_58 = uStack_a8;
+    uStack_54 = uStack_a4;
+    uStack_50 = uStack_a0;
+    uStack_4c = uStack_9c;
+    while (iVar2 = func_0x0097fc68(&uStack_58,_DAT_00e68c40), iVar2 != 0) {
+      iVar2 = func_0x0097fd2c(&uStack_58,_DAT_00e68c3c);
+      if (iVar2 == 0) {
         func_0x00bbf674();
       }
-      context = UnityEngine.Component::get_transform((UnityEngine_Component *)unaff_r7,(void *)0x0);
-      if (unaff_r4 == (UnityEngine_GameObject *)0x0) {
-        func_0x00bbf674();
-      }
-      pUVar7 = UnityEngine.GameObject::get_transform(unaff_r4,(void *)0x0);
-      if (context == (UnityEngine_Transform *)0x0) {
-        func_0x00bbf674();
-      }
-      uVar5 = unaff_r11[-5];
-      uVar9 = unaff_r11[-1];
-      unaff_r11[1] = unaff_r11[1];
-      *unaff_r11 = *unaff_r11;
-      unaff_r11[-1] = unaff_r11[-6];
-      unaff_r11[-2] = unaff_r11[-7];
-      if (cRam00e75f0c == '\0') {
-        func_0x00b9583c(0x2a70,pUVar7,0);
-        cRam00e75f0c = '\x01';
-      }
-      if ((context != (UnityEngine_Transform *)0x0) && (context->klass == _DAT_00e64494)) {
-        if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
+      if (*(int *)(iVar2 + 0xc) < 1) {
+        pUVar5 = *(UnityEngine_Object **)(iVar2 + 0x10);
+        if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
           func_0x00ba83b8();
         }
-        UnityEngine.Debug::LogWarning
-                  ((void *)0x0,_DAT_00e6eaac,(UnityEngine_Object *)context,(void *)0x0);
-      }
-      uVar11 = unaff_r11[-2];
-      uVar13 = unaff_r11[-1];
-      unaff_r11[1] = unaff_r11[1];
-      *unaff_r11 = *unaff_r11;
-      unaff_r11[-1] = uVar9;
-      unaff_r11[-2] = uVar5;
-      unaff_r11[-3] = uVar13;
-      unaff_r11[-4] = uVar11;
-      if (pcRam00e75f14 == (code *)0x0) {
-        pcVar8 = (code *)func_0x00bebd04(&UNK_00c4bdf8);
-        if (pcVar8 == (code *)0x0) {
-          uVar5 = func_0x00bc07f0(&UNK_00c4bdf8);
-          func_0x00bbf534(uVar5,0);
+        bVar1 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,pUVar5,(UnityEngine_Object *)0x0,(void *)0x0);
+        if (bVar1) {
+          if (iVar2 == 0) {
+            func_0x00bbf674();
+          }
+          pUVar5 = *(UnityEngine_Object **)(iVar2 + 0x10);
+          if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0))
+          {
+            func_0x00ba83b8();
+          }
+          bVar1 = UnityEngine.Object::op_Inequality
+                            ((void *)0x0,pUVar5,(UnityEngine_Object *)0x0,(void *)0x0);
+          if (bVar1) {
+            if (iVar2 == 0) {
+              func_0x00bbf674();
+            }
+            pUVar6 = *(UnityEngine_AssetBundle **)(iVar2 + 0x10);
+            if (pUVar6 == (UnityEngine_AssetBundle *)0x0) {
+              func_0x00bbf674();
+            }
+            UnityEngine.AssetBundle::Unload(pUVar6,true,(void *)0x0);
+            if (iVar2 == 0) {
+              func_0x00bbf674();
+              uRam00000010 = 0;
+              func_0x00bbf674();
+            }
+            else {
+              *(undefined4 *)(iVar2 + 0x10) = 0;
+            }
+            *(undefined1 *)(iVar2 + 0x14) = 0;
+          }
         }
-        pcRam00e75f14 = pcVar8;
       }
-                    /* WARNING: Could not recover jumptable at 0x00af4b14. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-      (*pcRam00e75f14)(context,pUVar7);
-      return;
     }
-    pvVar4 = UnityEngine.SkinnedMeshRenderer::get_bones(unaff_r7,(void *)0x0);
-    if (pvVar4 == (void *)0x0) {
+    func_0x0097fc48(&uStack_58,_DAT_00e68c44);
+  }
+  func_0x00868338(&uStack_48,_DAT_00e68c4c);
+  pvVar4 = __this_00->m_prefabDependencys;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Collections.Generic.Dictionary<string,_FrAssetBundleConfig>::GetEnumerator
+            (&uStack_90,pvVar4);
+  uStack_78 = uStack_90;
+  uStack_74 = uStack_8c;
+  uStack_70 = uStack_88;
+  uStack_6c = uStack_84;
+  uStack_68 = uStack_80;
+  while (iVar2 = func_0x0086b0f8(&uStack_78,_DAT_00e68c5c), iVar2 != 0) {
+    func_0x0086b370(&uStack_b0,&uStack_78,_DAT_00e68c54);
+    uStack_5c = uStack_ac;
+    uStack_60 = uStack_b0;
+    iVar2 = func_0x0097d1c8(&uStack_60,_DAT_00e68c58);
+    if (iVar2 == 0) {
       func_0x00bbf674();
     }
-    uVar1 = uStack00000000;
-    if (*(uint *)((int)pvVar4 + 0xc) <= uStack00000000) {
-      uVar5 = func_0x00bc04b4();
-      func_0x00bbf534(uVar5,0);
-    }
-    pUVar12 = *(UnityEngine_Object **)((int)pvVar4 + uVar1 * 4 + 0x10);
-    if (pUVar12 == (UnityEngine_Object *)0x0) {
+    iVar2 = *(int *)(iVar2 + 8);
+    if (iVar2 == 0) {
       func_0x00bbf674();
     }
-    iVar10 = 0;
-    a = UnityEngine.Object::get_name(pUVar12,(void *)0x0);
-    while( true ) {
-      if (__this_00 == (void *)0x0) {
-        func_0x00bbf674();
-      }
-      iVar6 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
-                        (__this_00,_DAT_00e68998);
-      if (iVar6 <= iVar10) goto LAB_00256538;
-      if (__this_00 == (void *)0x0) {
-        func_0x00bbf674();
-      }
-      pUVar12 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                          (__this_00,iVar10,_DAT_00e68994);
-      if (pUVar12 == (UnityEngine_Object *)0x0) {
-        func_0x00bbf674();
-      }
-      b = UnityEngine.Object::get_name(pUVar12,(void *)0x0);
-      if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    if (*(int *)(iVar2 + 0xc) < 1) {
+      pUVar5 = *(UnityEngine_Object **)(iVar2 + 0x10);
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
         func_0x00ba83b8();
       }
-      bVar2 = System.String::op_Equality((void *)0x0,a,b,(void *)0x0);
-      if (bVar2) break;
-      iVar10 = iVar10 + 1;
+      bVar1 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,pUVar5,(UnityEngine_Object *)0x0,(void *)0x0);
+      if (bVar1) {
+        if (iVar2 == 0) {
+          func_0x00bbf674();
+        }
+        pUVar5 = *(UnityEngine_Object **)(iVar2 + 0x10);
+        if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        bVar1 = UnityEngine.Object::op_Inequality
+                          ((void *)0x0,pUVar5,(UnityEngine_Object *)0x0,(void *)0x0);
+        if (bVar1) {
+          if (iVar2 == 0) {
+            func_0x00bbf674();
+          }
+          pUVar6 = *(UnityEngine_AssetBundle **)(iVar2 + 0x10);
+          if (pUVar6 == (UnityEngine_AssetBundle *)0x0) {
+            func_0x00bbf674();
+          }
+          UnityEngine.AssetBundle::Unload(pUVar6,true,(void *)0x0);
+          if (iVar2 == 0) {
+            func_0x00bbf674();
+            uRam00000010 = 0;
+            func_0x00bbf674();
+          }
+          else {
+            *(undefined4 *)(iVar2 + 0x10) = 0;
+          }
+          *(undefined1 *)(iVar2 + 0x14) = 0;
+        }
+      }
     }
-    if (__this_00 == (void *)0x0) {
-      func_0x00bbf674();
-    }
-    pvVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                       (__this_00,iVar10,_DAT_00e68994);
-    uVar1 = uStack00000000;
-    if (value == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    if ((pvVar4 != (void *)0x0) &&
-       (iVar10 = func_0x00bcd4d4(pvVar4,*(undefined4 *)(*value + 0x18)), iVar10 == 0)) {
-      uVar5 = func_0x00bc061c();
-      func_0x00bbf534(uVar5,0);
-    }
-    if ((uint)value[3] <= uVar1) {
-      uVar5 = func_0x00bc04b4();
-      func_0x00bbf534(uVar5,0);
-    }
-    value[uVar1 + 4] = (int)pvVar4;
-LAB_00256538:
-    uStack00000000 = uStack00000000 + 1;
-  } while( true );
+  }
+  func_0x0086b3e0(&uStack_78,_DAT_00e68c60);
+  return;
 }

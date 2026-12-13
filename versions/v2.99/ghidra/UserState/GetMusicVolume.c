@@ -2,15 +2,12 @@
 // float UserState__GetMusicVolume (UserState_o* __this, const MethodInfo* method);
 // RVA 0x2bc824
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float UserState::GetMusicVolume(UserState *__this,void *method)
 
 {
-  undefined4 unaff_r4;
+  float in_s0;
   
-  *(undefined4 *)((int)method + 4) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return in_s0;
 }

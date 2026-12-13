@@ -7,7 +7,7 @@
 void UISliderNum::SetRangePos(UISliderNum *__this,int min,int max,void *method)
 
 {
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  __this->m_maxPos = max;
+  __this->m_minPos = min;
+  return;
 }

@@ -2,24 +2,35 @@
 // void ScreenBloodScript___ctor (ScreenBloodScript_o* __this, const MethodInfo* method);
 // RVA 0x1cb640
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ScreenBloodScript::_ctor(ScreenBloodScript *__this,void *method)
 
 {
-  int unaff_r5;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
-  undefined4 unaff_s30;
-  undefined1 auStack_a0 [152];
+  undefined4 in_r2;
+  undefined4 extraout_r2;
+  undefined4 in_r3;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r10;
+  undefined4 unaff_r11;
+  undefined4 unaff_lr;
   
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr12);
-  coprocessor_store(0,in_cr13,auStack_a0);
-  uRame3a0363e = unaff_s30;
-  *(short *)(*(ushort *)(uRamf1d01b0f + 0x9c) + 0x2e) = *(short *)(unaff_r5 + 0x2c) << 4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72451 == '\0') {
+    func_0x00b9583c(0x23e0);
+    cRam00e72451 = '\x01';
+    in_r2 = extraout_r2;
+    in_r3 = extraout_r3;
+  }
+  __this->scrollSpeed = 1.0;
+  __this->alphaPropertyName = _DAT_00e71ae4;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,in_r2,in_r3,unaff_r4,unaff_r10,unaff_r11,unaff_lr);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

@@ -2,27 +2,10 @@
 // void TestHttpScript__Update (TestHttpScript_o* __this, const MethodInfo* method);
 // RVA 0x1853d0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TestHttpScript::Update(TestHttpScript *__this,void *method)
 
 {
-  undefined4 unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined8 unaff_d14;
-  undefined8 uVar1;
-  undefined8 in_d31;
-  
-  uVar1 = VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  VectorRoundHalvingAdd(uVar1,in_d31,2,1);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr0);
-  if (((int)__this >> 0x1f & 1U) == 0) {
-    *(undefined4 *)method = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

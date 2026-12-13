@@ -7,7 +7,11 @@
 UnityEngine_Vector2 InputController::get_ThumbCenterToScreen(InputController *__this,void *method)
 
 {
+  void *pvVar1;
   UnityEngine_Vector2 in_d0;
   
+  pvVar1 = *(void **)((int)method + 0x4c);
+  __this->klass = *(void **)((int)method + 0x48);
+  __this->monitor = pvVar1;
   return in_d0;
 }

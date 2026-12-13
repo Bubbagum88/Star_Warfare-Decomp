@@ -2,12 +2,13 @@
 // void Sprite2DAnimated__StopAnimation (Sprite2DAnimated_o* __this, const MethodInfo* method);
 // RVA 0x10f014
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Sprite2DAnimated::StopAnimation(Sprite2DAnimated *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->m_CurrentAnimation = (Sprite2DAnimated_Animation *)0x0;
+  __this->m_AnimationTime = 0.0;
+  __this->m_currentFrame = 0;
+  return;
 }

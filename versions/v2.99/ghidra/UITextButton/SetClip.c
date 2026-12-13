@@ -7,44 +7,17 @@
 void UITextButton::SetClip(UITextButton *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
-  UnityEngine_Rect value;
-  void *unaff_r5;
-  FrUIText *unaff_r6;
-  undefined4 extraout_s0;
-  undefined4 extraout_s0_00;
-  undefined4 uVar1;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 uVar2;
-  undefined4 extraout_s2;
-  undefined4 extraout_s2_00;
-  undefined4 uVar3;
-  float extraout_s3;
-  float extraout_s3_00;
-  float fVar4;
-  float unaff_s16;
-  float unaff_s18;
-  float unaff_s20;
-  float unaff_s22;
-  undefined1 auStack_90 [128];
+  FrUIText *__this_00;
+  undefined1 extraout_var [12];
   
-  func_0x00ae92b8();
-  func_0x00ae90c0(auStack_90 + 0x84,unaff_s18 + unaff_s16,unaff_s22 + unaff_s20);
-  uVar1 = extraout_s0;
-  uVar2 = extraout_s1;
-  uVar3 = extraout_s2;
-  fVar4 = extraout_s3;
-  if (unaff_r6 == (FrUIText *)0x0) {
-    func_0x00bbf674();
-    uVar1 = extraout_s0_00;
-    uVar2 = extraout_s1_00;
-    uVar3 = extraout_s2_00;
-    fVar4 = extraout_s3_00;
+  UIButtonBase::SetClip((UIButtonBase *)__this,clip_rect,method);
+  __this_00 = __this->m_Text;
+  if (__this_00 == (FrUIText *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var._0_4_;
+    clip_rect.m_Width = (float)extraout_var._4_4_;
+    clip_rect.m_Height = (float)extraout_var._8_4_;
   }
-  value.m_YMin = (float)uVar2;
-  value.m_XMin = (float)uVar1;
-  value.m_Width = (float)uVar3;
-  value.m_Height = fVar4;
-  FrUIText::set_Rect(unaff_r6,value,unaff_r5);
+  UIControlVisible::SetClip((UIControlVisible *)__this_00,clip_rect,method);
   return;
 }

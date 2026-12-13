@@ -7,16 +7,8 @@
 void UIDialog::SetButtonTextRect(UIDialog *__this,int buttonId,UnityEngine_Rect rect,void *method)
 
 {
-  undefined1 *puVar1;
-  int in_r3;
-  undefined1 unaff_r4;
-  undefined1 *unaff_r7;
-  char in_OV;
-  
-  puVar1 = SetButtonTextRect;
-  if (in_r3 < 0 != (bool)in_OV) {
-    *unaff_r7 = unaff_r4;
+  if (__this->m_ownBtn != (UIDialogButton *)0x0) {
+    UIDialogButton::SetTextRect(__this->m_ownBtn,buttonId,rect,method);
   }
-  *puVar1 = (char)in_r3;
   return;
 }

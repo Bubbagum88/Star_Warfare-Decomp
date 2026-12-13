@@ -13,6 +13,8 @@ void UISpriteSet::AddSprites(UISpriteSet *__this,UnitUI *ui,int frame,int module
   code *pcVar2;
   System_Collections_ArrayList *pSVar3;
   UISpriteX *__this_01;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
   undefined8 uVar4;
   undefined4 uVar5;
   UnitUI UStack_3c;
@@ -49,12 +51,14 @@ void UISpriteSet::AddSprites(UISpriteSet *__this,UnitUI *ui,int frame,int module
   if (ui == (UnitUI *)0x0) {
     func_0x00bbf674();
   }
-  UnitUI::GetModuleRect((UnitUI *)&UStack_3c.vAnim,(int)ui,0,frame,(void *)module);
+  value = UnitUI::GetModuleRect((UnitUI *)&UStack_3c.vAnim,(int)ui,0,frame,(void *)module);
   if (__this_00 == (UISpriteX *)0x0) {
-    func_0x00bbf674();
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
   }
-  func_0x0011c308(__this_01,UStack_3c.vAnim,UStack_3c.vFrame,UStack_3c.vModule,UStack_3c.sDibInfo,0)
-  ;
+  Sprite::set_TextureRect((Sprite *)__this_01,value,UStack_3c.vAnim);
   if (ui == (UnitUI *)0x0) {
     func_0x00bbf674();
   }

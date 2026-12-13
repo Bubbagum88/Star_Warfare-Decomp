@@ -2,19 +2,29 @@
 // void BattleHUD__HideUI (BattleHUD_o* __this, const MethodInfo* method);
 // RVA 0x24c638
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void BattleHUD::HideUI(BattleHUD *__this,void *method)
 
 {
-  int unaff_r4;
-  undefined2 unaff_r7;
-  int unaff_pc;
-  undefined4 in_cr0;
+  UIProps *pUVar1;
+  UIClickButton *pUVar2;
   
-  coprocessor_load(0,in_cr0,unaff_pc + 0x200);
-  *(undefined2 *)(unaff_r4 + 0x38) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  (**(code **)((int)__this->klass + 0x134))(__this,*(undefined4 *)((int)__this->klass + 0x138));
+  pUVar1 = __this->useProps;
+  if (pUVar1 == (UIProps *)0x0) {
+    func_0x00bbf674();
+  }
+  (**(code **)((int)pUVar1->klass + 0x11c))(pUVar1,*(undefined4 *)((int)pUVar1->klass + 0x120));
+  pUVar2 = __this->menuBtn;
+  if (pUVar2 == (UIClickButton *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::set_Visible((UIControl *)pUVar2,false,(void *)0x0);
+  pUVar2 = __this->menuBtn;
+  if (pUVar2 == (UIClickButton *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2->m_Enable = false;
+  return;
 }

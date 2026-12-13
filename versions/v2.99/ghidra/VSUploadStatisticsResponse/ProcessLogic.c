@@ -2,30 +2,97 @@
 // void VSUploadStatisticsResponse__ProcessLogic (VSUploadStatisticsResponse_o* __this, const MethodInfo* method);
 // RVA 0x2cddfc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VSUploadStatisticsResponse::ProcessLogic(VSUploadStatisticsResponse *__this,void *method)
 
 {
-  undefined1 uVar1;
-  uint uVar2;
-  int in_r3;
-  int unaff_r4;
-  int unaff_r6;
+  short sVar1;
+  GameApp *__this_00;
+  GameWorld *__this_01;
+  RemotePlayer *__this_02;
+  PlayerVSStatistics *pPVar2;
   int iVar3;
-  int unaff_r7;
   
-  iVar3 = unaff_r6 * 4 + -0x3c;
-  uVar2 = unaff_r4 + 0x3fU >> 0x12;
-  uVar1 = (undefined1)(in_r3 + 0x71U >> 0xd);
-  *(undefined1 *)(iVar3 * 0x400 + 0x1a) = uVar1;
-  *(undefined1 *)(uVar2 + 0x1a) = uVar1;
-  uVar1 = (undefined1)uVar2;
-  *(undefined1 *)(in_r3 + 0x8a) = uVar1;
-  *(undefined1 *)(iVar3 * 0x400 + 0x18) = uVar1;
-  *(char *)(iVar3 * 0x1000000 + 0x1a) =
-       (char)*(undefined4 *)(*(char *)(unaff_r7 + *(char *)(iVar3 * 0x40000 + unaff_r7)) + 0x24);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e728f3 == '\0') {
+    func_0x00b9583c(0x3147);
+    cRam00e728f3 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (GameApp *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_01 = GameApp::GetGameWorld(__this_00,(void *)0x0);
+  if (__this_01 == (GameWorld *)0x0) {
+    return;
+  }
+  __this_02 = GameWorld::GetRemotePlayerByUserID(__this_01,__this->m_playerID,(void *)0x0);
+  if (__this_02 == (RemotePlayer *)0x0) {
+    return;
+  }
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_kills;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_Kills(pPVar2,(int)sVar1,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_death;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_Death(pPVar2,(int)sVar1,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_assist;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_Assist(pPVar2,(int)sVar1,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  iVar3 = __this->m_score;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_Score(pPVar2,iVar3,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  iVar3 = __this->m_bonus;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_Bonus(pPVar2,iVar3,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  iVar3 = __this->m_cash;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_CashReward(pPVar2,iVar3,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_secureFlags;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_SecureFlags(pPVar2,(int)sVar1,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_assistFlags;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_AssistFlags(pPVar2,(int)sVar1,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_assistVIP;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerVSStatistics::set_VIPAssist(pPVar2,(int)sVar1,(void *)0x0);
+  pPVar2 = Player::get_VSStatistics((Player *)__this_02,(void *)0x0);
+  sVar1 = __this->m_giftHitCMI;
+  if (pPVar2 == (PlayerVSStatistics *)0x0) {
+    func_0x00bbf674();
+  }
+  pPVar2-><CMIGiftHit>k__BackingField = (int)sVar1;
+  return;
 }

@@ -7,7 +7,5 @@
 void HttpRequestThread::_ctor(HttpRequestThread *__this,void *method)
 
 {
-                    /* WARNING: Do nothing block with infinite loop */
-  do {
-  } while( true );
+  return;
 }

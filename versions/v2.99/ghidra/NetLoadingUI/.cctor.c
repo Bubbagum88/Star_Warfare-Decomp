@@ -2,16 +2,16 @@
 // void NetLoadingUI___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x4391d8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetLoadingUI::_cctor(void *__this,void *method)
 
 {
-  int in_r2;
-  int unaff_r4;
-  
-  *(int *)(unaff_r4 + in_r2 * 2) = in_r2 * 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e6c == '\0') {
+    func_0x00b9583c(0x1c63);
+    cRam00e72e6c = '\x01';
+  }
+  **(undefined1 **)(_DAT_00e65538 + 0x50) = 5;
+  return;
 }

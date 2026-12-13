@@ -2,4 +2,10 @@
 // void Res2DManager___ctor (Res2DManager_o* __this, const MethodInfo* method);
 // RVA 0x396608
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Res2DManager::_ctor(Res2DManager *__this,void *method)
+
+{
+  return;
+}

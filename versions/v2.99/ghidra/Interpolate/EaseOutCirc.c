@@ -2,7 +2,7 @@
 // float Interpolate__EaseOutCirc (Il2CppObject* __this, float start, float distance, float elapsedTime, float duration, const MethodInfo* method);
 // RVA 0x1f5b2c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Interpolate::EaseOutCirc
@@ -10,35 +10,31 @@ float Interpolate::EaseOutCirc
                 void *method)
 
 {
-  undefined2 uVar1;
-  int iVar2;
-  int unaff_r4;
-  int unaff_r5;
-  int unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined1 auStack_10 [8];
+  float in_r2;
+  float in_r3;
+  float fVar1;
+  float extraout_s1;
+  float fVar2;
+  float extraout_s3;
+  float in_stack_00000000;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr2);
-  iVar2 = func_0x0034d5dc(*(undefined4 *)(unaff_r5 + 0x304),0xee300a08,method,0xe3e00000,0);
-  coprocessor_load(8,in_cr8,auStack_10);
-  uVar1 = (undefined2)unaff_r4;
-  if (iVar2 == 0) {
-    *(undefined2 *)(unaff_r5 + 0x1c) = uVar1;
-    *(undefined2 *)(unaff_r4 + 0x1a) = 0;
-    uRam00000018 = uVar1;
-    uRam00000016 = 0;
-    uRam00000010 = uVar1;
-    uRam00000000 = 0;
-    iRam00000004 = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7251a == '\0') {
+    func_0x00b9583c(0x16a2);
+    cRam00e7251a = '\x01';
+    distance = extraout_s1;
+    duration = extraout_s3;
   }
-  *(undefined2 *)(unaff_r7 + 0x28) = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar1 = in_r3 / in_stack_00000000 + -1.0;
+  if (in_stack_00000000 < in_r3) {
+    fVar1 = 0.0;
+  }
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    func_0x00ba83b8(0,distance,0xbf800000,duration);
+  }
+  fVar2 = 1.0 - fVar1 * fVar1;
+  fVar1 = SQRT(fVar2);
+  if (NAN(fVar1)) {
+    fVar1 = (float)func_0x00112d34(fVar2);
+  }
+  return fVar1 * in_r2 + (float)method;
 }

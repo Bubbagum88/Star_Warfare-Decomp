@@ -2,12 +2,10 @@
 // System_String_array* Res2DManager__GetGameText (Res2DManager_o* __this, const MethodInfo* method);
 // RVA 0x399870
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * Res2DManager::GetGameText(Res2DManager *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->strGameDatas;
 }

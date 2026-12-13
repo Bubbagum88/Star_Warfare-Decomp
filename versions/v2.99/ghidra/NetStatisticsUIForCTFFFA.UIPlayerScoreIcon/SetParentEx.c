@@ -2,13 +2,54 @@
 // void NetStatisticsUIForCTFFFA_UIPlayerScoreIcon__SetParentEx (NetStatisticsUIForCTFFFA_UIPlayerScoreIcon_o* __this, const MethodInfo* method);
 // RVA 0x44d998
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIForCTFFFA.UIPlayerScoreIcon::SetParentEx
                (NetStatisticsUIForCTFFFA_UIPlayerScoreIcon *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIImage *pUVar1;
+  UINumeric *pUVar2;
+  
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar1,__this,(void *)0x0);
+  pUVar1 = __this->m_ranking;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar1,__this,(void *)0x0);
+  pUVar1 = __this->m_flagIcon;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar1,__this,(void *)0x0);
+  pUVar2 = __this->m_secureFlagsNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar2,__this,(void *)0x0);
+  pUVar2 = __this->m_assistFlagsNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar2,__this,(void *)0x0);
+  pUVar2 = __this->m_killsNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar2,__this,(void *)0x0);
+  pUVar2 = __this->m_scoreNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)pUVar2,__this,(void *)0x0);
+  pUVar2 = __this->m_cashNum;
+  if (pUVar2 == (UINumeric *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2->m_Parent = __this;
+  return;
 }

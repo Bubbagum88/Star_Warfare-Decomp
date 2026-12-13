@@ -2,125 +2,146 @@
 // void UISliderAds__Update (UISliderAds_o* __this, const MethodInfo* method);
 // RVA 0x42ac18
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Instruction at (ram,0x0043c850) overlaps instruction at (ram,0x0043c84e)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderAds::Update(UISliderAds *__this,void *method)
 
 {
-  code cVar1;
-  byte bVar2;
-  undefined2 uVar3;
-  ushort uVar4;
-  uint uVar5;
-  int iVar6;
-  int iVar7;
-  int in_r2;
-  uint extraout_r2;
-  uint uVar8;
-  code *unaff_r5;
-  code *UNRECOVERED_JUMPTABLE;
-  int iVar9;
-  int unaff_r8;
-  int in_r12;
-  undefined4 extraout_r12;
-  undefined1 *puVar10;
-  undefined1 *puVar11;
-  int unaff_lr;
-  bool bVar12;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr6;
-  undefined4 in_cr9;
-  undefined4 in_cr10;
-  undefined4 in_cr11;
-  undefined4 in_cr13;
-  undefined4 in_cr15;
-  float in_s0;
-  float in_s8;
-  undefined1 uStack00000038;
-  undefined1 auStack_28 [8];
-  undefined1 *puStack_20;
-  undefined4 uStack_1c;
-  undefined1 auStack_18 [8];
+  UnityEngine_Rect clip_rect;
+  UnityEngine_Rect value;
+  uint uVar1;
+  float fVar2;
+  float fVar3;
+  int iVar4;
+  UISliderAds_UIIAPIcon *__this_00;
+  float extraout_r0;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  UIScroller *pUVar5;
+  UnityEngine_Rect *pUVar6;
+  void *pvVar7;
+  int index;
+  uint in_fpscr;
+  float fVar8;
+  float extraout_s0;
+  undefined4 uVar9;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  float fVar10;
+  float extraout_s2;
+  undefined4 uVar11;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 uVar12;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float fVar13;
+  float fVar14;
+  void *pvStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
   
-  iVar7 = iRame1a00019;
-  puStack_20 = auStack_18;
-  uVar5 = ((int)__this >> 0xb) * 4;
-  uStack_1c = 0x43b73a;
-  puVar10 = auStack_28;
-  coprocessor_function(0,8,0,in_cr0,in_cr1,in_cr13);
-  if (SBORROW4(in_r2,3)) {
-    UNRECOVERED_JUMPTABLE = unaff_r5 + unaff_lr;
-    coprocessor_function(0,0,0,in_cr0,in_cr15,in_cr0);
-    iVar7 = unaff_lr + unaff_r8 * 8;
-    *(int *)iVar7 = iVar7;
-    iVar6 = (int)(char)in_r2 >> 0x20;
-    iVar9 = (int)(unaff_r5 + ((int)__this >> 0xb)) >> 0x1f;
+  uVar1 = (uint)bRam00e72e3b;
+  if (uVar1 == 0) {
+    func_0x00b9583c(0x2e2e);
+    uVar1 = 0xa381d7;
+    method = (void *)0x1;
+    bRam00e72e3b = 1;
   }
-  else {
-    puVar10 = &uStack00000038;
-    coprocessor_function(0,7,1,in_cr0,in_cr0,in_cr11);
-    UNRECOVERED_JUMPTABLE = (code *)(iRame1a00019 + -0x4c);
-    in_r2 = iRame1a00011;
-    iVar6 = iRame1a00015;
-    unaff_r5 = pcRame1a0000d;
-    iVar9 = iRame1a0001d;
-    if (CARRY4((uint)pcRame1a0000d,uVar5) && pcRame1a0000d + uVar5 != (code *)0x0) {
-      if (CARRY4((uint)pcRame1a0000d,uVar5) && pcRame1a0000d + uVar5 != (code *)0x0) {
-        iVar6 = unaff_lr + (in_r12 >> 1);
-        *(int *)iVar6 = iVar6;
-        coprocessor_loadlong(0,in_cr6,iVar7 + -0x38);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
+  pUVar5 = __this->m_scroller;
+  if (pUVar5 == (UIScroller *)0x0) {
+    func_0x00bbf674(uVar1,method);
+  }
+  (**(code **)((int)pUVar5->klass + 0xe4))(pUVar5,*(undefined4 *)((int)pUVar5->klass + 0xe8));
+  pUVar6 = &__this->m_showRect;
+  fVar2 = (float)func_0x00ae9138(pUVar6,0);
+  fVar3 = (float)func_0x00ae92b8(pUVar6,0);
+  pvVar7 = __this->m_IAPIcons;
+  if (pvVar7 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar7,_DAT_00e697b0);
+  if (0 < iVar4) {
+    index = 0;
+    do {
+      pvVar7 = __this->m_IAPIcons;
+      if (pvVar7 == (void *)0x0) {
+        func_0x00bbf674();
       }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
+      __this_00 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                            (pvVar7,index,_DAT_00e697b4);
+      pUVar5 = __this->m_scroller;
+      if (pUVar5 == (UIScroller *)0x0) {
+        func_0x00bbf674();
+        fVar13 = fRam00000070;
+        pUVar5 = __this->m_scroller;
+        pvVar7 = extraout_r1_00;
+        if (pUVar5 == (UIScroller *)0x0) {
+          func_0x00bbf674();
+          pUVar5 = (UIScroller *)0x0;
+          pvVar7 = extraout_r1_01;
+        }
+      }
+      else {
+        fVar13 = pUVar5->m_Spacing;
+        pvVar7 = extraout_r1;
+      }
+      UIScroller::get_ScrollerPos(pUVar5,pvVar7);
+      fVar8 = (float)VectorSignedToFloat(index,(byte)(in_fpscr >> 0x16) & 3);
+      fVar10 = (float)VectorSignedToFloat(__this->m_IconHeight,(byte)(in_fpscr >> 0x16) & 3);
+      pvVar7 = (void *)(__this->m_showRect).m_XMin;
+      fVar10 = fVar10 * -0.5;
+      fVar13 = ((fVar2 + fVar3 + -80.0) - fVar8 * fVar13) + extraout_r0;
+      fVar14 = fVar13 + fVar10;
+      uVar9 = extraout_s1;
+      fVar8 = extraout_s3;
+      if (__this_00 == (UISliderAds_UIIAPIcon *)0x0) {
+        func_0x00bbf674();
+        fVar13 = extraout_s0;
+        uVar9 = extraout_s1_00;
+        fVar10 = extraout_s2;
+        fVar8 = extraout_s3_00;
+      }
+      clip_rect.m_YMin = (float)uVar9;
+      clip_rect.m_XMin = fVar13;
+      clip_rect.m_Width = fVar10;
+      clip_rect.m_Height = fVar8;
+      UISliderAds.UIIAPIcon::SetClip(__this_00,clip_rect,pvVar7);
+      fVar13 = (float)func_0x00ae9118(pUVar6,0);
+      uVar11 = VectorSignedToFloat(__this->m_IconWidth,(byte)(in_fpscr >> 0x16) & 3);
+      uVar9 = VectorSignedToFloat(__this->m_IconHeight,(byte)(in_fpscr >> 0x16) & 3);
+      uStack_4c = 0;
+      uStack_50 = 0;
+      uStack_54 = 0;
+      pvStack_58 = (void *)0x0;
+      func_0x00ae90c0(&pvStack_58,fVar13 + 10.0,fVar14,uVar11,uVar9,0);
+      uVar9 = extraout_s0_00;
+      uVar11 = extraout_s1_01;
+      uVar12 = extraout_s2_00;
+      fVar13 = extraout_s3_01;
+      if (__this_00 == (UISliderAds_UIIAPIcon *)0x0) {
+        func_0x00bbf674();
+        uVar9 = extraout_s0_01;
+        uVar11 = extraout_s1_02;
+        uVar12 = extraout_s2_01;
+        fVar13 = extraout_s3_02;
+      }
+      value.m_YMin = (float)uVar11;
+      value.m_XMin = (float)uVar9;
+      value.m_Width = (float)uVar12;
+      value.m_Height = fVar13;
+      UISliderAds.UIIAPIcon::set_Rect(__this_00,value,pvStack_58);
+      index = index + 1;
+    } while (iVar4 != index);
   }
-  iVar7 = coprocessor_movefromRt(10,1,0,in_cr10,in_cr2);
-  coprocessor_load(0,in_cr10,iVar9 + 0x14);
-  *(int *)(puVar10 + 0x20) = in_r2;
-  uVar3 = *(undefined2 *)(iVar6 + 0x18);
-  uVar4 = *(ushort *)(iVar7 + 0x18);
-  *(ushort *)(uVar4 + 0xc) = uVar4;
-  *(undefined2 *)(iVar6 + 0xc) = uVar3;
-  *(ushort *)(iVar7 + 0xc) = uVar4;
-  *(undefined2 *)(uVar4 + 0x2a) = uVar3;
-  cVar1 = unaff_r5[2];
-  uVar5 = (uint)(byte)cVar1;
-  iVar7 = (*unaff_r5)(in_s8 + in_s0,uVar5 << 2);
-  bVar2 = *(byte *)(uVar5 + 0xb);
-  *(ushort *)(iVar7 >> 0x20) = (ushort)(byte)cVar1;
-  *(code *)((iVar7 >> 0x20) + 0x19) = cVar1;
-  uVar8 = (uint)*(byte *)((uint)bVar2 + iVar6 * 4 + -0x84);
-  *(undefined4 *)(puVar10 + -4) = 0x43e8f6;
-  *(undefined1 **)(puVar10 + -8) = puVar10;
-  *(undefined4 *)(puVar10 + -0xc) = extraout_r12;
-  *(uint *)(puVar10 + -0x10) = uVar5 << 2;
-  coprocessor_moveto(0,0,2,unaff_r5,in_cr9,in_cr0);
-  iVar7 = ((extraout_r2 & 0x7fffffff) >> 0x17 | extraout_r2 << 9) + 0x43d2a5;
-  puVar11 = puVar10 + 0x10;
-  *(uint *)(puVar10 + 0x10) = uVar8;
-  bVar12 = iVar7 < 0;
-  while (!bVar12) {
-    uVar8 = 0xeb1d55a1;
-    *(undefined4 *)(puVar11 + -4) = 0x43fff2;
-    *(undefined1 **)(puVar11 + -8) = puVar11;
-    *(undefined4 *)(puVar11 + -0xc) = extraout_r12;
-    *(undefined4 *)(puVar11 + -0x10) = 0xeb1d55a1;
-    puVar11 = puVar11 + -0x10;
-    iVar7 = -0x538b;
-    uRamffffac75 = 0x75;
-    uRamffff58ea = 0xffffac75;
-    bVar12 = true;
-  }
-  UNRECOVERED_JUMPTABLE = (code *)((int)UNRECOVERED_JUMPTABLE * 0x800 + 0x30);
-                    /* WARNING: Could not recover jumptable at 0x0043ffc0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(iVar7,UNRECOVERED_JUMPTABLE,uVar5 << 6,uVar8 << 2);
   return;
 }

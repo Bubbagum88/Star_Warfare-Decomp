@@ -7,7 +7,5 @@
 int GameUI::get_UIStatus(GameUI *__this,void *method)
 
 {
-  do {
-    *(short *)((int)method + 0x38) = (short)((int)__this >> 7);
-  } while( true );
+  return __this->mUIStatus;
 }

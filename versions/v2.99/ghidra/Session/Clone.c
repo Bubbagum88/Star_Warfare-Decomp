@@ -2,32 +2,30 @@
 // Il2CppObject* Session__Clone (Session_o* __this, const MethodInfo* method);
 // RVA 0x1cf840
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * Session::Clone(Session *__this,void *method)
 
 {
-  int extraout_r1;
-  int in_r3;
-  int unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  float in_s0;
-  undefined4 in_s1;
-  float in_s2;
-  float in_s6;
-  float in_s14;
-  undefined1 *puStack00000000;
-  undefined4 uStack00000004;
-  undefined1 uStack00000008;
+  Session *__this_00;
+  void *method_00;
+  System_Net_Sockets_Socket *cliSock;
+  int iVar1;
   
-  coprocessor_store(0xc,in_cr8,unaff_r4 + 0x1c0);
-  puStack00000000 = &uStack00000008;
-  coprocessor_loadlong(0,in_cr0,(in_r3 << 7 & (uint)method) + 0x314);
-  uStack00000004 = 0x1df602;
-  func_0x004ee670(-2.125 / in_s6,in_s1,in_s2 + in_s0 * in_s14);
-  *(int *)(extraout_r1 * 0x800) = extraout_r1 << 10;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72479 == '\0') {
+    func_0x00b9583c(0x24b2);
+    method = (void *)0x1;
+    cRam00e72479 = '\x01';
+  }
+  cliSock = __this->_cliSock;
+  iVar1 = __this->_datagramLength;
+  __this_00 = (Session *)func_0x00bcd2dc(_DAT_00e65a78,method);
+  _ctor(__this_00,cliSock,iVar1,method_00);
+  iVar1 = __this->_exitType;
+  if (__this_00 == (Session *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00->_exitType = iVar1;
+  return __this_00;
 }

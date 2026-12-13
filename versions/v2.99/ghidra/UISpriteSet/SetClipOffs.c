@@ -2,6 +2,7 @@
 // void UISpriteSet__SetClipOffs (UISpriteSet_o* __this, int32_t index, UnityEngine_Vector2_o clip_offs, const MethodInfo* method);
 // RVA 0x51bd58
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISpriteSet::SetClipOffs
@@ -9,64 +10,75 @@ void UISpriteSet::SetClipOffs
 
 {
   int iVar1;
+  UISpriteX *__this_00;
   void *pvVar2;
   undefined4 uVar3;
-  uint uVar4;
-  undefined4 in_r3;
-  int unaff_r4;
-  int unaff_r5;
-  int unaff_r6;
-  int *piVar5;
-  int *unaff_r8;
-  int *unaff_r10;
-  undefined4 uStack_14;
+  int iVar4;
+  System_Collections_ArrayList *pSVar5;
+  float extraout_s0;
+  float extraout_s1;
+  UnityEngine_Vector2 clip_offs_00;
+  float extraout_s1_00;
+  float extraout_s1_01;
+  float extraout_s1_02;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
   
-  uStack_14 = in_r3;
+  if (cRam00e7317c == '\0') {
+    func_0x00b9583c(0x2ec9);
+    cRam00e7317c = '\x01';
+  }
+  iVar4 = 0;
   do {
-    Sprite::set_ScaleWithInt((Sprite *)__this,SUB41(index,0),method);
-    unaff_r6 = unaff_r6 + 1;
-    piVar5 = *(int **)(unaff_r5 + 8);
-    if (piVar5 == (int *)0x0) {
+    pSVar5 = __this->m_Sprite;
+    if (pSVar5 == (System_Collections_ArrayList *)0x0) {
       func_0x00bbf674();
     }
-    iVar1 = (**(code **)(*piVar5 + 0x16c))(piVar5,*(undefined4 *)(*piVar5 + 0x170));
-    if (iVar1 <= unaff_r6) {
+    iVar1 = (**(code **)((int)pSVar5->klass + 0x16c))
+                      (pSVar5,*(undefined4 *)((int)pSVar5->klass + 0x170));
+    if (iVar1 <= iVar4) {
       return;
     }
-    piVar5 = *(int **)(unaff_r5 + 8);
-    if (piVar5 == (int *)0x0) {
+    pSVar5 = __this->m_Sprite;
+    if (pSVar5 == (System_Collections_ArrayList *)0x0) {
       func_0x00bbf674();
     }
-    __this = (UISpriteSet *)
-             (**(code **)(*piVar5 + 0x15c))(piVar5,unaff_r6,*(undefined4 *)(*piVar5 + 0x160));
-    if ((Sprite *)__this == (Sprite *)0x0) {
-      func_0x00bbf674();
-LAB_0052c390:
-      __this = (UISpriteSet *)0x0;
+    __this_00 = (UISpriteX *)
+                (**(code **)((int)pSVar5->klass + 0x15c))
+                          (pSVar5,iVar4,*(undefined4 *)((int)pSVar5->klass + 0x160));
+    clip_offs_00.y = extraout_s1;
+    clip_offs_00.x = extraout_s0;
+    if (__this_00 == (UISpriteX *)0x0) {
+      clip_offs_00.x = (float)func_0x00bbf674();
+      clip_offs_00.y = extraout_s1_02;
+LAB_0052bef0:
+      __this_00 = (UISpriteX *)0x0;
     }
     else {
-      pvVar2 = ((Sprite *)__this)->klass;
-      uVar4 = (uint)*(byte *)(*unaff_r10 + 0xac);
-      if ((*(byte *)((int)pvVar2 + 0xac) < uVar4) ||
-         (*(int *)(*(int *)((int)pvVar2 + 0x58) + uVar4 * 4 + -4) != *unaff_r10)) {
-        func_0x00bec858(&uStack_14,*(undefined4 *)((int)pvVar2 + 0x18));
-        uVar3 = func_0x00bc0478(uStack_14);
+      pvVar2 = __this_00->klass;
+      if (((uint)*(byte *)((int)pvVar2 + 0xac) < (uint)*(byte *)(_DAT_00e653fc + 0xac)) ||
+         (*(int *)(*(int *)((int)pvVar2 + 0x58) + (uint)*(byte *)(_DAT_00e653fc + 0xac) * 4 + -4) !=
+          _DAT_00e653fc)) {
+        func_0x00bec858(&uStack_2c,*(undefined4 *)((int)pvVar2 + 0x18));
+        uVar3 = func_0x00bc0478(uStack_2c);
         func_0x00bbf534(uVar3,0);
-        func_0x00bf260c(&uStack_14);
-        func_0x00bbf674();
+        func_0x00bf260c(&uStack_2c);
+        clip_offs_00.x = (float)func_0x00bbf674();
+        clip_offs_00.y = extraout_s1_00;
       }
-      uVar4 = (uint)*(byte *)(*unaff_r8 + 0xac);
-      if ((*(byte *)((int)((Sprite *)__this)->klass + 0xac) < uVar4) ||
-         (*(int *)(*(int *)((int)((Sprite *)__this)->klass + 0x58) + uVar4 * 4 + -4) != *unaff_r8))
-      {
-        func_0x00bec858();
-        uVar3 = func_0x00bc0478(unaff_r4);
+      pvVar2 = __this_00->klass;
+      if (((uint)*(byte *)((int)pvVar2 + 0xac) < (uint)*(byte *)(_DAT_00e653fc + 0xac)) ||
+         (*(int *)(*(int *)((int)pvVar2 + 0x58) + (uint)*(byte *)(_DAT_00e653fc + 0xac) * 4 + -4) !=
+          _DAT_00e653fc)) {
+        func_0x00bec858(&uStack_28,*(undefined4 *)((int)pvVar2 + 0x18));
+        uVar3 = func_0x00bc0478(uStack_28);
         func_0x00bbf534(uVar3,0);
-        func_0x00bf260c();
-        goto LAB_0052c390;
+        clip_offs_00.x = (float)func_0x00bf260c(&uStack_28);
+        clip_offs_00.y = extraout_s1_01;
+        goto LAB_0052bef0;
       }
     }
-    method = (void *)0x0;
-    index = unaff_r4;
+    UISpriteX::SetClipOffs(__this_00,index,clip_offs_00,method);
+    iVar4 = iVar4 + 1;
   } while( true );
 }

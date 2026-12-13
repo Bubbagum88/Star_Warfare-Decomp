@@ -7,13 +7,19 @@
 void CoopBattleHUD::UpdateEnergy(CoopBattleHUD *__this,void *method)
 
 {
-  int unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr5;
+  UserStateUI *pUVar1;
+  int iVar2;
+  UserState *__this_00;
   
-  coprocessor_movefromRt(10,1,1,in_cr0,in_cr5);
-  coprocessor_load(0,in_cr5,unaff_r4 + 0x300);
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  pUVar1 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  __this_00 = __this->userState;
+  if (__this_00 == (UserState *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = UserState::get_Enegy(__this_00,(void *)0x0);
+  if (pUVar1 == (UserStateUI *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1->mAmmo = iVar2;
+  return;
 }

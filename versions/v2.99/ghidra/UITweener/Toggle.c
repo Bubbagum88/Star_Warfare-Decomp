@@ -2,19 +2,44 @@
 // void UITweener__Toggle (UITweener_o* __this, const MethodInfo* method);
 // RVA 0x5273dc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITweener::Toggle(UITweener *__this,void *method)
 
 {
-  char in_ZR;
+  float extraout_r0;
+  code *pcVar1;
+  undefined4 uVar2;
+  float fVar3;
   
-  if (in_ZR != '\0') {
-    *(void **)((int)__this * 2) = method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e731bd == '\0') {
+    func_0x00b9583c(0x2f0f);
+    method = (void *)0x1;
+    cRam00e731bd = '\x01';
   }
-  uRam00000000 = 0;
+  fVar3 = __this->mFactor;
+  get_amountPerDelta(__this,method);
+  if (fVar3 <= 0.0) {
+    if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    fVar3 = ABS(extraout_r0);
+  }
+  else {
+    fVar3 = -extraout_r0;
+  }
+  __this->mAmountPerDelta = fVar3;
+  if (pcRam00e74c7c == (code *)0x0) {
+    pcVar1 = (code *)func_0x00bebd04(&UNK_00c4556c);
+    if (pcVar1 == (code *)0x0) {
+      uVar2 = func_0x00bc07f0(&UNK_00c4556c);
+      func_0x00bbf534(uVar2,0);
+    }
+    pcRam00e74c7c = pcVar1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00919858. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*pcRam00e74c7c)(__this,1);
   return;
 }

@@ -2,33 +2,59 @@
 // void UIPanel__set_debugInfo (UIPanel_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x417ba0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPanel::set_debugInfo(UIPanel *__this,int value,void *method)
 
 {
-  undefined2 uVar1;
-  int in_r3;
-  int unaff_r4;
-  int unaff_r6;
+  UIWidget *__this_00;
+  UnityEngine_GameObject *go;
+  void *pvVar1;
+  int i;
+  int value_00;
+  int iVar2;
   
-  uVar1 = SUB42(__this,0);
-  *(undefined2 *)(unaff_r6 + 0x2e) = uVar1;
-  _UNK_00428c2c = (undefined2)(unaff_r4 << 2);
-  *(undefined2 *)(unaff_r6 + 0x2c) = _UNK_00428c2c;
-  _UNK_00428c2e = uVar1;
-                    /* WARNING: Read-only address (ram,0x00428c2e) is written */
-                    /* WARNING: Read-only address (ram,0x00428c2c) is written */
-  *(undefined2 *)&(__this->mClipRange).w = uVar1;
-  *(undefined2 *)((int)&(__this->mClipRange).z + 2) = uVar1;
-  uVar1 = (undefined2)(unaff_r4 << 2);
-  *(undefined2 *)(unaff_r6 + 0x22) = uVar1;
-  *(short *)(in_r3 + 0x20) = (short)unaff_r4;
-  *(short *)(in_r3 + 0x1e) = (short)unaff_r4;
-  *(undefined2 *)(unaff_r4 + 0x1c) = uVar1;
-  *(undefined2 *)(unaff_r4 + 0x1a) = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = (void *)value;
+  if (cRam00e72dc2 == '\0') {
+    func_0x00b9583c(0x2dbb);
+    pvVar1 = (void *)0x1;
+    cRam00e72dc2 = '\x01';
+  }
+  if (__this->mDebugInfo != value) {
+    __this->mDebugInfo = value;
+    pvVar1 = get_drawCalls(__this,pvVar1);
+    value_00 = 0x3d;
+    if (__this->mDebugInfo == 2) {
+      value_00 = 0x3c;
+    }
+    if (pvVar1 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = *(int *)((int)pvVar1 + 0xc);
+    if (0 < iVar2) {
+      i = 0;
+      do {
+        if (pvVar1 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        __this_00 = BetterList<UIWidget>::get_Item(pvVar1,i,_DAT_00e696a8);
+        if (__this_00 == (UIWidget *)0x0) {
+          func_0x00bbf674();
+        }
+        go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_00,(void *)0x0);
+        if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        NGUITools::SetActiveSelf((void *)0x0,go,false,(void *)0x0);
+        if (go == (UnityEngine_GameObject *)0x0) {
+          func_0x00bbf674();
+        }
+        UnityEngine.Object::set_hideFlags((UnityEngine_Object *)go,value_00,(void *)0x0);
+        NGUITools::SetActiveSelf((void *)0x0,go,true,(void *)0x0);
+        i = i + 1;
+      } while (iVar2 != i);
+    }
+  }
+  return;
 }

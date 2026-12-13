@@ -2,12 +2,11 @@
 // void TimeManager__ResyncClock (TimeManager_o* __this, const MethodInfo* method);
 // RVA 0x189e10
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TimeManager::ResyncClock(TimeManager *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->resetClock = true;
+  return;
 }

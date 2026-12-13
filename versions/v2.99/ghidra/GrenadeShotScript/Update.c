@@ -2,12 +2,34 @@
 // void GrenadeShotScript__Update (GrenadeShotScript_o* __this, const MethodInfo* method);
 // RVA 0x16a2ac
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GrenadeShotScript::Update(GrenadeShotScript *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bool bVar1;
+  float extraout_r0;
+  void *method_00;
+  Timer *pTVar2;
+  TimerInfo *pTVar3;
+  
+  if (__this->explodeTimer == (Timer *)0x0) {
+    return;
+  }
+  bVar1 = Timer::Ready(__this->explodeTimer,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  Explode(__this,method_00);
+  pTVar2 = __this->explodeTimer;
+  if (pTVar2 == (Timer *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar3 = pTVar2->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar3 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar3->lastDoTime = extraout_r0;
+  return;
 }

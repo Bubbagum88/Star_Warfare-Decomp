@@ -7,7 +7,5 @@
 int UIScroller::get_MinSpeed(UIScroller *__this,void *method)
 
 {
-  int unaff_r6;
-  
-  return (uint)*(ushort *)(*(byte *)(unaff_r6 + 0x18) + 0x3e);
+  return __this->m_MinSpeed;
 }

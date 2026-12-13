@@ -2,7 +2,7 @@
 // float Interpolate__EaseOutSine (Il2CppObject* __this, float start, float distance, float elapsedTime, float duration, const MethodInfo* method);
 // RVA 0x1f5590
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Interpolate::EaseOutSine
@@ -10,16 +10,29 @@ float Interpolate::EaseOutSine
                 void *method)
 
 {
-  int *piVar1;
-  int unaff_r4;
-  int unaff_r9;
-  undefined4 in_cr0;
+  float fVar1;
+  float in_r2;
+  float in_r3;
+  float extraout_s0;
+  float extraout_s1;
+  float extraout_s2;
+  float extraout_s3;
+  float in_stack_00000000;
   
-  *(char *)(unaff_r4 + 2) = (char)unaff_r4;
-  piVar1 = piRam3fc90fe7;
-  *piRam3fc90fe7 = unaff_r4 >> 1;
-  piVar1[1] = unaff_r4 >> 1;
-  coprocessor_store(0,in_cr0,unaff_r9 + 0x20c);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72514 == '\0') {
+    func_0x00b9583c(0x16a4);
+    cRam00e72514 = '\x01';
+    start = extraout_s0;
+    distance = extraout_s1;
+    elapsedTime = extraout_s2;
+    duration = extraout_s3;
+  }
+  if (in_stack_00000000 < in_r3) {
+    in_r3 = in_stack_00000000;
+  }
+  if (((*(byte *)(_DAT_00e643b4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0)) {
+    func_0x00ba83b8(start,distance,elapsedTime,duration);
+  }
+  fVar1 = (float)func_0x00112a00((in_r3 / in_stack_00000000) * 1.5707964);
+  return fVar1 * in_r2 + (float)method;
 }

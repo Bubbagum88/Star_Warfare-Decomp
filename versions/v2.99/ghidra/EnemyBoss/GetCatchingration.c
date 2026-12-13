@@ -2,15 +2,13 @@
 // float EnemyBoss__GetCatchingration (EnemyBoss_o* __this, const MethodInfo* method);
 // RVA 0x226e48
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float EnemyBoss::GetCatchingration(EnemyBoss *__this,void *method)
 
 {
-  int unaff_r6;
+  float extraout_r0;
   
-  *(int *)(unaff_r6 << 0x1d) = unaff_r6 << 0x1d;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  return extraout_r0 - __this->lastCatchingTime;
 }

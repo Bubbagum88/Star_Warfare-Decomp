@@ -2,12 +2,10 @@
 // void PVPRewardInfo___ctor (PVPRewardInfo_o* __this, const MethodInfo* method);
 // RVA 0x326378
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PVPRewardInfo::_ctor(PVPRewardInfo *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

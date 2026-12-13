@@ -2,12 +2,10 @@
 // int32_t Enemy__get_HP (Enemy_o* __this, const MethodInfo* method);
 // RVA 0x21799c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int Enemy::get_HP(Enemy *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->hp;
 }

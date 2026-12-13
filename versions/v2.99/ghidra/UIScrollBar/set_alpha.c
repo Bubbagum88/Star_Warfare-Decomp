@@ -2,58 +2,99 @@
 // void UIScrollBar__set_alpha (UIScrollBar_o* __this, float value, const MethodInfo* method);
 // RVA 0x425cc0
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Instruction at (ram,0x0043684c) overlaps instruction at (ram,0x0043684a)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIScrollBar::set_alpha(UIScrollBar *__this,float value,void *method)
 
 {
-  int iVar1;
-  undefined4 in_r2;
-  int in_r3;
-  uint unaff_r4;
-  int unaff_r5;
-  int *unaff_r6;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  undefined4 unaff_lr;
-  undefined4 in_cr3;
-  undefined4 in_cr15;
-  undefined1 uStack00000060;
-  undefined1 auStack_90 [128];
+  bool bVar1;
+  UnityEngine_GameObject *pUVar2;
+  float extraout_r0;
+  float extraout_r0_00;
+  code *pcVar3;
+  undefined4 uVar4;
+  UISprite *pUVar5;
+  float extraout_s0;
+  float fVar6;
+  float extraout_s0_00;
   
-  puVar2 = auStack_90 + 0x80;
-  coprocessor_moveto(10,3,7,unaff_lr,in_cr3,in_cr15);
-  *unaff_r6 = -0x1db4afb8;
-  unaff_r6[1] = (int)method;
-  unaff_r6[2] = in_r3;
-  unaff_r6[3] = unaff_r4;
-  unaff_r6[4] = unaff_r5;
-  unaff_r6[5] = (int)unaff_r6;
-  iVar1 = unaff_r4 + ((unaff_r4 & 0x40000000) != 0) + 0xf892d412;
-  *unaff_r6 = iVar1;
-  unaff_r6[1] = (int)method;
-  unaff_r6[2] = unaff_r4;
-  unaff_r6[3] = (int)unaff_r6;
-  if (iVar1 == 0) {
-    fRam00000070 = value;
-    pvRam0000004c = method;
-    uRam00000050 = in_r2;
-    iRam00000054 = unaff_r4 << 2;
-    uRam00000058 = 0;
+  if (cRam00e72e1f == '\0') {
+    value = (float)func_0x00b9583c(0x2e13);
+    cRam00e72e1f = '\x01';
+  }
+  pUVar5 = __this->mFG;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8(value);
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar5 = __this->mFG;
+    fVar6 = extraout_s0;
+    if (pUVar5 == (UISprite *)0x0) {
+      fVar6 = (float)func_0x00bbf674();
+    }
+    UIWidget::set_alpha((UIWidget *)pUVar5,fVar6,method);
+    pUVar5 = __this->mFG;
+    if (pUVar5 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar2 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar5,(void *)0x0);
+    pUVar5 = __this->mFG;
+    if (pUVar5 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    UIWidget::get_alpha((UIWidget *)pUVar5,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    NGUITools::SetActiveSelf((void *)0x0,pUVar2,0.001 < extraout_r0,(void *)0x0);
+  }
+  pUVar5 = __this->mBG;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (bVar1) {
+    pUVar5 = __this->mBG;
+    fVar6 = extraout_s0_00;
+    if (pUVar5 == (UISprite *)0x0) {
+      fVar6 = (float)func_0x00bbf674();
+    }
+    UIWidget::set_alpha((UIWidget *)pUVar5,fVar6,method);
+    pUVar5 = __this->mBG;
+    if (pUVar5 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar2 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)pUVar5,(void *)0x0);
+    pUVar5 = __this->mBG;
+    if (pUVar5 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    UIWidget::get_alpha((UIWidget *)pUVar5,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    if (pUVar2 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674(0,0,0.001 < extraout_r0_00,0);
+    }
+    if (pcRam00e74e08 == (code *)0x0) {
+      pcVar3 = (code *)func_0x00bebd04(&UNK_00c46779);
+      if (pcVar3 == (code *)0x0) {
+        uVar4 = func_0x00bc07f0(&UNK_00c46779);
+        func_0x00bbf534(uVar4,0);
+      }
+      pcRam00e74e08 = pcVar3;
+    }
+                    /* WARNING: Could not recover jumptable at 0x00923cc8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*pcRam00e74e08)(pUVar2,0.001 < extraout_r0_00);
     return;
   }
-  if (((unaff_r4 & 0x3fffffff) == 0) || ((unaff_r4 & 0x3fffffff) == 0)) {
-    puVar2 = &uStack00000060;
-  }
-  *(undefined4 *)(puVar2 + -4) = 0x43684e;
-  *(undefined1 **)(puVar2 + -8) = puVar2;
-  *(undefined4 *)(puVar2 + -0xc) = in_r12;
-  *(uint *)(puVar2 + -0x10) = unaff_r4;
-  *(uint *)(puVar2 + -0x14) = unaff_r4 << 2;
-  *(undefined4 *)(puVar2 + -0x18) = in_r2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

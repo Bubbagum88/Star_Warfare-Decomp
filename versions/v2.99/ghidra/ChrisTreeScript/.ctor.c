@@ -2,16 +2,22 @@
 // void ChrisTreeScript___ctor (ChrisTreeScript_o* __this, const MethodInfo* method);
 // RVA 0x256b5c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ChrisTreeScript::_ctor(ChrisTreeScript *__this,void *method)
 
 {
-  undefined4 in_r2;
-  undefined4 *in_r3;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
   
-  *in_r3 = in_r2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fStack_18 = 0.0;
+  fStack_1c = 0.0;
+  fStack_20 = 0.0;
+  func_0x00ae7d38(&fStack_20,0,0,0x42480000,0);
+  (__this->rotationSpeed).x = fStack_20;
+  (__this->rotationSpeed).y = fStack_1c;
+  (__this->rotationSpeed).z = fStack_18;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

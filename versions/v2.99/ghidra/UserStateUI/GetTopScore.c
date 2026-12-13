@@ -2,19 +2,23 @@
 // int32_t UserStateUI__GetTopScore (UserStateUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1904
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UserStateUI::GetTopScore(UserStateUI *__this,void *method)
 
 {
-  int in_r3;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  VSBattleInformation *pVVar1;
+  TopScore *pTVar2;
+  undefined8 uVar3;
   
-  *(short *)method = (short)__this;
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(short *)((in_r3 >> 0x20) + 0x24) = (short)((uint)__this >> ((uint)__this & 0xff));
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar3 = CONCAT44(method,__this);
+  pVVar1 = __this->mVSBattleInformation;
+  if (pVVar1 == (VSBattleInformation *)0x0) {
+    uVar3 = func_0x00bbf674();
+  }
+  pTVar2 = pVVar1-><TopScore>k__BackingField;
+  if (pTVar2 == (TopScore *)0x0) {
+    func_0x00bbf674((int)uVar3,(int)((ulonglong)uVar3 >> 0x20));
+  }
+  return pTVar2->score;
 }

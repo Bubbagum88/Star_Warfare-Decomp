@@ -2,12 +2,14 @@
 // void RocketLauncher___ctor (RocketLauncher_o* __this, const MethodInfo* method);
 // RVA 0x1b63a0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void RocketLauncher::_ctor(RocketLauncher *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->rocketFlySpeed = 16.0;
+  Weapon::_ctor((Weapon *)__this,(void *)0x0);
+  __this->maxCapacity = 9999;
+  __this-><IsSelectedForBattle>k__BackingField = false;
+  return;
 }

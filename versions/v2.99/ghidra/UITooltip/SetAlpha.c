@@ -7,27 +7,46 @@
 void UITooltip::SetAlpha(UITooltip *__this,float val,void *method)
 
 {
-  void *in_r2;
-  int *piVar1;
-  void *in_r3;
-  int *unaff_r4;
-  void *unaff_r5;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr10;
+  undefined4 uVar1;
+  void *pvVar2;
+  UIWidget *__this_00;
+  uint uVar3;
+  uint uVar4;
+  UnityEngine_Color value;
+  undefined1 extraout_var [12];
+  void *apvStack_34 [4];
   
-  __this->klass = in_r2;
-  __this->monitor = in_r3;
-  __this->m_CachedPtr = unaff_r5;
-  piVar1 = (int *)*unaff_r4;
-  *piVar1 = (int)piVar1 << 2;
-  piVar1[1] = (int)(unaff_r4 + 2);
-  piVar1[2] = (int)unaff_r5;
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr10);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
+  pvVar2 = __this->mWidgets;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  uVar3 = *(uint *)((int)pvVar2 + 0xc);
+  if (0 < (int)uVar3) {
+    uVar4 = 0;
+    do {
+      pvVar2 = __this->mWidgets;
+      if (pvVar2 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      if (*(uint *)((int)pvVar2 + 0xc) <= uVar4) {
+        uVar1 = func_0x00bc04b4();
+        func_0x00bbf534(uVar1,0);
+      }
+      __this_00 = *(UIWidget **)((int)pvVar2 + uVar4 * 4 + 0x10);
+      if (__this_00 == (UIWidget *)0x0) {
+        func_0x00bbf674();
+      }
+      value = UIWidget::get_color((UIWidget *)apvStack_34,__this_00);
+      pvVar2 = apvStack_34[0];
+      if (__this_00 == (UIWidget *)0x0) {
+        value.r = (float)func_0x00bbf674();
+        value.g = (float)extraout_var._0_4_;
+        value.b = (float)extraout_var._4_4_;
+        value.a = (float)extraout_var._8_4_;
+      }
+      UIWidget::set_color(__this_00,value,pvVar2);
+      uVar4 = uVar4 + 1;
+    } while (uVar3 != uVar4);
+  }
   return;
 }

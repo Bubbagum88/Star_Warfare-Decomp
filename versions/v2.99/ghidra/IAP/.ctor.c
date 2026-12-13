@@ -2,4 +2,10 @@
 // void IAP___ctor (IAP_o* __this, const MethodInfo* method);
 // RVA 0x172178
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void IAP::_ctor(IAP *__this,void *method)
+
+{
+  return;
+}

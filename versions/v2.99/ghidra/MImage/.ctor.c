@@ -2,24 +2,10 @@
 // void MImage___ctor (MImage_o* __this, const MethodInfo* method);
 // RVA 0x29e108
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MImage::_ctor(MImage *__this,void *method)
 
 {
-  int in_r12;
-  
-  *(undefined4 *)(*(int *)(in_r12 + -4) + *(int *)(in_r12 + -0x10)) =
-       *(undefined4 *)(in_r12 + -0x18);
-  uRam00000070 = 0x34c;
-  uRam00000074 = 0x34c;
-  *(int *)(in_r12 + -0x1c) = *(int *)(in_r12 + -4);
-  *(undefined4 *)(in_r12 + -0x20) = *(undefined4 *)(in_r12 + -8);
-  *(undefined4 *)(in_r12 + -0x24) = *(undefined4 *)(in_r12 + -0xc);
-  *(undefined4 *)(in_r12 + -0x28) = *(undefined4 *)(in_r12 + -0x10);
-  *(undefined4 *)(in_r12 + -0x2c) = *(undefined4 *)(in_r12 + -0x14);
-  *(int *)(in_r12 + -0x30) = *(int *)(in_r12 + -4) << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

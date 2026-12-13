@@ -2,12 +2,10 @@
 // int32_t UserStateUI__GetPlayerSeatID (UserStateUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1974
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UserStateUI::GetPlayerSeatID(UserStateUI *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->mSeatId;
 }

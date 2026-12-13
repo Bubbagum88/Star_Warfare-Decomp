@@ -2,32 +2,32 @@
 // System_Collections_Generic_List_BMSymbol__o* UIFont__get_symbols (UIFont_o* __this, const MethodInfo* method);
 // RVA 0x4b9d20
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x004ca25c) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIFont::get_symbols(UIFont *__this,void *method)
 
 {
-  uint unaff_r11;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  undefined4 in_cr12;
-  undefined8 unaff_d12;
-  undefined8 in_d31;
+  bool bVar1;
+  UIFont *x;
   
-  __this->klass = __this;
-  if (unaff_r11 == 0) {
-    VectorRoundHalvingAdd(unaff_d12,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  while( true ) {
+    if (cRam00e72f7f == '\0') {
+      func_0x00b9583c(0x2ca9);
+      cRam00e72f7f = '\x01';
+    }
+    x = __this->mReplacement;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+    if (!bVar1) break;
+    __this = __this->mReplacement;
+    if (__this == (UIFont *)0x0) {
+      func_0x00bbf674();
+      __this = (UIFont *)0x0;
+    }
   }
-  if (unaff_r11 < 0xffffffe8) {
-    coprocessor_movefromRt(10,1,0,in_cr8,in_cr0);
-    coprocessor_movefromRt(0xb,0,0,in_cr0,in_cr12);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->mSymbols;
 }

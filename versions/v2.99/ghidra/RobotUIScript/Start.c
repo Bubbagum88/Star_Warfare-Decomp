@@ -2,36 +2,32 @@
 // void RobotUIScript__Start (RobotUIScript_o* __this, const MethodInfo* method);
 // RVA 0x1b3ed4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void RobotUIScript::Start(RobotUIScript *__this,void *method)
 
 {
-  undefined1 *in_r2;
-  int unaff_r4;
-  undefined2 *unaff_r5;
-  undefined4 unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr8;
-  undefined4 in_cr11;
-  undefined4 in_cr13;
-  undefined4 in_cr14;
-  undefined4 unaff_s16;
-  undefined4 unaff_s17;
-  undefined1 auStack_88 [104];
-  undefined1 auStack_20 [24];
+  void *routine;
+  void *method_00;
+  Timer *pTVar1;
+  float in_s0;
+  float extraout_s0;
+  float interval;
   
-  coprocessor_moveto(0xb,2,0,unaff_lr,in_cr11,in_cr14);
-  uRame79f0000 = 0xe79f0000;
-  *in_r2 = 0;
-  *(ulonglong *)(unaff_r4 + 8) = CONCAT44(unaff_s17,unaff_s16);
-  coprocessor_load(8,in_cr8,auStack_20);
-  *unaff_r5 = 0xa00;
-  coprocessor_store(0xf,in_cr13,auStack_88);
-  coprocessor_function(0,0,1,in_cr0,in_cr1,in_cr8);
-  *(int *)(((int)method >> 2) << 5) = (int)method >> 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pTVar1 = __this->getRoomListTimer;
+  if (pTVar1 == (Timer *)0x0) {
+    in_s0 = (float)func_0x00bbf674();
+  }
+  Timer::SetTimer(pTVar1,in_s0,true,(void *)0x0);
+  pTVar1 = __this->doStatisticsTimer;
+  interval = extraout_s0;
+  if (pTVar1 == (Timer *)0x0) {
+    interval = (float)func_0x00bbf674();
+  }
+  Timer::SetTimer(pTVar1,interval,false,(void *)0x0);
+  routine = LoginUsers(__this,100,method_00);
+  UnityEngine.MonoBehaviour::StartCoroutine((UnityEngine_MonoBehaviour *)__this,routine,(void *)0x0)
+  ;
+  __this->running = true;
+  return;
 }

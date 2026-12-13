@@ -2,25 +2,19 @@
 // void FFAVersusHUDBattle___ctor (FFAVersusHUDBattle_o* __this, const MethodInfo* method);
 // RVA 0x23964c
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0024a170) */
-/* WARNING: Removing unreachable block (ram,0x00249d2e) */
-/* WARNING: Removing unreachable block (ram,0x0024a176) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FFAVersusHUDBattle::_ctor(FFAVersusHUDBattle *__this,void *method)
 
 {
-  uint unaff_r7;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
-  
-  if ((unaff_r7 & 0x3fffffff) == 0x20) {
-    coprocessor_function(0,0xb,0,in_cr7,in_cr13,in_cr8);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e63004 == '\0') {
+    func_0x00b9583c(0x12e0,0);
+    cRam00e63004 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (((*(byte *)(_DAT_00e652f4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e652f4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this->mGameUIListener = (void *)**(undefined4 **)(_DAT_00e652f4 + 0x50);
+  return;
 }

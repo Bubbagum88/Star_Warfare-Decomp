@@ -2,21 +2,88 @@
 // void Scorpion___ctor (Scorpion_o* __this, const MethodInfo* method);
 // RVA 0x1ca614
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Scorpion::_ctor(Scorpion *__this,void *method)
 
 {
-  int in_r2;
-  undefined4 unaff_r4;
-  undefined4 unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
+  undefined4 uVar1;
+  void *pvVar2;
+  float extraout_r0;
+  Timer *pTVar3;
+  uint in_fpscr;
+  float fVar4;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
+  float fStack_24;
+  float fStack_20;
+  float fStack_1c;
   
-  coprocessor_moveto(10,0,5,in_r2,in_cr1,in_cr0);
-  coprocessor_load(0,in_cr1,unaff_pc);
-  *(undefined4 *)(in_r2 + 4) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7244a == '\0') {
+    func_0x00b9583c(0x23d9);
+    method = (void *)0x1;
+    cRam00e7244a = '\x01';
+  }
+  uVar1 = _DAT_00e645ec;
+  func_0x00b89484(_DAT_00e645ec,method);
+  pvVar2 = (void *)func_0x00bd28a4(uVar1,4);
+  __this->p = pvVar2;
+  if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  if (cRam00e725ca == '\0') {
+    func_0x00b9583c(0xf76,0);
+    cRam00e725ca = '\x01';
+  }
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastReCheckPathTime = extraout_r0;
+  __this->lastAttackTime = -100.0;
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this->runAnimationName = *(void **)(*(int *)(_DAT_00e65040 + 0x50) + 0x5c);
+  __this->onhitRate = 100.0;
+  __this->lastTargetCode = -1;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->catchPlayerTargetChangeTimer = pTVar3;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->shoutAudioTimer = pTVar3;
+  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector3::get_zero(&fStack_24,(void *)0x0);
+  (__this->smoothPos).x = fStack_24;
+  (__this->smoothPos).y = fStack_20;
+  (__this->smoothPos).z = fStack_1c;
+  if (((*(byte *)(_DAT_00e6504c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  fVar4 = (float)VectorSignedToFloat(*(undefined4 *)(*(int *)(_DAT_00e6504c + 0x50) + 0x4c),
+                                     (byte)(in_fpscr >> 0x16) & 3);
+  __this->floorHeight = fVar4;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->recordTimer = pTVar3;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->gotHitAnimationCDTimer = pTVar3;
+  UnityEngine.Vector3::get_zero(&fStack_30,(void *)0x0);
+  (__this->localScale).x = fStack_30;
+  (__this->localScale).y = fStack_2c;
+  (__this->localScale).z = fStack_28;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->lastBloodEffectTimer = pTVar3;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->mSlowDownTimer = pTVar3;
+  pTVar3 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar3,(void *)0x0);
+  __this->mAimTimer = pTVar3;
+  System.Object::_ctor(__this,(void *)0x0);
+  return;
 }

@@ -9,5 +9,9 @@ void UploadOperatingInfo::_ctor
                void *method)
 
 {
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->mithrilRebirthTime = rebirthTime;
+  __this->expendDollar = expendDols;
+  __this->udid = udid;
   return;
 }

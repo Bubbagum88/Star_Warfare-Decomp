@@ -2,47 +2,46 @@
 // void UITextButton___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x5222e4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITextButton::_cctor(void *__this,void *method)
 
 {
-  int *piVar1;
-  uint *puVar2;
-  uint in_r2;
-  int *piVar3;
-  uint in_r3;
-  uint unaff_r5;
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr10;
-  undefined1 auStack_7ffffffe [2147483630];
+  undefined4 *puVar1;
+  int iVar2;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  undefined4 uStack_40;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
   
-  piVar1 = (int *)(in_r2 << 2);
-  if ((piVar1 == (int *)0x0) &&
-     (piVar1 = (int *)((in_r2 & 0x3fff) << 2 | 0x88f0000),
-     !SBORROW4((int)register0x00000054 + 0x28c,(int)register0x00000054 + 0x28c))) {
-    coprocessor_function(0,2,0,in_cr0,in_cr0,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7319c == '\0') {
+    func_0x00b9583c(0x2eeb);
+    cRam00e7319c = '\x01';
   }
-  *(int **)(in_r2 + (int)piVar1) = piVar1;
-  *(int **)((int)piVar1 * 2) = piVar1;
-  puVar2 = (uint *)(in_r2 + (in_r12 >> 0x11));
-  *puVar2 = in_r2;
-  puVar2[1] = in_r3;
-  puVar2[2] = unaff_r5;
-  piVar3 = (int *)*piVar1;
-  *piVar3 = (int)piVar3 << 2;
-  piVar3[1] = (int)(piVar1 + 2);
-  piVar3[2] = unaff_r5;
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr10);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
+  uStack_2c = 0;
+  uStack_30 = 0;
+  uStack_34 = 0;
+  uStack_38 = 0;
+  func_0x0091c4f0(&uStack_38,0x3f4acacb,0x3f078788,0x3da8a8a9,0x3f800000,0);
+  puVar1 = *(undefined4 **)(_DAT_00e651cc + 0x50);
+  *puVar1 = uStack_38;
+  puVar1[1] = uStack_34;
+  puVar1[2] = uStack_30;
+  puVar1[3] = uStack_2c;
+  uStack_3c = 0;
+  uStack_40 = 0;
+  uStack_44 = 0;
+  uStack_48 = 0;
+  func_0x0091c4f0(&uStack_48,0x3f4acacb,0x3f078788,0x3da8a8a9,0x3f800000,0);
+  iVar2 = *(int *)(_DAT_00e651cc + 0x50);
+  *(undefined4 *)(iVar2 + 0x10) = uStack_48;
+  *(undefined4 *)(iVar2 + 0x14) = uStack_44;
+  *(undefined4 *)(iVar2 + 0x18) = uStack_40;
+  *(undefined4 *)(iVar2 + 0x1c) = uStack_3c;
   return;
 }

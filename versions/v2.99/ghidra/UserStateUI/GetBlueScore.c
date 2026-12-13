@@ -2,18 +2,28 @@
 // int32_t UserStateUI__GetBlueScore (UserStateUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1864
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UserStateUI::GetBlueScore(UserStateUI *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr7;
+  undefined4 uVar1;
+  VSBattleInformation *pVVar2;
+  void *pvVar3;
+  undefined8 uVar4;
   
-  coprocessor_movefromRt(10,1,0,in_cr2,in_cr0);
-  coprocessor_movefromRt(0,0,1,in_cr0,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar4 = CONCAT44(method,__this);
+  pVVar2 = __this->mVSBattleInformation;
+  if (pVVar2 == (VSBattleInformation *)0x0) {
+    uVar4 = func_0x00bbf674();
+  }
+  pvVar3 = pVVar2-><TeamScores>k__BackingField;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674((int)uVar4,(int)((ulonglong)uVar4 >> 0x20));
+  }
+  if (*(int *)((int)pvVar3 + 0xc) == 0) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  return *(int *)((int)pvVar3 + 0x10);
 }

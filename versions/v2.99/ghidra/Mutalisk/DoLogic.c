@@ -2,56 +2,137 @@
 // void Mutalisk__DoLogic (Mutalisk_o* __this, float deltaTime, const MethodInfo* method);
 // RVA 0x43122c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Mutalisk::DoLogic(Mutalisk *__this,float deltaTime,void *method)
 
 {
-  undefined1 *puVar1;
-  int iVar2;
-  int iVar3;
-  undefined4 *puVar4;
-  undefined4 uVar5;
-  int extraout_r3;
-  undefined4 *extraout_r3_00;
-  int unaff_r4;
-  int unaff_r6;
-  undefined4 uVar6;
-  undefined4 in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr8;
-  undefined4 in_cr11;
-  undefined8 uVar7;
-  undefined1 auStack_90 [128];
+  UISprite *pUVar1;
+  EnemyState *pEVar2;
+  EnemyState *pEVar3;
+  UnityEngine_Transform *pUVar4;
+  UnityEngine_Component *pUVar5;
+  UnityEngine_Transform *pUVar6;
+  undefined8 extraout_var;
+  UnityEngine_Vector3 a;
+  undefined8 extraout_var_00;
+  UnityEngine_Vector3 value;
+  undefined8 extraout_var_01;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 uVar7;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 uVar8;
+  float extraout_s5;
+  float extraout_s5_00;
+  float extraout_s6;
+  float extraout_s6_00;
+  float t;
+  float fVar9;
+  UnityEngine_Vector3 b;
+  void *apvStack_64 [3];
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  UnityEngine_Transform UStack_4c;
+  UnityEngine_Transform UStack_40;
+  UnityEngine_Transform UStack_34;
   
-  *(undefined4 *)method = in_r12;
-  func_0x0023b4c4(0,method,unaff_r6 >> 2);
-  puVar1 = (undefined1 *)func_0x00113964();
-  *puVar1 = (char)puVar1;
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_function(0,0,1,in_cr0,in_cr0,in_cr8);
-  func_0x0019d73c(0,auStack_90 + 0x80,(uint)(unaff_r4 >> 0x20) >> 0x1d);
-  uVar7 = func_0x00053c64(0);
-  uVar5 = (undefined4)((ulonglong)uVar7 >> 0x20);
-  *(int *)((unaff_r4 >> 0x20) + extraout_r3) = (int)uVar7;
-  iVar2 = func_0x006394d0(0,uVar5,uVar5);
-  iVar3 = func_0x004fc808(0);
-  *(int *)(iVar2 + 8) = iVar3 >> 0x20;
-  puVar4 = (undefined4 *)(uint)*(ushort *)((iVar3 >> 0x20) * 2);
-  uVar5 = *extraout_r3_00;
-  iVar2 = extraout_r3_00[1];
-  uVar6 = extraout_r3_00[4];
-  *(undefined4 *)((int)extraout_r3_00 << 3) = extraout_r3_00[2];
-  *puVar4 = uVar5;
-  puVar4[1] = uVar6;
-  puVar4[2] = iVar2 << 2;
-  *(undefined1 *)(iVar2 + 1) = 0xb2;
-  *(undefined1 *)(iVar2 + 3) = 0xb2;
-  coprocessor_moveto(10,1,0,(int)(puVar4 + 3) * 0x10000,in_cr2,in_cr0);
-  coprocessor_function(0,1,6,in_cr0,in_cr1,in_cr11);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e58 == '\0') {
+    deltaTime = (float)func_0x00b9583c(0x1c2a);
+    cRam00e72e58 = '\x01';
+  }
+  Enemy::DoLogic((Enemy *)__this,deltaTime,method);
+  (**(code **)((int)__this->klass + 0x1e4))
+            (&UStack_34,__this,*(undefined4 *)((int)__this->klass + 0x1e8));
+  pEVar3 = __this->state;
+  if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pEVar2 = *(EnemyState **)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14);
+  if (pEVar3 == pEVar2) {
+    pUVar5 = (UnityEngine_Component *)__this->collider;
+    if (pUVar5 == (UnityEngine_Component *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar1 = UnityEngine.Component::GetComponent<UISprite>(pUVar5,_DAT_00e68b88);
+    if (pUVar1 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    UnityEngine.Rigidbody::set_useGravity((UnityEngine_Rigidbody *)pUVar1,true,(void *)0x0);
+    pUVar5 = (UnityEngine_Component *)__this->collider;
+    if (pUVar5 == (UnityEngine_Component *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar1 = UnityEngine.Component::GetComponent<UISprite>(pUVar5,_DAT_00e68b88);
+    if (pUVar1 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    UnityEngine.Rigidbody::set_isKinematic((UnityEngine_Rigidbody *)pUVar1,false,(void *)0x0);
+  }
+  else {
+    pEVar3 = __this->state;
+    if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+      func_0x00ba83b8();
+      pEVar2 = *(EnemyState **)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14);
+    }
+    if (pEVar3 == pEVar2) {
+      pUVar4 = __this->enemyTransform;
+      if (pUVar4 == (UnityEngine_Transform *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.Transform::get_position(&UStack_34,pUVar4);
+    }
+    else {
+      pUVar4 = __this->enemyTransform;
+      fVar9 = __this->floorHeight;
+      if (pUVar4 == (UnityEngine_Transform *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.Transform::get_position(&UStack_34,pUVar4);
+      pUVar6 = __this->enemyTransform;
+      if (pUVar6 == (UnityEngine_Transform *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.Transform::get_position(&UStack_40,pUVar6);
+      pUVar6 = __this->enemyTransform;
+      if (pUVar6 == (UnityEngine_Transform *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.Transform::get_position(&UStack_4c,pUVar6);
+      uStack_50 = 0;
+      uStack_54 = 0;
+      uStack_58 = 0;
+      func_0x00ae7d38(&uStack_58,UStack_40.klass,fVar9 + 2.4,UStack_4c.m_CachedPtr,0);
+      a.x = UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+      a.y = (float)(int)extraout_var;
+      a.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+      uVar7 = extraout_s3;
+      uVar8 = extraout_s4;
+      fVar9 = extraout_s5;
+      t = extraout_s6;
+      if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+        a.x = (float)func_0x00ba83b8();
+        a.y = (float)(int)extraout_var_00;
+        a.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+        uVar7 = extraout_s3_00;
+        uVar8 = extraout_s4_00;
+        fVar9 = extraout_s5_00;
+        t = extraout_s6_00;
+      }
+      b.y = (float)uVar8;
+      b.x = (float)uVar7;
+      b.z = fVar9;
+      value = UnityEngine.Vector3::Lerp(apvStack_64,a,b,t,(void *)0x0);
+      if (pUVar4 == (UnityEngine_Transform *)0x0) {
+        value.x = (float)func_0x00bbf674();
+        value.y = (float)(int)extraout_var_01;
+        value.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+      }
+      UnityEngine.Transform::set_position(pUVar4,value,apvStack_64[0]);
+    }
+  }
+  return;
 }

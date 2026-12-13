@@ -2,44 +2,88 @@
 // void Zergling___ctor (Zergling_o* __this, const MethodInfo* method);
 // RVA 0xb33610
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Zergling::_ctor(Zergling *__this,void *method)
 
 {
-  code *pcVar1;
-  undefined4 *puVar2;
-  int *piVar3;
-  void *pvVar4;
-  undefined4 uVar5;
-  int unaff_r6;
-  undefined4 uVar6;
+  undefined4 uVar1;
+  float extraout_r0;
+  Timer *pTVar2;
+  void *pvVar3;
+  uint in_fpscr;
+  float fVar4;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
+  float fStack_24;
+  float fStack_20;
+  float fStack_1c;
   
-  pvVar4 = (void *)((int)method + (uint)(((uint)method & 0x1000000) != 0) * -0x80000000);
-  piVar3 = (int *)(unaff_r6 * 0x200);
-  if (pvVar4 == (void *)0x0 || (int)pvVar4 < 0 != SBORROW4((int)pvVar4,6)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e761ea == '\0') {
+    func_0x00b9583c(0x382b);
+    method = (void *)0x1;
+    cRam00e761ea = '\x01';
   }
-  *piVar3 = (int)(piVar3 + -0x2f);
-  piVar3[1] = (int)(piVar3 + -0x2f);
-  puVar2 = (undefined4 *)(uint)*(byte *)((int)pvVar4 + 4);
-  if (pvVar4 == (void *)0x0 || (int)pvVar4 < 0 != SBORROW4((int)pvVar4,6)) {
-    uVar5 = *(undefined4 *)((int)pvVar4 + 0x14);
-    uVar6 = *(undefined4 *)((int)pvVar4 + 0x18);
-    *puVar2 = *(undefined4 *)((int)pvVar4 + 0x10);
-    puVar2[1] = uVar5;
-    puVar2[2] = uVar6;
-    puVar2[3] = (int)pvVar4 + -6;
-    puVar2[4] = uVar5;
-    puVar2[5] = uVar5;
-    software_interrupt(0x30);
-                    /* WARNING: Does not return */
-    pcVar1 = (code *)software_udf(0x30,0xb44794);
-    (*pcVar1)();
+  uVar1 = _DAT_00e645ec;
+  func_0x00b89484(_DAT_00e645ec,method);
+  pvVar3 = (void *)func_0x00bd28a4(uVar1,4);
+  __this->p = pvVar3;
+  if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  *(int *)((int)puVar2 + (int)method) = (int)method << 8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e725ca == '\0') {
+    func_0x00b9583c(0xf76,0);
+    cRam00e725ca = '\x01';
+  }
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastReCheckPathTime = extraout_r0;
+  __this->lastAttackTime = -100.0;
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this->runAnimationName = *(void **)(*(int *)(_DAT_00e65040 + 0x50) + 0x5c);
+  __this->onhitRate = 100.0;
+  __this->lastTargetCode = -1;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->catchPlayerTargetChangeTimer = pTVar2;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->shoutAudioTimer = pTVar2;
+  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UnityEngine.Vector3::get_zero(&fStack_24,(void *)0x0);
+  (__this->smoothPos).x = fStack_24;
+  (__this->smoothPos).y = fStack_20;
+  (__this->smoothPos).z = fStack_1c;
+  if (((*(byte *)(_DAT_00e6504c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  fVar4 = (float)VectorSignedToFloat(*(undefined4 *)(*(int *)(_DAT_00e6504c + 0x50) + 0x4c),
+                                     (byte)(in_fpscr >> 0x16) & 3);
+  __this->floorHeight = fVar4;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->recordTimer = pTVar2;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->gotHitAnimationCDTimer = pTVar2;
+  UnityEngine.Vector3::get_zero(&fStack_30,(void *)0x0);
+  (__this->localScale).x = fStack_30;
+  (__this->localScale).y = fStack_2c;
+  (__this->localScale).z = fStack_28;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->lastBloodEffectTimer = pTVar2;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->mSlowDownTimer = pTVar2;
+  pTVar2 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(pTVar2,(void *)0x0);
+  __this->mAimTimer = pTVar2;
+  System.Object::_ctor(__this,(void *)0x0);
+  return;
 }

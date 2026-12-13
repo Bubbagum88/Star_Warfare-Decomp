@@ -7,12 +7,12 @@
 void UISliderTab::ShowSlider(UISliderTab *__this,bool isShow,void *method)
 
 {
-  int unaff_r6;
-  undefined4 unaff_r7;
-  int unaff_r10;
+  UIImage *pUVar1;
   
-  do {
-    *(undefined4 *)(unaff_r6 + (uint)isShow) = unaff_r7;
-    *(undefined4 *)(unaff_r10 + 4) = 0x86800010;
-  } while( true );
+  pUVar1 = __this->sliderImg;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1->m_Visible = isShow;
+  return;
 }

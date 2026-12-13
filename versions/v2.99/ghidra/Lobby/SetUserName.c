@@ -7,7 +7,6 @@
 void Lobby::SetUserName(Lobby *__this,System_String *name,void *method)
 
 {
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  __this->userName = name;
+  return;
 }

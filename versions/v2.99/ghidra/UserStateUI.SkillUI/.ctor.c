@@ -2,12 +2,10 @@
 // void UserStateUI_SkillUI___ctor (UserStateUI_SkillUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1c94
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserStateUI.SkillUI::_ctor(UserStateUI_SkillUI *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

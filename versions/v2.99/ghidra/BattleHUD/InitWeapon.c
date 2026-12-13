@@ -2,14 +2,51 @@
 // void BattleHUD__InitWeapon (BattleHUD_o* __this, const MethodInfo* method);
 // RVA 0x24cddc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void BattleHUD::InitWeapon(BattleHUD *__this,void *method)
 
 {
-  *(short *)&__this->klass = (short)__this;
-  uRam14fae320 = 0xe2fe;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined *puVar1;
+  void *__this_00;
+  Weapon *item;
+  int iVar2;
+  UserStateUI *pUVar3;
+  UserState *__this_01;
+  Player *__this_02;
+  
+  puVar1 = (undefined *)(uint)bRam00e7269d;
+  if (puVar1 == (undefined *)0x0) {
+    func_0x00b9583c(0x665);
+    puVar1 = &UNK_00c15881;
+    method = (void *)0x1;
+    bRam00e7269d = 1;
+  }
+  __this_01 = __this->userState;
+  if (__this_01 == (UserState *)0x0) {
+    func_0x00bbf674(puVar1,method);
+  }
+  __this_00 = UserState::GetBattleWeapons(__this_01,(void *)0x0);
+  __this_02 = __this->player;
+  if (__this_02 == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  item = Player::GetWeapon(__this_02,(void *)0x0);
+  if (__this_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = System.Collections.Generic.List<UILabel>::IndexOf(__this_00,(UILabel *)item,_DAT_00e689e4)
+  ;
+  pUVar3 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if (pUVar3 == (UserStateUI *)0x0) {
+    func_0x00bbf674();
+  }
+  UserStateUI::SetWeaponList(pUVar3,__this_00,(void *)0x0);
+  pUVar3 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if (pUVar3 == (UserStateUI *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar3->mWeaponIndex = iVar2;
+  return;
 }

@@ -2,15 +2,16 @@
 // void InvDatabase___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x1f77f4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void InvDatabase::_cctor(void *__this,void *method)
 
 {
-  int in_r2;
-  
-  *(int *)(in_r2 * 4) = in_r2 << 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72531 == '\0') {
+    func_0x00b9583c(0x16cb);
+    cRam00e72531 = '\x01';
+  }
+  *(undefined1 *)(*(int *)(_DAT_00e65384 + 0x50) + 4) = 1;
+  return;
 }

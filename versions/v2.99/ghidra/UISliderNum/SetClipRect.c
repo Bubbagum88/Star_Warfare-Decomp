@@ -2,30 +2,25 @@
 // void UISliderNum__SetClipRect (UISliderNum_o* __this, float x, float y, float width, float height, const MethodInfo* method);
 // RVA 0x503ae8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderNum::SetClipRect
                (UISliderNum *__this,float x,float y,float width,float height,void *method)
 
 {
-  undefined1 unaff_r5;
-  undefined4 unaff_r6;
-  undefined1 *unaff_r10;
-  char in_ZR;
-  undefined4 in_cr0;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  if (in_ZR == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  *unaff_r10 = unaff_r5;
-  if (unaff_r10 == (undefined1 *)0x0) {
-    uRam00000000 = unaff_r6;
-  }
-  else {
-    coprocessor_load(0,in_cr0,0xe88c000f);
-  }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fStack_14 = 0.0;
+  fStack_18 = 0.0;
+  fStack_1c = 0.0;
+  fStack_20 = 0.0;
+  func_0x00ae90c0(&fStack_20);
+  (__this->m_showRect).m_XMin = fStack_20;
+  (__this->m_showRect).m_YMin = fStack_1c;
+  (__this->m_showRect).m_Width = fStack_18;
+  (__this->m_showRect).m_Height = fStack_14;
+  return;
 }

@@ -2,26 +2,26 @@
 // int32_t Frame__GetCount (Frame_o* __this, int32_t fIndex, const MethodInfo* method);
 // RVA 0x243854
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x002543c6) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int Frame::GetCount(Frame *__this,int fIndex,void *method)
 
 {
-  int in_r3;
-  uint unaff_r7;
-  char in_OV;
+  undefined4 uVar1;
+  int iVar2;
+  void *pvVar3;
   
-  if ((unaff_r7 & 0x3fffffff) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  pvVar3 = __this->sData;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
   }
-  if (unaff_r7 << 2 == 0 || (int)(unaff_r7 << 2) < 0 != (bool)in_OV) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (*(uint *)((int)pvVar3 + 0xc) <= (uint)fIndex) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
   }
-  *(undefined2 *)(unaff_r7 + 6) = *(undefined2 *)(*(ushort *)(unaff_r7 + in_r3) + 0x98);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  iVar2 = *(int *)((int)pvVar3 + fIndex * 4 + 0x10);
+  if (iVar2 == 0) {
+    func_0x00bbf674();
+  }
+  return *(int *)(iVar2 + 0xc);
 }

@@ -2,30 +2,41 @@
 // void NetLoadingUI__Show (NetLoadingUI_o* __this, int32_t duration, const MethodInfo* method);
 // RVA 0x438c80
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00448286) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetLoadingUI::Show(NetLoadingUI *__this,int duration,void *method)
 
 {
-  uint uVar1;
-  int unaff_r4;
-  int unaff_r5;
-  uint in_fpscr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  double in_d16;
+  UIStateManager *pUVar1;
+  UIManager *__this_00;
+  System_DateTime SStack_20;
+  undefined4 uStack_14;
   
-  uVar1 = (uint)method >> 0xc;
-  VectorSignedToFloat(SUB84((double)CONCAT44(uVar1,method) - in_d16 * (double)CONCAT44(uVar1,method)
-                            ,0),(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr1);
-  pvRamc7404000 = method;
-  *(int *)(unaff_r5 + uVar1) = unaff_r4;
-  *(uint *)((uint)(unaff_r4 >> 1) >> 8) = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e69 == '\0') {
+    func_0x00b9583c(0x1c68);
+    cRam00e72e69 = '\x01';
+  }
+  __this->timeout = duration;
+  if (((*(byte *)(_DAT_00e63678 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e63678 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  System.DateTime::get_Now(&SStack_20,(void *)0x0,(void *)0x0);
+  *(undefined4 *)&(__this->m_time).ticks._ticks = (undefined4)SStack_20.ticks._ticks;
+  *(undefined4 *)((int)&(__this->m_time).ticks._ticks + 4) = SStack_20.ticks._ticks._4_4_;
+  (__this->m_time).kind = SStack_20.kind;
+  *(undefined4 *)&__this->field_0x64 = uStack_14;
+  pUVar1 = __this->stateMgr;
+  if (pUVar1 == (UIStateManager *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = pUVar1->m_UIManager;
+  if (__this_00 == (UIManager *)0x0) {
+    func_0x00bbf674();
+  }
+  UIManager::SetEnable(__this_00,false,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,true,(void *)0x0);
+  UIControl::set_Enable((UIControl *)__this,true,(void *)0x0);
+  UIPanelX::Show((UIPanelX *)__this,(void *)0x0);
+  return;
 }

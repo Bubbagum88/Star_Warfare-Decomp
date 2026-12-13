@@ -2,21 +2,32 @@
 // uint8_t CreateRoomUI__ConvertToUIIndex (CreateRoomUI_o* __this, uint8_t curId, const MethodInfo* method);
 // RVA 0x272638
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 byte CreateRoomUI::ConvertToUIIndex(CreateRoomUI *__this,byte curId,void *method)
 
 {
-  undefined4 in_cr14;
-  undefined8 in_d4;
-  undefined8 in_d20;
-  undefined8 uVar1;
-  
-  coprocessor_store(0xb,in_cr14,(int)method + 0x90);
-  uRam00000000 = 0;
-  uVar1 = VectorDoubleMultiplyHighHalf(in_d4,in_d20,4,0);
-  SatQ(uVar1,4,0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72746 == '\0') {
+    func_0x00b9583c(0xaad);
+    cRam00e72746 = '\x01';
+  }
+  if (__this->gameMode != 1) {
+    if (__this->gameMode == 2) {
+      if (((*(ushort *)(_DAT_00e6504c + 0xb1) & 0x100) != 0) &&
+         (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      curId = curId - (char)*(undefined4 *)(*(int *)(_DAT_00e6504c + 0x50) + 100);
+    }
+    else {
+      if (((*(ushort *)(_DAT_00e6504c + 0xb1) & 0x100) != 0) &&
+         (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      curId = (curId - (char)*(undefined4 *)(*(int *)(_DAT_00e6504c + 0x50) + 100)) -
+              (char)*(undefined4 *)(*(int *)(_DAT_00e6504c + 0x50) + 0x60);
+    }
+  }
+  return curId;
 }

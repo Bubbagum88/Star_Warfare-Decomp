@@ -28,7 +28,7 @@ int UIDragList::GetIndex(UIDragList *__this,void *method)
     index = 0;
     fVar4 = 9999.0;
     iVar2 = 0;
-    uVar5 = CONCAT44(method,&UNK_00972414);
+    uVar5 = CONCAT44(method,0x972414);
     while( true ) {
       pvVar3 = __this->mItemList;
       if (pvVar3 == (void *)0x0) {

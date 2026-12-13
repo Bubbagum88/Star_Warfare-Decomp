@@ -9,11 +9,15 @@ void EnemyStateRequest::_ctor
                byte targetPointID,void *method)
 
 {
-  undefined8 extraout_var;
+  float in_stack_00000004;
+  byte in_stack_00000008;
   
-  do {
-    pos.x = (float)func_0xffef0a00(pos.x,0,0x60,0x98,0xb0);
-    pos.y = (float)(int)extraout_var;
-    pos.z = (float)(int)((ulonglong)extraout_var >> 0x20);
-  } while( true );
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->enemyID = enemyID;
+  __this->state = state;
+  __this->x = (short)(int)((float)(uint)targetPointID * 10.0);
+  __this->y = (short)(int)((float)method * 10.0);
+  __this->z = (short)(int)(in_stack_00000004 * 10.0);
+  __this->targetPointID = in_stack_00000008;
+  return;
 }

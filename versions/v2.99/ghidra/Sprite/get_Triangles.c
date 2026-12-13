@@ -2,20 +2,18 @@
 // System_Int32_array* Sprite__get_Triangles (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x10c3e4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * Sprite::get_Triangles(void *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr9;
-  undefined4 in_cr12;
-  
-  coprocessor_movefromRt(10,1,0,in_cr9,in_cr0);
-  coprocessor_function(0xc,1,5,in_cr2,in_cr1,in_cr12);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e62f29 == '\0') {
+    func_0x00b9583c(0x26cb);
+    cRam00e62f29 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e65b2c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65b2c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return (void *)**(undefined4 **)(_DAT_00e65b2c + 0x50);
 }

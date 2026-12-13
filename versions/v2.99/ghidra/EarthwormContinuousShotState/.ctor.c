@@ -7,9 +7,5 @@
 void EarthwormContinuousShotState::_ctor(EarthwormContinuousShotState *__this,void *method)
 
 {
-  undefined4 in_cr8;
-  undefined1 uStack00000000;
-  
-  coprocessor_load(8,in_cr8,&uStack00000000);
   return;
 }

@@ -2,21 +2,23 @@
 // void Dragon__OnFlame (Dragon_o* __this, const MethodInfo* method);
 // RVA 0x35f2f4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Dragon::OnFlame(Dragon *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr13;
-  
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,5,in_cr1,in_cr13);
-  coprocessor_movefromRt(0xb,4,0,in_cr6,in_cr13);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72b24 == '\0') {
+    func_0x00b9583c(0xe24);
+    cRam00e72b24 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+                    /* WARNING: Could not recover jumptable at 0x0036f384. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)__this->klass + 0xe4))
+            (__this,*(undefined4 *)(*(int *)(_DAT_00e65040 + 0x50) + 0xb4),8,
+             *(undefined4 *)((int)__this->klass + 0xe8));
+  return;
 }

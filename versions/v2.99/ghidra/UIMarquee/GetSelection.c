@@ -2,4 +2,10 @@
 // int32_t UIMarquee__GetSelection (UIMarquee_o* __this, const MethodInfo* method);
 // RVA 0x414684
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int UIMarquee::GetSelection(UIMarquee *__this,void *method)
+
+{
+  return __this->m_selectIndex;
+}

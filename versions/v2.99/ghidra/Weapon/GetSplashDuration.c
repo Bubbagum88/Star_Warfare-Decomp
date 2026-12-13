@@ -7,11 +7,7 @@
 float Weapon::GetSplashDuration(Weapon *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
+  float in_s0;
   
-  do {
-    coprocessor_function(0,2,0,in_cr5,in_cr0,in_cr1);
-  } while( true );
+  return in_s0;
 }

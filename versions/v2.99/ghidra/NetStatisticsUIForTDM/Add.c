@@ -2,17 +2,7 @@
 // void NetStatisticsUIForTDM__Add (NetStatisticsUIForTDM_o* __this, NetStatisticsUIForTDM_UIPlayerScoreIcon_o* playerIcon, const MethodInfo* method);
 // RVA 0x462b64
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00474306) */
-/* WARNING: Removing unreachable block (ram,0x00474bde) */
-/* WARNING: Removing unreachable block (ram,0x00474bf0) */
-/* WARNING: Removing unreachable block (ram,0x0047692a) */
-/* WARNING: Removing unreachable block (ram,0x00477648) */
-/* WARNING: Removing unreachable block (ram,0x00477636) */
-/* WARNING: Removing unreachable block (ram,0x00477b2a) */
-/* WARNING: Removing unreachable block (ram,0x00477ff2) */
-/* WARNING: Removing unreachable block (ram,0x0047693c) */
-/* WARNING: Removing unreachable block (ram,0x00478492) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIForTDM::Add
@@ -20,19 +10,54 @@ void NetStatisticsUIForTDM::Add
                void *method)
 
 {
-  int unaff_r6;
-  undefined4 in_r12;
-  undefined1 uStack_11;
-  uint uStack_10;
+  undefined4 uVar1;
+  undefined4 *puVar2;
+  code *pcVar3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  void *pvVar4;
+  int iVar5;
+  int iVar6;
+  int iVar7;
+  uint uVar8;
   
-  if (unaff_r6 << 0x1b < 0 != SCARRY4((int)&uStack_10,-1)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72ee0 == '\0') {
+    func_0x00b9583c(0x1cd4);
+    cRam00e72ee0 = '\x01';
   }
-  uStack_10 = (uint)&uStack_11 & ((uint)&uStack_11 >> 0xe | (int)&uStack_11 * 0x40000);
-  *(short *)(uStack_10 + unaff_r6) = (short)method + 0xa9;
-                    /* WARNING: Could not recover jumptable at 0x00474626. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(uStack_10 + 4))(in_r12);
+  if (playerIcon == (NetStatisticsUIForTDM_UIPlayerScoreIcon *)0x0) {
+    func_0x00bbf674();
+  }
+  NetStatisticsUIForTDM.UIPlayerScoreIcon::SetParentEx(playerIcon,(void *)0x0);
+  pvVar4 = __this->playerScore;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar6 = _DAT_00e690d0;
+  iVar5 = *(int *)((int)pvVar4 + 8);
+  iVar7 = *(int *)((int)pvVar4 + 0xc);
+  if (iVar5 == 0) {
+    func_0x00bbf674();
+  }
+  if (iVar7 == *(int *)(iVar5 + 0xc)) {
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    puVar2 = *(undefined4 **)(*(int *)(*(int *)(iVar6 + 0xc) + 0x54) + 0x44);
+    pcVar3 = (code *)*puVar2;
+    (*pcVar3)(pvVar4,1,puVar2,pcVar3,unaff_r4,unaff_r5);
+  }
+  iVar6 = *(int *)((int)pvVar4 + 8);
+  uVar8 = *(uint *)((int)pvVar4 + 0xc);
+  *(uint *)((int)pvVar4 + 0xc) = uVar8 + 1;
+  if (iVar6 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)(iVar6 + 0xc) <= uVar8) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  *(NetStatisticsUIForTDM_UIPlayerScoreIcon **)(iVar6 + uVar8 * 4 + 0x10) = playerIcon;
+  *(int *)((int)pvVar4 + 0x10) = *(int *)((int)pvVar4 + 0x10) + 1;
   return;
 }

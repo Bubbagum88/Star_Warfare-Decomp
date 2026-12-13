@@ -7,46 +7,14 @@
 void UITextButton::SetTextOffset(UITextButton *__this,float x,float y,void *method)
 
 {
-  UnityEngine_Rect value;
-  float fVar1;
-  undefined4 uVar2;
-  undefined4 uVar3;
-  void *unaff_r5;
-  FrUIText *unaff_r6;
-  undefined4 extraout_s0;
-  undefined4 extraout_s0_00;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 extraout_s2;
-  undefined4 extraout_s2_00;
-  undefined4 uVar4;
-  float extraout_s3;
-  float extraout_s3_00;
-  float fVar5;
-  float unaff_s16;
-  float unaff_s18;
-  undefined1 auStackY_90 [128];
+  undefined4 in_r2;
+  float fStack_18;
+  float fStack_14;
   
-  fVar1 = (float)func_0x00ae9138();
-  fVar5 = fRame59d4090;
-  uVar2 = func_0x00ae9298();
-  uVar3 = func_0x00ae92b8();
-  func_0x00ae90c0(auStackY_90 + 0x88,unaff_s18 + unaff_s16,fVar1 + fVar5,uVar2,uVar3);
-  uVar2 = extraout_s0;
-  uVar3 = extraout_s1;
-  uVar4 = extraout_s2;
-  fVar5 = extraout_s3;
-  if (unaff_r6 == (FrUIText *)0x0) {
-    func_0x00bbf674();
-    uVar2 = extraout_s0_00;
-    uVar3 = extraout_s1_00;
-    uVar4 = extraout_s2_00;
-    fVar5 = extraout_s3_00;
-  }
-  value.m_YMin = (float)uVar3;
-  value.m_XMin = (float)uVar2;
-  value.m_Width = (float)uVar4;
-  value.m_Height = fVar5;
-  FrUIText::set_Rect(unaff_r6,value,unaff_r5);
+  fStack_14 = 0.0;
+  fStack_18 = 0.0;
+  func_0x00ae916c(&fStack_18,method,in_r2,0);
+  (__this->m_offset).x = fStack_18;
+  (__this->m_offset).y = fStack_14;
   return;
 }

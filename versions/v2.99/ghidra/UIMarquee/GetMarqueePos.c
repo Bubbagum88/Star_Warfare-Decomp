@@ -7,18 +7,7 @@
 float UIMarquee::GetMarqueePos(UIMarquee *__this,void *method)
 
 {
-  int in_r2;
-  int unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
+  float in_s0;
   
-  do {
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr1);
-    coprocessor_movefromRt(10,5,0,in_cr0,in_cr7);
-    coprocessor_store(0,in_cr0,unaff_r6 + 0x160);
-    *(undefined1 *)(in_r2 * 3) = (char)(undefined1 *)(in_r2 * 3);
-  } while( true );
+  return in_s0;
 }

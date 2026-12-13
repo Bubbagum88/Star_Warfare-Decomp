@@ -7,11 +7,5 @@
 void UnitMaterial::_ctor(UnitMaterial *__this,void *method)
 
 {
-  undefined4 unaff_r7;
-  undefined4 *unaff_r9;
-  
-  *unaff_r9 = unaff_r7;
-  unaff_r9[1] = unaff_r7;
-  func_0x00ae916c((int)__this >> 0x20);
   return;
 }

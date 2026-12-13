@@ -2,12 +2,15 @@
 // System_String_o* LaserCannon__GetAnimationSuffix (LaserCannon_o* __this, const MethodInfo* method);
 // RVA 0x1fde04
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * LaserCannon::GetAnimationSuffix(LaserCannon *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7255d == '\0') {
+    func_0x00b9583c(0x17d1);
+    cRam00e7255d = '\x01';
+  }
+  return _DAT_00e715b4;
 }

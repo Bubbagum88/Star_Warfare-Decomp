@@ -2,20 +2,32 @@
 // void ReflectionEnemyResponse__ReadData (ReflectionEnemyResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x38ce34
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ReflectionEnemyResponse::ReadData(ReflectionEnemyResponse *__this,void *data,void *method)
 
 {
-  undefined2 unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
+  BytesBuffer *__this_00;
+  int iVar1;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr1);
-  *(undefined2 *)((int)data + 0x2a) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72b95 == '\0') {
+    func_0x00b9583c(0x221e);
+    cRam00e72b95 = '\x01';
+  }
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    iVar1 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->reflectionID = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->reflectionID = iVar1;
+  }
+  iVar1 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+  __this->enemyID = iVar1;
+  return;
 }

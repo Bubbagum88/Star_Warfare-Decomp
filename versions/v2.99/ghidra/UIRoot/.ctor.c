@@ -2,36 +2,22 @@
 // void UIRoot___ctor (UIRoot_o* __this, const MethodInfo* method);
 // RVA 0x4229fc
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIRoot::_ctor(UIRoot *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 in_r3;
-  int unaff_r8;
-  int unaff_r11;
-  undefined4 in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr9;
-  
-  iVar1 = (int)__this >> 0x20;
-  do {
-    *(undefined4 *)((int)register0x00000054 + 8) = 0x432ca2;
-    *(undefined4 **)((int)register0x00000054 + 4) = (undefined4 *)((int)register0x00000054 + 0xc);
-    *(undefined4 *)register0x00000054 = in_r12;
-    *(undefined4 *)((int)register0x00000054 + -4) = in_r3;
-    coprocessor_moveto(5,4,4,(uint)*(ushort *)(iVar1 + 0x10),in_cr9,in_cr2);
-    iVar1 = unaff_r11 + (unaff_r8 >> 0x20);
-    in_r3 = 0xe79f0000;
-    *(undefined4 *)((int)register0x00000054 + -8) = 0x432322;
-    *(undefined4 **)((int)register0x00000054 + -0xc) = (undefined4 *)((int)register0x00000054 + -4);
-    *(undefined4 *)((int)register0x00000054 + -0x10) = in_r12;
-    *(undefined4 *)((int)register0x00000054 + -0x14) = 0xe5900000;
-    *(undefined4 *)((int)register0x00000054 + -0x18) = 0xe79f0000;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x18);
-    *(undefined4 *)in_r12 = in_r12;
-    unaff_r8 = coprocessor_movefromRt(8,0,1,in_cr0,in_cr0);
-  } while( true );
+  __this->scalingStyle = 1;
+  __this->manualHeight = 0x2d0;
+  __this->minimumHeight = 0x140;
+  __this->maximumHeight = 0x600;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

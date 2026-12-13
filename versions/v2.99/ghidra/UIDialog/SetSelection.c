@@ -2,6 +2,30 @@
 // void UIDialog__SetSelection (UIDialog_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0x4a7224
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x004be33c
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIDialog::SetSelection(UIDialog *__this,int index,void *method)
+
+{
+  float extraout_r0;
+  float extraout_r0_00;
+  UIScroller *__this_00;
+  uint in_fpscr;
+  float fVar1;
+  float fVar2;
+  
+  __this_00 = __this->m_scroller;
+  if (__this_00 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+    UIScroller::get_Spacing((UIScroller *)0x0,(void *)0x0);
+    func_0x00bbf674();
+    fVar2 = extraout_r0_00;
+  }
+  else {
+    UIScroller::get_Spacing(__this_00,(void *)0x0);
+    fVar2 = extraout_r0;
+  }
+  fVar1 = (float)VectorSignedToFloat(index,(byte)(in_fpscr >> 0x16) & 3);
+  __this_00->m_ScrollerPos = fVar1 * fVar2;
+  return;
+}

@@ -2,16 +2,27 @@
 // void LightFist__DamageBoothByArmor (LightFist_o* __this, const MethodInfo* method);
 // RVA 0x206c68
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void LightFist::DamageBoothByArmor(LightFist *__this,void *method)
 
 {
-  int in_r3;
-  int unaff_r7;
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  *(char *)(unaff_r7 + in_r3) = (char)unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(__this_00,0x17,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

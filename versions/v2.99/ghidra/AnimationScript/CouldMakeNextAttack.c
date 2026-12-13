@@ -7,7 +7,8 @@
 bool AnimationScript::CouldMakeNextAttack(AnimationScript *__this,void *method)
 
 {
-  undefined1 in_r3;
+  float extraout_r0;
   
-  return (bool)in_r3;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  return 1.5 < extraout_r0 - __this->lastAttackTime;
 }

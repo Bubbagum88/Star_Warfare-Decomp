@@ -2,29 +2,34 @@
 // void UISliderSwitch__SetBackground (UISliderSwitch_o* __this, UnitUI_o* ui, int32_t frame, int32_t module, const MethodInfo* method);
 // RVA 0x50d4c8
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderSwitch::SetBackground
                (UISliderSwitch *__this,UnitUI *ui,int frame,int module,void *method)
 
 {
-  UIPanelX *unaff_r4;
-  float fVar1;
-  System_Array *array;
+  UIImage *pUVar1;
+  UnityEngine_Rect value;
+  undefined1 extraout_var [12];
+  void *apvStack_30 [4];
   
-  uRam00e73147 = 1;
-  UIPanelX::Clear(unaff_r4,(void *)0x0);
-  fVar1 = unaff_r4[1].m_ClipRect.m_YMin;
-  if (fVar1 == 0.0) {
+  pUVar1 = __this->backgroundImg;
+  if (pUVar1 == (UIImage *)0x0) {
     func_0x00bbf674();
   }
-  array = *(System_Array **)((int)fVar1 + 8);
-  if (array == (System_Array *)0x0) {
-    func_0x00bbf674(fVar1,_DAT_00e698e8);
+  UIImage::AddObject(pUVar1,ui,frame,module,(void *)0x0);
+  pUVar1 = __this->backgroundImg;
+  if (pUVar1 == (UIImage *)0x0) {
+    func_0x00bbf674();
+    UIImage::GetObjectRect((UIImage *)apvStack_30,(void *)0x0);
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
   }
-  System.Array::Clear((void *)0x0,array,0,(int)array[1].monitor,(void *)0x0);
-  *(undefined4 *)((int)fVar1 + 0xc) = 0;
-  *(int *)((int)fVar1 + 0x10) = *(int *)((int)fVar1 + 0x10) + 1;
+  else {
+    value = UIImage::GetObjectRect((UIImage *)apvStack_30,pUVar1);
+  }
+  UIImage::set_Rect(pUVar1,value,apvStack_30[0]);
   return;
 }

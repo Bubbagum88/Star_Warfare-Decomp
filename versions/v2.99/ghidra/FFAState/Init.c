@@ -2,12 +2,11 @@
 // void FFAState__Init (FFAState_o* __this, const MethodInfo* method);
 // RVA 0x238588
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FFAState::Init(FFAState *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  func_0x0011270c(&__this->maxKills,0x14);
+  return;
 }

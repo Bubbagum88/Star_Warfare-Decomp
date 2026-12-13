@@ -2,31 +2,30 @@
 // void UIHUDPause__OnShow (UIHUDPause_o* __this, const MethodInfo* method);
 // RVA 0x400610
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIHUDPause::OnShow(UIHUDPause *__this,void *method)
 
 {
-  int in_r2;
-  void *unaff_r6;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  undefined4 in_cr14;
-  undefined1 auStack_10 [8];
+  code *pcVar1;
+  undefined4 uVar2;
+  UnityEngine_GameObject *pUVar3;
   
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr8);
-  __this[-0x1e0].klass = unaff_r6;
-  *(void **)(in_r2 + 0xc) = unaff_r6;
-  coprocessor_load(0,in_cr0,auStack_10);
-  if (SCARRY4(unaff_lr,-0x7080)) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  GameUI::OnShow((GameUI *)__this,(void *)0x0);
+  pUVar3 = __this->buttonContainer;
+  if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
   }
-  coprocessor_loadlong(0xb,in_cr14,((uint)(unaff_lr + -0x7080 >> 0xc) >> 8) - 0x3fc);
-  *(undefined1 *)&__this->klass = 0;
-  *(undefined1 *)((int)unaff_r6 >> 2) = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (pcRam00e74e08 == (code *)0x0) {
+    pcVar1 = (code *)func_0x00bebd04(&UNK_00c46779);
+    if (pcVar1 == (code *)0x0) {
+      uVar2 = func_0x00bc07f0(&UNK_00c46779);
+      func_0x00bbf534(uVar2,0);
+    }
+    pcRam00e74e08 = pcVar1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00923cc8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*pcRam00e74e08)(pUVar3,1);
+  return;
 }

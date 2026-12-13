@@ -2,36 +2,34 @@
 // void NetStatisticsUIForCTFFFA___ctor (NetStatisticsUIForCTFFFA_o* __this, UIStateManager_o* stateMgr, const MethodInfo* method);
 // RVA 0x44abf8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIForCTFFFA::_ctor
                (NetStatisticsUIForCTFFFA *__this,UIStateManager *stateMgr,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 *in_r3;
-  undefined4 unaff_r5;
-  int unaff_r7;
-  undefined4 *in_r12;
-  undefined4 unaff_lr;
-  undefined1 auStack_10 [8];
+  void *pvVar1;
   
-  if (auStack_10 + (int)in_r12 * 4 != (undefined1 *)0x0 &&
-      (int)(auStack_10 + (int)in_r12 * 4) < 0 == SCARRY4((int)auStack_10,(int)in_r12 * 4)) {
-    uVar1 = *in_r3;
-    *(short *)(unaff_r7 + 0x36) = (short)unaff_r7;
-    *(short *)&stateMgr->m_UIPopupManager = (short)uVar1;
-    *(short *)((int)in_r3 + 0x2e) = (short)stateMgr;
-    *in_r12 = uVar1;
-    in_r12[1] = in_r3;
-    in_r12[2] = unaff_r5;
-    in_r12[3] = in_r12;
-    in_r12[4] = unaff_lr;
-    *(char *)((int)&stateMgr->klass + ((uint)in_r3 >> 8)) = (char)((uint)in_r3 >> 8);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72ea1 == '\0') {
+    func_0x00b9583c(0x1c9d);
+    cRam00e72ea1 = '\x01';
   }
-  *(undefined2 *)(unaff_r7 + 0x24) = 0x68;
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e657a0);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e69064);
+  __this->playerScore = pvVar1;
+  if (((*(byte *)(_DAT_00e65778 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65778 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  if (cRam00e72e75 == '\0') {
+    func_0x00b9583c(0x1c76);
+    cRam00e72e75 = '\x01';
+  }
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e654a8);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e68de8);
+  __this->players = pvVar1;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  __this->stateMgr = stateMgr;
+  __this->state = 0;
   return;
 }

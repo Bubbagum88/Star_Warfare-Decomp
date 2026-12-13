@@ -2,29 +2,24 @@
 // void UIMarquee__SetClipRect (UIMarquee_o* __this, float x, float y, float width, float height, const MethodInfo* method);
 // RVA 0x414634
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIMarquee::SetClipRect(UIMarquee *__this,float x,float y,float width,float height,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  float fStack_14;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  software_bkpt(0xb0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr8);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  software_bkpt(0xb0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,4,in_cr0,in_cr1,in_cr5);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fStack_14 = 0.0;
+  fStack_18 = 0.0;
+  fStack_1c = 0.0;
+  fStack_20 = 0.0;
+  func_0x00ae90c0(&fStack_20);
+  (__this->m_showRect).m_XMin = fStack_20;
+  (__this->m_showRect).m_YMin = fStack_1c;
+  (__this->m_showRect).m_Width = fStack_18;
+  (__this->m_showRect).m_Height = fStack_14;
+  return;
 }

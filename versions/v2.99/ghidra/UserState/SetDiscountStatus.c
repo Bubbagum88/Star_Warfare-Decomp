@@ -7,5 +7,6 @@
 void UserState::SetDiscountStatus(UserState *__this,int status,void *method)
 
 {
+  __this->discountstatus = status;
   return;
 }

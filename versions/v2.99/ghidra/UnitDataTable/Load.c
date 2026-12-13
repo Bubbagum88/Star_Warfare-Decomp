@@ -8,83 +8,167 @@
 bool UnitDataTable::Load(UnitDataTable *__this,System_IO_BinaryReader *br,void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 *puVar2;
-  int unaff_r4;
-  int iVar3;
-  uint unaff_r5;
-  int unaff_r6;
-  uint uVar4;
+  short sVar1;
+  int *piVar2;
+  undefined4 uVar3;
+  int nc;
+  int nc_00;
+  void *pvVar4;
   int iVar5;
-  int unaff_r8;
-  int unaff_r11;
+  void *pvVar6;
+  int *piVar7;
+  int iVar8;
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
   
-  func_0x00bbf674(0);
-  if ((int)unaff_r5 < *(int *)(unaff_r4 + 0xc)) {
-    iVar3 = *(int *)(unaff_r6 + 0x10);
-    if (iVar3 == 0) {
-      func_0x00bbf674();
+  if (cRam00e72843 == '\0') {
+    func_0x00b9583c(0x2f5c);
+    cRam00e72843 = '\x01';
+  }
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+  }
+  sVar1 = (**(code **)((int)br->klass + 0x144))(br,*(undefined4 *)((int)br->klass + 0x148));
+  __this->sCols = sVar1;
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+  }
+  sVar1 = (**(code **)((int)br->klass + 0x144))(br,*(undefined4 *)((int)br->klass + 0x148));
+  __this->sRows = sVar1;
+  pvVar6 = (void *)0x0;
+  piVar2 = Res2DManager::LoadData((void *)0x0,br,(int)__this->sCols,0,(void *)0x0);
+  uVar3 = _DAT_00e6372c;
+  pvVar4 = (void *)0x0;
+  if (piVar2 != (int *)0x0) {
+    pvVar4 = (void *)func_0x00bcd4d4(piVar2,_DAT_00e6372c);
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bec858(&uStack_38,*(undefined4 *)(*piVar2 + 0x18),uVar3);
+      uVar3 = func_0x00bc0478(uStack_38);
+      pvVar4 = (void *)0x0;
+      func_0x00bbf534(uVar3,0);
+      func_0x00bf260c(&uStack_38);
     }
-    if (*(int *)(iVar3 + 0xc) < -0x1e5fbfff) {
-      if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
-        func_0x00ba83b8();
-      }
+  }
+  __this->strLabel = pvVar4;
+  piVar2 = Res2DManager::LoadData((void *)0x0,br,(int)__this->sCols,1,(void *)0x0);
+  uVar3 = _DAT_00e635fc;
+  if (piVar2 != (int *)0x0) {
+    pvVar6 = (void *)func_0x00bcd4d4(piVar2,_DAT_00e635fc);
+    if (pvVar6 == (void *)0x0) {
+      func_0x00bec858(&uStack_34,*(undefined4 *)(*piVar2 + 0x18),uVar3);
+      uVar3 = func_0x00bc0478(uStack_34);
+      pvVar6 = (void *)0x0;
+      func_0x00bbf534(uVar3,0);
+      func_0x00bf260c(&uStack_34);
     }
-    else {
-      iVar3 = *(int *)(unaff_r6 + 0x10);
-      if (iVar3 == 0) {
-        func_0x00bbf674();
-      }
-      if (*(uint *)(iVar3 + 0xc) < 0xe1a04001) {
-        uVar1 = func_0x00bc04b4();
-        func_0x00bbf534(uVar1,0);
-      }
-      if ((*(uint *)(iVar3 + -0x797efff0) & 0xff) == 0) {
-        iVar5 = *(int *)(unaff_r6 + 0x14);
-        uVar4 = (*(uint *)(iVar3 + -0x797efff0) & 0xffff) >> 8;
-        if (iVar5 == 0) {
+  }
+  __this->nFormat = pvVar6;
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+  }
+  nc = (**(code **)((int)br->klass + 0x144))(br,*(undefined4 *)((int)br->klass + 0x148));
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+  }
+  nc_00 = (**(code **)((int)br->klass + 0x144))(br,*(undefined4 *)((int)br->klass + 0x148));
+  uVar3 = _DAT_00e65924;
+  sVar1 = __this->sRows;
+  func_0x00b89484(_DAT_00e65924);
+  pvVar4 = (void *)func_0x00bd28a4(uVar3,(int)sVar1);
+  __this->strData = pvVar4;
+  uVar3 = _DAT_00e65928;
+  sVar1 = __this->sRows;
+  func_0x00b89484(_DAT_00e65928);
+  pvVar4 = (void *)func_0x00bd28a4(uVar3,(int)sVar1);
+  __this->nData = pvVar4;
+  if (0 < __this->sRows) {
+    iVar8 = 4;
+    do {
+      if (0 < nc) {
+        piVar7 = __this->strData;
+        piVar2 = Res2DManager::LoadData((void *)0x0,br,nc,0,(void *)0x0);
+        if (piVar7 == (int *)0x0) {
           func_0x00bbf674();
         }
-        if (*(uint *)(iVar5 + 0xc) <= unaff_r5) {
-          uVar1 = func_0x00bc04b4();
-          func_0x00bbf534(uVar1,0);
-        }
-        iVar3 = *(int *)(unaff_r11 + 8);
-        iVar5 = *(int *)(iVar5 + unaff_r5 * 4 + 0x10);
-        if (iVar5 == 0) {
-          func_0x00bbf674();
-        }
-        if (iVar3 != 1) {
-          if (*(uint *)(iVar5 + 0xc) <= uVar4) {
-            uVar1 = func_0x00bc04b4();
-            func_0x00bbf534(uVar1,0);
+        uVar3 = _DAT_00e6372c;
+        iVar5 = 0;
+        if (piVar2 != (int *)0x0) {
+          iVar5 = func_0x00bcd4d4(piVar2,_DAT_00e6372c);
+          if (iVar5 == 0) {
+            func_0x00bec858(&uStack_30,*(undefined4 *)(*piVar2 + 0x18),uVar3);
+            uVar3 = func_0x00bc0478(uStack_30);
+            func_0x00bbf534(uVar3,0);
+            func_0x00bf260c(&uStack_30);
           }
-          puVar2 = (undefined4 *)(iVar5 + uVar4 * 4 + 0x10);
-          goto LAB_002c0f54;
+          else {
+            iVar5 = func_0x00bcd4d4(iVar5,*(undefined4 *)(*piVar7 + 0x18));
+            if (iVar5 == 0) {
+              uVar3 = func_0x00bc061c();
+              func_0x00bbf534(uVar3,0);
+            }
+          }
+          uVar3 = _DAT_00e6372c;
+          iVar5 = func_0x00bcd4d4(piVar2,_DAT_00e6372c);
+          if (iVar5 == 0) {
+            func_0x00bec858(&uStack_2c,*(undefined4 *)(*piVar2 + 0x18),uVar3);
+            uVar3 = func_0x00bc0478(uStack_2c);
+            func_0x00bbf534(uVar3,0);
+            func_0x00bf260c(&uStack_2c);
+            iVar5 = 0;
+          }
         }
-        if ((unaff_r8 != 0) && (iVar3 = func_0x00bcd4d4(), iVar3 == 0)) {
-          uVar1 = func_0x00bc061c();
-          func_0x00bbf534(uVar1,0);
+        if ((uint)piVar7[3] <= iVar8 - 4U) {
+          uVar3 = func_0x00bc04b4();
+          func_0x00bbf534(uVar3,0);
         }
-        if (*(uint *)(iVar5 + 0xc) <= uVar4) {
-          uVar1 = func_0x00bc04b4();
-          func_0x00bbf534(uVar1,0);
-        }
-        *(int *)(iVar5 + uVar4 * 4 + 0x10) = unaff_r8;
-        if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
-          func_0x00ba83b8();
-        }
+        piVar7[iVar8] = iVar5;
       }
-      else if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)
-              ) {
-        func_0x00ba83b8();
+      if (0 < nc_00) {
+        piVar7 = __this->nData;
+        piVar2 = Res2DManager::LoadData((void *)0x0,br,nc_00,1,(void *)0x0);
+        if (piVar7 == (int *)0x0) {
+          func_0x00bbf674();
+        }
+        uVar3 = _DAT_00e635fc;
+        iVar5 = 0;
+        if (piVar2 != (int *)0x0) {
+          iVar5 = func_0x00bcd4d4(piVar2,_DAT_00e635fc);
+          if (iVar5 == 0) {
+            func_0x00bec858(&uStack_28,*(undefined4 *)(*piVar2 + 0x18),uVar3);
+            uVar3 = func_0x00bc0478(uStack_28);
+            func_0x00bbf534(uVar3,0);
+            func_0x00bf260c(&uStack_28);
+          }
+          else {
+            iVar5 = func_0x00bcd4d4(iVar5,*(undefined4 *)(*piVar7 + 0x18));
+            if (iVar5 == 0) {
+              uVar3 = func_0x00bc061c();
+              func_0x00bbf534(uVar3,0);
+            }
+          }
+          uVar3 = _DAT_00e635fc;
+          iVar5 = func_0x00bcd4d4(piVar2,_DAT_00e635fc);
+          if (iVar5 == 0) {
+            func_0x00bec858(&uStack_3c,*(undefined4 *)(*piVar2 + 0x18),uVar3);
+            uVar3 = func_0x00bc0478(uStack_3c);
+            func_0x00bbf534(uVar3,0);
+            func_0x00bf260c(&uStack_3c);
+            iVar5 = 0;
+          }
+        }
+        if ((uint)piVar7[3] <= iVar8 - 4U) {
+          uVar3 = func_0x00bc04b4();
+          func_0x00bbf534(uVar3,0);
+        }
+        piVar7[iVar8] = iVar5;
       }
-    }
+      iVar5 = iVar8 + -3;
+      iVar8 = iVar8 + 1;
+    } while (iVar5 < __this->sRows);
   }
-  else if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
-    func_0x00ba83b8();
-  }
-  puVar2 = *(undefined4 **)(_DAT_00e6359c + 0x50);
-LAB_002c0f54:
-  return SUB41(*puVar2,0);
+  return true;
 }

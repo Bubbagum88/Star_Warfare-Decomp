@@ -2,12 +2,10 @@
 // System_String_o* Localization__get_currentLanguage (Localization_o* __this, const MethodInfo* method);
 // RVA 0x1fd5c0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * Localization::get_currentLanguage(Localization *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->mLanguage;
 }

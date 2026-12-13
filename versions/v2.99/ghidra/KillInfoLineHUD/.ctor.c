@@ -2,17 +2,25 @@
 // void KillInfoLineHUD___ctor (KillInfoLineHUD_o* __this, const MethodInfo* method);
 // RVA 0x1fc444
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void KillInfoLineHUD::_ctor(KillInfoLineHUD *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr9;
+  System_Collections_ArrayList *__this_00;
   
-  coprocessor_function(0,1,0,in_cr3,in_cr9,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->mAlpha = 1.0;
+  func_0x0011270c(&__this->mKillerColor,0x20);
+  if (cRam00e72de0 == '\0') {
+    func_0x00b9583c(0x2dc4,0);
+    cRam00e72de0 = '\x01';
+  }
+  __this_00 = (System_Collections_ArrayList *)func_0x00bcd2dc(_DAT_00e635d0);
+  System.Collections.ArrayList::_ctor(__this_00,(void *)0x0);
+  __this->m_Controls = __this_00;
+  UIControl::_ctor((UIControl *)__this,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
+  return;
 }

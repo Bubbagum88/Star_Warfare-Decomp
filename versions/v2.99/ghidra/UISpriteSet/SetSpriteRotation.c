@@ -2,81 +2,59 @@
 // void UISpriteSet__SetSpriteRotation (UISpriteSet_o* __this, float rotation, const MethodInfo* method);
 // RVA 0x51b4f0
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISpriteSet::SetSpriteRotation(UISpriteSet *__this,float rotation,void *method)
 
 {
-  int *piVar1;
-  bool bVar2;
-  int iVar3;
-  undefined4 uVar4;
-  uint uVar5;
-  float fVar6;
-  int unaff_r4;
-  int iVar7;
-  int *piVar8;
-  float fVar9;
-  float in_r12;
-  float unaff_s16;
-  float unaff_s18;
-  float unaff_s22;
-  undefined4 uStack_4;
+  Sprite *__this_00;
+  void *pvVar1;
+  undefined4 uVar2;
+  System_Collections_ArrayList *pSVar3;
+  float extraout_s0;
+  float value;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
   
-  uStack_4 = 0x52b4f6;
-  *(int *)unaff_r4 = unaff_r4;
-  *(undefined4 *)((int)method + -0x14e5b022) = 0xeb1a4fde;
-  piVar1 = piRameb6d0052;
-  iVar7 = 0;
-  do {
-    piVar8 = *(int **)(unaff_r4 + 8);
-    if (piVar8 == (int *)0x0) {
-      func_0x00bbf674(rotation);
+  if (cRam00e73179 == '\0') {
+    rotation = (float)func_0x00b9583c(0x2ece);
+    cRam00e73179 = '\x01';
+  }
+  pSVar3 = __this->m_Sprite;
+  if (pSVar3 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674(rotation);
+  }
+  __this_00 = (Sprite *)
+              (**(code **)((int)pSVar3->klass + 0x15c))
+                        (pSVar3,0,*(undefined4 *)((int)pSVar3->klass + 0x160));
+  if (__this_00 == (Sprite *)0x0) {
+    value = (float)func_0x00bbf674();
+    __this_00 = (Sprite *)0x0;
+  }
+  else {
+    pvVar1 = __this_00->klass;
+    if (((uint)*(byte *)((int)pvVar1 + 0xac) < (uint)*(byte *)(_DAT_00e653fc + 0xac)) ||
+       (value = extraout_s0,
+       *(int *)(*(int *)((int)pvVar1 + 0x58) + (uint)*(byte *)(_DAT_00e653fc + 0xac) * 4 + -4) !=
+       _DAT_00e653fc)) {
+      func_0x00bec858(&uStack_14,*(undefined4 *)((int)pvVar1 + 0x18));
+      uVar2 = func_0x00bc0478(uStack_14);
+      func_0x00bbf534(uVar2,0);
+      func_0x00bf260c(&uStack_14);
+      value = (float)func_0x00bbf674();
     }
-    iVar3 = (**(code **)(*piVar8 + 0x16c))(piVar8,*(undefined4 *)(*piVar8 + 0x170));
-    if (iVar3 <= iVar7) {
-      return;
+    pvVar1 = __this_00->klass;
+    if (((uint)*(byte *)((int)pvVar1 + 0xac) < (uint)*(byte *)(_DAT_00e653fc + 0xac)) ||
+       (*(int *)(*(int *)((int)pvVar1 + 0x58) + (uint)*(byte *)(_DAT_00e653fc + 0xac) * 4 + -4) !=
+        _DAT_00e653fc)) {
+      func_0x00bec858(&uStack_18,*(undefined4 *)((int)pvVar1 + 0x18));
+      uVar2 = func_0x00bc0478(uStack_18);
+      __this_00 = (Sprite *)0x0;
+      func_0x00bbf534(uVar2,0);
+      value = (float)func_0x00bf260c(&uStack_18);
     }
-    piVar8 = *(int **)(unaff_r4 + 8);
-    if (piVar8 == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    piVar8 = (int *)(**(code **)(*piVar8 + 0x15c))(piVar8,iVar7,*(undefined4 *)(*piVar8 + 0x160));
-    if (piVar8 == (int *)0x0) {
-LAB_0052b154:
-      func_0x00bbf674();
-      piVar8 = (int *)0x0;
-      bVar2 = true;
-    }
-    else {
-      iVar3 = *piVar8;
-      uVar5 = (uint)*(byte *)(*piVar1 + 0xac);
-      if ((*(byte *)(iVar3 + 0xac) < uVar5) ||
-         (*(int *)(*(int *)(iVar3 + 0x58) + uVar5 * 4 + -4) != *piVar1)) {
-        func_0x00bec858(&uStack_4,*(undefined4 *)(iVar3 + 0x18));
-        uVar4 = func_0x00bc0478(uStack_4);
-        func_0x00bbf534(uVar4,0);
-        func_0x00bf260c(&uStack_4);
-        goto LAB_0052b154;
-      }
-      bVar2 = false;
-    }
-    fVar6 = (float)piVar8[7];
-    if (bVar2) {
-      func_0x00bbf674();
-      fVar9 = (float)piVar8[8];
-      func_0x00bbf674();
-    }
-    else {
-      fVar9 = (float)piVar8[8];
-    }
-    piVar8[7] = (int)(unaff_s22 + (fVar6 - unaff_s18));
-    iVar7 = iVar7 + 1;
-    rotation = unaff_s16 + (fVar9 - in_r12);
-    piVar8[8] = (int)rotation;
-    *(undefined1 *)(piVar8 + 0x19) = 1;
-    if (*(char *)((int)piVar8 + 0x6d) != '\0') {
-      *(undefined1 *)(piVar8 + 0x1b) = 1;
-    }
-  } while( true );
+  }
+  Sprite::set_Rotation(__this_00,value,method);
+  return;
 }

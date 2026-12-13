@@ -2,7 +2,6 @@
 // void FlyGrenadeFindTargetRequest___ctor (FlyGrenadeFindTargetRequest_o* __this, int32_t ownerId, uint8_t id, int32_t targetId, UnityEngine_Vector3_o pos, const MethodInfo* method);
 // RVA 0x23bf1c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FlyGrenadeFindTargetRequest::_ctor
@@ -10,17 +9,15 @@ void FlyGrenadeFindTargetRequest::_ctor
                UnityEngine_Vector3 pos,void *method)
 
 {
-  int unaff_r4;
-  int unaff_r7;
-  undefined4 in_cr0;
+  float in_stack_00000004;
+  float in_stack_00000008;
   
-  coprocessor_load(0,in_cr0,0xe28d2008);
-  uRame28d2014 = 0xe28d2008;
-  if (unaff_r7 << 2 < 0) {
-    uRame28d2301 = *(undefined1 *)(unaff_r4 + 0x146917e0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->ownerId = ownerId;
+  __this->id = id;
+  __this->targetId = targetId;
+  __this->x = (short)(int)((float)method * 10.0);
+  __this->y = (short)(int)(in_stack_00000004 * 10.0);
+  __this->z = (short)(int)(in_stack_00000008 * 10.0);
+  return;
 }

@@ -2,45 +2,86 @@
 // void PickUpItemResponse__ProcessLogic (PickUpItemResponse_o* __this, const MethodInfo* method);
 // RVA 0x2f59fc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PickUpItemResponse::ProcessLogic(PickUpItemResponse *__this,void *method)
 
 {
-  uint *puVar1;
-  uint in_r2;
-  uint in_r3;
-  uint unaff_r5;
-  uint unaff_r6;
-  uint in_fpscr;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr15;
-  float in_s0;
-  void *pvVar2;
-  undefined8 uVar3;
-  undefined8 in_d18;
-  undefined8 in_d20;
+  short sVar1;
+  bool bVar2;
+  void *pvVar3;
+  System_String *name;
+  UnityEngine_GameObject *x;
+  GameApp *pGVar4;
+  GameWorld *pGVar5;
+  LocalPlayer *__this_00;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  undefined1 auStack_98 [128];
   
-  pvVar2 = (void *)VectorSignedToFloat(in_s0 * -1.9719483e+26,(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_function(10,8,6,in_cr2,in_cr1,in_cr2);
-  VectorSignedToFloat((int)(in_s0 * -1.9719483e+26 * in_s0),(byte)(in_fpscr >> 0x16) & 3);
-  __this->klass = pvVar2;
-  *(float *)&__this->responseID = (float)pvVar2 / in_s0;
-  coprocessor_store(0xf,in_cr15,(undefined1 *)((int)&__this[9].klass + 3));
-  coprocessor_function(0,2,1,in_cr5,in_cr3,in_cr4);
-  puVar1 = (uint *)((int)__this >> 0x20);
-  *puVar1 = in_r2 >> 8;
-  puVar1[1] = in_r3;
-  puVar1[2] = unaff_r5;
-  puVar1[3] = unaff_r6;
-  *puVar1 = (uint)__this;
-  uVar3 = VectorAdd(in_d20,in_d18,8,0);
-  SatQ(uVar3,8,0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e729b2 == '\0') {
+    func_0x00b9583c(0x1e9b);
+    cRam00e729b2 = '\x01';
+  }
+  if (__this->m_pickup == 0) {
+    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+  }
+  else {
+    if (__this->m_pickup != 1) {
+      return;
+    }
+    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (pGVar4 == (GameApp *)0x0) {
+      func_0x00bbf674();
+    }
+    pGVar5 = GameApp::GetGameWorld(pGVar4,(void *)0x0);
+    if (pGVar5 == (GameWorld *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_00 = GameWorld::GetPlayer(pGVar5,(void *)0x0);
+    sVar1 = __this->m_sequenceID;
+    pvVar3 = extraout_r2;
+    if (__this_00 == (LocalPlayer *)0x0) {
+      func_0x00bbf674();
+      pvVar3 = extraout_r2_00;
+    }
+    Player::OnPickUp((Player *)__this_00,sVar1,pvVar3);
+  }
+  pGVar4 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (pGVar4 == (GameApp *)0x0) {
+    func_0x00bbf674();
+  }
+  pGVar5 = GameApp::GetGameWorld(pGVar4,(void *)0x0);
+  sVar1 = __this->m_sequenceID;
+  if (pGVar5 == (GameWorld *)0x0) {
+    func_0x00bbf674();
+  }
+  if (cRam00e6303e == '\0') {
+    func_0x00b9583c(0x1304,(int)sVar1,0);
+    cRam00e6303e = '\x01';
+  }
+  pvVar3 = (void *)func_0x00bcd24c(_DAT_00e6385c,auStack_98 + 0x86);
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  name = System.String::Concat((void *)0x0,_DAT_00e71480,pvVar3,(void *)0x0);
+  x = UnityEngine.GameObject::Find((void *)0x0,name,(void *)0x0);
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar2 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar2) {
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    UnityEngine.Object::DestroyObject((void *)0x0,(UnityEngine_Object *)x,(void *)0x0);
+  }
+  return;
 }

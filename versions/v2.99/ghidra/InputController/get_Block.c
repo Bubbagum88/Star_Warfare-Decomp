@@ -2,26 +2,10 @@
 // bool InputController__get_Block (InputController_o* __this, const MethodInfo* method);
 // RVA 0x1f0d00
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool InputController::get_Block(InputController *__this,void *method)
 
 {
-  int in_r2;
-  int unaff_r4;
-  undefined2 unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr14;
-  
-  coprocessor_store(0xb,in_cr14,0);
-  coprocessor_movefromRt(0,5,2,in_cr8,in_cr0);
-  *(undefined2 *)(unaff_r4 + 0x20) = unaff_r7;
-  coprocessor_loadlong(0xb,in_cr14,in_r2 + -0x98);
-  coprocessor_function2(0xb,10,1,in_cr14,in_cr4,in_cr6);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->bBlock;
 }

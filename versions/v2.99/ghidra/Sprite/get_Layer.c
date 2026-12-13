@@ -7,15 +7,5 @@
 int Sprite::get_Layer(Sprite *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  int *unaff_r6;
-  
-  *(char *)(in_r3 + 0xc) = (char)in_r3;
-  do {
-    *(short *)((int)method + 2) = (short)(in_r2 << 6);
-    *unaff_r6 = in_r2 << 6;
-    unaff_r6 = (int *)((in_r2 << 3) >> 0x16);
-    method = (void *)((in_r2 << 3) >> 0x17);
-  } while( true );
+  return __this->m_Layer;
 }

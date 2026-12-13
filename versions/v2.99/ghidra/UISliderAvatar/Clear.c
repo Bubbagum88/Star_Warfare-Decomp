@@ -2,46 +2,94 @@
 // void UISliderAvatar__Clear (UISliderAvatar_o* __this, const MethodInfo* method);
 // RVA 0x42dea8
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderAvatar::Clear(UISliderAvatar *__this,void *method)
 
 {
-  int iVar1;
-  code *UNRECOVERED_JUMPTABLE;
-  uint in_r2;
+  bool bVar1;
   int iVar2;
-  undefined4 unaff_r5;
-  int unaff_r6;
-  undefined4 in_r12;
-  undefined4 *puVar3;
-  int unaff_lr;
-  bool bVar4;
-  undefined4 in_cr0;
-  undefined4 in_cr9;
-  undefined4 auStack_28 [6];
+  UnityEngine_GameObject *pUVar3;
+  int index;
+  System_Array *array;
+  void *pvVar4;
+  UI3DFrame *pUVar5;
   
-  iVar2 = -0x1f710000;
-  coprocessor_moveto(0,0,2,unaff_r5,in_cr9,in_cr0);
-  iVar1 = unaff_lr + ((in_r2 & 0x7fffffff) >> 0x17 | in_r2 << 9);
-  puVar3 = auStack_28 + 4;
-  auStack_28[4] = 0xe08f0000;
-  bVar4 = iVar1 < 0;
-  while (!bVar4) {
-    iVar2 = -0x14e2aa5f;
-    *(undefined4 *)((int)puVar3 + -4) = 0x43fff2;
-    *(undefined4 **)((int)puVar3 + -8) = puVar3;
-    *(undefined4 *)((int)puVar3 + -0xc) = in_r12;
-    *(undefined4 *)((int)puVar3 + -0x10) = 0xeb1d55a1;
-    puVar3 = (undefined4 *)((int)puVar3 + -0x10);
-    iVar1 = -0x538b;
-    uRamffffac75 = 0x75;
-    uRamffff58ea = 0xffffac75;
-    bVar4 = true;
+  if (cRam00e72e47 == '\0') {
+    func_0x00b9583c(0x2e31);
+    cRam00e72e47 = '\x01';
   }
-  UNRECOVERED_JUMPTABLE = (code *)(unaff_r6 * 0x800 + 0x30);
-                    /* WARNING: Could not recover jumptable at 0x0043ffc0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(iVar1,UNRECOVERED_JUMPTABLE,0xbae02b00,iVar2 << 2);
+  index = 0;
+  while( true ) {
+    pvVar4 = __this->m_avatar3D;
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar4,_DAT_00e68ac4);
+    pvVar4 = __this->m_avatar3D;
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (iVar2 <= index) break;
+    pvVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                       (pvVar4,index,_DAT_00e68ac8);
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar5 = *(UI3DFrame **)((int)pvVar4 + 0x40);
+    if (pUVar5 == (UI3DFrame *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar3 = UI3DFrame::GetModel(pUVar5,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pUVar3,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar1) {
+      pvVar4 = __this->m_avatar3D;
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      pvVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                         (pvVar4,index,_DAT_00e68ac8);
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      pUVar5 = *(UI3DFrame **)((int)pvVar4 + 0x40);
+      if (pUVar5 == (UI3DFrame *)0x0) {
+        func_0x00bbf674();
+      }
+      pUVar3 = UI3DFrame::GetModel(pUVar5,(void *)0x0);
+      if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.GameObject::SetActive(pUVar3,false,(void *)0x0);
+      pvVar4 = __this->m_avatar3D;
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      pvVar4 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                         (pvVar4,index,_DAT_00e68ac8);
+      if (pvVar4 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      pUVar5 = *(UI3DFrame **)((int)pvVar4 + 0x40);
+      if (pUVar5 == (UI3DFrame *)0x0) {
+        func_0x00bbf674();
+      }
+      UI3DFrame::ClearModels(pUVar5,(void *)0x0);
+    }
+    index = index + 1;
+  }
+  array = *(System_Array **)((int)pvVar4 + 8);
+  if (array == (System_Array *)0x0) {
+    func_0x00bbf674(pvVar4,_DAT_00e68acc);
+  }
+  System.Array::Clear((void *)0x0,array,0,(int)array[1].monitor,(void *)0x0);
+  *(undefined4 *)((int)pvVar4 + 0xc) = 0;
+  *(int *)((int)pvVar4 + 0x10) = *(int *)((int)pvVar4 + 0x10) + 1;
   return;
 }

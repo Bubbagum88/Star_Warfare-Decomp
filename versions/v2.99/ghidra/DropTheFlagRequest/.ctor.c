@@ -2,7 +2,6 @@
 // void DropTheFlagRequest___ctor (DropTheFlagRequest_o* __this, int32_t playerID, UnityEngine_Vector3_o pos, bool bGetScore, const MethodInfo* method);
 // RVA 0x3645f0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void DropTheFlagRequest::_ctor
@@ -10,13 +9,14 @@ void DropTheFlagRequest::_ctor
                void *method)
 
 {
-  int iVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
+  float in_stack_00000000;
+  bool in_stack_00000004;
   
-  iVar1 = coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-  coprocessor_movefromRt(0xc,0,0,in_cr0,in_cr0);
-  *(int *)(iVar1 * 2) = iVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->playerID = playerID;
+  __this->x = (short)(int)((float)(uint)bGetScore * 10.0);
+  __this->y = (short)(int)((float)method * 10.0);
+  __this->z = (short)(int)(in_stack_00000000 * 10.0);
+  __this->bInit = in_stack_00000004;
+  return;
 }

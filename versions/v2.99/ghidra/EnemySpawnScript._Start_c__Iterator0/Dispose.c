@@ -7,7 +7,7 @@
 void EnemySpawnScript.<Start>c__Iterator0::Dispose(void *__this,void *method)
 
 {
-  do {
-    func_0xffef0a00(0,0x60,0x98,0xb0);
-  } while( true );
+  *(undefined1 *)((int)__this + 0xd0) = 1;
+  *(undefined4 *)((int)__this + 0xd4) = 0xffffffff;
+  return;
 }

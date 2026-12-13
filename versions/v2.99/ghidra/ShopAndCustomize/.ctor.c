@@ -2,22 +2,34 @@
 // void ShopAndCustomize___ctor (ShopAndCustomize_o* __this, const MethodInfo* method);
 // RVA 0x1d122c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ShopAndCustomize::_ctor(ShopAndCustomize *__this,void *method)
 
 {
-  uint uVar1;
-  uint unaff_r7;
-  char in_OV;
+  Timer *__this_00;
+  undefined4 extraout_r2;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
   
-  do {
-  } while (in_OV == '\0');
-  uVar1 = (uint)*(ushort *)
-                 ((unaff_r7 << 0x18 | (unaff_r7 >> 8 & 0xff) << 0x10 |
-                   (unaff_r7 >> 0x10 & 0xff) << 8 | unaff_r7 >> 0x18) + 0x14);
-  *(uint *)uVar1 = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72488 == '\0') {
+    func_0x00b9583c(0x24fe);
+    method = (void *)0x1;
+    cRam00e72488 = '\x01';
+  }
+  __this_00 = (Timer *)func_0x00bcd2dc(_DAT_00e65008,method);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->fadeTimer = __this_00;
+  __this->nPhasePrevious = -1;
+  __this->nPhaseCurrent = -1;
+  __this->nPhaseNext = -1;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,extraout_r2,extraout_r3,unaff_r4);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

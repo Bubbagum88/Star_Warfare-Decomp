@@ -8,12 +8,5 @@ void * TimeScript.<GetLocalNotification>c__Iterator0::
        System_Collections_Generic_IEnumerator<object>_get_Current(void *__this,void *method)
 
 {
-  void *pvVar1;
-  undefined4 in_r2;
-  undefined4 *unaff_r7;
-  
-                    /* WARNING: Could not recover jumptable at 0x0019be56. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  pvVar1 = (void *)(*(code *)unaff_r7[2])(__this,method,in_r2,*unaff_r7);
-  return pvVar1;
+  return *(void **)((int)__this + 0x34);
 }

@@ -2,6 +2,7 @@
 // void UIPanelX__SendEvent (UIPanelX_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x41cd24
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPanelX::SendEvent(UIPanelX *__this,UIControl *control,int command,float wparam,float lparam,
@@ -9,20 +10,55 @@ void UIPanelX::SendEvent(UIPanelX *__this,UIControl *control,int command,float w
 
 {
   int iVar1;
-  uint unaff_r4;
-  undefined4 in_r12;
+  undefined4 *puVar2;
+  int *piVar3;
+  ushort uVar4;
+  undefined8 uVar5;
+  undefined4 in_stack_00000000;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x42cd2a;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(uint *)((int)register0x00000054 + -0x10) = unaff_r4;
-    *(void **)((int)register0x00000054 + -0x14) = method;
-    *(int *)((int)register0x00000054 + -0x18) = command;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x18);
-    *(uint *)command = unaff_r4;
-    iVar1 = *(int *)((int)method + 0x74) * 4;
-    *(int *)((int)method + 0x14) = iVar1;
-    unaff_r4 = (uint)*(ushort *)(iVar1 + 8);
-  } while( true );
+  uVar5 = CONCAT44(lparam,wparam);
+  if (cRam00e72de6 == '\0') {
+    uVar5 = func_0x00b9583c(0x2dc9);
+    cRam00e72de6 = '\x01';
+  }
+  piVar3 = __this->m_UIHandler;
+  if (piVar3 == (int *)0x0) {
+    piVar3 = __this->m_Parent;
+    if (piVar3 == (int *)0x0) {
+      func_0x00bbf674((int)uVar5,(int)((ulonglong)uVar5 >> 0x20));
+    }
+    iVar1 = *piVar3;
+    if (*(ushort *)(iVar1 + 0xaa) != 0) {
+      uVar4 = 0;
+      do {
+        if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8) == _DAT_00e64fec) {
+          puVar2 = (undefined4 *)
+                   (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8 + 4) * 8 + 0xbc);
+          goto LAB_0042ce88;
+        }
+        uVar4 = uVar4 + 1;
+      } while (uVar4 < *(ushort *)(iVar1 + 0xaa));
+    }
+    puVar2 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e64fec,1);
+LAB_0042ce88:
+    (*(code *)*puVar2)(piVar3,__this,command,method,in_stack_00000000,puVar2[1]);
+  }
+  else {
+    iVar1 = *piVar3;
+    if (*(ushort *)(iVar1 + 0xaa) != 0) {
+      uVar4 = 0;
+      do {
+        if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8) == _DAT_00e65cbc) {
+          puVar2 = (undefined4 *)
+                   (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8 + 4) * 8 + 0xb4);
+          goto LAB_0042ce50;
+        }
+        uVar4 = uVar4 + 1;
+      } while (uVar4 < *(ushort *)(iVar1 + 0xaa));
+    }
+    puVar2 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e65cbc,0);
+LAB_0042ce50:
+    (*(code *)*puVar2)(piVar3,control,command,method,in_stack_00000000,puVar2[1]);
+  }
+  return;
 }

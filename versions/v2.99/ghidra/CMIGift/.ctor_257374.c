@@ -7,14 +7,5 @@
 void CMIGift::_ctor(CMIGift *__this,void *method)
 
 {
-  code *extraout_r2;
-  code *UNRECOVERED_JUMPTABLE;
-  code *unaff_r11;
-  
-  (*unaff_r11)((int)__this >> 0x20);
-  (*extraout_r2)();
-                    /* WARNING: Could not recover jumptable at 0x00267ac4. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)();
   return;
 }

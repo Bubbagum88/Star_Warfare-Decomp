@@ -2,6 +2,7 @@
 // void UISliderTag__HandleEvent (UISliderTag_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x510ad8
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderTag::HandleEvent
@@ -9,21 +10,95 @@ void UISliderTag::HandleEvent
                void *method)
 
 {
-  int unaff_r5;
-  int unaff_r10;
   int iVar1;
-  undefined4 in_cr5;
+  int iVar2;
+  undefined4 *puVar3;
+  float fVar4;
+  void *method_00;
+  int *piVar5;
+  void *pvVar6;
+  ushort uVar7;
+  uint in_fpscr;
+  undefined8 uVar8;
+  undefined4 uVar9;
   
-  coprocessor_load(0,in_cr5,unaff_r5 * 0x200000 + -0x1e5feffc);
-  iVar1 = 0x520ade;
-  *(char *)(command + 0x16) = (char)(command << 2);
-  *(undefined1 *)(command + 0x1d) = 4;
-  do {
-    iVar1 = unaff_r10 + iVar1 * 0x40;
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x5215aa;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(int *)((int)register0x00000054 + -0xc) = iVar1;
-    *(undefined4 *)((int)register0x00000054 + -0x10) = 0x71;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-  } while( true );
+  uVar8 = CONCAT44(lparam,wparam);
+  if (cRam00e73154 == '\0') {
+    uVar8 = func_0x00b9583c(0x2ea0);
+    cRam00e73154 = '\x01';
+  }
+  uVar9 = (undefined4)((ulonglong)uVar8 >> 0x20);
+  if ((UIScroller *)control == __this->m_scroller) {
+    if (command == 3) {
+      pvVar6 = __this->m_tagLst;
+      if (pvVar6 == (void *)0x0) {
+        func_0x00bbf674((int)uVar8,uVar9);
+      }
+      iVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar6,_DAT_00e698fc);
+      uVar9 = VectorSignedToFloat(iVar1,(byte)(in_fpscr >> 0x16) & 3);
+      fVar4 = (float)func_0x00112558(method,uVar9);
+      piVar5 = __this->m_Parent;
+      if (piVar5 == (int *)0x0) {
+        func_0x00bbf674();
+      }
+      iVar1 = *piVar5;
+      if (*(ushort *)(iVar1 + 0xaa) != 0) {
+        uVar7 = 0;
+        do {
+          if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar7 * 8) == _DAT_00e64fec) {
+            puVar3 = (undefined4 *)
+                     (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar7 * 8 + 4) * 8 + 0xbc);
+            goto UISliderTag_SetEnable;
+          }
+          uVar7 = uVar7 + 1;
+        } while (uVar7 < *(ushort *)(iVar1 + 0xaa));
+      }
+      puVar3 = (undefined4 *)func_0x00b8bcb4(piVar5,_DAT_00e64fec,1);
+UISliderTag_SetEnable:
+      (*(code *)*puVar3)(piVar5,__this,1,fVar4);
+      SetAllEnable(__this,false,method_00);
+      if (cRam00e73152 == '\0') {
+        func_0x00b9583c(0x2ea2);
+        cRam00e73152 = '\x01';
+      }
+      pvVar6 = __this->m_tagLst;
+      if (pvVar6 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      pvVar6 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                         (pvVar6,(int)fVar4,_DAT_00e698f8);
+      if (pvVar6 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      *(undefined1 *)((int)pvVar6 + 0x21) = 1;
+      return;
+    }
+  }
+  else {
+    piVar5 = __this->m_Parent;
+    if (control == (UIControl *)0x0) {
+      func_0x00bbf674((int)uVar8,uVar9);
+    }
+    iVar1 = UIControl::get_Id(control,(void *)0x0);
+    if (piVar5 == (int *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = *piVar5;
+    uVar9 = VectorSignedToFloat(iVar1,(byte)(in_fpscr >> 0x16) & 3);
+    if (*(ushort *)(iVar2 + 0xaa) != 0) {
+      uVar7 = 0;
+      do {
+        if (*(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar7 * 8) == _DAT_00e64fec) {
+          puVar3 = (undefined4 *)
+                   (iVar2 + *(int *)(*(int *)(iVar2 + 0x4c) + (uint)uVar7 * 8 + 4) * 8 + 0xbc);
+          goto LAB_00520c80;
+        }
+        uVar7 = uVar7 + 1;
+      } while (uVar7 < *(ushort *)(iVar2 + 0xaa));
+    }
+    puVar3 = (undefined4 *)func_0x00b8bcb4(piVar5,_DAT_00e64fec,1);
+LAB_00520c80:
+    (*(code *)*puVar3)(piVar5,__this,0,uVar9);
+  }
+  return;
 }

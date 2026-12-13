@@ -7,7 +7,7 @@
 float VSClock::GetCurrentTime(VSClock *__this,void *method)
 
 {
-                    /* WARNING: Do nothing block with infinite loop */
-  do {
-  } while( true );
+  float in_s0;
+  
+  return in_s0;
 }

@@ -7,76 +7,58 @@
 void AchievementState::Rebirth(AchievementState *__this,void *method)
 
 {
-  undefined1 uVar1;
-  int iVar2;
-  undefined4 uVar3;
-  undefined2 in_r2;
+  undefined4 uVar1;
+  uint uVar2;
+  void *pvVar3;
   int iVar4;
-  uint unaff_r5;
-  undefined4 unaff_r6;
-  int unaff_r8;
-  int *unaff_r9;
-  int in_r12;
-  int unaff_pc;
   bool bVar5;
   
-  *(undefined2 *)((int)method + 0x3e) = in_r2;
-  iVar2 = unaff_pc + in_r12;
-  bVar5 = iVar2 == 0;
-  while (*(undefined4 *)(iVar2 + 0x10) = unaff_r6, !bVar5) {
-    iVar2 = *(int *)(unaff_r8 + 0x30);
-    if (unaff_r9 == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    unaff_r6 = (**(code **)(*unaff_r9 + 0x14c))();
-    if (iVar2 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(uint *)(iVar2 + 0xc) <= unaff_r5) {
-      uVar3 = func_0x00bc04b4();
-      func_0x00bbf534(uVar3,0);
-    }
-    iVar2 = iVar2 + unaff_r5 * 4;
-    unaff_r5 = unaff_r5 + 1;
-    bVar5 = unaff_r5 == 3;
+  __this->rebirthTimes = __this->rebirthTimes + 1;
+  CheckAchievement_Rebirth(__this,method);
+  pvVar3 = __this->acheivements;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
   }
-  iVar2 = 4;
-  do {
-    iVar4 = *(int *)(unaff_r8 + 0x34);
+  if (*(uint *)((int)pvVar3 + 0xc) < 0x13) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  iVar4 = *(int *)((int)pvVar3 + 0x58);
+  if (iVar4 == 0) {
+    func_0x00bbf674();
+  }
+  uVar2 = (uint)*(byte *)(iVar4 + 0xd);
+  bVar5 = uVar2 == 0;
+  if (bVar5) {
+    uVar2 = __this->rebirthTimes;
+  }
+  if (bVar5 && uVar2 == 100) {
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) < 0x13) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x58);
     if (iVar4 == 0) {
       func_0x00bbf674();
     }
-    if (*(uint *)(iVar4 + 0xc) <= iVar2 - 4U) {
-      uVar3 = func_0x00bc04b4();
-      func_0x00bbf534(uVar3,0);
-    }
-    iVar4 = *(int *)(iVar4 + iVar2 * 4);
-    if (unaff_r9 == (int *)0x0) {
+    *(undefined1 *)(iVar4 + 0xc) = 1;
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
       func_0x00bbf674();
     }
-    uVar1 = (**(code **)(*unaff_r9 + 0x114))();
+    if (*(uint *)((int)pvVar3 + 0xc) < 0x13) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x58);
     if (iVar4 == 0) {
       func_0x00bbf674();
     }
-    *(undefined1 *)(iVar4 + 0xc) = uVar1;
-    iVar4 = *(int *)(unaff_r8 + 0x34);
-    if (iVar4 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(uint *)(iVar4 + 0xc) <= iVar2 - 4U) {
-      uVar3 = func_0x00bc04b4();
-      func_0x00bbf534(uVar3,0);
-    }
-    iVar4 = *(int *)(iVar4 + iVar2 * 4);
-    if (unaff_r9 == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    uVar1 = (**(code **)(*unaff_r9 + 0x114))();
-    if (iVar4 == 0) {
-      func_0x00bbf674();
-    }
-    iVar2 = iVar2 + 1;
-    *(undefined1 *)(iVar4 + 0xd) = uVar1;
-  } while (iVar2 != 0x1b);
+    *(undefined1 *)(iVar4 + 0xd) = 1;
+  }
   return;
 }

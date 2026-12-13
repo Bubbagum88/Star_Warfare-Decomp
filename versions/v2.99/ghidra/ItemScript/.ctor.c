@@ -2,12 +2,35 @@
 // void ItemScript___ctor (ItemScript_o* __this, const MethodInfo* method);
 // RVA 0x1fa888
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ItemScript::_ctor(ItemScript *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Timer *__this_00;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
+  
+  if (cRam00e72547 == '\0') {
+    func_0x00b9583c(0x1729);
+    cRam00e72547 = '\x01';
+  }
+  fStack_18 = 0.0;
+  fStack_1c = 0.0;
+  fStack_20 = 0.0;
+  func_0x00ae7d38(&fStack_20,0,0x42340000,0,0);
+  (__this->rotationSpeed).x = fStack_20;
+  (__this->rotationSpeed).y = fStack_1c;
+  (__this->rotationSpeed).z = fStack_18;
+  __this->enableUpandDown = true;
+  __this->moveSpeed = 0.2;
+  __this->HighPos = 1.2;
+  __this->LowPos = 1.0;
+  __this_00 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->lastPickUpRequestTimer = __this_00;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

@@ -2,17 +2,41 @@
 // void UITextButton__DrawSprite (UITextButton_o* __this, UISpriteX_o* sprite, const MethodInfo* method);
 // RVA 0x521ea4
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITextButton::DrawSprite(UITextButton *__this,UISpriteX *sprite,void *method)
 
 {
-  int in_r3;
-  int unaff_r6;
+  int iVar1;
+  undefined4 *puVar2;
+  ushort uVar3;
+  int *piVar4;
   
-  *(char *)(in_r3 + 0x1c) = (char)((int)method << 2);
-                    /* WARNING: Could not recover jumptable at 0x00532902. Too many branches */
+  if (cRam00e7319a == '\0') {
+    func_0x00b9583c(0x2eed);
+    cRam00e7319a = '\x01';
+  }
+  piVar4 = __this->m_Parent;
+  if (piVar4 == (int *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = *piVar4;
+  if (*(ushort *)(iVar1 + 0xaa) != 0) {
+    uVar3 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar3 * 8) == _DAT_00e64fec) {
+        puVar2 = (undefined4 *)
+                 (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar3 * 8 + 4) * 8 + 0xb4);
+        goto LAB_00531f58;
+      }
+      uVar3 = uVar3 + 1;
+    } while (uVar3 < *(ushort *)(iVar1 + 0xaa));
+  }
+  puVar2 = (undefined4 *)func_0x00b8bcb4(piVar4,_DAT_00e64fec,0);
+LAB_00531f58:
+                    /* WARNING: Could not recover jumptable at 0x00531f6c. Too many branches */
                     /* WARNING: Treating indirect jump as call */
-  (**(code **)(unaff_r6 + 0x10))(0xe79f1001);
+  (*(code *)*puVar2)(piVar4,sprite,puVar2[1]);
   return;
 }

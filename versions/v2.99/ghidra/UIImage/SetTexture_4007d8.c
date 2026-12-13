@@ -7,16 +7,6 @@
 void UIImage::SetTexture(UIImage *__this,UnitUI *ui,int frame,void *method)
 
 {
-  UnityEngine_Vector2 position;
-  UIControlVisible *__this_00;
-  float unaff_r7;
-  float in_s0;
-  float in_s2;
-  float in_s4;
-  
-  __this_00 = SetTexture;
-  position = (UnityEngine_Vector2)
-             func_0x00ae916c(SetTexture,in_s4 + in_s2,unaff_r7 + in_s0,method,SetTexture,frame);
-  UIControlVisible::SetSpritePosition(__this_00,0,position,method);
+  UIControlVisible::SetSpriteTexture((UIControlVisible *)__this,0,ui,frame,(void *)0x0);
   return;
 }

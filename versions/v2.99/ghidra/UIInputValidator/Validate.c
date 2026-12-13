@@ -2,56 +2,143 @@
 // uint16_t UIInputValidator__Validate (UIInputValidator_o* __this, System_String_o* text, uint16_t ch, const MethodInfo* method);
 // RVA 0x4045d8
 
+/* WARNING: Type propagation algorithm not settling */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 ushort UIInputValidator::Validate
                  (UIInputValidator *__this,System_String *text,ushort ch,void *method)
 
 {
-  UIInputValidator *pUVar1;
-  int unaff_r8;
-  undefined4 in_r12;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  undefined4 in_s2;
+  bool bVar1;
+  ushort uVar2;
+  int iVar3;
+  uint uVar4;
   
-  if (__this == (UIInputValidator *)0x0) {
-    pUVar1 = (UIInputValidator *)0x8d440064;
-    __this = (UIInputValidator *)(unaff_lr + -0xe577ff4);
-    coprocessor_function(0,3,0,in_cr0,in_cr3,in_cr0);
-    coprocessor_moveto(0,0,0,__this,in_cr3,in_cr8);
+  if (cRam00e72d61 == '\0') {
+    func_0x00b9583c(0x2d05);
+    cRam00e72d61 = '\x01';
   }
-  else {
-    pUVar1 = __this;
+  if (__this->logic == 0) {
+    return ch;
   }
-  *(undefined4 *)(unaff_r8 + 0x5c) = in_s2;
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr3);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr2);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(10,7,0,in_cr1,in_cr6);
-  *(int *)iRame79f1001 = iRame79f1001;
-  *(uint *)(iRame79f1001 + 4) = unaff_lr + 0xeb02472dU & 0x1cf3e201;
-  *(uint *)(iRame79f1001 + 8) =
-       (int)pUVar1 -
-       ((int)__this << 0x18 | ((uint)__this >> 8 & 0xff) << 0x10 |
-        ((uint)__this >> 0x10 & 0xff) << 8 | (uint)__this >> 0x18);
-  *(undefined4 *)(iRame79f1001 + 0xc) = in_r12;
-  *(int *)(iRame79f1001 + 0x10) = unaff_lr;
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar1) {
+    return ch;
+  }
+  switch(__this->logic) {
+  case 1:
+    if (0x2f < ch) {
+      if (ch < 0x3a) {
+        return ch;
+      }
+      return 0;
+    }
+code_r0x004146e0:
+    if (ch != 0x2d) {
+      return 0;
+    }
+    if (text == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    uVar4 = System.String::get_Length(text,(void *)0x0);
+    uVar2 = 0x2d;
+    break;
+  case 2:
+    if ((ushort)(ch - 0x30) < 10) {
+      return ch;
+    }
+    if (ch != 0x2e) goto code_r0x004146e0;
+    if (text == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    bVar1 = System.String::Contains(text,_DAT_00e6bcb4,(void *)0x0);
+    uVar4 = (uint)bVar1;
+    uVar2 = 0x2e;
+    break;
+  case 3:
+    if (0x40 < ch) {
+      if (ch < 0x5b) {
+        return ch;
+      }
+      if ((ushort)(ch - 0x61) < 0x1a) {
+        return ch;
+      }
+      return 0;
+    }
+    goto code_r0x00414744;
+  case 4:
+    if ((ushort)(ch - 0x41) < 0x1a) {
+      return ch + 0x20;
+    }
+    if (0x60 < ch) {
+      if (ch < 0x7b) {
+        return ch;
+      }
+      return 0;
+    }
+code_r0x00414744:
+    if (9 < (ushort)(ch - 0x30)) {
+      ch = 0;
+    }
+    return ch;
+  case 5:
+    if (text == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar3 = System.String::get_Length(text,(void *)0x0);
+    uVar2 = 0x20;
+    if (0 < iVar3) {
+      if (text == (System_String *)0x0) {
+        func_0x00bbf674();
+        iVar3 = System.String::get_Length((System_String *)0x0,(void *)0x0);
+        func_0x00bbf674();
+      }
+      else {
+        iVar3 = System.String::get_Length(text,(void *)0x0);
+      }
+      uVar2 = System.String::get_Chars(text,iVar3 + -1,(void *)0x0);
+    }
+    if ((ushort)(ch - 0x61) < 0x1a) {
+      if (uVar2 == 0x20) {
+        ch = ch - 0x20;
+      }
+      return ch;
+    }
+    if ((ushort)(ch - 0x41) < 0x1a) {
+      if (uVar2 == 0x20) {
+        return ch;
+      }
+      if (uVar2 != 0x27) {
+        ch = ch + 0x20;
+      }
+      return ch;
+    }
+    if (ch == 0x20) {
+      if (uVar2 == 0x27 || uVar2 == 0x20) {
+        return 0;
+      }
+      return 0x20;
+    }
+    if (ch != 0x27) {
+      return 0;
+    }
+    if (uVar2 == 0x20 || uVar2 == 0x27) {
+      return 0;
+    }
+    if (text == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    bVar1 = System.String::Contains(text,_DAT_00e6d12c,(void *)0x0);
+    uVar4 = (uint)bVar1;
+    uVar2 = 0x27;
+    break;
+  default:
+    goto LAB_00414860;
+  }
+  if (uVar4 == 0) {
+    return uVar2;
+  }
+LAB_00414860:
+  return 0;
 }

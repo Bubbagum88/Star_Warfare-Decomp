@@ -2,12 +2,25 @@
 // void VSWinTeamResponse__ReadData (VSWinTeamResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x2ce0a8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VSWinTeamResponse::ReadData(VSWinTeamResponse *__this,void *data,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  byte bVar1;
+  BytesBuffer *__this_00;
+  
+  if (cRam00e728f4 == '\0') {
+    func_0x00b9583c(0x314a);
+    cRam00e728f4 = '\x01';
+  }
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+  }
+  bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+  __this->teamId = bVar1;
+  return;
 }

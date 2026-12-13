@@ -2,20 +2,63 @@
 // void FLyGrenadeExplodeResponse__ReadData (FLyGrenadeExplodeResponse_o* __this, System_Byte_array* data, const MethodInfo* method);
 // RVA 0x23baa4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FLyGrenadeExplodeResponse::ReadData(FLyGrenadeExplodeResponse *__this,void *data,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr13;
+  byte bVar1;
+  short sVar2;
+  short sVar3;
+  short sVar4;
+  BytesBuffer *__this_00;
+  int iVar5;
+  uint in_fpscr;
+  float fVar6;
+  float fVar7;
+  float fVar8;
+  float fStack_30;
+  float fStack_2c;
+  float fStack_28;
   
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr0);
-  coprocessor_movefromRt(1,0,5,in_cr2,in_cr4);
-  uRam00000188 = 0xc4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72653 == '\0') {
+    func_0x00b9583c(0x121b);
+    cRam00e72653 = '\x01';
+  }
+  __this_00 = (BytesBuffer *)func_0x00bcd2dc(_DAT_00e65108);
+  BytesBuffer::_ctor(__this_00,data,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00bbf674();
+    iVar5 = BytesBuffer::ReadInt((BytesBuffer *)0x0,(void *)0x0);
+    __this->ownerId = iVar5;
+    func_0x00bbf674();
+    bVar1 = BytesBuffer::ReadByte((BytesBuffer *)0x0,(void *)0x0);
+    __this->id = bVar1;
+    func_0x00bbf674();
+    sVar2 = BytesBuffer::ReadShort((BytesBuffer *)0x0,(void *)0x0);
+    func_0x00bbf674();
+    sVar3 = BytesBuffer::ReadShort((BytesBuffer *)0x0,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    iVar5 = BytesBuffer::ReadInt(__this_00,(void *)0x0);
+    __this->ownerId = iVar5;
+    bVar1 = BytesBuffer::ReadByte(__this_00,(void *)0x0);
+    __this->id = bVar1;
+    sVar2 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+    sVar3 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+  }
+  sVar4 = BytesBuffer::ReadShort(__this_00,(void *)0x0);
+  fVar6 = (float)VectorSignedToFloat((int)sVar2,(byte)(in_fpscr >> 0x16) & 3);
+  fVar7 = (float)VectorSignedToFloat((int)sVar3,(byte)(in_fpscr >> 0x16) & 3);
+  fVar8 = (float)VectorSignedToFloat((int)sVar4,(byte)(in_fpscr >> 0x16) & 3);
+  fStack_28 = 0.0;
+  fStack_2c = 0.0;
+  fStack_30 = 0.0;
+  func_0x00ae7d38(&fStack_30,fVar6 / 10.0,fVar7 / 10.0,fVar8 / 10.0,0);
+  (__this->pos).x = fStack_30;
+  (__this->pos).y = fStack_2c;
+  (__this->pos).z = fStack_28;
+  return;
 }

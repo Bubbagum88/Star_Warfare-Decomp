@@ -2,27 +2,19 @@
 // void SwooshTest___ctor (SwooshTest_o* __this, const MethodInfo* method);
 // RVA 0x17d56c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SwooshTest::_ctor(SwooshTest *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 extraout_r1;
-  undefined4 unaff_r5;
-  undefined4 *unaff_r7;
-  code *unaff_r11;
-  char in_OV;
-  
-  iVar1 = (int)__this >> 0x20;
-  if (in_OV == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this->_firstFrame = true;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
   }
-  (*unaff_r11)(&UNK_00cb1134,iVar1,iVar1 << 3,iVar1);
-  *unaff_r7 = extraout_r1;
-  unaff_r7[1] = unaff_r5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

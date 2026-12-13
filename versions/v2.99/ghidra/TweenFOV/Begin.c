@@ -2,13 +2,40 @@
 // TweenFOV_o* TweenFOV__Begin (Il2CppObject* __this, UnityEngine_GameObject_o* go, float duration, float to, const MethodInfo* method);
 // RVA 0x19b80c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 TweenFOV *
 TweenFOV::Begin(void *__this,UnityEngine_GameObject *go,float duration,float to,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  TweenFOV *__this_00;
+  float extraout_r0;
+  undefined4 extraout_r0_00;
+  void *method_00;
+  void *method_01;
+  float in_r3;
+  float factor;
+  
+  if (cRam00e72344 == '\0') {
+    duration = (float)func_0x00b9583c(0x2a92);
+    cRam00e72344 = '\x01';
+  }
+  __this_00 = (TweenFOV *)UITweener::Begin<TweenVolume>((void *)0x0,go,duration,method);
+  if (__this_00 == (TweenFOV *)0x0) {
+    func_0x00bbf674();
+    get_fov((TweenFOV *)0x0,method_01);
+    func_0x00bbf674();
+    uRam00000060 = extraout_r0_00;
+    factor = (float)func_0x00bbf674();
+  }
+  else {
+    factor = get_fov(__this_00,method_00);
+    __this_00->from = extraout_r0;
+  }
+  __this_00->to = in_r3;
+  if ((float)method <= 0.0) {
+    UITweener::Sample((UITweener *)__this_00,factor,false,(void *)0x1);
+    UnityEngine.Behaviour::set_enabled((UnityEngine_Behaviour *)__this_00,false,(void *)0x0);
+  }
+  return __this_00;
 }

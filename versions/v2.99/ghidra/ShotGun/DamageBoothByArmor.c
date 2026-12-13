@@ -2,29 +2,27 @@
 // void ShotGun__DamageBoothByArmor (ShotGun_o* __this, const MethodInfo* method);
 // RVA 0x1d3454
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void ShotGun::DamageBoothByArmor(ShotGun *__this,void *method)
 
 {
-  int unaff_r5;
-  int unaff_r6;
-  int unaff_r7;
-  int in_r12;
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  *(undefined4 *)(unaff_r5 + 0xc) = 0xecbd8b02;
-  if (in_r12 == 0x4fe00000) {
-    *(int *)(unaff_r5 + 0x68) = unaff_r5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
   }
-  *(char *)(unaff_r7 + 0x1e) = (char)(unaff_r5 >> 0x1f);
-  if ((unaff_r5 >> 0x20 & 0x1fffffffU) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
   }
-  *(int *)(unaff_r6 + 4) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  PlayerSkill::GetSkill(__this_00,0xe,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

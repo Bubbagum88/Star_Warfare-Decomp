@@ -2,12 +2,11 @@
 // void CoopMantis__DecreaseCoopDiveCount (CoopMantis_o* __this, const MethodInfo* method);
 // RVA 0x262dbc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CoopMantis::DecreaseCoopDiveCount(CoopMantis *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><CoopDiveCount>k__BackingField = __this-><CoopDiveCount>k__BackingField + -1;
+  return;
 }

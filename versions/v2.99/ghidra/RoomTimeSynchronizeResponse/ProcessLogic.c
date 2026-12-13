@@ -7,6 +7,14 @@
 void RoomTimeSynchronizeResponse::ProcessLogic(RoomTimeSynchronizeResponse *__this,void *method)
 
 {
-  *(short *)&__this->klass = (short)__this;
+  short id;
+  TimeManager *__this_00;
+  
+  __this_00 = TimeManager::GetInstance((void *)0x0,(void *)0x0);
+  id = __this->id;
+  if (__this_00 == (TimeManager *)0x0) {
+    func_0x00bbf674();
+  }
+  TimeManager::Synchronize(__this_00,0,id,0,(void *)0x0);
   return;
 }

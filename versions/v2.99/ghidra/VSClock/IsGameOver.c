@@ -2,4 +2,14 @@
 // bool VSClock__IsGameOver (VSClock_o* __this, const MethodInfo* method);
 // RVA 0x2cafd4
 
-// (no function at this address)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool VSClock::IsGameOver(VSClock *__this,void *method)
+
+{
+  uint in_fpscr;
+  float fVar1;
+  
+  fVar1 = (float)VectorSignedToFloat(__this->totalGameSeconds,(byte)(in_fpscr >> 0x16) & 3);
+  return fVar1 <= __this->currentTime;
+}

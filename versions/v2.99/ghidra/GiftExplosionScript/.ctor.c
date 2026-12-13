@@ -2,17 +2,19 @@
 // void GiftExplosionScript___ctor (GiftExplosionScript_o* __this, const MethodInfo* method);
 // RVA 0x167c78
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GiftExplosionScript::_ctor(GiftExplosionScript *__this,void *method)
 
 {
-  undefined2 *unaff_r4;
-  int unaff_r8;
-  
-  *unaff_r4 = (short)unaff_r4;
-  *(int *)(*(int *)(unaff_r8 + 4) + 4) = *(int *)(unaff_r8 + 4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->explodeRadius = 5.0;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

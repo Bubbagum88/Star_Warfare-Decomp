@@ -2,39 +2,34 @@
 // void UIImage__Free (UIImage_o* __this, const MethodInfo* method);
 // RVA 0x4008fc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIImage::Free(UIImage *__this,void *method)
 
 {
-  int unaff_r5;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
-  uint in_stack_00000004;
-  int in_stack_00000008;
+  undefined4 uVar1;
+  int iVar2;
+  int *piVar3;
+  void *pvVar4;
   
-  *(int *)((unaff_lr + unaff_r5) * 2) = unaff_lr + unaff_r5;
-  if (((in_stack_00000004 & 0x40000000) == 0 || (in_stack_00000004 & 0x3fffffff) == 0) ||
-     ((in_stack_00000004 & 0x40000000) != 0 && (in_stack_00000004 & 0x3fffffff) != 0)) {
-    do {
-                    /* WARNING: Do nothing block with infinite loop */
-    } while( true );
+  pvVar4 = __this->m_SpriteSet;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674(__this,0,0);
   }
-  if (!SBORROW4(in_stack_00000008,6)) {
-    uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (*(int *)((int)pvVar4 + 0xc) == 0) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
   }
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  iVar2 = *(int *)((int)pvVar4 + 0x10);
+  if (iVar2 == 0) {
+    func_0x00bbf674();
+  }
+  piVar3 = *(int **)(iVar2 + 8);
+  if (piVar3 == (int *)0x0) {
+    func_0x00bbf674(iVar2,0);
+  }
+                    /* WARNING: Could not recover jumptable at 0x005291b8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)(*piVar3 + 0x1ac))(piVar3,*(undefined4 *)(*piVar3 + 0x1b0));
+  return;
 }

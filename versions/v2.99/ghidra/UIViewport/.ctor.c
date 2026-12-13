@@ -2,32 +2,19 @@
 // void UIViewport___ctor (UIViewport_o* __this, const MethodInfo* method);
 // RVA 0x2ac820
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIViewport::_ctor(UIViewport *__this,void *method)
 
 {
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr7;
-  undefined4 in_cr10;
-  undefined4 in_cr13;
-  
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_movefromRt(10,5,2,in_cr7,in_cr13);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x1c);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr13);
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_movefromRt(10,5,2,in_cr7,in_cr2);
-  coprocessor_function(3,3,1,in_cr5,in_cr10,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->fullSize = 1.0;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

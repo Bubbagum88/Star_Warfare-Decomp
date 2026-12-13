@@ -2,16 +2,21 @@
 // void TweenRotation__set_rotation (TweenRotation_o* __this, UnityEngine_Quaternion_o value, const MethodInfo* method);
 // RVA 0x19c00c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TweenRotation::set_rotation(TweenRotation *__this,UnityEngine_Quaternion value,void *method)
 
 {
-  int in_r3;
-  int unaff_r7;
+  UnityEngine_Transform *__this_00;
+  undefined1 extraout_var [12];
   
-  *(int *)(unaff_r7 + 0x10) = in_r3 << 4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = get_cachedTransform(__this,method);
+  if (__this_00 == (UnityEngine_Transform *)0x0) {
+    value.x = (float)func_0x00bbf674();
+    value.y = (float)extraout_var._0_4_;
+    value.z = (float)extraout_var._4_4_;
+    value.w = (float)extraout_var._8_4_;
+  }
+  UnityEngine.Transform::set_localRotation(__this_00,value,method);
+  return;
 }

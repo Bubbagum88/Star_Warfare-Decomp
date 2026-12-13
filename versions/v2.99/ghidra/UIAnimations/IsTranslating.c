@@ -2,12 +2,10 @@
 // bool UIAnimations__IsTranslating (UIAnimations_o* __this, const MethodInfo* method);
 // RVA 0x1a0c74
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UIAnimations::IsTranslating(UIAnimations *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->translate_state != 0;
 }

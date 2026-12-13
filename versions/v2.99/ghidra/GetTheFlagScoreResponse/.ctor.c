@@ -2,12 +2,10 @@
 // void GetTheFlagScoreResponse___ctor (GetTheFlagScoreResponse_o* __this, const MethodInfo* method);
 // RVA 0x165ecc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GetTheFlagScoreResponse::_ctor(GetTheFlagScoreResponse *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

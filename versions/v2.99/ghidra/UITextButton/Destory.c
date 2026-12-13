@@ -7,42 +7,15 @@
 void UITextButton::Destory(UITextButton *__this,void *method)
 
 {
-  UnityEngine_Rect value;
-  FrUIText *unaff_r6;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr10;
-  undefined4 extraout_s0;
-  undefined4 extraout_s0_00;
-  undefined4 uVar1;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 uVar2;
-  undefined4 extraout_s2;
-  undefined4 extraout_s2_00;
-  undefined4 uVar3;
-  float extraout_s3;
-  float extraout_s3_00;
-  float fVar4;
-  undefined1 uStack00000000;
+  FrUIText *pFVar1;
   
-  coprocessor_function(0,3,1,in_cr5,in_cr10,in_cr4);
-  func_0x00ae90c0(9);
-  uVar1 = extraout_s0;
-  uVar2 = extraout_s1;
-  uVar3 = extraout_s2;
-  fVar4 = extraout_s3;
-  if (unaff_r6 == (FrUIText *)0x0) {
+  UIButtonBase::Destory((UIButtonBase *)__this,(void *)0x0);
+  pFVar1 = __this->m_Text;
+  if (pFVar1 == (FrUIText *)0x0) {
     func_0x00bbf674();
-    uVar1 = extraout_s0_00;
-    uVar2 = extraout_s1_00;
-    uVar3 = extraout_s2_00;
-    fVar4 = extraout_s3_00;
   }
-  value.m_YMin = (float)uVar2;
-  value.m_XMin = (float)uVar1;
-  value.m_Width = (float)uVar3;
-  value.m_Height = fVar4;
-  FrUIText::set_Rect(unaff_r6,value,&uStack00000000);
+                    /* WARNING: Could not recover jumptable at 0x00531ea0. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pFVar1->klass + 0xec))(pFVar1,*(undefined4 *)((int)pFVar1->klass + 0xf0));
   return;
 }

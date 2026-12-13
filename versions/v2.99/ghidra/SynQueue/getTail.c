@@ -7,5 +7,5 @@
 int SynQueue::getTail(SynQueue *__this,void *method)
 
 {
-  return 0;
+  return __this->tail;
 }

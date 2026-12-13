@@ -2,46 +2,37 @@
 // void UVOffsetScript___ctor (UVOffsetScript_o* __this, const MethodInfo* method);
 // RVA 0x2c4bac
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UVOffsetScript::_ctor(UVOffsetScript *__this,void *method)
 
 {
-  uint uVar1;
-  int iVar2;
-  int in_r2;
-  uint unaff_r6;
-  int unaff_r7;
-  int unaff_r8;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined8 unaff_d14;
-  undefined8 uVar3;
-  undefined8 in_d31;
+  undefined4 in_r2;
+  undefined4 extraout_r2;
+  undefined4 in_r3;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r10;
+  undefined4 unaff_r11;
+  undefined4 unaff_lr;
   
-  do {
-    uVar1 = unaff_r6 & 0x40000000;
-    unaff_r6 = unaff_r6 << 2;
-    if (uVar1 != 0) {
-      if (in_OV == '\0') {
-        *(undefined4 *)(in_r2 + 0x18) = *(undefined4 *)(unaff_r7 + 0x3c);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-        halt_baddata();
-      }
-      coprocessor_movefromRt(0,4,5,in_cr4,in_cr6);
-      iVar2 = coprocessor_movefromRt(0,2,5,in_cr4,in_cr6);
-      coprocessor_store(0,in_cr0,unaff_r8 + 0x2d8);
-      coprocessor_storelong(0,in_cr0,iVar2 + -0x2d8);
-      software_hlt(0);
-      uVar3 = VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-      VectorRoundHalvingAdd(uVar3,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
-  } while (-1 < (int)unaff_r6);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e728cf == '\0') {
+    func_0x00b9583c(0x3094);
+    cRam00e728cf = '\x01';
+    in_r2 = extraout_r2;
+    in_r3 = extraout_r3;
+  }
+  __this->scrollSpeed = 1.0;
+  __this->texturePropertyName = _DAT_00e71890;
+  __this->cols = 3;
+  __this->rows = 3;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,in_r2,in_r3,unaff_r4,unaff_r10,unaff_r11,unaff_lr);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

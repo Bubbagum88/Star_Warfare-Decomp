@@ -2,8 +2,6 @@
 // void MiniJSON__serializeNumber (Il2CppObject* __this, double number, System_Text_StringBuilder_o* builder, const MethodInfo* method);
 // RVA 0xb12f00
 
-/* WARNING: Removing unreachable block (ram,0x00b23688) */
-/* WARNING: Removing unreachable block (ram,0x00b23690) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
@@ -12,108 +10,81 @@ void MiniJSON::serializeNumber
 
 {
   int iVar1;
-  undefined4 *puVar2;
-  int *piVar3;
-  undefined4 uVar4;
-  void *extraout_r3;
-  void *pvVar5;
-  void *extraout_r3_00;
-  int *unaff_r5;
-  ushort uVar6;
-  int *unaff_r9;
-  System_Text_StringBuilder *unaff_r10;
-  undefined1 uStack00000000;
-  undefined1 auStack_88 [128];
+  int iVar2;
+  System_String *__this_00;
+  void *pvVar3;
+  void *extraout_r1;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  System_String *pSVar4;
+  int targetIndex;
+  undefined4 uVar5;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  System_Text_StringBuilder *in_stack_00000000;
   
-  do {
-    if (unaff_r5 == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    iVar1 = *unaff_r5;
-    if (*(ushort *)(iVar1 + 0xaa) != 0) {
-      uVar6 = 0;
-      do {
-        if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8) == *unaff_r9) {
-          puVar2 = (undefined4 *)
-                   (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8 + 4) * 8 + 0xbc);
-          goto LAB_00b234ac;
-        }
-        uVar6 = uVar6 + 1;
-      } while (uVar6 < *(ushort *)(iVar1 + 0xaa));
-    }
-    puVar2 = (undefined4 *)func_0x00b8bcb4();
-LAB_00b234ac:
-    iVar1 = (*(code *)*puVar2)();
-    if (iVar1 == 0) break;
-    if (unaff_r5 == (int *)0x0) {
-      func_0x00bbf674();
-    }
-    iVar1 = *unaff_r5;
-    if (*(ushort *)(iVar1 + 0xaa) != 0) {
-      uVar6 = 0;
-      do {
-        if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8) == _DAT_00e63654) {
-          puVar2 = (undefined4 *)
-                   (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8 + 4) * 8 + 0xb4);
-          goto LAB_00b2352c;
-        }
-        uVar6 = uVar6 + 1;
-      } while (uVar6 < *(ushort *)(iVar1 + 0xaa));
-    }
-    puVar2 = (undefined4 *)func_0x00b8bcb4();
-LAB_00b2352c:
-    piVar3 = (int *)(*(code *)*puVar2)();
-    pvVar5 = extraout_r3;
-    if (piVar3 == (int *)0x0) {
-LAB_00b23598:
-      piVar3 = (int *)0x0;
-    }
-    else {
-      iVar1 = *piVar3;
-      if (((uint)*(byte *)(iVar1 + 0xac) < (uint)*(byte *)((int)_DAT_00e63758 + 0xac)) ||
-         (pvVar5 = *(void **)(*(int *)(iVar1 + 0x58) +
-                              (uint)*(byte *)((int)_DAT_00e63758 + 0xac) * 4 + -4),
-         pvVar5 != _DAT_00e63758)) {
-        func_0x00bec858(auStack_88 + 0x80,*(undefined4 *)(iVar1 + 0x18));
-        uVar4 = func_0x00bc0478(&uStack00000000);
-        func_0x00bbf534(uVar4,0);
-        func_0x00bf260c(auStack_88 + 0x80);
-        pvVar5 = extraout_r3_00;
-        goto LAB_00b23598;
-      }
-    }
-    ResultLogger::addHashtableToString
-              (piVar3,unaff_r10,(System_Collections_Hashtable *)piVar3,pvVar5);
-    if (unaff_r10 == (System_Text_StringBuilder *)0x0) {
-      func_0x00bbf674();
-    }
-    System.Text.StringBuilder::Append(unaff_r10,_DAT_00e7092c,(void *)0x0);
-  } while( true );
-  piVar3 = (int *)func_0x00bcd4d4();
-  if (piVar3 != (int *)0x0) {
-    iVar1 = *piVar3;
-    if (*(ushort *)(iVar1 + 0xaa) != 0) {
-      uVar6 = 0;
-      do {
-        if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8) == _DAT_00e6365c) {
-          puVar2 = (undefined4 *)
-                   (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar6 * 8 + 4) * 8 + 0xb4);
-          goto LAB_00b23674;
-        }
-        uVar6 = uVar6 + 1;
-      } while (uVar6 < *(ushort *)(iVar1 + 0xaa));
-    }
-    puVar2 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e6365c,0);
-LAB_00b23674:
-    (*(code *)*puVar2)(piVar3,puVar2[1]);
+  if (cRam00e760e7 == '\0') {
+    uVar5 = func_0x00b9583c(0x1b65);
+    number = (double)CONCAT44(extraout_s1,uVar5);
+    cRam00e760e7 = '\x01';
   }
-  if (unaff_r10 == (System_Text_StringBuilder *)0x0) {
+  pvVar3 = (void *)(uint)*(byte *)(_DAT_00e63674 + 0xb2);
+  if (((*(byte *)(_DAT_00e63674 + 0xb2) & 1) != 0) &&
+     (pvVar3 = *(void **)(_DAT_00e63674 + 0x60), pvVar3 == (void *)0x0)) {
+    uVar5 = func_0x00ba83b8();
+    number = (double)CONCAT44(extraout_s1_00,uVar5);
+    pvVar3 = extraout_r1;
+  }
+  __this_00 = System.Convert::ToString((void *)0x0,number,pvVar3);
+  if (in_stack_00000000 == (System_Text_StringBuilder *)0x0) {
     func_0x00bbf674();
   }
-  pvVar5 = (void *)(**(code **)((int)unaff_r10->klass + 0xcc))();
-  if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
+  if (cRam00e75005 == '\0') {
+    func_0x00b9583c(0x2873,__this_00,0);
+    cRam00e75005 = '\x01';
+  }
+  if (__this_00 == (System_String *)0x0) {
+    return;
+  }
+  if ((in_stack_00000000->_length == 0) &&
+     (iVar1 = System.String::get_Length(__this_00,(void *)0x0),
+     iVar1 < in_stack_00000000->_maxCapacity)) {
+    iVar1 = System.String::get_Length(__this_00,(void *)0x0);
+    pSVar4 = in_stack_00000000->_str;
+    if (pSVar4 == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = System.String::get_Length(pSVar4,(void *)0x0);
+    if (iVar2 < iVar1) {
+      iVar1 = System.String::get_Length(__this_00,(void *)0x0);
+      in_stack_00000000->_length = iVar1;
+      in_stack_00000000->_str = __this_00;
+      in_stack_00000000->_cached_str = __this_00;
+      return;
+    }
+  }
+  iVar2 = in_stack_00000000->_length;
+  iVar1 = System.String::get_Length(__this_00,(void *)0x0);
+  iVar1 = iVar1 + iVar2;
+  pvVar3 = extraout_r2;
+  if (in_stack_00000000->_cached_str == (void *)0x0) {
+    pSVar4 = in_stack_00000000->_str;
+    if (pSVar4 == (System_String *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = System.String::get_Length(pSVar4,(void *)0x0);
+    pvVar3 = extraout_r2_00;
+    if (iVar1 <= iVar2) goto LAB_00936c64;
+  }
+  System.Text.StringBuilder::InternalEnsureCapacity(in_stack_00000000,iVar1,pvVar3);
+LAB_00936c64:
+  targetIndex = in_stack_00000000->_length;
+  pSVar4 = in_stack_00000000->_str;
+  iVar2 = System.String::get_Length(__this_00,(void *)0x0);
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  UnityEngine.Debug::Log((void *)0x0,pvVar5,(void *)0x0);
+  System.String::CharCopy((void *)0x0,pSVar4,targetIndex,__this_00,0,iVar2,(void *)0x0);
+  in_stack_00000000->_length = iVar1;
   return;
 }

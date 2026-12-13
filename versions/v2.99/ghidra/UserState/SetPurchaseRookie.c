@@ -7,14 +7,6 @@
 void UserState::SetPurchaseRookie(UserState *__this,bool purchaseRookie,void *method)
 
 {
-  int in_r3;
-  undefined4 unaff_r4;
-  int unaff_r6;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  *(undefined4 *)(in_r3 + 8) = unaff_r4;
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(bool *)((unaff_r6 >> 2) + 0x49) = purchaseRookie;
+  __this->bPurchaseRookie = purchaseRookie;
   return;
 }

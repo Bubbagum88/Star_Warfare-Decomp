@@ -7,8 +7,5 @@
 int UINumeric::get_AlignStyle(UINumeric *__this,void *method)
 
 {
-  int in_r2;
-  
-  *(void **)(in_r2 + 0x38) = method;
-  return in_r2;
+  return __this->m_AlignStyle;
 }

@@ -2,37 +2,19 @@
 // void IAPUIScript___ctor (IAPUIScript_o* __this, const MethodInfo* method);
 // RVA 0x1e6b8c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void IAPUIScript::_ctor(IAPUIScript *__this,void *method)
 
 {
-  undefined4 in_r2;
-  undefined4 *in_r3;
-  int unaff_r4;
-  undefined4 unaff_r5;
-  undefined4 *puVar1;
-  int unaff_r6;
-  undefined4 unaff_r7;
-  undefined4 uVar2;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  
-  coprocessor_movefromRt(0,0,0,in_cr0,in_cr8);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_store(5,in_cr0,unaff_r4 + 0x3f8);
-  *in_r3 = unaff_r5;
-  in_r3[1] = unaff_r7;
-  puVar1 = *(undefined4 **)(unaff_r6 + 4);
-  uVar2 = *(undefined4 *)(unaff_r6 + 8);
-  *puVar1 = in_r2;
-  puVar1[1] = uVar2;
-  coprocessor_function(0,3,0,in_cr0,in_cr1,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr8,in_cr0);
-  coprocessor_movefromRt(10,0,0,in_cr0,in_cr1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->iapProcessing = 9;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

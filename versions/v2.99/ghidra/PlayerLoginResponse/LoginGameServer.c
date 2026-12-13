@@ -2,31 +2,43 @@
 // void PlayerLoginResponse__LoginGameServer (PlayerLoginResponse_o* __this, const MethodInfo* method);
 // RVA 0x3164d8
 
-/* WARNING: Removing unreachable block (ram,0x00327758) */
-/* WARNING: Removing unreachable block (ram,0x003277a0) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void PlayerLoginResponse::LoginGameServer(PlayerLoginResponse *__this,void *method)
 
 {
-  undefined4 in_r2;
-  undefined4 in_r3;
-  int unaff_r5;
-  void *pvVar1;
+  NetworkManager *__this_00;
+  GameApp *pGVar1;
+  undefined4 unaff_r4;
+  int port;
+  undefined4 unaff_r5;
+  undefined4 unaff_r6;
+  System_String *ip;
   
-  func_0x00b9583c(*(undefined4 *)__this[0x142fb].monitor,(int)__this >> 0x20,in_r2,in_r3,
-                  &UNK_00b0bc74);
-  uRam00e72a3d = 1;
-  pvVar1 = *(void **)(unaff_r5 + 8);
-  if (pvVar1 == (void *)0x0) {
+  if (cRam00e72a30 == '\0') {
+    func_0x00b9583c(0x1f66);
+    cRam00e72a30 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pGVar1 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  ip = __this->ip;
+  port = __this->port;
+  if (pGVar1 == (GameApp *)0x0) {
     func_0x00bbf674();
   }
-  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                     (pvVar1,-0x1cab0000,_DAT_00e691f0);
-  if (pvVar1 == (void *)0x0) {
+  if (cRam00e62ff1 == '\0') {
+    func_0x00b9583c(0x12be,ip,port,0,unaff_r4,unaff_r5,unaff_r6);
+    cRam00e62ff1 = '\x01';
+  }
+  __this_00 = (NetworkManager *)func_0x00bcd2dc(_DAT_00e65424);
+  NetworkManager::_ctor(__this_00,(void *)0x0);
+  pGVar1->networkMgr = __this_00;
+  if (__this_00 == (NetworkManager *)0x0) {
     func_0x00bbf674();
   }
-  *(float *)((int)pvVar1 + 0xc) = *(float *)((int)pvVar1 + 0xc) + 2.646978e-23;
+  NetworkManager::StartNetwork(__this_00,ip,port,(void *)0x0);
   return;
 }

@@ -9,7 +9,10 @@ void EnemyStateRequest::_ctor
                void *method)
 
 {
-  do {
-    func_0xffef0a00(0,0x60,0x98,0xb0);
-  } while( true );
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->enemyID = enemyID;
+  __this->state = state;
+  __this->stateIndex = stateIndex;
+  __this->targetID = targetID;
+  return;
 }

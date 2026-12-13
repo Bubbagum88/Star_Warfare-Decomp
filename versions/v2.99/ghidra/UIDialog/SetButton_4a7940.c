@@ -8,15 +8,10 @@ void UIDialog::SetButton(UIDialog *__this,int buttonId,int state,UnitUI *ui,int 
                         void *method)
 
 {
-  undefined4 uVar1;
-  int unaff_r5;
-  undefined1 *unaff_r7;
-  int in_r12;
+  void *in_stack_fffffff0;
   
-  *(short *)buttonId = (short)in_r12;
-  uVar1 = *(undefined4 *)(unaff_r5 + -6);
-  *(short *)buttonId = (short)in_r12;
-  *unaff_r7 = (char)(in_r12 << 4);
-  *(char *)(in_r12 * 2) = (char)uVar1;
+  if (__this->m_ownBtn != (UIDialogButton *)0x0) {
+    UIDialogButton::SetButton(__this->m_ownBtn,buttonId,state,ui,frame,module,in_stack_fffffff0);
+  }
   return;
 }

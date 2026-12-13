@@ -7,7 +7,8 @@
 bool Earthworm::SuperRushTimeOut(Earthworm *__this,void *method)
 
 {
-  int unaff_r6;
+  float extraout_r0;
   
-  return SUB21(*(undefined2 *)(unaff_r6 + 0x3e),0);
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  return __this->superRushTimeOut < extraout_r0 - __this->lastStartRushTime;
 }

@@ -9,33 +9,52 @@ void UIControlVisible::SetSpriteTexture
 
 {
   undefined4 uVar1;
-  int extraout_r1;
   int iVar2;
-  int *piVar3;
-  int unaff_r5;
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_stack_00000028;
+  code *pcVar3;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  undefined4 unaff_r6;
+  UISpriteSet *__this_00;
+  undefined4 unaff_r7;
+  void *pvVar4;
+  int module;
+  System_Collections_ArrayList *pSVar5;
+  undefined4 unaff_r11;
+  undefined4 unaff_lr;
+  void *in_stack_ffffffd8;
   
-  coprocessor_loadlong(0,in_cr0,in_r12 * 2 + 0x18);
-  if (in_r12 * 2 == 0) {
-    func_0x00bbf674(0,index,in_stack_00000028);
-    index = extraout_r1;
-  }
-  if (*(uint *)(unaff_r5 + 0xc) < 0xe7) {
-    uVar1 = func_0x00bc04b4(*(uint *)(unaff_r5 + 0xc),index);
-    func_0x00bbf534(uVar1,0);
-  }
-  iVar2 = *(int *)(unaff_r5 + 0x3a8);
-  if (iVar2 == 0) {
+  pvVar4 = __this->m_SpriteSet;
+  if (pvVar4 == (void *)0x0) {
     func_0x00bbf674();
   }
-  piVar3 = *(int **)(iVar2 + 8);
-  if (piVar3 == (int *)0x0) {
-    func_0x00bbf674(iVar2,0);
+  if (*(uint *)((int)pvVar4 + 0xc) <= (uint)index) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
   }
-                    /* WARNING: Could not recover jumptable at 0x005291b8. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar3 + 0x1ac))(piVar3,*(undefined4 *)(*piVar3 + 0x1b0));
+  __this_00 = *(UISpriteSet **)((int)pvVar4 + index * 4 + 0x10);
+  if (__this_00 == (UISpriteSet *)0x0) {
+    func_0x00bbf674();
+  }
+  uVar1 = 0;
+  pSVar5 = __this_00->m_Sprite;
+  if (pSVar5 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+    uVar1 = extraout_r3;
+  }
+  pcVar3 = *(code **)((int)pSVar5->klass + 0x1ac);
+  (*pcVar3)(pSVar5,*(undefined4 *)((int)pSVar5->klass + 0x1b0),pcVar3,uVar1,unaff_r4,unaff_r5,
+            unaff_r6,unaff_r7,unaff_r11,unaff_lr);
+  if (ui == (UnitUI *)0x0) {
+    func_0x00bbf674();
+  }
+  module = 0;
+  iVar2 = UnitUI::GetModuleCount(ui,0,frame,(void *)0x0);
+  if (0 < iVar2) {
+    do {
+      UISpriteSet::AddSprites(__this_00,ui,frame,module,in_stack_ffffffd8);
+      module = module + 1;
+    } while (iVar2 != module);
+  }
   return;
 }

@@ -2,59 +2,48 @@
 // void NetStatisticsUIBase__ShowMsgFacebookPosted (NetStatisticsUIBase_o* __this, const MethodInfo* method);
 // RVA 0x43cbc8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIBase::ShowMsgFacebookPosted(NetStatisticsUIBase *__this,void *method)
 
 {
-  byte bVar1;
-  byte *pbVar2;
-  int *piVar3;
-  undefined4 *in_r2;
-  int in_r3;
-  undefined4 unaff_r4;
-  uint uVar4;
-  undefined4 *puVar5;
-  int iVar6;
-  uint unaff_r8;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  int aiStack_28 [6];
+  byte eventID;
+  byte flag;
+  System_String *pSVar1;
+  MessageBoxUI *pMVar2;
   
-  *(undefined4 *)(in_r3 * 4 + 0x74) = 7;
-  bVar1 = bRame59f08a4;
-  uRame59f08f8 = (uint)*(byte *)(in_r3 * 4 + 0x14);
-  uVar4 = (uint)bRame59f08a6;
-  pbVar2 = (byte *)(uint)bRame59f08a4;
-  uRame59f0900 = unaff_r4;
-  *(uint *)(uVar4 + 0x5c) = uVar4;
-  puVar5 = (undefined4 *)(uint)*(byte *)(uVar4 + 0xe);
-  puVar5[0x15] = pbVar2;
-  *pbVar2 = bVar1;
-  *puVar5 = 0;
-  puVar5[1] = method;
-  puVar5[2] = in_r2;
-  puVar5[3] = puVar5;
-  puVar5[4] = pbVar2;
-  puVar5[5] = in_r3 << 2;
-  puVar5[6] = in_r3 << 2;
-  iVar6 = in_r3 * 4;
-  *in_r2 = 0;
-  in_r2[1] = method;
-  in_r2[2] = in_r3;
-  in_r2[3] = pbVar2;
-  in_r2[4] = iVar6;
-  in_r2[5] = in_r3 << 2;
-  puVar5 = (undefined4 *)((int)aiStack_28 + (unaff_r8 >> 0xe));
-  coprocessor_moveto(0,0,3,puVar5,in_cr0,in_cr8);
-  *puVar5 = *(undefined4 *)(iVar6 + 8);
-  piVar3 = aiStack_28 + in_r3 * 0x10000;
-  *piVar3 = (int)piVar3;
-  aiStack_28[in_r3 * 0x10000 + 1] = (int)piVar3;
-  aiStack_28[in_r3 * 0x10000 + 2] = (int)pbVar2;
-  aiStack_28[in_r3 * 0x10000 + 3] = iVar6;
-  aiStack_28[in_r3 * 0x10000 + 4] = in_r3 << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e79 == '\0') {
+    func_0x00b9583c(0x1c7c);
+    cRam00e72e79 = '\x01';
+  }
+  if (__this->msgUI == (MessageBoxUI *)0x0) {
+    return;
+  }
+  if (((*(byte *)(_DAT_00e64fdc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fdc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pSVar1 = UIConstant::GetMessage((void *)0x0,0x27,(void *)0x0);
+  if (pSVar1 == (System_String *)0x0) {
+    func_0x00bbf674();
+  }
+  pSVar1 = System.String::Replace(pSVar1,_DAT_00e70e6c,_DAT_00e6ea58,(void *)0x0);
+  pMVar2 = __this->msgUI;
+  if (((*(byte *)(_DAT_00e650c4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e650c4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  eventID = *(byte *)(*(int *)(_DAT_00e650c4 + 0x50) + 0x1a);
+  flag = *(byte *)(*(int *)(_DAT_00e650c4 + 0x50) + 0x2c);
+  if (pMVar2 == (MessageBoxUI *)0x0) {
+    func_0x00bbf674();
+  }
+  MessageBoxUI::CreateConfirm(pMVar2,pSVar1,flag,eventID,(void *)0x0);
+  pMVar2 = __this->msgUI;
+  if (pMVar2 == (MessageBoxUI *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x0044cd18. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pMVar2->klass + 0x124))(pMVar2,*(undefined4 *)((int)pMVar2->klass + 0x128));
+  return;
 }

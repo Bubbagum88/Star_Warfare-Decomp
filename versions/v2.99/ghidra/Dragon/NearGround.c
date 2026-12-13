@@ -2,18 +2,34 @@
 // bool Dragon__NearGround (Dragon_o* __this, const MethodInfo* method);
 // RVA 0x35bbf4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Dragon::NearGround(Dragon *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr13;
-  undefined4 in_cr14;
+  uint uVar1;
+  UnityEngine_Transform *method_00;
+  uint in_fpscr;
+  float fVar2;
+  UnityEngine_Transform UStack_24;
   
-  uRame24bd010 = 0xe24bd010;
-  coprocessor_function(0xb,0xb,1,in_cr14,in_cr13,in_cr0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar1 = (uint)bRam00e72b0f;
+  if (uVar1 == 0) {
+    func_0x00b9583c(0xe1f);
+    uVar1 = 0xb06ed3;
+    method = (void *)0x1;
+    bRam00e72b0f = 1;
+  }
+  method_00 = __this->enemyTransform;
+  if (method_00 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674(uVar1,method);
+  }
+  UnityEngine.Transform::get_position(&UStack_24,method_00);
+  if (((*(byte *)(_DAT_00e6504c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  fVar2 = (float)VectorSignedToFloat(*(undefined4 *)(*(int *)(_DAT_00e6504c + 0x50) + 0x4c),
+                                     (byte)(in_fpscr >> 0x16) & 3);
+  return (float)UStack_24.monitor - fVar2 < 0.1;
 }

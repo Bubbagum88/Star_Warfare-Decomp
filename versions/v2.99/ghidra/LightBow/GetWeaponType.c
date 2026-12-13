@@ -2,12 +2,10 @@
 // int32_t LightBow__GetWeaponType (LightBow_o* __this, const MethodInfo* method);
 // RVA 0x204c90
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int LightBow::GetWeaponType(LightBow *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return 9;
 }

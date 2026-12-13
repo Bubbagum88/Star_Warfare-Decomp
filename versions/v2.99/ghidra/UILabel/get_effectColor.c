@@ -7,15 +7,17 @@
 UnityEngine_Color UILabel::get_effectColor(UILabel *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr8;
-  undefined4 in_cr10;
+  void *pvVar1;
+  void *pvVar2;
+  UnityEngine_Material *pUVar3;
+  UnityEngine_Color in_q0;
   
-  do {
-    coprocessor_function(1,8,2,in_cr0,in_cr10,in_cr0);
-    coprocessor_function(0,2,0,in_cr1,in_cr8,in_cr0);
-    coprocessor_function(0xe,1,4,in_cr3,in_cr0,in_cr1);
-  } while( true );
+  pvVar1 = *(void **)((int)method + 0x8c);
+  pvVar2 = *(void **)((int)method + 0x90);
+  pUVar3 = *(UnityEngine_Material **)((int)method + 0x94);
+  __this->klass = *(void **)((int)method + 0x88);
+  __this->monitor = pvVar1;
+  __this->m_CachedPtr = pvVar2;
+  __this->mMat = pUVar3;
+  return in_q0;
 }

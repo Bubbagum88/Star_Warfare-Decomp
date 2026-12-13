@@ -2,37 +2,47 @@
 // void UINumericButton___ctor (UINumericButton_o* __this, const MethodInfo* method);
 // RVA 0x4166bc
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UINumericButton::_ctor(UINumericButton *__this,void *method)
 
 {
-  UnityEngine_Vector2 position;
-  float fVar1;
+  float *pfVar1;
   float fVar2;
-  UIControlVisible *unaff_r4;
-  float unaff_r6;
-  uint in_fpscr;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr12;
-  float in_s0;
-  undefined4 in_s1;
-  undefined4 uVar3;
-  float in_s3;
-  float unaff_s16;
+  int iVar3;
   float fVar4;
-  undefined1 uStack00000000;
-  undefined1 auStack_88 [128];
+  float fVar5;
+  undefined8 uVar6;
   
-  uVar3 = VectorSignedToFloat((int)(in_s0 * unaff_s16),(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_function(0,0xb,2,in_cr4,in_cr8,in_cr12);
-  fVar4 = unaff_r4[1].m_Rect.m_Width;
-  fVar1 = (float)func_0x00ae9138((int)-(in_s3 * in_s0),in_s1,uVar3,(uint)method >> 8,0);
-  fVar2 = (float)func_0x00ae92b8();
-  position = (UnityEngine_Vector2)
-             func_0x00ae916c(auStack_88 + 0x80,unaff_r6 + fVar4 * unaff_s16,
-                             fVar1 + fVar2 * unaff_s16,0);
-  UIControlVisible::SetSpritePosition(unaff_r4,0,position,&uStack00000000);
+  if (cRam00e72db8 == '\0') {
+    func_0x00b9583c(0x2d9a);
+    method = (void *)0x1;
+    cRam00e72db8 = '\x01';
+  }
+  uVar6 = func_0x00bcd2dc(_DAT_00e651ec,method);
+  UINumeric::_ctor((UINumeric *)uVar6,(void *)((ulonglong)uVar6 >> 0x20));
+  __this->m_num = (UINumeric *)uVar6;
+  if (((*(byte *)(_DAT_00e65cc8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65cc8 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pfVar1 = *(float **)(_DAT_00e65cc8 + 0x50);
+  fVar4 = pfVar1[1];
+  fVar5 = pfVar1[2];
+  fVar2 = pfVar1[3];
+  (__this->m_NormalColor).r = *pfVar1;
+  (__this->m_NormalColor).g = fVar4;
+  (__this->m_NormalColor).b = fVar5;
+  (__this->m_NormalColor).a = fVar2;
+  iVar3 = *(int *)(_DAT_00e65cc8 + 0x50);
+  fVar4 = *(float *)(iVar3 + 0x14);
+  fVar5 = *(float *)(iVar3 + 0x18);
+  fVar2 = *(float *)(iVar3 + 0x1c);
+  (__this->m_PressedColor).r = *(float *)(iVar3 + 0x10);
+  (__this->m_PressedColor).g = fVar4;
+  (__this->m_PressedColor).b = fVar5;
+  (__this->m_PressedColor).a = fVar2;
+  UIButtonBase::_ctor((UIButtonBase *)__this,(void *)0x0);
+  __this->m_FingerId = -1;
   return;
 }

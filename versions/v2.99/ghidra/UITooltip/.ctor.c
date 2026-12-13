@@ -8,45 +8,14 @@
 void UITooltip::_ctor(UITooltip *__this,void *method)
 
 {
-  bool bVar1;
-  uint uVar2;
-  uint *in_r2;
-  uint uVar3;
-  undefined4 *in_r3;
-  UIWidget *unaff_r5;
-  UnityEngine_Object *pUVar4;
-  UnityEngine_Object *unaff_r6;
-  int in_r12;
-  undefined4 unaff_lr;
-  
-  uVar2 = *in_r2;
-  uVar3 = in_r2[2];
-  *in_r3 = unaff_r5;
-  in_r3[1] = in_r12;
-  in_r3[2] = unaff_lr;
-  uVar2 = (uVar2 & in_r12 << 0x18) >> 8;
-  if (*(int *)(uVar2 + 0x60) == 0) {
-    func_0x00ba83b8(uVar2,0,uVar3);
+  __this->appearSpeed = 10.0;
+  __this->scalingTransitions = true;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
   }
-  bVar1 = UnityEngine.Object::op_Inequality
-                    ((void *)0x0,unaff_r6,(UnityEngine_Object *)unaff_r5,(void *)0x0);
-  if (bVar1) {
-    pUVar4 = (UnityEngine_Object *)unaff_r5[1].mColor.g;
-    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    bVar1 = UnityEngine.Object::op_Inequality
-                      ((void *)0x0,pUVar4,(UnityEngine_Object *)0x0,(void *)0x0);
-    if (bVar1) {
-      pUVar4 = (UnityEngine_Object *)unaff_r5[1].mColor.g;
-      if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
-        func_0x00ba83b8();
-      }
-      NGUITools::Destroy((void *)0x0,pUVar4,(void *)0x0);
-      unaff_r5[1].mColor.g = 0.0;
-    }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  UIWidget::set_material(unaff_r5,(UnityEngine_Material *)unaff_r5,(void *)0x0);
-  unaff_r5[1].mColor.a = -NAN;
   return;
 }

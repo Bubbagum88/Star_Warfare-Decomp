@@ -7,10 +7,5 @@
 void PlayerOnKnockedResponse::_ctor(PlayerOnKnockedResponse *__this,void *method)
 
 {
-  undefined4 unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  
-  coprocessor_moveto(0,4,0,unaff_r6,in_cr0,in_cr4);
   return;
 }

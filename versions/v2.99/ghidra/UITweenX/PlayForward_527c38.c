@@ -2,20 +2,198 @@
 // void UITweenX__PlayForward (UITweenX_o* __this, UITweenX_VoidAction_o* doAfterFinish, const MethodInfo* method);
 // RVA 0x527c38
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITweenX::PlayForward(UITweenX *__this,UITweenX_VoidAction *doAfterFinish,void *method)
 
 {
-  int iVar1;
-  undefined4 unaff_r5;
-  int unaff_r7;
+  bool bVar1;
+  bool bVar2;
+  UnityEngine_GameObject *pUVar3;
+  void *pvVar4;
+  undefined4 uVar5;
+  code *pcVar6;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
+  void *extraout_r1_03;
+  void *extraout_r1_04;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r2_01;
+  void *extraout_r2_02;
+  void *extraout_r2_03;
+  void *extraout_r2_04;
+  void *extraout_r2_05;
+  void *extraout_r2_06;
+  void *extraout_r2_07;
+  void *extraout_r2_08;
+  void *extraout_r2_09;
+  void *extraout_r2_10;
+  void *extraout_r2_11;
+  void *method_00;
+  void *extraout_r2_12;
+  UnityEngine_Object *x;
+  uint uVar7;
+  UITweener *__this_00;
+  uint uVar8;
   
-  iVar1 = (unaff_r7 + 2) * 2;
-  *(int *)iVar1 = iVar1;
-  *(undefined4 *)(iVar1 + 4) = unaff_r5;
-  *(int *)(iVar1 + 8) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->playDirection = 1;
+  if (cRam00e731bf == '\0') {
+    func_0x00b9583c(0x2f11);
+    cRam00e731bf = '\x01';
+  }
+  __this->act = doAfterFinish;
+  __this->forward = true;
+  x = (UnityEngine_Object *)__this->tweenTarget;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Equality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar1) {
+    pUVar3 = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  }
+  else {
+    pUVar3 = __this->tweenTarget;
+  }
+  if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  bVar1 = UnityEngine.GameObject::get_activeSelf(pUVar3,(void *)0x0);
+  if (!bVar1) {
+    if (__this->ifDisabledOnPlay != 1) {
+      return;
+    }
+    if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    UnityEngine.GameObject::SetActive(pUVar3,true,(void *)0x0);
+  }
+  bVar1 = __this->includeChildren;
+  if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  if (bVar1 == false) {
+    pvVar4 = UnityEngine.GameObject::GetComponents<UITweener>(pUVar3,_DAT_00e6948c);
+    method_00 = extraout_r2_00;
+  }
+  else {
+    pvVar4 = UnityEngine.GameObject::GetComponentsInChildren<Collider>(pUVar3,_DAT_00e69488);
+    method_00 = extraout_r2;
+  }
+  if (__this == (UITweenX *)0x0) {
+    func_0x00bbf674();
+    method_00 = extraout_r2_01;
+  }
+  __this->mTweens = pvVar4;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+    method_00 = extraout_r2_02;
+  }
+  if (*(int *)((int)pvVar4 + 0xc) == 0) {
+    if (__this->disableWhenFinished != 0) {
+      pUVar3 = __this->tweenTarget;
+      if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+        func_0x00bbf674();
+      }
+      if (pcRam00e74e08 == (code *)0x0) {
+        pcVar6 = (code *)func_0x00bebd04(&UNK_00c46779);
+        if (pcVar6 == (code *)0x0) {
+          uVar5 = func_0x00bc07f0(&UNK_00c46779);
+          func_0x00bbf534(uVar5,0);
+        }
+        pcRam00e74e08 = pcVar6;
+      }
+                    /* WARNING: Could not recover jumptable at 0x00923cc8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+      (*pcRam00e74e08)(pUVar3,0);
+      return;
+    }
+  }
+  else {
+    if (__this->playDirection == -1) {
+      __this->forward = (bool)(__this->forward ^ 1);
+    }
+    pvVar4 = __this->mTweens;
+    if (pvVar4 == (void *)0x0) {
+      func_0x00bbf674();
+      method_00 = extraout_r2_03;
+    }
+    uVar8 = *(uint *)((int)pvVar4 + 0xc);
+    if (0 < (int)uVar8) {
+      bVar1 = false;
+      uVar7 = 0;
+      do {
+        pvVar4 = __this->mTweens;
+        if (pvVar4 == (void *)0x0) {
+          func_0x00bbf674();
+          method_00 = extraout_r2_04;
+        }
+        if (*(uint *)((int)pvVar4 + 0xc) <= uVar7) {
+          uVar5 = func_0x00bc04b4();
+          func_0x00bbf534(uVar5,0);
+          method_00 = extraout_r2_05;
+        }
+        __this_00 = *(UITweener **)((int)pvVar4 + uVar7 * 4 + 0x10);
+        if (__this_00 == (UITweener *)0x0) {
+          func_0x00bbf674();
+          method_00 = extraout_r2_06;
+        }
+        pvVar4 = (void *)__this_00->tweenGroup;
+        if (pvVar4 == (void *)__this->tweenGroup) {
+          bVar2 = !bVar1;
+          bVar1 = true;
+          if (bVar2) {
+            if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+              func_0x00bbf674();
+            }
+            bVar1 = false;
+            bVar2 = UnityEngine.GameObject::get_activeSelf(pUVar3,(void *)0x0);
+            pvVar4 = extraout_r1;
+            method_00 = extraout_r2_07;
+            if (!bVar2) {
+              if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+                func_0x00bbf674();
+              }
+              bVar1 = true;
+              UnityEngine.GameObject::SetActive(pUVar3,true,(void *)0x0);
+              pvVar4 = extraout_r1_00;
+              method_00 = extraout_r2_08;
+            }
+          }
+          if (__this->playDirection == 0) {
+            if (__this_00 == (UITweener *)0x0) {
+              func_0x00bbf674();
+              pvVar4 = extraout_r1_02;
+            }
+            UITweener::Toggle(__this_00,pvVar4);
+            pvVar4 = extraout_r1_03;
+            method_00 = extraout_r2_11;
+          }
+          else {
+            bVar2 = __this->forward;
+            if (__this_00 == (UITweener *)0x0) {
+              func_0x00bbf674();
+              method_00 = extraout_r2_09;
+            }
+            UITweener::Play(__this_00,bVar2 != false,method_00);
+            pvVar4 = extraout_r1_01;
+            method_00 = extraout_r2_10;
+          }
+          if (__this->resetOnPlay != false) {
+            if (__this_00 == (UITweener *)0x0) {
+              func_0x00bbf674();
+              pvVar4 = extraout_r1_04;
+            }
+            UITweener::Reset(__this_00,pvVar4);
+            method_00 = extraout_r2_12;
+          }
+        }
+        uVar7 = uVar7 + 1;
+      } while (uVar8 != uVar7);
+    }
+  }
+  return;
 }

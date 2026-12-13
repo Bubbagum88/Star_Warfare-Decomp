@@ -7,8 +7,5 @@
 int EnemyBoss::GetAttackCount(EnemyBoss *__this,void *method)
 
 {
-  uint unaff_r7;
-  
-  return ((int)(short)((ushort)((unaff_r7 & 0xff) << 8) | (ushort)(unaff_r7 >> 8) & 0xff) >> 1) <<
-         0x17;
+  return __this->attackCount;
 }

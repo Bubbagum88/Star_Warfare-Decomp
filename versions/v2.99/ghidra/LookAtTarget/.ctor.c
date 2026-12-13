@@ -2,20 +2,19 @@
 // void LookAtTarget___ctor (LookAtTarget_o* __this, const MethodInfo* method);
 // RVA 0x213800
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void LookAtTarget::_ctor(LookAtTarget *__this,void *method)
 
 {
-  int unaff_r6;
-  undefined4 in_cr5;
-  undefined4 in_cr13;
-  undefined1 uStack00000000;
-  
-  coprocessor_load(0,in_cr13,&uStack00000000);
-  coprocessor_load(0,in_cr5,unaff_r6 + 0x18);
-  iRam00000048 = unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->speed = 8.0;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

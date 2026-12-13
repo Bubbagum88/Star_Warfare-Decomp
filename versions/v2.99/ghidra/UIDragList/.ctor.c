@@ -2,55 +2,42 @@
 // void UIDragList___ctor (UIDragList_o* __this, const MethodInfo* method);
 // RVA 0x4b1284
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDragList::_ctor(UIDragList *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined1 *in_r2;
-  uint in_r3;
-  int unaff_r5;
-  int unaff_r7;
-  int unaff_r9;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  undefined4 uVar3;
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr7;
-  undefined4 in_cr9;
-  undefined4 in_cr10;
-  undefined4 in_cr11;
-  undefined4 in_cr14;
-  undefined1 auStack_90 [128];
+  void *pvVar1;
+  undefined4 extraout_r2;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
   
-  puVar2 = auStack_90 + 0x80;
-  do {
-    unaff_r9 = unaff_r9 + 0x48;
-    coprocessor_loadlong(0xb,in_cr14,unaff_r9);
-    coprocessor_function(0,0,0,in_cr0,in_cr11,in_cr5);
-    uVar3 = coprocessor_movefromRt(0xb,1,0,in_cr9,in_cr11);
-    *in_r2 = (char)in_r2;
-    puVar1 = (undefined4 *)coprocessor_movefromRt(0,4,4,in_cr0,in_cr7);
-    *puVar1 = in_r2;
-    puVar1[1] = (in_r3 * 4 + 0x93) * 4;
-    puVar1[2] = unaff_r5;
-    puVar1[3] = 0;
-    puVar1[4] = unaff_r7;
-    unaff_r7 = (int)in_r2 << 2;
-    *(undefined4 *)(puVar2 + -4) = 0x4bfc1a;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(undefined4 *)(puVar2 + -0xc) = in_r12;
-    *(undefined1 **)(puVar2 + -0x10) = in_r2;
-    *(undefined4 *)(puVar2 + -0x14) = 0xe58d4000;
-    puVar2 = puVar2 + -0x14;
-    *(char *)(puVar1 + 5) = (char)(puVar1 + 5);
-    coprocessor_loadlong(0xb,in_cr14,unaff_r9);
-    coprocessor_moveto(0xb,0,0,uVar3,in_cr10,in_cr11);
-    in_r3 = (uint)method & (int)method << 1;
-    *(char *)method = (char)method;
-    coprocessor_moveto(0,0,2,method,in_cr9,in_cr0);
-    unaff_r5 = (int)method >> 0x1f;
-  } while( true );
+  if (cRam00e72f4f == '\0') {
+    func_0x00b9583c(0x2c6e);
+    cRam00e72f4f = '\x01';
+  }
+  __this->dir = 1;
+  __this->width = 100.0;
+  __this->height = 100.0;
+  __this->itemWidth = 10.0;
+  __this->itemHeight = 10.0;
+  __this->moveStep = 1.0;
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65c2c);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e69560);
+  __this->mPluginList = pvVar1;
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65c30);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e69564);
+  __this->mItemAddList = pvVar1;
+  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65c30);
+  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e69564);
+  __this->mItemList = pvVar1;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,extraout_r2,extraout_r3,unaff_r4);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

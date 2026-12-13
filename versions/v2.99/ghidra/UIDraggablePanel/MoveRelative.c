@@ -2,63 +2,92 @@
 // void UIDraggablePanel__MoveRelative (UIDraggablePanel_o* __this, UnityEngine_Vector3_o relative, const MethodInfo* method);
 // RVA 0x4acb94
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDraggablePanel::MoveRelative
                (UIDraggablePanel *__this,UnityEngine_Vector3 relative,void *method)
 
 {
-  int iVar1;
-  int in_r2;
-  int in_r3;
-  int unaff_r4;
-  undefined4 *puVar2;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr5;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  undefined4 in_cr10;
-  undefined4 in_cr11;
-  undefined8 unaff_d8;
-  undefined4 in_stack_00000004;
-  undefined4 in_stack_000001ac;
-  undefined1 auStack_1c [12];
+  float in_r2;
+  void *method_00;
+  UIPanel *pUVar1;
+  UnityEngine_Transform *__this_00;
+  undefined4 extraout_s3;
+  undefined1 auVar3 [16];
+  UnityEngine_Vector3 UVar2;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 auVar4 [16];
+  UnityEngine_Vector4 UVar5;
+  undefined1 auVar6 [16];
+  undefined1 auVar7 [16];
+  undefined1 auVar8 [16];
+  UnityEngine_Vector4 UVar9;
+  undefined1 extraout_var_01 [12];
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 uVar10;
+  float extraout_s5;
+  float extraout_s5_00;
+  float fVar11;
+  void *pvStack_4c;
+  void *pvStack_48;
+  void *apvStack_3c [3];
+  UnityEngine_Transform UStack_30;
   
-  *(UIDraggablePanel **)(in_r3 + (int)method) = __this;
-  coprocessor_function(0,1,0,in_cr7,in_cr10,in_cr0);
-  coprocessor_function(0,0,0,in_cr0,in_cr8,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr9,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr3);
-  coprocessor_movefromRt(10,1,0,in_cr8,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(0,0,2,in_cr0,in_cr8);
-  if (in_r3 << 2 < 0) {
-    unaff_r4 = ((uint)method >> 9) << 2;
+  if (cRam00e72f3a == '\0') {
+    func_0x00b9583c(0x2c55);
+    cRam00e72f3a = '\x01';
   }
-  else if (in_r2 != 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_00 = __this->mTrans;
+  if (__this_00 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
   }
-  iVar1 = in_r3 * 0x40;
-  *(int *)((iVar1 >> 1) * 2) = iVar1;
-  if (iVar1 >> 1 == iVar1) {
-    puVar2 = (undefined4 *)-((int)method >> 0x1f);
-    *(undefined8 *)(puVar2 + 4) = unaff_d8;
-    coprocessor_load(0xc,in_cr8,auStack_1c);
-    *puVar2 = 0x68000000;
-    puVar2[1] = puVar2;
-    puVar2[2] = in_stack_000001ac;
-    puVar2[3] = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  auVar3._0_12_ = UnityEngine.Transform::get_localPosition(&UStack_30,__this_00);
+  auVar3._12_4_ = extraout_s3;
+  uVar10 = extraout_s4;
+  fVar11 = extraout_s5;
+  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+    auVar3._0_4_ = func_0x00ba83b8();
+    auVar3._4_12_ = extraout_var;
+    uVar10 = extraout_s4_00;
+    fVar11 = extraout_s5_00;
   }
-  coprocessor_moveto(0xb,2,0,in_stack_00000004,in_cr3,in_cr11);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UVar2.x = auVar3._12_4_;
+  UVar2.y = (float)uVar10;
+  UVar2.z = fVar11;
+  UVar2 = UnityEngine.Vector3::op_Addition(apvStack_3c,auVar3._0_12_,UVar2,(void *)0x0);
+  if (__this_00 == (UnityEngine_Transform *)0x0) {
+    auVar4._0_4_ = func_0x00bbf674();
+    auVar4._4_12_ = extraout_var_00;
+    UVar2 = auVar4._0_12_;
+  }
+  UnityEngine.Transform::set_localPosition(__this_00,UVar2,apvStack_3c[0]);
+  pUVar1 = __this->mPanel;
+  if (pUVar1 == (UIPanel *)0x0) {
+    func_0x00bbf674();
+  }
+  UVar5 = UIPanel::get_clipRange((UIPanel *)&pvStack_4c,pUVar1);
+  auVar6._4_12_ = UVar5._4_12_;
+  auVar6._0_4_ = in_r2;
+  auVar7._12_4_ = UVar5.w;
+  auVar7._0_8_ = auVar6._0_8_;
+  auVar7._8_4_ = pvStack_4c;
+  auVar8._4_12_ = auVar7._4_12_;
+  auVar8._0_4_ = (float)pvStack_48 - in_r2;
+  pUVar1 = __this->mPanel;
+  UVar9._0_8_ = auVar8._0_8_;
+  UVar9.z = (void *)((float)pvStack_4c - (float)method);
+  UVar9.w = auVar7._12_4_;
+  UVar5 = UVar9;
+  if (pUVar1 == (UIPanel *)0x0) {
+    UVar5.x = (float)func_0x00bbf674();
+    UVar5.y = (float)extraout_var_01._0_4_;
+    UVar5.z = (float)extraout_var_01._4_4_;
+    UVar5.w = (float)extraout_var_01._8_4_;
+  }
+  UIPanel::set_clipRange(pUVar1,UVar5,UVar9.z);
+  UpdateScrollbars(__this,false,method_00);
+  return;
 }

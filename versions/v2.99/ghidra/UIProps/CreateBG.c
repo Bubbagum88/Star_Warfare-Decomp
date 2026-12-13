@@ -2,228 +2,88 @@
 // void UIProps__CreateBG (UIProps_o* __this, UnitUI_o* ui, const MethodInfo* method);
 // RVA 0x420088
 
-/* WARNING: Removing unreachable block (ram,0x00430fc8) */
-/* WARNING: Removing unreachable block (ram,0x00430fd0) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIProps::CreateBG(UIProps *__this,UnitUI *ui,void *method)
 
 {
-  uint uVar1;
-  byte bVar2;
-  undefined4 *puVar3;
-  int iVar4;
-  float fVar5;
+  float fVar1;
+  undefined4 uVar2;
+  undefined4 uVar3;
+  code *pcVar4;
+  int iVar5;
+  uint in_fpscr;
   float fVar6;
   undefined4 uVar7;
-  undefined4 uVar8;
-  int unaff_r4;
-  float fVar9;
-  undefined4 *puVar10;
-  undefined4 uVar11;
-  undefined4 uVar12;
-  UIProps_UIPropsIcon *__this_00;
-  int unaff_r11;
-  int in_r12;
-  uint in_fpscr;
-  uint uVar13;
-  float fVar14;
   undefined1 extraout_var [12];
-  UnityEngine_Rect value;
+  UnityEngine_Rect rct;
   undefined1 extraout_var_00 [12];
-  undefined1 extraout_var_01 [12];
-  UnityEngine_Rect value_00;
-  undefined1 extraout_var_02 [12];
-  float unaff_s16;
-  int iStack00000000;
-  undefined1 *puStack00000004;
-  undefined4 uStack00000008;
-  undefined1 uStack0000000c;
-  int in_stack_0000003c;
-  uint in_stack_00000040;
-  undefined4 *in_stack_00000044;
-  undefined4 *in_stack_00000048;
-  undefined4 uStack000000fc;
-  undefined4 in_stack_00000100;
-  undefined4 in_stack_00000104;
-  float in_stack_00000108;
-  UIControl UStack0000010c;
-  void *in_stack_00000140;
-  void *in_stack_00000144;
-  float in_stack_00000148;
-  undefined4 uStack0000014c;
-  float in_stack_00000150;
-  float in_stack_00000154;
-  float in_stack_00000158;
-  UIControl UStack0000015c;
-  void *in_stack_00000190;
-  void *in_stack_00000194;
-  float in_stack_00000198;
-  UIControl UStack0000019c;
-  undefined4 *in_stack_000002fc;
+  float fStack_70;
+  float fStack_6c;
+  float fStack_68;
+  float fStack_64;
+  UnitUI UStack_60;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  void *pvStack_40;
+  void *pvStack_3c;
+  Anim *pAStack_38;
+  Frame *pFStack_34;
   
-  __this_00 = (UIProps_UIPropsIcon *)(CreateBG + 6);
-  puStack00000004 = &uStack0000000c;
-  fVar9 = (float)(int)*(short *)(unaff_r4 + in_r12 * 0x10);
-  puVar3 = (undefined4 *)0xec410b11;
-  uStack00000008 = 0x4307de;
-  puVar10 = (undefined4 *)0xe3447040;
-  iStack00000000 = in_r12;
-  fVar5 = fVar9;
-  do {
-    uVar7 = *in_stack_000002fc;
-    uVar8 = in_stack_000002fc[1];
-    uVar11 = in_stack_000002fc[2];
-    uVar12 = in_stack_000002fc[3];
-    *puVar10 = uVar7;
-    puVar10[1] = uVar8;
-    puVar10[2] = uVar11;
-    puVar10[3] = uVar12;
-    fVar5 = (float)func_0x00ae9138(puVar3,0,uVar7,uVar8,fVar5);
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
-    }
-    UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x16c),__this_00);
-    *(undefined4 *)(unaff_r11 + -0x88) = UStack0000015c.m_Rect.m_XMin;
-    *(float *)(unaff_r11 + -0x84) = UStack0000015c.m_Rect.m_YMin;
-    *(float *)(unaff_r11 + -0x80) = UStack0000015c.m_Rect.m_Width;
-    *(float *)(unaff_r11 + -0x7c) = UStack0000015c.m_Rect.m_Height;
-    uVar7 = func_0x00ae9298((undefined4 *)(unaff_r11 + -0x88),0);
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
-    }
-    UIControl::get_Rect(&UStack0000015c,__this_00);
-    *(undefined4 *)(unaff_r11 + -0x98) = UStack0000015c.klass;
-    *(void **)(unaff_r11 + -0x94) = UStack0000015c.monitor;
-    *(void **)(unaff_r11 + -0x90) = UStack0000015c.m_Parent;
-    *(int *)(unaff_r11 + -0x8c) = UStack0000015c.m_Id;
-    uVar8 = func_0x00ae92b8((undefined4 *)(unaff_r11 + -0x98),0);
-    in_stack_00000158 = 0.0;
-    in_stack_00000154 = 0.0;
-    in_stack_00000150 = 0.0;
-    uStack0000014c = (void *)0x0;
-    iStack00000000 = 0;
-    value.m_XMin = (float)func_0x00ae90c0(&uStack0000014c,in_stack_0000003c,fVar5 + unaff_s16,uVar7,
-                                          uVar8);
-    value.m_YMin = (float)extraout_var._0_4_;
-    value.m_Width = (float)extraout_var._4_4_;
-    value.m_Height = (float)extraout_var._8_4_;
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      value.m_XMin = (float)func_0x00bbf674();
-      value.m_YMin = (float)extraout_var_00._0_4_;
-      value.m_Width = (float)extraout_var_00._4_4_;
-      value.m_Height = (float)extraout_var_00._8_4_;
-    }
-    fVar5 = in_stack_00000158;
-    UIProps.UIPropsIcon::set_Rect(__this_00,value,uStack0000014c);
-    in_stack_00000040 = 0;
-    do {
-      if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-        func_0x00bbf674();
-      }
-      UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x13c),__this_00);
-      *(undefined4 *)(unaff_r11 + -0xa8) = UStack0000010c.m_ClipRect.m_Height;
-      *(void **)(unaff_r11 + -0xa4) = in_stack_00000140;
-      *(void **)(unaff_r11 + -0xa0) = in_stack_00000144;
-      *(float *)(unaff_r11 + -0x9c) = in_stack_00000148;
-      fVar6 = (float)func_0x00ae9138((undefined4 *)(unaff_r11 + -0xa8),0,
-                                     UStack0000010c.m_ClipRect.m_Height,in_stack_00000140,fVar5);
-      fVar14 = (float)VectorSignedToFloat(0x1e - *(int *)((int)fVar9 + 0x48),
-                                          (byte)(in_fpscr >> 0x16) & 3);
-      uVar1 = in_fpscr & 0xfffffff | (uint)(fVar6 == fVar14) << 0x1e;
-      uVar13 = uVar1 | (uint)(fVar14 <= fVar6) << 0x1d;
-      if (!(bool)((byte)(uVar13 >> 0x1d) & 1) || SUB41(uVar1 >> 0x1e,0)) {
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          func_0x00bbf674();
-        }
-        UIControl::get_Rect((UIControl *)((int)register0x00000054 + 300),__this_00);
-        *(undefined4 *)(unaff_r11 + -0xb8) = UStack0000010c._32_4_;
-        *(float *)(unaff_r11 + -0xb4) = UStack0000010c.m_ClipRect.m_XMin;
-        *(float *)(unaff_r11 + -0xb0) = UStack0000010c.m_ClipRect.m_YMin;
-        *(float *)(unaff_r11 + -0xac) = UStack0000010c.m_ClipRect.m_Width;
-        uVar7 = func_0x00ae9118((undefined4 *)(unaff_r11 + -0xb8),0);
-        in_stack_0000003c = *(int *)((int)fVar9 + 0x48);
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          func_0x00bbf674();
-        }
-        UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x11c),__this_00);
-        *(undefined4 *)(unaff_r11 + -200) = UStack0000010c.m_Rect.m_XMin;
-        *(float *)(unaff_r11 + -0xc4) = UStack0000010c.m_Rect.m_YMin;
-        *(float *)(unaff_r11 + -0xc0) = UStack0000010c.m_Rect.m_Width;
-        *(float *)(unaff_r11 + -0xbc) = UStack0000010c.m_Rect.m_Height;
-        uVar8 = func_0x00ae9298((undefined4 *)(unaff_r11 + -200),0);
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          func_0x00bbf674();
-        }
-        UIControl::get_Rect(&UStack0000010c,__this_00);
-        *(undefined4 *)(unaff_r11 + -0xd8) = UStack0000010c.klass;
-        *(void **)(unaff_r11 + -0xd4) = UStack0000010c.monitor;
-        *(void **)(unaff_r11 + -0xd0) = UStack0000010c.m_Parent;
-        *(int *)(unaff_r11 + -0xcc) = UStack0000010c.m_Id;
-        uVar11 = func_0x00ae92b8((undefined4 *)(unaff_r11 + -0xd8),0);
-        uVar12 = VectorSignedToFloat(0x1e - in_stack_0000003c,(byte)(uVar13 >> 0x16) & 3);
-        in_stack_00000108 = 0.0;
-        in_stack_00000104 = 0;
-        in_stack_00000100 = 0;
-        uStack000000fc = (void *)0x0;
-        iStack00000000 = 0;
-        value_00.m_XMin = (float)func_0x00ae90c0(&uStack000000fc,uVar7,uVar12,uVar8,uVar11);
-        value_00.m_YMin = (float)extraout_var_01._0_4_;
-        value_00.m_Width = (float)extraout_var_01._4_4_;
-        value_00.m_Height = (float)extraout_var_01._8_4_;
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          value_00.m_XMin = (float)func_0x00bbf674();
-          value_00.m_YMin = (float)extraout_var_02._0_4_;
-          value_00.m_Width = (float)extraout_var_02._4_4_;
-          value_00.m_Height = (float)extraout_var_02._8_4_;
-        }
-        fVar5 = in_stack_00000108;
-        UIProps.UIPropsIcon::set_Rect(__this_00,value_00,uStack000000fc);
-      }
-      if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-        func_0x00bbf674();
-      }
-      UIControl::set_Visible((UIControl *)__this_00,true,(void *)0x0);
-      iVar4 = func_0x0097fc68(unaff_r11 + -0x48,*in_stack_00000048);
-      if (iVar4 == 0) {
-        func_0x0097fc48(unaff_r11 + -0x48,_DAT_00e69750);
-        if ((in_stack_00000040 & 1) != 0) {
-          *(undefined1 *)((int)fVar9 + 0x40) = 3;
-        }
-        return;
-      }
-      __this_00 = (UIProps_UIPropsIcon *)func_0x0097fd2c(unaff_r11 + -0x48,*in_stack_00000044);
-      if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-        func_0x00bbf674();
-      }
-      UIControl::get_Rect(&UStack0000019c,__this_00);
-      *(undefined4 *)(unaff_r11 + -0x58) = UStack0000019c.klass;
-      *(void **)(unaff_r11 + -0x54) = UStack0000019c.monitor;
-      *(void **)(unaff_r11 + -0x50) = UStack0000019c.m_Parent;
-      *(int *)(unaff_r11 + -0x4c) = UStack0000019c.m_Id;
-      fVar6 = (float)func_0x00ae9138((undefined4 *)(unaff_r11 + -0x58),0);
-      fVar14 = (float)VectorSignedToFloat(0x1e - *(int *)((int)fVar9 + 0x48),
-                                          (byte)(uVar13 >> 0x16) & 3);
-      uVar1 = uVar13 & 0xfffffff | (uint)(fVar6 < fVar14) << 0x1f | (uint)(fVar6 == fVar14) << 0x1e;
-      in_fpscr = uVar1 | (uint)(NAN(fVar6) || NAN(fVar14)) << 0x1c;
-      bVar2 = (byte)(uVar1 >> 0x18);
-    } while ((bool)(bVar2 >> 6 & 1) || bVar2 >> 7 != ((byte)(in_fpscr >> 0x1c) & 1));
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
-    }
-    UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x18c),__this_00);
-    *(undefined4 *)(unaff_r11 + -0x68) = UStack0000015c.m_ClipRect.m_Height;
-    *(void **)(unaff_r11 + -100) = in_stack_00000190;
-    *(void **)(unaff_r11 + -0x60) = in_stack_00000194;
-    *(float *)(unaff_r11 + -0x5c) = in_stack_00000198;
-    in_stack_0000003c = func_0x00ae9118((undefined4 *)(unaff_r11 + -0x68),0);
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
-    }
-    UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x17c),__this_00);
-    puVar3 = (undefined4 *)(unaff_r11 + -0x78);
-    in_stack_000002fc = (undefined4 *)((int)register0x00000054 + 0x17c);
-    puVar10 = puVar3;
-  } while( true );
+  if (cRam00e72df6 == '\0') {
+    func_0x00b9583c(0x2de5);
+    cRam00e72df6 = '\x01';
+  }
+  pFStack_34 = (Frame *)0x0;
+  pAStack_38 = (Anim *)0x0;
+  pvStack_3c = (void *)0x0;
+  uStack_44 = 0;
+  uStack_48 = 0;
+  UStack_60.sDibInfo = (void *)0x0;
+  pvStack_40 = (void *)0x0;
+  UStack_60.vModule = (void *)0x0;
+  if (ui == (UnitUI *)0x0) {
+    func_0x00bbf674();
+  }
+  UnitUI::GetModulePositionRect(&UStack_60,(int)ui,0,0,(void *)0x10);
+  pvStack_40 = UStack_60.klass;
+  pvStack_3c = UStack_60.monitor;
+  pAStack_38 = UStack_60.vAnim;
+  pFStack_34 = UStack_60.vFrame;
+  fVar1 = (float)func_0x00ae9298(&pvStack_40,0);
+  __this->m_IconWidth = (int)fVar1;
+  fVar1 = (float)func_0x00ae92b8(&pvStack_40,0);
+  __this->m_IconHeight = (int)fVar1;
+  fVar1 = (float)func_0x00ae9118(&pvStack_40,0);
+  fVar6 = (float)VectorSignedToFloat(__this->m_IconWidth,(byte)(in_fpscr >> 0x16) & 3);
+  uVar2 = func_0x00ae9138(&pvStack_40,0);
+  iVar5 = __this->m_IconWidth;
+  uVar3 = func_0x00ae92b8(&pvStack_40,0);
+  uVar7 = VectorSignedToFloat(iVar5 * 5,(byte)(in_fpscr >> 0x16) & 3);
+  rct.m_XMin = (float)func_0x00ae90c0(&UStack_60.vModule,fVar1 + fVar6 * 0.5 + fVar6 * -2.5,uVar2,
+                                      uVar7,uVar3,0);
+  uVar3 = uStack_44;
+  uVar2 = uStack_48;
+  rct.m_YMin = (float)extraout_var._0_4_;
+  rct.m_Width = (float)extraout_var._4_4_;
+  rct.m_Height = (float)extraout_var._8_4_;
+  if (((*(byte *)(_DAT_00e64fdc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fdc + 0x60) == 0)) {
+    rct.m_XMin = (float)func_0x00ba83b8();
+    rct.m_YMin = (float)extraout_var_00._0_4_;
+    rct.m_Width = (float)extraout_var_00._4_4_;
+    rct.m_Height = (float)extraout_var_00._8_4_;
+  }
+  uVar7 = 0;
+  UIConstant::GetRectForScreenAdaptived(&fStack_70,rct,(void *)0x0);
+  __this->m_idleTimer = 3.0;
+  (__this->m_activeRect).m_XMin = fStack_70;
+  (__this->m_activeRect).m_YMin = fStack_6c;
+  (__this->m_activeRect).m_Width = fStack_68;
+  (__this->m_activeRect).m_Height = fStack_64;
+  __this->m_UIHandler = __this;
+  pcVar4 = *(code **)((int)__this->klass + 0x124);
+  (*pcVar4)(__this,*(undefined4 *)((int)__this->klass + 0x128),pcVar4,fStack_64,uVar2,uVar3,uVar7);
+  __this->m_state = 2;
+  return;
 }

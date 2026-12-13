@@ -7,6 +7,36 @@
 void FFAState::Load(FFAState *__this,System_IO_BinaryReader *br,void *method)
 
 {
-  *(int *)((int)method * 4) = (int)method << 1;
+  int iVar1;
+  
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+  __this->maxKills = iVar1;
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+    iVar1 = (**(code **)(iRam00000000 + 0x14c))(0,*(undefined4 *)(iRam00000000 + 0x150));
+    __this->maxTotalKills = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+    __this->maxTotalKills = iVar1;
+  }
+  iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+  __this->wins = iVar1;
+  if (br == (System_IO_BinaryReader *)0x0) {
+    func_0x00bbf674();
+    iVar1 = (**(code **)(iRam00000000 + 0x14c))(0,*(undefined4 *)(iRam00000000 + 0x150));
+    __this->loses = iVar1;
+    func_0x00bbf674();
+  }
+  else {
+    iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+    __this->loses = iVar1;
+  }
+  iVar1 = (**(code **)((int)br->klass + 0x14c))(br,*(undefined4 *)((int)br->klass + 0x150));
+  __this->score = iVar1;
   return;
 }

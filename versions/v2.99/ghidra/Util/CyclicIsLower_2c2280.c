@@ -2,21 +2,30 @@
 // bool Util__CyclicIsLower (Il2CppObject* __this, float compared, float comparedTo, float reference, float period, const MethodInfo* method);
 // RVA 0x2c2280
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Util::CyclicIsLower(void *__this,float compared,float comparedTo,float reference,float period,
                         void *method)
 
 {
-  undefined1 *in_r2;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
+  float fVar1;
+  float fVar2;
+  float in_r3;
+  float in_stack_00000000;
   
-  *in_r2 = 0x1e;
-  software_bkpt(0xb0);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  software_bkpt(0xb0);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar1 = (float)func_0x00112558(method,in_stack_00000000);
+  fVar2 = (float)func_0x00112558();
+  if (fVar1 < 0.0) {
+    fVar1 = fVar1 + in_stack_00000000;
+  }
+  if (fVar2 < 0.0) {
+    fVar2 = fVar2 + in_stack_00000000;
+  }
+  if (fVar1 < in_r3) {
+    fVar1 = fVar1 + in_stack_00000000;
+  }
+  if (fVar2 < in_r3) {
+    fVar2 = fVar2 + in_stack_00000000;
+  }
+  return fVar1 - in_r3 < fVar2 - in_r3;
 }

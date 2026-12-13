@@ -2,26 +2,10 @@
 // void SpiderStartRushState__OnHit (SpiderStartRushState_o* __this, Enemy_o* enemy, const MethodInfo* method);
 // RVA 0x107fa4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SpiderStartRushState::OnHit(SpiderStartRushState *__this,Enemy *enemy,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 in_r3;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  enemy->klass = (void *)((int)__this << 1);
-  puVar1 = (undefined4 *)((int)enemy >> 0x20);
-  *puVar1 = in_r3;
-  puVar1[1] = (int)enemy << 2;
-  puVar1[2] = unaff_r5;
-  puVar1[3] = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

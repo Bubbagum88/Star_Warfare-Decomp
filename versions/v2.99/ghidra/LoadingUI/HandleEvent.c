@@ -9,12 +9,5 @@ void LoadingUI::HandleEvent
                void *method)
 
 {
-  code *pcVar1;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0x41,0x21bd64);
-  (*pcVar1)();
+  return;
 }

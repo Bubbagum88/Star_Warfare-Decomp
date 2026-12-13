@@ -2,7 +2,7 @@
 // void CoopMantisFlyDiveState__NextState (CoopMantisFlyDiveState_o* __this, Enemy_o* enemy, float deltaTime, Player_o* player, const MethodInfo* method);
 // RVA 0x2682d4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CoopMantisFlyDiveState::NextState
@@ -10,40 +10,85 @@ void CoopMantisFlyDiveState::NextState
                void *method)
 
 {
-  undefined4 uVar1;
-  undefined4 *puVar2;
-  undefined4 uVar3;
-  int unaff_r7;
-  uint uVar4;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  CoopMantis *pCVar1;
+  bool bVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 uVar5;
+  code *UNRECOVERED_JUMPTABLE;
+  undefined8 uVar6;
   
-  uRamfff38010 = 0xff;
-  puVar2 = *(undefined4 **)(unaff_r7 * 4 + 4);
-  uVar4 = *(uint *)(unaff_r7 * 4 + 8);
-  uVar1 = *puVar2;
-  uVar3 = puVar2[2];
-  puVar2 = (undefined4 *)puVar2[3];
-  if (uVar4 << 2 != 0) {
-    *puVar2 = uVar1;
-    puVar2[1] = uVar4 << 2;
-    puVar2[2] = uVar4 << 2;
-    puVar2[3] = uVar3;
-    puVar2[4] = puVar2;
-    puVar2[5] = uVar4;
-    *puVar2 = uVar1;
-    puVar2[1] = uVar4 << 2;
-    puVar2[2] = puVar2;
-    puVar2[3] = uVar4;
-    VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-    *(undefined2 *)(uVar4 * 4 + 0x36) = 0xffff;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7272f == '\0') {
+    deltaTime = (float)func_0x00b9583c(0xa97);
+    cRam00e7272f = '\x01';
   }
-  if ((uVar4 & 0x3fffffff) == 0) {
-    VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (enemy == (Enemy *)0x0) {
+    func_0x00bbf674(deltaTime);
+    iVar3 = Enemy::get_HP((Enemy *)0x0,(void *)0x0);
+    func_0x00bbf674();
+    if (0 < iVar3) {
+      return;
+    }
   }
+  else {
+    iVar3 = Enemy::get_HP(enemy,(void *)0x0);
+    if (0 < iVar3) {
+      Enemy::GetTransform(enemy,(void *)0x0);
+      if ((uint)*(byte *)((int)enemy->klass + 0xac) < (uint)*(byte *)(_DAT_00e65054 + 0xac)) {
+        return;
+      }
+      pCVar1 = (CoopMantis *)0x0;
+      if (*(int *)(*(int *)((int)enemy->klass + 0x58) + (uint)*(byte *)(_DAT_00e65054 + 0xac) * 4 +
+                  -4) == _DAT_00e65054) {
+        pCVar1 = (CoopMantis *)enemy;
+      }
+      enemy = (Enemy *)pCVar1;
+      if ((CoopMantis *)enemy == (CoopMantis *)0x0) {
+        return;
+      }
+      if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      (**(code **)((int)((CoopMantis *)enemy)->klass + 0xec))
+                (enemy,*(undefined4 *)(*(int *)(_DAT_00e65040 + 0x50) + 0xe4),2,0x40000000,
+                 *(undefined4 *)((int)((CoopMantis *)enemy)->klass + 0xf0));
+      Mantis::Dive((Mantis *)enemy,(void *)0x0);
+      Mantis::CheckDiveHit((Mantis *)enemy,(void *)0x0);
+      uVar6 = (**(code **)((int)((CoopMantis *)enemy)->klass + 0x214))
+                        (enemy,*(undefined4 *)((int)((CoopMantis *)enemy)->klass + 0x218));
+      if (((int)uVar6 == 0) &&
+         (bVar2 = CoopMantis::CloseToTargetPoint
+                            ((CoopMantis *)enemy,(void *)((ulonglong)uVar6 >> 0x20)), !bVar2)) {
+        return;
+      }
+      if (((*(byte *)(_DAT_00e65040 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65040 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      (**(code **)((int)((CoopMantis *)enemy)->klass + 0xe4))
+                (enemy,*(undefined4 *)(*(int *)(_DAT_00e65040 + 0x50) + 0xe8),8,
+                 *(undefined4 *)((int)((CoopMantis *)enemy)->klass + 0xe8));
+      if (((*(byte *)(_DAT_00e65054 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65054 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      (**(code **)((int)((CoopMantis *)enemy)->klass + 0x11c))
+                (enemy,*(undefined4 *)(*(int *)(_DAT_00e65054 + 0x50) + 0x20),
+                 *(undefined4 *)((int)((CoopMantis *)enemy)->klass + 0x120));
+      uVar4 = 0;
+      UNRECOVERED_JUMPTABLE = *(code **)((int)((CoopMantis *)enemy)->klass + 0x23c);
+      uVar5 = *(undefined4 *)((int)((CoopMantis *)enemy)->klass + 0x240);
+      goto LAB_0027856c;
+    }
+  }
+  (**(code **)((int)enemy->klass + 0x1ac))(enemy,*(undefined4 *)((int)enemy->klass + 0x1b0));
+  if (((*(byte *)(_DAT_00e64ff8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64ff8 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  UNRECOVERED_JUMPTABLE = *(code **)((int)enemy->klass + 0x11c);
+  uVar5 = *(undefined4 *)((int)enemy->klass + 0x120);
+  uVar4 = *(undefined4 *)(*(int *)(_DAT_00e64ff8 + 0x50) + 0x14);
+LAB_0027856c:
+                    /* WARNING: Could not recover jumptable at 0x00278574. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*UNRECOVERED_JUMPTABLE)(enemy,uVar4,uVar5);
   return;
 }

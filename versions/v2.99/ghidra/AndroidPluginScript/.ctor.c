@@ -2,12 +2,10 @@
 // void AndroidPluginScript___ctor (AndroidPluginScript_o* __this, const MethodInfo* method);
 // RVA 0x3e4a9c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AndroidPluginScript::_ctor(AndroidPluginScript *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

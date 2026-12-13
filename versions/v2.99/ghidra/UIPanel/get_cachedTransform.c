@@ -2,21 +2,29 @@
 // UnityEngine_Transform_o* UIPanel__get_cachedTransform (UIPanel_o* __this, const MethodInfo* method);
 // RVA 0x417738
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Transform * UIPanel::get_cachedTransform(UIPanel *__this,void *method)
 
 {
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr5;
+  bool bVar1;
+  UnityEngine_Transform *pUVar2;
+  UnityEngine_Object *x;
   
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr3);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x1c);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72dbf == '\0') {
+    func_0x00b9583c(0x2dab);
+    cRam00e72dbf = '\x01';
+  }
+  x = (UnityEngine_Object *)__this->mTrans;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Equality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (bVar1) {
+    pUVar2 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+    __this->mTrans = pUVar2;
+    return pUVar2;
+  }
+  return __this->mTrans;
 }

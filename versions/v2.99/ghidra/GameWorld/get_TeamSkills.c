@@ -2,12 +2,10 @@
 // TeamSkill_o* GameWorld__get_TeamSkills (GameWorld_o* __this, const MethodInfo* method);
 // RVA 0x158f08
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 TeamSkill * GameWorld::get_TeamSkills(GameWorld *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this-><TeamSkills>k__BackingField;
 }

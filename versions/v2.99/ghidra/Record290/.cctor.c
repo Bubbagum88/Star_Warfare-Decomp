@@ -2,12 +2,16 @@
 // void Record290___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x3899f4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Record290::_cctor(void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72b8f == '\0') {
+    func_0x00b9583c(0x21de);
+    cRam00e72b8f = '\x01';
+  }
+  **(undefined4 **)(_DAT_00e65910 + 0x50) = _DAT_00e719a8;
+  return;
 }

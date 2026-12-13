@@ -2,15 +2,12 @@
 // void UIPanelX__Show (UIPanelX_o* __this, const MethodInfo* method);
 // RVA 0x409f4c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPanelX::Show(UIPanelX *__this,void *method)
 
 {
-  undefined4 in_r12;
-  
-  *(undefined4 *)method = in_r12;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIControl::set_Visible((UIControl *)__this,true,(void *)0x0);
+  __this->m_Enable = true;
+  return;
 }

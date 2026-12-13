@@ -7,23 +7,18 @@
 UISpriteSet * UIImage::GetSpriteSet(UIImage *__this,void *method)
 
 {
-  int iVar1;
-  uint unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
-  undefined1 uStack00000008;
-  undefined1 auStack_20 [24];
+  undefined4 uVar1;
+  void *extraout_r1;
+  void *pvVar2;
   
-  iVar1 = (unaff_lr >> 8) * 2;
-  *(short *)(&uStack00000008 + iVar1) = (short)auStack_20 + (short)iVar1;
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  pvVar2 = __this->m_SpriteSet;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1;
+  }
+  if (*(int *)((int)pvVar2 + 0xc) == 0) {
+    uVar1 = func_0x00bc04b4(0,method);
+    func_0x00bbf534(uVar1,0);
+  }
+  return *(UISpriteSet **)((int)pvVar2 + 0x10);
 }

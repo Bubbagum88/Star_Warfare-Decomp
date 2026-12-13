@@ -7,30 +7,9 @@
 void UISliderTab::SetVelocity(UISliderTab *__this,UnityEngine_Vector2 v,void *method)
 
 {
-  int in_r3;
-  UIImage *__this_00;
-  undefined4 in_cr13;
-  UnityEngine_Rect value;
-  undefined1 extraout_var [12];
-  int aiStack_40 [2];
-  void *apvStack_38 [3];
-  int iStack_2c;
+  float in_r2;
   
-  __this_00 = (UIImage *)(in_r3 >> 1);
-  coprocessor_store(0,in_cr13,aiStack_40);
-  if (__this_00 == (UIImage *)0x0) {
-    func_0x00bbf674();
-    UIImage::GetObjectRect((UIImage *)apvStack_38,(void *)0x0);
-    value.m_XMin = (float)func_0x00bbf674();
-    value.m_YMin = (float)extraout_var._0_4_;
-    value.m_Width = (float)extraout_var._4_4_;
-    value.m_Height = (float)extraout_var._8_4_;
-  }
-  else {
-    value = UIImage::GetObjectRect((UIImage *)apvStack_38,__this_00);
-  }
-  aiStack_40[0] = iStack_2c;
-  aiStack_40[1] = 0;
-  UIImage::set_Rect(__this_00,value,apvStack_38[0]);
+  (__this->m_velocity).x = (float)method;
+  (__this->m_velocity).y = in_r2;
   return;
 }

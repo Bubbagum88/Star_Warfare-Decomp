@@ -2,13 +2,20 @@
 // bool AndroidAdsPluginScript__IsPC (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x3e3854
 
-/* WARNING: Removing unreachable block (ram,0x003f4344) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool AndroidAdsPluginScript::IsPC(void *__this,void *method)
 
 {
-  undefined1 unaff_r5;
+  int iVar1;
+  bool bVar2;
   
-  return (bool)unaff_r5;
+  iVar1 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+  bVar2 = true;
+  if ((iVar1 != 0) &&
+     (iVar1 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0), iVar1 != 2)) {
+    iVar1 = UnityEngine.Application::get_platform((void *)0x0,(void *)0x0);
+    bVar2 = iVar1 == 7;
+  }
+  return bVar2;
 }

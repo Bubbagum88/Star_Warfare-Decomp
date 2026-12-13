@@ -2,7 +2,6 @@
 // ActiveAnimation_o* ActiveAnimation__Play (Il2CppObject* __this, UnityEngine_Animation_o* anim, System_String_o* clipName, int32_t playDirection, const MethodInfo* method);
 // RVA 0x3cf948
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 ActiveAnimation *
@@ -11,6 +10,9 @@ ActiveAnimation::Play
           void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  ActiveAnimation *pAVar1;
+  void *in_stack_fffffff0;
+  
+  pAVar1 = Play((void *)0x0,anim,clipName,playDirection,0,0,in_stack_fffffff0);
+  return pAVar1;
 }

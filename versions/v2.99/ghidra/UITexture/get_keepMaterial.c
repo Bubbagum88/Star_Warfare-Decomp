@@ -7,11 +7,5 @@
 bool UITexture::get_keepMaterial(UITexture *__this,void *method)
 
 {
-  int unaff_r6;
-  int unaff_r7;
-  int unaff_r10;
-  undefined1 in_stack_00000000;
-  
-  *(int *)((int)&__this->klass + unaff_r7) = unaff_r10 + unaff_r6;
-  return (bool)in_stack_00000000;
+  return true;
 }

@@ -2,19 +2,31 @@
 // void UIProps_UIPropsIcon__SetClip (UIProps_UIPropsIcon_o* __this, UnityEngine_Rect_o clip_rect, const MethodInfo* method);
 // RVA 0x421fdc
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0043256c) */
-/* WARNING: Removing unreachable block (ram,0x004334be) */
-/* WARNING: Removing unreachable block (ram,0x00432b80) */
-/* WARNING: Removing unreachable block (ram,0x004348be) */
-/* WARNING: Removing unreachable block (ram,0x00434904) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIProps.UIPropsIcon::SetClip
                (UIProps_UIPropsIcon *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
-  do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+  UIImage *pUVar1;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var._0_4_;
+    clip_rect.m_Width = (float)extraout_var._4_4_;
+    clip_rect.m_Height = (float)extraout_var._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)pUVar1,clip_rect,method);
+  pUVar1 = __this->m_propsIcon;
+  if (pUVar1 == (UIImage *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var_00._0_4_;
+    clip_rect.m_Width = (float)extraout_var_00._4_4_;
+    clip_rect.m_Height = (float)extraout_var_00._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)pUVar1,clip_rect,method);
+  return;
 }

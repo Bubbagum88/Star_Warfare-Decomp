@@ -2,12 +2,11 @@
 // void CoopMantis__SetCoopMantis (CoopMantis_o* __this, CoopMantis_o* enemy, const MethodInfo* method);
 // RVA 0x262c30
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void CoopMantis::SetCoopMantis(CoopMantis *__this,CoopMantis *enemy,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->mCoopMantis = enemy;
+  return;
 }

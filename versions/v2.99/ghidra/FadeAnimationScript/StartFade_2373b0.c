@@ -9,15 +9,11 @@ void FadeAnimationScript::StartFade
                float time,void *method)
 
 {
-  code *pcVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr15;
+  float in_stack_00000014;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,1,in_cr1,in_cr15);
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0x70,0x247b6c);
-  (*pcVar1)();
+  StartFade(__this,startColor,endColor,method);
+  if (in_stack_00000014 != 0.0) {
+    __this->animationSpeed = 1.0 / in_stack_00000014;
+  }
+  return;
 }

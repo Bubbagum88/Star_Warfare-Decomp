@@ -2,43 +2,77 @@
 // void UICheckbox_OnStateChange__EndInvoke (UICheckbox_OnStateChange_o* __this, System_IAsyncResult_o* result, const MethodInfo* method);
 // RVA 0x497a28
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UICheckbox.OnStateChange::EndInvoke(UICheckbox_OnStateChange *__this,void *result,void *method)
 
 {
-  undefined2 uVar1;
-  int iVar2;
-  int extraout_r3;
-  int unaff_r5;
-  uint unaff_r6;
-  int unaff_r7;
-  int in_r12;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined1 uStack00000000;
-  int iStack0000000c;
-  undefined1 *puStack00000010;
-  undefined4 uStack00000014;
-  undefined1 uStack00000018;
+  char cVar1;
+  undefined4 uVar2;
+  int *piVar3;
+  int iVar4;
+  uint uVar5;
+  int iVar6;
+  uint uVar7;
+  int iVar8;
+  int iVar9;
+  int iVar10;
+  char cVar11;
   
-  if (in_r12 + ((int)&uStack00000000 >> 4) == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  func_0x00112c34();
+  if (*(char *)((int)result + 0x1e) != '\0') {
+    func_0x00112e40(result);
+    uVar2 = func_0x00bc06cc(&UNK_00cc5353);
+    func_0x00bbf534(uVar2,0);
   }
-  *(int *)(unaff_r5 + 0x40) = unaff_r7;
-  puStack00000010 = &uStack00000018;
-  uStack00000014 = 0x4a5bfa;
-  iVar2 = (in_r12 + ((unaff_r6 & 0x3fffffff) >> 0xf)) * 0x40;
-  iStack0000000c = iVar2;
-  func_0x00372100(in_r12 * 2,iVar2 >> 0x20);
-  uVar1 = *(undefined2 *)(extraout_r3 + iVar2);
-  *(short *)(iVar2 + 4) = (short)iVar2;
-  *(char *)(unaff_r7 + 4) = (char)uVar1 << 2;
-  uRam00000000 = 0;
-  coprocessor_function(0,3,2,in_cr7,in_cr8,in_cr4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  *(undefined1 *)((int)result + 0x1e) = 1;
+  if (*(char *)((int)result + 0x1d) == '\0') {
+    if (*(int *)((int)result + 0xc) == 0) {
+      uVar2 = func_0x00bea044(0);
+      *(undefined4 *)((int)result + 0xc) = uVar2;
+    }
+    piVar3 = (int *)func_0x00bea0e0();
+    func_0x00112e40(result);
+    (**(code **)(*piVar3 + 8))(piVar3);
+  }
+  else {
+    func_0x00112e40(result);
+  }
+  iVar6 = *(int *)((int)result + 0x18);
+  if (*(int *)(iVar6 + 8) != 0) {
+    func_0x001128e8();
+  }
+  iVar6 = *(int *)(iVar6 + 0x1c);
+  if (iVar6 != 0) {
+    uVar7 = 0;
+    iVar6 = func_0x00bd2b84(iVar6,4,0);
+    iVar9 = *(int *)((int)result + 0x10);
+    iVar4 = *(int *)(iVar9 + 0x14);
+    cVar1 = *(char *)(iVar4 + 0x2e);
+    if (cVar1 != '\0') {
+      iVar10 = 0x10;
+      cVar11 = '\x01';
+      while( true ) {
+        iVar8 = *(int *)(*(int *)(iVar4 + 0x14) + iVar10);
+        iVar4 = func_0x00111ed8(iVar8);
+        if ((*(byte *)(iVar8 + 7) & 0x40) != 0) {
+          iVar8 = func_0x001122f0(iVar4);
+          uVar5 = uVar7 & 0xff;
+          if (iVar8 == 1) {
+            func_0x00112288(*(undefined4 *)(uVar5 * 4),*(undefined4 *)(iVar6 + uVar5 * 4),
+                            *(undefined4 *)(iVar4 + 0x84));
+          }
+          else {
+            **(undefined4 **)(uVar5 * 4) = *(undefined4 *)(iVar6 + uVar5 * 4);
+          }
+          uVar7 = uVar7 + 1;
+        }
+        if (cVar11 == cVar1) break;
+        cVar11 = cVar11 + '\x01';
+        iVar4 = *(int *)(iVar9 + 0x14);
+        iVar10 = iVar10 + 0x14;
+      }
+    }
+  }
+  return;
 }

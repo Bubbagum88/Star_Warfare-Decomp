@@ -2,27 +2,27 @@
 // void FADScript__Start_c__Iterator0__Reset (FADScript__Start_c__Iterator0_o* __this, const MethodInfo* method);
 // RVA 0x2384fc
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0024a176) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FADScript.<Start>c__Iterator0::Reset(void *__this,void *method)
 
 {
-  bool in_CY;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr10;
+  System_NotSupportedException *__this_00;
+  undefined4 *puVar1;
+  undefined4 uStack_24;
+  System_NotSupportedException *pSStack_20;
   
-  if (in_CY && __this != (void *)0x0) {
-    *(char *)method = (char)__this;
-    uRameb22a453 = 0x9b28000;
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7263b == '\0') {
+    func_0x00b9583c(0x2b82);
+    method = (void *)0x1;
+    cRam00e7263b = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (System_NotSupportedException *)func_0x00bcd2dc(_DAT_00e63650,method);
+  System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+  puVar1 = (undefined4 *)func_0x00bbf534(__this_00,_DAT_00e68be4);
+  pSStack_20 = __this_00;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar1 = uStack_24;
+  return;
 }

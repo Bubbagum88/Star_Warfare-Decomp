@@ -2,12 +2,25 @@
 // void VersusBattleHUD__UpdateRebirthCountdownValue (VersusBattleHUD_o* __this, const MethodInfo* method);
 // RVA 0x2c53f8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void VersusBattleHUD::UpdateRebirthCountdownValue(VersusBattleHUD *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System_String *time;
+  void *method_00;
+  WaitVSRebirthHUD *__this_00;
+  int iStack_14;
+  
+  iStack_14 = 0;
+  __this_00 = __this->mVSRebirth;
+  if (__this_00 != (WaitVSRebirthHUD *)0x0) {
+    __this = (VersusBattleHUD *)__this->player;
+  }
+  if (__this_00 != (WaitVSRebirthHUD *)0x0 && (Player *)__this != (Player *)0x0) {
+    iStack_14 = Player::GetVSRebirthRemainingTime((Player *)__this,(void *)0x0);
+    time = (System_String *)func_0x00891a7c(&iStack_14,0);
+    WaitVSRebirthHUD::SetCountdownValue(__this_00,time,method_00);
+  }
+  return;
 }

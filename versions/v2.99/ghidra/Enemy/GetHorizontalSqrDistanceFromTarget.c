@@ -2,30 +2,73 @@
 // float Enemy__GetHorizontalSqrDistanceFromTarget (Enemy_o* __this, const MethodInfo* method);
 // RVA 0x2226cc
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Enemy::GetHorizontalSqrDistanceFromTarget(Enemy *__this,void *method)
 
 {
-  uint in_r3;
-  int unaff_r5;
-  uint in_fpscr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr7;
-  undefined4 in_cr13;
-  undefined4 in_s0;
+  UnityEngine_Transform *pUVar1;
+  float fVar2;
+  UnityEngine_Vector3 a;
+  undefined8 extraout_var;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 uVar3;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  undefined4 uVar4;
+  float extraout_s5;
+  float extraout_s5_00;
+  UnityEngine_Vector3 b;
+  undefined4 uVar5;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  UnityEngine_Transform UStack_40;
+  UnityEngine_Transform UStack_34;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
   
-  if ((int)((uint)__this & in_r3) < 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e725e7 == '\0') {
+    func_0x00b9583c(0xf8b);
+    method = (void *)0x1;
+    cRam00e725e7 = '\x01';
   }
-  VectorSignedToFloat(in_s0,(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_movefromRt(10,5,0,in_cr13,in_cr0);
-  coprocessor_function(0,1,0,in_cr1,in_cr0,in_cr7);
-  coprocessor_store(0,in_cr0,unaff_r5 + 0xc);
-  coprocessor_storelong(0,in_cr0,0xe1a00d06);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_20 = 0;
+  uStack_24 = 0;
+  uStack_28 = 0;
+  pUVar1 = __this->target;
+  if (pUVar1 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674(0,method);
+  }
+  UnityEngine.Transform::get_position(&UStack_34,pUVar1);
+  pUVar1 = __this->enemyTransform;
+  if (pUVar1 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
+  }
+  a = UnityEngine.Transform::get_position(&UStack_40,pUVar1);
+  uVar3 = extraout_s3;
+  uVar4 = extraout_s4;
+  fVar2 = extraout_s5;
+  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+    a.x = (float)func_0x00ba83b8();
+    a.y = (float)(int)extraout_var;
+    a.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    uVar3 = extraout_s3_00;
+    uVar4 = extraout_s4_00;
+    fVar2 = extraout_s5_00;
+  }
+  uVar5 = 0;
+  b.y = (float)uVar4;
+  b.x = (float)uVar3;
+  b.z = fVar2;
+  UnityEngine.Vector3::op_Subtraction(&uStack_50,a,b,(void *)0x0);
+  uStack_28 = uStack_50;
+  uStack_20 = uStack_48;
+  uStack_24 = 0;
+  fVar2 = (float)func_0x00af9000(&uStack_28,0,uStack_50,uStack_4c,UStack_34.m_CachedPtr,
+                                 UStack_40.klass,UStack_40.monitor,UStack_40.m_CachedPtr,uVar5);
+  return fVar2;
 }

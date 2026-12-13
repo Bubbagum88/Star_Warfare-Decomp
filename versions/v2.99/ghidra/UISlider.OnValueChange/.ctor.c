@@ -8,13 +8,8 @@ void UISlider.OnValueChange::_ctor
                (UISlider_OnValueChange *__this,void *object,void *method,void *method_3)
 
 {
-  int unaff_r4;
-  undefined4 in_cr0;
-  undefined4 in_cr5;
-  undefined4 in_cr8;
-  int in_stack_00000130;
-  
-  *(char *)(unaff_r4 * 4 + in_stack_00000130) = (char)(unaff_r4 * 4);
-  coprocessor_function(0,0,2,in_cr5,in_cr8,in_cr0);
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
   return;
 }

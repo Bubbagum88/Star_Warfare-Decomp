@@ -2,16 +2,22 @@
 // void LagPosition__OnEnable (LagPosition_o* __this, const MethodInfo* method);
 // RVA 0x1fc6ac
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void LagPosition::OnEnable(LagPosition *__this,void *method)
 
 {
-  short unaff_r5;
-  int unaff_r7;
+  UnityEngine_Transform *method_00;
+  UnityEngine_Transform UStack_1c;
   
-  *(short *)(*(int *)(unaff_r7 + 0x70) + 6) = unaff_r5 + (short)*(int *)(unaff_r7 + 0x70) * 8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  method_00 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->mTrans = method_00;
+  if (method_00 == (UnityEngine_Transform *)0x0) {
+    func_0x00bbf674();
+  }
+  UnityEngine.Transform::get_position(&UStack_1c,method_00);
+  (__this->mAbsolute).x = (float)UStack_1c.klass;
+  (__this->mAbsolute).y = (float)UStack_1c.monitor;
+  (__this->mAbsolute).z = (float)UStack_1c.m_CachedPtr;
+  return;
 }

@@ -2,18 +2,30 @@
 // void UIHUDPause__OnHide (UIHUDPause_o* __this, const MethodInfo* method);
 // RVA 0x4005d8
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0041132a) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIHUDPause::OnHide(UIHUDPause *__this,void *method)
 
 {
-  int unaff_r6;
-  undefined4 unaff_r7;
+  code *pcVar1;
+  undefined4 uVar2;
+  UnityEngine_GameObject *pUVar3;
   
-  *(int *)(unaff_r6 + (int)method) = unaff_r6;
-  *(undefined4 *)method = unaff_r7;
-  *(undefined2 *)((int)method * 2) = 0x4000;
+  GameUI::OnHide((GameUI *)__this,(void *)0x0);
+  pUVar3 = __this->buttonContainer;
+  if (pUVar3 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  if (pcRam00e74e08 == (code *)0x0) {
+    pcVar1 = (code *)func_0x00bebd04(&UNK_00c46779);
+    if (pcVar1 == (code *)0x0) {
+      uVar2 = func_0x00bc07f0(&UNK_00c46779);
+      func_0x00bbf534(uVar2,0);
+    }
+    pcRam00e74e08 = pcVar1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00923cc8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*pcRam00e74e08)(pUVar3,0);
   return;
 }

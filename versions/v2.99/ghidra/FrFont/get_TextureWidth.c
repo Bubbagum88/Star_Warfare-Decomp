@@ -2,6 +2,10 @@
 // int32_t FrFont__get_TextureWidth (FrFont_o* __this, const MethodInfo* method);
 // RVA 0x147abc
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x001570a2
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+int FrFont::get_TextureWidth(FrFont *__this,void *method)
+
+{
+  return __this->_texWidth;
+}

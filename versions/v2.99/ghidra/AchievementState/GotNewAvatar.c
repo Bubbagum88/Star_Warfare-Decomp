@@ -2,15 +2,59 @@
 // void AchievementState__GotNewAvatar (AchievementState_o* __this, int32_t ownedSuit, const MethodInfo* method);
 // RVA 0x3cc23c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AchievementState::GotNewAvatar(AchievementState *__this,int ownedSuit,void *method)
 
 {
-  int *unaff_r6;
+  undefined4 uVar1;
+  void *pvVar2;
+  int iVar3;
   
-  *unaff_r6 = (int)method << 0x16;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->suitCollected = ownedSuit;
+  CheckAchievement_OneSuit(__this,(void *)ownedSuit);
+  pvVar2 = __this->acheivements;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  if (*(uint *)((int)pvVar2 + 0xc) < 9) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  iVar3 = *(int *)((int)pvVar2 + 0x30);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(char *)(iVar3 + 0xd) == '\0') {
+    if (__this->suitCollected < 7) {
+      return;
+    }
+    pvVar2 = __this->acheivements;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) < 9) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar3 = *(int *)((int)pvVar2 + 0x30);
+    if (iVar3 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar3 + 0xc) = 1;
+    pvVar2 = __this->acheivements;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) < 9) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar3 = *(int *)((int)pvVar2 + 0x30);
+    if (iVar3 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar3 + 0xd) = 1;
+  }
+  return;
 }

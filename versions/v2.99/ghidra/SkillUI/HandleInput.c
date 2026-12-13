@@ -2,12 +2,18 @@
 // bool SkillUI__HandleInput (SkillUI_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x1d63f0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool SkillUI::HandleInput(SkillUI *__this,UITouchInner touch,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  undefined1 uVar1;
+  UIClickButton *pUVar2;
+  
+  pUVar2 = __this->powerUpBtn;
+  if (pUVar2 == (UIClickButton *)0x0) {
+    func_0x00bbf674();
+  }
+  uVar1 = (**(code **)((int)pUVar2->klass + 0xf4))(pUVar2);
+  return (bool)uVar1;
 }

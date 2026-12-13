@@ -2,7 +2,6 @@
 // System_IAsyncResult_o* ActiveAnimation_OnFinished__BeginInvoke (ActiveAnimation_OnFinished_o* __this, ActiveAnimation_o* anim, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x3cf9b0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * ActiveAnimation.OnFinished::BeginInvoke
@@ -10,14 +9,12 @@ void * ActiveAnimation.OnFinished::BeginInvoke
                  System_AsyncCallback *callback,void *object,void *method)
 
 {
-  undefined1 unaff_r5;
-  char unaff_r7;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  void *pvVar1;
+  ActiveAnimation *pAStack_10;
+  undefined4 uStack_c;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  uRam00000000 = unaff_r5;
-  *(char *)&callback->method_ptr = unaff_r7 + -0x80;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_c = 0;
+  pAStack_10 = anim;
+  pvVar1 = (void *)func_0x00ba2278(__this,&pAStack_10);
+  return pvVar1;
 }

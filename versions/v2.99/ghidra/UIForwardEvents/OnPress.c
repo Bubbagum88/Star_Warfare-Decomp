@@ -2,16 +2,37 @@
 // void UIForwardEvents__OnPress (UIForwardEvents_o* __this, bool pressed, const MethodInfo* method);
 // RVA 0x4c0f4c
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIForwardEvents::OnPress(UIForwardEvents *__this,bool pressed,void *method)
 
 {
-  code *pcVar1;
+  bool bVar1;
+  void *value;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Object *x;
+  undefined1 uStack_19;
   
-  *(undefined4 *)(uint)pressed = 0xea114be3;
-  *(undefined4 *)(uint)pressed = 0xea114be3;
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(8,0x4d1048);
-  (*pcVar1)();
+  if (cRam00e72fac == '\0') {
+    func_0x00b9583c(0x2ccc);
+    cRam00e72fac = '\x01';
+  }
+  if (__this->onPress != false) {
+    x = (UnityEngine_Object *)__this->target;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar1) {
+      __this_00 = __this->target;
+      uStack_19 = pressed;
+      value = (void *)func_0x00bcd24c(_DAT_00e63798,&uStack_19);
+      if (__this_00 == (UnityEngine_GameObject *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.GameObject::SendMessage(__this_00,_DAT_00e71d84,value,1,(void *)0x0);
+    }
+  }
+  return;
 }

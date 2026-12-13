@@ -2,13 +2,16 @@
 // void Record122___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x3386d4
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0034821e) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Record122::_cctor(void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72aaa == '\0') {
+    func_0x00b9583c(0x21bd);
+    cRam00e72aaa = '\x01';
+  }
+  **(undefined4 **)(_DAT_00e658e0 + 0x50) = _DAT_00e71970;
+  return;
 }

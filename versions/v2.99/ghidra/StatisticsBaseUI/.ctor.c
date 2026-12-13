@@ -2,15 +2,13 @@
 // void StatisticsBaseUI___ctor (StatisticsBaseUI_o* __this, UIStateManager_o* stateMgr, const MethodInfo* method);
 // RVA 0x124654
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void StatisticsBaseUI::_ctor(StatisticsBaseUI *__this,UIStateManager *stateMgr,void *method)
 
 {
-  int unaff_r5;
-  
-  *(short *)(unaff_r5 + 2) = (short)((int)__this >> 0x1f);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->stateMgr = stateMgr;
+  __this->state = 0;
+  return;
 }

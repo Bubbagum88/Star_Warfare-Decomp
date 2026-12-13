@@ -2,6 +2,12 @@
 // float UIScroller__get_MinY (UIScroller_o* __this, const MethodInfo* method);
 // RVA 0x4273bc
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    Instruction at (ram,0x004380f8) overlaps instruction at (ram,0x004380f6)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIScroller::get_MinY(UIScroller *__this,void *method)
+
+{
+  float in_s0;
+  
+  return in_s0;
+}

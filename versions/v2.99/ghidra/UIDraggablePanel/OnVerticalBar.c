@@ -2,26 +2,66 @@
 // void UIDraggablePanel__OnVerticalBar (UIDraggablePanel_o* __this, UIScrollBar_o* sb, const MethodInfo* method);
 // RVA 0x4ad378
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDraggablePanel::OnVerticalBar(UIDraggablePanel *__this,UIScrollBar *sb,void *method)
 
 {
-  int in_r3;
-  int *piVar1;
-  undefined4 in_cr8;
-  undefined8 unaff_d8;
-  int in_stack_000001a8;
-  undefined1 auStack_20 [24];
+  bool bVar1;
+  undefined1 extraout_r0;
+  float extraout_r0_00;
+  UIScrollBar *pUVar2;
+  float method_00;
+  float extraout_s1;
+  float extraout_s1_00;
+  float y;
+  undefined1 updateScrollbars;
   
-  piVar1 = (int *)((uint)method >> 0x16);
-  *(undefined8 *)(piVar1 + 4) = unaff_d8;
-  coprocessor_load(0xc,in_cr8,auStack_20);
-  *piVar1 = in_r3 << 2;
-  piVar1[1] = (int)piVar1;
-  piVar1[2] = in_stack_000001a8;
-  piVar1[3] = (int)method << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72f39 == '\0') {
+    func_0x00b9583c(0x2c57);
+    cRam00e72f39 = '\x01';
+  }
+  if (__this->mIgnoreCallbacks == false) {
+    pUVar2 = __this->horizontalScrollBar;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pUVar2,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar1) {
+      pUVar2 = __this->horizontalScrollBar;
+      if (pUVar2 == (UIScrollBar *)0x0) {
+        func_0x00bbf674();
+      }
+      UIScrollBar::get_scrollValue(pUVar2,(void *)0x0);
+      updateScrollbars = extraout_r0;
+    }
+    else {
+      updateScrollbars = false;
+    }
+    pUVar2 = __this->verticalScrollBar;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pUVar2,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar1) {
+      pUVar2 = __this->verticalScrollBar;
+      if (pUVar2 == (UIScrollBar *)0x0) {
+        func_0x00bbf674();
+      }
+      UIScrollBar::get_scrollValue(pUVar2,(void *)0x0);
+      method_00 = extraout_r0_00;
+      y = extraout_s1_00;
+    }
+    else {
+      method_00 = 0.0;
+      y = extraout_s1;
+    }
+    SetDragAmount(__this,method_00,y,(bool)updateScrollbars,(void *)method_00);
+  }
+  return;
 }

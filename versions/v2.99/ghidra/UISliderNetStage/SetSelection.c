@@ -7,13 +7,25 @@
 void UISliderNetStage::SetSelection(UISliderNetStage *__this,int index,void *method)
 
 {
-  undefined4 unaff_r4;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined1 auStack_10 [8];
+  float extraout_r0;
+  float extraout_r0_00;
+  UIScroller *__this_00;
+  uint in_fpscr;
+  float fVar1;
+  float fVar2;
   
-  coprocessor_movefromRt(0xb,6,0,in_cr4,in_cr1);
-  *(undefined4 *)(index + -0x14e5f168) = unaff_r4;
-  coprocessor_load(8,in_cr4,auStack_10);
+  __this_00 = __this->m_scroller;
+  if (__this_00 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+    UIScroller::get_Spacing((UIScroller *)0x0,(void *)0x0);
+    func_0x00bbf674();
+    fVar2 = extraout_r0_00;
+  }
+  else {
+    UIScroller::get_Spacing(__this_00,(void *)0x0);
+    fVar2 = extraout_r0;
+  }
+  fVar1 = (float)VectorSignedToFloat(index,(byte)(in_fpscr >> 0x16) & 3);
+  __this_00->m_ScrollerPos = fVar1 * fVar2;
   return;
 }

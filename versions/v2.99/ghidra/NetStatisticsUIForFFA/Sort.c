@@ -2,162 +2,120 @@
 // bool NetStatisticsUIForFFA__Sort (NetStatisticsUIForFFA_o* __this, Player_o* pl, const MethodInfo* method);
 // RVA 0x4562f8
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool NetStatisticsUIForFFA::Sort(NetStatisticsUIForFFA *__this,Player *pl,void *method)
 
 {
-  undefined1 extraout_r0;
-  int unaff_r4;
-  UIImage *pUVar1;
-  UINumeric *pUVar2;
-  int unaff_r11;
-  undefined1 extraout_var [12];
-  UnityEngine_Color color;
-  undefined1 extraout_var_00 [12];
-  undefined1 extraout_var_01 [12];
-  UnityEngine_Color color_00;
-  undefined1 extraout_var_02 [12];
-  undefined1 extraout_var_03 [12];
-  UnityEngine_Color color_01;
-  undefined1 extraout_var_04 [12];
-  undefined1 extraout_var_05 [12];
-  UnityEngine_Color color_02;
-  undefined1 extraout_var_06 [12];
-  undefined1 extraout_var_07 [12];
-  UnityEngine_Color color_03;
-  undefined1 extraout_var_08 [12];
-  undefined1 extraout_var_09 [12];
-  UnityEngine_Color color_04;
-  undefined1 extraout_var_10 [12];
-  undefined1 extraout_var_11 [12];
-  UnityEngine_Color color_05;
-  undefined1 extraout_var_12 [12];
-  undefined1 uStack00000000;
-  undefined4 uStack00000004;
-  undefined4 uStack00000008;
-  undefined4 uStack0000000c;
-  undefined1 uStack00000010;
-  undefined4 uStack00000014;
-  undefined4 uStack00000018;
-  undefined4 uStack0000001c;
-  undefined1 uStack00000020;
-  undefined4 uStack00000024;
-  undefined4 uStack00000028;
-  undefined4 uStack0000002c;
-  undefined1 uStack00000030;
-  undefined4 uStack00000034;
-  undefined4 uStack00000038;
-  undefined4 uStack0000003c;
-  undefined1 auStack_14 [4];
+  uint uVar1;
+  NetStatisticsUIForFFA *pNVar2;
+  int iVar3;
+  int iVar4;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  void *method_03;
+  void *pvVar5;
+  int iVar6;
+  int iVar7;
+  uint in_fpscr;
+  uint uVar8;
+  float fVar9;
+  float fVar10;
   
-  pUVar1 = *(UIImage **)(unaff_r4 + 0x3c);
-  *(undefined4 *)(unaff_r11 + -0x1c) = 0xe59f011c;
-  *(undefined4 *)(unaff_r11 + -0x20) = 0xe59f011c;
-  *(undefined4 *)(unaff_r11 + -0x24) = 0xe59f011c;
-  *(undefined4 *)(unaff_r11 + -0x28) = 0xe59f011c;
-  color.r = (float)func_0x0091c4f0();
-  color.g = (float)extraout_var._0_4_;
-  color.b = (float)extraout_var._4_4_;
-  color.a = (float)extraout_var._8_4_;
-  if (pUVar1 == (UIImage *)0x0) {
-    color.r = (float)func_0x00bbf674();
-    color.g = (float)extraout_var_00._0_4_;
-    color.b = (float)extraout_var_00._4_4_;
-    color.a = (float)extraout_var_00._8_4_;
+  if (cRam00e72ec8 == '\0') {
+    func_0x00b9583c(0x1cc1);
+    cRam00e72ec8 = '\x01';
   }
-  UIImage::SetColor(pUVar1,color,*(void **)(unaff_r11 + -0x28));
-  pUVar1 = *(UIImage **)(unaff_r4 + 0x54);
-  *(undefined4 *)(unaff_r11 + -0x2c) = 0xe59f011c;
-  *(undefined4 *)(unaff_r11 + -0x30) = 0xe59f011c;
-  *(undefined4 *)(unaff_r11 + -0x34) = 0xe59f011c;
-  *(undefined4 *)(unaff_r11 + -0x38) = 0xe59f011c;
-  color_00.r = (float)func_0x0091c4f0(unaff_r11 + -0x38,0x3f800000,0x3f800000,0x3f800000);
-  color_00.g = (float)extraout_var_01._0_4_;
-  color_00.b = (float)extraout_var_01._4_4_;
-  color_00.a = (float)extraout_var_01._8_4_;
-  if (pUVar1 == (UIImage *)0x0) {
-    color_00.r = (float)func_0x00bbf674();
-    color_00.g = (float)extraout_var_02._0_4_;
-    color_00.b = (float)extraout_var_02._4_4_;
-    color_00.a = (float)extraout_var_02._8_4_;
+  pvVar5 = __this->players;
+  if (pvVar5 == (void *)0x0) {
+    func_0x00bbf674();
   }
-  UIImage::SetColor(pUVar1,color_00,*(void **)(unaff_r11 + -0x38));
-  pUVar2 = *(UINumeric **)(unaff_r4 + 0x44);
-  uStack0000003c = 0;
-  uStack00000038 = 0;
-  uStack00000034 = 0;
-  _uStack00000030 = (void *)0x0;
-  color_01.r = (float)func_0x0091c4f0(&uStack00000030,0x3f800000,0x3f800000,0x3f800000);
-  color_01.g = (float)extraout_var_03._0_4_;
-  color_01.b = (float)extraout_var_03._4_4_;
-  color_01.a = (float)extraout_var_03._8_4_;
-  if (pUVar2 == (UINumeric *)0x0) {
-    color_01.r = (float)func_0x00bbf674();
-    color_01.g = (float)extraout_var_04._0_4_;
-    color_01.b = (float)extraout_var_04._4_4_;
-    color_01.a = (float)extraout_var_04._8_4_;
+  pNVar2 = (NetStatisticsUIForFFA *)
+           System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar5,_DAT_00e69038);
+  if (pNVar2 == (NetStatisticsUIForFFA *)0x0) {
+    pvVar5 = __this->players;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    System.Collections.Generic.List<Renderer>::Add(pvVar5,(UnityEngine_Renderer *)pl,_DAT_00e68dec);
   }
-  UINumeric::SetColor(pUVar2,color_01,_uStack00000030);
-  pUVar2 = *(UINumeric **)(unaff_r4 + 0x48);
-  uStack0000002c = 0;
-  uStack00000028 = 0;
-  uStack00000024 = 0;
-  _uStack00000020 = (void *)0x0;
-  color_02.r = (float)func_0x0091c4f0(&uStack00000020,0x3f800000,0x3f800000,0x3f800000);
-  color_02.g = (float)extraout_var_05._0_4_;
-  color_02.b = (float)extraout_var_05._4_4_;
-  color_02.a = (float)extraout_var_05._8_4_;
-  if (pUVar2 == (UINumeric *)0x0) {
-    color_02.r = (float)func_0x00bbf674();
-    color_02.g = (float)extraout_var_06._0_4_;
-    color_02.b = (float)extraout_var_06._4_4_;
-    color_02.a = (float)extraout_var_06._8_4_;
+  else {
+    iVar3 = GetTotalScore(pNVar2,pl,method_00);
+    fVar9 = (float)VectorSignedToFloat(iVar3,(byte)(in_fpscr >> 0x16) & 3);
+    pvVar5 = __this->players;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar3 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar5,_DAT_00e69038);
+    pvVar5 = __this->players;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    pNVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item(pvVar5,0,_DAT_00e6903c);
+    iVar4 = GetTotalScore(pNVar2,(Player *)pNVar2,method_01);
+    fVar10 = (float)VectorSignedToFloat(iVar4,(byte)(in_fpscr >> 0x16) & 3);
+    pvVar5 = __this->players;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    uVar1 = in_fpscr & 0xfffffff | (uint)(fVar9 < fVar10) << 0x1f;
+    uVar8 = uVar1 | (uint)(NAN(fVar9) || NAN(fVar10)) << 0x1c;
+    if ((byte)(uVar1 >> 0x1f) == ((byte)(uVar8 >> 0x1c) & 1)) {
+      iVar3 = 0;
+    }
+    else {
+      iVar6 = iVar3 + -1;
+      pNVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                         (pvVar5,iVar6,_DAT_00e6903c);
+      iVar4 = GetTotalScore(pNVar2,(Player *)pNVar2,method_02);
+      fVar10 = (float)VectorSignedToFloat(iVar4,(byte)(uVar8 >> 0x16) & 3);
+      uVar1 = uVar8 & 0xfffffff | (uint)(fVar9 == fVar10) << 0x1e;
+      uVar8 = uVar1 | (uint)(fVar10 <= fVar9) << 0x1d;
+      if (!(bool)((byte)(uVar8 >> 0x1d) & 1) || SUB41(uVar1 >> 0x1e,0)) {
+        pvVar5 = __this->players;
+        if (pvVar5 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+      }
+      else {
+        iVar3 = 0;
+        if (1 < iVar6) {
+          iVar4 = iVar3;
+          iVar7 = iVar6;
+          do {
+            pvVar5 = __this->players;
+            iVar3 = iVar6 / 2;
+            if (pvVar5 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            pNVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                               (pvVar5,iVar3,_DAT_00e6903c);
+            iVar6 = GetTotalScore(pNVar2,(Player *)pNVar2,method_03);
+            fVar10 = (float)VectorSignedToFloat(iVar6,(byte)(uVar8 >> 0x16) & 3);
+            uVar1 = uVar8 & 0xfffffff | (uint)(fVar9 < fVar10) << 0x1f;
+            uVar8 = uVar1 | (uint)(fVar9 == fVar10) << 0x1e;
+            if ((bool)((byte)(uVar8 >> 0x1e) & 1)) break;
+            if (SUB41(uVar1 >> 0x1f,0)) {
+            }
+            else {
+              iVar7 = iVar3;
+              iVar3 = iVar4;
+            }
+            iVar6 = iVar7 + iVar3;
+            iVar4 = iVar3;
+          } while (1 < iVar7 - iVar3);
+        }
+        pvVar5 = __this->players;
+        if (pvVar5 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        iVar3 = iVar3 + 1;
+      }
+    }
+    System.Collections.Generic.List<UISliderTag.UITagIcon>::Insert
+              (pvVar5,iVar3,(UISliderTag_UITagIcon *)pl,_DAT_00e69044);
   }
-  UINumeric::SetColor(pUVar2,color_02,_uStack00000020);
-  pUVar2 = *(UINumeric **)(unaff_r4 + 0x4c);
-  uStack0000001c = 0;
-  uStack00000018 = 0;
-  uStack00000014 = 0;
-  _uStack00000010 = (void *)0x0;
-  color_03.r = (float)func_0x0091c4f0(&uStack00000010,0x3f800000,0x3f800000,0x3f800000);
-  color_03.g = (float)extraout_var_07._0_4_;
-  color_03.b = (float)extraout_var_07._4_4_;
-  color_03.a = (float)extraout_var_07._8_4_;
-  if (pUVar2 == (UINumeric *)0x0) {
-    color_03.r = (float)func_0x00bbf674();
-    color_03.g = (float)extraout_var_08._0_4_;
-    color_03.b = (float)extraout_var_08._4_4_;
-    color_03.a = (float)extraout_var_08._8_4_;
-  }
-  UINumeric::SetColor(pUVar2,color_03,_uStack00000010);
-  pUVar2 = *(UINumeric **)(unaff_r4 + 0x50);
-  uStack0000000c = 0;
-  uStack00000008 = 0;
-  uStack00000004 = 0;
-  _uStack00000000 = (void *)0x0;
-  color_04.r = (float)func_0x0091c4f0(&uStack00000000,0x3f800000,0x3f800000,0x3f800000);
-  color_04.g = (float)extraout_var_09._0_4_;
-  color_04.b = (float)extraout_var_09._4_4_;
-  color_04.a = (float)extraout_var_09._8_4_;
-  if (pUVar2 == (UINumeric *)0x0) {
-    color_04.r = (float)func_0x00bbf674();
-    color_04.g = (float)extraout_var_10._0_4_;
-    color_04.b = (float)extraout_var_10._4_4_;
-    color_04.a = (float)extraout_var_10._8_4_;
-  }
-  UINumeric::SetColor(pUVar2,color_04,_uStack00000000);
-  pUVar2 = *(UINumeric **)(unaff_r4 + 0x58);
-  color_05.r = (float)func_0x0091c4f0(auStack_14 + 4,0x3f800000,0x3f800000,0x3f800000);
-  color_05.g = (float)extraout_var_11._0_4_;
-  color_05.b = (float)extraout_var_11._4_4_;
-  color_05.a = (float)extraout_var_11._8_4_;
-  if (pUVar2 == (UINumeric *)0x0) {
-    color_05.r = (float)func_0x00bbf674();
-    color_05.g = (float)extraout_var_12._0_4_;
-    color_05.b = (float)extraout_var_12._4_4_;
-    color_05.a = (float)extraout_var_12._8_4_;
-  }
-  UINumeric::SetColor(pUVar2,color_05,(void *)0x0);
-  return (bool)extraout_r0;
+  return true;
 }

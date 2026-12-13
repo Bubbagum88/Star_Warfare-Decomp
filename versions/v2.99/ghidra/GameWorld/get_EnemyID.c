@@ -7,8 +7,5 @@
 int GameWorld::get_EnemyID(GameWorld *__this,void *method)
 
 {
-  int in_r2;
-  
-  uRam00000016 = (char)*(undefined2 *)(in_r2 + 0x32);
-  return 0;
+  return __this->enemyID;
 }

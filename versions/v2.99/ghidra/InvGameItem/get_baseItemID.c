@@ -7,9 +7,5 @@
 int InvGameItem::get_baseItemID(InvGameItem *__this,void *method)
 
 {
-  code *pcVar1;
-  
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0xeb,0x207ac0);
-  (*pcVar1)();
+  return __this->mBaseItemID;
 }

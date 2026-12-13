@@ -2,23 +2,22 @@
 // void Spin___ctor (Spin_o* __this, const MethodInfo* method);
 // RVA 0x107fa8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Spin::_ctor(Spin *__this,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 in_r3;
-  undefined4 unaff_r5;
-  undefined4 unaff_r7;
+  float fStack_20;
+  float fStack_1c;
+  float fStack_18;
   
-  *(int *)method = (int)__this << 1;
-  puVar1 = (undefined4 *)((int)method >> 0x20);
-  *puVar1 = in_r3;
-  puVar1[1] = (int)method << 2;
-  puVar1[2] = unaff_r5;
-  puVar1[3] = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fStack_18 = 0.0;
+  fStack_1c = 0.0;
+  fStack_20 = 0.0;
+  func_0x00ae7d38(&fStack_20,0,0x3dcccccd,0,0);
+  (__this->rotationsPerSecond).x = fStack_20;
+  (__this->rotationsPerSecond).y = fStack_1c;
+  (__this->rotationsPerSecond).z = fStack_18;
+  UnityEngine.MonoBehaviour::_ctor((UnityEngine_MonoBehaviour *)__this,(void *)0x0);
+  return;
 }

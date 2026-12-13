@@ -7,10 +7,21 @@
 int SynQueue::getDelta(SynQueue *__this,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  int iVar1;
+  int iVar2;
+  void *pvVar3;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(undefined2 *)((int)&__this[2].head + 2) = 0xf4e5;
-  return ((int)method - 4U & 0x1fffffff) >> 0x13;
+  iVar1 = __this->tail;
+  iVar2 = __this->head;
+  if (iVar1 < iVar2) {
+    pvVar3 = __this->elements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar1 = (iVar1 - iVar2) + *(int *)((int)pvVar3 + 0xc);
+  }
+  else {
+    iVar1 = iVar1 - iVar2;
+  }
+  return iVar1 + -1;
 }

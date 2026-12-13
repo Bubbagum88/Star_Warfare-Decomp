@@ -2,12 +2,18 @@
 // bool RoomSearchUI__GetIsBalance (RoomSearchUI_o* __this, const MethodInfo* method);
 // RVA 0x1beb54
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool RoomSearchUI::GetIsBalance(RoomSearchUI *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  byte bVar1;
+  UISliderSwitch *__this_00;
+  
+  __this_00 = __this->balanceSwitch;
+  if (__this_00 == (UISliderSwitch *)0x0) {
+    func_0x00bbf674();
+  }
+  bVar1 = UISliderSwitch::GetSelectIndex(__this_00,(void *)0x0);
+  return bVar1 == 0;
 }

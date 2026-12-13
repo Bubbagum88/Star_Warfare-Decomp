@@ -8,29 +8,13 @@ void PlayerGravityForceRequest::_ctor
                (PlayerGravityForceRequest *__this,int targetId,UnityEngine_Vector3 pos,void *method)
 
 {
-  bool bVar1;
-  Player *unaff_r4;
-  undefined4 uVar2;
-  undefined4 unaff_r7;
-  undefined1 unaff_r8;
-  undefined4 unaff_r9;
-  int unaff_r11;
-  uint in_fpscr;
-  float fVar3;
-  float unaff_s16;
+  float in_r3;
+  float in_stack_00000000;
   
-  uVar2 = *(undefined4 *)(unaff_r11 + 8);
-  if (unaff_r4 == (Player *)0x0) {
-    func_0x00bbf674(pos.x);
-  }
-  bVar1 = Player::IsPowerUp(unaff_r4,0,(void *)0x0);
-  fVar3 = (float)VectorSignedToFloat(unaff_r7,(byte)(in_fpscr >> 0x16) & 3);
-  if (bVar1) {
-    unaff_s16 = unaff_s16 * 1.5;
-  }
-  uRame1a05008 = (short)(int)(fVar3 * unaff_s16);
-  uRame1a0500c = unaff_r9;
-  uRame1a05010 = unaff_r8;
-  uRame1a05011 = (char)uVar2;
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->targetId = targetId;
+  __this->x = (short)(int)((float)method * 10.0);
+  __this->y = (short)(int)(in_r3 * 10.0);
+  __this->z = (short)(int)(in_stack_00000000 * 10.0);
   return;
 }

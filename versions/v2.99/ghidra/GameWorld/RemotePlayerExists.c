@@ -2,12 +2,13 @@
 // bool GameWorld__RemotePlayerExists (GameWorld_o* __this, int32_t channelID, const MethodInfo* method);
 // RVA 0x160b94
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool GameWorld::RemotePlayerExists(GameWorld *__this,int channelID,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  RemotePlayer *pRVar1;
+  
+  pRVar1 = GetRemotePlayerByUserID(__this,channelID,method);
+  return pRVar1 != (RemotePlayer *)0x0;
 }

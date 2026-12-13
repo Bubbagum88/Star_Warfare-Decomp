@@ -2,68 +2,38 @@
 // System_Collections_Generic_IEnumerable_Vector3__o* Interpolate__NewBezier (Il2CppObject* __this, Interpolate_Function_o* ease, UnityEngine_Vector3_array* points, float duration, const MethodInfo* method);
 // RVA 0x1f466c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * Interpolate::NewBezier
                  (void *__this,Interpolate_Function *ease,void *points,float duration,void *method)
 
 {
-  undefined4 uVar1;
-  uint unaff_r4;
-  undefined4 unaff_r6;
-  int unaff_pc;
-  char in_ZR;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr14;
-  undefined4 *in_stack_000000bc;
+  undefined *__this_00;
+  void *method_00;
+  void *pvVar1;
+  void *pvVar2;
+  float extraout_s0;
+  float extraout_s0_00;
+  float maxStep;
   
-  if (in_ZR == '\0') {
-    coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-    coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-    coprocessor_movefromRt(10,1,0,in_cr2,in_cr0);
-    coprocessor_moveto(10,1,0,(uint)__this >> 8,in_cr0,in_cr0);
-    uVar1 = coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-    coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-    coprocessor_moveto(10,1,0,(uint)__this >> 8,in_cr1,in_cr0);
-    coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-    coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr1);
-    coprocessor_load(0,in_cr0,unaff_pc + 0x30);
-    coprocessor_moveto(10,4,0,uVar1,in_cr2,in_cr6);
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr5);
-    coprocessor_function(0,2,0,in_cr0,in_cr2,in_cr8);
-    coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-    coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-    coprocessor_movefromRt(10,1,0,in_cr1,in_cr0);
-    coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(10,8,2,in_cr2,in_cr1,in_cr3);
-    uVar1 = coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-    coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-    coprocessor_moveto(10,1,0,uVar1,in_cr0,in_cr0);
-    coprocessor_movefromRt(4,0,7,in_cr0,in_cr4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_00 = (undefined *)(uint)bRam00e7250e;
+  if (__this_00 == (undefined *)0x0) {
+    duration = (float)func_0x00b9583c(0x16a7);
+    __this_00 = &UNK_00c6de4e;
+    bRam00e7250e = 1;
   }
-  if ((unaff_r4 >> 0xb == 0) && (in_OV == '\0')) {
-    *in_stack_000000bc = 0xe1a0000a;
-    in_stack_000000bc[1] = 0xe1a0000a;
-    in_stack_000000bc[2] = unaff_r6;
-    in_stack_000000bc[3] = in_stack_000000bc;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  method_00 = NewTimer(__this_00,duration,method);
+  pvVar1 = _DAT_00e68f1c;
+  pvVar2 = *(void **)(*(int *)(_DAT_00e655c4 + 0x50) + 0x60);
+  maxStep = extraout_s0;
+  if (pvVar2 == (void *)0x0) {
+    pvVar2 = (void *)func_0x00bcd2dc(_DAT_00e655d0);
+    Interpolate.ToVector3<Vector3>::_ctor(pvVar2,(void *)0x0,pvVar1,_DAT_00e68f20);
+    *(void **)(*(int *)(_DAT_00e655c4 + 0x50) + 0x60) = pvVar2;
+    pvVar2 = *(void **)(*(int *)(_DAT_00e655c4 + 0x50) + 0x60);
+    maxStep = extraout_s0_00;
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = NewBezier<Vector3>((void *)0x0,ease,points,pvVar2,maxStep,method,method_00);
+  return pvVar1;
 }

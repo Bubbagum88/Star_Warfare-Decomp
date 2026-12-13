@@ -2,14 +2,12 @@
 // void RoomSearchUI___ctor (RoomSearchUI_o* __this, UIStateManager_o* stateMgr, const MethodInfo* method);
 // RVA 0x1b80ac
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x001c7be2) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void RoomSearchUI::_ctor(RoomSearchUI *__this,UIStateManager *stateMgr,void *method)
 
 {
-  *(char *)&stateMgr->klass = (char)method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIPanelX::_ctor((UIPanelX *)__this,(void *)0x0);
+  __this->stateMgr = stateMgr;
+  return;
 }

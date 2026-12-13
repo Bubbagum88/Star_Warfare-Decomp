@@ -2,25 +2,27 @@
 // void FrLoadAssetBundleScript__LoadRes_c__Iterator0__Reset (FrLoadAssetBundleScript__LoadRes_c__Iterator0_o* __this, const MethodInfo* method);
 // RVA 0x14b9c0
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FrLoadAssetBundleScript.<LoadRes>c__Iterator0::Reset(void *__this,void *method)
 
 {
-  int unaff_r8;
-  undefined4 unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr8;
-  undefined4 in_cr15;
+  System_NotSupportedException *__this_00;
+  undefined4 *puVar1;
+  undefined4 uStack_24;
+  System_NotSupportedException *pSStack_20;
   
-  coprocessor_moveto(0xb,6,7,unaff_lr,in_cr5,in_cr15);
-  coprocessor_moveto(10,0,0,__this,in_cr2,in_cr8);
-  coprocessor_load(0,in_cr4,unaff_r8 + 0x20);
-  coprocessor_load(0,in_cr0,0xeb29c634);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e62fe5 == '\0') {
+    func_0x00b9583c(0x2b4c);
+    method = (void *)0x1;
+    cRam00e62fe5 = '\x01';
+  }
+  __this_00 = (System_NotSupportedException *)func_0x00bcd2dc(_DAT_00e63650,method);
+  System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+  puVar1 = (undefined4 *)func_0x00bbf534(__this_00,_DAT_00e68cf0);
+  pSStack_20 = __this_00;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar1 = uStack_24;
+  return;
 }

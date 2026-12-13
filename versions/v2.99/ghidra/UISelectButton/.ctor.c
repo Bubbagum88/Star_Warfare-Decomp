@@ -2,17 +2,12 @@
 // void UISelectButton___ctor (UISelectButton_o* __this, const MethodInfo* method);
 // RVA 0x428220
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISelectButton::_ctor(UISelectButton *__this,void *method)
 
 {
-  undefined4 in_cr6;
-  undefined4 in_cr9;
-  undefined4 in_cr15;
-  
-  coprocessor_function(7,3,5,in_cr6,in_cr9,in_cr15);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIButtonBase::_ctor((UIButtonBase *)__this,(void *)0x0);
+  __this->m_FingerId = -1;
+  return;
 }

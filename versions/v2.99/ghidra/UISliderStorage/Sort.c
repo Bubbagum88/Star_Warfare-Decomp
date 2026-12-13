@@ -2,28 +2,113 @@
 // bool UISliderStorage__Sort (UISliderStorage_o* __this, UISliderStorage_UIDragPanel_o* icon, const MethodInfo* method);
 // RVA 0x50bc7c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UISliderStorage::Sort(UISliderStorage *__this,UISliderStorage_UIDragPanel *icon,void *method)
 
 {
-  uint in_fpscr;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr10;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
-  undefined4 unaff_s28;
+  int iVar1;
+  int index;
+  void *pvVar2;
+  void *__this_00;
+  int iVar3;
+  int iVar4;
+  float fVar5;
+  float fVar6;
   
-  coprocessor_function(0,0xb,0,in_cr0,in_cr8,in_cr12);
-  VectorSignedToFloat(unaff_s28,(byte)(in_fpscr >> 0x16) & 3);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(10,1,0,in_cr10,in_cr0);
-  coprocessor_function(7,1,3,in_cr3,in_cr1,in_cr13);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7313f == '\0') {
+    func_0x00b9583c(0x2e8c);
+    cRam00e7313f = '\x01';
+  }
+  pvVar2 = __this->m_drawPropsPanels;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar2,_DAT_00e698c8);
+  if (iVar1 == 0) {
+    pvVar2 = __this->m_drawPropsPanels;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    System.Collections.Generic.List<Renderer>::Add
+              (pvVar2,(UnityEngine_Renderer *)icon,_DAT_00e698b0);
+  }
+  else {
+    if (icon == (UISliderStorage_UIDragPanel *)0x0) {
+      func_0x00bbf674();
+    }
+    pvVar2 = __this->m_drawPropsPanels;
+    fVar5 = icon->m_size;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar2,_DAT_00e698c8);
+    pvVar2 = __this->m_drawPropsPanels;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    pvVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item(pvVar2,0,_DAT_00e68fb0);
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_00 = __this->m_drawPropsPanels;
+    fVar6 = *(float *)((int)pvVar2 + 0x40);
+    if (__this_00 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (fVar5 <= fVar6) {
+      iVar1 = 0;
+    }
+    else {
+      index = iVar1 + -1;
+      pvVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                         (__this_00,index,_DAT_00e68fb0);
+      if (pvVar2 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      if (*(float *)((int)pvVar2 + 0x40) <= fVar5) {
+        __this_00 = __this->m_drawPropsPanels;
+        if (__this_00 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+      }
+      else {
+        iVar1 = 0;
+        if (1 < index) {
+          iVar3 = iVar1;
+          iVar4 = index;
+          do {
+            pvVar2 = __this->m_drawPropsPanels;
+            iVar1 = index / 2;
+            if (pvVar2 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            pvVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                               (pvVar2,iVar1,_DAT_00e68fb0);
+            if (pvVar2 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            if (fVar5 == *(float *)((int)pvVar2 + 0x40)) break;
+            if (*(float *)((int)pvVar2 + 0x40) <= fVar5) {
+            }
+            else {
+              iVar4 = iVar1;
+              iVar1 = iVar3;
+            }
+            index = iVar4 + iVar1;
+            iVar3 = iVar1;
+          } while (1 < iVar4 - iVar1);
+        }
+        __this_00 = __this->m_drawPropsPanels;
+        if (__this_00 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        iVar1 = iVar1 + 1;
+      }
+    }
+    System.Collections.Generic.List<UISliderTag.UITagIcon>::Insert
+              (__this_00,iVar1,(UISliderTag_UITagIcon *)icon,_DAT_00e698cc);
+  }
+  return true;
 }

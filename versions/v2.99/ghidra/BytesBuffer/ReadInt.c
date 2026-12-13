@@ -2,50 +2,39 @@
 // int32_t BytesBuffer__ReadInt (BytesBuffer_o* __this, const MethodInfo* method);
 // RVA 0x253fe0
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int BytesBuffer::ReadInt(BytesBuffer *__this,void *method)
 
 {
-  uint *in_r2;
-  int *piVar1;
-  undefined4 uVar2;
-  uint uVar3;
-  int iVar4;
-  char in_OV;
-  bool bVar5;
-  int in_stack_00000350;
+  undefined4 uVar1;
+  System_Array *destinationArray;
+  byte abStackY_a8 [128];
+  void *in_stack_ffffffe4;
   
-  uVar2 = *(undefined4 *)(in_stack_00000350 + 8);
-  if (in_OV != '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e726cc == '\0') {
+    func_0x00b9583c(0x750);
+    method = (void *)0x1;
+    cRam00e726cc = '\x01';
   }
-  *(int *)(*(int *)(in_stack_00000350 + 0xc) * 4 + 0x74) = *(int *)(in_stack_00000350 + 0xc) << 2;
-  uVar3 = *in_r2;
-  *(void **)method = method;
-  *(uint **)((int)method + 4) = in_r2 + 1;
-  *(uint *)((int)method + 8) = uVar3 << 2;
-  *(undefined4 *)((int)method + 0xc) = uVar2;
-  software_hlt(8);
-  bVar5 = false;
-  while( true ) {
-    piVar1 = (int *)(uVar3 * 4);
-    iVar4 = piVar1[3];
-    if (iVar4 << 2 != 0 && iVar4 << 2 < 0 == bVar5) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
-    if (iVar4 << 2 != 0 && iVar4 << 2 < 0 == bVar5) break;
-    bVar5 = SCARRY4(iVar4 + 0x68,0x5c);
-    uVar3 = iVar4 + 0xc4;
-    if ((uVar3 & 0x3fffffff) != 0) {
-      *(uint *)(*piVar1 + ((int)(uVar3 * 4) >> 1)) = uVar3 * 4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-      halt_baddata();
-    }
+  uVar1 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8,method);
+  destinationArray = (System_Array *)func_0x00bd28a4(uVar1,4);
+  System.Array::Copy((void *)0x0,__this->bytes,__this->offset,destinationArray,0,4,(void *)0x0);
+  System.Array::Reverse((void *)0x0,destinationArray,(void *)0x0);
+  __this->offset = __this->offset + 4;
+  if (((*(byte *)(_DAT_00e6367c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6367c + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7400a == '\0') {
+    func_0x00b9583c(0x6e6,destinationArray,0,0);
+    cRam00e7400a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e6367c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6367c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  System.BitConverter::PutBytes
+            ((void *)0x4,abStackY_a8 + 0x94,destinationArray,0,4,in_stack_ffffffe4);
+  return 0;
 }

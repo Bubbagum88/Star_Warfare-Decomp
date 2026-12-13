@@ -2,51 +2,75 @@
 // bool NetStatisticsUIBase__PostFacebook_c__Iterator1__MoveNext (NetStatisticsUIBase__PostFacebook_c__Iterator1_o* __this, const MethodInfo* method);
 // RVA 0x43db9c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool NetStatisticsUIBase.<PostFacebook>c__Iterator1::MoveNext(void *__this,void *method)
 
 {
   int iVar1;
-  undefined4 *puVar2;
-  int *piVar3;
-  undefined4 *in_r2;
-  int in_r3;
-  undefined4 *unaff_r4;
-  undefined4 unaff_r6;
+  UnityEngine_WWW *pUVar2;
+  Facebook *pFVar3;
+  void *image;
   int iVar4;
-  undefined4 unaff_r7;
-  uint unaff_r8;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  int iStack_14;
+  bool bVar5;
+  System_String *pSVar6;
+  System_String *message;
   
-  *(char *)__this = (char)__this;
-  *unaff_r4 = 0;
-  unaff_r4[1] = method;
-  unaff_r4[2] = in_r2;
-  unaff_r4[3] = unaff_r4;
-  unaff_r4[4] = __this;
-  unaff_r4[5] = unaff_r6;
-  unaff_r4[6] = unaff_r7;
-  iVar4 = in_r3 * 4;
-  *in_r2 = 0;
-  in_r2[1] = method;
-  in_r2[2] = in_r3;
-  in_r2[3] = __this;
-  in_r2[4] = iVar4;
-  in_r2[5] = in_r3 << 2;
-  puVar2 = (undefined4 *)((int)&iStack_14 + (unaff_r8 >> 0xe));
-  coprocessor_moveto(0,0,3,puVar2,in_cr0,in_cr8);
-  *puVar2 = *(undefined4 *)(iVar4 + 8);
-  iVar1 = in_r3 * 0x40000;
-  piVar3 = &iStack_14 + in_r3 * 0x10000;
-  *piVar3 = (int)piVar3;
-  *(int **)((int)register0x00000054 + iVar1 + -0x10) = piVar3;
-  *(void **)(&stack0xfffffff4 + iVar1) = __this;
-  *(int *)((int)register0x00000054 + iVar1 + -8) = iVar4;
-  *(int *)(&stack0xfffffffc + iVar1) = in_r3 << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e7e == '\0') {
+    func_0x00b9583c(0x2b69);
+    cRam00e72e7e = '\x01';
+  }
+  iVar4 = *(int *)((int)__this + 0x18);
+  *(undefined4 *)((int)__this + 0x18) = 0xffffffff;
+  iVar1 = 0;
+  bVar5 = false;
+  if (iVar4 == 1) {
+    iVar1 = 4;
+  }
+  if (iVar4 == 0) {
+    iVar1 = 3;
+  }
+  if (iVar1 == 4) {
+    if (((*(byte *)(_DAT_00e64f58 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64f58 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    pFVar3 = Facebook::get_instance((void *)0x0,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64fdc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fdc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    message = *(System_String **)(*(int *)(_DAT_00e64fdc + 0x50) + 0x44);
+    pSVar6 = AndroidSwPluginScript::GetVersionUrl((void *)0x0,(void *)0x0);
+    if (pFVar3 == (Facebook *)0x0) {
+      func_0x00bbf674();
+    }
+    Facebook::postMessageWithLinkAndLinkToImage
+              (pFVar3,message,pSVar6,_DAT_00e7106c,_DAT_00e71070,_DAT_00e71074,(void *)0x0,
+               (void *)0x0);
+    pFVar3 = Facebook::get_instance((void *)0x0,(void *)0x0);
+    pUVar2 = *(UnityEngine_WWW **)((int)__this + 0xc);
+    if (pUVar2 == (UnityEngine_WWW *)0x0) {
+      func_0x00bbf674();
+    }
+    bVar5 = false;
+    image = UnityEngine.WWW::get_bytes(pUVar2,(void *)0x0);
+    if (pFVar3 == (Facebook *)0x0) {
+      func_0x00bbf674();
+    }
+    Facebook::postImage(pFVar3,image,_DAT_00e71078,(void *)0x0,(void *)0x0);
+    *(undefined4 *)((int)__this + 0xc) = 0;
+    *(undefined4 *)((int)__this + 0x18) = 0xffffffff;
+  }
+  else if (iVar1 == 3) {
+    pSVar6 = *(System_String **)((int)__this + 8);
+    pUVar2 = (UnityEngine_WWW *)func_0x00bcd2dc(_DAT_00e64614);
+    UnityEngine.WWW::_ctor(pUVar2,pSVar6,(void *)0x0);
+    *(UnityEngine_WWW **)((int)__this + 0xc) = pUVar2;
+    *(UnityEngine_WWW **)((int)__this + 0x10) = pUVar2;
+    bVar5 = true;
+    if (*(char *)((int)__this + 0x14) == '\0') {
+      *(undefined4 *)((int)__this + 0x18) = 1;
+    }
+  }
+  return bVar5;
 }

@@ -2,21 +2,20 @@
 // void GrenadeSlimeScript___ctor (GrenadeSlimeScript_o* __this, const MethodInfo* method);
 // RVA 0x16baec
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GrenadeSlimeScript::_ctor(GrenadeSlimeScript *__this,void *method)
 
 {
-  int iVar1;
-  int in_r2;
-  undefined1 in_r3;
-  
-  iVar1 = (int)__this >> 0x20;
-  *(undefined1 *)((int)method + 0x11) = in_r3;
-  *(int *)(in_r2 + 0x50) = iVar1;
-  *(int *)((int)method + 0x48) = (int)method << 3;
-  *(int *)(in_r2 + 0x3c) = iVar1;
-  *(int *)((int)method + 0x2c) = iVar1;
-  *(int *)(iVar1 + 0x24) = (int)method << 3;
+  __this->disappearTime = 5.0;
+  __this->isLocal = true;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
   return;
 }

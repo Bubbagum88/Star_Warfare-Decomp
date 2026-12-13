@@ -2,25 +2,24 @@
 // System_String_o* HttpRequest__Request (Il2CppObject* __this, System_String_o* url, System_String_o* msg, int32_t tryTimes, const MethodInfo* method);
 // RVA 0x16ccec
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String *
 HttpRequest::Request(void *__this,System_String *url,System_String *msg,int tryTimes,void *method)
 
 {
-  undefined4 *unaff_r7;
-  undefined8 in_d2;
-  undefined8 in_d31;
+  System_Uri *__this_00;
+  void *__this_01;
+  System_String *pSVar1;
+  void *in_stack_ffffffe0;
   
-  if (((uint)url & 0x1fffffff) == 0) {
-    VectorRoundHalvingAdd(in_d2,in_d31,2,1);
-    *unaff_r7 = 0;
-    unaff_r7[1] = (int)url << 3;
-    unaff_r7[2] = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e63081 == '\0') {
+    func_0x00b9583c(0x14ee);
+    cRam00e63081 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = (System_Uri *)func_0x00bcd2dc(_DAT_00e640d4);
+  System.Uri::_ctor(__this_00,url,(void *)0x0);
+  pSVar1 = Request(__this_01,__this_00,msg,tryTimes,in_stack_ffffffe0);
+  return pSVar1;
 }

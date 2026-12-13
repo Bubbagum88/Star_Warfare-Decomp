@@ -7,36 +7,46 @@
 void ReceivedPacketCache::Clear(ReceivedPacketCache *__this,void *method)
 
 {
-  char cVar1;
-  int unaff_r4;
-  int unaff_r6;
-  int unaff_r7;
-  undefined4 in_r12;
-  undefined1 *puVar2;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr11;
+  SynQueue *pSVar1;
+  int iVar2;
+  SynQueue *pSVar3;
+  undefined4 extraout_r1;
+  undefined4 extraout_r1_00;
+  undefined4 extraout_r1_01;
+  undefined4 uVar4;
+  uint uVar5;
+  void *pvVar6;
   
-  *(void **)method = method;
-  puVar2 = (undefined1 *)register0x00000054;
-  do {
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_movefromRt(0,7,0,in_cr1,in_cr11);
-    cVar1 = *(char *)((unaff_r4 >> 0x16) + unaff_r6);
-    *(int *)(puVar2 + -4) = unaff_r7;
-    *(int *)(puVar2 + -8) = unaff_r6 << 2;
-    cVar1 = *(char *)(unaff_r6 + cVar1);
-    *(undefined4 *)(puVar2 + -0xc) = 0x33d3b2;
-    *(undefined1 **)(puVar2 + -0x10) = puVar2 + -8;
-    *(undefined4 *)(puVar2 + -0x14) = in_r12;
-    *(int *)(puVar2 + -0x18) = unaff_r6 << 2;
-    *(uint *)((int)method + ((uint)method & 0xe1a00005)) = (uint)method & 0xe1a00005;
-    *(int *)(puVar2 + 0x68) = unaff_r6 << 2;
-    unaff_r7 = (int)cVar1 << 2;
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr4);
-    unaff_r4 = (int)(uint)uRam00000000 >> 6;
-    puVar2 = puVar2 + -0x18;
-  } while( true );
+  pSVar3 = __this->synQueue;
+  if (pSVar3 == (SynQueue *)0x0) {
+    return;
+  }
+  uVar4 = 0;
+  uVar5 = 0;
+  pSVar1 = pSVar3;
+  while( true ) {
+    pvVar6 = pSVar3->elements;
+    if (pvVar6 == (void *)0x0) {
+      func_0x00bbf674(pSVar1,uVar4);
+      uVar4 = extraout_r1;
+    }
+    iVar2 = *(int *)((int)pvVar6 + 0xc);
+    if (iVar2 <= (int)uVar5) break;
+    pvVar6 = pSVar3->elements;
+    if (pvVar6 == (void *)0x0) {
+      func_0x00bbf674(iVar2,uVar4);
+      uVar4 = extraout_r1_00;
+    }
+    if (*(uint *)((int)pvVar6 + 0xc) <= uVar5) {
+      uVar4 = func_0x00bc04b4();
+      func_0x00bbf534(uVar4,0);
+      uVar4 = extraout_r1_01;
+    }
+    pSVar1 = (SynQueue *)((int)pvVar6 + uVar5 * 4);
+    uVar5 = uVar5 + 1;
+    pSVar1->elements = (void *)0x0;
+  }
+  pSVar3->tail = 1;
+  pSVar3->head = 0;
+  return;
 }

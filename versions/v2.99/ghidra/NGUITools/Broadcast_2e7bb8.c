@@ -2,37 +2,56 @@
 // void NGUITools__Broadcast (Il2CppObject* __this, System_String_o* funcName, const MethodInfo* method);
 // RVA 0x2e7bb8
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NGUITools::Broadcast(void *__this,System_String *funcName,void *method)
 
 {
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr10;
-  undefined4 in_cr12;
-  undefined4 in_cr13;
+  System_RuntimeTypeHandle handle;
+  System_Type *type;
+  void *pvVar1;
+  int iVar2;
+  undefined4 uVar3;
+  UnityEngine_GameObject *__this_00;
+  uint uVar4;
+  uint uVar5;
   
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr8);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr1);
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_movefromRt(10,5,2,in_cr7,in_cr2);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x1c);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr13);
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_function(10,0xb,2,in_cr0,in_cr7,in_cr7);
-  coprocessor_function(7,3,4,in_cr6,in_cr10,in_cr12);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72971 == '\0') {
+    func_0x00b9583c(0x1d2f);
+    cRam00e72971 = '\x01';
+  }
+  handle.value = _DAT_00e633b8;
+  if (((*(byte *)(_DAT_00e635e4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e635e4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  type = System.Type::GetTypeFromHandle((void *)0x0,handle,(void *)0x0);
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  pvVar1 = UnityEngine.Object::FindObjectsOfType((void *)0x0,type,(void *)0x0);
+  iVar2 = func_0x00bcd4d4(pvVar1,_DAT_00e65144);
+  if (iVar2 == 0) {
+    func_0x00bbf674();
+  }
+  uVar5 = *(uint *)(iVar2 + 0xc);
+  if (0 < (int)uVar5) {
+    uVar4 = 0;
+    do {
+      if (iVar2 == 0) {
+        func_0x00bbf674();
+      }
+      if (*(uint *)(iVar2 + 0xc) <= uVar4) {
+        uVar3 = func_0x00bc04b4();
+        func_0x00bbf534(uVar3,0);
+      }
+      __this_00 = *(UnityEngine_GameObject **)(iVar2 + 0x10 + uVar4 * 4);
+      if (__this_00 == (UnityEngine_GameObject *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.GameObject::SendMessage(__this_00,funcName,1,(void *)0x0);
+      uVar4 = uVar4 + 1;
+    } while (uVar5 != uVar4);
+  }
+  return;
 }

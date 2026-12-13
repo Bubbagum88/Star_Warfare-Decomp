@@ -8,28 +8,30 @@ int Anim::GetFreq(Anim *__this,int aIndex,int fIndex,void *method)
 
 {
   undefined4 uVar1;
-  uint unaff_r4;
-  int iVar2;
-  int unaff_pc;
+  int extraout_r1;
+  int extraout_r1_00;
+  int extraout_r1_01;
+  void *pvVar2;
+  int iVar3;
   
-  iVar2 = *(int *)(unaff_pc + (unaff_r4 >> 2) + 0xc);
-  if (iVar2 == 0) {
+  pvVar2 = __this->sData;
+  if (pvVar2 == (void *)0x0) {
     func_0x00bbf674();
+    aIndex = extraout_r1;
   }
-  if (*(int *)(iVar2 + 0xc) == 0) {
-    uVar1 = func_0x00bc04b4();
+  if (*(int *)((int)pvVar2 + 0xc) == 0) {
+    uVar1 = func_0x00bc04b4(0,aIndex);
+    func_0x00bbf534(uVar1,0);
+    aIndex = extraout_r1_00;
+  }
+  iVar3 = *(int *)((int)pvVar2 + 0x10);
+  if (iVar3 == 0) {
+    func_0x00bbf674();
+    aIndex = extraout_r1_01;
+  }
+  if (*(uint *)(iVar3 + 0xc) <= (uint)fIndex) {
+    uVar1 = func_0x00bc04b4(*(uint *)(iVar3 + 0xc),aIndex);
     func_0x00bbf534(uVar1,0);
   }
-  iVar2 = *(int *)(iVar2 + 0x10);
-  if (iVar2 == 0) {
-    func_0x00bbf674();
-  }
-  if (*(void **)(iVar2 + 0xc) <= method) {
-    uVar1 = func_0x00bc04b4();
-    func_0x00bbf534(uVar1,0);
-  }
-  iVar2 = iVar2 + (int)method * 8;
-  iRam000000ff = *(int *)(iVar2 + 0x14);
-  uRam000000fb = *(undefined4 *)(iVar2 + 0x10);
-  return iRam000000ff;
+  return *(ushort *)(iVar3 + fIndex * 2 + 0x10) & 0xf;
 }

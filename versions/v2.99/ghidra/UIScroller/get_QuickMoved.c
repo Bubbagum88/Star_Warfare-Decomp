@@ -2,6 +2,10 @@
 // bool UIScroller__get_QuickMoved (UIScroller_o* __this, const MethodInfo* method);
 // RVA 0x427224
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    Instruction at (ram,0x004380f8) overlaps instruction at (ram,0x004380f6)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool UIScroller::get_QuickMoved(UIScroller *__this,void *method)
+
+{
+  return __this->m_bQuickMoved;
+}

@@ -8,320 +8,39 @@
 System_String * NGUIMath::IntToBinary(void *__this,int val,int bits,void *method)
 
 {
-  undefined4 uVar1;
-  System_String *pSVar2;
-  undefined4 uVar3;
-  undefined4 uVar4;
-  code *pcVar5;
-  undefined4 unaff_r4;
-  undefined4 *puVar6;
-  UIWidget *__this_00;
-  undefined4 uVar7;
-  float fVar8;
-  float fVar9;
-  undefined4 uVar10;
-  undefined4 *unaff_r9;
-  UnityEngine_Transform *unaff_r10;
-  int unaff_r11;
-  float fVar11;
-  UnityEngine_Vector3 in_q0;
-  undefined4 extraout_s2;
-  undefined1 auVar12 [12];
-  undefined1 auVar13 [12];
-  undefined1 auVar14 [12];
-  undefined8 extraout_var;
-  float fVar16;
-  undefined8 extraout_var_00;
-  undefined8 extraout_var_01;
-  UnityEngine_Vector3 lhs;
-  undefined8 extraout_var_02;
-  undefined8 extraout_var_03;
-  UnityEngine_Vector3 position;
-  undefined8 extraout_var_04;
-  undefined8 extraout_var_05;
-  UnityEngine_Vector3 position_00;
-  undefined8 extraout_var_06;
-  undefined8 extraout_var_07;
-  undefined8 extraout_var_08;
-  UnityEngine_Vector3 UVar15;
-  undefined4 extraout_s3;
-  undefined4 extraout_s3_00;
-  undefined4 extraout_s3_01;
-  undefined4 extraout_s3_02;
-  undefined4 extraout_s3_03;
-  undefined4 extraout_s3_04;
-  undefined4 extraout_s3_05;
-  undefined4 extraout_s3_06;
-  undefined4 extraout_s3_07;
-  undefined4 extraout_s4;
-  undefined4 extraout_s4_00;
-  undefined4 extraout_s4_01;
-  undefined4 extraout_s4_02;
-  undefined4 extraout_s4_03;
-  float extraout_s5;
-  float extraout_s5_00;
-  float fVar17;
-  float extraout_s5_01;
-  float extraout_s5_02;
-  float extraout_s5_03;
-  float unaff_s16;
-  float unaff_s18;
-  float fVar18;
-  float fVar19;
-  UnityEngine_Vector3 rhs;
-  UnityEngine_Vector3 rhs_00;
-  UnityEngine_Vector3 rhs_01;
-  UnityEngine_Vector3 rhs_02;
-  UnityEngine_Vector3 rhs_03;
-  UnityEngine_Vector3 rhs_04;
-  UnityEngine_Vector3 rhs_05;
-  UnityEngine_Vector3 rhs_06;
-  undefined4 *in_stack_00000004;
-  int *in_stack_00000008;
-  int *in_stack_0000000c;
-  int in_stack_00000010;
-  uint in_stack_00000014;
-  int in_stack_00000018;
-  uint in_stack_0000002c;
-  undefined4 uStack00000030;
-  undefined4 in_stack_00000034;
-  undefined4 in_stack_00000038;
-  undefined4 uStack00000040;
-  undefined4 in_stack_00000044;
-  undefined4 in_stack_00000048;
-  UnityEngine_Transform UStack0000004c;
-  undefined4 uStack00000058;
-  undefined4 in_stack_0000005c;
-  undefined4 in_stack_00000060;
-  undefined4 uStack00000068;
-  undefined4 in_stack_0000006c;
-  undefined4 in_stack_00000070;
-  undefined4 uStack00000078;
-  undefined4 in_stack_0000007c;
-  undefined4 in_stack_00000080;
-  UnityEngine_Transform UStack00000084;
-  undefined4 uStack00000090;
-  undefined4 in_stack_00000094;
-  undefined4 in_stack_00000098;
-  undefined4 uStack000000a0;
-  undefined4 in_stack_000000a4;
-  undefined4 in_stack_000000a8;
-  undefined4 uStack000000b0;
-  undefined4 in_stack_000000b4;
-  undefined4 in_stack_000000b8;
-  UnityEngine_Transform UStack000000bc;
-  void *pvVar20;
+  bool bVar1;
+  void *arg1;
+  System_String *str0;
+  undefined2 uStack_26;
   
-  while( true ) {
-    UVar15 = UnityEngine.Transform::TransformPoint(&UStack0000004c,in_q0,unaff_r10);
-    pvVar20 = UStack0000004c.m_CachedPtr;
-    rhs_05.y = (float)extraout_s4_03;
-    rhs_05.x = (float)extraout_s3_06;
-    rhs_05.z = extraout_s5_03;
-    UVar15 = UnityEngine.Vector3::Max(&uStack00000040,UVar15,rhs_05,(void *)0x0);
-    *(undefined4 *)(unaff_r11 + -0x70) = uStack00000040;
-    *(undefined4 *)(unaff_r11 + -0x6c) = in_stack_00000044;
-    *(undefined4 *)(unaff_r11 + -0x68) = in_stack_00000048;
-    uVar1 = *(undefined4 *)(unaff_r11 + -0x60);
-    uVar3 = *(undefined4 *)(unaff_r11 + -0x5c);
-    uVar4 = *(undefined4 *)(unaff_r11 + -0x58);
-    rhs_06.y = (float)rhs_05.y;
-    rhs_06.x = (float)extraout_s3_07;
-    rhs_06.z = rhs_05.z;
-    uVar7 = unaff_r4;
-    UnityEngine.Vector3::Min(&uStack00000030,UVar15,rhs_06,(void *)0x0);
-    *unaff_r9 = uStack00000030;
-    unaff_r9[1] = in_stack_00000034;
-    unaff_r9[2] = in_stack_00000038;
-    in_stack_0000002c = in_stack_0000002c + 1;
-    if (in_stack_00000014 == in_stack_0000002c) break;
-    if (in_stack_00000018 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(uint *)(in_stack_00000018 + 0xc) <= in_stack_0000002c) {
-      uVar10 = func_0x00bc04b4();
-      func_0x00bbf534(uVar10,0);
-    }
-    __this_00 = *(UIWidget **)(in_stack_00000010 + in_stack_0000002c * 4);
-    if (__this_00 == (UIWidget *)0x0) {
-      func_0x00bbf674();
-    }
-    pcVar5 = *(code **)((int)__this_00->klass + 0x114);
-    (*pcVar5)(unaff_r11 + -0xb0,__this_00,*(undefined4 *)((int)__this_00->klass + 0x118),pcVar5,
-              pvVar20,uVar1,uVar3,uVar4,uVar7);
-    fVar9 = *(float *)(unaff_r11 + -0xb0);
-    fVar8 = *(float *)(unaff_r11 + -0xac);
-    if (__this_00 == (UIWidget *)0x0) {
-      func_0x00bbf674();
-    }
-    auVar12._0_8_ = UIWidget::get_pivotOffset((UIWidget *)(unaff_r11 + -0xb8),__this_00);
-    auVar12._8_4_ = extraout_s2;
-    auVar13._4_8_ = auVar12._4_8_;
-    auVar13._0_4_ = *(float *)(unaff_r11 + -0xb8);
-    auVar14._0_8_ = auVar13._0_8_;
-    auVar14._8_4_ = *(float *)(unaff_r11 + -0xb4);
-    fVar18 = auVar14._8_4_ + unaff_s16;
-    if (((*(byte *)(*in_stack_0000000c + 0xb2) & 1) != 0) &&
-       (*(int *)(*in_stack_0000000c + 0x60) == 0)) {
-      auVar14._0_4_ = func_0x00ba83b8();
-      auVar14._4_8_ = extraout_var;
-    }
-    fVar8 = fVar8 * fVar18;
-    fVar9 = fVar9 * (auVar13._0_4_ + unaff_s18);
-    uVar7 = unaff_r4;
-    UnityEngine.Vector2::op_Multiply
-              ((void *)(unaff_r11 + -0xc0),auVar14._0_8_,auVar14._8_4_,(void *)0x0);
-    fVar18 = *(float *)(unaff_r11 + -0xc0);
-    fVar19 = *(float *)(unaff_r11 + -0xbc);
-    if (__this_00 == (UIWidget *)0x0) {
-      func_0x00bbf674();
-    }
-    unaff_r10 = UIWidget::get_cachedTransform(__this_00,(void *)0x0);
-    fVar11 = fVar9 - fVar18;
-    fVar16 = fVar8 - fVar19;
-    *(undefined4 *)(unaff_r11 + -0x90) = unaff_r4;
-    *(undefined4 *)(unaff_r11 + -0x94) = unaff_r4;
-    *(undefined4 *)(unaff_r11 + -0x98) = unaff_r4;
-    UVar15.x = (float)func_0x00ae7d38(unaff_r11 + -0x98,fVar11,fVar16,0,unaff_r4,uVar7);
-    UVar15.y = (float)(int)extraout_var_00;
-    UVar15.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
-    if (unaff_r10 == (UnityEngine_Transform *)0x0) {
-      UVar15.x = (float)func_0x00bbf674();
-      UVar15.y = (float)(int)extraout_var_01;
-      UVar15.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
-    }
-    lhs = UnityEngine.Transform::TransformPoint
-                    ((UnityEngine_Transform *)(unaff_r11 + -0xa4),UVar15,unaff_r10);
-    uVar7 = extraout_s3;
-    uVar1 = extraout_s4;
-    fVar17 = extraout_s5;
-    if (((*(byte *)(*in_stack_00000008 + 0xb2) & 1) != 0) &&
-       (*(int *)(*in_stack_00000008 + 0x60) == 0)) {
-      lhs.x = (float)func_0x00ba83b8();
-      lhs.y = (float)(int)extraout_var_02;
-      lhs.z = (float)(int)((ulonglong)extraout_var_02 >> 0x20);
-      uVar7 = extraout_s3_00;
-      uVar1 = extraout_s4_00;
-      fVar17 = extraout_s5_00;
-    }
-    unaff_r4 = 0;
-    rhs.y = (float)uVar1;
-    rhs.x = (float)uVar7;
-    rhs.z = fVar17;
-    UVar15 = UnityEngine.Vector3::Max((undefined4 *)(unaff_r11 + -0xd0),lhs,rhs,(void *)0x0);
-    *(undefined4 *)(unaff_r11 + -0x70) = *(undefined4 *)(unaff_r11 + -0xd0);
-    *(undefined4 *)(unaff_r11 + -0x6c) = *(undefined4 *)(unaff_r11 + -0xcc);
-    *(undefined4 *)(unaff_r11 + -0x68) = *(undefined4 *)(unaff_r11 + -200);
-    uVar7 = *(undefined4 *)(unaff_r11 + -0x60);
-    uVar1 = *(undefined4 *)(unaff_r11 + -0x5c);
-    uVar3 = *(undefined4 *)(unaff_r11 + -0x58);
-    uVar4 = 0;
-    rhs_00.y = (float)rhs.y;
-    rhs_00.x = (float)extraout_s3_01;
-    rhs_00.z = rhs.z;
-    UnityEngine.Vector3::Min((undefined4 *)(unaff_r11 + -0xe0),UVar15,rhs_00,(void *)0x0);
-    fVar8 = fVar8 + fVar19;
-    *(undefined4 *)(unaff_r11 + -0x60) = *(undefined4 *)(unaff_r11 + -0xe0);
-    *(undefined4 *)(unaff_r11 + -0x5c) = *(undefined4 *)(unaff_r11 + -0xdc);
-    *(undefined4 *)(unaff_r11 + -0x58) = *(undefined4 *)(unaff_r11 + -0xd8);
-    *(undefined4 *)(unaff_r11 + -0xe8) = 0;
-    *(undefined4 *)(unaff_r11 + -0xec) = 0;
-    *(undefined4 *)(unaff_r11 + -0xf0) = 0;
-    position.x = (float)func_0x00ae7d38(unaff_r11 + -0xf0,fVar11,fVar8,0,0,uVar7,uVar1,uVar3,uVar4);
-    position.y = (float)(int)extraout_var_03;
-    position.z = (float)(int)((ulonglong)extraout_var_03 >> 0x20);
-    if (unaff_r10 == (UnityEngine_Transform *)0x0) {
-      position.x = (float)func_0x00bbf674();
-      position.y = (float)(int)extraout_var_04;
-      position.z = (float)(int)((ulonglong)extraout_var_04 >> 0x20);
-    }
-    UVar15 = UnityEngine.Transform::TransformPoint(&UStack000000bc,position,unaff_r10);
-    rhs_01.y = (float)extraout_s4_01;
-    rhs_01.x = (float)extraout_s3_02;
-    rhs_01.z = extraout_s5_01;
-    UVar15 = UnityEngine.Vector3::Max(&uStack000000b0,UVar15,rhs_01,(void *)0x0);
-    *(undefined4 *)(unaff_r11 + -0x70) = uStack000000b0;
-    *(undefined4 *)(unaff_r11 + -0x6c) = in_stack_000000b4;
-    *(undefined4 *)(unaff_r11 + -0x68) = in_stack_000000b8;
-    uVar7 = *(undefined4 *)(unaff_r11 + -0x60);
-    uVar1 = *(undefined4 *)(unaff_r11 + -0x5c);
-    uVar3 = *(undefined4 *)(unaff_r11 + -0x58);
-    uVar4 = 0;
-    rhs_02.y = (float)rhs_01.y;
-    rhs_02.x = (float)extraout_s3_03;
-    rhs_02.z = rhs_01.z;
-    UnityEngine.Vector3::Min(&uStack000000a0,UVar15,rhs_02,(void *)0x0);
-    fVar9 = fVar9 + fVar18;
-    *(undefined4 *)(unaff_r11 + -0x60) = uStack000000a0;
-    *(undefined4 *)(unaff_r11 + -0x5c) = in_stack_000000a4;
-    *(undefined4 *)(unaff_r11 + -0x58) = in_stack_000000a8;
-    in_stack_00000098 = 0;
-    in_stack_00000094 = 0;
-    uStack00000090 = 0;
-    position_00.x = (float)func_0x00ae7d38(&uStack00000090,fVar9,fVar16,0,0,uVar7,uVar1,uVar3,uVar4)
-    ;
-    position_00.y = (float)(int)extraout_var_05;
-    position_00.z = (float)(int)((ulonglong)extraout_var_05 >> 0x20);
-    if (unaff_r10 == (UnityEngine_Transform *)0x0) {
-      position_00.x = (float)func_0x00bbf674();
-      position_00.y = (float)(int)extraout_var_06;
-      position_00.z = (float)(int)((ulonglong)extraout_var_06 >> 0x20);
-    }
-    UVar15 = UnityEngine.Transform::TransformPoint(&UStack00000084,position_00,unaff_r10);
-    rhs_03.y = (float)extraout_s4_02;
-    rhs_03.x = (float)extraout_s3_04;
-    rhs_03.z = extraout_s5_02;
-    UVar15 = UnityEngine.Vector3::Max(&uStack00000078,UVar15,rhs_03,(void *)0x0);
-    *(undefined4 *)(unaff_r11 + -0x70) = uStack00000078;
-    *(undefined4 *)(unaff_r11 + -0x6c) = in_stack_0000007c;
-    *(undefined4 *)(unaff_r11 + -0x68) = in_stack_00000080;
-    uVar7 = *(undefined4 *)(unaff_r11 + -0x60);
-    uVar1 = *(undefined4 *)(unaff_r11 + -0x5c);
-    uVar3 = *(undefined4 *)(unaff_r11 + -0x58);
-    uVar4 = 0;
-    rhs_04.y = (float)rhs_03.y;
-    rhs_04.x = (float)extraout_s3_05;
-    rhs_04.z = rhs_03.z;
-    UnityEngine.Vector3::Min(&uStack00000068,UVar15,rhs_04,(void *)0x0);
-    unaff_r9 = (undefined4 *)(unaff_r11 + -0x60);
-    *unaff_r9 = uStack00000068;
-    *(undefined4 *)(unaff_r11 + -0x5c) = in_stack_0000006c;
-    *(undefined4 *)(unaff_r11 + -0x58) = in_stack_00000070;
-    in_stack_00000060 = 0;
-    in_stack_0000005c = 0;
-    uStack00000058 = 0;
-    in_q0.x = (float)func_0x00ae7d38(&uStack00000058,fVar9,fVar8,0,0,uVar7,uVar1,uVar3,uVar4);
-    in_q0.y = (float)(int)extraout_var_07;
-    in_q0.z = (float)(int)((ulonglong)extraout_var_07 >> 0x20);
-    if (unaff_r10 == (UnityEngine_Transform *)0x0) {
-      in_q0.x = (float)func_0x00bbf674();
-      in_q0.y = (float)(int)extraout_var_08;
-      in_q0.z = (float)(int)((ulonglong)extraout_var_08 >> 0x20);
-    }
+  if (cRam00e7294c == '\0') {
+    func_0x00b9583c(0x1d1b);
+    cRam00e7294c = '\x01';
   }
-  uVar3 = *(undefined4 *)(unaff_r11 + -0x60);
-  uVar7 = *(undefined4 *)(unaff_r11 + -0x5c);
-  uVar1 = *(undefined4 *)(unaff_r11 + -0x58);
-  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  UnityEngine.Vector3::get_zero((void *)(unaff_r11 + -0x98),(void *)0x0);
-  puVar6 = (undefined4 *)(unaff_r11 + -0x88);
-  func_0x009198e0(puVar6,uVar3,uVar7,uVar1,*(undefined4 *)(unaff_r11 + -0x98),
-                  *(undefined4 *)(unaff_r11 + -0x94),*(undefined4 *)(unaff_r11 + -0x90),0);
-  func_0x0091a38c(puVar6,*(undefined4 *)(unaff_r11 + -0x70),*(undefined4 *)(unaff_r11 + -0x6c),
-                  *(undefined4 *)(unaff_r11 + -0x68),0);
-  pSVar2 = (System_String *)*puVar6;
-  uVar7 = *(undefined4 *)(unaff_r11 + -0x84);
-  uVar1 = *(undefined4 *)(unaff_r11 + -0x80);
-  uVar3 = *(undefined4 *)(unaff_r11 + -0x7c);
-  uVar4 = *(undefined4 *)(unaff_r11 + -0x78);
-  uVar10 = *(undefined4 *)(unaff_r11 + -0x74);
-  *in_stack_00000004 = pSVar2;
-  in_stack_00000004[1] = uVar7;
-  in_stack_00000004[2] = uVar1;
-  in_stack_00000004[3] = uVar3;
-  in_stack_00000004[4] = uVar4;
-  in_stack_00000004[5] = uVar10;
-  return pSVar2;
+  str0 = (System_String *)**(undefined4 **)(_DAT_00e6359c + 0x50);
+  if (0 < bits) {
+    do {
+      if (((uint)bits < 0x19) && ((1 << (bits & 0xffU) & 0x1010100U) != 0)) {
+        if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+          func_0x00ba83b8();
+        }
+        str0 = System.String::Concat((void *)0x0,str0,_DAT_00e6bf74,(void *)0x0);
+      }
+      uStack_26 = 0x31;
+      if ((val & 1 << (bits - 1U & 0x1f)) == 0) {
+        uStack_26 = 0x30;
+      }
+      arg1 = (void *)func_0x00bcd24c(_DAT_00e635f8,&uStack_26);
+      if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      str0 = System.String::Concat((void *)0x0,str0,arg1,(void *)0x0);
+      bVar1 = 1 < bits;
+      bits = bits - 1U;
+    } while (bVar1);
+  }
+  return str0;
 }

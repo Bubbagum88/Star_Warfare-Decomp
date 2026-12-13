@@ -2,18 +2,18 @@
 // void TutorialUIScript__StartLoading (TutorialUIScript_o* __this, uint8_t mode, int32_t nMax, const MethodInfo* method);
 // RVA 0x19a494
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TutorialUIScript::StartLoading(TutorialUIScript *__this,byte mode,int nMax,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr8;
+  Res2DManager *__this_00;
   
-  coprocessor_function(0,0xb,0,in_cr0,in_cr8,in_cr0);
-  coprocessor_function(0,0xb,0,in_cr0,in_cr8,in_cr0);
-  *(undefined1 *)((uint)__this >> 0xb) = (char)(undefined1 *)((uint)__this >> 0xb);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (Res2DManager *)0x0) {
+    func_0x00bbf674();
+  }
+  Res2DManager::LoadResInit(__this_00,mode,nMax,(void *)0x0);
+  UIStateManager::FrGoToPhase((UIStateManager *)__this,1,false,true,false,(void *)0x0);
+  return;
 }

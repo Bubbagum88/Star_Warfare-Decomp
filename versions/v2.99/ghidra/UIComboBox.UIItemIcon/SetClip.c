@@ -8,25 +8,35 @@ void UIComboBox.UIItemIcon::SetClip
                (UIComboBox_UIItemIcon *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
-  byte bVar1;
-  uint in_r2;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
-  int in_s4;
-  int in_s6;
+  UIImage *pUVar1;
+  FrUIText *__this_00;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
   
-  *(char *)((uint)__this & in_r2) = (char)method;
-  coprocessor_function(0,1,0,in_cr0,in_cr1,in_cr7);
-  coprocessor_function(0,0xb,0,in_cr2,in_cr13,in_cr8);
-  bVar1 = *(byte *)(in_s4 + (int)clip_rect.m_XMin);
-  *(int *)(in_s4 * 4 + 0xc) = in_s4 * 4;
-  iRam000001e8 = in_s4 << 2;
-  *(uint *)(in_s4 + 0xf4) = (uint)bVar1;
-  *(int *)(in_s6 + 0xf4) = in_s4 << 2;
-  *(char *)(in_s4 * 4 + 0x20) = (char)(in_s4 << 2);
+  pUVar1 = __this->m_background;
+  if (pUVar1 == (UIImage *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var._0_4_;
+    clip_rect.m_Width = (float)extraout_var._4_4_;
+    clip_rect.m_Height = (float)extraout_var._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)pUVar1,clip_rect,method);
+  __this_00 = __this->m_text;
+  if (__this_00 == (FrUIText *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var_00._0_4_;
+    clip_rect.m_Width = (float)extraout_var_00._4_4_;
+    clip_rect.m_Height = (float)extraout_var_00._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)__this_00,clip_rect,method);
+  pUVar1 = __this->m_icon;
+  if (pUVar1 == (UIImage *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var_01._0_4_;
+    clip_rect.m_Width = (float)extraout_var_01._4_4_;
+    clip_rect.m_Height = (float)extraout_var_01._8_4_;
+  }
+  UIControlVisible::SetClip((UIControlVisible *)pUVar1,clip_rect,method);
   return;
 }

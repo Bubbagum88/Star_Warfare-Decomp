@@ -2,21 +2,24 @@
 // void UIButtonMessage__OnHover (UIButtonMessage_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x1a8e00
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIButtonMessage::OnHover(UIButtonMessage *__this,bool isOver,void *method)
 
 {
-  int unaff_r4;
-  undefined4 unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr7;
-  undefined4 in_cr9;
+  bool bVar1;
+  void *method_00;
   
-  coprocessor_load(0,in_cr7,unaff_pc);
-  coprocessor_function(0,1,0,in_cr0,in_cr9,in_cr0);
-  *(int *)(unaff_r4 << 1) = unaff_r4 << 1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  bVar1 = UnityEngine.Behaviour::get_enabled((UnityEngine_Behaviour *)__this,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  if (isOver) {
+    if (__this->trigger != 1) goto LAB_001b8e48;
+  }
+  else if (__this->trigger != 2) goto LAB_001b8e48;
+  Send(__this,method_00);
+LAB_001b8e48:
+  __this->mHighlighted = isOver;
+  return;
 }

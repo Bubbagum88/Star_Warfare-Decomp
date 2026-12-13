@@ -2,24 +2,19 @@
 // void WindowAutoYaw___ctor (WindowAutoYaw_o* __this, const MethodInfo* method);
 // RVA 0xb303bc
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void WindowAutoYaw::_ctor(WindowAutoYaw *__this,void *method)
 
 {
-  int iVar1;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr10;
-  undefined4 in_cr15;
-  
-  do {
-    coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-    iVar1 = coprocessor_movefromRt(0,7,0,in_cr1,in_cr10);
-    *(ushort *)(uint)*(ushort *)(iVar1 * 2) = *(ushort *)(iVar1 * 2);
-    coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-    coprocessor_movefromRt(0,7,0,in_cr1,in_cr15);
-  } while( true );
+  __this->yawAmount = 20.0;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

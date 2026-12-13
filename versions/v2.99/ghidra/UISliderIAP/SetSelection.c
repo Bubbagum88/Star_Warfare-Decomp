@@ -2,21 +2,30 @@
 // void UISliderIAP__SetSelection (UISliderIAP_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0x4fb6f8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderIAP::SetSelection(UISliderIAP *__this,int index,void *method)
 
 {
-  uint unaff_r5;
-  uint uVar1;
-  undefined4 in_stack_00000000;
+  float extraout_r0;
+  float extraout_r0_00;
+  UIScroller *__this_00;
+  uint in_fpscr;
+  float fVar1;
+  float fVar2;
   
-  uVar1 = (uint)method & unaff_r5 >> 0x1d;
-  *(undefined4 *)(uVar1 - 4) = 0x50b412;
-  *(uint *)(uVar1 - 8) = uVar1;
-  *(undefined4 *)(uVar1 - 0xc) = in_stack_00000000;
-  *(undefined4 *)(uVar1 - 0x10) = 0xe1a00005;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = __this->m_scroller;
+  if (__this_00 == (UIScroller *)0x0) {
+    func_0x00bbf674();
+    UIScroller::get_Spacing((UIScroller *)0x0,(void *)0x0);
+    func_0x00bbf674();
+    fVar2 = extraout_r0_00;
+  }
+  else {
+    UIScroller::get_Spacing(__this_00,(void *)0x0);
+    fVar2 = extraout_r0;
+  }
+  fVar1 = (float)VectorSignedToFloat(index,(byte)(in_fpscr >> 0x16) & 3);
+  __this_00->m_ScrollerPos = fVar1 * fVar2;
+  return;
 }

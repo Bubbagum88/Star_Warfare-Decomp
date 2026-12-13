@@ -2,15 +2,13 @@
 // UnityEngine_Vector2_o UISpriteSet__GetSpritePosition (UISpriteSet_o* __this, const MethodInfo* method);
 // RVA 0x51b2f4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector2 UISpriteSet::GetSpritePosition(UISpriteSet *__this,void *method)
 
 {
-  int unaff_r7;
+  UnityEngine_Vector2 UVar1;
   
-  *(undefined4 *)(unaff_r7 + 4) = GetSpritePosition;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UVar1 = GetCenter(__this,method);
+  return UVar1;
 }

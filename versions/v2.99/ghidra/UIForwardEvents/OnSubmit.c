@@ -2,30 +2,36 @@
 // void UIForwardEvents__OnSubmit (UIForwardEvents_o* __this, const MethodInfo* method);
 // RVA 0x4c15ec
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIForwardEvents::OnSubmit(UIForwardEvents *__this,void *method)
 
 {
-  char *in_r2;
-  int unaff_r6;
-  char unaff_r11;
-  char in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
+  bool bVar1;
+  void *unaff_r4;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Object *x;
   
-  if (in_r2 == (char *)0x0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72fb3 == '\0') {
+    func_0x00b9583c(0x2ccf);
+    cRam00e72fb3 = '\x01';
   }
-  *in_r2 = unaff_r11 + in_r12;
-  *(char **)(in_r2 + 0xc) = in_r2;
-  *(short *)(unaff_r6 * 0x40 + 8) = (short)(unaff_r6 * 0x40);
-  coprocessor_function(0xd,1,6,in_cr5,in_cr0,in_cr4);
-  *(void **)method = method;
-  software_interrupt(0x10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (__this->onSubmit == false) {
+    return;
+  }
+  x = (UnityEngine_Object *)__this->target;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  __this_00 = __this->target;
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+  }
+  UnityEngine.GameObject::SendMessage(__this_00,_DAT_00e72054,(void *)0x0,1,unaff_r4);
+  return;
 }

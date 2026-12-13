@@ -7,9 +7,5 @@
 SendPacketCache * NetworkManager::getSendPacketCache(NetworkManager *__this,void *method)
 
 {
-  undefined4 in_cr2;
-  undefined4 in_cr13;
-  
-  coprocessor_movefromRt(0xb,0,7,in_cr2,in_cr13);
-  return (SendPacketCache *)0xe12fff1e;
+  return __this->sendPacketCache;
 }

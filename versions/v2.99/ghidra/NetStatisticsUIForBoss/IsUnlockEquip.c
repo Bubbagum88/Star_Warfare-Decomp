@@ -2,36 +2,45 @@
 // bool NetStatisticsUIForBoss__IsUnlockEquip (NetStatisticsUIForBoss_o* __this, const MethodInfo* method);
 // RVA 0x444318
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool NetStatisticsUIForBoss::IsUnlockEquip(NetStatisticsUIForBoss *__this,void *method)
 
 {
-  int in_r2;
-  int in_r3;
-  int unaff_r7;
-  undefined4 in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
+  uint uVar1;
+  void *__this_00;
+  void *__this_01;
+  int iVar2;
+  UserState *pUVar3;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x45431e;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(int *)((int)register0x00000054 + -0x10) = in_r3;
-    *(undefined4 *)(in_r2 + -0x14eb05fd) = 0xeb14fa03;
-    coprocessor_function(0,0xb,0,in_cr7,in_cr8,in_cr0);
-    *(undefined4 *)((int)register0x00000054 + 0xd0) = 0xeb14fa03;
-    *(uint *)((int)method + 0x58) = (uint)((int)register0x00000054 + 0x17c) | ~((int)method >> 2);
-    *(undefined4 *)((int)register0x00000054 + -0x14) = 0x4544d6;
-    *(undefined1 **)((int)register0x00000054 + -0x18) =
-         (undefined1 *)((int)register0x00000054 + -0x10);
-    *(undefined4 *)((int)register0x00000054 + -0x1c) = in_r12;
-    *(int *)((int)register0x00000054 + -0x20) = unaff_r7 << 0xe;
-    *(int *)((int)register0x00000054 + -0x24) = in_r3;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x24);
-    in_r2 = (in_r3 << 2) >> 2;
-    coprocessor_function(0,0xb,0,in_cr7,in_cr8,in_cr0);
-  } while( true );
+  uVar1 = (uint)bRam00e72e8e;
+  if (uVar1 == 0) {
+    func_0x00b9583c(0x1c88);
+    uVar1 = 0xa1eb36;
+    method = (void *)0x1;
+    bRam00e72e8e = 1;
+  }
+  pUVar3 = __this->userState;
+  if (pUVar3 == (UserState *)0x0) {
+    func_0x00bbf674(uVar1,method);
+  }
+  __this_00 = UserState::GetArmorListForUnLock(pUVar3,(void *)0x0);
+  pUVar3 = __this->userState;
+  if (pUVar3 == (UserState *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_01 = UserState::GetWeaponListForUnLock(pUVar3,(void *)0x0);
+  if (__this_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(__this_00,_DAT_00e68aa4);
+  if (0 < iVar2) {
+    return true;
+  }
+  if (__this_01 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(__this_01,_DAT_00e689e8);
+  return 0 < iVar2;
 }

@@ -7,18 +7,58 @@
 System_String * UIConstant::GetRankName(void *__this,int exp,void *method)
 
 {
-  int in_r3;
-  int unaff_r6;
-  undefined4 in_r12;
+  System_String *pSVar1;
+  undefined4 *puVar2;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x4ae00a;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(int *)((int)register0x00000054 + -0x10) = in_r3;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-    *(undefined4 *)(unaff_r6 + 0x34) = 0x23e04002;
-    *(undefined4 *)(unaff_r6 + in_r3 * 4) = 0x23e04002;
-    unaff_r6 = unaff_r6 + 0x60;
-  } while( true );
+  if (cRam00e72f11 == '\0') {
+    func_0x00b9583c(0x2c27);
+    cRam00e72f11 = '\x01';
+  }
+  pSVar1 = (System_String *)0x0;
+  if (0xb < (uint)exp) {
+    exp = -3;
+  }
+  switch(exp) {
+  case 0:
+    puVar2 = (undefined4 *)&DAT_00e71dc4;
+    break;
+  case 1:
+    puVar2 = (undefined4 *)&DAT_00e71dc8;
+    break;
+  case 2:
+    puVar2 = (undefined4 *)&DAT_00e71dcc;
+    break;
+  case 3:
+    puVar2 = (undefined4 *)&DAT_00e71dd0;
+    break;
+  case 4:
+    puVar2 = (undefined4 *)&DAT_00e71dd4;
+    break;
+  case 5:
+    puVar2 = (undefined4 *)&DAT_00e71dd8;
+    break;
+  case 6:
+    puVar2 = (undefined4 *)&DAT_00e71ddc;
+    break;
+  case 7:
+    puVar2 = (undefined4 *)&DAT_00e71de0;
+    break;
+  case 8:
+    puVar2 = (undefined4 *)&DAT_00e71de4;
+    break;
+  case 9:
+    puVar2 = (undefined4 *)&DAT_00e71de8;
+    break;
+  case 10:
+    puVar2 = (undefined4 *)&DAT_00e71dec;
+    break;
+  case 0xb:
+    puVar2 = (undefined4 *)&DAT_00e71df0;
+    break;
+  default:
+    goto LAB_004ae124;
+  }
+  pSVar1 = (System_String *)*puVar2;
+LAB_004ae124:
+  return pSVar1;
 }

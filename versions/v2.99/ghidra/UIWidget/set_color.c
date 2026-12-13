@@ -2,34 +2,34 @@
 // void UIWidget__set_color (UIWidget_o* __this, UnityEngine_Color_o value, const MethodInfo* method);
 // RVA 0x2ad404
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIWidget::set_color(UIWidget *__this,UnityEngine_Color value,void *method)
 
 {
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  undefined4 in_cr7;
-  undefined4 in_cr10;
-  undefined4 in_cr13;
+  undefined4 uVar1;
+  int iVar2;
+  float in_r2;
+  float in_r3;
+  float fVar3;
+  float in_stack_00000000;
+  void *apvStack_30 [4];
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_movefromRt(0,7,0,in_cr1,in_cr1);
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_movefromRt(10,5,2,in_cr7,in_cr13);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x1c);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr13);
-  coprocessor_movefromRt(0xb,0xc,in_cr0);
-  coprocessor_movefromRt2(0xb,0xc,in_cr0);
-  coprocessor_movefromRt(10,5,2,in_cr7,in_cr2);
-  coprocessor_function(3,3,1,in_cr5,in_cr10,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar3 = value.r;
+  if (cRam00e7282b == '\0') {
+    fVar3 = (float)func_0x00b9583c(0x2f2c);
+    cRam00e7282b = '\x01';
+  }
+  apvStack_30[0] = method;
+  uVar1 = func_0x00bcd24c(fVar3,_DAT_00e643ac,apvStack_30);
+  iVar2 = func_0x0091c88c(&__this->mColor,uVar1,0);
+  if (iVar2 == 0) {
+    (__this->mColor).r = (float)method;
+    (__this->mColor).g = in_r2;
+    (__this->mColor).b = in_r3;
+    (__this->mColor).a = in_stack_00000000;
+    __this->mChanged = true;
+  }
+  return;
 }

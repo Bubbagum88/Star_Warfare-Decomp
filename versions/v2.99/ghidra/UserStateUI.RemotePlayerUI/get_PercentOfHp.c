@@ -2,22 +2,31 @@
 // float UserStateUI_RemotePlayerUI__get_PercentOfHp (UserStateUI_RemotePlayerUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1c2c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float UserStateUI.RemotePlayerUI::get_PercentOfHp(UserStateUI_RemotePlayerUI *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined1 auStack_10 [8];
+  int iVar1;
+  int iVar2;
+  RemotePlayer *__this_00;
+  uint in_fpscr;
+  float fVar3;
+  float fVar4;
   
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_load(0xc,in_cr8,auStack_10);
-  coprocessor_movefromRt(10,1,0,in_cr2,in_cr0);
-  coprocessor_movefromRt(0,0,1,in_cr0,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (__this-><RemotePlayer>k__BackingField == (RemotePlayer *)0x0) {
+    fVar3 = 0.0;
+  }
+  else {
+    iVar1 = Player::get_Hp((Player *)__this-><RemotePlayer>k__BackingField,(void *)0x0);
+    __this_00 = __this-><RemotePlayer>k__BackingField;
+    if (__this_00 == (RemotePlayer *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar2 = Player::get_MaxHp((Player *)__this_00,(void *)0x0);
+    fVar3 = (float)VectorSignedToFloat(iVar1,(byte)(in_fpscr >> 0x16) & 3);
+    fVar4 = (float)VectorSignedToFloat(iVar2,(byte)(in_fpscr >> 0x16) & 3);
+    fVar3 = fVar3 / fVar4;
+  }
+  return fVar3;
 }

@@ -7,21 +7,8 @@
 UnityEngine_Rect UIMarquee.UINumIcon::get_Rect(UIMarquee_UINumIcon *__this,void *method)
 
 {
-  undefined1 *puVar1;
-  uint uVar2;
-  int unaff_r4;
-  int unaff_r6;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr12;
-  undefined1 auStack_a8 [128];
+  UnityEngine_Rect UVar1;
   
-  coprocessor_function(0,0,0,in_cr5,in_cr1,in_cr12);
-  puVar1 = (undefined1 *)(unaff_r4 >> 1);
-  do {
-    uVar2 = (uint)puVar1 & unaff_r6 << 6;
-    *puVar1 = (char)puVar1;
-    *(undefined1 **)(puVar1 + uVar2) = puVar1;
-    puVar1 = auStack_a8 + uVar2 * 4 + 0x80;
-  } while( true );
+  UVar1 = UIControl::get_Rect((UIControl *)__this,method);
+  return UVar1;
 }

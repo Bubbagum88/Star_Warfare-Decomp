@@ -7,17 +7,15 @@
 void UIMesh::Add(UIMesh *__this,Sprite *sprite,void *method)
 
 {
-  undefined4 in_r3;
-  undefined4 *puVar1;
-  uint unaff_r5;
-  undefined4 unaff_r6;
-  undefined4 unaff_r7;
+  System_Collections_ArrayList *pSVar1;
   
-  puVar1 = (undefined4 *)(unaff_r5 >> 0x18);
-  *puVar1 = 0xe3a02000;
-  puVar1[1] = method;
-  puVar1[2] = in_r3;
-  puVar1[3] = unaff_r6;
-  puVar1[4] = unaff_r7;
+  pSVar1 = __this->m_Sprites;
+  if (pSVar1 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00423ae8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pSVar1->klass + 0x1a4))
+            (pSVar1,sprite,*(undefined4 *)((int)pSVar1->klass + 0x1a8));
   return;
 }

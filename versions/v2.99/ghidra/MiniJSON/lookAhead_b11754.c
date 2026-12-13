@@ -2,18 +2,30 @@
 // int32_t MiniJSON__lookAhead (Il2CppObject* __this, System_Char_array* json, int32_t index, const MethodInfo* method);
 // RVA 0xb11754
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int MiniJSON::lookAhead(void *__this,void *json,int index,void *method)
 
 {
-  undefined4 *unaff_r6;
+  void *__this_00;
+  int iVar1;
+  void *extraout_r3;
+  void *extraout_r3_00;
+  int iStack_14;
   
-  *(char *)((int)unaff_r6 + 0x1e) = (char)((uint)unaff_r6 >> 0x15);
-  *unaff_r6 = method;
-  unaff_r6[1] = (uint)unaff_r6 >> 0x15;
-  unaff_r6[2] = unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e760df == '\0') {
+    func_0x00b9583c(0x1b4d);
+    cRam00e760df = '\x01';
+    method = extraout_r3;
+  }
+  __this_00 = _DAT_00e64f9c;
+  iStack_14 = index;
+  if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+    __this_00 = (void *)func_0x00ba83b8();
+    method = extraout_r3_00;
+  }
+  iVar1 = nextToken(__this_00,json,&iStack_14,method);
+  return iVar1;
 }

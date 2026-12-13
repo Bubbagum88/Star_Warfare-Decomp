@@ -7,10 +7,10 @@
 void UILabel::set_symbolStyle(UILabel *__this,int value,void *method)
 
 {
-  code *pcVar1;
-  
-  software_interrupt(0x8c);
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(0xe8,0x416850);
-  (*pcVar1)();
+  if (__this->mSymbols != value) {
+    __this->mSymbols = value;
+    __this->mChanged = true;
+    __this->mShouldBeProcessed = true;
+  }
+  return;
 }

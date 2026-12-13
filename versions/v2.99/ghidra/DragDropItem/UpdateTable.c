@@ -2,44 +2,36 @@
 // void DragDropItem__UpdateTable (DragDropItem_o* __this, const MethodInfo* method);
 // RVA 0x358fb4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void DragDropItem::UpdateTable(DragDropItem *__this,void *method)
 
 {
-  byte bVar1;
-  undefined2 uVar2;
-  undefined4 *in_r2;
-  undefined4 uVar3;
-  undefined4 *unaff_r5;
-  int iVar4;
-  int unaff_r6;
-  undefined4 *unaff_r7;
-  char in_ZR;
-  undefined4 in_cr14;
+  bool bVar1;
+  UnityEngine_GameObject *go;
+  UIInput *x;
   
-  *(DragDropItem **)((int)__this * 2) = __this;
-  if (in_ZR == '\0') {
-    uVar3 = *unaff_r5;
-    iVar4 = unaff_r5[3];
-    *(char *)((int)unaff_r7 + unaff_r6) = (char)(unaff_r6 * 4);
-    bVar1 = *(byte *)(unaff_r6 * 4 + 0xb);
-    uVar2 = (undefined2)(iVar4 * 0x40);
-    *(undefined2 *)(iVar4 * 0x40 + 2) = uVar2;
-    *(undefined2 *)unaff_r7 = uVar2;
-    bVar1 = *(byte *)(bVar1 + 0x1f);
-    *unaff_r7 = uVar3;
-    unaff_r7[1] = (uint)bVar1;
-    unaff_r7[2] = iVar4 * 0x1000;
-    unaff_r7[3] = unaff_r7;
-    *(short *)(iVar4 * 0x2000) = (short)(iVar4 << 0xe);
-    *(char *)(unaff_r6 + -0x14df81fd) = (char)unaff_r6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72b05 == '\0') {
+    func_0x00b9583c(0xe07);
+    cRam00e72b05 = '\x01';
   }
-  coprocessor_load(0xb,in_cr14,in_r2);
-  *in_r2 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this,(void *)0x0);
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  x = NGUITools::FindInParents<UIInput>((void *)0x0,go,_DAT_00e68b68);
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)x,(UnityEngine_Object *)0x0,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  if (x == (UIInput *)0x0) {
+    func_0x00bbf674();
+  }
+  *(undefined1 *)((int)&x->type + 2) = 1;
+  return;
 }

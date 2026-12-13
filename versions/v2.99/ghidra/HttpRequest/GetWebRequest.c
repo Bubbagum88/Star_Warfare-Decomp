@@ -9,5 +9,9 @@ HttpRequest::GetWebRequest
           (void *__this,System_String *url,System_String *msg,int trytimes,void *method)
 
 {
-  return GetWebRequest;
+  System_String *pSVar1;
+  void *in_stack_fffffff0;
+  
+  pSVar1 = Request(__this,url,msg,trytimes,in_stack_fffffff0);
+  return pSVar1;
 }

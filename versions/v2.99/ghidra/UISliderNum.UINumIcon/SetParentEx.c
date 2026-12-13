@@ -2,18 +2,18 @@
 // void UISliderNum_UINumIcon__SetParentEx (UISliderNum_UINumIcon_o* __this, UIContainer_o* parent, const MethodInfo* method);
 // RVA 0x503a24
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderNum.UINumIcon::SetParentEx(UISliderNum_UINumIcon *__this,void *parent,void *method)
 
 {
-  undefined1 in_r3;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
+  UIImage *__this_00;
   
-  coprocessor_function(0,0,1,in_cr0,in_cr0,in_cr4);
-  *(undefined1 *)((int)method + (int)parent) = in_r3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = __this->m_background;
+  if (__this_00 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)__this_00,parent,(void *)0x0);
+  __this->m_Parent = parent;
+  return;
 }

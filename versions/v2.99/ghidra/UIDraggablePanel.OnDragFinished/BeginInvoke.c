@@ -2,7 +2,6 @@
 // System_IAsyncResult_o* UIDraggablePanel_OnDragFinished__BeginInvoke (UIDraggablePanel_OnDragFinished_o* __this, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x4aebcc
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIDraggablePanel.OnDragFinished::BeginInvoke
@@ -10,9 +9,10 @@ void * UIDraggablePanel.OnDragFinished::BeginInvoke
                  void *object,void *method)
 
 {
-  undefined1 unaff_r4;
+  void *pvVar1;
+  undefined4 uStack_c;
   
-  *(undefined1 *)object = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_c = 0;
+  pvVar1 = (void *)func_0x00ba2278(__this,&uStack_c,callback,object);
+  return pvVar1;
 }

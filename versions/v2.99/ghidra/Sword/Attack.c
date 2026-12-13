@@ -7,10 +7,18 @@
 void Sword::Attack(Sword *__this,float deltaTime,void *method)
 
 {
-  code *UNRECOVERED_JUMPTABLE;
+  float extraout_r0;
+  float extraout_r0_00;
+  Player *pPVar1;
   
-                    /* WARNING: Could not recover jumptable at 0x00190504. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*UNRECOVERED_JUMPTABLE)(__this,method,(int)method << 3);
+  __this->attacked = false;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastAttackTime = extraout_r0;
+  pPVar1 = __this->player;
+  if (pPVar1 == (Player *)0x0) {
+    return;
+  }
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  pPVar1-><LastAttackTimeShared>k__BackingField = extraout_r0_00;
   return;
 }

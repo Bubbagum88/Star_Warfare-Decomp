@@ -8,25 +8,50 @@
 void InGameUIScript::WaitVSRebirthEnd(InGameUIScript *__this,void *method)
 
 {
-  TouchInfo *pTVar1;
-  undefined4 in_r12;
-  undefined4 uStack_c;
+  ushort uVar1;
+  VersusBattleHUD *__this_00;
+  UserStateUI *__this_01;
+  int *piVar2;
+  undefined4 *puVar3;
+  int iVar4;
   
-  uStack_c = in_r12;
-  if (((*(byte *)(**(int **)&__this[0x61ab].LoadingState + 0xb2) & 1) != 0) &&
-     (*(int *)(**(int **)&__this[0x61ab].LoadingState + 0x60) == 0)) {
-    func_0x00ba83b8();
+  if (cRam00e72500 == '\0') {
+    func_0x00b9583c(0x1594);
+    cRam00e72500 = '\x01';
   }
-  UnityEngine.Vector3::get_zero(&uStack_c,(void *)0x0);
-  uRame3a0100c = uStack_c;
-  uRame3a01014 = 0x200742;
-  puRame3a01010 = (undefined1 *)register0x00000054;
-  pTVar1 = (TouchInfo *)func_0x00bcd2dc(_DAT_00e655ac);
-  TouchInfo::_ctor(pTVar1,(void *)0x0);
-  pTRame3a0101c = pTVar1;
-  pTVar1 = (TouchInfo *)func_0x00bcd2dc(_DAT_00e655ac);
-  TouchInfo::_ctor(pTVar1,(void *)0x0);
-  pTRame3a01020 = pTVar1;
-  System.Object::_ctor((void *)0xe3a01000,(void *)0x0);
+  __this_00 = (VersusBattleHUD *)__this->battleHUD;
+  if (__this_00 == (VersusBattleHUD *)0x0) {
+    return;
+  }
+  if (((uint)*(byte *)(_DAT_00e655a4 + 0xac) <= (uint)*(byte *)((int)__this_00->klass + 0xac)) &&
+     (*(int *)(*(int *)((int)__this_00->klass + 0x58) + (uint)*(byte *)(_DAT_00e655a4 + 0xac) * 4 +
+              -4) == _DAT_00e655a4)) {
+    VersusBattleHUD::WaitVSRebirthEnd(__this_00,(void *)0x0);
+  }
+  __this_01 = UserStateUI::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_01 == (UserStateUI *)0x0) {
+    func_0x00bbf674();
+  }
+  piVar2 = UserStateUI::GetWaitVSRebirth(__this_01,(void *)0x0);
+  if (piVar2 == (int *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar4 = *piVar2;
+  if (*(ushort *)(iVar4 + 0xaa) != 0) {
+    uVar1 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar4 + 0x4c) + (uint)uVar1 * 8) == _DAT_00e655a0) {
+        puVar3 = (undefined4 *)
+                 (iVar4 + *(int *)(*(int *)(iVar4 + 0x4c) + (uint)uVar1 * 8 + 4) * 8 + 0xbc);
+        goto LAB_0020085c;
+      }
+      uVar1 = uVar1 + 1;
+    } while (uVar1 < *(ushort *)(iVar4 + 0xaa));
+  }
+  puVar3 = (undefined4 *)func_0x00b8bcb4(piVar2,_DAT_00e655a0,1);
+LAB_0020085c:
+                    /* WARNING: Could not recover jumptable at 0x0020086c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (*(code *)*puVar3)(piVar2,puVar3[1]);
   return;
 }

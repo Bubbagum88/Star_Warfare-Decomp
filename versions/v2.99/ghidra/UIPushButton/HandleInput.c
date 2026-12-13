@@ -2,35 +2,86 @@
 // bool UIPushButton__HandleInput (UIPushButton_o* __this, UITouchInner_o touch, const MethodInfo* method);
 // RVA 0x42231c
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UIPushButton::HandleInput(UIPushButton *__this,UITouchInner touch,void *method)
 
 {
-  undefined4 unaff_r4;
   int iVar1;
-  int unaff_r11;
-  undefined4 in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr9;
+  undefined4 *puVar2;
+  int *piVar3;
+  ushort uVar4;
+  bool bVar5;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x432322;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(undefined4 *)((int)register0x00000054 + -0x10) = unaff_r4;
-    *(undefined4 *)((int)register0x00000054 + -0x14) = 0xe79f0000;
-    *(undefined4 *)in_r12 = in_r12;
-    iVar1 = coprocessor_movefromRt(8,0,1,in_cr0,in_cr0);
-    unaff_r4 = 0xe5900000;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = 0x432ca2;
-    *(undefined1 **)((int)register0x00000054 + -0x10) = (undefined1 *)((int)register0x00000054 + -8)
-    ;
-    *(undefined4 *)((int)register0x00000054 + -0x14) = in_r12;
-    *(undefined4 *)((int)register0x00000054 + -0x18) = 0xe79f0000;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x18);
-    coprocessor_moveto(5,4,4,(uint)*(ushort *)(touch.fingerId + 0x10),in_cr9,in_cr2);
-    touch.fingerId = unaff_r11 + (iVar1 >> 0x20);
-  } while( true );
+  if (cRam00e72e02 == '\0') {
+    func_0x00b9583c(0x2def);
+    cRam00e72e02 = '\x01';
+  }
+  if (touch.phase == 0) {
+    iVar1 = (**(code **)((int)__this->klass + 0xd4))(__this);
+    bVar5 = false;
+    if (iVar1 == 1) {
+      __this->m_FingerId = touch.fingerId;
+      bVar5 = true;
+    }
+  }
+  else {
+    bVar5 = touch.fingerId == __this->m_FingerId;
+    if (bVar5 && touch.phase == 3) {
+      __this->m_FingerId = -1;
+      iVar1 = (**(code **)((int)__this->klass + 0xd4))(__this);
+      if (iVar1 == 1) {
+        if (__this->m_State == 1) {
+          __this->m_State = 0;
+          piVar3 = __this->m_Parent;
+          if (piVar3 == (int *)0x0) {
+            func_0x00bbf674();
+          }
+          iVar1 = *piVar3;
+          if (*(ushort *)(iVar1 + 0xaa) != 0) {
+            uVar4 = 0;
+            do {
+              if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8) == _DAT_00e64fec) {
+                puVar2 = (undefined4 *)
+                         (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8 + 4) * 8 + 0xbc)
+                ;
+                goto LAB_0043252c;
+              }
+              uVar4 = uVar4 + 1;
+            } while (uVar4 < *(ushort *)(iVar1 + 0xaa));
+          }
+          puVar2 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e64fec,1);
+LAB_0043252c:
+          bVar5 = true;
+          (*(code *)*puVar2)(piVar3,__this,1,0,0,puVar2[1]);
+        }
+        else if (__this->m_State == 0) {
+          __this->m_State = 1;
+          piVar3 = __this->m_Parent;
+          if (piVar3 == (int *)0x0) {
+            func_0x00bbf674();
+          }
+          iVar1 = *piVar3;
+          if (*(ushort *)(iVar1 + 0xaa) != 0) {
+            uVar4 = 0;
+            do {
+              if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8) == _DAT_00e64fec) {
+                puVar2 = (undefined4 *)
+                         (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar4 * 8 + 4) * 8 + 0xbc)
+                ;
+                goto LAB_004324ec;
+              }
+              uVar4 = uVar4 + 1;
+            } while (uVar4 < *(ushort *)(iVar1 + 0xaa));
+          }
+          puVar2 = (undefined4 *)func_0x00b8bcb4(piVar3,_DAT_00e64fec,1);
+LAB_004324ec:
+          (*(code *)*puVar2)(piVar3,__this,0,0,0,puVar2[1]);
+          bVar5 = true;
+        }
+      }
+    }
+  }
+  return bVar5;
 }

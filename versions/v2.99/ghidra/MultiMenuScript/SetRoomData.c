@@ -2,46 +2,48 @@
 // void MultiMenuScript__SetRoomData (MultiMenuScript_o* __this, Room_o* room, const MethodInfo* method);
 // RVA 0x2a7780
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MultiMenuScript::SetRoomData(MultiMenuScript *__this,Room *room,void *method)
 
 {
-  undefined4 uVar1;
-  undefined1 *puVar2;
-  undefined4 *in_r3;
-  int iVar3;
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  undefined4 in_cr8;
-  undefined4 in_cr12;
-  undefined8 uVar4;
-  undefined8 in_d20;
-  undefined8 in_d23;
-  undefined8 in_d28;
+  Lobby *__this_00;
+  int iVar1;
+  NetLoadingUI *pNVar2;
+  ReadyGameMasterUI *pRVar3;
   
-  *in_r3 = 0xe3a00000;
-  coprocessor_function(0,0xb,0,in_cr0,in_cr8,in_cr0);
-  puVar2 = (undefined1 *)((uint)((int)__this - (int)room) >> 0xb);
-  coprocessor_function(0,0xb,0,in_cr0,in_cr8,in_cr0);
-  *puVar2 = (char)puVar2;
-  *(undefined4 *)((int)room * 2) = 0x74000000;
-  uVar4 = VectorAdd(in_d28,in_d23,1,0);
-  SatQ(uVar4,1,0);
-  uVar4 = VectorAdd(in_d20,in_d23,1,0);
-  SatQ(uVar4,1,0);
-  coprocessor_movefromRt(0,5,5,in_cr12,in_cr7);
-  uVar1 = coprocessor_movefromRt(0,3,5,in_cr4,in_cr7);
-  coprocessor_moveto(0,1,5,uVar1,in_cr12,in_cr7);
-  coprocessor_storelong(0,in_cr0,0xe3a002dc);
-  coprocessor_load(0,in_cr0,in_r12 + 0x2dc);
-  coprocessor_loadlong(0,in_cr0,*(int *)(iRame3a002dc + 0x78) + -0x2e0);
-  iVar3 = *(int *)((int)method * 0x200 + 4);
-  *(ushort *)((int)method + 0x3a) = (ushort)*(byte *)((int)method + 0x1d);
-  *(undefined4 *)(iVar3 * 4 + -0x1e5fb000) = 0xe1a05000;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72817 == '\0') {
+    func_0x00b9583c(0x1c16);
+    cRam00e72817 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = Lobby::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (Lobby *)0x0) {
+    func_0x00bbf674();
+  }
+  Lobby::SetCurrentRoom(__this_00,room,(void *)0x0);
+  iVar1 = UIStateManager::FrGetCurrentPhase((UIStateManager *)__this,(void *)0x0);
+  if (iVar1 != 0xc) {
+    return;
+  }
+  pRVar3 = __this->readyGameUI;
+  if (pRVar3 == (ReadyGameMasterUI *)0x0) {
+    func_0x00bbf674();
+  }
+  ReadyGameMasterUI::ResetUIPlayer(pRVar3,(void *)0x0);
+  pRVar3 = __this->readyGameUI;
+  if (pRVar3 == (ReadyGameMasterUI *)0x0) {
+    func_0x00bbf674();
+  }
+  pNVar2 = pRVar3->netLoadingUI;
+  if (pNVar2 == (NetLoadingUI *)0x0) {
+    func_0x00bbf674(pRVar3,0);
+  }
+                    /* WARNING: Could not recover jumptable at 0x0033a828. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pNVar2->klass + 0x11c))(pNVar2,*(undefined4 *)((int)pNVar2->klass + 0x120));
+  return;
 }

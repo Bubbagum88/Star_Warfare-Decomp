@@ -2,40 +2,27 @@
 // void AutoRocketLauncher__DamageBoothByArmor (AutoRocketLauncher_o* __this, const MethodInfo* method);
 // RVA 0x3ffca4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AutoRocketLauncher::DamageBoothByArmor(AutoRocketLauncher *__this,void *method)
 
 {
-  int in_r12;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr3;
-  undefined4 in_cr4;
-  undefined4 in_cr9;
-  uint in_stack_00000014;
-  int in_stack_00000018;
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  software_hlt(6);
-  *(int *)((unaff_lr + in_r12) * 2) = unaff_lr + in_r12;
-  if (((in_stack_00000014 & 0x40000000) == 0 || (in_stack_00000014 & 0x3fffffff) == 0) ||
-     ((in_stack_00000014 & 0x40000000) != 0 && (in_stack_00000014 & 0x3fffffff) != 0)) {
-    do {
-                    /* WARNING: Do nothing block with infinite loop */
-    } while( true );
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
   }
-  if (!SBORROW4(in_stack_00000018,6)) {
-    uRam00000000 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
   }
-  coprocessor_movefromRt(10,1,0,in_cr4,in_cr0);
-  coprocessor_function(7,1,4,in_cr4,in_cr0,in_cr0);
-  coprocessor_function(0,2,0,in_cr0,in_cr9,in_cr0);
-  do {
-    coprocessor_movefromRt(10,1,0,in_cr3,in_cr0);
-    coprocessor_movefromRt(0xe,0,7,in_cr0,in_cr2);
-  } while( true );
+  PlayerSkill::GetSkill(__this_00,0xf,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

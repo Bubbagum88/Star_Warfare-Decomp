@@ -2,21 +2,56 @@
 // Il2CppObject* MiniJSON__jsonDecode (Il2CppObject* __this, System_String_o* json, const MethodInfo* method);
 // RVA 0xb0ffc8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * MiniJSON::jsonDecode(void *__this,System_String *json,void *method)
 
 {
-  int unaff_r6;
+  int iVar1;
+  void *json_00;
+  void *pvVar2;
+  void *in_stack_ffffffd8;
+  bool bStack_1d;
+  int iStack_1c;
   
-  *(int *)(unaff_r6 + 0x10) = unaff_r6;
-                    /* WARNING: Read-only address (ram,0x0031d102) is written */
-  _UNK_0031d100 = (undefined2)*(undefined4 *)(unaff_r6 + 4);
-                    /* WARNING: Read-only address (ram,0x0031d100) is written */
-  _UNK_0031d102 = _UNK_0031d100;
-  *(undefined2 *)(*(int *)(unaff_r6 + 8) + 2) = _UNK_0031d100;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e760d3 == '\0') {
+    func_0x00b9583c(0x1b45);
+    cRam00e760d3 = '\x01';
+  }
+  pvVar2 = (void *)0x0;
+  iStack_1c = 0;
+  bStack_1d = false;
+  if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+     (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  *(System_String **)(*(int *)((int)_DAT_00e64f9c + 0x50) + 4) = json;
+  if (json != (System_String *)0x0) {
+    json_00 = System.String::ToCharArray(json,(void *)0x0);
+    iStack_1c = 0;
+    bStack_1d = true;
+    pvVar2 = _DAT_00e64f9c;
+    if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+       (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+      pvVar2 = (void *)func_0x00ba83b8();
+    }
+    pvVar2 = parseValue(pvVar2,json_00,&iStack_1c,&bStack_1d,in_stack_ffffffd8);
+    iVar1 = iStack_1c;
+    if (bStack_1d == false) {
+      if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+         (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      **(int **)((int)_DAT_00e64f9c + 0x50) = iVar1;
+    }
+    else {
+      if (((*(byte *)((int)_DAT_00e64f9c + 0xb2) & 1) != 0) &&
+         (*(int *)((int)_DAT_00e64f9c + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      **(undefined4 **)((int)_DAT_00e64f9c + 0x50) = 0xffffffff;
+    }
+  }
+  return pvVar2;
 }

@@ -2,29 +2,35 @@
 // void KeyAnimationScript___ctor (KeyAnimationScript_o* __this, const MethodInfo* method);
 // RVA 0x1fc270
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void KeyAnimationScript::_ctor(KeyAnimationScript *__this,void *method)
 
 {
-  uint uVar1;
-  int unaff_r5;
-  int unaff_r7;
-  int in_r12;
+  undefined4 in_r2;
+  undefined4 extraout_r2;
+  undefined4 in_r3;
+  undefined4 extraout_r3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r10;
+  undefined4 unaff_r11;
+  undefined4 unaff_lr;
   
-  uRame3431ca3 = (uint)*(byte *)((int)method + 0x12);
-  *(uint *)(unaff_r5 + 4) = uRame3431ca3;
-  uVar1 = unaff_r7 >> 0x18;
-  if ((uVar1 & 0x1fffffff) == 0) {
-    *(int *)(uVar1 * 8 + 0x14) = (int)*(short *)(unaff_r7 + uRame3431ca3 * 8);
-    *(short *)(*(int *)(unaff_r7 + 0x70) + 6) =
-         (short)unaff_r5 + (short)*(int *)(unaff_r7 + 0x70) * 8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72552 == '\0') {
+    func_0x00b9583c(0x174f);
+    cRam00e72552 = '\x01';
+    in_r2 = extraout_r2;
+    in_r3 = extraout_r3;
   }
-  *(uint *)(*(int *)(uRame3431ca3 * 8 + 8) +
-           (in_r12 + (uint)*(ushort *)(uVar1 + 0x10) * 0x10000000) * 4) = uVar1 << 3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->frameRate = 0.02;
+  __this->texturePropertyName = _DAT_00e6e9bc;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0,in_r2,in_r3,unaff_r4,unaff_r10,unaff_r11,unaff_lr);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

@@ -2,4 +2,44 @@
 // void UISavedOption__SaveState (UISavedOption_o* __this, bool state, const MethodInfo* method);
 // RVA 0x4248c0
 
-// (no function at this address)
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISavedOption::SaveState(UISavedOption *__this,bool state,void *method)
+
+{
+  bool bVar1;
+  System_String *key;
+  void *__this_00;
+  System_Exception *__this_01;
+  undefined4 *puVar2;
+  void *method_00;
+  void *extraout_r3;
+  undefined4 uStack_24;
+  System_Exception *pSStack_20;
+  int iStack_18;
+  undefined4 uStack_14;
+  
+  key = get_key(__this,(void *)(uint)state);
+  method_00 = (void *)0x0;
+  __this_00 = (void *)(uint)bRam00e75c68;
+  if (__this_00 == (void *)0x0) {
+    func_0x00b9583c(0x1f72);
+    __this_00 = (void *)0x38f3dc;
+    bRam00e75c68 = 1;
+    method_00 = extraout_r3;
+  }
+  bVar1 = UnityEngine.PlayerPrefs::TrySetInt(__this_00,key,(int)(uint)state,method_00);
+  if (bVar1) {
+    return;
+  }
+  __this_01 = (System_Exception *)func_0x00bcd2dc(_DAT_00e64484);
+  System.Exception::_ctor(__this_01,_DAT_00e6e9f8,(void *)0x0);
+  puVar2 = (undefined4 *)func_0x00bbf534(__this_01,_DAT_00e67a80);
+  uStack_14 = &UNK_00ae68e4;
+  pSStack_20 = __this_01;
+  iStack_18 = (int)register0x00000054 + -8;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar2 = uStack_24;
+  return;
+}

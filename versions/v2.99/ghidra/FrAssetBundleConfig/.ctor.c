@@ -2,24 +2,26 @@
 // void FrAssetBundleConfig___ctor (FrAssetBundleConfig_o* __this, const MethodInfo* method);
 // RVA 0x243a5c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void FrAssetBundleConfig::_ctor(FrAssetBundleConfig *__this,void *method)
 
 {
-  int in_r3;
-  int unaff_r7;
-  char in_NG;
-  bool in_ZR;
-  char in_OV;
+  GlobalDependency *__this_00;
+  void *__this_01;
   
-  if (in_ZR || in_NG != in_OV) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72674 == '\0') {
+    func_0x00b9583c(0x124f);
+    method = (void *)0x1;
+    cRam00e72674 = '\x01';
   }
-  *(undefined2 *)(unaff_r7 + 6) = *(undefined2 *)((int)method + (uint)*(ushort *)(unaff_r7 + in_r3))
+  __this_00 = (GlobalDependency *)func_0x00bcd2dc(_DAT_00e653b0,method);
+  GlobalDependency::_ctor(__this_00,(void *)0x0);
+  __this->m_globalDependency = __this_00;
+  __this_01 = (void *)func_0x00bcd2dc(_DAT_00e653b4);
+  System.Collections.Generic.Dictionary<string,_FrAssetBundleConfig>::_ctor(__this_01,_DAT_00e68c28)
   ;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->m_prefabDependencys = __this_01;
+  return;
 }

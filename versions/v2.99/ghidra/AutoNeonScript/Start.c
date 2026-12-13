@@ -7,19 +7,37 @@
 void AutoNeonScript::Start(AutoNeonScript *__this,void *method)
 
 {
-  int in_r3;
-  uint unaff_r5;
-  int unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
+  float extraout_r0;
+  undefined4 uVar1;
+  void *pvVar2;
+  UnityEngine_GameObject *__this_00;
+  uint uVar3;
   
-  coprocessor_movefromRt(0,0,1,in_cr8,in_cr0);
-  *(uint *)((int)method + 8) = unaff_r5;
-  if ((unaff_r5 & 0x40000000) == 0) {
-    UIControlVisible::AddSprites
-              ((UIControlVisible *)(unaff_r6 << 7),0,(UnitUI *)(unaff_r5 << 2),
-               (uint)*(ushort *)(unaff_r5 * 4 + 0x1a) << 2,in_r3,(void *)0x0);
-    return;
+  uVar3 = 0;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->startTime = extraout_r0;
+  while( true ) {
+    pvVar2 = __this->neons;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(int *)((int)pvVar2 + 0xc) <= (int)uVar3) break;
+    pvVar2 = __this->neons;
+    if (pvVar2 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar2 + 0xc) <= uVar3) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    __this_00 = *(UnityEngine_GameObject **)((int)pvVar2 + uVar3 * 4 + 0x10);
+    if (__this_00 == (UnityEngine_GameObject *)0x0) {
+      func_0x00bbf674();
+    }
+    UnityEngine.GameObject::SetActive(__this_00,uVar3 == 0,(void *)0x0);
+    uVar3 = uVar3 + 1;
   }
+  __this->startIndex = 0;
+  __this->inc = 1;
   return;
 }

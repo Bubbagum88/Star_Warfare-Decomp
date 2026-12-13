@@ -2,22 +2,44 @@
 // float ArmorRewardsVerify__GetSkill (ArmorRewardsVerify_o* __this, int32_t sType, const MethodInfo* method);
 // RVA 0x3ed568
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float ArmorRewardsVerify::GetSkill(ArmorRewardsVerify *__this,int sType,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr5;
-  undefined4 in_cr9;
+  int iVar1;
+  void *method_00;
+  float fVar2;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
   
-  coprocessor_moveto(10,4,0,method,in_cr0,in_cr0);
-  coprocessor_function(3,1,1,in_cr0,in_cr0,in_cr9);
-  coprocessor_moveto(10,4,0,method,in_cr0,in_cr0);
-  coprocessor_movefromRt(2,0,5,in_cr0,in_cr2);
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr5);
+  if (cRam00e72cf5 == '\0') {
+    func_0x00b9583c(0x135);
+    cRam00e72cf5 = '\x01';
+  }
+  uStack_2c = 0;
+  uStack_30 = 0;
+  uStack_34 = 0;
+  uStack_38 = 0;
+  method_00 = __this->skills;
+  if (method_00 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator(&uStack_38,method_00);
   do {
-                    /* WARNING: Do nothing block with infinite loop */
-  } while( true );
+    iVar1 = func_0x0097fc68(&uStack_38,_DAT_00e68964);
+    if (iVar1 == 0) {
+      fVar2 = (float)func_0x0097fc48(&uStack_38,_DAT_00e68968);
+      return fVar2;
+    }
+    iVar1 = func_0x0097fd2c(&uStack_38,_DAT_00e68960);
+    if (iVar1 == 0) {
+      func_0x00bbf674();
+    }
+  } while (*(int *)(iVar1 + 8) != sType);
+  fVar2 = (float)func_0x0097fc48(&uStack_38,_DAT_00e68968);
+  return fVar2;
 }

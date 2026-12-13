@@ -2,38 +2,64 @@
 // void UISoundVolume__OnSliderChange (UISoundVolume_o* __this, float val, const MethodInfo* method);
 // RVA 0x510ff4
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0051f032) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISoundVolume::OnSliderChange(UISoundVolume *__this,float val,void *method)
 
 {
-  int in_r2;
-  int iVar1;
-  undefined4 unaff_r5;
-  uint unaff_r7;
-  int unaff_r10;
-  int in_r12;
-  undefined1 *puVar2;
-  undefined4 in_cr0;
-  int aiStack_30 [4];
-  undefined1 auStack_20 [24];
+  System_String *key;
+  bool bVar1;
+  void *__this_00;
+  System_Exception *__this_01;
+  undefined4 *puVar2;
+  int iVar3;
+  float value;
+  undefined4 uStack_24;
+  System_Exception *pSStack_20;
   
-  *(UISoundVolume **)((int)method + in_r2) = __this;
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr0);
-  *(undefined4 *)method = unaff_r5;
-  *(uint *)((int)method + 4) = unaff_r7;
-  coprocessor_load(0,in_cr0,0xe5900000);
-  iVar1 = -0x1c5fefff;
-  puVar2 = auStack_20;
-  do {
-    *(undefined4 *)(puVar2 + -4) = 0x5215aa;
-    *(undefined1 **)(puVar2 + -8) = puVar2;
-    *(int *)(puVar2 + -0xc) = in_r12;
-    *(int *)(puVar2 + -0x10) = iVar1;
-    puVar2 = puVar2 + -0x10;
-    in_r12 = unaff_r10 + in_r12 * 0x40;
-    iVar1 = (unaff_r7 >> 0x19) + 1;
-  } while( true );
+  if (cRam00e73158 == '\0') {
+    val = (float)func_0x00b9583c(0x2ea6);
+    cRam00e73158 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    val = (float)func_0x00ba83b8(val);
+  }
+  if (cRam00e7295f == '\0') {
+    val = (float)func_0x00b9583c(0x1d4c,method,0);
+    cRam00e7295f = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    func_0x00ba83b8(val);
+  }
+  iVar3 = *(int *)(_DAT_00e64fd4 + 0x50);
+  value = *(float *)(iVar3 + 8);
+  if (value == (float)method) {
+    return;
+  }
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    value = (float)func_0x00ba83b8();
+    iVar3 = *(int *)(_DAT_00e64fd4 + 0x50);
+  }
+  *(undefined1 *)(iVar3 + 4) = 1;
+  *(void **)(*(int *)(_DAT_00e64fd4 + 0x50) + 8) = method;
+  key = _DAT_00e717e8;
+  __this_00 = (void *)(uint)bRam00e75c70;
+  if (__this_00 == (void *)0x0) {
+    value = (float)func_0x00b9583c(0x1f71,_DAT_00e717e8,method,0);
+    __this_00 = (void *)0x38f2ac;
+    bRam00e75c70 = 1;
+  }
+  bVar1 = UnityEngine.PlayerPrefs::TrySetFloat(__this_00,key,value,method);
+  if (bVar1) {
+    return;
+  }
+  __this_01 = (System_Exception *)func_0x00bcd2dc(_DAT_00e64484);
+  System.Exception::_ctor(__this_01,_DAT_00e6e9f8,(void *)0x0);
+  puVar2 = (undefined4 *)func_0x00bbf534(__this_01,_DAT_00e67a84);
+  pSStack_20 = __this_01;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar2 = uStack_24;
+  return;
 }

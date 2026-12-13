@@ -2,12 +2,12 @@
 // float UserStateUI_TimeInfoUI__get_IconFillAmount (UserStateUI_TimeInfoUI_o* __this, const MethodInfo* method);
 // RVA 0x2c1e00
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float UserStateUI.TimeInfoUI::get_IconFillAmount(UserStateUI_TimeInfoUI *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  float in_s0;
+  
+  return in_s0;
 }

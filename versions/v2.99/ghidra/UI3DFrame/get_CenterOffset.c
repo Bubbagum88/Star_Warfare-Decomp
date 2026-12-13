@@ -2,24 +2,19 @@
 // UnityEngine_Vector3_o UI3DFrame__get_CenterOffset (UI3DFrame_o* __this, const MethodInfo* method);
 // RVA 0x19dde4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector3 UI3DFrame::get_CenterOffset(UI3DFrame *__this,void *method)
 
 {
-  undefined4 unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr6;
-  undefined4 in_cr10;
-  undefined1 uStack00000024;
+  void *pvVar1;
+  void *pvVar2;
+  UnityEngine_Vector3 in_q0;
   
-  coprocessor_function(0,1,0,in_cr0,in_cr10,in_cr6);
-  coprocessor_function(0,2,0,in_cr0,in_cr0,in_cr1);
-  coprocessor_load(0,in_cr0,unaff_pc);
-  coprocessor_load(0,in_cr2,&uStack00000024);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = *(void **)((int)method + 0x54);
+  pvVar2 = *(void **)((int)method + 0x58);
+  __this->klass = *(void **)((int)method + 0x50);
+  __this->monitor = pvVar1;
+  __this->m_Parent = pvVar2;
+  return in_q0;
 }

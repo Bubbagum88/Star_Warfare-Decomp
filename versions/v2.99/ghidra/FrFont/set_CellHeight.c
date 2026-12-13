@@ -2,6 +2,11 @@
 // void FrFont__set_CellHeight (FrFont_o* __this, int32_t value, const MethodInfo* method);
 // RVA 0x147ae4
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x001570a2
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void FrFont::set_CellHeight(FrFont *__this,int value,void *method)
+
+{
+  __this->_cellHeight = value;
+  return;
+}

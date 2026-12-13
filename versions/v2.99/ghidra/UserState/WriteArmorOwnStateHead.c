@@ -2,54 +2,46 @@
 // void UserState__WriteArmorOwnStateHead (UserState_o* __this, BytesBuffer_o* buffer, const MethodInfo* method);
 // RVA 0x2b4fa4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserState::WriteArmorOwnStateHead(UserState *__this,BytesBuffer *buffer,void *method)
 
 {
-  undefined4 *puVar1;
-  undefined4 *puVar2;
-  undefined4 *puVar3;
-  undefined4 *puVar4;
-  undefined2 unaff_r4;
-  undefined4 *puVar5;
-  int unaff_r5;
-  int unaff_r6;
-  char in_NG;
-  longlong lVar6;
-  undefined4 in_cr7;
+  byte b;
+  Armor *__this_00;
+  int index;
+  void *pvVar1;
   
-  if (in_NG != '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e7289c == '\0') {
+    func_0x00b9583c(0x3040);
+    cRam00e7289c = '\x01';
   }
-  *(undefined2 *)(unaff_r5 + 6) = unaff_r4;
-  if (unaff_r6 << 2 < 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  puVar5 = (undefined4 *)(unaff_r6 * 0x40000000);
-  puVar1 = (undefined4 *)0x3f8;
-  puVar2 = (undefined4 *)0x400;
-  puVar3 = (undefined4 *)0x408;
-  puVar4 = (undefined4 *)0x410;
-  lVar6 = 2;
+  index = 0;
   while( true ) {
-    *puVar5 = *puVar1;
-    puVar5[1] = *puVar2;
-    puVar5[2] = *puVar3;
-    puVar5[3] = *puVar4;
-    puVar5 = puVar5 + 4;
-    lVar6 = lVar6 + -1;
-    if (lVar6 == 0) break;
-    puVar1 = puVar1 + 1;
-    puVar2 = puVar2 + 1;
-    puVar3 = puVar3 + 1;
-    puVar4 = puVar4 + 1;
+    if (((*(byte *)(_DAT_00e6504c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    if (*(int *)(*(int *)(_DAT_00e6504c + 0x50) + 0x34) <= index) break;
+    pvVar1 = __this->armorList;
+    if (pvVar1 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item(pvVar1,0,_DAT_00e68a98);
+    if (pvVar1 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    __this_00 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                          (pvVar1,index,_DAT_00e68a9c);
+    if (__this_00 == (Armor *)0x0) {
+      func_0x00bbf674();
+    }
+    b = Armor::get_Level(__this_00,(void *)0x0);
+    if (buffer == (BytesBuffer *)0x0) {
+      func_0x00bbf674();
+    }
+    BytesBuffer::AddByte(buffer,b,(void *)0x0);
+    index = index + 1;
   }
-  coprocessor_movefromRt(0,0xb,in_cr7);
-  coprocessor_movefromRt2(0,0xb,in_cr7);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

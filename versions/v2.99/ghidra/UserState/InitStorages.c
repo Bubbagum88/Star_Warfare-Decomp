@@ -8,56 +8,98 @@
 void UserState::InitStorages(UserState *__this,void *ownedWeapons,void *ownedProps,void *method)
 
 {
-  undefined4 uVar1;
-  int iVar2;
-  void *length;
-  int unaff_r4;
-  int index;
-  System_Array *array;
-  void *unaff_r6;
-  void *pvVar3;
-  undefined4 *unaff_r8;
-  undefined4 *unaff_r9;
-  undefined4 *unaff_r10;
-  undefined4 *unaff_r11;
+  byte bVar1;
+  undefined4 uVar2;
+  int iVar3;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  uint num;
+  void *extraout_r2_01;
+  void *method_00;
+  void *extraout_r2_02;
+  void *extraout_r2_03;
+  void *extraout_r2_04;
+  void *extraout_r2_05;
+  void *extraout_r2_06;
+  void *extraout_r3;
+  void *method_01;
+  void *extraout_r3_00;
+  void *extraout_r3_01;
+  void *extraout_r3_02;
+  void *extraout_r3_03;
+  void *method_02;
+  uint uVar4;
+  uint auStack_28 [2];
   
-  index = -0x18610000;
+  if (cRam00e7286e == '\0') {
+    func_0x00b9583c(0x3025);
+    cRam00e7286e = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e6504c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6504c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  uVar4 = 0;
+  auStack_28[0] = (uint)*(byte *)(*(int *)(_DAT_00e6504c + 0x50) + 0x75);
+  auStack_28[1] = 2;
+  uVar2 = func_0x00bd2970(_DAT_00e63d28,auStack_28,0);
+  __this->storageInfo = uVar2;
+  method_00 = extraout_r2;
+  method_01 = extraout_r3;
   while( true ) {
-    System.Collections.Generic.List<WhoKillsWho>::Clear(unaff_r6,ownedWeapons);
-    index = index + 1;
-    pvVar3 = *(void **)(unaff_r4 + 0x4c);
-    if (pvVar3 == (void *)0x0) {
+    if (ownedProps == (void *)0x0) {
       func_0x00bbf674();
+      method_00 = extraout_r2_00;
+      method_01 = extraout_r3_00;
     }
-    iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
-                      (pvVar3,(void *)*unaff_r8);
-    pvVar3 = *(void **)(unaff_r4 + 0x4c);
-    if (pvVar3 == (void *)0x0) {
-      func_0x00bbf674();
+    if ((int)*(uint *)((int)ownedProps + 0xc) <= (int)uVar4) break;
+    if (*(uint *)((int)ownedProps + 0xc) <= uVar4) {
+      uVar2 = func_0x00bc04b4();
+      func_0x00bbf534(uVar2,0);
+      method_01 = extraout_r3_01;
     }
-    uVar1 = _DAT_00e699ac;
-    if (iVar2 <= index) break;
-    unaff_r6 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
-                         (pvVar3,index,(void *)*unaff_r9);
-    if (unaff_r6 == (void *)0x0) {
-      func_0x00bbf674();
+    num = (uint)*(byte *)((int)ownedProps + uVar4 + 0x10);
+    method_00 = (void *)0x0;
+    if (num != 0) {
+      if (*(uint *)((int)ownedProps + 0xc) <= uVar4) {
+        uVar2 = func_0x00bc04b4();
+        func_0x00bbf534(uVar2,0);
+        num = (uint)*(byte *)((int)ownedProps + uVar4 + 0x10);
+        method_01 = extraout_r3_02;
+      }
+      InsertPropsToStorage(__this,uVar4 + 0x52,num,method_01);
+      method_00 = extraout_r2_01;
+      method_01 = extraout_r3_03;
     }
-    ownedWeapons = (void *)*unaff_r10;
+    uVar4 = uVar4 + 1;
   }
-  unaff_r11[1] = unaff_r11[1];
-  *unaff_r11 = *unaff_r11;
-  unaff_r11[-1] = unaff_r11[-1];
-  unaff_r11[-2] = unaff_r11[-5];
-  unaff_r11[-3] = unaff_r11[-6];
-  unaff_r11[-4] = unaff_r11[-7];
-  array = *(System_Array **)((int)pvVar3 + 8);
-  if (array == (System_Array *)0x0) {
-    func_0x00bbf674(pvVar3,uVar1);
+  uVar4 = 0;
+  while( true ) {
+    if (ownedWeapons == (void *)0x0) {
+      func_0x00bbf674();
+      method_00 = extraout_r2_02;
+    }
+    if ((int)*(uint *)((int)ownedWeapons + 0xc) <= (int)uVar4) break;
+    if (*(uint *)((int)ownedWeapons + 0xc) <= uVar4) {
+      uVar2 = func_0x00bc04b4();
+      func_0x00bbf534(uVar2,0);
+      method_00 = extraout_r2_03;
+    }
+    bVar1 = *(byte *)((int)ownedWeapons + uVar4 + 0x10);
+    if (bVar1 != 0) {
+      if (*(uint *)((int)ownedWeapons + 0xc) <= uVar4) {
+        uVar2 = func_0x00bc04b4();
+        func_0x00bbf534(uVar2,0);
+        bVar1 = *(byte *)((int)ownedWeapons + uVar4 + 0x10);
+        method_00 = extraout_r2_04;
+      }
+      if ((bVar1 < 0xf) &&
+         (iVar3 = GetWeaponBagIndex(__this,uVar4,method_00), method_00 = extraout_r2_05, iVar3 == -1
+         )) {
+        InsertPropsToStorage(__this,uVar4 + 1,1,method_02);
+        method_00 = extraout_r2_06;
+      }
+    }
+    uVar4 = uVar4 + 1;
   }
-  length = array[1].monitor;
-  unaff_r11[-6] = 0;
-  System.Array::Clear((void *)0x0,array,0,(int)length,(void *)unaff_r11[-6]);
-  *(undefined4 *)((int)pvVar3 + 0xc) = 0;
-  *(int *)((int)pvVar3 + 0x10) = *(int *)((int)pvVar3 + 0x10) + 1;
   return;
 }

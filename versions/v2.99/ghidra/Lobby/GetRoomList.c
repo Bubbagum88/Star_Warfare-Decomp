@@ -7,7 +7,5 @@
 void * Lobby::GetRoomList(Lobby *__this,void *method)
 
 {
-  int in_r2;
-  
-  return (void *)(in_r2 << 1);
+  return __this->roomList;
 }

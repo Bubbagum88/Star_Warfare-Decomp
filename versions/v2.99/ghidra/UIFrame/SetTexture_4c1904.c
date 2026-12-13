@@ -2,19 +2,13 @@
 // void UIFrame__SetTexture (UIFrame_o* __this, UnitUI_o* ui, int32_t frame, const MethodInfo* method);
 // RVA 0x4c1904
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIFrame::SetTexture(UIFrame *__this,UnitUI *ui,int frame,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
+  void *in_stack_fffffff0;
   
-  coprocessor_function(0xd,1,6,in_cr5,in_cr0,in_cr4);
-  ui->klass = ui;
-  software_interrupt(0x10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIControlVisible::SetSpriteTexture((UIControlVisible *)__this,0,ui,frame,in_stack_fffffff0);
+  return;
 }

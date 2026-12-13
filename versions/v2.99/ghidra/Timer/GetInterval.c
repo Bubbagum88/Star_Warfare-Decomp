@@ -7,14 +7,10 @@
 float Timer::GetInterval(Timer *__this,void *method)
 
 {
-  undefined4 in_r3;
-  undefined4 in_r12;
+  float in_s0;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x19aaba;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(undefined4 *)((int)register0x00000054 + -0x10) = in_r3;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x10);
-  } while( true );
+  if (__this->info == (TimerInfo *)0x0) {
+    in_s0 = (float)func_0x00bbf674();
+  }
+  return in_s0;
 }

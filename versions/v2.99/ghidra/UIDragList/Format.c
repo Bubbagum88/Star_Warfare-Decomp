@@ -2,61 +2,182 @@
 // void UIDragList__Format (UIDragList_o* __this, bool immediately, const MethodInfo* method);
 // RVA 0x4b3324
 
-/* WARNING: Removing unreachable block (ram,0x004c2c80) */
-/* WARNING: Removing unreachable block (ram,0x004c2c88) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIDragList::Format(UIDragList *__this,bool immediately,void *method)
 
 {
-  int iVar1;
-  int *piVar2;
+  bool bVar1;
+  int iVar2;
   int iVar3;
-  undefined4 *puVar4;
-  ushort uVar5;
-  void *pvVar6;
-  int unaff_r8;
-  void *unaff_r10;
-  int unaff_r11;
-  UIDragList *in_r12;
-  undefined8 uVar7;
+  UIDraggableListItem *item;
+  int iVar4;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Transform *method_00;
+  int iVar5;
+  int iVar6;
+  void *method_01;
+  int extraout_r1;
+  int extraout_r1_00;
+  int extraout_r1_01;
+  int extraout_r1_02;
+  void *pvVar7;
+  UnityEngine_Vector3 UVar8;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  UnityEngine_Vector3 targetVector;
+  undefined8 extraout_var_01;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s4;
+  float extraout_s4_00;
+  UnityEngine_Vector2 step;
+  UnityEngine_Vector2 step_00;
+  void *pvStack_40;
+  UnityEngine_Transform UStack_3c;
+  void *pvStack_30;
+  float fStack_2c;
   
-  *(undefined1 *)(uint)immediately = (char)__this;
-  *(int *)method = (int)&__this->klass + ((int)in_r12 >> 0x18);
-  *(undefined1 **)((int)method + 4) = (undefined1 *)(uint)immediately;
-  *(void **)((int)method + 8) = method;
-  *(undefined4 *)((int)method + 0xc) = 0xe58d000c;
-  *(int *)((int)method + 0x10) = (int)method << 2;
-  System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator
-            (unaff_r10,(void *)(unaff_r8 + (unaff_r8 >> 0x20) >> 0x20));
-  do {
-    iVar1 = func_0x0097fc68();
-    if (iVar1 == 0) {
-      func_0x0097fc48(unaff_r11 + -0x40,_DAT_00e69584);
-      return;
-    }
-    uVar7 = func_0x0097fd2c();
-    piVar2 = (int *)uVar7;
-    pvVar6 = in_r12->mItemList;
-    iVar1 = GetIndex(in_r12,(void *)((ulonglong)uVar7 >> 0x20));
-    if (piVar2 == (int *)0x0) {
+  if (cRam00e72f5a == '\0') {
+    func_0x00b9583c(0x2c72);
+    cRam00e72f5a = '\x01';
+  }
+  fStack_2c = 0.0;
+  pvStack_30 = (void *)0x0;
+  pvVar7 = __this->mItemList;
+  if (pvVar7 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar7,_DAT_00e69570);
+  if ((iVar2 != 0) && (__this->dir == 1)) {
+    iVar2 = GetIndex(__this,method_01);
+    pvVar7 = __this->mItemList;
+    if (pvVar7 == (void *)0x0) {
       func_0x00bbf674();
     }
-    iVar3 = *piVar2;
-    if (*(ushort *)(iVar3 + 0xaa) != 0) {
-      uVar5 = 0;
-      do {
-        if (*(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8) == _DAT_00e65c40) {
-          puVar4 = (undefined4 *)
-                   (iVar3 + *(int *)(*(int *)(iVar3 + 0x4c) + (uint)uVar5 * 8 + 4) * 8 + 0xb4);
-          goto LAB_004c2c28;
-        }
-        uVar5 = uVar5 + 1;
-      } while (uVar5 < *(ushort *)(iVar3 + 0xaa));
+    iVar3 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar7,_DAT_00e69570);
+    func_0x00ae916c(&pvStack_30,0,__this->moveStep,0);
+    func_0x00112ae4(iVar2 + 1,iVar3);
+    if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+      func_0x00ba83b8();
     }
-    puVar4 = (undefined4 *)func_0x00b8bcb4(piVar2,_DAT_00e65c40,0);
-LAB_004c2c28:
-    (*(code *)*puVar4)(piVar2,pvVar6,iVar1,puVar4[1]);
-  } while( true );
+    UVar8 = UnityEngine.Vector3::get_zero(&UStack_3c,(void *)0x0);
+    pvVar7 = __this->mItemList;
+    pvStack_40 = UStack_3c.klass;
+    if (pvVar7 == (void *)0x0) {
+      UVar8.x = (float)func_0x00bbf674();
+      UVar8.y = (float)(int)extraout_var;
+      UVar8.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+    }
+    item = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar7,iVar2,_DAT_00e69574);
+    SetZeroCenter(__this,item,immediately,UVar8._0_8_,pvStack_30);
+    if (extraout_r1 != iVar2) {
+      iVar4 = iVar2 + -1;
+      bVar1 = true;
+      iVar3 = iVar2;
+      iVar5 = extraout_r1;
+      do {
+        iVar6 = iVar3;
+        while( true ) {
+          iVar3 = iVar5;
+          pvVar7 = __this->mItemList;
+          if (pvVar7 == (void *)0x0) {
+            func_0x00bbf674();
+          }
+          __this_00 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                                (pvVar7,iVar3,_DAT_00e69574);
+          if (__this_00 == (UnityEngine_Component *)0x0) {
+            func_0x00bbf674();
+          }
+          method_00 = UnityEngine.Component::get_transform(__this_00,(void *)0x0);
+          if (method_00 == (UnityEngine_Transform *)0x0) {
+            func_0x00bbf674();
+          }
+          UVar8 = UnityEngine.Transform::get_localPosition(&UStack_3c,method_00);
+          targetVector._4_8_ = UVar8._4_8_;
+          targetVector.x = (float)UStack_3c.monitor;
+          if ((float)UStack_3c.monitor <= 0.0) break;
+          pvVar7 = __this->mItemList;
+          if (pvVar7 == (void *)0x0) {
+            targetVector.x = (float)func_0x00bbf674();
+            targetVector.y = (float)(int)extraout_var_00;
+            targetVector.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+          }
+          pvVar7 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                             (pvVar7,iVar3,_DAT_00e69574);
+          step.y = extraout_s4;
+          step.x = extraout_s3;
+          SetHigherThan((UIDragList *)&UStack_3c,(UIDraggableListItem *)__this,targetVector,
+                        SUB41(pvVar7,0),step,pvStack_40);
+          pvVar7 = __this->mItemList;
+          pvStack_40 = UStack_3c.klass;
+          if (pvVar7 == (void *)0x0) {
+            func_0x00bbf674();
+          }
+          iVar5 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
+                            (pvVar7,_DAT_00e69570);
+          func_0x00112ae4(iVar3 + 1,iVar5);
+          iVar5 = extraout_r1_00;
+          iVar6 = iVar3;
+          if (extraout_r1_00 == iVar2) {
+            return;
+          }
+        }
+        if (bVar1) {
+          pvVar7 = __this->mItemList;
+          if (pvVar7 == (void *)0x0) {
+            func_0x00bbf674();
+          }
+          iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
+                            (pvVar7,_DAT_00e69570);
+          pvVar7 = __this->mItemList;
+          if (pvVar7 == (void *)0x0) {
+            func_0x00bbf674();
+          }
+          iVar3 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
+                            (pvVar7,_DAT_00e69570);
+          func_0x00112ae4(iVar4 + iVar2,iVar3);
+          if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0))
+          {
+            func_0x00ba83b8();
+          }
+          targetVector = UnityEngine.Vector3::get_zero(&UStack_3c,(void *)0x0);
+          pvStack_40 = UStack_3c.klass;
+          iVar2 = iVar6;
+          iVar3 = extraout_r1_01;
+        }
+        pvVar7 = __this->mItemList;
+        if (pvVar7 == (void *)0x0) {
+          targetVector.x = (float)func_0x00bbf674();
+          targetVector.y = (float)(int)extraout_var_01;
+          targetVector.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+        }
+        pvVar7 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                           (pvVar7,iVar3,_DAT_00e69574);
+        step_00.y = extraout_s4_00;
+        step_00.x = extraout_s3_00;
+        SetLowerThan((UIDragList *)&UStack_3c,(UIDraggableListItem *)__this,targetVector,
+                     SUB41(pvVar7,0),step_00,pvStack_40);
+        pvVar7 = __this->mItemList;
+        pvStack_40 = UStack_3c.klass;
+        if (pvVar7 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        iVar5 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
+                          (pvVar7,_DAT_00e69570);
+        pvVar7 = __this->mItemList;
+        if (pvVar7 == (void *)0x0) {
+          func_0x00bbf674();
+        }
+        iVar6 = System.Collections.Generic.List<IEventSystemHandler>::get_Count
+                          (pvVar7,_DAT_00e69570);
+        func_0x00112ae4(iVar3 + iVar5 + -1,iVar6);
+        bVar1 = false;
+        iVar5 = extraout_r1_02;
+      } while (extraout_r1_02 != iVar2);
+    }
+  }
+  return;
 }

@@ -2,16 +2,26 @@
 // Enemy_o* GameWorld__GetBoss (GameWorld_o* __this, int32_t index, const MethodInfo* method);
 // RVA 0x159028
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x0016abaa) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 Enemy * GameWorld::GetBoss(GameWorld *__this,int index,void *method)
 
 {
-  undefined2 unaff_r4;
+  Enemy *pEVar1;
+  undefined4 uVar2;
+  void *pvVar3;
   
-  *(undefined2 *)index = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar3 = __this->bossArray;
+  pEVar1 = (Enemy *)0x0;
+  if (pvVar3 != (void *)0x0) {
+    if ((int)*(uint *)((int)pvVar3 + 0xc) <= index) {
+      return (Enemy *)0x0;
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) <= (uint)index) {
+      uVar2 = func_0x00bc04b4();
+      func_0x00bbf534(uVar2,0);
+    }
+    pEVar1 = *(Enemy **)((int)pvVar3 + index * 4 + 0x10);
+  }
+  return pEVar1;
 }

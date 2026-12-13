@@ -7,5 +7,5 @@
 int CMIGift::GetHp(CMIGift *__this,void *method)
 
 {
-  return (uint)__this >> 8;
+  return __this->m_hp;
 }

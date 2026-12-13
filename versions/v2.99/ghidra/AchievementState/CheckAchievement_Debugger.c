@@ -2,25 +2,69 @@
 // void AchievementState__CheckAchievement_Debugger (AchievementState_o* __this, const MethodInfo* method);
 // RVA 0x3cc7f0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AchievementState::CheckAchievement_Debugger(AchievementState *__this,void *method)
 
 {
-  int iVar1;
-  undefined2 uVar2;
-  int in_r2;
-  int *unaff_r6;
-  int in_r12;
-  int unaff_pc;
+  undefined4 uVar1;
+  uint uVar2;
+  void *extraout_r1;
+  void *extraout_r1_00;
+  void *extraout_r1_01;
+  void *extraout_r1_02;
+  void *pvVar3;
+  int iVar4;
+  bool bVar5;
   
-  *unaff_r6 = in_r2 << 0x16;
-  uVar2 = uRame354000c;
-  iVar1 = unaff_pc * 0x11 + in_r12 * 0x10;
-  *(short *)(iVar1 + 0x1c) = (short)iVar1;
-  *(short *)(iVar1 + 0x1c) = (short)iVar1;
-  *(char *)(iVar1 + 2) = (char)uVar2 << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar3 = __this->acheivements;
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1;
+  }
+  if (*(uint *)((int)pvVar3 + 0xc) < 2) {
+    uVar1 = func_0x00bc04b4(*(uint *)((int)pvVar3 + 0xc),method);
+    func_0x00bbf534(uVar1,0);
+    method = extraout_r1_00;
+  }
+  iVar4 = *(int *)((int)pvVar3 + 0x14);
+  if (iVar4 == 0) {
+    func_0x00bbf674();
+    method = extraout_r1_01;
+  }
+  uVar2 = (uint)*(byte *)(iVar4 + 0xd);
+  bVar5 = uVar2 == 0;
+  if (bVar5) {
+    uVar2 = __this->enemyKills;
+  }
+  if (bVar5 && uVar2 == 100) {
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+      method = extraout_r1_02;
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) < 2) {
+      uVar1 = func_0x00bc04b4(*(uint *)((int)pvVar3 + 0xc),method);
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x14);
+    if (iVar4 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar4 + 0xc) = 1;
+    pvVar3 = __this->acheivements;
+    if (pvVar3 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar3 + 0xc) < 2) {
+      uVar1 = func_0x00bc04b4();
+      func_0x00bbf534(uVar1,0);
+    }
+    iVar4 = *(int *)((int)pvVar3 + 0x14);
+    if (iVar4 == 0) {
+      func_0x00bbf674();
+    }
+    *(undefined1 *)(iVar4 + 0xd) = 1;
+  }
+  return;
 }

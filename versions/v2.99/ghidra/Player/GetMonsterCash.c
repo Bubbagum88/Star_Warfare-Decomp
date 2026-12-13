@@ -2,16 +2,10 @@
 // int32_t Player__GetMonsterCash (Player_o* __this, const MethodInfo* method);
 // RVA 0x2fada4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int Player::GetMonsterCash(Player *__this,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->monsterCash;
 }

@@ -7,5 +7,7 @@
 void UserStateUI::SetAmmoandMaxAmmo(UserStateUI *__this,int ammo,int maxAmmo,void *method)
 
 {
+  __this->mAmmo = ammo;
+  __this->mMaxAmmo = maxAmmo;
   return;
 }

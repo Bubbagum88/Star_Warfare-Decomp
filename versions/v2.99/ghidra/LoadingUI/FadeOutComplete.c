@@ -8,27 +8,32 @@
 bool LoadingUI::FadeOutComplete(LoadingUI *__this,void *method)
 
 {
-  int iVar1;
-  undefined8 uVar2;
+  UISprite *__this_00;
+  System_String *name;
+  FadeAnimationScript *__this_01;
+  void *method_00;
+  UnityEngine_Material UStack_28;
+  float fStack_1c;
   
-  if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  __this_01 = __this->fade;
+  if (__this_01 == (FadeAnimationScript *)0x0) {
+    func_0x00bbf674();
   }
-  if (**(int **)(_DAT_00e65014 + 0x50) == 0) {
-    uVar2 = func_0x00bcd2dc();
-    Lobby::_ctor((Lobby *)uVar2,(void *)((ulonglong)uVar2 >> 0x20));
-    if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    **(undefined4 **)(_DAT_00e65014 + 0x50) = (Lobby *)uVar2;
-    iVar1 = **(int **)(_DAT_00e65014 + 0x50);
-    if (iVar1 == 0) {
-      func_0x00bbf674();
-    }
-    *(undefined1 *)(iVar1 + 0x18) = 0;
+  if (cRam00e7262e == '\0') {
+    func_0x00b9583c(0x11a6,0);
+    cRam00e7262e = '\x01';
   }
-  if (((*(byte *)(_DAT_00e65014 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65014 + 0x60) == 0)) {
-    func_0x00ba83b8();
+  __this_00 = UnityEngine.Component::GetComponent<UISprite>
+                        ((UnityEngine_Component *)__this_01,_DAT_00e68948);
+  if (__this_00 == (UISprite *)0x0) {
+    func_0x00bbf674();
   }
-  return SUB41(**(undefined4 **)(_DAT_00e65014 + 0x50),0);
+  name = (System_String *)
+         UnityEngine.Renderer::get_material((UnityEngine_Renderer *)__this_00,(void *)0x0);
+  method_00 = __this_01->colorPropertyName;
+  if (name == (System_String *)0x0) {
+    func_0x00bbf674();
+  }
+  UnityEngine.Material::GetColor(&UStack_28,name,method_00);
+  return fStack_1c == 0.0;
 }

@@ -2,18 +2,33 @@
 // void MantisLaserScript__Start (MantisLaserScript_o* __this, const MethodInfo* method);
 // RVA 0x296bc4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x0018dd54) */
+/* WARNING: Removing unreachable block (ram,0x0018dd5c) */
+/* WARNING: Removing unreachable block (ram,0x0018dd60) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MantisLaserScript::Start(MantisLaserScript *__this,void *method)
 
 {
-  int unaff_r5;
-  undefined4 unaff_r7;
+  float extraout_r0;
+  Timer *pTVar1;
+  TimerInfo *pTVar2;
   
-  *(undefined4 *)method = 0xe1a04000;
-  *(undefined4 *)((int)method + 4) = unaff_r7;
-  *(int *)(iRame1a04008 + 0x14) = unaff_r5 + -0xcc;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pTVar1 = __this->laserTimer;
+  if (pTVar1 == (Timer *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2 = pTVar1->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar2 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2->lastDoTime = extraout_r0;
+  pTVar2 = pTVar1->info;
+  if (pTVar2 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2->interval = 0.2;
+  pTVar1->start = true;
+  return;
 }

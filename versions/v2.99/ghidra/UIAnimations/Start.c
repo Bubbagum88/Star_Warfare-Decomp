@@ -2,13 +2,16 @@
 // void UIAnimations__Start (UIAnimations_o* __this, const MethodInfo* method);
 // RVA 0x1a0c44
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIAnimations::Start(UIAnimations *__this,void *method)
 
 {
-  *(UIAnimations **)((int)__this * 2) = __this;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (__this->translate_have != false) {
+    __this->translate_state = 1;
+  }
+  if (__this->rotate_have != false) {
+    __this->rotate_state = 1;
+  }
+  return;
 }

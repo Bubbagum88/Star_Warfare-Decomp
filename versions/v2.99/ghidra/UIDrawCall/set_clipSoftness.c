@@ -7,10 +7,9 @@
 void UIDrawCall::set_clipSoftness(UIDrawCall *__this,UnityEngine_Vector2 value,void *method)
 
 {
-  uint in_r3;
+  float in_r2;
   
-  if ((in_r3 & 0x40000000) == 0 || (in_r3 & 0x3fffffff) == 0) {
-    return;
-  }
+  (__this->mClipSoft).x = (float)method;
+  (__this->mClipSoft).y = in_r2;
   return;
 }

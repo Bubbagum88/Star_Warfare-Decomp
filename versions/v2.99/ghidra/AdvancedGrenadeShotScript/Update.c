@@ -2,16 +2,34 @@
 // void AdvancedGrenadeShotScript__Update (AdvancedGrenadeShotScript_o* __this, const MethodInfo* method);
 // RVA 0x3d6280
 
-/* WARNING: Removing unreachable block (ram,0x003e709a) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AdvancedGrenadeShotScript::Update(AdvancedGrenadeShotScript *__this,void *method)
 
 {
-  code *pcVar1;
+  bool bVar1;
+  float extraout_r0;
+  void *method_00;
+  TimerInfo *pTVar2;
+  Timer *pTVar3;
   
-  software_hlt(4);
-                    /* WARNING: Does not return */
-  pcVar1 = (code *)software_udf(8,0x3e70ac);
-  (*pcVar1)();
+  if (__this->explodeTimer == (Timer *)0x0) {
+    return;
+  }
+  bVar1 = Timer::Ready(__this->explodeTimer,(void *)0x0);
+  if (!bVar1) {
+    return;
+  }
+  Explode(__this,method_00);
+  pTVar3 = __this->explodeTimer;
+  if (pTVar3 == (Timer *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2 = pTVar3->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar2 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2->lastDoTime = extraout_r0;
+  return;
 }

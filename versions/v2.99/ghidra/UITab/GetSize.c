@@ -7,11 +7,8 @@
 UnityEngine_Vector2 UITab::GetSize(UITab *__this,int state,void *method)
 
 {
-  UIControlVisible *unaff_r4;
-  UnityEngine_Vector2 extraout_d0;
+  UnityEngine_Vector2 UVar1;
   
-  UIControlVisible::_ctor(unaff_r4,(void *)0x0);
-  UIControlVisible::CreateSprite(unaff_r4,2,(void *)0x0);
-  unaff_r4[1].klass = (void *)0x0;
-  return extraout_d0;
+  UVar1 = UIControlVisible::GetSpriteSize((UIControlVisible *)__this,state,method);
+  return UVar1;
 }

@@ -2,22 +2,27 @@
 // void LaserCannon__DamageBoothByArmor (LaserCannon_o* __this, const MethodInfo* method);
 // RVA 0x1fdd34
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void LaserCannon::DamageBoothByArmor(LaserCannon *__this,void *method)
 
 {
-  undefined4 *in_r3;
-  undefined4 unaff_r4;
-  undefined4 unaff_r5;
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  *in_r3 = 0xecbd8b02;
-  in_r3[1] = method;
-  in_r3[2] = in_r3;
-  in_r3[3] = unaff_r4;
-  in_r3[4] = unaff_r5;
-  in_r3[5] = 0xed941a02;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
+  }
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(__this_00,0x12,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

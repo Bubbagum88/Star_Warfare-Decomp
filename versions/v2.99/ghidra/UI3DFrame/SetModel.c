@@ -7,10 +7,25 @@
 void UI3DFrame::SetModel(UI3DFrame *__this,UnityEngine_GameObject *obj,void *method)
 
 {
-  int in_r3;
+  UnityEngine_Transform *__this_00;
+  void *method_00;
+  UnityEngine_Vector3 in_q0;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
   
-                    /* WARNING: Could not recover jumptable at 0x001ae3f0. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*(code *)(&UNK_001ae3f4 + in_r3))(0);
+  __this->m_Model = obj;
+  if (obj == (UnityEngine_GameObject *)0x0) {
+    in_q0.x = (float)func_0x00bbf674();
+    in_q0.y = (float)(int)extraout_var;
+    in_q0.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  }
+  __this_00 = UnityEngine.GameObject::get_transform(obj,(void *)0x0);
+  method_00 = (void *)(__this->m_Pos).x;
+  if (__this_00 == (UnityEngine_Transform *)0x0) {
+    in_q0.x = (float)func_0x00bbf674();
+    in_q0.y = (float)(int)extraout_var_00;
+    in_q0.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+  }
+  UnityEngine.Transform::set_position(__this_00,in_q0,method_00);
   return;
 }

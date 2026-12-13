@@ -2,17 +2,18 @@
 // void Enemy__PlayAnimation (Enemy_o* __this, System_String_o* name, const MethodInfo* method);
 // RVA 0x21ac40
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Enemy::PlayAnimation(Enemy *__this,System_String *name,void *method)
 
 {
-  undefined4 unaff_r4;
-  int unaff_r6;
+  UnityEngine_Animation *__this_00;
+  float in_s0;
   
-  *(undefined4 *)unaff_r4 = unaff_r4;
-  *(undefined4 *)((int)method + unaff_r6) = unaff_r4;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = __this->animation;
+  if (__this_00 == (UnityEngine_Animation *)0x0) {
+    in_s0 = (float)func_0x00bbf674();
+  }
+  UnityEngine.Animation::CrossFade(__this_00,name,in_s0,0x3e99999a,(void *)0x0);
+  return;
 }

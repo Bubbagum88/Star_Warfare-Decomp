@@ -2,16 +2,12 @@
 // void GetTheFlagScoreRequest___ctor (GetTheFlagScoreRequest_o* __this, int32_t playerID, const MethodInfo* method);
 // RVA 0x165db0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void GetTheFlagScoreRequest::_ctor(GetTheFlagScoreRequest *__this,int playerID,void *method)
 
 {
-  if (method == (void *)0x0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  Request::_ctor((Request *)__this,(void *)0x0);
+  __this->playerID = playerID;
+  return;
 }

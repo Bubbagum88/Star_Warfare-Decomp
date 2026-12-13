@@ -9,31 +9,34 @@ void UIControlVisible::AddSprites
 
 {
   undefined4 uVar1;
-  int extraout_r1;
-  uint unaff_r4;
   int iVar2;
-  int *piVar3;
-  int unaff_r5;
-  bool in_ZR;
+  UISpriteSet *__this_00;
+  void *pvVar3;
+  int module;
+  void *in_stack_ffffffd8;
   
-  if (in_ZR) {
-    func_0x00bbf674(0xe1a01005);
-    index = extraout_r1;
-  }
-  if (*(uint *)(unaff_r5 + 0xc) <= unaff_r4) {
-    uVar1 = func_0x00bc04b4(*(uint *)(unaff_r5 + 0xc),index);
-    func_0x00bbf534(uVar1,0);
-  }
-  iVar2 = *(int *)(unaff_r5 + unaff_r4 * 4 + 0x10);
-  if (iVar2 == 0) {
+  pvVar3 = __this->m_SpriteSet;
+  if (pvVar3 == (void *)0x0) {
     func_0x00bbf674();
   }
-  piVar3 = *(int **)(iVar2 + 8);
-  if (piVar3 == (int *)0x0) {
-    func_0x00bbf674(iVar2,0);
+  if (*(uint *)((int)pvVar3 + 0xc) <= (uint)index) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
   }
-                    /* WARNING: Could not recover jumptable at 0x005291b8. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (**(code **)(*piVar3 + 0x1ac))(piVar3,*(undefined4 *)(*piVar3 + 0x1b0));
+  __this_00 = *(UISpriteSet **)((int)pvVar3 + index * 4 + 0x10);
+  if (__this_00 == (UISpriteSet *)0x0) {
+    func_0x00bbf674();
+  }
+  if (ui == (UnitUI *)0x0) {
+    func_0x00bbf674();
+  }
+  module = 0;
+  iVar2 = UnitUI::GetModuleCount(ui,0,frame,(void *)0x0);
+  if (0 < iVar2) {
+    do {
+      UISpriteSet::AddSprites(__this_00,ui,frame,module,in_stack_ffffffd8);
+      module = module + 1;
+    } while (iVar2 != module);
+  }
   return;
 }

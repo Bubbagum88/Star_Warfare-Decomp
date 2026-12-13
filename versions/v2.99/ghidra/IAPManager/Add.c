@@ -2,35 +2,54 @@
 // void IAPManager__Add (IAPManager_o* __this, int32_t iap, const MethodInfo* method);
 // RVA 0x1723a4
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Instruction at (ram,0x001823a8) overlaps instruction at (ram,0x001823a6)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void IAPManager::Add(IAPManager *__this,int iap,void *method)
 
 {
-  uint extraout_r3;
-  uint in_r3;
-  uint in_r12;
+  void *pvVar1;
+  undefined4 uVar2;
+  undefined4 *puVar3;
+  undefined4 unaff_r4;
+  undefined4 unaff_r5;
+  void *pvVar4;
+  void *pvVar5;
+  int iVar6;
   
-  while( true ) {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x1823aa;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(uint *)((int)register0x00000054 + -0xc) = in_r12;
-    *(uint *)((int)register0x00000054 + -0x10) = in_r3;
-    func_0xfff8f48c(0,iap);
-    iap = *(uint *)((int)register0x00000054 + -0xc);
-    in_r12 = extraout_r3 & ~(*(uint *)((int)register0x00000054 + 8) >> 3);
-    if ((iap & 0x20000000U) != 0 && (iap & 0x1fffffffU) != 0) break;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + 0x3c);
-    in_r3 = extraout_r3;
+  if (cRam00e63099 == '\0') {
+    func_0x00b9583c(0x1533);
+    cRam00e63099 = '\x01';
   }
-  *(undefined4 *)((int)register0x00000054 + 0x188) = 0x182426;
-  *(undefined1 **)((int)register0x00000054 + 0x184) =
-       (undefined1 *)((int)register0x00000054 + 0x18c);
-  *(uint *)((int)register0x00000054 + 0x180) = in_r12;
-  *(undefined4 *)((int)register0x00000054 + 0x17c) = _Test;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar4 = __this->m_iaps;
+  if (pvVar4 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar6 = *(int *)((int)pvVar4 + 8);
+  pvVar5 = *(void **)((int)pvVar4 + 0xc);
+  pvVar1 = pvVar4;
+  if (iVar6 != 0) {
+    pvVar1 = *(void **)(iVar6 + 0xc);
+  }
+  if (iVar6 == 0 || pvVar5 == pvVar1) {
+    iVar6 = (int)pvVar5 << 1;
+    if (pvVar5 == (void *)0x0) {
+      iVar6 = 0x10;
+    }
+    puVar3 = *(undefined4 **)(*(int *)(*(int *)(_DAT_00e68e68 + 0xc) + 0x54) + 0xc);
+    (*(code *)*puVar3)(0,(int *)((int)pvVar4 + 8),iVar6,puVar3,unaff_r4,unaff_r5);
+    iVar6 = *(int *)((int)pvVar4 + 8);
+    pvVar5 = *(void **)((int)pvVar4 + 0xc);
+  }
+  *(int *)((int)pvVar4 + 0xc) = (int)pvVar5 + 1;
+  *(int *)((int)pvVar4 + 0x10) = *(int *)((int)pvVar4 + 0x10) + 1;
+  if (iVar6 == 0) {
+    func_0x00bbf674();
+  }
+  if (*(void **)(iVar6 + 0xc) <= pvVar5) {
+    uVar2 = func_0x00bc04b4();
+    func_0x00bbf534(uVar2,0);
+  }
+  *(int *)(iVar6 + (int)pvVar5 * 4 + 0x10) = iap;
+  return;
 }

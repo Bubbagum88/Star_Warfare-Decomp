@@ -2,27 +2,33 @@
 // void AutoDisableEmitterScript__Start (AutoDisableEmitterScript_o* __this, const MethodInfo* method);
 // RVA 0x3feb98
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Removing unreachable block (ram,0x0018dd54) */
+/* WARNING: Removing unreachable block (ram,0x0018dd5c) */
+/* WARNING: Removing unreachable block (ram,0x0018dd60) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AutoDisableEmitterScript::Start(AutoDisableEmitterScript *__this,void *method)
 
 {
-  uint uVar1;
-  int iVar2;
-  undefined4 in_r2;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr10;
+  float extraout_r0;
+  Timer *pTVar1;
+  TimerInfo *pTVar2;
   
-  coprocessor_movefromRt(10,1,0,in_cr1,in_cr10);
-  uVar1 = coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  iVar2 = coprocessor_movefromRt(0,7,0,in_cr1,in_cr6);
-  if ((int)uVar1 < 0 != ((uVar1 >> 0x1c & 1) != 0)) {
-    *(undefined4 *)(iVar2 * 2) = in_r2;
+  pTVar1 = __this->timer;
+  if (pTVar1 == (Timer *)0x0) {
+    func_0x00bbf674();
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pTVar2 = pTVar1->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar2 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2->lastDoTime = extraout_r0;
+  pTVar2 = pTVar1->info;
+  if (pTVar2 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar2->interval = 4.0;
+  pTVar1->start = true;
+  return;
 }

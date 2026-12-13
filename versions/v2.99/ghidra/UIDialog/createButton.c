@@ -2,6 +2,29 @@
 // void UIDialog__createButton (UIDialog_o* __this, const MethodInfo* method);
 // RVA 0x4a7114
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x004bebb8
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIDialog::createButton(UIDialog *__this,void *method)
+
+{
+  void *extraout_r1;
+  UIDialogButton *pUVar1;
+  
+  pUVar1 = __this->m_ownBtn;
+  if (pUVar1 == (UIDialogButton *)0x0) {
+    func_0x00bbf674();
+    method = extraout_r1;
+  }
+  UIDialogButton::CreateButtons(pUVar1,method);
+  pUVar1 = __this->m_ownBtn;
+  if (pUVar1 == (UIDialogButton *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1->m_Parent = __this;
+  pUVar1 = __this->m_ownBtn;
+  if (pUVar1 == (UIDialogButton *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar1->m_Visible = true;
+  return;
+}

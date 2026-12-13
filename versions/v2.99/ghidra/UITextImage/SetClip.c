@@ -2,65 +2,67 @@
 // void UITextImage__SetClip (UITextImage_o* __this, UnityEngine_Rect_o clip_rect, const MethodInfo* method);
 // RVA 0x5230f8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITextImage::SetClip(UITextImage *__this,UnityEngine_Rect clip_rect,void *method)
 
 {
-  bool bVar1;
-  int *piVar2;
-  uint *puVar3;
-  int iVar4;
-  uint in_r2;
-  int *piVar5;
-  uint in_r3;
-  uint uVar6;
-  undefined4 uVar7;
-  uint unaff_r5;
-  uint unaff_r6;
-  int iVar8;
-  uint unaff_r8;
-  int unaff_r10;
-  int in_r12;
-  char in_CY;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr6;
-  undefined4 in_cr10;
+  undefined4 uVar1;
+  void *pvVar2;
+  UISpriteSet *__this_00;
+  uint uVar3;
+  FrUIText *__this_01;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
   
-  if (in_CY == '\0') {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  uVar3 = 0;
+  UIControlVisible::SetClip((UIControlVisible *)__this,clip_rect,method);
+  pvVar2 = __this->m_SpriteSet;
+  if (pvVar2 != (void *)0x0) {
+    while( true ) {
+      if (pvVar2 == (void *)0x0) {
+        clip_rect.m_XMin = (float)func_0x00bbf674();
+        clip_rect.m_YMin = (float)extraout_var._0_4_;
+        clip_rect.m_Width = (float)extraout_var._4_4_;
+        clip_rect.m_Height = (float)extraout_var._8_4_;
+      }
+      if (*(int *)((int)pvVar2 + 0xc) <= (int)uVar3) break;
+      pvVar2 = __this->m_SpriteSet;
+      if (pvVar2 == (void *)0x0) {
+        clip_rect.m_XMin = (float)func_0x00bbf674();
+        clip_rect.m_YMin = (float)extraout_var_00._0_4_;
+        clip_rect.m_Width = (float)extraout_var_00._4_4_;
+        clip_rect.m_Height = (float)extraout_var_00._8_4_;
+      }
+      if (*(uint *)((int)pvVar2 + 0xc) <= uVar3) {
+        uVar1 = func_0x00bc04b4();
+        clip_rect.m_XMin = (float)func_0x00bbf534(uVar1,0);
+        clip_rect.m_YMin = (float)extraout_var_01._0_4_;
+        clip_rect.m_Width = (float)extraout_var_01._4_4_;
+        clip_rect.m_Height = (float)extraout_var_01._8_4_;
+      }
+      __this_00 = *(UISpriteSet **)((int)pvVar2 + uVar3 * 4 + 0x10);
+      if (__this_00 == (UISpriteSet *)0x0) {
+        clip_rect.m_XMin = (float)func_0x00bbf674();
+        clip_rect.m_YMin = (float)extraout_var_02._0_4_;
+        clip_rect.m_Width = (float)extraout_var_02._4_4_;
+        clip_rect.m_Height = (float)extraout_var_02._8_4_;
+      }
+      UISpriteSet::SetClip(__this_00,clip_rect,method);
+      pvVar2 = __this->m_SpriteSet;
+      uVar3 = uVar3 + 1;
+    }
   }
-  uVar6 = unaff_r6 & 0xff;
-  bVar1 = (in_r2 & 0x40000000) != 0;
-  if (uVar6 < 0x90 && (uint)bVar1 <= uVar6 - 0x8f) {
-    iVar8 = ((int)method >> 0x20) * 4;
-    *(uint *)(in_r2 + unaff_r10 + unaff_r5) = uVar6;
-    uVar7 = *(undefined4 *)(iVar8 + 0xc);
-    iVar4 = unaff_r6 + (unaff_r8 >> 3);
-    *(undefined4 *)(*(int *)(iVar8 + 4) * 2) = uVar7;
-    *(int *)(in_r2 + iVar4) = iVar4;
-    *(undefined4 *)(iVar4 + in_r2) = uVar7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  __this_01 = __this->m_Text;
+  if (__this_01 == (FrUIText *)0x0) {
+    clip_rect.m_XMin = (float)func_0x00bbf674();
+    clip_rect.m_YMin = (float)extraout_var_03._0_4_;
+    clip_rect.m_Width = (float)extraout_var_03._4_4_;
+    clip_rect.m_Height = (float)extraout_var_03._8_4_;
   }
-  piVar2 = (int *)((int)((uVar6 - 0x8f) - (uint)!bVar1) >> 0x20);
-  *(int **)(in_r2 + (int)piVar2) = piVar2;
-  *(int **)((int)piVar2 * 2) = piVar2;
-  puVar3 = (uint *)(in_r2 + (in_r12 >> 0x11));
-  *puVar3 = in_r2;
-  puVar3[1] = in_r3;
-  puVar3[2] = unaff_r5;
-  piVar5 = (int *)*piVar2;
-  *piVar5 = (int)piVar5 << 2;
-  piVar5[1] = (int)(piVar2 + 2);
-  piVar5[2] = unaff_r5;
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr10);
-  coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
+  UIControlVisible::SetClip((UIControlVisible *)__this_01,clip_rect,method);
   return;
 }

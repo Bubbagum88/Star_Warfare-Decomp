@@ -2,16 +2,15 @@
 // System_String_o* ReflectionSniper__GetAnimationSuffix (ReflectionSniper_o* __this, const MethodInfo* method);
 // RVA 0x39073c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 System_String * ReflectionSniper::GetAnimationSuffix(ReflectionSniper *__this,void *method)
 
 {
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  
-  coprocessor_movefromRt(0,5,1,in_cr4,in_cr8);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72b9f == '\0') {
+    func_0x00b9583c(0x222d);
+    cRam00e72b9f = '\x01';
+  }
+  return _DAT_00e71898;
 }

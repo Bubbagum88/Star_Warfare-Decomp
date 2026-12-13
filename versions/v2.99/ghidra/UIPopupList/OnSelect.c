@@ -2,230 +2,158 @@
 // void UIPopupList__OnSelect (UIPopupList_o* __this, bool isSelected, const MethodInfo* method);
 // RVA 0x41e3f8
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00430fc8) */
-/* WARNING: Removing unreachable block (ram,0x00430fd0) */
-/* WARNING: Removing unreachable block (ram,0x00430fe4) */
 /* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIPopupList::OnSelect(UIPopupList *__this,bool isSelected,void *method)
 
 {
-  uint uVar1;
-  byte bVar2;
-  undefined4 *puVar3;
-  float fVar4;
-  float fVar5;
-  int iVar6;
-  undefined4 uVar7;
-  undefined4 uVar8;
-  int unaff_r4;
-  float fVar9;
-  undefined4 *puVar10;
-  uint unaff_r6;
-  undefined4 uVar11;
-  undefined4 uVar12;
-  UIProps_UIPropsIcon *__this_00;
-  int unaff_r11;
-  int in_r12;
-  char in_ZR;
-  uint in_fpscr;
-  uint uVar13;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr8;
-  undefined4 in_cr13;
-  float fVar14;
+  bool bVar1;
+  undefined4 uVar2;
+  TweenColor *pTVar3;
+  void *method_00;
+  UnityEngine_Object *x;
+  void *pvVar4;
+  UnityEngine_Component *__this_00;
+  UnityEngine_Collider *__this_01;
+  UnityEngine_GameObject *pUVar5;
+  uint uVar6;
+  uint uVar7;
+  float delay;
+  undefined1 in_q0 [16];
   undefined1 extraout_var [12];
-  UnityEngine_Rect value;
   undefined1 extraout_var_00 [12];
   undefined1 extraout_var_01 [12];
-  UnityEngine_Rect value_00;
   undefined1 extraout_var_02 [12];
-  float unaff_s16;
-  undefined4 in_stack_00000024;
-  undefined4 *in_stack_0000002c;
-  undefined4 *in_stack_00000030;
-  undefined4 uStack000000e4;
-  undefined4 in_stack_000000e8;
-  undefined4 in_stack_000000ec;
-  float in_stack_000000f0;
-  UIControl UStack000000f4;
-  void *in_stack_00000128;
-  void *in_stack_0000012c;
-  float in_stack_00000130;
-  undefined4 uStack00000134;
-  float in_stack_00000138;
-  float in_stack_0000013c;
-  float in_stack_00000140;
-  UIControl UStack00000144;
-  void *in_stack_00000178;
-  void *in_stack_0000017c;
-  float in_stack_00000180;
-  UIControl UStack00000184;
-  undefined4 *in_stack_000002e4;
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Color UVar8;
+  undefined1 extraout_var_04 [12];
+  undefined1 extraout_var_05 [12];
+  undefined1 extraout_var_06 [12];
+  undefined1 extraout_var_07 [12];
+  undefined1 extraout_var_08 [12];
+  undefined1 extraout_var_09 [12];
+  undefined1 extraout_var_10 [12];
+  undefined4 extraout_s4;
+  UnityEngine_Color color;
+  undefined1 auStack_34 [16];
   
-  if (in_ZR != '\0') {
-    iVar6 = (int)unaff_r6 >> (unaff_r6 >> 0xf & 0xff);
-    *(int *)((uint)isSelected << 0x14) = iVar6;
-    coprocessor_moveto(0,0,0,iVar6,in_cr8,in_cr4);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72df3 == '\0') {
+    in_q0._0_4_ = func_0x00b9583c(0x2ddc);
+    in_q0._4_12_ = extraout_var;
+    cRam00e72df3 = '\x01';
   }
-  coprocessor_function(0,1,0,in_cr0,in_cr13,in_cr0);
-  __this_00 = (UIProps_UIPropsIcon *)(UIProps::CreateBG + 6);
-  fVar9 = (float)(int)*(short *)(unaff_r4 + in_r12 * 0x10);
-  puVar3 = (undefined4 *)0xec410b11;
-  puVar10 = (undefined4 *)0xe3447040;
-  fVar4 = fVar9;
-  do {
-    uVar7 = *in_stack_000002e4;
-    uVar8 = in_stack_000002e4[1];
-    uVar11 = in_stack_000002e4[2];
-    uVar12 = in_stack_000002e4[3];
-    *puVar10 = uVar7;
-    puVar10[1] = uVar8;
-    puVar10[2] = uVar11;
-    puVar10[3] = uVar12;
-    fVar4 = (float)func_0x00ae9138(puVar3,0,uVar7,uVar8,fVar4);
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
+  if (!isSelected) {
+    x = (UnityEngine_Object *)__this->mChild;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      in_q0._0_4_ = func_0x00ba83b8();
+      in_q0._4_12_ = extraout_var_00;
     }
-    UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x154),__this_00);
-    *(undefined4 *)(unaff_r11 + -0x88) = UStack00000144.m_Rect.m_XMin;
-    *(float *)(unaff_r11 + -0x84) = UStack00000144.m_Rect.m_YMin;
-    *(float *)(unaff_r11 + -0x80) = UStack00000144.m_Rect.m_Width;
-    *(float *)(unaff_r11 + -0x7c) = UStack00000144.m_Rect.m_Height;
-    uVar7 = func_0x00ae9298((undefined4 *)(unaff_r11 + -0x88),0);
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
-    }
-    UIControl::get_Rect(&UStack00000144,__this_00);
-    *(undefined4 *)(unaff_r11 + -0x98) = UStack00000144.klass;
-    *(void **)(unaff_r11 + -0x94) = UStack00000144.monitor;
-    *(void **)(unaff_r11 + -0x90) = UStack00000144.m_Parent;
-    *(int *)(unaff_r11 + -0x8c) = UStack00000144.m_Id;
-    uVar8 = func_0x00ae92b8((undefined4 *)(unaff_r11 + -0x98),0);
-    in_stack_00000140 = 0.0;
-    in_stack_0000013c = 0.0;
-    in_stack_00000138 = 0.0;
-    uStack00000134 = (void *)0x0;
-    value.m_XMin = (float)func_0x00ae90c0(&uStack00000134,in_stack_00000024,fVar4 + unaff_s16,uVar7,
-                                          uVar8);
-    value.m_YMin = (float)extraout_var._0_4_;
-    value.m_Width = (float)extraout_var._4_4_;
-    value.m_Height = (float)extraout_var._8_4_;
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      value.m_XMin = (float)func_0x00bbf674();
-      value.m_YMin = (float)extraout_var_00._0_4_;
-      value.m_Width = (float)extraout_var_00._4_4_;
-      value.m_Height = (float)extraout_var_00._8_4_;
-    }
-    fVar4 = in_stack_00000140;
-    UIProps.UIPropsIcon::set_Rect(__this_00,value,uStack00000134);
-    do {
-      if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-        func_0x00bbf674();
+    bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar1) {
+      pvVar4 = __this->mLabelList;
+      if (pvVar4 == (void *)0x0) {
+        in_q0._0_4_ = func_0x00bbf674();
+        in_q0._4_12_ = extraout_var_01;
       }
-      UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x124),__this_00);
-      *(undefined4 *)(unaff_r11 + -0xa8) = UStack000000f4.m_ClipRect.m_Height;
-      *(void **)(unaff_r11 + -0xa4) = in_stack_00000128;
-      *(void **)(unaff_r11 + -0xa0) = in_stack_0000012c;
-      *(float *)(unaff_r11 + -0x9c) = in_stack_00000130;
-      fVar5 = (float)func_0x00ae9138((undefined4 *)(unaff_r11 + -0xa8),0,
-                                     UStack000000f4.m_ClipRect.m_Height,in_stack_00000128,fVar4);
-      fVar14 = (float)VectorSignedToFloat(0x1e - *(int *)((int)fVar9 + 0x48),
-                                          (byte)(in_fpscr >> 0x16) & 3);
-      uVar1 = in_fpscr & 0xfffffff | (uint)(fVar5 == fVar14) << 0x1e;
-      uVar13 = uVar1 | (uint)(fVar14 <= fVar5) << 0x1d;
-      if (!(bool)((byte)(uVar13 >> 0x1d) & 1) || SUB41(uVar1 >> 0x1e,0)) {
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          func_0x00bbf674();
+      System.Collections.Generic.List<WhoKillsWho>::Clear(pvVar4,_DAT_00e69720);
+      set_handleEvents(__this,false,method_00);
+      pUVar5 = __this->mChild;
+      if (__this->isAnimated == false) {
+        if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+          func_0x00ba83b8();
         }
-        UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x114),__this_00);
-        *(undefined4 *)(unaff_r11 + -0xb8) = UStack000000f4._32_4_;
-        *(float *)(unaff_r11 + -0xb4) = UStack000000f4.m_ClipRect.m_XMin;
-        *(float *)(unaff_r11 + -0xb0) = UStack000000f4.m_ClipRect.m_YMin;
-        *(float *)(unaff_r11 + -0xac) = UStack000000f4.m_ClipRect.m_Width;
-        uVar7 = func_0x00ae9118((undefined4 *)(unaff_r11 + -0xb8),0);
-        iVar6 = *(int *)((int)fVar9 + 0x48);
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          func_0x00bbf674();
+        UnityEngine.Object::Destroy((void *)0x0,(UnityEngine_Object *)pUVar5,(void *)0x0);
+      }
+      else {
+        if (pUVar5 == (UnityEngine_GameObject *)0x0) {
+          in_q0._0_4_ = func_0x00bbf674();
+          in_q0._4_12_ = extraout_var_02;
         }
-        UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x104),__this_00);
-        *(undefined4 *)(unaff_r11 + -200) = UStack000000f4.m_Rect.m_XMin;
-        *(float *)(unaff_r11 + -0xc4) = UStack000000f4.m_Rect.m_YMin;
-        *(float *)(unaff_r11 + -0xc0) = UStack000000f4.m_Rect.m_Width;
-        *(float *)(unaff_r11 + -0xbc) = UStack000000f4.m_Rect.m_Height;
-        uVar8 = func_0x00ae9298((undefined4 *)(unaff_r11 + -200),0);
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          func_0x00bbf674();
+        pvVar4 = UnityEngine.GameObject::GetComponentsInChildren<Collider>(pUVar5,_DAT_00e69120);
+        if (pvVar4 == (void *)0x0) {
+          in_q0._0_4_ = func_0x00bbf674();
+          in_q0._4_12_ = extraout_var_03;
         }
-        UIControl::get_Rect(&UStack000000f4,__this_00);
-        *(undefined4 *)(unaff_r11 + -0xd8) = UStack000000f4.klass;
-        *(void **)(unaff_r11 + -0xd4) = UStack000000f4.monitor;
-        *(void **)(unaff_r11 + -0xd0) = UStack000000f4.m_Parent;
-        *(int *)(unaff_r11 + -0xcc) = UStack000000f4.m_Id;
-        uVar11 = func_0x00ae92b8((undefined4 *)(unaff_r11 + -0xd8),0);
-        uVar12 = VectorSignedToFloat(0x1e - iVar6,(byte)(uVar13 >> 0x16) & 3);
-        in_stack_000000f0 = 0.0;
-        in_stack_000000ec = 0;
-        in_stack_000000e8 = 0;
-        uStack000000e4 = (void *)0x0;
-        value_00.m_XMin = (float)func_0x00ae90c0(&uStack000000e4,uVar7,uVar12,uVar8,uVar11);
-        value_00.m_YMin = (float)extraout_var_01._0_4_;
-        value_00.m_Width = (float)extraout_var_01._4_4_;
-        value_00.m_Height = (float)extraout_var_01._8_4_;
-        if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-          value_00.m_XMin = (float)func_0x00bbf674();
-          value_00.m_YMin = (float)extraout_var_02._0_4_;
-          value_00.m_Width = (float)extraout_var_02._4_4_;
-          value_00.m_Height = (float)extraout_var_02._8_4_;
+        uVar6 = *(uint *)((int)pvVar4 + 0xc);
+        if (0 < (int)uVar6) {
+          uVar7 = 0;
+          do {
+            if (pvVar4 == (void *)0x0) {
+              func_0x00bbf674();
+            }
+            if (*(uint *)((int)pvVar4 + 0xc) <= uVar7) {
+              uVar2 = func_0x00bc04b4();
+              func_0x00bbf534(uVar2,0);
+            }
+            __this_00 = *(UnityEngine_Component **)((int)pvVar4 + uVar7 * 4 + 0x10);
+            if (__this_00 == (UnityEngine_Component *)0x0) {
+              func_0x00bbf674();
+            }
+            UVar8 = UIWidget::get_color((UIWidget *)auStack_34,__this_00);
+            if (__this_00 == (UnityEngine_Component *)0x0) {
+              UVar8.r = (float)func_0x00bbf674();
+              UVar8.g = (float)extraout_var_04._0_4_;
+              UVar8.b = (float)extraout_var_04._4_4_;
+              UVar8.a = (float)extraout_var_04._8_4_;
+            }
+            pUVar5 = UnityEngine.Component::get_gameObject(__this_00,(void *)0x0);
+            color.b = UVar8.a;
+            color.a = (float)extraout_s4;
+            color.r = UVar8.g;
+            color.g = UVar8.b;
+            in_q0._8_8_ = UVar8._8_8_;
+            in_q0._0_8_ = UVar8._0_8_ & 0xffffffff;
+            pTVar3 = TweenColor::Begin((void *)0x0,pUVar5,UVar8.r,color,(void *)0x3e19999a);
+            if (pTVar3 == (TweenColor *)0x0) {
+              in_q0._0_4_ = func_0x00bbf674();
+              in_q0._4_12_ = extraout_var_05;
+            }
+            uVar7 = uVar7 + 1;
+            pTVar3->method = 2;
+          } while (uVar6 != uVar7);
         }
-        fVar4 = in_stack_000000f0;
-        UIProps.UIPropsIcon::set_Rect(__this_00,value_00,uStack000000e4);
+        pUVar5 = __this->mChild;
+        if (pUVar5 == (UnityEngine_GameObject *)0x0) {
+          in_q0._0_4_ = func_0x00bbf674();
+          in_q0._4_12_ = extraout_var_06;
+        }
+        pvVar4 = UnityEngine.GameObject::GetComponentsInChildren<Collider>(pUVar5,_DAT_00e69724);
+        if (pvVar4 == (void *)0x0) {
+          in_q0._0_4_ = func_0x00bbf674();
+          in_q0._4_12_ = extraout_var_07;
+        }
+        delay = in_q0._0_4_;
+        uVar6 = *(uint *)((int)pvVar4 + 0xc);
+        if (0 < (int)uVar6) {
+          uVar7 = 0;
+          do {
+            if (pvVar4 == (void *)0x0) {
+              in_q0._0_4_ = func_0x00bbf674();
+              in_q0._4_12_ = extraout_var_08;
+            }
+            if (*(uint *)((int)pvVar4 + 0xc) <= uVar7) {
+              uVar2 = func_0x00bc04b4();
+              in_q0._0_4_ = func_0x00bbf534(uVar2,0);
+              in_q0._4_12_ = extraout_var_09;
+            }
+            __this_01 = *(UnityEngine_Collider **)((int)pvVar4 + uVar7 * 4 + 0x10);
+            if (__this_01 == (UnityEngine_Collider *)0x0) {
+              in_q0._0_4_ = func_0x00bbf674();
+              in_q0._4_12_ = extraout_var_10;
+            }
+            UnityEngine.Collider::set_enabled(__this_01,false,(void *)0x0);
+            delay = in_q0._0_4_;
+            uVar7 = uVar7 + 1;
+          } while (uVar6 != uVar7);
+        }
+        UpdateManager::AddDestroy
+                  ((void *)0x0,(UnityEngine_Object *)__this->mChild,delay,(void *)0x3e19999a);
       }
-      if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-        func_0x00bbf674();
-      }
-      UIControl::set_Visible((UIControl *)__this_00,true,(void *)0x0);
-      iVar6 = func_0x0097fc68(unaff_r11 + -0x48,*in_stack_00000030);
-      if (iVar6 == 0) {
-        func_0x0097fc48(unaff_r11 + -0x48,_DAT_00e69750);
-        return;
-      }
-      __this_00 = (UIProps_UIPropsIcon *)func_0x0097fd2c(unaff_r11 + -0x48,*in_stack_0000002c);
-      if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-        func_0x00bbf674();
-      }
-      UIControl::get_Rect(&UStack00000184,__this_00);
-      *(undefined4 *)(unaff_r11 + -0x58) = UStack00000184.klass;
-      *(void **)(unaff_r11 + -0x54) = UStack00000184.monitor;
-      *(void **)(unaff_r11 + -0x50) = UStack00000184.m_Parent;
-      *(int *)(unaff_r11 + -0x4c) = UStack00000184.m_Id;
-      fVar5 = (float)func_0x00ae9138((undefined4 *)(unaff_r11 + -0x58),0);
-      fVar14 = (float)VectorSignedToFloat(0x1e - *(int *)((int)fVar9 + 0x48),
-                                          (byte)(uVar13 >> 0x16) & 3);
-      uVar1 = uVar13 & 0xfffffff | (uint)(fVar5 < fVar14) << 0x1f | (uint)(fVar5 == fVar14) << 0x1e;
-      in_fpscr = uVar1 | (uint)(NAN(fVar5) || NAN(fVar14)) << 0x1c;
-      bVar2 = (byte)(uVar1 >> 0x18);
-    } while ((bool)(bVar2 >> 6 & 1) || bVar2 >> 7 != ((byte)(in_fpscr >> 0x1c) & 1));
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
+      __this->mChild = (UnityEngine_GameObject *)0x0;
+      __this->mBackground = (UISprite *)0x0;
+      __this->mHighlight = (UISprite *)0x0;
     }
-    UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x174),__this_00);
-    *(undefined4 *)(unaff_r11 + -0x68) = UStack00000144.m_ClipRect.m_Height;
-    *(void **)(unaff_r11 + -100) = in_stack_00000178;
-    *(void **)(unaff_r11 + -0x60) = in_stack_0000017c;
-    *(float *)(unaff_r11 + -0x5c) = in_stack_00000180;
-    in_stack_00000024 = func_0x00ae9118((undefined4 *)(unaff_r11 + -0x68),0);
-    if (__this_00 == (UIProps_UIPropsIcon *)0x0) {
-      func_0x00bbf674();
-    }
-    UIControl::get_Rect((UIControl *)((int)register0x00000054 + 0x164),__this_00);
-    puVar3 = (undefined4 *)(unaff_r11 + -0x78);
-    in_stack_000002e4 = (undefined4 *)((int)register0x00000054 + 0x164);
-    puVar10 = puVar3;
-  } while( true );
+  }
+  return;
 }

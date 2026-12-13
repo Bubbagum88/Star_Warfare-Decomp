@@ -7,5 +7,13 @@
 void InGameUIScript::StartLoading(InGameUIScript *__this,byte mode,int nMax,void *method)
 
 {
+  Res2DManager *__this_00;
+  
+  __this_00 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (Res2DManager *)0x0) {
+    func_0x00bbf674();
+  }
+  Res2DManager::LoadResInit(__this_00,mode,nMax,(void *)0x0);
+  UIStateManager::FrGoToPhase((UIStateManager *)__this,1,false,true,false,(void *)0x0);
   return;
 }

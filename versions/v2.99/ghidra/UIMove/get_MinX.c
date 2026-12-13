@@ -2,6 +2,12 @@
 // float UIMove__get_MinX (UIMove_o* __this, const MethodInfo* method);
 // RVA 0x414f34
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    No pcode could be generated at address: r0x00425510
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float UIMove::get_MinX(UIMove *__this,void *method)
+
+{
+  float in_s0;
+  
+  return in_s0;
+}

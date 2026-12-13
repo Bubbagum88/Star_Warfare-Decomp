@@ -2,22 +2,51 @@
 // void AdvancedGrenadeLauncher___ctor (AdvancedGrenadeLauncher_o* __this, const MethodInfo* method);
 // RVA 0x3d4354
 
+/* WARNING: Removing unreachable block (ram,0x0018dd54) */
+/* WARNING: Removing unreachable block (ram,0x0018dd5c) */
+/* WARNING: Removing unreachable block (ram,0x0018dd60) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void AdvancedGrenadeLauncher::_ctor(AdvancedGrenadeLauncher *__this,void *method)
 
 {
-  int in_r2;
-  undefined4 *in_r3;
-  int unaff_r4;
-  int unaff_r6;
+  float extraout_r0;
+  Timer *__this_00;
+  TimerInfo *pTVar1;
+  float fVar2;
   
-  *(char *)((int)in_r3 + 2) = (char)unaff_r4;
-  *(char *)(in_r2 + 0xc) = (char)unaff_r4;
-  *(undefined1 *)(unaff_r6 + 10) = 0;
-  *(char *)((int)method + 9) = (char)(unaff_r4 << 4);
-                    /* WARNING: Could not recover jumptable at 0x003e4b2e. Too many branches */
-                    /* WARNING: Treating indirect jump as call */
-  (*(code *)in_r3[4])((unaff_r4 << 6) >> 0x20,method,*in_r3,in_r3[1]);
+  if (cRam00e72c96 == '\0') {
+    func_0x00b9583c(100);
+    cRam00e72c96 = '\x01';
+  }
+  __this->rocketFlySpeed = 20.0;
+  __this->poisonZoneInterval = 5.0;
+  __this->poisonZoneTime = 4.0;
+  __this->trackRange = 8.0;
+  __this->trackSpeed = 10.0;
+  __this->trackChance = 0x1e;
+  Weapon::_ctor((Weapon *)__this,(void *)0x0);
+  __this->maxCapacity = 9999;
+  Weapon::set_IsSelectedForBattle((Weapon *)__this,false,(void *)0x0);
+  __this_00 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->poisonZoneTimer = __this_00;
+  fVar2 = __this->poisonZoneInterval;
+  if (__this_00 == (Timer *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar1 = __this_00->info;
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  if (pTVar1 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar1->lastDoTime = extraout_r0;
+  pTVar1 = __this_00->info;
+  if (pTVar1 == (TimerInfo *)0x0) {
+    func_0x00bbf674();
+  }
+  pTVar1->interval = fVar2;
+  __this_00->start = true;
   return;
 }

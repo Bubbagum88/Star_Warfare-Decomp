@@ -2,30 +2,45 @@
 // int32_t UnitUI__GetModuleCount (UnitUI_o* __this, int32_t aIndex, int32_t fIndex, const MethodInfo* method);
 // RVA 0x2b1dd4
 
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int UnitUI::GetModuleCount(UnitUI *__this,int aIndex,int fIndex,void *method)
 
 {
   undefined4 uVar1;
-  int extraout_r0;
-  int *index;
-  int unaff_r4;
-  void *unaff_r8;
-  MImage *unaff_r9;
+  int iVar2;
+  uint uVar3;
+  int fIndex_00;
+  Frame *pFVar4;
+  void *pvVar5;
+  Anim *pAVar6;
   
-  uVar1 = func_0x00bc04b4(0xe3a03000);
-  func_0x00bbf534(uVar1,0);
-  index = *(int **)(unaff_r4 + 0x10);
-  if (index != (int *)0x0) {
-    if (((uint)*(byte *)(_DAT_00e65d64 + 0xac) <= (uint)*(byte *)(*index + 0xac)) &&
-       (*(int *)(*(int *)(*index + 0x58) + (uint)*(byte *)(_DAT_00e65d64 + 0xac) * 4 + -4) ==
-        _DAT_00e65d64)) goto LAB_002c234c;
+  pAVar6 = __this->vAnim;
+  if (pAVar6 == (Anim *)0x0) {
+    func_0x00bbf674();
   }
-  func_0x00bbf674();
-  index = (int *)0x0;
-LAB_002c234c:
-  MImage::GetSize(unaff_r9,(int)index,unaff_r8);
-  return extraout_r0;
+  iVar2 = Anim::GetLength(pAVar6,aIndex,(void *)0x0);
+  func_0x00112ae4(fIndex,iVar2);
+  pAVar6 = __this->vAnim;
+  if (pAVar6 == (Anim *)0x0) {
+    func_0x00bbf674();
+  }
+  uVar3 = Anim::GetIndex(pAVar6,aIndex,fIndex_00,(void *)0x0);
+  pFVar4 = __this->vFrame;
+  if (pFVar4 == (Frame *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar5 = pFVar4->sData;
+  if (pvVar5 == (void *)0x0) {
+    func_0x00bbf674(pFVar4,uVar3,0);
+  }
+  if (*(uint *)((int)pvVar5 + 0xc) <= uVar3) {
+    uVar1 = func_0x00bc04b4();
+    func_0x00bbf534(uVar1,0);
+  }
+  iVar2 = *(int *)((int)pvVar5 + uVar3 * 4 + 0x10);
+  if (iVar2 == 0) {
+    func_0x00bbf674();
+  }
+  return *(int *)(iVar2 + 0xc);
 }

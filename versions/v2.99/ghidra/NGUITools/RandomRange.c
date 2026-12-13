@@ -2,22 +2,28 @@
 // int32_t NGUITools__RandomRange (Il2CppObject* __this, int32_t min, int32_t max, const MethodInfo* method);
 // RVA 0x2e625c
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int NGUITools::RandomRange(void *__this,int min,int max,void *method)
 
 {
-  uint unaff_r6;
+  code *pcVar1;
+  undefined4 uVar2;
+  int iVar3;
   
-  *(short *)(((int)unaff_r6 >> 2) + 8) = (short)__this;
-  *(void **)(((int)unaff_r6 >> 2) + 0x38) = __this;
-  if ((unaff_r6 & 0x3fffffff) == 0) {
-    uRam00000000 = (short)method;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (min == max) {
+    return min;
   }
-  ((undefined2 *)(unaff_r6 * 4))[1] = (short)(unaff_r6 << 2);
-  *(undefined2 *)(unaff_r6 * 4) = (short)__this;
-  return 0;
+  if (pcRam00e75ce8 == (code *)0x0) {
+    pcVar1 = (code *)func_0x00bebd04(&UNK_00c4a203,min,0,0);
+    if (pcVar1 == (code *)0x0) {
+      uVar2 = func_0x00bc07f0(&UNK_00c4a203);
+      func_0x00bbf534(uVar2,0);
+    }
+    pcRam00e75ce8 = pcVar1;
+  }
+                    /* WARNING: Could not recover jumptable at 0x00ae8c08. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  iVar3 = (*pcRam00e75ce8)(min,max + 1);
+  return iVar3;
 }

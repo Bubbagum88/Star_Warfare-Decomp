@@ -2,18 +2,16 @@
 // void TrackingGun__Attack (TrackingGun_o* __this, float deltaTime, const MethodInfo* method);
 // RVA 0x196550
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void TrackingGun::Attack(TrackingGun *__this,float deltaTime,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
+  float extraout_r0;
   
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UnityEngine.Time::get_time((void *)0x0,(void *)0x0);
+  __this->lastAttackTime = extraout_r0;
+  Weapon::SetLastAttackTimeShared((Weapon *)__this,(void *)0x0);
+  __this->attacked = false;
+  return;
 }

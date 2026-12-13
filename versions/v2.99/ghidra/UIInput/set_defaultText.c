@@ -2,26 +2,43 @@
 // void UIInput__set_defaultText (UIInput_o* __this, System_String_o* value, const MethodInfo* method);
 // RVA 0x401e60
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIInput::set_defaultText(UIInput *__this,System_String *value,void *method)
 
 {
-  int unaff_r6;
-  char in_OV;
-  undefined4 in_cr0;
-  undefined4 in_cr14;
-  undefined1 auStack_90 [128];
+  bool bVar1;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *method_00;
+  System_String *b;
+  UILabel *pUVar2;
+  System_String *a;
   
-  coprocessor_load(0,in_cr0,auStack_90 + 0x80);
-  if (in_OV == '\0') {
-    coprocessor_loadlong(0xb,in_cr14,0xe59054);
-    *(undefined1 *)&value->klass = 0;
-    *(undefined1 *)(unaff_r6 >> 2) = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72d53 == '\0') {
+    func_0x00b9583c(0x2cfc);
+    cRam00e72d53 = '\x01';
   }
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar2 = __this->label;
+  if (pUVar2 == (UILabel *)0x0) {
+    func_0x00bbf674();
+  }
+  b = __this->mDefaultText;
+  a = pUVar2->mText;
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = System.String::op_Equality((void *)0x0,a,b,(void *)0x0);
+  if (bVar1) {
+    pUVar2 = __this->label;
+    method_00 = extraout_r2;
+    if (pUVar2 == (UILabel *)0x0) {
+      func_0x00bbf674();
+      method_00 = extraout_r2_00;
+    }
+    UILabel::set_text(pUVar2,value,method_00);
+  }
+  __this->mDefaultText = value;
+  return;
 }

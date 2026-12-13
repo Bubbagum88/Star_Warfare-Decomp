@@ -2,12 +2,10 @@
 // int32_t EnemySpawnInfo__get_Count (EnemySpawnInfo_o* __this, const MethodInfo* method);
 // RVA 0x22cd64
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int EnemySpawnInfo::get_Count(EnemySpawnInfo *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this-><Count>k__BackingField;
 }

@@ -2,6 +2,11 @@
 // void UINumeric__set_SpacingOffsetX (UINumeric_o* __this, float value, const MethodInfo* method);
 // RVA 0x41609c
 
-// decompile failed: Low-level Error: Bad instruction count exceeded:
-    ...
-    Instruction at (ram,0x0042693c) overlaps instruction at (ram,0x0042693a)
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumeric::set_SpacingOffsetX(UINumeric *__this,float value,void *method)
+
+{
+  __this->m_spacingOffsetX = (float)method;
+  return;
+}

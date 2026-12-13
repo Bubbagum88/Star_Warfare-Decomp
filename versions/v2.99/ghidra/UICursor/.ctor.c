@@ -2,50 +2,18 @@
 // void UICursor___ctor (UICursor_o* __this, const MethodInfo* method);
 // RVA 0x4a6544
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UICursor::_ctor(UICursor *__this,void *method)
 
 {
-  uint uVar1;
-  undefined4 uVar2;
-  int iVar3;
-  UISpriteSet *__this_00;
-  uint uVar4;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr7;
-  
-  *(undefined1 *)((int)__this >> 0x20) = 0;
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  uVar1 = coprocessor_movefromRt(0,7,0,in_cr1,in_cr7);
-  uVar1 = uVar1 << 0x18 | (uVar1 >> 8 & 0xff) << 0x10 | (uVar1 >> 0x10 & 0xff) << 8 | uVar1 >> 0x18;
-  iVar3 = *(int *)(uVar1 + 0x34);
-  if (iVar3 == 0) {
-    return;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
   }
-  uVar4 = 0;
-  while( true ) {
-    if (iVar3 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(int *)(iVar3 + 0xc) <= (int)uVar4) break;
-    iVar3 = *(int *)(uVar1 + 0x34);
-    if (iVar3 == 0) {
-      func_0x00bbf674();
-    }
-    if (*(uint *)(iVar3 + 0xc) <= uVar4) {
-      uVar2 = func_0x00bc04b4();
-      func_0x00bbf534(uVar2,0);
-    }
-    __this_00 = *(UISpriteSet **)(iVar3 + uVar4 * 4 + 0x10);
-    if (__this_00 == (UISpriteSet *)0x0) {
-      func_0x00bbf674();
-    }
-    UISpriteSet::SetScaleWithInt(__this_00,SUB41(method,0),(void *)0x0);
-    iVar3 = *(int *)(uVar1 + 0x34);
-    uVar4 = uVar4 + 1;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
   return;
 }

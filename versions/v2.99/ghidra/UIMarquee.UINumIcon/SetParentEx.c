@@ -2,12 +2,18 @@
 // void UIMarquee_UINumIcon__SetParentEx (UIMarquee_UINumIcon_o* __this, UIContainer_o* parent, const MethodInfo* method);
 // RVA 0x4142b8
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIMarquee.UINumIcon::SetParentEx(UIMarquee_UINumIcon *__this,void *parent,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIImage *__this_00;
+  
+  __this_00 = __this->m_background;
+  if (__this_00 == (UIImage *)0x0) {
+    func_0x00bbf674();
+  }
+  UIControl::SetParent((UIControl *)__this_00,parent,(void *)0x0);
+  __this->m_Parent = parent;
+  return;
 }

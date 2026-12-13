@@ -2,7 +2,7 @@
 // System_IAsyncResult_o* UIEventListener_KeyCodeDelegate__BeginInvoke (UIEventListener_KeyCodeDelegate_o* __this, UnityEngine_GameObject_o* go, int32_t key, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x4b95d4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIEventListener.KeyCodeDelegate::BeginInvoke
@@ -11,14 +11,20 @@ void * UIEventListener.KeyCodeDelegate::BeginInvoke
 
 {
   void *pvVar1;
-  int unaff_r6;
-  undefined4 unaff_r8;
+  UnityEngine_GameObject *pUStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  int iStack_1c;
   
-  *(undefined2 *)&callback->klass = 0;
-  *(int *)(unaff_r6 + -0x1c) = (int)callback << 2;
-  pvVar1 = callback[1].m_target;
-  *(System_AsyncCallback **)(unaff_r6 + -100) = callback;
-  *(undefined4 *)((int)pvVar1 + 0x50) = unaff_r8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  iStack_1c = key;
+  if (cRam00e72f78 == '\0') {
+    func_0x00b9583c(0x1759);
+    cRam00e72f78 = '\x01';
+  }
+  uStack_20 = 0;
+  uStack_24 = 0;
+  pUStack_28 = go;
+  uStack_24 = func_0x00bcd24c(_DAT_00e64554,&iStack_1c);
+  pvVar1 = (void *)func_0x00ba2278(__this,&pUStack_28,callback,object);
+  return pvVar1;
 }

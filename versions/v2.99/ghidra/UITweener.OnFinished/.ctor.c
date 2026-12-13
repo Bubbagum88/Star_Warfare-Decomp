@@ -8,35 +8,8 @@ void UITweener.OnFinished::_ctor
                (UITweener_OnFinished *__this,void *object,void *method,void *method_3)
 
 {
-  ushort uVar1;
-  uint uVar2;
-  byte *pbVar3;
-  undefined4 uVar4;
-  int iVar5;
-  int unaff_r7;
-  uint unaff_r8;
-  int unaff_pc;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr13;
-  undefined4 in_cr14;
-  
-  coprocessor_moveto(10,1,0,object,in_cr0,in_cr13);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x40);
-  coprocessor_movefromRt(10,5,0,in_cr4,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr6);
-  uVar1 = *(ushort *)((int)((int)&__this->klass + 1) * 2);
-  uVar4 = coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_moveto(10,1,0,uVar4,in_cr0,in_cr0);
-  coprocessor_load(0,in_cr0,unaff_pc + 0x14);
-  coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  coprocessor_movefromRt(0xf,0,0,in_cr0,in_cr14);
-  iVar5 = *(int *)((int)method + (0x40 - (uint)uVar1));
-  uVar2 = iVar5 + ((int)method + (unaff_r7 - (uint)uVar1) & unaff_r8 >> 3) * 0x100000;
-  pbVar3 = (byte *)(uVar2 >> 8);
-  *pbVar3 = (byte)uVar2 & (byte)(((iVar5 << 1) >> 0x20) << 6);
-  *(byte **)((int)pbVar3 * 2) = pbVar3;
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
   return;
 }

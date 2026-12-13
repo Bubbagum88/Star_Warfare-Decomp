@@ -2,12 +2,10 @@
 // uint8_t Lobby__get_WinCondition (Lobby_o* __this, const MethodInfo* method);
 // RVA 0x20ab54
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 byte Lobby::get_WinCondition(Lobby *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this-><WinCondition>k__BackingField;
 }

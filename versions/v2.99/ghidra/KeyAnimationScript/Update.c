@@ -2,53 +2,81 @@
 // void KeyAnimationScript__Update (KeyAnimationScript_o* __this, const MethodInfo* method);
 // RVA 0x1fc2ec
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* WARNING: Restarted to delay deadcode elimination for space: stack */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void KeyAnimationScript::Update(KeyAnimationScript *__this,void *method)
 
 {
-  short sVar1;
-  uint uVar2;
-  uint in_r2;
-  int unaff_r4;
-  uint uVar3;
-  uint uVar4;
-  uint unaff_r7;
-  int iVar5;
-  int in_r12;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
-  int in_stack_000000a0;
-  undefined1 auStack_a0 [128];
+  float extraout_r0;
+  UISprite *__this_00;
+  UnityEngine_Material *pUVar1;
+  undefined4 uVar2;
+  code *pcVar3;
+  undefined4 uVar4;
+  System_String *name;
+  void *pvVar5;
+  int iVar6;
+  uint uVar7;
+  float fVar8;
   
-  uVar3 = LagPosition::OnEnable >> 1;
-  if (in_r12 + (unaff_r4 >> 1) * 0x100000 != 0) {
-    coprocessor_moveto(10,1,0,in_r2 >> 8,in_cr8,in_cr0);
-    coprocessor_load(0xc,in_cr8,auStack_a0 + 0x80);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72553 == '\0') {
+    func_0x00b9583c(0x1750);
+    cRam00e72553 = '\x01';
   }
-  sVar1 = *(short *)((int)method + (LagPosition::OnEnable >> 2));
-  uVar4 = (uint)sVar1;
-  *(uint *)(uVar3 + 0x5c) = uVar3;
-  iVar5 = (unaff_r7 ^ uVar3) + 0x90;
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  uVar2 = (uint)*(byte *)(in_stack_000000a0 + 0x12);
-  *(uint *)(uVar4 + 0x244) = uVar2;
-  *(uint *)(*(byte *)(uVar4 + 0xe) ^ uVar4) = uVar2;
-  uVar4 = iVar5 >> 0x18;
-  if ((uVar4 & 0x1fffffff) == 0) {
-    *(int *)(uVar4 * 8 + 0x14) = (int)*(short *)(iVar5 + uVar2 * 8);
-    iVar5 = *(int *)((unaff_r7 ^ uVar3) + 0x100);
-    *(short *)(iVar5 + 6) = sVar1 + 0x240 + (short)iVar5 * 8;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  fVar8 = __this->deltaTime;
+  UnityEngine.Time::get_deltaTime((void *)0x0,(void *)0x0);
+  fVar8 = fVar8 + extraout_r0;
+  __this->deltaTime = fVar8;
+  if (__this->frameRate < fVar8) {
+    __this->deltaTime = 0.0;
+    pvVar5 = __this->textures;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+      pvVar5 = __this->textures;
+    }
+    iVar6 = __this->currentIndex + 1;
+    __this->currentIndex = iVar6;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(int *)((int)pvVar5 + 0xc) <= iVar6) {
+      __this->currentIndex = 0;
+    }
+    __this_00 = UnityEngine.Component::GetComponent<UISprite>
+                          ((UnityEngine_Component *)__this,_DAT_00e68948);
+    if (__this_00 == (UISprite *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar1 = UnityEngine.Renderer::get_material((UnityEngine_Renderer *)__this_00,(void *)0x0);
+    pvVar5 = __this->textures;
+    uVar7 = __this->currentIndex;
+    name = __this->texturePropertyName;
+    if (pvVar5 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    if (*(uint *)((int)pvVar5 + 0xc) <= uVar7) {
+      uVar2 = func_0x00bc04b4();
+      func_0x00bbf534(uVar2,0);
+    }
+    uVar2 = *(undefined4 *)((int)pvVar5 + uVar7 * 4 + 0x10);
+    if (pUVar1 == (UnityEngine_Material *)0x0) {
+      func_0x00bbf674();
+    }
+    iVar6 = UnityEngine.Shader::PropertyToID((void *)0x0,name,(void *)0x0);
+    if (pcRam00e74f08 == (code *)0x0) {
+      pcVar3 = (code *)func_0x00bebd04(&UNK_00c47305);
+      if (pcVar3 == (code *)0x0) {
+        uVar4 = func_0x00bc07f0(&UNK_00c47305);
+        func_0x00bbf534(uVar4,0);
+      }
+      pcRam00e74f08 = pcVar3;
+    }
+                    /* WARNING: Could not recover jumptable at 0x009273dc. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+    (*pcRam00e74f08)(pUVar1,iVar6,uVar2);
+    return;
   }
-  *(uint *)(*(int *)(uVar2 * 8 + 8) + (in_r12 + (uint)*(ushort *)(uVar4 + 0x10) * 0x10000000) * 4) =
-       uVar4 << 3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

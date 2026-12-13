@@ -7,11 +7,5 @@
 void MithrilRewardsScript::Start(MithrilRewardsScript *__this,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 uVar1;
-  undefined8 in_d31;
-  
-  uVar1 = VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  VectorRoundHalvingAdd(uVar1,in_d31,2,1);
   return;
 }

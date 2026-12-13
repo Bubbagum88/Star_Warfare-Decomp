@@ -7,9 +7,6 @@
 void IK1JointAnalytic::_ctor(IK1JointAnalytic *__this,void *method)
 
 {
-  undefined4 in_cr8;
-  undefined1 uStack00000000;
-  
-  coprocessor_load(8,in_cr8,&uStack00000000);
+  __this->positionAccuracy = 0.001;
   return;
 }

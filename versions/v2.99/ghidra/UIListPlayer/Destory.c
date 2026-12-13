@@ -2,56 +2,52 @@
 // void UIListPlayer__Destory (UIListPlayer_o* __this, const MethodInfo* method);
 // RVA 0x40b368
 
+/* WARNING: Removing unreachable block (ram,0x0041b46c) */
+/* WARNING: Removing unreachable block (ram,0x0041b474) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIListPlayer::Destory(UIListPlayer *__this,void *method)
 
 {
-  uint uVar1;
+  int iVar1;
   int *piVar2;
-  int iVar3;
-  int in_r2;
-  int *in_r3;
-  int iVar4;
-  int unaff_r5;
-  undefined4 unaff_r6;
-  uint unaff_r7;
-  int unaff_r8;
-  int in_r12;
-  undefined1 *puVar5;
-  int unaff_lr;
-  undefined1 auStack_90 [128];
+  UIImage *pUVar3;
+  void *__this_00;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
   
-  puVar5 = auStack_90 + 0x80;
-  uVar1 = (uint)*(ushort *)(unaff_r7 + 0x3a);
-  do {
-    iVar3 = unaff_lr + (unaff_r8 >> 1);
-    *(int *)(iVar3 + uVar1) = unaff_r5;
-    iVar4 = (int)*(char *)(in_r2 + (int)in_r3);
-    *(uint *)(in_r12 + -4) = unaff_r7;
-    *(int *)(in_r12 + -8) = unaff_r5;
-    piVar2 = (int *)(0xa1 - unaff_r8);
-    in_r12 = in_r12 + -8;
-    *(int *)(iVar4 + -0x280) = (int)piVar2;
-    *(int **)(iVar4 + -0x27c) = piVar2;
-    *(undefined4 *)(puVar5 + -4) = 0x41ba1e;
-    *(undefined1 **)(puVar5 + -8) = puVar5;
-    *(int *)(puVar5 + -0xc) = in_r12;
-    *(int **)(puVar5 + -0x10) = (int *)(iVar4 + -0x280);
-    *(int **)(puVar5 + -0x14) = in_r3;
-    *(int *)(puVar5 + -0x18) = iVar4 << 2;
-    *(char *)(iVar3 + 5) = (char)unaff_r6;
-    unaff_r6 = *(undefined4 *)(puVar5 + 0x98);
-    *(undefined4 *)(puVar5 + -0x1c) = 0x41bd1a;
-    *(undefined1 **)(puVar5 + -0x20) = puVar5 + -0x18;
-    *(int *)(puVar5 + -0x24) = in_r12;
-    *(int **)(puVar5 + -0x28) = in_r3;
-    puVar5 = puVar5 + -0x28;
-    in_r2 = *in_r3;
-    unaff_r5 = in_r3[1];
-    unaff_r7 = (uint)uRame5900030;
-    *(int *)(unaff_lr + (int)piVar2) = unaff_lr + (int)piVar2;
-    uVar1 = 0;
-    in_r3 = piVar2;
-  } while( true );
+  if (cRam00e72d88 == '\0') {
+    func_0x00b9583c(0x2d2c);
+    method = (void *)0x1;
+    cRam00e72d88 = '\x01';
+  }
+  uStack_1c = 0;
+  uStack_20 = 0;
+  uStack_24 = 0;
+  uStack_28 = 0;
+  UIPanelX::Destory((UIPanelX *)__this,method);
+  if (__this->m_playerLst != (void *)0x0) {
+    System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator
+              (&uStack_28,__this->m_playerLst);
+    while (iVar1 = func_0x0097fc68(&uStack_28,_DAT_00e6964c), iVar1 != 0) {
+      piVar2 = (int *)func_0x0097fd2c(&uStack_28,_DAT_00e69648);
+      if (piVar2 != (int *)0x0) {
+        (**(code **)(*piVar2 + 0xec))(piVar2,*(undefined4 *)(*piVar2 + 0xf0));
+      }
+    }
+    func_0x0097fc48(&uStack_28,_DAT_00e69650);
+    __this_00 = __this->m_playerLst;
+    if (__this_00 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    System.Collections.Generic.List<WhoKillsWho>::Clear(__this_00,_DAT_00e69640);
+  }
+  pUVar3 = __this->m_decorate;
+  if (pUVar3 != (UIImage *)0x0) {
+    (**(code **)((int)pUVar3->klass + 0xec))(pUVar3,*(undefined4 *)((int)pUVar3->klass + 0xf0));
+  }
+  return;
 }

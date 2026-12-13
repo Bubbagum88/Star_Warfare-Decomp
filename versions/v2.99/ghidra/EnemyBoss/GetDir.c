@@ -2,16 +2,19 @@
 // UnityEngine_Vector3_o EnemyBoss__GetDir (EnemyBoss_o* __this, const MethodInfo* method);
 // RVA 0x2289ec
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector3 EnemyBoss::GetDir(EnemyBoss *__this,void *method)
 
 {
-  undefined1 *unaff_r4;
+  void *pvVar1;
+  UnityEngine_GameObject *pUVar2;
+  UnityEngine_Vector3 in_q0;
   
-  *(undefined1 **)((int)method + 4) = unaff_r4;
-  *unaff_r4 = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar1 = *(void **)((int)method + 0x5c);
+  pUVar2 = *(UnityEngine_GameObject **)((int)method + 0x60);
+  __this->klass = *(void **)((int)method + 0x58);
+  __this->monitor = pvVar1;
+  __this->enemyObject = pUVar2;
+  return in_q0;
 }

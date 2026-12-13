@@ -2,39 +2,27 @@
 // void NetStatisticsUIBase__PostTwitter_c__Iterator0__Reset (NetStatisticsUIBase__PostTwitter_c__Iterator0_o* __this, const MethodInfo* method);
 // RVA 0x43dfd4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetStatisticsUIBase.<PostTwitter>c__Iterator0::Reset(void *__this,void *method)
 
 {
+  System_NotSupportedException *__this_00;
   undefined4 *puVar1;
-  int *piVar2;
-  undefined4 *in_r2;
-  undefined4 in_r3;
-  int unaff_r6;
-  int unaff_r7;
-  uint unaff_r8;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  undefined1 uStack00000000;
-  int aiStack_10 [2];
+  undefined4 uStack_24;
+  System_NotSupportedException *pSStack_20;
   
-  *in_r2 = 0;
-  in_r2[1] = method;
-  in_r2[2] = in_r3;
-  in_r2[3] = __this;
-  in_r2[4] = unaff_r6;
-  in_r2[5] = unaff_r7;
-  puVar1 = (undefined4 *)((int)aiStack_10 + (unaff_r8 >> 0xe));
-  coprocessor_moveto(0,0,3,puVar1,in_cr0,in_cr8);
-  *puVar1 = *(undefined4 *)(unaff_r6 + 8);
-  piVar2 = aiStack_10 + unaff_r7 * 0x4000;
-  *piVar2 = (int)piVar2;
-  aiStack_10[unaff_r7 * 0x4000 + 1] = (int)piVar2;
-  aiStack_10[unaff_r7 * 0x4000 + 2] = (int)__this;
-  aiStack_10[unaff_r7 * 0x4000 + 3] = unaff_r6;
-  *(int *)(&uStack00000000 + unaff_r7 * 0x10000) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e81 == '\0') {
+    func_0x00b9583c(0x2b6d);
+    method = (void *)0x1;
+    cRam00e72e81 = '\x01';
+  }
+  __this_00 = (System_NotSupportedException *)func_0x00bcd2dc(_DAT_00e63650,method);
+  System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+  puVar1 = (undefined4 *)func_0x00bbf534(__this_00,_DAT_00e69034);
+  pSStack_20 = __this_00;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar1 = uStack_24;
+  return;
 }

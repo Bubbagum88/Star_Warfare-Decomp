@@ -7,6 +7,5 @@
 void MantisGotHitState::_ctor(MantisGotHitState *__this,void *method)
 
 {
-  uRam00000000 = 0;
   return;
 }

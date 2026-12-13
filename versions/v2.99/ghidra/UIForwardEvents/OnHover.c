@@ -2,30 +2,37 @@
 // void UIForwardEvents__OnHover (UIForwardEvents_o* __this, bool isOver, const MethodInfo* method);
 // RVA 0x4c0e44
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x004d10cc) */
-/* WARNING: Removing unreachable block (ram,0x004d0e30) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIForwardEvents::OnHover(UIForwardEvents *__this,bool isOver,void *method)
 
 {
-  int in_r3;
-  void *unaff_r5;
+  bool bVar1;
+  void *value;
+  UnityEngine_GameObject *__this_00;
+  UnityEngine_Object *x;
+  undefined1 uStack_19;
   
-  if (in_r3 << 2 != 0 && in_r3 << 2 < 0 == SBORROW4((int)__this,1)) {
-    *(uint *)((uint)__this >> 8) = (uint)__this >> 8;
-    software_interrupt(0x10);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (cRam00e72fab == '\0') {
+    func_0x00b9583c(0x2cca);
+    cRam00e72fab = '\x01';
   }
-  if (in_r3 << 4 == 0 || in_r3 << 4 < 0 != SBORROW4((int)__this,1)) {
-    *(short *)((int)__this * 2) = (short)__this;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (__this->onHover != false) {
+    x = (UnityEngine_Object *)__this->target;
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0);
+    if (bVar1) {
+      __this_00 = __this->target;
+      uStack_19 = isOver;
+      value = (void *)func_0x00bcd24c(_DAT_00e63798,&uStack_19);
+      if (__this_00 == (UnityEngine_GameObject *)0x0) {
+        func_0x00bbf674();
+      }
+      UnityEngine.GameObject::SendMessage(__this_00,_DAT_00e71d94,value,1,(void *)0x0);
+    }
   }
-  __this->klass = (void *)0x5;
-  __this->monitor = unaff_r5;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return;
 }

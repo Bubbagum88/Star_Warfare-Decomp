@@ -9,41 +9,48 @@ void * UserState::GetBytesFromStream(UserState *__this,System_IO_Stream *stream,
 
 {
   void *pvVar1;
-  EmptyWaitVSRebirth *__this_00;
-  void *extraout_r0;
-  void *unaff_r4;
-  undefined4 unaff_r6;
-  undefined8 uVar2;
+  int iVar2;
+  int iVar3;
+  undefined4 uVar4;
+  undefined4 *puVar5;
+  int iVar6;
+  bool bVar7;
+  longlong lVar8;
+  undefined4 uStack_3c;
+  System_IO_Stream *pSStack_38;
   
-  System.Collections.Generic.List<Renderer>::_ctor((void *)0xe2855001,stream);
-  *(undefined4 *)((int)unaff_r4 + 0x30) = 0xe2855001;
-  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65514);
-  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e68e30);
-  *(void **)((int)unaff_r4 + 0x44) = pvVar1;
-  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65518);
-  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e68e48);
-  *(void **)((int)unaff_r4 + 0x54) = pvVar1;
-  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65dcc);
-  System.Collections.Generic.List<Renderer>::_ctor(pvVar1,_DAT_00e699b4);
-  *(void **)((int)unaff_r4 + 0x58) = pvVar1;
-  __this_00 = (EmptyWaitVSRebirth *)func_0x00bcd2dc(_DAT_00e65dd0);
-  EmptyWaitVSRebirth::_ctor(__this_00,(void *)0x0);
-  *(EmptyWaitVSRebirth **)((int)unaff_r4 + 0x70) = __this_00;
-  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65dd4);
-  System.Object::_ctor(pvVar1,(void *)0x0);
-  *(undefined4 *)((int)pvVar1 + 8) = 1;
-  *(undefined4 *)((int)pvVar1 + 0xc) = unaff_r6;
-  *(undefined4 *)((int)pvVar1 + 0x10) = unaff_r6;
-  *(undefined4 *)((int)pvVar1 + 0x14) = 0xffffffff;
-  *(undefined4 *)((int)pvVar1 + 0x18) = unaff_r6;
-  *(undefined1 *)((int)pvVar1 + 0x1c) = 1;
-  *(void **)((int)unaff_r4 + 0x74) = pvVar1;
-  uVar2 = func_0x00bcd2dc(_DAT_00e65490);
-  VSBattleInformation::_ctor((VSBattleInformation *)uVar2,(void *)((ulonglong)uVar2 >> 0x20));
-  *(VSBattleInformation **)((int)unaff_r4 + 0x78) = (VSBattleInformation *)uVar2;
-  pvVar1 = (void *)func_0x00bcd2dc(_DAT_00e65dd8);
-  System.Object::_ctor(pvVar1,(void *)0x0);
-  *(void **)((int)unaff_r4 + 0x80) = pvVar1;
-  System.Object::_ctor(unaff_r4,(void *)0x0);
-  return extraout_r0;
+  if (cRam00e728ac == '\0') {
+    func_0x00b9583c(0x3016);
+    cRam00e728ac = '\x01';
+  }
+  if (stream == (System_IO_Stream *)0x0) {
+    func_0x00bbf674();
+  }
+  lVar8 = (**(code **)((int)stream->klass + 0xf4))
+                    (stream,*(undefined4 *)((int)stream->klass + 0xf8));
+  uVar4 = _DAT_00e635d8;
+  iVar6 = 0;
+  bVar7 = -1 < lVar8;
+  if ((int)((ulonglong)lVar8 >> 0x20) == 0) {
+    bVar7 = (int)lVar8 < 0;
+  }
+  if (bVar7) {
+    uVar4 = func_0x00bc0530(&UNK_00c39ff4);
+    puVar5 = (undefined4 *)func_0x00bbf534(uVar4,_DAT_00e699b0);
+    pSStack_38 = stream;
+    func_0x00111f0c(&uStack_3c,0);
+    *puVar5 = uStack_3c;
+    return puVar5;
+  }
+  func_0x00b89484(_DAT_00e635d8);
+  pvVar1 = (void *)func_0x00bd28a4(uVar4,(int)lVar8);
+  iVar2 = (**(code **)((int)stream->klass + 0xf4))
+                    (stream,*(undefined4 *)((int)stream->klass + 0xf8));
+  while ((0 < iVar2 &&
+         (iVar3 = (**(code **)((int)stream->klass + 0x134))(stream,pvVar1,iVar6,iVar2), iVar3 != 0))
+        ) {
+    iVar2 = iVar2 - iVar3;
+    iVar6 = iVar3 + iVar6;
+  }
+  return pvVar1;
 }

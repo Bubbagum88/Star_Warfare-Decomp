@@ -8,8 +8,8 @@ void UIDraggablePanel.OnDragFinished::_ctor
                (UIDraggablePanel_OnDragFinished *__this,void *object,void *method,void *method_3)
 
 {
-  undefined4 *unaff_r6;
-  
-  *unaff_r6 = object;
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
   return;
 }

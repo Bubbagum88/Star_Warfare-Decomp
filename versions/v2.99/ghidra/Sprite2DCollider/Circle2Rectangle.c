@@ -2,7 +2,6 @@
 // bool Sprite2DCollider__Circle2Rectangle (Il2CppObject* __this, Sprite2D_o* sprite1, Sprite2D_o* sprite2, UnityEngine_Vector2_o* collide_position, const MethodInfo* method);
 // RVA 0x10f488
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Sprite2DCollider::Circle2Rectangle
@@ -10,9 +9,5 @@ bool Sprite2DCollider::Circle2Rectangle
                UnityEngine_Vector2 *collide_position,void *method)
 
 {
-  uint unaff_r5;
-  
-  *(undefined1 *)(*(int *)((unaff_r5 >> 8) + 4) + 0x1e) = 0;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return false;
 }

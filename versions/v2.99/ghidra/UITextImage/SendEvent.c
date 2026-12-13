@@ -2,6 +2,7 @@
 // void UITextImage__SendEvent (UITextImage_o* __this, UIControl_o* control, int32_t command, float wparam, float lparam, const MethodInfo* method);
 // RVA 0x522e30
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UITextImage::SendEvent
@@ -9,21 +10,36 @@ void UITextImage::SendEvent
                void *method)
 
 {
-  int unaff_r4;
-  int unaff_r6;
-  undefined4 unaff_r10;
-  undefined4 in_r12;
+  int iVar1;
+  undefined4 *puVar2;
+  ushort uVar3;
+  int *piVar4;
+  undefined8 uVar5;
+  undefined4 in_stack_00000000;
   
-  do {
-    *(undefined4 *)((int)register0x00000054 + -4) = 0x532e36;
-    *(BADSPACEBASE **)((int)register0x00000054 + -8) = register0x00000054;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = in_r12;
-    *(int *)((int)register0x00000054 + -0x10) = unaff_r4;
-    *(void **)((int)register0x00000054 + -0x14) = method;
-    *(int *)((int)register0x00000054 + -0x18) = command;
-    *(undefined4 *)((int)register0x00000054 + -0xc) = unaff_r10;
-    *(char *)command = (char)method;
-    unaff_r4 = unaff_r6 << 2;
-    register0x00000054 = (BADSPACEBASE *)((int)register0x00000054 + -0x18);
-  } while( true );
+  uVar5 = CONCAT44(lparam,wparam);
+  if (cRam00e7319f == '\0') {
+    uVar5 = func_0x00b9583c(0x2ef2);
+    cRam00e7319f = '\x01';
+  }
+  piVar4 = __this->m_Parent;
+  if (piVar4 == (int *)0x0) {
+    func_0x00bbf674((int)uVar5,(int)((ulonglong)uVar5 >> 0x20));
+  }
+  iVar1 = *piVar4;
+  if (*(ushort *)(iVar1 + 0xaa) != 0) {
+    uVar3 = 0;
+    do {
+      if (*(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar3 * 8) == _DAT_00e64fec) {
+        puVar2 = (undefined4 *)
+                 (iVar1 + *(int *)(*(int *)(iVar1 + 0x4c) + (uint)uVar3 * 8 + 4) * 8 + 0xbc);
+        goto LAB_00532efc;
+      }
+      uVar3 = uVar3 + 1;
+    } while (uVar3 < *(ushort *)(iVar1 + 0xaa));
+  }
+  puVar2 = (undefined4 *)func_0x00b8bcb4(piVar4,_DAT_00e64fec,1);
+LAB_00532efc:
+  (*(code *)*puVar2)(piVar4,control,command,method,in_stack_00000000,puVar2[1]);
+  return;
 }

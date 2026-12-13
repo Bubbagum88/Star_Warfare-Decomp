@@ -2,12 +2,10 @@
 // bool SatanMachine__get_IsDoWhirlingAttackEnd (SatanMachine_o* __this, const MethodInfo* method);
 // RVA 0x1bfab4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool SatanMachine::get_IsDoWhirlingAttackEnd(SatanMachine *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this-><IsDoWhirlingAttackEnd>k__BackingField;
 }

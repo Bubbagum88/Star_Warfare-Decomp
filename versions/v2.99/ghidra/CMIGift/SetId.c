@@ -7,5 +7,6 @@
 void CMIGift::SetId(CMIGift *__this,int id,void *method)
 
 {
+  __this->m_id = id;
   return;
 }

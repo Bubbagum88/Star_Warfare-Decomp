@@ -2,24 +2,11 @@
 // void UserStateUI__UpdateBossHpPercent (UserStateUI_o* __this, float percent, const MethodInfo* method);
 // RVA 0x2c13b8
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UserStateUI::UpdateBossHpPercent(UserStateUI *__this,float percent,void *method)
 
 {
-  int in_r2;
-  uint unaff_r6;
-  undefined8 uVar1;
-  
-  if ((unaff_r6 & 0x3fffffff) != 0) {
-    *(short *)(in_r2 + unaff_r6 * 4) = (short)__this;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
-  }
-  uVar1 = func_0x00bcd2dc();
-  _ctor((UserStateUI *)uVar1,(void *)((ulonglong)uVar1 >> 0x20));
-  **(undefined4 **)(_DAT_00e65ddc + 0x50) = (UserStateUI *)uVar1;
+  __this->mBossHpPercent = (float)method;
   return;
 }

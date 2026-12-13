@@ -2,22 +2,171 @@
 // void UILocalize__Localize (UILocalize_o* __this, const MethodInfo* method);
 // RVA 0x410978
 
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UILocalize::Localize(UILocalize *__this,void *method)
 
 {
-  int in_r2;
-  undefined4 unaff_r4;
-  int unaff_r5;
-  int *unaff_r6;
+  bool bVar1;
+  Localization *__this_00;
+  UILabel *pUVar2;
+  UnityEngine_GameObject *go;
+  UIInput *__this_01;
+  void *pvVar3;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r2_01;
+  void *extraout_r2_02;
+  System_String *pSVar4;
+  UILabel *pUVar5;
+  UILabel *__this_02;
   
-  *(UILocalize **)((int)__this * 2) = __this;
-  func_0x00bbf674(0,method,*(undefined1 *)(in_r2 + 9),0xe79f0000,0xe79f0000);
-  (**(code **)(*unaff_r6 + 0x1a4))();
-  if (unaff_r5 == 0) {
+  if (cRam00e72da1 == '\0') {
+    func_0x00b9583c(0x2d3d);
+    cRam00e72da1 = '\x01';
+  }
+  __this_02 = (UILabel *)0x0;
+  __this_00 = Localization::get_instance((void *)0x0,(void *)0x0);
+  pUVar2 = (UILabel *)
+           UnityEngine.Component::GetComponent<UISprite>
+                     ((UnityEngine_Component *)__this,_DAT_00e6894c);
+  pUVar5 = (UILabel *)0x0;
+  if (pUVar2 != (UILabel *)0x0) {
+    pvVar3 = pUVar2->klass;
+    __this_02 = (UILabel *)0x0;
+    if (((uint)*(byte *)(_DAT_00e65cb0 + 0xac) <= (uint)*(byte *)((int)pvVar3 + 0xac)) &&
+       (__this_02 = pUVar2,
+       *(int *)(*(int *)((int)pvVar3 + 0x58) + (uint)*(byte *)(_DAT_00e65cb0 + 0xac) * 4 + -4) !=
+       _DAT_00e65cb0)) {
+      __this_02 = (UILabel *)0x0;
+    }
+    pUVar5 = (UILabel *)0x0;
+    if ((uint)*(byte *)(_DAT_00e65cb4 + 0xac) <= (uint)*(byte *)((int)pvVar3 + 0xac)) {
+      if (*(int *)(*(int *)((int)pvVar3 + 0x58) + (uint)*(byte *)(_DAT_00e65cb4 + 0xac) * 4 + -4) !=
+          _DAT_00e65cb4) {
+        pUVar2 = (UILabel *)0x0;
+      }
+      pUVar5 = pUVar2;
+    }
+  }
+  pSVar4 = __this->mLanguage;
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = System.String::IsNullOrEmpty((void *)0x0,pSVar4,(void *)0x0);
+  if (bVar1) {
+    pSVar4 = __this->key;
+    if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = System.String::IsNullOrEmpty((void *)0x0,pSVar4,(void *)0x0);
+    if (bVar1) {
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      bVar1 = UnityEngine.Object::op_Inequality
+                        ((void *)0x0,(UnityEngine_Object *)__this_02,(UnityEngine_Object *)0x0,
+                         (void *)0x0);
+      if (bVar1) {
+        if (__this_02 == (UILabel *)0x0) {
+          func_0x00bbf674();
+        }
+        __this->key = __this_02->mText;
+      }
+    }
+  }
+  pSVar4 = __this->key;
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = System.String::IsNullOrEmpty((void *)0x0,pSVar4,(void *)0x0);
+  if (bVar1) {
+    if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    pSVar4 = (System_String *)**(undefined4 **)(_DAT_00e6359c + 0x50);
+  }
+  else {
+    pSVar4 = __this->key;
+    if (__this_00 == (Localization *)0x0) {
+      func_0x00bbf674();
+    }
+    pSVar4 = Localization::Get(__this_00,pSVar4,(void *)0x0);
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)__this_02,(UnityEngine_Object *)0x0,
+                     (void *)0x0);
+  if (bVar1) {
+    if (__this_02 == (UILabel *)0x0) {
+      func_0x00bbf674();
+    }
+    go = UnityEngine.Component::get_gameObject((UnityEngine_Component *)__this_02,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    __this_01 = NGUITools::FindInParents<UIInput>((void *)0x0,go,_DAT_00e69670);
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)__this_01,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    pvVar3 = extraout_r2;
+    if (bVar1) {
+      if (__this_01 == (UIInput *)0x0) {
+        func_0x00bbf674();
+      }
+      pUVar5 = __this_01->label;
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      bVar1 = UnityEngine.Object::op_Equality
+                        ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)__this_02,
+                         (void *)0x0);
+      pvVar3 = extraout_r2_00;
+      if (bVar1) {
+        if (__this_01 == (UIInput *)0x0) {
+          func_0x00bbf674();
+          pvVar3 = extraout_r2_01;
+        }
+        UIInput::set_defaultText(__this_01,pSVar4,pvVar3);
+        goto LAB_00420de0;
+      }
+    }
+    if (__this_02 == (UILabel *)0x0) {
+      func_0x00bbf674();
+      pvVar3 = extraout_r2_02;
+    }
+    UILabel::set_text(__this_02,pSVar4,pvVar3);
+  }
+  else {
+    if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    bVar1 = UnityEngine.Object::op_Inequality
+                      ((void *)0x0,(UnityEngine_Object *)pUVar5,(UnityEngine_Object *)0x0,
+                       (void *)0x0);
+    if (bVar1) {
+      if (pUVar5 == (UILabel *)0x0) {
+        func_0x00bbf674();
+        UISprite::set_spriteName((UISprite *)0x0,pSVar4,(void *)0x0);
+        func_0x00bbf674();
+      }
+      else {
+        UISprite::set_spriteName((UISprite *)pUVar5,pSVar4,(void *)0x0);
+      }
+      (**(code **)((int)pUVar5->klass + 0x10c))(pUVar5,*(undefined4 *)((int)pUVar5->klass + 0x110));
+    }
+  }
+LAB_00420de0:
+  if (__this_00 == (Localization *)0x0) {
     func_0x00bbf674();
   }
-  *(undefined4 *)(unaff_r5 + 8) = unaff_r4;
+  pSVar4 = Localization::get_currentLanguage(__this_00,(void *)0x0);
+  __this->mLanguage = pSVar4;
   return;
 }

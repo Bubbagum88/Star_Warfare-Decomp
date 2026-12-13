@@ -2,12 +2,10 @@
 // bool UserState__GetPurchaseSergeant (UserState_o* __this, const MethodInfo* method);
 // RVA 0x2bd238
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool UserState::GetPurchaseSergeant(UserState *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  return __this->bPurchaseSergeant;
 }

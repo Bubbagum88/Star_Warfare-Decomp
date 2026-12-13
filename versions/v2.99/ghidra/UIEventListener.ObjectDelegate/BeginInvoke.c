@@ -2,8 +2,6 @@
 // System_IAsyncResult_o* UIEventListener_ObjectDelegate__BeginInvoke (UIEventListener_ObjectDelegate_o* __this, UnityEngine_GameObject_o* go, UnityEngine_GameObject_o* draggedObject, System_AsyncCallback_o* callback, Il2CppObject* object, const MethodInfo* method);
 // RVA 0x4b969c
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x004ca938) */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * UIEventListener.ObjectDelegate::BeginInvoke
@@ -12,11 +10,14 @@ void * UIEventListener.ObjectDelegate::BeginInvoke
                  void *method)
 
 {
-  undefined1 *puVar1;
-  int unaff_r11;
+  void *pvVar1;
+  UnityEngine_GameObject *pUStack_18;
+  UnityEngine_GameObject *pUStack_14;
+  undefined4 uStack_10;
   
-  puVar1 = (undefined1 *)(unaff_r11 + BeginInvoke * 0x100000);
-  *puVar1 = (char)puVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uStack_10 = 0;
+  pUStack_18 = go;
+  pUStack_14 = draggedObject;
+  pvVar1 = (void *)func_0x00ba2278(__this,&pUStack_18,callback,object);
+  return pvVar1;
 }

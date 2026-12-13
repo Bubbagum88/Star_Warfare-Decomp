@@ -2,19 +2,19 @@
 // void SatanMachineBall___ctor (SatanMachineBall_o* __this, const MethodInfo* method);
 // RVA 0x1c5a38
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SatanMachineBall::_ctor(SatanMachineBall *__this,void *method)
 
 {
-  undefined4 in_cr0;
-  undefined4 in_cr2;
-  undefined4 in_cr4;
-  undefined4 in_cr5;
-  
-  coprocessor_moveto(10,4,0,(int)__this >> 4,in_cr2,in_cr0);
-  coprocessor_function(3,1,6,in_cr4,in_cr2,in_cr5);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->life = 2.0;
+  if (cRam00e74d3a == '\0') {
+    func_0x00b9583c(0x928,0);
+    cRam00e74d3a = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  return;
 }

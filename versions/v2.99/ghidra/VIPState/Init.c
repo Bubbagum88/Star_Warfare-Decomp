@@ -7,5 +7,6 @@
 void VIPState::Init(VIPState *__this,void *method)
 
 {
+  func_0x0011270c(&__this->maxKills,0x14);
   return;
 }

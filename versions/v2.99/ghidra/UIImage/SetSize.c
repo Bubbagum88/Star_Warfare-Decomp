@@ -7,5 +7,6 @@
 void UIImage::SetSize(UIImage *__this,UnityEngine_Vector2 size,void *method)
 
 {
+  UIControlVisible::SetSpriteSize((UIControlVisible *)__this,0,size,method);
   return;
 }

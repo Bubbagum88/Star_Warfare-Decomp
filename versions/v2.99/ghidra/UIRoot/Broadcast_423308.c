@@ -2,61 +2,55 @@
 // void UIRoot__Broadcast (Il2CppObject* __this, System_String_o* funcName, const MethodInfo* method);
 // RVA 0x423308
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Instruction at (ram,0x0043684c) overlaps instruction at (ram,0x0043684a)
-    */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UIRoot::Broadcast(void *__this,System_String *funcName,void *method)
 
 {
-  uint uVar1;
-  uint *puVar2;
-  int iVar3;
-  int unaff_r4;
-  ushort *unaff_r6;
-  undefined4 uVar4;
-  undefined1 *puVar5;
-  int unaff_lr;
-  undefined4 in_cr0;
-  undefined4 in_cr3;
-  undefined4 in_cr15;
-  undefined4 in_s0;
-  undefined1 uStack00000048;
-  undefined1 auStack_28 [24];
+  bool bVar1;
+  int iVar2;
+  UnityEngine_Object *x;
+  void *pvVar3;
+  int index;
   
-  puVar2 = (uint *)(unaff_lr + (unaff_r4 >> 3));
-  iVar3 = coprocessor_movefromRt(10,1,0,in_cr0,in_cr0);
-  uVar4 = coprocessor_movefromRt(10,0,7,in_cr0,in_cr15);
-  uVar1 = (uint)*unaff_r6;
-  puRam00000010 = &UNK_00a0040c + iVar3;
-  *puVar2 = uVar1;
-  puVar5 = auStack_28;
-  coprocessor_moveto(10,3,7,unaff_lr,in_cr3,in_cr15);
-  uRam00000014 = 0;
-  iRam00000000 = uVar1 + 0xf892d412;
-  uRam0000000c = 0;
-  if (iRam00000000 == 0) {
-    puRam00000004 = puVar2;
-    uRam00000008 = uVar1;
-    *(undefined4 *)(uVar1 + 0xf892d482) = in_s0;
-    *(uint **)(uVar1 + 0xf892d45e) = puVar2;
-    *(int *)(uVar1 + 0xf892d462) = iVar3 + -0xff;
-    *(uint *)(uVar1 + 0xf892d466) = uVar1 << 2;
-    *(undefined4 *)(uVar1 + 0xf892d46a) = 0;
-    return;
+  if (cRam00e72e0d == '\0') {
+    func_0x00b9583c(0x2dfa);
+    cRam00e72e0d = '\x01';
   }
-  if ((uVar1 == 0) || (uVar1 == 0)) {
-    puVar5 = &uStack00000048;
+  if (((*(byte *)(_DAT_00e65634 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65634 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  *(undefined4 *)(puVar5 + -4) = 0x43684e;
-  *(undefined1 **)(puVar5 + -8) = puVar5;
-  *(undefined4 *)(puVar5 + -0xc) = uVar4;
-  *(uint *)(puVar5 + -0x10) = uVar1;
-  *(uint *)(puVar5 + -0x14) = uVar1 << 2;
-  *(int *)(puVar5 + -0x18) = iVar3 + -0xff;
-  puRam00000004 = puVar2;
-  uRam00000008 = uVar1;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pvVar3 = (void *)**(undefined4 **)(_DAT_00e65634 + 0x50);
+  if (pvVar3 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar3,_DAT_00e69768);
+  if (0 < iVar2) {
+    index = 0;
+    do {
+      if (((*(byte *)(_DAT_00e65634 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65634 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      pvVar3 = (void *)**(undefined4 **)(_DAT_00e65634 + 0x50);
+      if (pvVar3 == (void *)0x0) {
+        func_0x00bbf674();
+      }
+      x = System.Collections.Generic.List<IEventSystemHandler>::get_Item(pvVar3,index,_DAT_00e6976c)
+      ;
+      if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
+        func_0x00ba83b8();
+      }
+      bVar1 = UnityEngine.Object::op_Inequality((void *)0x0,x,(UnityEngine_Object *)0x0,(void *)0x0)
+      ;
+      if (bVar1) {
+        if (x == (UnityEngine_Object *)0x0) {
+          func_0x00bbf674();
+        }
+        UnityEngine.Component::BroadcastMessage((UnityEngine_Component *)x,funcName,1,(void *)0x0);
+      }
+      index = index + 1;
+    } while (iVar2 != index);
+  }
+  return;
 }

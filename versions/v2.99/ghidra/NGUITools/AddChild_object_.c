@@ -2,37 +2,35 @@
 // Il2CppObject* NGUITools__AddChild_object_ (Il2CppObject* __this, UnityEngine_GameObject_o* parent, const MethodInfo_AFA530* method);
 // RVA 0xafa530
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void * NGUITools::AddChild<object>(void *__this,UnityEngine_GameObject *parent,void *method)
 
 {
-  code *pcVar1;
-  int in_r3;
-  uint uVar2;
-  int unaff_r6;
-  undefined4 unaff_r7;
+  UnityEngine_GameObject *__this_00;
+  System_String *value;
+  void *pvVar1;
   
-  uVar2 = (int)__this >> 0x20;
-  if (unaff_r6 == 0) {
-    uRam0000000a = (undefined1)(uVar2 >> 2);
-    *(int *)in_r3 = in_r3;
-    *(int *)(in_r3 + 4) = (int)parent << 1;
-    *(undefined4 *)(in_r3 + 8) = 0x72;
-    *(undefined4 *)(in_r3 + 0xc) = 0;
-    *(undefined4 *)(in_r3 + 0x10) = unaff_r7;
-                    /* WARNING: Does not return */
-    pcVar1 = (code *)software_udf(0x58,0xb0c438);
-    (*pcVar1)();
+  if (cRam00e75ff8 == '\0') {
+    func_0x00b9583c(0x1d2b);
+    cRam00e75ff8 = '\x01';
   }
-  *(int *)(unaff_r6 + 0x58) = unaff_r6;
-  if (((int)__this >> 0x1f & 1U) == 0 || unaff_r6 == 0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  if (((*(byte *)(_DAT_00e64fd4 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fd4 + 0x60) == 0)) {
+    func_0x00ba83b8();
   }
-  *(uint *)(uVar2 + 0x20) = uVar2;
-  *(short *)(*(int *)(unaff_r6 + 8) + 0x20) = (short)*(undefined4 *)(unaff_r6 + 0xc);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = AddChild((void *)0x0,parent,(void *)0x0);
+  value = (System_String *)(**(code **)**(undefined4 **)((int)method + 0x18))(0);
+  if (__this_00 == (UnityEngine_GameObject *)0x0) {
+    func_0x00bbf674();
+    UnityEngine.Object::set_name((UnityEngine_Object *)0x0,value,(void *)0x0);
+    func_0x00bbf674();
+  }
+  else {
+    UnityEngine.Object::set_name((UnityEngine_Object *)__this_00,value,(void *)0x0);
+  }
+                    /* WARNING: Could not recover jumptable at 0x00b0a60c. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  pvVar1 = (void *)(*(code *)**(undefined4 **)(*(int *)((int)method + 0x18) + 4))(__this_00);
+  return pvVar1;
 }

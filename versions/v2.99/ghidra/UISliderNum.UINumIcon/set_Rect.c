@@ -2,20 +2,23 @@
 // void UISliderNum_UINumIcon__set_Rect (UISliderNum_UINumIcon_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
 // RVA 0x504678
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderNum.UINumIcon::set_Rect
                (UISliderNum_UINumIcon *__this,UnityEngine_Rect value,void *method)
 
 {
-  uint in_r2;
-  undefined2 unaff_r7;
-  undefined4 in_cr0;
-  undefined4 in_cr9;
+  UIImage *__this_00;
+  undefined1 extraout_var [12];
   
-  coprocessor_function(0,0,0,in_cr0,in_cr9,in_cr0);
-  *(undefined2 *)((in_r2 >> 8) + 0x36) = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  UIControl::set_Rect((UIControl *)__this,value,method);
+  __this_00 = __this->m_background;
+  if (__this_00 == (UIImage *)0x0) {
+    value.m_XMin = (float)func_0x00bbf674();
+    value.m_YMin = (float)extraout_var._0_4_;
+    value.m_Width = (float)extraout_var._4_4_;
+    value.m_Height = (float)extraout_var._8_4_;
+  }
+  UIImage::set_Rect(__this_00,value,method);
+  return;
 }

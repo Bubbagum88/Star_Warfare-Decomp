@@ -8,68 +8,58 @@
 void UISpriteAnimation::Reset(UISpriteAnimation *__this,void *method)
 
 {
-  undefined4 uVar1;
-  Sprite *unaff_r4;
+  bool bVar1;
   int iVar2;
-  int unaff_r11;
-  undefined4 in_r12;
-  undefined4 uStack00000000;
-  undefined4 in_stack_00000004;
-  undefined1 auStack_90 [128];
+  System_String *value;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  UISprite *pUVar3;
+  void *pvVar4;
   
-  if (iRam0a000069 == 0) {
+  if (cRam00e7316e == '\0') {
+    func_0x00b9583c(0x2ebb);
+    cRam00e7316e = '\x01';
+  }
+  __this->mActive = true;
+  __this->mIndex = 0;
+  pUVar3 = __this->mSprite;
+  if (((*(byte *)(_DAT_00e64378 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64378 + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  Sprite::_ctor(unaff_r4,(void *)0x0);
-  Sprite::set_Layer(unaff_r4,0,(void *)0x0);
-  unaff_r4->m_bScaleWithInt = false;
-  iVar2 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar2 == 0) {
+  bVar1 = UnityEngine.Object::op_Inequality
+                    ((void *)0x0,(UnityEngine_Object *)pUVar3,(UnityEngine_Object *)0x0,(void *)0x0)
+  ;
+  if (!bVar1) {
+    return;
+  }
+  pvVar4 = __this->mSpriteNames;
+  if (pvVar4 == (void *)0x0) {
     func_0x00bbf674();
   }
-  if (((*(byte *)(_DAT_00e6449c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6449c + 0x60) == 0)) {
-    func_0x00ba83b8();
+  iVar2 = System.Collections.Generic.List<IEventSystemHandler>::get_Count(pvVar4,_DAT_00e66e0c);
+  if (iVar2 < 1) {
+    return;
   }
-  UnityEngine.Vector2::get_zero((void *)(unaff_r11 + -0x10),(void *)0x0);
-  if (*(int *)(iVar2 + 0xc) == 0) {
-    uVar1 = func_0x00bc04b4();
-    func_0x00bbf534(uVar1,0);
-  }
-  uVar1 = *(undefined4 *)(unaff_r11 + -0xc);
-  *(undefined4 *)(iVar2 + 0x10) = *(undefined4 *)(unaff_r11 + -0x10);
-  *(undefined4 *)(iVar2 + 0x14) = uVar1;
-  iVar2 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar2 == 0) {
+  pvVar4 = __this->mSpriteNames;
+  pUVar3 = __this->mSprite;
+  iVar2 = __this->mIndex;
+  if (pvVar4 == (void *)0x0) {
     func_0x00bbf674();
   }
-  UnityEngine.Vector2::get_zero(&uStack00000000,(void *)0x0);
-  if (*(uint *)(iVar2 + 0xc) < 2) {
-    uVar1 = func_0x00bc04b4();
-    func_0x00bbf534(uVar1,0);
+  value = System.Collections.Generic.List<IEventSystemHandler>::get_Item(pvVar4,iVar2,_DAT_00e67824)
+  ;
+  pvVar4 = extraout_r2;
+  if (pUVar3 == (UISprite *)0x0) {
+    func_0x00bbf674();
+    pvVar4 = extraout_r2_00;
   }
-  *(undefined4 *)(iVar2 + 0x18) = uStack00000000;
-  *(undefined4 *)(iVar2 + 0x1c) = in_stack_00000004;
-  iVar2 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar2 == 0) {
+  UISprite::set_spriteName(pUVar3,value,pvVar4);
+  pUVar3 = __this->mSprite;
+  if (pUVar3 == (UISprite *)0x0) {
     func_0x00bbf674();
   }
-  UnityEngine.Vector2::get_zero(auStack_90 + 0x88,(void *)0x0);
-  if (*(uint *)(iVar2 + 0xc) < 3) {
-    uVar1 = func_0x00bc04b4();
-    func_0x00bbf534(uVar1,0);
-  }
-  *(BADSPACEBASE **)(iVar2 + 0x20) = register0x00000054;
-  *(undefined4 *)(iVar2 + 0x24) = 0x5288fe;
-  iVar2 = *(int *)((int)&unaff_r4[1].klass + 3);
-  if (iVar2 == 0) {
-    func_0x00bbf674();
-  }
-  UnityEngine.Vector2::get_zero(auStack_90 + 0x80,(void *)0x0);
-  if (*(uint *)(iVar2 + 0xc) < 4) {
-    uVar1 = func_0x00bc04b4();
-    func_0x00bbf534(uVar1,0);
-  }
-  *(Sprite **)(iVar2 + 0x28) = unaff_r4;
-  *(undefined4 *)(iVar2 + 0x2c) = in_r12;
+                    /* WARNING: Could not recover jumptable at 0x00528a28. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pUVar3->klass + 0x10c))(pUVar3,*(undefined4 *)((int)pUVar3->klass + 0x110));
   return;
 }

@@ -2,12 +2,11 @@
 // void Lobby__set_WinValue (Lobby_o* __this, int16_t value, const MethodInfo* method);
 // RVA 0x1fbdd4
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void Lobby::set_WinValue(Lobby *__this,short value,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this-><WinValue>k__BackingField = value;
+  return;
 }

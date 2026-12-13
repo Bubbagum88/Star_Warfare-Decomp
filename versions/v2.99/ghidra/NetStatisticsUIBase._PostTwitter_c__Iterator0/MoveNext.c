@@ -2,67 +2,58 @@
 // bool NetStatisticsUIBase__PostTwitter_c__Iterator0__MoveNext (NetStatisticsUIBase__PostTwitter_c__Iterator0_o* __this, const MethodInfo* method);
 // RVA 0x43de70
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool NetStatisticsUIBase.<PostTwitter>c__Iterator0::MoveNext(void *__this,void *method)
 
 {
-  byte bVar1;
-  byte *pbVar2;
-  int *piVar3;
-  undefined4 *in_r2;
-  int in_r3;
-  uint uVar4;
-  undefined4 *puVar5;
-  undefined4 *unaff_r4;
-  int unaff_r5;
-  int iVar6;
-  int unaff_r6;
-  undefined4 unaff_r7;
-  uint unaff_r8;
-  undefined4 in_cr0;
-  undefined4 in_cr8;
-  int aiStack_24 [5];
+  int iVar1;
+  UnityEngine_WWW *pUVar2;
+  void *image;
+  int iVar3;
+  bool bVar4;
+  System_String *pSVar5;
   
-  *unaff_r4 = method;
-  unaff_r4[1] = in_r2;
-  unaff_r4[2] = unaff_r4;
-  unaff_r4[3] = unaff_r5;
-  unaff_r4[4] = unaff_r7;
-  bVar1 = *(byte *)(unaff_r6 + 0x14);
-  *(int *)(unaff_r5 + 0x6c) = unaff_r6 << 1;
-  uVar4 = (uint)*(byte *)(unaff_r5 + 0x12);
-  *(uint *)(unaff_r5 + 100) = (uint)bVar1;
-  bVar1 = *(byte *)(unaff_r5 + 0x10);
-  pbVar2 = (byte *)(uint)bVar1;
-  *(uint *)(uVar4 + 0x5c) = uVar4;
-  puVar5 = (undefined4 *)(uint)*(byte *)(uVar4 + 0xe);
-  puVar5[0x15] = pbVar2;
-  *pbVar2 = bVar1;
-  *puVar5 = 0;
-  puVar5[1] = method;
-  puVar5[2] = in_r2;
-  puVar5[3] = puVar5;
-  puVar5[4] = pbVar2;
-  puVar5[5] = in_r3 << 2;
-  puVar5[6] = in_r3 << 2;
-  iVar6 = in_r3 * 4;
-  *in_r2 = 0;
-  in_r2[1] = method;
-  in_r2[2] = in_r3;
-  in_r2[3] = pbVar2;
-  in_r2[4] = iVar6;
-  in_r2[5] = in_r3 << 2;
-  puVar5 = (undefined4 *)((int)aiStack_24 + (unaff_r8 >> 0xe));
-  coprocessor_moveto(0,0,3,puVar5,in_cr0,in_cr8);
-  *puVar5 = *(undefined4 *)(iVar6 + 8);
-  piVar3 = aiStack_24 + in_r3 * 0x10000;
-  *piVar3 = (int)piVar3;
-  aiStack_24[in_r3 * 0x10000 + 1] = (int)piVar3;
-  aiStack_24[in_r3 * 0x10000 + 2] = (int)pbVar2;
-  aiStack_24[in_r3 * 0x10000 + 3] = iVar6;
-  aiStack_24[in_r3 * 0x10000 + 4] = in_r3 << 2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e72e80 == '\0') {
+    func_0x00b9583c(0x2b6c);
+    cRam00e72e80 = '\x01';
+  }
+  iVar3 = *(int *)((int)__this + 0x1c);
+  *(undefined4 *)((int)__this + 0x1c) = 0xffffffff;
+  iVar1 = 0;
+  bVar4 = false;
+  if (iVar3 == 1) {
+    iVar1 = 4;
+  }
+  if (iVar3 == 0) {
+    iVar1 = 3;
+  }
+  if (iVar1 == 4) {
+    pUVar2 = *(UnityEngine_WWW **)((int)__this + 0xc);
+    pSVar5 = *(System_String **)((int)__this + 0x10);
+    if (pUVar2 == (UnityEngine_WWW *)0x0) {
+      func_0x00bbf674();
+    }
+    bVar4 = false;
+    image = UnityEngine.WWW::get_bytes(pUVar2,(void *)0x0);
+    if (((*(byte *)(_DAT_00e64fa8 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fa8 + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    TwitterAndroid::postUpdateWithImage((void *)0x0,pSVar5,image,(void *)0x0);
+    *(undefined4 *)((int)__this + 0xc) = 0;
+    *(undefined4 *)((int)__this + 0x1c) = 0xffffffff;
+  }
+  else if (iVar1 == 3) {
+    pSVar5 = *(System_String **)((int)__this + 8);
+    pUVar2 = (UnityEngine_WWW *)func_0x00bcd2dc(_DAT_00e64614);
+    UnityEngine.WWW::_ctor(pUVar2,pSVar5,(void *)0x0);
+    *(UnityEngine_WWW **)((int)__this + 0xc) = pUVar2;
+    *(UnityEngine_WWW **)((int)__this + 0x14) = pUVar2;
+    bVar4 = true;
+    if (*(char *)((int)__this + 0x18) == '\0') {
+      *(undefined4 *)((int)__this + 0x1c) = 1;
+    }
+  }
+  return bVar4;
 }

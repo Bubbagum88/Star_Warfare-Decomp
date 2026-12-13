@@ -2,29 +2,28 @@
 // void NetLoadingUI__Hide (NetLoadingUI_o* __this, const MethodInfo* method);
 // RVA 0x438c14
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void NetLoadingUI::Hide(NetLoadingUI *__this,void *method)
 
 {
-  byte bVar1;
-  undefined1 uVar2;
-  int unaff_r4;
-  int unaff_r7;
-  undefined1 unaff_r10;
-  undefined4 in_cr13;
-  int in_stack_000002a0;
-  undefined1 auStack_7ffffffe [2147483350];
-  undefined1 auStack_128 [280];
+  UIStateManager *pUVar1;
+  UIManager *__this_00;
+  undefined8 uVar2;
   
-  *(char *)(unaff_r7 + 6) = (char)*(undefined2 *)(unaff_r7 + 0x2e);
-  coprocessor_store(0,in_cr13,auStack_128);
-  *(undefined1 *)(in_stack_000002a0 + 1) = unaff_r10;
-  bVar1 = *(byte *)(((int)register0x00000054 + 0x2ac) * 4 + 1);
-  uVar2 = *(undefined1 *)(in_stack_000002a0 * 0x1000 + 1);
-  *(byte *)(bVar1 + 3) = bVar1;
-  *(undefined1 *)(unaff_r4 + 2) = uVar2;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uVar2 = CONCAT44(method,__this);
+  pUVar1 = __this->stateMgr;
+  if (pUVar1 == (UIStateManager *)0x0) {
+    uVar2 = func_0x00bbf674();
+  }
+  __this_00 = pUVar1->m_UIManager;
+  if (__this_00 == (UIManager *)0x0) {
+    func_0x00bbf674((int)uVar2,(int)((ulonglong)uVar2 >> 0x20));
+  }
+  UIManager::SetEnable(__this_00,true,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  UIControl::set_Enable((UIControl *)__this,false,(void *)0x0);
+  UIControl::set_Visible((UIControl *)__this,false,(void *)0x0);
+  __this->m_Enable = false;
+  return;
 }

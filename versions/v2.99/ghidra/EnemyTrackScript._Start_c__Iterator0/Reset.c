@@ -2,12 +2,27 @@
 // void EnemyTrackScript__Start_c__Iterator0__Reset (EnemyTrackScript__Start_c__Iterator0_o* __this, const MethodInfo* method);
 // RVA 0x235c3c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void EnemyTrackScript.<Start>c__Iterator0::Reset(void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  System_NotSupportedException *__this_00;
+  undefined4 *puVar1;
+  undefined4 uStack_24;
+  System_NotSupportedException *pSStack_20;
+  
+  if (cRam00e72623 == '\0') {
+    func_0x00b9583c(0x2b7c);
+    method = (void *)0x1;
+    cRam00e72623 = '\x01';
+  }
+  __this_00 = (System_NotSupportedException *)func_0x00bcd2dc(_DAT_00e63650,method);
+  System.NotSupportedException::_ctor(__this_00,(void *)0x0);
+  puVar1 = (undefined4 *)func_0x00bbf534(__this_00,_DAT_00e68bcc);
+  pSStack_20 = __this_00;
+  func_0x00111f0c(&uStack_24,0);
+  *puVar1 = uStack_24;
+  return;
 }

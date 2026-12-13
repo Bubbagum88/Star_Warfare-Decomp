@@ -2,68 +2,88 @@
 // UnityEngine_Vector3_o DrawArea3D__Point (DrawArea3D_o* __this, UnityEngine_Vector3_o p, const MethodInfo* method);
 // RVA 0x363c50
 
-/* WARNING: Control flow encountered bad instruction data */
-/* WARNING: Removing unreachable block (ram,0x00374522) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 UnityEngine_Vector3 DrawArea3D::Point(DrawArea3D *__this,UnityEngine_Vector3 p,void *method)
 
 {
-  undefined4 *puVar1;
-  void *in_r2;
-  int unaff_r4;
-  undefined4 *puVar2;
-  int unaff_r5;
-  float unaff_r6;
-  uint in_r12;
-  undefined1 *puVar3;
-  undefined4 in_cr1;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined4 in_cr9;
-  undefined4 in_cr13;
-  undefined8 unaff_d12;
-  undefined8 in_d24;
-  undefined8 in_d27;
-  undefined8 in_d31;
-  uint auStack_38 [4];
-  undefined1 auStack_28 [16];
-  undefined1 auStack_18 [8];
+  undefined4 uVar1;
+  float in_r2;
+  float in_r3;
+  undefined4 uVar2;
+  undefined8 extraout_var;
+  undefined8 extraout_var_00;
+  UnityEngine_Vector3 UVar3;
+  undefined8 extraout_var_01;
+  UnityEngine_Vector3 UVar4;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 extraout_s3_01;
+  undefined4 extraout_s3_02;
+  undefined4 extraout_s4;
+  undefined4 extraout_s4_00;
+  float extraout_s5;
+  float extraout_s5_00;
+  float fVar5;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 b_01;
+  undefined4 in_stack_00000000;
+  undefined4 uVar6;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined1 auStack_48 [12];
+  undefined1 auStack_3c [12];
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
   
-  *(int *)((int)unaff_r6 + (int)method) = unaff_r4 >> 1;
-  *(int *)((int)unaff_r6 + (unaff_r4 >> 0x20)) = unaff_r4 >> 0x20;
-  coprocessor_function(3,1,7,in_cr13,in_cr1,in_cr9);
-  puVar1 = (undefined4 *)((int)(auStack_18 + (in_r12 >> 2)) * 0x800);
-  *(float *)unaff_r6 = unaff_r6;
-  *(float *)((int)unaff_r6 + 4) = unaff_r6;
-  *(undefined4 *)((int)unaff_r6 + 8) = 0xeb208608;
-  puVar2 = (undefined4 *)(unaff_r5 * 4);
-  *puVar2 = __this;
-  puVar2[1] = unaff_r5;
-  puVar2[2] = 0xeb208608;
-  puVar3 = auStack_28;
-  *puVar1 = __this;
-  puVar1[1] = unaff_r5;
-  puVar1[2] = unaff_r6;
-  puVar1[3] = 0xeb208608;
-  puVar1[4] = unaff_r6;
-  puVar1[5] = 0xeb208608;
-  VectorAdd(in_d24,in_d27,2,1);
-  do {
-    coprocessor_function(0,0xb,0,in_cr6,in_cr13,in_cr8);
-    VectorRoundHalvingAdd(unaff_d12,in_d31,2,1);
-    __this->klass = __this;
-    __this->monitor = (void *)0xeb208608;
-    __this->klass = in_r2;
-    __this->monitor = (void *)(unaff_r5 << 2);
-    (__this->min).x = (float)in_r2;
-    (__this->min).y = (float)(unaff_r5 << 2);
-    (__this->min).z = unaff_r6;
-    __this = (DrawArea3D *)&__this->max;
-    *(undefined4 *)(puVar3 + -4) = 0x37410e;
-    *(undefined1 **)(puVar3 + -8) = puVar3;
-    *(uint *)(puVar3 + -0xc) = in_r12;
-    *(undefined4 *)(puVar3 + -0x10) = 0xe5900000;
-    puVar3 = puVar3 + -0x10;
-  } while( true );
+  if (cRam00e72b3e == '\0') {
+    func_0x00b9583c(0xe3d);
+    cRam00e72b3e = '\x01';
+  }
+  uStack_28 = 0;
+  uStack_2c = 0;
+  uStack_30 = 0;
+  UVar3.x = (float)func_0x00ae7d38(&uStack_30,
+                                   (in_r2 - *(float *)((int)method + 0x20)) /
+                                   (*(float *)((int)method + 0x2c) - *(float *)((int)method + 0x20))
+                                   ,(in_r3 - *(float *)((int)method + 0x24)) /
+                                    (*(float *)((int)method + 0x30) - *(float *)((int)method + 0x24)
+                                    ),in_stack_00000000,0);
+  UVar3.y = (float)(int)extraout_var;
+  UVar3.z = (float)(int)((ulonglong)extraout_var >> 0x20);
+  uVar1 = extraout_s3;
+  uVar2 = extraout_s4;
+  fVar5 = extraout_s5;
+  if (((*(byte *)(_DAT_00e643a0 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e643a0 + 0x60) == 0)) {
+    UVar3.x = (float)func_0x00ba83b8();
+    UVar3.y = (float)(int)extraout_var_00;
+    UVar3.z = (float)(int)((ulonglong)extraout_var_00 >> 0x20);
+    uVar1 = extraout_s3_00;
+    uVar2 = extraout_s4_00;
+    fVar5 = extraout_s5_00;
+  }
+  b.y = (float)uVar2;
+  b.x = (float)uVar1;
+  b.z = fVar5;
+  UVar3 = UnityEngine.Vector3::op_Subtraction(auStack_3c,UVar3,b,(void *)0x0);
+  b_00.y = (float)b.y;
+  b_00.x = (float)extraout_s3_01;
+  b_00.z = b.z;
+  UVar3 = UnityEngine.Vector3::Scale(auStack_48,UVar3,b_00,(void *)0x0);
+  uVar1 = *(undefined4 *)((int)method + 0xc);
+  uVar2 = *(undefined4 *)((int)method + 0x10);
+  uVar6 = 0;
+  b_01.y = (float)b_00.y;
+  b_01.x = (float)extraout_s3_02;
+  b_01.z = b_00.z;
+  UnityEngine.Vector3::op_Addition(&uStack_54,UVar3,b_01,(void *)0x0);
+  UVar4.x = (float)func_0x00929a94(__this,(int)method + 0x38,uStack_54,uStack_50,uStack_4c,0,uVar1,
+                                   uVar2,uVar6);
+  UVar4.y = (float)(int)extraout_var_01;
+  UVar4.z = (float)(int)((ulonglong)extraout_var_01 >> 0x20);
+  return UVar4;
 }

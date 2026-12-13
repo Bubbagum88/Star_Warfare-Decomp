@@ -7,8 +7,19 @@
 int GameWorld::GetLostEnemyCount(GameWorld *__this,void *method)
 
 {
-  int in_r2;
+  undefined *puVar1;
+  void *pvVar2;
   
-  uRam00000016 = (char)*(undefined2 *)(in_r2 + 0x32);
-  return 0;
+  puVar1 = (undefined *)(uint)bRam00e6302f;
+  if (puVar1 == (undefined *)0x0) {
+    func_0x00b9583c(0x130a);
+    puVar1 = &UNK_00cf8723;
+    method = (void *)0x1;
+    bRam00e6302f = 1;
+  }
+  pvVar2 = __this->lostEnemyList;
+  if (pvVar2 == (void *)0x0) {
+    func_0x00bbf674(puVar1,method);
+  }
+  return *(int *)((int)pvVar2 + 0x1c);
 }

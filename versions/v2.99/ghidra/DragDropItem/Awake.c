@@ -2,15 +2,14 @@
 // void DragDropItem__Awake (DragDropItem_o* __this, const MethodInfo* method);
 // RVA 0x359338
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void DragDropItem::Awake(DragDropItem *__this,void *method)
 
 {
-  int unaff_r6;
+  UnityEngine_Transform *pUVar1;
   
-  *(undefined1 *)(unaff_r6 + 0x1a000006) = 6;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pUVar1 = UnityEngine.Component::get_transform((UnityEngine_Component *)__this,(void *)0x0);
+  __this->mTrans = pUVar1;
+  return;
 }

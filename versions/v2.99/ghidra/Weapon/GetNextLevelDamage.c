@@ -2,13 +2,52 @@
 // float Weapon__GetNextLevelDamage (Weapon_o* __this, const MethodInfo* method);
 // RVA 0x2d255c
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float Weapon::GetNextLevelDamage(Weapon *__this,void *method)
 
 {
-  uRamd7ffff7a = 0xebffffbd;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  byte bVar1;
+  GameApp *__this_00;
+  UserState *pUVar2;
+  int iVar3;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r2_01;
+  void *method_00;
+  WeaponUpgrade *__this_01;
+  uint in_fpscr;
+  float fVar4;
+  float fVar5;
+  float fVar6;
+  
+  if (cRam00e72904 == '\0') {
+    func_0x00b9583c(0x3161);
+    cRam00e72904 = '\x01';
+  }
+  if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+  if (__this_00 == (GameApp *)0x0) {
+    func_0x00bbf674();
+  }
+  pUVar2 = GameApp::GetUserState(__this_00,(void *)0x0);
+  method_00 = extraout_r2;
+  if (pUVar2 == (UserState *)0x0) {
+    func_0x00bbf674();
+    method_00 = extraout_r2_00;
+  }
+  __this_01 = pUVar2->weaponUpgrade;
+  fVar5 = __this->damage;
+  fVar6 = __this->damageInit;
+  bVar1 = __this->level;
+  if (__this_01 == (WeaponUpgrade *)0x0) {
+    func_0x00bbf674();
+    method_00 = extraout_r2_01;
+  }
+  iVar3 = WeaponUpgrade::GetDamage(__this_01,(uint)bVar1,method_00);
+  fVar4 = (float)VectorSignedToFloat(iVar3,(byte)(in_fpscr >> 0x16) & 3);
+  return fVar5 + fVar6 * fVar4;
 }

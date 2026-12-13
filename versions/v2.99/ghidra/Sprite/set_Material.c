@@ -7,12 +7,7 @@
 void Sprite::set_Material(Sprite *__this,UnityEngine_Material *value,void *method)
 
 {
-  int *unaff_r6;
-  
-  do {
-    *(short *)((int)&value->klass + 2) = (short)((int)method << 3);
-    *unaff_r6 = (int)method << 3;
-    unaff_r6 = (int *)((int)method >> 0x16);
-    value = (UnityEngine_Material *)((int)method >> 0x17);
-  } while( true );
+  __this->m_Material = value;
+  __this->m_UpdateUV = true;
+  return;
 }

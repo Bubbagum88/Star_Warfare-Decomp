@@ -2,32 +2,27 @@
 // void RocketLauncher__DamageBoothByArmor (RocketLauncher_o* __this, const MethodInfo* method);
 // RVA 0x1b66f0
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void RocketLauncher::DamageBoothByArmor(RocketLauncher *__this,void *method)
 
 {
-  int iVar1;
-  uint in_r2;
-  int *piVar2;
-  int in_r3;
-  int unaff_r4;
-  int unaff_r7;
+  PlayerSkill *__this_00;
+  float extraout_r0;
+  Player *__this_01;
+  float fVar1;
   
-  piVar2 = (int *)((int)method * 8);
-  if (((uint)method & 0x20000000) == 0 || piVar2 == (int *)0x0) {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-    halt_baddata();
+  Weapon::DamageBoothByArmor((Weapon *)__this,(void *)0x0);
+  __this_01 = __this->player;
+  fVar1 = __this->damage;
+  if (__this_01 == (Player *)0x0) {
+    func_0x00bbf674();
   }
-  iVar1 = (int)method << 10;
-  *(int *)iVar1 = iVar1;
-  *piVar2 = iVar1;
-  piVar2[1] = (int)piVar2;
-  piVar2[2] = in_r3;
-  piVar2[3] = (int)piVar2;
-  piVar2[4] = ((int)(unaff_r4 >> 1 & in_r2) >> 0x20) << 3;
-  piVar2[5] = unaff_r7;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this_00 = Player::GetSkills(__this_01,(void *)0x0);
+  if (__this_00 == (PlayerSkill *)0x0) {
+    func_0x00bbf674();
+  }
+  PlayerSkill::GetSkill(__this_00,0xf,(void *)0x0);
+  __this->damage = fVar1 * (extraout_r0 + 1.0);
+  return;
 }

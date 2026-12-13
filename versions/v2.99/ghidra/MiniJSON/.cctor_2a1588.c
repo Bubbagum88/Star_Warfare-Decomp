@@ -2,18 +2,20 @@
 // void MiniJSON___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x2a1588
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MiniJSON::_cctor(void *__this,void *method)
 
 {
-  undefined8 uVar1;
-  undefined8 in_d20;
-  undefined8 in_d23;
-  
-  uVar1 = VectorAdd(in_d20,in_d23,1,1);
-  SatQ(uVar1,1,1);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e727f8 == '\0') {
+    func_0x00b9583c(0x1b38);
+    cRam00e727f8 = '\x01';
+  }
+  **(undefined4 **)(_DAT_00e65724 + 0x50) = 0xffffffff;
+  if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
+    func_0x00ba83b8();
+  }
+  *(undefined4 *)(*(int *)(_DAT_00e65724 + 0x50) + 4) = **(undefined4 **)(_DAT_00e6359c + 0x50);
+  return;
 }

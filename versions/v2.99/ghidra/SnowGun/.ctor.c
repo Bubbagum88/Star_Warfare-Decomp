@@ -2,20 +2,24 @@
 // void SnowGun___ctor (SnowGun_o* __this, const MethodInfo* method);
 // RVA 0x1da960
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void SnowGun::_ctor(SnowGun *__this,void *method)
 
 {
-  int *unaff_r4;
-  int unaff_r5;
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  Timer *__this_00;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  *(short *)(unaff_r5 + 6) = (short)unaff_r4;
-  *unaff_r4 = (uint)*(ushort *)(unaff_r4 + 4) << 3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  __this->chargeEnegy = 100.0;
+  if (cRam00e728ff == '\0') {
+    func_0x00b9583c(0x3159,0);
+    cRam00e728ff = '\x01';
+  }
+  __this->gunID = 1;
+  __this->enegyConsume = 5;
+  __this_00 = (Timer *)func_0x00bcd2dc(_DAT_00e65008);
+  Timer::_ctor(__this_00,(void *)0x0);
+  __this->playSoundTimer = __this_00;
+  __this->waitForAttackAnimationStop = true;
+  return;
 }

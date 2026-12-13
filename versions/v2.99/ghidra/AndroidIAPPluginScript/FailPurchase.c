@@ -10,15 +10,13 @@ void AndroidIAPPluginScript::FailPurchase(void *__this,void *method)
 {
   System_String *pSVar1;
   bool bVar2;
-  undefined *puVar3;
+  void *pvVar3;
   CurrentActivity *pCVar4;
-  undefined *args;
+  void *args;
   undefined4 uVar5;
   int iVar6;
-  undefined *__this_00;
-  System_String *signature;
   void *pvVar7;
-  void *args_00;
+  System_String *signature;
   int *piVar8;
   int iVar9;
   undefined4 *puVar10;
@@ -28,9 +26,9 @@ void AndroidIAPPluginScript::FailPurchase(void *__this,void *method)
   void *extraout_r2_02;
   void *extraout_r2_03;
   void *extraout_r2_04;
-  undefined *extraout_r2_05;
-  undefined *extraout_r2_06;
-  undefined *extraout_r2_07;
+  void *extraout_r2_05;
+  void *extraout_r2_06;
+  void *extraout_r2_07;
   void *method_00;
   ushort uVar11;
   UnityEngine_AndroidJavaObject *pUVar12;
@@ -40,14 +38,14 @@ void AndroidIAPPluginScript::FailPurchase(void *__this,void *method)
   void *pvVar16;
   void *in_stack_ffffffe4;
   
-  puVar3 = (undefined *)(uint)bRam00e72cc7;
-  if (puVar3 == (undefined *)0x0) {
+  pvVar3 = (void *)(uint)bRam00e72cc7;
+  if (pvVar3 == (void *)0x0) {
     func_0x00b9583c(0xa7);
-    puVar3 = &UNK_00a7e5af;
+    pvVar3 = (void *)0xa7e5af;
     method = (void *)0x1;
     bRam00e72cc7 = 1;
   }
-  bVar2 = IsPC(puVar3,method);
+  bVar2 = IsPC(pvVar3,method);
   if (!bVar2) {
     if (((*(byte *)(_DAT_00e65028 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e65028 + 0x60) == 0)) {
       func_0x00ba83b8();
@@ -63,84 +61,85 @@ void AndroidIAPPluginScript::FailPurchase(void *__this,void *method)
     pSVar1 = _DAT_00e70af4;
     uVar5 = _DAT_00e63614;
     func_0x00b89484(_DAT_00e63614);
-    args = (undefined *)func_0x00bd28a4(uVar5,0);
-    __this_00 = (undefined *)(uint)bRam00e749a3;
-    puVar3 = args;
-    if (__this_00 == (undefined *)0x0) {
+    args = (void *)func_0x00bd28a4(uVar5,0);
+    pvVar7 = (void *)(uint)bRam00e749a3;
+    pvVar3 = args;
+    if (pvVar7 == (void *)0x0) {
       func_0x00b9583c(0xb0,pSVar1,args,0);
-      __this_00 = &UNK_0056672f;
+      pvVar7 = (void *)0x56672f;
       bRam00e749a3 = 1;
-      puVar3 = extraout_r2_05;
+      pvVar3 = extraout_r2_05;
     }
     uVar5 = _DAT_00e63614;
-    if (args == (undefined *)0x0) {
+    if (args == (void *)0x0) {
       func_0x00b89484(_DAT_00e63614);
-      __this_00 = (undefined *)func_0x00bd28a4(uVar5,1);
-      puVar3 = extraout_r2_06;
-      args = __this_00;
+      pvVar7 = (void *)func_0x00bd28a4(uVar5,1);
+      pvVar3 = extraout_r2_06;
+      args = pvVar7;
     }
     pUVar13 = pUVar12->m_jclass;
     if (pUVar13 == (UnityEngine_GlobalJavaObjectRef *)0x0) {
-      __this_00 = (undefined *)func_0x00bbf674();
-      puVar3 = extraout_r2_07;
+      pvVar7 = (void *)func_0x00bbf674();
+      pvVar3 = extraout_r2_07;
     }
     pvVar14 = pUVar13->m_jobject;
-    signature = UnityEngine._AndroidJNIHelper::GetSignature(__this_00,args,puVar3);
+    signature = UnityEngine._AndroidJNIHelper::GetSignature(pvVar7,args,pvVar3);
     pvVar16 = (void *)0x0;
     pvVar7 = UnityEngine._AndroidJNIHelper::GetMethodID
                        (signature,pvVar14,pSVar1,signature,false,in_stack_ffffffe4);
-    args_00 = UnityEngine._AndroidJNIHelper::CreateJNIArgArray(pvVar7,args,method_00);
+    pvVar14 = UnityEngine._AndroidJNIHelper::CreateJNIArgArray(pvVar7,args,method_00);
     pUVar13 = pUVar12->m_jobject;
-    pvVar14 = args_00;
+    pvVar3 = pvVar14;
     if (pUVar13 == (UnityEngine_GlobalJavaObjectRef *)0x0) {
-      pvVar14 = (void *)func_0x00bbf674();
+      pvVar3 = (void *)func_0x00bbf674();
     }
-    UnityEngine.AndroidJNISafe::CallVoidMethod(pvVar14,pUVar13->m_jobject,pvVar7,args_00,pvVar16);
-    pvVar14 = args_00;
+    UnityEngine.AndroidJNISafe::CallVoidMethod(pvVar3,pUVar13->m_jobject,pvVar7,pvVar14,pvVar16);
+    pvVar3 = pvVar14;
     if (cRam00e74993 == '\0') {
       func_0x00b9583c(0xf);
       cRam00e74993 = '\x01';
-      pvVar14 = extraout_r2;
+      pvVar3 = extraout_r2;
     }
     pvVar7 = (void *)0x0;
     do {
-      if (args == (undefined *)0x0) {
+      if (args == (void *)0x0) {
         func_0x00bbf674();
-        pvVar14 = extraout_r2_00;
+        pvVar3 = extraout_r2_00;
       }
-      if ((int)*(void **)(args + 0xc) <= (int)pvVar7) {
+      if ((int)*(void **)((int)args + 0xc) <= (int)pvVar7) {
         return;
       }
-      if (*(void **)(args + 0xc) <= pvVar7) {
+      if (*(void **)((int)args + 0xc) <= pvVar7) {
         uVar5 = func_0x00bc04b4();
         func_0x00bbf534(uVar5,0);
-        pvVar14 = extraout_r2_01;
+        pvVar3 = extraout_r2_01;
       }
-      if (*(int **)(args + (int)pvVar7 * 4 + 0x10) != (int *)0x0) {
-        iVar6 = **(int **)(args + (int)pvVar7 * 4 + 0x10);
+      piVar8 = *(int **)((int)args + (int)pvVar7 * 4 + 0x10);
+      if (piVar8 != (int *)0x0) {
+        iVar6 = *piVar8;
         iVar9 = _DAT_00e6359c;
         if (iVar6 != _DAT_00e6359c) {
           iVar9 = _DAT_00e64354;
         }
         if (iVar6 != _DAT_00e6359c && iVar6 != iVar9) {
-          pvVar14 = (void *)(uint)*(byte *)(_DAT_00e637ac + 0xac);
-          if (((void *)(uint)*(byte *)(iVar6 + 0xac) < pvVar14) ||
-             (*(int *)(*(int *)(iVar6 + 0x58) + (int)pvVar14 * 4 + -4) != _DAT_00e637ac))
+          pvVar3 = (void *)(uint)*(byte *)(_DAT_00e637ac + 0xac);
+          if (((void *)(uint)*(byte *)(iVar6 + 0xac) < pvVar3) ||
+             (*(int *)(*(int *)(iVar6 + 0x58) + (int)pvVar3 * 4 + -4) != _DAT_00e637ac))
           goto LAB_0090b1b0;
         }
-        if (args_00 == (void *)0x0) {
+        if (pvVar14 == (void *)0x0) {
           func_0x00bbf674();
-          pvVar14 = extraout_r2_02;
+          pvVar3 = extraout_r2_02;
         }
-        pvVar16 = *(void **)((int)args_00 + 0xc);
+        pvVar16 = *(void **)((int)pvVar14 + 0xc);
         if (pvVar16 <= pvVar7) {
           uVar5 = func_0x00bc04b4();
           pvVar16 = (void *)func_0x00bbf534(uVar5,0);
-          pvVar14 = extraout_r2_03;
+          pvVar3 = extraout_r2_03;
         }
         UnityEngine.AndroidJNISafe::DeleteLocalRef
-                  (pvVar16,*(void **)((int)args_00 + (int)pvVar7 * 8 + 0x10),pvVar14);
-        pvVar14 = extraout_r2_04;
+                  (pvVar16,*(void **)((int)pvVar14 + (int)pvVar7 * 8 + 0x10),pvVar3);
+        pvVar3 = extraout_r2_04;
       }
 LAB_0090b1b0:
       pvVar7 = (void *)((int)pvVar7 + 1);

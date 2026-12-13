@@ -2,40 +2,47 @@
 // float DampedVibration__CalculateZeroTime (DampedVibration_o* __this, int32_t n, const MethodInfo* method);
 // RVA 0x3539e4
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 float DampedVibration::CalculateZeroTime(DampedVibration *__this,int n,void *method)
 
 {
   uint uVar1;
-  int *piVar2;
-  int in_r3;
-  int unaff_r4;
-  int unaff_r5;
-  int unaff_r7;
-  uint unaff_r8;
-  undefined4 in_cr0;
-  undefined4 in_cr1;
-  undefined4 in_cr5;
-  undefined4 in_cr12;
-  undefined8 in_d20;
-  undefined8 in_d28;
+  byte bVar2;
+  int iVar3;
+  uint in_fpscr;
+  uint uVar4;
+  float fVar5;
+  float fVar6;
+  void *method_00;
   
-  piVar2 = (int *)((int)method * 0x100);
-  uVar1 = coprocessor_movefromRt(10,5,0,in_cr5,in_cr0);
-  coprocessor_function(0,0xf,0,in_cr0,in_cr1,in_cr12);
-  if ((int)uVar1 < 0 != ((uVar1 >> 0x1c & 1) != 0)) {
-    method = piVar2;
+  if (cRam00e72ad6 == '\0') {
+    func_0x00b9583c(0xb33);
+    cRam00e72ad6 = '\x01';
   }
-  *piVar2 = (int)method;
-  piVar2[1] = in_r3;
-  piVar2[2] = unaff_r4;
-  piVar2[3] = unaff_r7;
-  VectorAdd(in_d20,in_d28,4,1);
-  coprocessor_load(0,in_cr0,unaff_r8);
-  *(char *)((unaff_r8 & 0xac) + 0xc) = (char)(unaff_r8 & 0xac);
-  *(char *)((unaff_r5 + -0x98) * 0x1000) = (char)in_r3;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  fVar5 = __this->m_alpha / 3.1415927;
+  fVar6 = __this->m_omega;
+  method_00 = (void *)(fVar5 + -0.5);
+  uVar1 = in_fpscr & 0xfffffff | (uint)(fVar6 < 0.0) << 0x1f | (uint)(fVar6 == 0.0) << 0x1e;
+  uVar4 = uVar1 | (uint)NAN(fVar6) << 0x1c;
+  bVar2 = (byte)(uVar1 >> 0x18);
+  if ((bool)(bVar2 >> 6 & 1) || bVar2 >> 7 != ((byte)(uVar4 >> 0x1c) & 1)) {
+    if (((*(ushort *)(_DAT_00e643b4 + 0xb1) & 0x100) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0))
+    {
+      fVar5 = (float)func_0x00ba83b8();
+    }
+    iVar3 = UnityEngine.Mathf::FloorToInt((void *)0x0,fVar5,method_00);
+    iVar3 = (1 - n) + iVar3;
+  }
+  else {
+    if (((*(ushort *)(_DAT_00e643b4 + 0xb1) & 0x100) != 0) && (*(int *)(_DAT_00e643b4 + 0x60) == 0))
+    {
+      fVar5 = (float)func_0x00ba83b8();
+    }
+    iVar3 = UnityEngine.Mathf::CeilToInt((void *)0x0,fVar5,method_00);
+    iVar3 = n + iVar3 + -1;
+  }
+  fVar5 = (float)VectorSignedToFloat(iVar3 << 1 | 1,(byte)(uVar4 >> 0x16) & 3);
+  return (fVar5 * 1.5707964 - __this->m_alpha) / __this->m_omega;
 }

@@ -2,12 +2,49 @@
 // bool Weapon__CheckBullets (Weapon_o* __this, const MethodInfo* method);
 // RVA 0x2d3e38
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 bool Weapon::CheckBullets(Weapon *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  uint uVar1;
+  int iVar2;
+  GameApp *__this_00;
+  UserState *pUVar3;
+  bool bVar4;
+  Player *pPVar5;
+  
+  uVar1 = (uint)bRam00e7290d;
+  if (uVar1 == 0) {
+    func_0x00b9583c(0x315b);
+    uVar1 = 0xb8ea95;
+    method = (void *)0x1;
+    bRam00e7290d = 1;
+  }
+  pPVar5 = __this->player;
+  if (pPVar5 == (Player *)0x0) {
+    func_0x00bbf674(uVar1,method);
+  }
+  iVar2 = (**(code **)((int)pPVar5->klass + 0xd4))
+                    (pPVar5,*(undefined4 *)((int)pPVar5->klass + 0xd8));
+  bVar4 = true;
+  if (iVar2 == 1) {
+    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
+      func_0x00ba83b8();
+    }
+    __this_00 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+    if (__this_00 == (GameApp *)0x0) {
+      func_0x00bbf674();
+    }
+    pUVar3 = GameApp::GetUserState(__this_00,(void *)0x0);
+    if (pUVar3 == (UserState *)0x0) {
+      func_0x00bbf674();
+    }
+    if (pUVar3-><Enegy>k__BackingField < __this->enegyConsume) {
+      (**(code **)((int)__this->klass + 0xdc))(__this,*(undefined4 *)((int)__this->klass + 0xe0));
+      bVar4 = false;
+    }
+  }
+  return bVar4;
 }

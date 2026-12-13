@@ -9,39 +9,21 @@ void UITextButton::SetTextColor
                void *method)
 
 {
-  UnityEngine_Rect value;
-  void *unaff_r5;
-  FrUIText *unaff_r6;
-  undefined4 extraout_s0;
-  undefined4 extraout_s0_00;
-  undefined4 uVar1;
-  undefined4 extraout_s1;
-  undefined4 extraout_s1_00;
-  undefined4 uVar2;
-  undefined4 extraout_s2;
-  undefined4 extraout_s2_00;
-  undefined4 uVar3;
-  float extraout_s3;
-  float extraout_s3_00;
-  float fVar4;
-  undefined1 auStack_2 [2];
+  float in_r2;
+  float in_r3;
+  float in_stack_00000000;
+  float in_stack_00000004;
+  float in_stack_00000008;
+  float in_stack_0000000c;
+  float in_stack_00000010;
   
-  func_0x00ae90c0(auStack_2 + -6,normalColor.r,normalColor.b);
-  uVar1 = extraout_s0;
-  uVar2 = extraout_s1;
-  uVar3 = extraout_s2;
-  fVar4 = extraout_s3;
-  if (unaff_r6 == (FrUIText *)0x0) {
-    func_0x00bbf674();
-    uVar1 = extraout_s0_00;
-    uVar2 = extraout_s1_00;
-    uVar3 = extraout_s2_00;
-    fVar4 = extraout_s3_00;
-  }
-  value.m_YMin = (float)uVar2;
-  value.m_XMin = (float)uVar1;
-  value.m_Width = (float)uVar3;
-  value.m_Height = fVar4;
-  FrUIText::set_Rect(unaff_r6,value,unaff_r5);
+  (__this->m_NormalColor).r = (float)method;
+  (__this->m_NormalColor).g = in_r2;
+  (__this->m_NormalColor).b = in_r3;
+  (__this->m_NormalColor).a = in_stack_00000000;
+  (__this->m_PressedColor).r = in_stack_00000004;
+  (__this->m_PressedColor).g = in_stack_00000008;
+  (__this->m_PressedColor).b = in_stack_0000000c;
+  (__this->m_PressedColor).a = in_stack_00000010;
   return;
 }

@@ -2,17 +2,26 @@
 // int32_t Configure__CountArray (Configure_o* __this, System_String_o* section, System_String_o* key, const MethodInfo* method);
 // RVA 0x25d234
 
-/* WARNING: Control flow encountered bad instruction data */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 int Configure::CountArray(Configure *__this,System_String *section,System_String *key,void *method)
 
 {
-  undefined8 unaff_d14;
-  undefined8 in_d31;
+  Configure_Value *pCVar1;
+  int iVar2;
+  System_Collections_ArrayList *pSVar3;
   
-  VectorRoundHalvingAdd(unaff_d14,in_d31,2,1);
-  key[8].klass = (void *)0xe1a0b00d;
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  pCVar1 = GetValue(__this,section,key,method);
+  if ((pCVar1 == (Configure_Value *)0x0) || (pCVar1->type != 1)) {
+    return -1;
+  }
+  pSVar3 = pCVar1->val_array;
+  if (pSVar3 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x0026d278. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  iVar2 = (**(code **)((int)pSVar3->klass + 0x16c))
+                    (pSVar3,*(undefined4 *)((int)pSVar3->klass + 0x170));
+  return iVar2;
 }

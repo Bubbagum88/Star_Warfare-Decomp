@@ -2,12 +2,16 @@
 // void MultiMenuScript___cctor (Il2CppObject* __this, const MethodInfo* method);
 // RVA 0x2a8154
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void MultiMenuScript::_cctor(void *__this,void *method)
 
 {
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e7281b == '\0') {
+    func_0x00b9583c(0x1c0d);
+    cRam00e7281b = '\x01';
+  }
+  *(undefined1 *)(*(int *)(_DAT_00e651b0 + 0x50) + 1) = 1;
+  return;
 }

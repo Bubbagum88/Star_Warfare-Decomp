@@ -2,17 +2,27 @@
 // void UISliderTag__SetEnable (UISliderTag_o* __this, int32_t index, bool enable, const MethodInfo* method);
 // RVA 0x50f974
 
-/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderTag::SetEnable(UISliderTag *__this,int index,bool enable,void *method)
 
 {
-  undefined4 in_cr1;
-  undefined4 in_cr2;
-  undefined4 in_cr5;
+  void *pvVar1;
   
-  coprocessor_function(4,7,1,in_cr2,in_cr1,in_cr5);
-                    /* WARNING: Bad instruction - Truncating control flow here */
-  halt_baddata();
+  if (cRam00e73152 == '\0') {
+    func_0x00b9583c(0x2ea2);
+    cRam00e73152 = '\x01';
+  }
+  pvVar1 = __this->m_tagLst;
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  pvVar1 = System.Collections.Generic.List<IEventSystemHandler>::get_Item
+                     (pvVar1,index,_DAT_00e698f8);
+  if (pvVar1 == (void *)0x0) {
+    func_0x00bbf674();
+  }
+  *(bool *)((int)pvVar1 + 0x21) = enable;
+  return;
 }

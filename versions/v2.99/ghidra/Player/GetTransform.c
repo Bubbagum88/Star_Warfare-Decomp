@@ -7,7 +7,5 @@
 UnityEngine_Transform * Player::GetTransform(Player *__this,void *method)
 
 {
-  int unaff_r6;
-  
-  return (UnityEngine_Transform *)(uint)*(ushort *)(unaff_r6 + 0x22);
+  return __this->playerTransform;
 }

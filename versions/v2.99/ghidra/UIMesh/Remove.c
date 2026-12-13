@@ -7,15 +7,15 @@
 void UIMesh::Remove(UIMesh *__this,Sprite *sprite,void *method)
 
 {
-  undefined1 *puVar1;
-  int unaff_r6;
-  undefined1 auStack_10 [8];
+  System_Collections_ArrayList *pSVar1;
   
-  puVar1 = (undefined1 *)0xe1a08000;
-  do {
-    *(undefined1 **)(puVar1 + (int)&sprite->klass) = puVar1;
-    puVar1 = auStack_10 + (int)sprite * 4;
-    sprite = (Sprite *)((uint)puVar1 & unaff_r6 << 6);
-    *puVar1 = (char)puVar1;
-  } while( true );
+  pSVar1 = __this->m_Sprites;
+  if (pSVar1 == (System_Collections_ArrayList *)0x0) {
+    func_0x00bbf674();
+  }
+                    /* WARNING: Could not recover jumptable at 0x00424ed8. Too many branches */
+                    /* WARNING: Treating indirect jump as call */
+  (**(code **)((int)pSVar1->klass + 0x1e4))
+            (pSVar1,sprite,*(undefined4 *)((int)pSVar1->klass + 0x1e8));
+  return;
 }

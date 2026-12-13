@@ -2,27 +2,47 @@
 // void UISliderAvatar__Destory (UISliderAvatar_o* __this, const MethodInfo* method);
 // RVA 0x42be5c
 
+/* WARNING: Removing unreachable block (ram,0x0043bf60) */
+/* WARNING: Removing unreachable block (ram,0x0043bf68) */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
 /* WARNING: Unknown calling convention -- yet parameter storage is locked */
 
 void UISliderAvatar::Destory(UISliderAvatar *__this,void *method)
 
 {
-  uint in_r2;
-  int unaff_r5;
-  int unaff_r6;
-  undefined4 in_cr0;
-  undefined4 in_cr4;
-  undefined4 in_cr6;
-  undefined4 in_cr8;
-  undefined8 unaff_d8;
-  undefined1 auStack_90 [128];
+  int iVar1;
+  int *piVar2;
+  void *__this_00;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
   
-  coprocessor_load(0xf,in_cr0,uRam00000010 + 0x9c);
-  coprocessor_moveto(10,1,0,(uint)uRam00000010,in_cr0,in_cr6);
-  coprocessor_store(0,in_cr4,unaff_r6 + 0x160);
-  coprocessor_function(0,0,0,in_cr0,in_cr0,in_cr6);
-  coprocessor_moveto(10,1,0,in_r2 >> 8,in_cr0,in_cr6);
-  *(undefined8 *)(unaff_r5 + 8) = unaff_d8;
-  coprocessor_load(8,in_cr8,auStack_90 + 0x80);
+  if (cRam00e72e45 == '\0') {
+    func_0x00b9583c(0x2e33);
+    method = (void *)0x1;
+    cRam00e72e45 = '\x01';
+  }
+  uStack_1c = 0;
+  uStack_20 = 0;
+  uStack_24 = 0;
+  uStack_28 = 0;
+  UIPanelX::Destory((UIPanelX *)__this,method);
+  if (__this->m_avatar3D != (void *)0x0) {
+    System.Collections.Generic.List<UISliderTag.UITagIcon>::GetEnumerator
+              (&uStack_28,__this->m_avatar3D);
+    while (iVar1 = func_0x0097fc68(&uStack_28,_DAT_00e68ad8), iVar1 != 0) {
+      piVar2 = (int *)func_0x0097fd2c(&uStack_28,_DAT_00e68ad4);
+      if (piVar2 != (int *)0x0) {
+        (**(code **)(*piVar2 + 0xec))(piVar2,*(undefined4 *)(*piVar2 + 0xf0));
+      }
+    }
+    func_0x0097fc48(&uStack_28,_DAT_00e68adc);
+    __this_00 = __this->m_avatar3D;
+    if (__this_00 == (void *)0x0) {
+      func_0x00bbf674();
+    }
+    System.Collections.Generic.List<WhoKillsWho>::Clear(__this_00,_DAT_00e68acc);
+  }
   return;
 }

@@ -9,47 +9,83 @@ void NetworkManager::StartNetworkRobot
                (NetworkManager *__this,Robot *robot,System_String *ip,int port,void *method)
 
 {
-  GameApp *pGVar1;
-  void *arg1;
-  System_String *message;
-  int unaff_r5;
-  int unaff_r8;
-  float *unaff_r9;
-  int *in_stack_0000000c;
-  System_DateTime SStack00000018;
-  int in_stack_00000024;
+  undefined4 uVar1;
+  void *method_00;
+  ReceivedPacketCache *__this_00;
+  SendPacketCache *__this_01;
+  System_Net_Sockets_Socket *pSVar2;
+  System_Array *array;
+  System_Net_IPAddress *address;
+  System_Net_IPEndPoint *pSVar3;
+  System_AsyncCallback *__this_02;
+  NetworkManager *__this_03;
+  System_Net_Sockets_Socket *__this_04;
+  RobotConnection *object;
   
-  if (unaff_r5 == 0) {
-    func_0x00bbf674(0xa800000,0xeeb41ac0);
+  if (cRam00e7293b == '\0') {
+    func_0x00b9583c(0x1cfa);
+    robot = (Robot *)0x1;
+    cRam00e7293b = '\x01';
   }
-  if (50.0 < *(float *)(unaff_r5 + 0x28)) {
-    if (((*(byte *)(_DAT_00e64fbc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64fbc + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    pGVar1 = GameApp::GetInstance((void *)0x0,(void *)0x0);
-    if (pGVar1 == (GameApp *)0x0) {
-      func_0x00bbf674();
-    }
-    SStack00000018.ticks._ticks._0_4_ = pGVar1->AverageSendPacket;
-    arg1 = (void *)func_0x00bcd24c(_DAT_00e637f0,&SStack00000018);
-    if (((*(byte *)(_DAT_00e6359c + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e6359c + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    message = System.String::Concat((void *)0x0,_DAT_00e717d8,arg1,(void *)0x0);
-    if (((*(byte *)(_DAT_00e64360 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e64360 + 0x60) == 0)) {
-      func_0x00ba83b8();
-    }
-    UnityEngine.Debug::Log((void *)0x0,message,(void *)0x0);
+  __this_00 = (ReceivedPacketCache *)func_0x00bcd2dc(_DAT_00e657d4,robot);
+  ReceivedPacketCache::_ctor(__this_00,(void *)0x0);
+  __this->receivedPacketCache = __this_00;
+  __this_01 = (SendPacketCache *)func_0x00bcd2dc(_DAT_00e657d8);
+  SendPacketCache::_ctor(__this_01,(void *)0x0);
+  __this->sendPacketCache = __this_01;
+  object = __this->robotConn;
+  if (object == (RobotConnection *)0x0) {
+    func_0x00bbf674();
   }
-  *(undefined4 *)(unaff_r8 + 0x38) = 0;
-  *(undefined4 *)(unaff_r8 + 0x3c) = 0;
-  if (((*(byte *)(_DAT_00e63678 + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e63678 + 0x60) == 0)) {
+  if (cRam00e72bd9 == '\0') {
+    func_0x00b9583c(0x22ff,ip,port,0);
+    cRam00e72bd9 = '\x01';
+  }
+  __this_03 = object->networkMgr;
+  if (__this_03 == (NetworkManager *)0x0) {
+    func_0x00bbf674();
+  }
+  set_IsDisconnected(__this_03,false,(void *)0x0);
+  pSVar2 = (System_Net_Sockets_Socket *)func_0x00bcd2dc(_DAT_00e640f4);
+  System.Net.Sockets.Socket::_ctor(pSVar2,2,1,6,(void *)0x0);
+  object->ClientSocket = pSVar2;
+  uVar1 = _DAT_00e635d8;
+  func_0x00b89484(_DAT_00e635d8);
+  array = (System_Array *)func_0x00bd28a4(uVar1,0xc);
+  System.Runtime.CompilerServices.RuntimeHelpers::InitializeArray
+            ((void *)0x0,array,_DAT_00e6bb88,(void *)0x0);
+  pSVar2 = object->ClientSocket;
+  if (pSVar2 == (System_Net_Sockets_Socket *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Net.Sockets.Socket::IOControl(pSVar2,-0x67fffffc,array,(void *)0x0,(void *)0x0);
+  if (((*(byte *)(_DAT_00e640fc + 0xb2) & 1) != 0) && (*(int *)(_DAT_00e640fc + 0x60) == 0)) {
     func_0x00ba83b8();
   }
-  System.DateTime::get_Now(&SStack00000018,(void *)0x0,(void *)0x0);
-  *unaff_r9 = (float)SStack00000018.ticks._ticks;
-  unaff_r9[1] = SStack00000018.ticks._ticks._4_4_;
-  *in_stack_0000000c = SStack00000018.kind;
-  in_stack_0000000c[1] = in_stack_00000024;
+  address = System.Net.IPAddress::Parse((void *)0x0,ip,(void *)0x0);
+  pSVar3 = (System_Net_IPEndPoint *)func_0x00bcd2dc(_DAT_00e64154);
+  System.Net.IPEndPoint::_ctor(pSVar3,address,port,(void *)0x0);
+  object->ServerInfo = pSVar3;
+  pSVar2 = object->ClientSocket;
+  if (pSVar2 == (System_Net_Sockets_Socket *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Net.Sockets.Socket::SetSocketOption(pSVar2,6,1,true,(void *)0x0);
+  pSVar2 = object->ClientSocket;
+  if (pSVar2 == (System_Net_Sockets_Socket *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Net.Sockets.Socket::set_Blocking(pSVar2,false,(void *)0x0);
+  method_00 = _DAT_00e6923c;
+  __this_04 = object->ClientSocket;
+  pSVar3 = object->ServerInfo;
+  __this_02 = (System_AsyncCallback *)func_0x00bcd2dc(_DAT_00e63964);
+  System.AsyncCallback::_ctor(__this_02,object,method_00,(void *)0x0);
+  pSVar2 = object->ClientSocket;
+  if (__this_04 == (System_Net_Sockets_Socket *)0x0) {
+    func_0x00bbf674();
+  }
+  System.Net.Sockets.Socket::BeginConnect
+            (__this_04,(System_Net_EndPoint *)pSVar3,__this_02,pSVar2,(void *)0x0);
   return;
 }
