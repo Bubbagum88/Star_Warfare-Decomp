@@ -27,7 +27,7 @@ public class AndroidIAPPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("InitPurchase");
+			CurrentActivity.getInstance().JavaObject.Call("InitPurchase", new object[0]);
 		}
 		else
 		{
@@ -39,7 +39,7 @@ public class AndroidIAPPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("DoPurchase");
+			CurrentActivity.getInstance().JavaObject.Call("DoPurchase", new object[0]);
 		}
 		else
 		{
@@ -51,7 +51,7 @@ public class AndroidIAPPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("FailPurchase");
+			CurrentActivity.getInstance().JavaObject.Call("FailPurchase", new object[0]);
 		}
 		else
 		{
@@ -63,7 +63,7 @@ public class AndroidIAPPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("CheckIap");
+			CurrentActivity.getInstance().JavaObject.Call("CheckIap", new object[0]);
 		}
 		else
 		{
@@ -75,7 +75,7 @@ public class AndroidIAPPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("GetRestorePurchse");
+			CurrentActivity.getInstance().JavaObject.Call("GetRestorePurchse", new object[0]);
 		}
 		else
 		{

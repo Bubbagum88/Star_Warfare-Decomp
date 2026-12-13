@@ -45,7 +45,7 @@ public class AndroidPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("DoStartMethod");
+			CurrentActivity.getInstance().JavaObject.Call("DoStartMethod", new object[0]);
 		}
 		else
 		{
@@ -66,7 +66,7 @@ public class AndroidPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("isStart");
+			CurrentActivity.getInstance().JavaObject.Call("isStart", new object[0]);
 		}
 		else
 		{
@@ -118,7 +118,7 @@ public class AndroidPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("isGoogleServiceReady");
+			CurrentActivity.getInstance().JavaObject.Call("isGoogleServiceReady", new object[0]);
 		}
 		else
 		{
@@ -130,7 +130,7 @@ public class AndroidPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("CloseGame");
+			CurrentActivity.getInstance().JavaObject.Call("CloseGame", new object[0]);
 		}
 		else
 		{
@@ -146,7 +146,7 @@ public class AndroidPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("OpenURL");
+			CurrentActivity.getInstance().JavaObject.Call("OpenURL", new object[0]);
 		}
 		else
 		{

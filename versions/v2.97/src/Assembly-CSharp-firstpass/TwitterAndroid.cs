@@ -37,7 +37,7 @@ public class TwitterAndroid
 	{
 		if (Application.platform == RuntimePlatform.Android)
 		{
-			_plugin.Call("showLoginDialog");
+			_plugin.Call("showLoginDialog", new object[0]);
 		}
 	}
 
@@ -45,7 +45,7 @@ public class TwitterAndroid
 	{
 		if (Application.platform == RuntimePlatform.Android)
 		{
-			_plugin.Call("logout");
+			_plugin.Call("logout", new object[0]);
 		}
 	}
 
@@ -78,7 +78,7 @@ public class TwitterAndroid
 	{
 		if (Application.platform == RuntimePlatform.Android)
 		{
-			_plugin.Call("getHomeTimeline");
+			_plugin.Call("getHomeTimeline", new object[0]);
 		}
 	}
 
@@ -86,13 +86,13 @@ public class TwitterAndroid
 	{
 		if (Application.platform == RuntimePlatform.Android)
 		{
-			_plugin.Call("getFollowers");
+			_plugin.Call("getFollowers", new object[0]);
 		}
 	}
 
 	public static void performRequest(string methodType, string path, Dictionary<string, string> parameters)
 	{
-		using AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.os.Bundle");
+		using AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.os.Bundle", new object[0]);
 		IntPtr methodID = AndroidJNI.GetMethodID(androidJavaObject.GetRawClass(), "putString", "(Ljava/lang/String;Ljava/lang/String;)V");
 		object[] array = new object[2];
 		if (parameters != null)

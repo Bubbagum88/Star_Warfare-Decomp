@@ -59,7 +59,7 @@ public class FacebookAndroid
 	{
 		if (Application.platform == RuntimePlatform.Android)
 		{
-			_facebookPlugin.Call("extendAccessToken");
+			_facebookPlugin.Call("extendAccessToken", new object[0]);
 		}
 	}
 
@@ -86,7 +86,7 @@ public class FacebookAndroid
 	{
 		if (Application.platform == RuntimePlatform.Android)
 		{
-			_facebookPlugin.Call("logout");
+			_facebookPlugin.Call("logout", new object[0]);
 		}
 	}
 
@@ -112,7 +112,7 @@ public class FacebookAndroid
 		{
 			return;
 		}
-		using AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.os.Bundle");
+		using AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.os.Bundle", new object[0]);
 		IntPtr methodID = AndroidJNI.GetMethodID(androidJavaObject.GetRawClass(), "putString", "(Ljava/lang/String;Ljava/lang/String;)V");
 		object[] array = new object[2];
 		if (parameters != null)
@@ -138,7 +138,7 @@ public class FacebookAndroid
 			parameters = new Dictionary<string, string>();
 		}
 		parameters.Add("method", restMethod);
-		using AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.os.Bundle");
+		using AndroidJavaObject androidJavaObject = new AndroidJavaObject("android.os.Bundle", new object[0]);
 		IntPtr methodID = AndroidJNI.GetMethodID(androidJavaObject.GetRawClass(), "putString", "(Ljava/lang/String;Ljava/lang/String;)V");
 		object[] array = new object[2];
 		foreach (KeyValuePair<string, string> parameter in parameters)

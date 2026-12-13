@@ -6,7 +6,7 @@ public class AndroidAdsPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("CallFlurryAds");
+			CurrentActivity.getInstance().JavaObject.Call("CallFlurryAds", new object[0]);
 		}
 		else
 		{
@@ -18,7 +18,7 @@ public class AndroidAdsPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("CallTapjoyOfferWall");
+			CurrentActivity.getInstance().JavaObject.Call("CallTapjoyOfferWall", new object[0]);
 		}
 		else
 		{
@@ -30,7 +30,7 @@ public class AndroidAdsPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("GetTapJoyPoints");
+			CurrentActivity.getInstance().JavaObject.Call("GetTapJoyPoints", new object[0]);
 		}
 		else
 		{
@@ -42,7 +42,7 @@ public class AndroidAdsPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("CallSponsorPayOfferWall");
+			CurrentActivity.getInstance().JavaObject.Call("CallSponsorPayOfferWall", new object[0]);
 		}
 		else
 		{
@@ -54,7 +54,7 @@ public class AndroidAdsPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("CallAdcolonyVideo");
+			CurrentActivity.getInstance().JavaObject.Call("CallAdcolonyVideo", new object[0]);
 		}
 		else
 		{
@@ -66,7 +66,7 @@ public class AndroidAdsPluginScript
 	{
 		if (!IsPC())
 		{
-			CurrentActivity.getInstance().JavaObject.Call("ChartboostAds");
+			CurrentActivity.getInstance().JavaObject.Call("ChartboostAds", new object[0]);
 		}
 		else
 		{

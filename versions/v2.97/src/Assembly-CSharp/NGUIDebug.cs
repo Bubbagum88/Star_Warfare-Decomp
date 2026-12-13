@@ -46,7 +46,7 @@ public class NGUIDebug : MonoBehaviour
 		int i = 0;
 		for (int count = mLines.Count; i < count; i++)
 		{
-			GUILayout.Label(mLines[i]);
+			GUILayout.Label(mLines[i], new GUILayoutOption[0]);
 		}
 	}
 }
