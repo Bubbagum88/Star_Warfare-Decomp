@@ -2,8 +2,9 @@ name: assets
 
 on:
   workflow_dispatch:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: ["inputs/v2.97/obb/**", "tools/assets/scenes.py", ".github/workflows/assets.yml"]
 
 permissions:
   contents: write
@@ -19,14 +20,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch the 2.97 OBB from the data-v2.97 release
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Rejoin the 2.97 OBB from inputs/v2.97/obb and verify it
         run: |
-          gh release download data-v2.97 -p '*.obb' -D "$RUNNER_TEMP" || { echo "::error::No data-v2.97 release with an .obb yet"; exit 1; }
-          echo "65662bbc71fe44bc0b6adb9d85e4f206aa4d5800755fa35190182350e161f8fe  $(ls "$RUNNER_TEMP"/*.obb)" | sha256sum -c -
+          obb="$RUNNER_TEMP/main.35.com.ifreyrgames.starwarfare.obb"
+          cat inputs/v2.97/obb/main.35.com.ifreyrgames.starwarfare.obb.part* > "$obb"
+          echo "65662bbc71fe44bc0b6adb9d85e4f206aa4d5800755fa35190182350e161f8fe  $obb" | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/data"
-          unzip -q -j "$RUNNER_TEMP"/*.obb 'assets/bin/Data/*' -d "$RUNNER_TEMP/data"
+          unzip -q -j "$obb" 'assets/bin/Data/*' -d "$RUNNER_TEMP/data"
           cp inputs/v2.97/apkdata/* "$RUNNER_TEMP/data/"
 
       - uses: actions/setup-python@v5

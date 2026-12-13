@@ -10,7 +10,7 @@ Game bugs are **documented, not fixed**.
 
 | Path | What |
 |---|---|
-| `inputs/<version>/` | Original files pulled from each build, plus `meta.json` (date, source, backend) |
+| `inputs/<version>/` | Original files pulled from each build, plus `meta.json` (date, source, backend). `inputs/v2.97/obb/` holds the 2.97 OBB split into <100 MB parts (`cat part* > main.35.com.ifreyrgames.starwarfare.obb`, sha256 `65662bbc…f8fe`) |
 | `versions/<version>/src/` | Decompiled C#, written by CI. Android Mono builds = full source; iOS builds = signatures only |
 | `versions/<version>/il2cpp/` | Il2CppDumper output for IL2CPP builds (`dump.cs`, `script.json` for Ghidra, …) |
 | `history` branch | Rebuilt by CI: one commit per Mono version in release order, tagged `v<version>` |
