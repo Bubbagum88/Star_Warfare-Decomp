@@ -1,0 +1,12 @@
+// TimeManager - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void TimeManager__setPeriod (TimeManager_o* __this, float period, const MethodInfo* method);
+// RVA 0x1a35ac
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void TimeManager::setPeriod(TimeManager *__this,float period,void *method)
+
+{
+  __this->mPeriod = (float)method;
+  return;
+}

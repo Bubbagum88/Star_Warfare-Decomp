@@ -1,0 +1,13 @@
+// Dragon - Star Warfare: Alien Invasion 2.99 (Android, IL2CPP armv7)
+// void Dragon__set_RushTargetPos (Dragon_o* __this, UnityEngine_Vector3_o value, const MethodInfo* method);
+// RVA 0x359d80
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Dragon::set_RushTargetPos(Dragon *__this,UnityEngine_Vector3 value,void *method)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}

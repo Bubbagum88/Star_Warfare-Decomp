@@ -1,0 +1,13 @@
+// UIHelper - Star Warfare: Alien Invasion 2.99 (Android, IL2CPP armv7)
+// void UIHelper___ctor (UIHelper_o* __this, const MethodInfo* method);
+// RVA 0x4c43f8
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIHelper::_ctor(UIHelper *__this,void *method)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}

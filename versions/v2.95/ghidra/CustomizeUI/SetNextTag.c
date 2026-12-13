@@ -1,0 +1,12 @@
+// CustomizeUI - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void CustomizeUI__SetNextTag (CustomizeUI_o* __this, uint8_t tag, const MethodInfo* method);
+// RVA 0x1d4278
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void CustomizeUI::SetNextTag(CustomizeUI *__this,byte tag,void *method)
+
+{
+  __this->nextTag = tag;
+  return;
+}

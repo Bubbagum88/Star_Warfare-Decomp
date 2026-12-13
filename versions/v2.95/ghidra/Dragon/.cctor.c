@@ -1,0 +1,133 @@
+// Dragon - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void Dragon___cctor (Il2CppObject* __this, const MethodInfo* method);
+// RVA 0x10bd68
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Dragon::_cctor(void *__this,void *method)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  undefined4 uVar3;
+  StartFlyState *__this_00;
+  StartFlyRushState *__this_01;
+  FlyIdleState *__this_02;
+  FlyState *__this_03;
+  FlyDiveState *__this_04;
+  FlyRushState *__this_05;
+  FlyShotState *__this_06;
+  PuState *__this_07;
+  LandingState *__this_08;
+  ShotState *__this_09;
+  FlameState *__this_10;
+  DragonRageState *__this_11;
+  DragonGotHitState *__this_12;
+  FlyFlameState *__this_13;
+  DragonNormalAttackState *__this_14;
+  FlyRushEndState *__this_15;
+  
+  if (cRam0141cfd0 == '\0') {
+    uVar3 = func_0x00e8e7f8(0x1a7);
+    *(undefined4 *)PTR_DAT_0127d870 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1a8);
+    *(undefined4 *)PTR_DAT_0127d6f4 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1a9);
+    *(undefined4 *)PTR_DAT_0127d86c = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1aa);
+    *(undefined4 *)PTR_DAT_0127d760 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1ab);
+    *(undefined4 *)PTR_DAT_0127d770 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1ac);
+    *(undefined4 *)PTR_DAT_0127d758 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1ad);
+    *(undefined4 *)PTR_DAT_0127d768 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1ae);
+    *(undefined4 *)PTR_DAT_0127d76c = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1af);
+    *(undefined4 *)PTR_DAT_0127d810 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b0);
+    *(undefined4 *)PTR_DAT_0127d7cc = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b1);
+    *(undefined4 *)PTR_DAT_0127d824 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b2);
+    *(undefined4 *)PTR_DAT_0127d754 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b3);
+    *(undefined4 *)PTR_DAT_0127d6f0 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b4);
+    *(undefined4 *)PTR_DAT_0127d6e4 = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b5);
+    *(undefined4 *)PTR_DAT_0127d75c = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b6);
+    *(undefined4 *)PTR_DAT_0127d6ec = uVar3;
+    uVar3 = func_0x00e8e7f8(0x1b7);
+    method = PTR_DAT_0127d764;
+    *(undefined4 *)PTR_DAT_0127d764 = uVar3;
+    cRam0141cfd0 = '\x01';
+  }
+  __this_00 = (StartFlyState *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127d870,method);
+  StartFlyState::_ctor(__this_00,(void *)0x0);
+  puVar1 = PTR_DAT_0127d86c;
+  puVar2 = PTR_DAT_0127d6f4;
+  **(undefined4 **)(*(int *)PTR_DAT_0127d6f4 + 0x50) = __this_00;
+  __this_01 = (StartFlyRushState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  StartFlyRushState::_ctor(__this_01,(void *)0x0);
+  puVar1 = PTR_DAT_0127d760;
+  *(StartFlyRushState **)(*(int *)(*(int *)puVar2 + 0x50) + 4) = __this_01;
+  __this_02 = (FlyIdleState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyIdleState::_ctor(__this_02,(void *)0x0);
+  puVar1 = PTR_DAT_0127d770;
+  *(FlyIdleState **)(*(int *)(*(int *)puVar2 + 0x50) + 8) = __this_02;
+  __this_03 = (FlyState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyState::_ctor(__this_03,(void *)0x0);
+  puVar1 = PTR_DAT_0127d758;
+  *(FlyState **)(*(int *)(*(int *)puVar2 + 0x50) + 0xc) = __this_03;
+  __this_04 = (FlyDiveState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyDiveState::_ctor(__this_04,(void *)0x0);
+  puVar1 = PTR_DAT_0127d768;
+  *(FlyDiveState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x10) = __this_04;
+  __this_05 = (FlyRushState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyRushState::_ctor(__this_05,(void *)0x0);
+  puVar1 = PTR_DAT_0127d76c;
+  *(FlyRushState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x14) = __this_05;
+  __this_06 = (FlyShotState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyShotState::_ctor(__this_06,(void *)0x0);
+  puVar1 = PTR_DAT_0127d810;
+  *(FlyShotState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x18) = __this_06;
+  __this_07 = (PuState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  PuState::_ctor(__this_07,(void *)0x0);
+  puVar1 = PTR_DAT_0127d7cc;
+  *(PuState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x1c) = __this_07;
+  __this_08 = (LandingState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  LandingState::_ctor(__this_08,(void *)0x0);
+  puVar1 = PTR_DAT_0127d824;
+  *(LandingState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x20) = __this_08;
+  __this_09 = (ShotState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  ShotState::_ctor(__this_09,(void *)0x0);
+  puVar1 = PTR_DAT_0127d754;
+  *(ShotState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x24) = __this_09;
+  __this_10 = (FlameState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlameState::_ctor(__this_10,(void *)0x0);
+  puVar1 = PTR_DAT_0127d6f0;
+  *(FlameState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x28) = __this_10;
+  __this_11 = (DragonRageState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  DragonRageState::_ctor(__this_11,(void *)0x0);
+  puVar1 = PTR_DAT_0127d6e4;
+  *(DragonRageState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x2c) = __this_11;
+  __this_12 = (DragonGotHitState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  DragonGotHitState::_ctor(__this_12,(void *)0x0);
+  puVar1 = PTR_DAT_0127d75c;
+  *(DragonGotHitState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x30) = __this_12;
+  __this_13 = (FlyFlameState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyFlameState::_ctor(__this_13,(void *)0x0);
+  puVar1 = PTR_DAT_0127d6ec;
+  *(FlyFlameState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x34) = __this_13;
+  __this_14 = (DragonNormalAttackState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  DragonNormalAttackState::_ctor(__this_14,(void *)0x0);
+  puVar1 = PTR_DAT_0127d764;
+  *(DragonNormalAttackState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x38) = __this_14;
+  __this_15 = (FlyRushEndState *)func_0x00e919f4(*(undefined4 *)puVar1);
+  FlyRushEndState::_ctor(__this_15,(void *)0x0);
+  *(FlyRushEndState **)(*(int *)(*(int *)puVar2 + 0x50) + 0x3c) = __this_15;
+  return;
+}

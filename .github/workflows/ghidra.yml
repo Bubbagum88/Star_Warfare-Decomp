@@ -52,6 +52,10 @@ jobs:
             tools/ghidra/run.sh "$(basename "$(dirname "$m")")"
           done
 
+      - name: Rebuild the cross-version function map
+        if: always()
+        run: python3 tools/functions/function_map.py .
+
       - name: Commit outputs to main
         if: always()
         env:

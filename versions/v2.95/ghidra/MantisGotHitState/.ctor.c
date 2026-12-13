@@ -1,0 +1,11 @@
+// MantisGotHitState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void MantisGotHitState___ctor (MantisGotHitState_o* __this, const MethodInfo* method);
+// RVA 0x141650
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void MantisGotHitState::_ctor(MantisGotHitState *__this,void *method)
+
+{
+  return;
+}

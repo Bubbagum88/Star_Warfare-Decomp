@@ -1,0 +1,965 @@
+// NetStatisticsUIForTDM - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void NetStatisticsUIForTDM__InitRedPlayers (NetStatisticsUIForTDM_o* __this, const MethodInfo* method);
+// RVA 0x2570a0
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStatisticsUIForTDM::InitRedPlayers(NetStatisticsUIForTDM *__this,void *method)
+
+{
+  undefined *puVar1;
+  undefined *puVar2;
+  char cVar3;
+  byte bVar4;
+  bool bVar5;
+  undefined4 uVar6;
+  Res2DManager *pRVar7;
+  UnitUI *ui;
+  undefined4 extraout_r0;
+  NetStatisticsUIForTDM_UIPlayerScoreIcon *__this_00;
+  Player *pPVar8;
+  undefined4 extraout_r0_00;
+  NetStatisticsUIForTDM *extraout_r0_01;
+  undefined4 extraout_r0_02;
+  int iVar9;
+  undefined4 extraout_r0_03;
+  undefined4 extraout_r0_04;
+  PlayerVSStatistics *pPVar10;
+  void *pvVar11;
+  System_String *pSVar12;
+  undefined4 extraout_r0_05;
+  undefined4 extraout_r0_06;
+  NetStatisticsUIForTDM *extraout_r0_07;
+  undefined4 extraout_r0_08;
+  NetStatisticsUIForTDM *extraout_r0_09;
+  NetStatisticsUIForTDM *pl;
+  undefined4 extraout_r0_10;
+  NetStatisticsUIForTDM *extraout_r0_11;
+  undefined4 extraout_r0_12;
+  NetStatisticsUIForTDM *extraout_r0_13;
+  Player *pPVar13;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *method_00;
+  void *method_01;
+  void *method_02;
+  void *method_03;
+  void *method_04;
+  void *method_05;
+  void *method_06;
+  Player *extraout_r2_01;
+  Player *extraout_r2_02;
+  void *pvVar14;
+  UIImage *pUVar15;
+  UINumeric *pUVar16;
+  Player *pPVar17;
+  undefined4 *puVar18;
+  NetStatisticsUIForTDM *unaff_r8;
+  NetStatisticsUIForTDM *ui_00;
+  NetStatisticsUIForTDM *pNVar19;
+  float extraout_s0;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  float extraout_s0_02;
+  float alpha;
+  UnityEngine_Rect UVar20;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  UnityEngine_Rect __this_01;
+  undefined1 extraout_var_02 [12];
+  UnityEngine_Rect __this_02;
+  undefined1 extraout_var_03 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_05 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_06 [12];
+  UnityEngine_Rect __this_06;
+  undefined1 extraout_var_07 [12];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_08 [12];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_09 [12];
+  UnityEngine_Rect __this_09;
+  undefined1 extraout_var_10 [12];
+  UnityEngine_Rect __this_10;
+  undefined1 extraout_var_11 [12];
+  UnityEngine_Rect __this_11;
+  undefined1 extraout_var_12 [12];
+  UnityEngine_Rect __this_12;
+  undefined1 extraout_var_13 [12];
+  undefined1 extraout_var_14 [12];
+  undefined1 extraout_var_15 [12];
+  UnityEngine_Rect __this_13;
+  undefined1 extraout_var_16 [12];
+  UnityEngine_Rect __this_14;
+  undefined1 extraout_var_17 [12];
+  UnityEngine_Rect __this_15;
+  undefined1 extraout_var_18 [12];
+  UnityEngine_Rect __this_16;
+  undefined1 extraout_var_19 [12];
+  UnityEngine_Rect __this_17;
+  undefined1 extraout_var_20 [12];
+  UnityEngine_Rect __this_18;
+  undefined1 extraout_var_21 [12];
+  UnityEngine_Rect __this_19;
+  undefined1 extraout_var_22 [12];
+  UnityEngine_Rect __this_20;
+  undefined1 extraout_var_23 [12];
+  UnityEngine_Rect __this_21;
+  undefined1 extraout_var_24 [12];
+  UnityEngine_Rect __this_22;
+  undefined1 extraout_var_25 [12];
+  UnityEngine_Rect __this_23;
+  undefined1 extraout_var_26 [12];
+  UnityEngine_Rect __this_24;
+  undefined1 extraout_var_27 [12];
+  UnityEngine_Rect __this_25;
+  undefined1 extraout_var_28 [12];
+  UnityEngine_Rect __this_26;
+  undefined1 extraout_var_29 [12];
+  UnityEngine_Rect __this_27;
+  float left;
+  float left_00;
+  float left_01;
+  float left_02;
+  float left_03;
+  float left_04;
+  float left_05;
+  float left_06;
+  float top;
+  float top_00;
+  float top_01;
+  float top_02;
+  float top_03;
+  float top_04;
+  float top_05;
+  float top_06;
+  float width;
+  float width_00;
+  float width_01;
+  float width_02;
+  float width_03;
+  float width_04;
+  float width_05;
+  float width_06;
+  float height;
+  float height_00;
+  float height_01;
+  float height_02;
+  float height_03;
+  float height_04;
+  float height_05;
+  float height_06;
+  void *pvVar21;
+  void *pvVar22;
+  UIStateManager *pUVar23;
+  undefined8 unaff_d10;
+  undefined8 unaff_d11;
+  undefined8 unaff_d12;
+  undefined8 unaff_d13;
+  undefined8 unaff_d14;
+  undefined8 uVar24;
+  Player *pPStackY_400;
+  int iStackY_3fc;
+  undefined4 *puStackY_3f8;
+  undefined4 *puStackY_3f4;
+  undefined4 uStackY_3f0;
+  undefined4 uStackY_3ec;
+  undefined4 uStackY_3e8;
+  undefined4 uStackY_3e4;
+  undefined4 uStackY_3e0;
+  undefined4 uStackY_3dc;
+  undefined4 uStackY_3d8;
+  undefined4 uStackY_3d4;
+  undefined4 uStackY_3d0;
+  undefined4 uStackY_3cc;
+  undefined4 uStackY_3c8;
+  undefined4 uStackY_3c4;
+  undefined4 uStackY_3c0;
+  undefined4 *puStackY_3bc;
+  undefined4 uStackY_3b8;
+  undefined4 *puStackY_3b4;
+  undefined4 uStackY_3b0;
+  undefined4 *puStackY_3ac;
+  void *pvStackY_3a8;
+  undefined1 auStackY_3a4 [4];
+  undefined4 *puStackY_3a0;
+  undefined *puStackY_38c;
+  undefined *puStackY_388;
+  undefined1 **ppuStackY_384;
+  undefined *puStackY_380;
+  undefined1 *puStackY_37c;
+  void *pvStackY_370;
+  void *pvStackY_36c;
+  UIStateManager *pUStackY_368;
+  Player *pPStackY_364;
+  undefined8 uStackY_360;
+  undefined8 uStackY_358;
+  undefined8 uStackY_350;
+  undefined8 uStackY_348;
+  undefined8 uStackY_340;
+  undefined1 *puStackY_318;
+  undefined4 uStackY_314;
+  void *pvStack_268;
+  void *pvStack_264;
+  UIStateManager *pUStack_260;
+  Player *pPStack_25c;
+  undefined1 auStack_258 [20];
+  void *pvStack_244;
+  UIStateManager *pUStack_240;
+  Player *pPStack_23c;
+  void *pvStack_238;
+  void *pvStack_234;
+  UIStateManager *pUStack_230;
+  Player *pPStack_22c;
+  undefined1 auStack_228 [20];
+  void *pvStack_214;
+  UIStateManager *pUStack_210;
+  Player *pPStack_20c;
+  void *pvStack_208;
+  void *pvStack_204;
+  UIStateManager *pUStack_200;
+  Player *pPStack_1fc;
+  undefined1 auStack_1f8 [20];
+  void *pvStack_1e4;
+  UIStateManager *pUStack_1e0;
+  Player *pPStack_1dc;
+  void *pvStack_1d8;
+  void *pvStack_1d4;
+  UIStateManager *pUStack_1d0;
+  Player *pPStack_1cc;
+  undefined1 auStack_1c8 [20];
+  void *pvStack_1b4;
+  UIStateManager *pUStack_1b0;
+  Player *pPStack_1ac;
+  void *pvStack_1a8;
+  void *pvStack_1a4;
+  UIStateManager *pUStack_1a0;
+  Player *pPStack_19c;
+  undefined1 auStack_198 [20];
+  void *pvStack_184;
+  UIStateManager *pUStack_180;
+  Player *pPStack_17c;
+  void *pvStack_178;
+  void *pvStack_174;
+  UIStateManager *pUStack_170;
+  Player *pPStack_16c;
+  void *pvStack_168;
+  void *pvStack_164;
+  UIStateManager *pUStack_160;
+  Player *pPStack_15c;
+  void *pvStack_158;
+  void *pvStack_154;
+  UIStateManager *pUStack_150;
+  Player *pPStack_14c;
+  undefined1 auStack_148 [20];
+  void *pvStack_134;
+  UIStateManager *pUStack_130;
+  Player *pPStack_12c;
+  longlong lStack_128;
+  undefined8 uStack_120;
+  void *pvStack_118;
+  void *pvStack_114;
+  UIStateManager *pUStack_110;
+  Player *pPStack_10c;
+  void *pvStack_108;
+  void *pvStack_104;
+  UIStateManager *pUStack_100;
+  Player *pPStack_fc;
+  void *pvStack_f8;
+  void *pvStack_f4;
+  UIStateManager *pUStack_f0;
+  Player *pPStack_ec;
+  void *pvStack_e8;
+  void *pvStack_e4;
+  UIStateManager *pUStack_e0;
+  Player *pPStack_dc;
+  void *pvStack_d8;
+  void *pvStack_d4;
+  UIStateManager *pUStack_d0;
+  Player *pPStack_cc;
+  void *pvStack_c8;
+  void *pvStack_c4;
+  UIStateManager *pUStack_c0;
+  Player *pPStack_bc;
+  void *pvStack_b8;
+  void *pvStack_b4;
+  UIStateManager *pUStack_b0;
+  Player *pPStack_ac;
+  void *pvStack_a8;
+  void *pvStack_a4;
+  UIStateManager *pUStack_a0;
+  Player *pPStack_9c;
+  void *pvStack_98;
+  void *pvStack_94;
+  UIStateManager *pUStack_90;
+  Player *pPStack_8c;
+  longlong lStack_88;
+  undefined8 uStack_80;
+  void *pvStack_78;
+  void *pvStack_74;
+  UIStateManager *pUStack_70;
+  Player *pPStack_6c;
+  UserState *pUStack_68;
+  NavigationBarUI *pNStack_64;
+  undefined1 auStack_60 [16];
+  
+  pvVar14 = (void *)0x141ebe0;
+  if (cRam0141ebe0 == '\0') {
+    uVar6 = func_0x00e8e7f8(0x449);
+    *(undefined4 *)PTR_DAT_0127f5a8 = uVar6;
+    uVar6 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar6;
+    cRam0141ebe0 = '\x01';
+  }
+  pvVar21 = (void *)0x0;
+  pvVar22 = *(void **)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  pUVar23 = *(UIStateManager **)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  pPVar13 = *(Player **)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  lStack_88 = ZEXT48(pvVar22) << 0x20;
+  uStack_80 = CONCAT44(pPVar13,pUVar23);
+  pvStack_98 = (void *)0x0;
+  pvStack_a8 = (void *)0x0;
+  pvStack_b8 = (void *)0x0;
+  pvStack_c8 = (void *)0x0;
+  pvStack_d8 = (void *)0x0;
+  pvStack_e8 = (void *)0x0;
+  pvStack_f8 = (void *)0x0;
+  pvStack_108 = (void *)0x0;
+  pvStack_118 = (void *)0x0;
+  lStack_128 = ZEXT48(pvVar22) << 0x20;
+  uStack_120 = CONCAT44(pPVar13,pUVar23);
+  pvStack_78 = (void *)0x0;
+  pvStack_114 = pvVar22;
+  pUStack_110 = pUVar23;
+  pPStack_10c = pPVar13;
+  pvStack_104 = pvVar22;
+  pUStack_100 = pUVar23;
+  pPStack_fc = pPVar13;
+  pvStack_f4 = pvVar22;
+  pUStack_f0 = pUVar23;
+  pPStack_ec = pPVar13;
+  pvStack_e4 = pvVar22;
+  pUStack_e0 = pUVar23;
+  pPStack_dc = pPVar13;
+  pvStack_d4 = pvVar22;
+  pUStack_d0 = pUVar23;
+  pPStack_cc = pPVar13;
+  pvStack_c4 = pvVar22;
+  pUStack_c0 = pUVar23;
+  pPStack_bc = pPVar13;
+  pvStack_b4 = pvVar22;
+  pUStack_b0 = pUVar23;
+  pPStack_ac = pPVar13;
+  pvStack_a4 = pvVar22;
+  pUStack_a0 = pUVar23;
+  pPStack_9c = pPVar13;
+  pvStack_94 = pvVar22;
+  pUStack_90 = pUVar23;
+  pPStack_8c = pPVar13;
+  pvStack_74 = pvVar22;
+  pUStack_70 = pUVar23;
+  pPStack_6c = pPVar13;
+  pRVar7 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar7 != (Res2DManager *)0x0) {
+    pvVar14 = pRVar7->vUI;
+  }
+  if (pRVar7 != (Res2DManager *)0x0 && pvVar14 != (void *)0x0) {
+    if (*(uint *)((int)pvVar14 + 0xc) < 0x10) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    ui_00 = *(NetStatisticsUIForTDM **)((int)pvVar14 + 0x4c);
+    pRVar7 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar7 != (Res2DManager *)0x0) {
+      pvVar14 = pRVar7->vUI;
+    }
+    unaff_r8 = ui_00;
+    if (pRVar7 != (Res2DManager *)0x0 && pvVar14 != (void *)0x0) {
+      pvVar11 = extraout_r2;
+      if (*(uint *)((int)pvVar14 + 0xc) < 0x1c) {
+        func_0x00e89b48();
+        func_0x00e89944();
+        pvVar11 = extraout_r2_00;
+      }
+      ui = *(UnitUI **)((int)pvVar14 + 0x7c);
+      pvVar14 = GetPlayers(__this,false,pvVar11);
+      if (pvVar14 != (void *)0x0) {
+        func_0x00e97d5c(&pUStack_68,0x14);
+        (*pNStack_64->klass)(pUStack_68);
+        if (ui_00 != (NetStatisticsUIForTDM *)0x0) {
+          UVar20 = UnitUI::GetModulePositionRect
+                             ((UnitUI *)(auStack_148 + 0x10),(int)ui_00,0,10,(void *)0x26);
+          pvStack_78 = (void *)auStack_148._16_4_;
+          pvStack_74 = pvStack_134;
+          pUStack_70 = pUStack_130;
+          pPStack_6c = pPStack_12c;
+          UnityEngine.Rect::get_height(UVar20,&pvStack_78);
+          UnitUI::GetModulePositionRect((UnitUI *)auStack_148,(int)ui_00,0,10,(void *)0x18);
+          puVar2 = PTR_DAT_0127f5a8;
+          puVar1 = PTR_DAT_0127ccd8;
+          unaff_d12 = FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),0xc0000000c0000000,2);
+          unaff_d10 = 0;
+          pNVar19 = (NetStatisticsUIForTDM *)0x0;
+          lStack_88 = auStack_148._0_8_;
+          uStack_80 = auStack_148._8_8_;
+          unaff_d11 = CONCAT44((int)((ulonglong)unaff_d11 >> 0x20),0x42700000);
+          do {
+            uVar24 = func_0x00e919f4(*(undefined4 *)puVar2);
+            __this_00 = (NetStatisticsUIForTDM_UIPlayerScoreIcon *)uVar24;
+            NetStatisticsUIForTDM.UIPlayerScoreIcon::_ctor
+                      (__this_00,(void *)((ulonglong)uVar24 >> 0x20));
+            func_0x00e97d5c(&pUStack_68,0x14,pvVar14);
+            pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68);
+            UVar20.m_YMin = (float)extraout_var._0_4_;
+            UVar20.m_Width = (float)extraout_var._4_4_;
+            UVar20.m_Height = (float)extraout_var._8_4_;
+            UVar20.m_XMin = extraout_s0;
+            unaff_r8 = pNVar19;
+            if ((int)pNVar19 < (int)pPVar8) {
+              pPVar17 = __this->player;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              UVar20.m_YMin = (float)extraout_var_00._0_4_;
+              UVar20.m_Width = (float)extraout_var_00._4_4_;
+              UVar20.m_Height = (float)extraout_var_00._8_4_;
+              UVar20.m_XMin = extraout_s0_00;
+              if (pPVar17 != pPVar8) goto LAB_0025b290;
+              if ((__this_00 == (NetStatisticsUIForTDM_UIPlayerScoreIcon *)0x0) ||
+                 (__this_00->m_background == (UIImage *)0x0)) break;
+              UIImage::AddObject(__this_00->m_background,(UnitUI *)ui_00,10,0x27,(void *)0x0);
+              bVar5 = true;
+            }
+            else {
+LAB_0025b290:
+              if (__this_00 != (NetStatisticsUIForTDM_UIPlayerScoreIcon *)0x0) {
+                pPVar8 = (Player *)__this_00->m_background;
+              }
+              if (__this_00 == (NetStatisticsUIForTDM_UIPlayerScoreIcon *)0x0 ||
+                  pPVar8 == (Player *)0x0) break;
+              bVar5 = false;
+              UIImage::AddObject((UIImage *)pPVar8,(UnitUI *)ui_00,10,0x26,(void *)0x0);
+            }
+            if (__this_00 == (NetStatisticsUIForTDM_UIPlayerScoreIcon *)0x0) break;
+            pUVar15 = __this_00->m_background;
+            __this_01.m_XMin = UnityEngine.Rect::get_x(UVar20,&pvStack_78);
+            __this_01.m_YMin = (float)extraout_var_01._0_4_;
+            __this_01.m_Width = (float)extraout_var_01._4_4_;
+            __this_01.m_Height = (float)extraout_var_01._8_4_;
+            __this_02.m_XMin = UnityEngine.Rect::get_y(__this_01,&pvStack_78);
+            __this_02.m_YMin = (float)extraout_var_02._0_4_;
+            __this_02.m_Width = (float)extraout_var_02._4_4_;
+            __this_02.m_Height = (float)extraout_var_02._8_4_;
+            unaff_d13 = FloatVectorSub(CONCAT44(extraout_r0_00,extraout_r0_00),unaff_d10,2,0x20);
+            __this_03.m_XMin = UnityEngine.Rect::get_width(__this_02,&pvStack_78);
+            __this_03.m_YMin = (float)extraout_var_03._0_4_;
+            __this_03.m_Width = (float)extraout_var_03._4_4_;
+            __this_03.m_Height = (float)extraout_var_03._8_4_;
+            __this_04.m_XMin = UnityEngine.Rect::get_height(__this_03,&pvStack_78);
+            __this_04.m_YMin = (float)extraout_var_04._0_4_;
+            __this_04.m_Width = (float)extraout_var_04._4_4_;
+            __this_04.m_Height = (float)extraout_var_04._8_4_;
+            pvStack_158 = pvVar21;
+            pvStack_154 = pvVar22;
+            pUStack_150 = pUVar23;
+            pPStack_14c = pPVar13;
+            UnityEngine.Rect::_ctor(__this_04,left,top,width,height,&pvStack_158);
+            unaff_r8 = (NetStatisticsUIForTDM *)0x0;
+            if (pUVar15 == (UIImage *)0x0) break;
+            UIImage::set_Rect(pUVar15,__this_04,pvStack_158);
+            if (__this_00->m_ranking == (UIImage *)0x0) break;
+            UIImage::AddObject(__this_00->m_ranking,(UnitUI *)ui_00,10,(int)&pNVar19->statisticsImg,
+                               (void *)0x0);
+            pUVar15 = __this_00->m_ranking;
+            __this_05.m_XMin = UnityEngine.Rect::get_x(__this_04,&lStack_88);
+            __this_05.m_YMin = (float)extraout_var_05._0_4_;
+            __this_05.m_Width = (float)extraout_var_05._4_4_;
+            __this_05.m_Height = (float)extraout_var_05._8_4_;
+            __this_06.m_XMin = UnityEngine.Rect::get_y(__this_05,&pvStack_78);
+            __this_06.m_YMin = (float)extraout_var_06._0_4_;
+            __this_06.m_Width = (float)extraout_var_06._4_4_;
+            __this_06.m_Height = (float)extraout_var_06._8_4_;
+            unaff_d13 = FloatVectorSub(CONCAT44(extraout_r0_02,extraout_r0_02),unaff_d10,2,0x20);
+            __this_07.m_XMin = UnityEngine.Rect::get_width(__this_06,&lStack_88);
+            __this_07.m_YMin = (float)extraout_var_07._0_4_;
+            __this_07.m_Width = (float)extraout_var_07._4_4_;
+            __this_07.m_Height = (float)extraout_var_07._8_4_;
+            __this_08.m_XMin = UnityEngine.Rect::get_height(__this_07,&pvStack_78);
+            __this_08.m_YMin = (float)extraout_var_08._0_4_;
+            __this_08.m_Width = (float)extraout_var_08._4_4_;
+            __this_08.m_Height = (float)extraout_var_08._8_4_;
+            pvStack_168 = pvVar21;
+            pvStack_164 = pvVar22;
+            pUStack_160 = pUVar23;
+            pPStack_15c = pPVar13;
+            UnityEngine.Rect::_ctor(__this_08,left_00,top_00,width_00,height_00,&pvStack_168);
+            unaff_r8 = extraout_r0_01;
+            if (pUVar15 == (UIImage *)0x0) break;
+            UIImage::set_Rect(pUVar15,__this_08,pvStack_168);
+            func_0x00e97d5c(&pUStack_68,0x14,pvVar14);
+            iVar9 = (*pNStack_64->klass)(pUStack_68);
+            alpha = extraout_s0_01;
+            if ((int)pNVar19 < iVar9) {
+              pUVar15 = __this_00->m_flagIcon;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              __this_09.m_YMin = (float)extraout_var_09._0_4_;
+              __this_09.m_Width = (float)extraout_var_09._4_4_;
+              __this_09.m_Height = (float)extraout_var_09._8_4_;
+              __this_09.m_XMin = extraout_s0_02;
+              unaff_r8 = pNVar19;
+              if (pPVar8 == (Player *)0x0) break;
+              bVar4 = Player::GetSeatID(pPVar8,(void *)0x0);
+              if (pUVar15 == (UIImage *)0x0) break;
+              UIImage::AddObject(pUVar15,ui,1,(uint)bVar4,(void *)0x0);
+              pUVar15 = __this_00->m_flagIcon;
+              __this_10.m_XMin = UnityEngine.Rect::get_x(__this_09,&lStack_88);
+              __this_10.m_YMin = (float)extraout_var_10._0_4_;
+              __this_10.m_Width = (float)extraout_var_10._4_4_;
+              __this_10.m_Height = (float)extraout_var_10._8_4_;
+              unaff_d13 = FloatVectorAdd(CONCAT44(extraout_r0_03,extraout_r0_03),unaff_d11,2);
+              __this_11.m_XMin = UnityEngine.Rect::get_y(__this_10,&pvStack_78);
+              __this_11.m_YMin = (float)extraout_var_11._0_4_;
+              __this_11.m_Width = (float)extraout_var_11._4_4_;
+              __this_11.m_Height = (float)extraout_var_11._8_4_;
+              unaff_d14 = FloatVectorSub(CONCAT44(extraout_r0_04,extraout_r0_04),unaff_d10,2,0x20);
+              __this_12.m_XMin = UnityEngine.Rect::get_height(__this_11,&pvStack_78);
+              __this_12.m_YMin = (float)extraout_var_12._0_4_;
+              __this_12.m_Width = (float)extraout_var_12._4_4_;
+              __this_12.m_Height = (float)extraout_var_12._8_4_;
+              pvStack_178 = pvVar21;
+              pvStack_174 = pvVar22;
+              pUStack_170 = pUVar23;
+              pPStack_16c = pPVar13;
+              UnityEngine.Rect::_ctor(__this_12,left_01,top_01,width_01,height_01,&pvStack_178);
+              if (pUVar15 == (UIImage *)0x0) break;
+              UIImage::set_Rect(pUVar15,__this_12,pvStack_178);
+              pUVar15 = __this_00->m_flagIcon;
+              iVar9 = *(int *)puVar1;
+              if (((*(byte *)(iVar9 + 0xad) & 1) != 0) && (*(int *)(iVar9 + 0x60) == 0)) {
+                __this_12.m_XMin = (float)func_0x00e97f1c();
+                __this_12.m_YMin = (float)extraout_var_13._0_4_;
+                __this_12.m_Width = (float)extraout_var_13._4_4_;
+                __this_12.m_Height = (float)extraout_var_13._8_4_;
+                iVar9 = *(int *)puVar1;
+              }
+              iVar9 = *(int *)(*(int *)(iVar9 + 0x50) + 600);
+              if (iVar9 == 0) break;
+              if (*(uint *)(iVar9 + 0xc) < 2) {
+                func_0x00e89b48();
+                __this_12.m_XMin = (float)func_0x00e89944();
+                __this_12.m_YMin = (float)extraout_var_14._0_4_;
+                __this_12.m_Width = (float)extraout_var_14._4_4_;
+                __this_12.m_Height = (float)extraout_var_14._8_4_;
+              }
+              if (pUVar15 == (UIImage *)0x0) break;
+              UIImage::SetColor(pUVar15,(UnityEngine_Color)__this_12,*(void **)(iVar9 + 0x20));
+              if (__this_00->m_killsNum == (UINumeric *)0x0) break;
+              UINumeric::set_AlignStyle(__this_00->m_killsNum,1,(void *)0x0);
+              pUVar16 = __this_00->m_killsNum;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              if ((pPVar8 == (Player *)0x0) ||
+                 (pPVar10 = Player::get_VSStatistics(pPVar8,(void *)0x0),
+                 pPVar10 == (PlayerVSStatistics *)0x0)) break;
+              pvVar11 = (void *)PlayerVSStatistics::get_Kills(pPVar10,(void *)0x0);
+              pSVar12 = UIConstant::FormatNum(pvVar11,(int)pvVar11,method_00);
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::SetNumeric(pUVar16,(UnitUI *)ui_00,4,pSVar12,(void *)0x0);
+              if (__this->killsTitleImg == (UIImage *)0x0) break;
+              pUVar16 = __this_00->m_killsNum;
+              UVar20 = UIImage::get_Rect((UIImage *)(auStack_198 + 0x10),__this->killsTitleImg);
+              pvStack_98 = (void *)auStack_198._16_4_;
+              pvStack_94 = pvStack_184;
+              pUStack_90 = pUStack_180;
+              pPStack_8c = pPStack_17c;
+              __this_13.m_XMin = UnityEngine.Rect::get_x(UVar20,&pvStack_98);
+              __this_13.m_YMin = (float)extraout_var_15._0_4_;
+              __this_13.m_Width = (float)extraout_var_15._4_4_;
+              __this_13.m_Height = (float)extraout_var_15._8_4_;
+              UnityEngine.Rect::get_y(__this_13,(NetStatisticsUIForTDM *)&pvStack_78);
+              unaff_r8 = (NetStatisticsUIForTDM *)&pvStack_78;
+              if (__this->killsTitleImg == (UIImage *)0x0) break;
+              unaff_d14 = CONCAT44(extraout_r0_05,extraout_r0_05);
+              UVar20 = UIImage::get_Rect((UIImage *)auStack_198,__this->killsTitleImg);
+              unaff_d13 = FloatVectorSub(unaff_d14,unaff_d10,2,0x20);
+              pvStack_a8 = (void *)auStack_198._0_4_;
+              pvStack_a4 = (void *)auStack_198._4_4_;
+              pUStack_a0 = (UIStateManager *)auStack_198._8_4_;
+              pPStack_9c = (Player *)auStack_198._12_4_;
+              __this_14.m_XMin = UnityEngine.Rect::get_width(UVar20,&pvStack_a8);
+              __this_14.m_YMin = (float)extraout_var_16._0_4_;
+              __this_14.m_Width = (float)extraout_var_16._4_4_;
+              __this_14.m_Height = (float)extraout_var_16._8_4_;
+              __this_15.m_XMin =
+                   UnityEngine.Rect::get_height(__this_14,(NetStatisticsUIForTDM *)&pvStack_78);
+              __this_15.m_YMin = (float)extraout_var_17._0_4_;
+              __this_15.m_Width = (float)extraout_var_17._4_4_;
+              __this_15.m_Height = (float)extraout_var_17._8_4_;
+              pvStack_1a8 = pvVar21;
+              pvStack_1a4 = pvVar22;
+              pUStack_1a0 = pUVar23;
+              pPStack_19c = pPVar13;
+              UnityEngine.Rect::_ctor(__this_15,left_02,top_02,width_02,height_02,&pvStack_1a8);
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::set_Rect(pUVar16,__this_15,pvStack_1a8);
+              if (__this_00->m_deathNum == (UINumeric *)0x0) break;
+              UINumeric::set_AlignStyle(__this_00->m_deathNum,1,(void *)0x0);
+              pUVar16 = __this_00->m_deathNum;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              if ((pPVar8 == (Player *)0x0) ||
+                 (pPVar10 = Player::get_VSStatistics(pPVar8,(void *)0x0),
+                 pPVar10 == (PlayerVSStatistics *)0x0)) break;
+              pvVar11 = (void *)PlayerVSStatistics::get_Death(pPVar10,(void *)0x0);
+              pSVar12 = UIConstant::FormatNum(pvVar11,(int)pvVar11,method_01);
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::SetNumeric(pUVar16,(UnitUI *)ui_00,3,pSVar12,(void *)0x0);
+              if (__this->deathsTitleImg == (UIImage *)0x0) break;
+              pUVar16 = __this_00->m_deathNum;
+              UVar20 = UIImage::get_Rect((UIImage *)(auStack_1c8 + 0x10),__this->deathsTitleImg);
+              pvStack_b8 = (void *)auStack_1c8._16_4_;
+              pvStack_b4 = pvStack_1b4;
+              pUStack_b0 = pUStack_1b0;
+              pPStack_ac = pPStack_1ac;
+              __this_16.m_XMin = UnityEngine.Rect::get_x(UVar20,&pvStack_b8);
+              __this_16.m_YMin = (float)extraout_var_18._0_4_;
+              __this_16.m_Width = (float)extraout_var_18._4_4_;
+              __this_16.m_Height = (float)extraout_var_18._8_4_;
+              UnityEngine.Rect::get_y(__this_16,(NetStatisticsUIForTDM *)&pvStack_78);
+              if (__this->deathsTitleImg == (UIImage *)0x0) break;
+              unaff_d14 = CONCAT44(extraout_r0_06,extraout_r0_06);
+              UVar20 = UIImage::get_Rect((UIImage *)auStack_1c8,__this->deathsTitleImg);
+              unaff_d13 = FloatVectorSub(unaff_d14,unaff_d10,2,0x20);
+              pvStack_c8 = (void *)auStack_1c8._0_4_;
+              pvStack_c4 = (void *)auStack_1c8._4_4_;
+              pUStack_c0 = (UIStateManager *)auStack_1c8._8_4_;
+              pPStack_bc = (Player *)auStack_1c8._12_4_;
+              __this_17.m_XMin = UnityEngine.Rect::get_width(UVar20,&pvStack_c8);
+              __this_17.m_YMin = (float)extraout_var_19._0_4_;
+              __this_17.m_Width = (float)extraout_var_19._4_4_;
+              __this_17.m_Height = (float)extraout_var_19._8_4_;
+              __this_18.m_XMin =
+                   UnityEngine.Rect::get_height(__this_17,(NetStatisticsUIForTDM *)&pvStack_78);
+              __this_18.m_YMin = (float)extraout_var_20._0_4_;
+              __this_18.m_Width = (float)extraout_var_20._4_4_;
+              __this_18.m_Height = (float)extraout_var_20._8_4_;
+              pvStack_1d8 = pvVar21;
+              pvStack_1d4 = pvVar22;
+              pUStack_1d0 = pUVar23;
+              pPStack_1cc = pPVar13;
+              UnityEngine.Rect::_ctor(__this_18,left_03,top_03,width_03,height_03,&pvStack_1d8);
+              unaff_r8 = extraout_r0_07;
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::set_Rect(pUVar16,__this_18,pvStack_1d8);
+              unaff_r8 = __this;
+              if (__this_00->m_assistsNum == (UINumeric *)0x0) break;
+              UINumeric::set_AlignStyle(__this_00->m_assistsNum,1,(void *)0x0);
+              pUVar16 = __this_00->m_assistsNum;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              if ((pPVar8 == (Player *)0x0) ||
+                 (pPVar10 = Player::get_VSStatistics(pPVar8,(void *)0x0),
+                 pPVar10 == (PlayerVSStatistics *)0x0)) break;
+              pvVar11 = (void *)PlayerVSStatistics::get_Assist(pPVar10,(void *)0x0);
+              pSVar12 = UIConstant::FormatNum(pvVar11,(int)pvVar11,method_02);
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::SetNumeric(pUVar16,(UnitUI *)ui_00,4,pSVar12,(void *)0x0);
+              if (__this->assistsTitleImg == (UIImage *)0x0) break;
+              pUVar16 = __this_00->m_assistsNum;
+              UVar20 = UIImage::get_Rect((UIImage *)(auStack_1f8 + 0x10),__this->assistsTitleImg);
+              pvStack_d8 = (void *)auStack_1f8._16_4_;
+              pvStack_d4 = pvStack_1e4;
+              pUStack_d0 = pUStack_1e0;
+              pPStack_cc = pPStack_1dc;
+              __this_19.m_XMin = UnityEngine.Rect::get_x(UVar20,&pvStack_d8);
+              __this_19.m_YMin = (float)extraout_var_21._0_4_;
+              __this_19.m_Width = (float)extraout_var_21._4_4_;
+              __this_19.m_Height = (float)extraout_var_21._8_4_;
+              UnityEngine.Rect::get_y(__this_19,(NetStatisticsUIForTDM *)&pvStack_78);
+              if (__this->assistsTitleImg == (UIImage *)0x0) break;
+              unaff_d14 = CONCAT44(extraout_r0_08,extraout_r0_08);
+              UVar20 = UIImage::get_Rect((UIImage *)auStack_1f8,__this->assistsTitleImg);
+              unaff_d13 = FloatVectorSub(unaff_d14,unaff_d10,2,0x20);
+              pvStack_e8 = (void *)auStack_1f8._0_4_;
+              pvStack_e4 = (void *)auStack_1f8._4_4_;
+              pUStack_e0 = (UIStateManager *)auStack_1f8._8_4_;
+              pPStack_dc = (Player *)auStack_1f8._12_4_;
+              __this_20.m_XMin = UnityEngine.Rect::get_width(UVar20,&pvStack_e8);
+              __this_20.m_YMin = (float)extraout_var_22._0_4_;
+              __this_20.m_Width = (float)extraout_var_22._4_4_;
+              __this_20.m_Height = (float)extraout_var_22._8_4_;
+              __this_21.m_XMin =
+                   UnityEngine.Rect::get_height(__this_20,(NetStatisticsUIForTDM *)&pvStack_78);
+              __this_21.m_YMin = (float)extraout_var_23._0_4_;
+              __this_21.m_Width = (float)extraout_var_23._4_4_;
+              __this_21.m_Height = (float)extraout_var_23._8_4_;
+              pvStack_208 = pvVar21;
+              pvStack_204 = pvVar22;
+              pUStack_200 = pUVar23;
+              pPStack_1fc = pPVar13;
+              UnityEngine.Rect::_ctor(__this_21,left_04,top_04,width_04,height_04,&pvStack_208);
+              unaff_r8 = extraout_r0_09;
+              if (pUVar16 == (UINumeric *)0x0) break;
+              unaff_r8 = (NetStatisticsUIForTDM *)0x0;
+              UINumeric::set_Rect(pUVar16,__this_21,pvStack_208);
+              if (__this_00->m_scoreNum == (UINumeric *)0x0) break;
+              UINumeric::set_AlignStyle(__this_00->m_scoreNum,1,(void *)0x0);
+              pUVar16 = __this_00->m_scoreNum;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pl = (NetStatisticsUIForTDM *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              pvVar11 = (void *)GetTotalScore(pl,(Player *)pl,method_03);
+              pSVar12 = UIConstant::FormatNum(pvVar11,(int)pvVar11,method_04);
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::SetNumeric(pUVar16,(UnitUI *)ui_00,3,pSVar12,(void *)0x0);
+              if (__this->scoreTitleImg == (UIImage *)0x0) break;
+              pUVar16 = __this_00->m_scoreNum;
+              UVar20 = UIImage::get_Rect((UIImage *)(auStack_228 + 0x10),__this->scoreTitleImg);
+              pvStack_f8 = (void *)auStack_228._16_4_;
+              pvStack_f4 = pvStack_214;
+              pUStack_f0 = pUStack_210;
+              pPStack_ec = pPStack_20c;
+              __this_22.m_XMin = UnityEngine.Rect::get_x(UVar20,&pvStack_f8);
+              __this_22.m_YMin = (float)extraout_var_24._0_4_;
+              __this_22.m_Width = (float)extraout_var_24._4_4_;
+              __this_22.m_Height = (float)extraout_var_24._8_4_;
+              UnityEngine.Rect::get_y(__this_22,(NetStatisticsUIForTDM *)&pvStack_78);
+              if (__this->scoreTitleImg == (UIImage *)0x0) break;
+              unaff_d14 = CONCAT44(extraout_r0_10,extraout_r0_10);
+              UVar20 = UIImage::get_Rect((UIImage *)auStack_228,__this->scoreTitleImg);
+              unaff_d13 = FloatVectorSub(unaff_d14,unaff_d10,2,0x20);
+              pvStack_108 = (void *)auStack_228._0_4_;
+              pvStack_104 = (void *)auStack_228._4_4_;
+              pUStack_100 = (UIStateManager *)auStack_228._8_4_;
+              pPStack_fc = (Player *)auStack_228._12_4_;
+              __this_23.m_XMin = UnityEngine.Rect::get_width(UVar20,&pvStack_108);
+              __this_23.m_YMin = (float)extraout_var_25._0_4_;
+              __this_23.m_Width = (float)extraout_var_25._4_4_;
+              __this_23.m_Height = (float)extraout_var_25._8_4_;
+              __this_24.m_XMin =
+                   UnityEngine.Rect::get_height(__this_23,(NetStatisticsUIForTDM *)&pvStack_78);
+              __this_24.m_YMin = (float)extraout_var_26._0_4_;
+              __this_24.m_Width = (float)extraout_var_26._4_4_;
+              __this_24.m_Height = (float)extraout_var_26._8_4_;
+              pvStack_238 = pvVar21;
+              pvStack_234 = pvVar22;
+              pUStack_230 = pUVar23;
+              pPStack_22c = pPVar13;
+              UnityEngine.Rect::_ctor(__this_24,left_05,top_05,width_05,height_05,&pvStack_238);
+              unaff_r8 = extraout_r0_11;
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::set_Rect(pUVar16,__this_24,pvStack_238);
+              unaff_r8 = __this;
+              if (__this_00->m_cashNum == (UINumeric *)0x0) break;
+              UINumeric::set_AlignStyle(__this_00->m_cashNum,1,(void *)0x0);
+              pUVar16 = __this_00->m_cashNum;
+              func_0x00e97d5c(&pUStack_68,0x1f,pvVar14);
+              pPVar8 = (Player *)(*pNStack_64->klass)(pUStack_68,pNVar19);
+              if ((pPVar8 == (Player *)0x0) ||
+                 (pPVar10 = Player::get_VSStatistics(pPVar8,(void *)0x0),
+                 pPVar10 == (PlayerVSStatistics *)0x0)) break;
+              pvVar11 = (void *)PlayerVSStatistics::get_CashReward(pPVar10,(void *)0x0);
+              pSVar12 = UIConstant::FormatNum(pvVar11,(int)pvVar11,method_05);
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::SetNumeric(pUVar16,(UnitUI *)ui_00,3,pSVar12,(void *)0x0);
+              if (__this->cashTitleImg == (UIImage *)0x0) break;
+              pUVar16 = __this_00->m_cashNum;
+              UVar20 = UIImage::get_Rect((UIImage *)(auStack_258 + 0x10),__this->cashTitleImg);
+              pvStack_118 = (void *)auStack_258._16_4_;
+              pvStack_114 = pvStack_244;
+              pUStack_110 = pUStack_240;
+              pPStack_10c = pPStack_23c;
+              __this_25.m_XMin = UnityEngine.Rect::get_x(UVar20,&pvStack_118);
+              __this_25.m_YMin = (float)extraout_var_27._0_4_;
+              __this_25.m_Width = (float)extraout_var_27._4_4_;
+              __this_25.m_Height = (float)extraout_var_27._8_4_;
+              UnityEngine.Rect::get_y(__this_25,(NetStatisticsUIForTDM *)&pvStack_78);
+              if (__this->cashTitleImg == (UIImage *)0x0) break;
+              unaff_d14 = CONCAT44(extraout_r0_12,extraout_r0_12);
+              UVar20 = UIImage::get_Rect((UIImage *)auStack_258,__this->cashTitleImg);
+              unaff_d13 = FloatVectorSub(unaff_d14,unaff_d10,2,0x20);
+              lStack_128 = auStack_258._0_8_;
+              uStack_120 = auStack_258._8_8_;
+              __this_26.m_XMin = UnityEngine.Rect::get_width(UVar20,&lStack_128);
+              __this_26.m_YMin = (float)extraout_var_28._0_4_;
+              __this_26.m_Width = (float)extraout_var_28._4_4_;
+              __this_26.m_Height = (float)extraout_var_28._8_4_;
+              __this_27.m_XMin =
+                   UnityEngine.Rect::get_height(__this_26,(NetStatisticsUIForTDM *)&pvStack_78);
+              __this_27.m_YMin = (float)extraout_var_29._0_4_;
+              __this_27.m_Width = (float)extraout_var_29._4_4_;
+              __this_27.m_Height = (float)extraout_var_29._8_4_;
+              pvStack_268 = pvVar21;
+              pvStack_264 = pvVar22;
+              pUStack_260 = pUVar23;
+              pPStack_25c = pPVar13;
+              UnityEngine.Rect::_ctor(__this_27,left_06,top_06,width_06,height_06,&pvStack_268);
+              unaff_r8 = extraout_r0_13;
+              if (pUVar16 == (UINumeric *)0x0) break;
+              UINumeric::set_Rect(pUVar16,__this_27,pvStack_268);
+              alpha = __this_27.m_XMin;
+            }
+            if (!bVar5) {
+              NetStatisticsUIForTDM.UIPlayerScoreIcon::SetAlpha(__this_00,alpha,(void *)0x3ecccccd);
+            }
+            UIControl::set_Enable((UIControl *)__this_00,false,(void *)0x0);
+            func_0x00e97d5c(&pUStack_68,0xe,__this_00);
+            (*pNStack_64->klass)(pUStack_68);
+            Add(__this,__this_00,method_06);
+            unaff_d10 = FloatVectorAdd(unaff_d12,unaff_d10,2);
+            pNVar19 = (NetStatisticsUIForTDM *)((int)&pNVar19->klass + 1);
+            if (3 < (int)pNVar19) {
+              return;
+            }
+          } while( true );
+        }
+      }
+    }
+  }
+  uVar24 = func_0x00e899f0();
+  cVar3 = cRam0141ebe4;
+  iStackY_3fc = (int)((ulonglong)uVar24 >> 0x20);
+  uStackY_314 = 0x25ba3f;
+  ppuStackY_384 = &puStackY_318;
+  puStackY_37c = (undefined1 *)&pPStackY_400;
+  puStackY_38c = PTR____gxx_personality_sj0_0127c070;
+  puStackY_388 = &UNK_0125b9fc;
+  puStackY_380 = &UNK_0025bcad;
+  pvStackY_370 = pvVar21;
+  pvStackY_36c = pvVar22;
+  pUStackY_368 = pUVar23;
+  pPStackY_364 = pPVar13;
+  uStackY_360 = unaff_d10;
+  uStackY_358 = unaff_d11;
+  uStackY_350 = unaff_d12;
+  uStackY_348 = unaff_d13;
+  uStackY_340 = unaff_d14;
+  puStackY_318 = auStack_60 + 0x58;
+  __Unwind_SjLj_Register(auStackY_3a4);
+  if (cVar3 == '\0') {
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e7f8(0x27c);
+    *(undefined4 *)PTR_DAT_0127df08 = uVar6;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e7f8(0x43b);
+    *(undefined4 *)PTR_DAT_0127d1d4 = uVar6;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar6;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e864(0x8000017a);
+    *(undefined4 *)PTR_DAT_0127df04 = uVar6;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e864(0x8000023a);
+    *(undefined4 *)PTR_DAT_0127d2a8 = uVar6;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e864(0x8000023b);
+    *(undefined4 *)PTR_DAT_0127d188 = uVar6;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    uVar6 = func_0x00e8e864(0x8000023c);
+    *(undefined4 *)PTR_DAT_0127d13c = uVar6;
+    cRam0141ebe4 = '\x01';
+  }
+  uStackY_3cc = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uStackY_3c8 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uStackY_3c4 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  puVar18 = &uStackY_3d0;
+  uStackY_3d0 = 0;
+  puStackY_3a0 = (undefined4 *)0xffffffff;
+  pvStackY_3a8 = (void *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127df08);
+  puStackY_3a0 = (undefined4 *)0xffffffff;
+  System.Collections.Generic.List<Cookie>::_ctor(pvStackY_3a8,*(void **)PTR_DAT_0127df04);
+  pvVar14 = *(void **)((int)uVar24 + 0x34);
+  if (pvVar14 == (void *)0x0) {
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    func_0x00e899f0();
+  }
+  else {
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    System.Collections.Generic.List<Cookie>::GetEnumerator(&uStackY_3e0,pvVar14);
+    uStackY_3d0 = uStackY_3e0;
+    uStackY_3cc = uStackY_3dc;
+    uStackY_3c8 = uStackY_3d8;
+    uStackY_3c4 = uStackY_3d4;
+    puStackY_3f4 = (undefined4 *)PTR_DAT_0127d13c;
+    puStackY_3f8 = (undefined4 *)PTR_DAT_0127d188;
+    while( true ) {
+      puStackY_3a0 = (undefined4 *)0xb;
+      bVar5 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                        (&uStackY_3d0,(void *)*puStackY_3f4);
+      if (!bVar5) break;
+      puStackY_3a0 = (undefined4 *)0xc;
+      pPVar13 = (Player *)
+                System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                          (&uStackY_3d0,(void *)*puStackY_3f8);
+      if (iStackY_3fc == 0) {
+        if (pPVar13 == (Player *)0x0) {
+          puStackY_3a0 = (undefined4 *)0x6;
+          func_0x00e899f0();
+          pPVar13 = extraout_r2_02;
+        }
+        puStackY_3a0 = (undefined4 *)0x7;
+        pPStackY_400 = pPVar13;
+        bVar4 = Player::GetSeatID(pPVar13,(void *)0x0);
+        if (3 < bVar4) {
+          if (pvStackY_3a8 == (void *)0x0) {
+            puStackY_3a0 = (undefined4 *)0x8;
+            func_0x00e899f0();
+          }
+          puStackY_3a0 = (undefined4 *)0x9;
+          func_0x00e97d5c(&uStackY_3b8,0x16,pvStackY_3a8);
+          puStackY_3a0 = (undefined4 *)0xa;
+          (*(code *)*puStackY_3b4)(uStackY_3b8,pPStackY_400);
+        }
+      }
+      else {
+        if (pPVar13 == (Player *)0x0) {
+          puStackY_3a0 = (undefined4 *)0x1;
+          func_0x00e899f0();
+          pPVar13 = extraout_r2_01;
+        }
+        puStackY_3a0 = (undefined4 *)0x2;
+        pPStackY_400 = pPVar13;
+        bVar4 = Player::GetSeatID(pPVar13,(void *)0x0);
+        if (bVar4 < 4) {
+          if (pvStackY_3a8 == (void *)0x0) {
+            puStackY_3a0 = (undefined4 *)0x3;
+            func_0x00e899f0();
+          }
+          puStackY_3a0 = (undefined4 *)0x4;
+          func_0x00e97d5c(&uStackY_3c0,0x16,pvStackY_3a8);
+          puStackY_3a0 = (undefined4 *)0x5;
+          (*(code *)*puStackY_3bc)(uStackY_3c0,pPStackY_400);
+        }
+      }
+    }
+    unaff_r8 = (NetStatisticsUIForTDM *)0x0;
+    puVar18 = (undefined4 *)0xffffffff;
+    uStackY_3f0 = uStackY_3d0;
+    uStackY_3ec = uStackY_3cc;
+    uStackY_3e8 = uStackY_3c8;
+    uStackY_3e4 = uStackY_3c4;
+    puStackY_3a0 = (undefined4 *)0xffffffff;
+    iVar9 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127d1d4);
+    if (iVar9 != 0) {
+      puStackY_3a0 = (undefined4 *)0xffffffff;
+      func_0x00e97d9c(&uStackY_3b0,0,*(undefined4 *)PTR_DAT_0127c314);
+      puStackY_3a0 = (undefined4 *)0xffffffff;
+      (*(code *)*puStackY_3ac)(uStackY_3b0);
+      __Unwind_SjLj_Unregister(auStackY_3a4);
+      return;
+    }
+  }
+  puStackY_3a0 = puVar18;
+  func_0x00e899f0();
+  puStackY_3a0 = (undefined4 *)0xffffffff;
+  func_0x00237844(unaff_r8);
+  puStackY_3a0 = (undefined4 *)0xffffffff;
+  __Unwind_SjLj_Resume();
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}

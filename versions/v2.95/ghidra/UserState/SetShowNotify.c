@@ -1,0 +1,12 @@
+// UserState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void UserState__SetShowNotify (UserState_o* __this, int32_t show, const MethodInfo* method);
+// RVA 0x1739bc
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UserState::SetShowNotify(UserState *__this,int show,void *method)
+
+{
+  __this->shownotify = show;
+  return;
+}

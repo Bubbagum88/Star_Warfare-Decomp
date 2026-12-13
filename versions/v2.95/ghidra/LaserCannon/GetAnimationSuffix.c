@@ -1,0 +1,19 @@
+// LaserCannon - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// System_String_o* LaserCannon__GetAnimationSuffix (LaserCannon_o* __this, const MethodInfo* method);
+// RVA 0xb7e78
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+System_String * LaserCannon::GetAnimationSuffix(LaserCannon *__this,void *method)
+
+{
+  System_String *pSVar1;
+  
+  if (cRam0141c9ec == '\x01') {
+    return *(System_String **)PTR_DAT_0127d064;
+  }
+  pSVar1 = (System_String *)func_0x00e8f1d0(0x169);
+  *(System_String **)PTR_DAT_0127d064 = pSVar1;
+  cRam0141c9ec = 1;
+  return pSVar1;
+}

@@ -113,11 +113,27 @@ public class ApplyIl2CppNames extends GhidraScript {
         }
         println("methods: " + methods.size() + " mapped, " + unmapped + " unmapped");
 
-        // Thumb everywhere, then disassemble from every entry point.
+        // Instruction set: iOS armv7 IL2CPP is Thumb-2, Android armeabi-v7a IL2CPP is ARM. Decide from the
+        // binary itself by classifying each function's first instruction, then set TMode for every entry.
+        int armVotes = 0, thumbVotes = 0;
+        for (Method m : methods) {
+            try {
+                int w = mem.getInt(m.addr);
+                int h = w & 0xFFFF;
+                boolean thumbPush = (h >>> 8) == 0xB5 || h == 0xE92D;
+                if (thumbPush) thumbVotes++;
+                else if ((w >>> 28) == 0xE) armVotes++;
+            }
+            catch (Exception ex) {
+                // unreadable entry: no vote
+            }
+        }
+        BigInteger mode = armVotes > thumbVotes ? BigInteger.ZERO : BigInteger.ONE;
+        println("instruction set: " + (mode.signum() == 0 ? "ARM" : "Thumb") + " (ARM votes " + armVotes + ", Thumb votes " + thumbVotes + ")");
         int ctxFail = 0;
         for (Method m : methods) {
             try {
-                ctx.setValue(tmode, m.addr, m.addr, BigInteger.ONE);
+                ctx.setValue(tmode, m.addr, m.addr, mode);
             }
             catch (Exception ex) {
                 ctxFail++;

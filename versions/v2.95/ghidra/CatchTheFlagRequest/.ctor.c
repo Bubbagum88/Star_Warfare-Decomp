@@ -1,0 +1,11 @@
+// CatchTheFlagRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void CatchTheFlagRequest___ctor (CatchTheFlagRequest_o* __this, const MethodInfo* method);
+// RVA 0x1ab300
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void CatchTheFlagRequest::_ctor(CatchTheFlagRequest *__this,void *method)
+
+{
+  return;
+}

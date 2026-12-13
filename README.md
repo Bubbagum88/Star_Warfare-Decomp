@@ -13,6 +13,8 @@ Game bugs are **documented, not fixed**.
 | `inputs/<version>/` | Original files pulled from each build, plus `meta.json` (date, source, backend). `inputs/v2.97/obb/` holds the 2.97 OBB split into <100 MB parts (`cat part* > main.35.com.ifreyrgames.starwarfare.obb`, sha256 `65662bbc…f8fe`) |
 | `versions/<version>/src/` | Decompiled C#, written by CI. Android Mono builds = full source; iOS builds = signatures only |
 | `versions/<version>/il2cpp/` | Il2CppDumper output for IL2CPP builds (`dump.cs`, `script.json` for Ghidra, …) |
+| `versions/<version>/ghidra/<Class>/<Method>.c` | Typed Ghidra decompile of IL2CPP builds, one file per function (overloads get `_<rva>`); `INDEX.tsv` lists them all |
+| `versions/FUNCTIONS.tsv` | Every game function across the IL2CPP builds: address and status per version, whether its behaviour changed (calls, fields and float constants compared, not raw text), and its file/method in the full-source C# build |
 | `history` branch | Rebuilt by CI: one commit per Mono version in release order, tagged `v<version>` |
 | `versions/<version>/data/` | Game data decoded from the build's assets (e.g. `weapons.csv`, all 76 data tables) |
 | `docs/` | Findings: glitches, mechanics |

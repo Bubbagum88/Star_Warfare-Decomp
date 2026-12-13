@@ -1,0 +1,13 @@
+// StateJoyStick - Star Warfare: Alien Invasion 2.99 (Android, IL2CPP armv7)
+// float StateJoyStick__GetJoystickRadius (StateJoyStick_o* __this, const MethodInfo* method);
+// RVA 0x11ce64
+
+/* WARNING: Control flow encountered bad instruction data */
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+float StateJoyStick::GetJoystickRadius(StateJoyStick *__this,void *method)
+
+{
+                    /* WARNING: Bad instruction - Truncating control flow here */
+  halt_baddata();
+}
