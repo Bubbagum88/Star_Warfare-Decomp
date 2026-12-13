@@ -1,0 +1,15 @@
+{
+ "level": "level3",
+ "roots": [
+  "CameraFade",
+  "IAP",
+  "Main Camera",
+  "MithrilRewards",
+  "MultiMenu",
+  "Popup",
+  "ScreenDirection",
+  "SocialNetworkingEventListener",
+  "TimeClock"
+ ],
+ "colliders": []
+}

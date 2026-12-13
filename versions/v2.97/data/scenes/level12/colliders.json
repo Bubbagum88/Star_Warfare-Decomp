@@ -1,0 +1,2191 @@
+{
+ "level": "level12",
+ "roots": [
+  "BladePad",
+  "BossSpawnPoint",
+  "CameraFade",
+  "EnemySpawnPoints",
+  "EnemySpawns",
+  "Game",
+  "GameUI",
+  "Graves",
+  "Main Camera",
+  "Plane",
+  "PlayerSpawnPoints",
+  "PlayerSpawnPointsBoss",
+  "Popup",
+  "ScreenDirection",
+  "SocialNetworkingEventListener",
+  "TimeClock",
+  "WayPoints",
+  "effect_snow_001",
+  "light",
+  "light_boss",
+  "sc_11"
+ ],
+ "colliders": [
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_05",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_05",
+   "mesh_vertices": 443,
+   "mesh_triangles": 284,
+   "world_bounds": {
+    "min": [
+     17.2651119,
+     0.13281174,
+     20.682085
+    ],
+    "max": [
+     55.8086891,
+     17.5687237,
+     41.1036186
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_027",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_027",
+   "mesh_vertices": 132,
+   "mesh_triangles": 64,
+   "world_bounds": {
+    "min": [
+     -39.0274277,
+     11.8095751,
+     27.5097675
+    ],
+    "max": [
+     -30.3475456,
+     16.524786,
+     37.5240479
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_032",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_032",
+   "mesh_vertices": 164,
+   "mesh_triangles": 82,
+   "world_bounds": {
+    "min": [
+     -72.0450287,
+     0.487787783,
+     -52.6314354
+    ],
+    "max": [
+     88.1750946,
+     10.4066525,
+     52.9086494
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_028",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_028",
+   "mesh_vertices": 114,
+   "mesh_triangles": 62,
+   "world_bounds": {
+    "min": [
+     -73.1725082,
+     1.58213007,
+     -53.2631645
+    ],
+    "max": [
+     -11.0861263,
+     8.44680405,
+     2.07422304
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_017",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_017",
+   "mesh_vertices": 459,
+   "mesh_triangles": 294,
+   "world_bounds": {
+    "min": [
+     -32.6871643,
+     1.67735803,
+     -13.4080515
+    ],
+    "max": [
+     -12.3742437,
+     11.432807,
+     2.8591156
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_015",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_015",
+   "mesh_vertices": 1557,
+   "mesh_triangles": 738,
+   "world_bounds": {
+    "min": [
+     28.9755955,
+     -2.29908586,
+     -43.2315826
+    ],
+    "max": [
+     68.7631836,
+     14.7921209,
+     -21.0762024
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_021",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_021",
+   "mesh_vertices": 240,
+   "mesh_triangles": 124,
+   "world_bounds": {
+    "min": [
+     -70.1966553,
+     1.55169141,
+     -41.0813751
+    ],
+    "max": [
+     -57.4103203,
+     9.40032864,
+     -26.9145203
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_024",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_024",
+   "mesh_vertices": 303,
+   "mesh_triangles": 248,
+   "world_bounds": {
+    "min": [
+     -74.8134232,
+     0.369293213,
+     -53.9237595
+    ],
+    "max": [
+     84.1231232,
+     13.601552,
+     54.7983551
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_01",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_01",
+   "mesh_vertices": 380,
+   "mesh_triangles": 272,
+   "world_bounds": {
+    "min": [
+     9.84178734,
+     0.136237785,
+     -5.00722027
+    ],
+    "max": [
+     55.8652382,
+     5.65928936,
+     41.0162277
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_04",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_04",
+   "mesh_vertices": 478,
+   "mesh_triangles": 284,
+   "world_bounds": {
+    "min": [
+     -51.1853752,
+     1.41021073,
+     -35.0787964
+    ],
+    "max": [
+     -17.6334267,
+     3.45224166,
+     -4.82211924
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "Plane",
+   "layer": 0,
+   "active": false,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     -21.974384307861328,
+     0.0,
+     1.4656482985042358e-06,
+     -19.477306365966797
+    ],
+    [
+     -0.0,
+     2.3950088024139404,
+     0.0,
+     0.0
+    ],
+    [
+     -1.921061689685855e-06,
+     -0.0,
+     -16.76506233215332,
+     10.251041412353516
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "error": "File unity default resources not found in /home/runner/work/_temp/data"
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_03",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_03",
+   "mesh_vertices": 1280,
+   "mesh_triangles": 850,
+   "world_bounds": {
+    "min": [
+     16.9933987,
+     0.52813977,
+     12.8557854
+    ],
+    "max": [
+     44.3256035,
+     5.73261786,
+     29.7747555
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_025",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_025",
+   "mesh_vertices": 147,
+   "mesh_triangles": 112,
+   "world_bounds": {
+    "min": [
+     24.76478,
+     1.93739676,
+     10.8160486
+    ],
+    "max": [
+     52.3806572,
+     13.1936226,
+     37.0877953
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_023",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_023",
+   "mesh_vertices": 236,
+   "mesh_triangles": 124,
+   "world_bounds": {
+    "min": [
+     -70.9830627,
+     1.15479648,
+     -4.8047986
+    ],
+    "max": [
+     -49.3851395,
+     7.85965872,
+     3.03025961
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_022",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_022",
+   "mesh_vertices": 400,
+   "mesh_triangles": 206,
+   "world_bounds": {
+    "min": [
+     -70.6670151,
+     1.49902189,
+     -34.1512642
+    ],
+    "max": [
+     -61.4653015,
+     8.66961193,
+     -2.24435997
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_030",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_030",
+   "mesh_vertices": 113,
+   "mesh_triangles": 92,
+   "world_bounds": {
+    "min": [
+     -81.2864761,
+     -1.12476082e-14,
+     -53.8029289
+    ],
+    "max": [
+     79.6771088,
+     1.70115352,
+     59.2107658
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_020",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_020",
+   "mesh_vertices": 424,
+   "mesh_triangles": 222,
+   "world_bounds": {
+    "min": [
+     -59.8025932,
+     1.44787467,
+     -51.8677139
+    ],
+    "max": [
+     -25.3090477,
+     8.73478317,
+     -37.9978523
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_029",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_029",
+   "mesh_vertices": 11,
+   "mesh_triangles": 9,
+   "world_bounds": {
+    "min": [
+     -31.316946,
+     -2.29418564,
+     23.1586914
+    ],
+    "max": [
+     -19.3216305,
+     0.701153755,
+     39.846096
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_06",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_06",
+   "mesh_vertices": 34,
+   "mesh_triangles": 18,
+   "world_bounds": {
+    "min": [
+     -44.8168449,
+     1.71377921,
+     -41.4926071
+    ],
+    "max": [
+     -43.4966316,
+     2.61100364,
+     -40.167099
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_09",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_09",
+   "mesh_vertices": 19,
+   "mesh_triangles": 21,
+   "world_bounds": {
+    "min": [
+     -34.9334526,
+     -2.29418564,
+     13.6078386
+    ],
+    "max": [
+     -9.43771553,
+     2.45428252,
+     39.8821907
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_031",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_031",
+   "mesh_vertices": 112,
+   "mesh_triangles": 84,
+   "world_bounds": {
+    "min": [
+     -43.6375885,
+     0.233402357,
+     27.6452904
+    ],
+    "max": [
+     -30.3560829,
+     14.8997631,
+     39.241787
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/ground_01",
+   "layer": 12,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "ground_01",
+   "mesh_vertices": 311,
+   "mesh_triangles": 369,
+   "world_bounds": {
+    "min": [
+     -81.2867432,
+     -2.29418564,
+     -53.8029289
+    ],
+    "max": [
+     94.4748688,
+     11.0873632,
+     71.7363205
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_012",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_012",
+   "mesh_vertices": 84,
+   "mesh_triangles": 42,
+   "world_bounds": {
+    "min": [
+     76.8451614,
+     -0.446133405,
+     -39.4099808
+    ],
+    "max": [
+     95.1308212,
+     11.5872974,
+     21.586338
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_033",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_033",
+   "mesh_vertices": 252,
+   "mesh_triangles": 126,
+   "world_bounds": {
+    "min": [
+     17.1107903,
+     0.0,
+     -42.6047173
+    ],
+    "max": [
+     46.6786804,
+     5.84832764,
+     29.8733482
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_018",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_018",
+   "mesh_vertices": 432,
+   "mesh_triangles": 308,
+   "world_bounds": {
+    "min": [
+     -18.3520603,
+     1.58823633,
+     -44.1132278
+    ],
+    "max": [
+     -6.48452187,
+     6.637012,
+     -22.3391685
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_07",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_07",
+   "mesh_vertices": 644,
+   "mesh_triangles": 383,
+   "world_bounds": {
+    "min": [
+     -52.8905487,
+     1.16451013,
+     -45.868103
+    ],
+    "max": [
+     -5.99586344,
+     12.0391369,
+     -8.23995113
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_011",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_011",
+   "mesh_vertices": 132,
+   "mesh_triangles": 66,
+   "world_bounds": {
+    "min": [
+     13.3911619,
+     -0.00286390306,
+     19.5774899
+    ],
+    "max": [
+     82.7656708,
+     16.0291119,
+     58.83741
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_08",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_08",
+   "mesh_vertices": 20,
+   "mesh_triangles": 10,
+   "world_bounds": {
+    "min": [
+     -67.9521103,
+     1.67735803,
+     -27.2560501
+    ],
+    "max": [
+     -65.3575516,
+     2.48922992,
+     -24.3453732
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_02",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_02",
+   "mesh_vertices": 64,
+   "mesh_triangles": 32,
+   "world_bounds": {
+    "min": [
+     25.7753029,
+     -0.086319387,
+     -42.2743111
+    ],
+    "max": [
+     69.5498352,
+     1.31380105,
+     -22.6410427
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_014",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_014",
+   "mesh_vertices": 228,
+   "mesh_triangles": 120,
+   "world_bounds": {
+    "min": [
+     -72.2247162,
+     0.642134368,
+     17.0161381
+    ],
+    "max": [
+     15.6791258,
+     14.7428684,
+     59.1998215
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_019",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_019",
+   "mesh_vertices": 438,
+   "mesh_triangles": 248,
+   "world_bounds": {
+    "min": [
+     -25.2751217,
+     1.38273919,
+     -50.3565865
+    ],
+    "max": [
+     -8.33136654,
+     5.37306643,
+     -41.5473442
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_010",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_010",
+   "mesh_vertices": 90,
+   "mesh_triangles": 111,
+   "world_bounds": {
+    "min": [
+     -103.939766,
+     -1.2086041,
+     -118.593971
+    ],
+    "max": [
+     122.037888,
+     37.5085144,
+     25.6979752
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_016",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_016",
+   "mesh_vertices": 665,
+   "mesh_triangles": 400,
+   "world_bounds": {
+    "min": [
+     -52.1212349,
+     1.67735803,
+     -1.14308023
+    ],
+    "max": [
+     -32.6003151,
+     12.1244249,
+     3.50394225
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/ground_02",
+   "layer": 12,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     6.450610160827637
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     1.2383999824523926
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     18.97986602783203
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "ground_02",
+   "mesh_vertices": 212,
+   "mesh_triangles": 148,
+   "world_bounds": {
+    "min": [
+     -45.48599333917236,
+     0.04015374245239256,
+     -5.57847977216797
+    ],
+    "max": [
+     58.38721366082763,
+     2.4366462224523926,
+     43.53821182783203
+    ]
+   }
+  },
+  {
+   "type": "MeshCollider",
+   "path": "sc_11/PZ_c_013",
+   "layer": 9,
+   "active": true,
+   "enabled": true,
+   "trigger": false,
+   "world_matrix": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "convex": false,
+   "smooth_sphere": false,
+   "mesh": "PZ_c_013",
+   "mesh_vertices": 208,
+   "mesh_triangles": 114,
+   "world_bounds": {
+    "min": [
+     -73.2378922,
+     -0.0544816591,
+     -54.4326057
+    ],
+    "max": [
+     102.383339,
+     12.2656422,
+     60.0463791
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave2_2",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     9.0,
+     0.0,
+     0.0,
+     4.6289215087890625
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     12.0,
+     32.27691650390625
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     0.1289215087890625,
+     -0.5,
+     26.27691650390625
+    ],
+    "max": [
+     9.128921508789062,
+     0.5,
+     38.27691650390625
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave1_2",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     10.0,
+     0.0,
+     0.0,
+     67.0858154296875
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     12.0,
+     19.910724639892578
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     62.0858154296875,
+     -0.5,
+     13.910724639892578
+    ],
+    "max": [
+     72.0858154296875,
+     0.5,
+     25.910724639892578
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave4",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     10.618975639343262,
+     0.0,
+     0.0,
+     4.250762939453125
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     6.0,
+     32.33033752441406
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     -1.0587248802185059,
+     -0.5,
+     29.330337524414062
+    ],
+    "max": [
+     9.560250759124756,
+     0.5,
+     35.33033752441406
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave5",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     13.234175682067871,
+     0.0,
+     0.0,
+     -0.4015655517578125
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     8.118144035339355,
+     4.93623161315918
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     -7.018653392791748,
+     -0.5,
+     0.877159595489502
+    ],
+    "max": [
+     6.215522289276123,
+     0.5,
+     8.995303630828857
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave6",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     6.0,
+     0.0,
+     0.0,
+     62.901031494140625
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.2689666748046875
+    ],
+    [
+     0.0,
+     0.0,
+     10.141989707946777,
+     7.067943572998047
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     59.901031494140625,
+     -0.2310333251953125,
+     1.9969487190246582
+    ],
+    "max": [
+     65.90103149414062,
+     0.7689666748046875,
+     12.138938426971436
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave2_1",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     9.0,
+     0.0,
+     0.0,
+     46.67506408691406
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     12.0,
+     -15.070423126220703
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     42.17506408691406,
+     -0.5,
+     -21.070423126220703
+    ],
+    "max": [
+     51.17506408691406,
+     0.5,
+     -9.070423126220703
+    ]
+   }
+  },
+  {
+   "type": "BoxCollider",
+   "path": "Graves/Grave1_1",
+   "layer": 0,
+   "active": true,
+   "enabled": false,
+   "trigger": false,
+   "world_matrix": [
+    [
+     10.0,
+     0.0,
+     0.0,
+     -4.6759033203125
+    ],
+    [
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     16.0,
+     -0.6247234344482422
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "center": {
+    "x": 0.0,
+    "y": 0.0,
+    "z": 0.0
+   },
+   "size": {
+    "x": 1.0,
+    "y": 1.0,
+    "z": 1.0
+   },
+   "world_bounds": {
+    "min": [
+     -9.6759033203125,
+     -0.5,
+     -8.624723434448242
+    ],
+    "max": [
+     0.3240966796875,
+     0.5,
+     7.375276565551758
+    ]
+   }
+  }
+ ]
+}

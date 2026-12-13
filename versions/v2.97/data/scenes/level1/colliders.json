@@ -1,0 +1,11 @@
+{
+ "level": "level1",
+ "roots": [
+  "CameraFade",
+  "Main Camera",
+  "Popup",
+  "ScreenDirection",
+  "Tutorial"
+ ],
+ "colliders": []
+}
