@@ -221,6 +221,15 @@ public class InputController
 		bool flag = false;
 		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
 		{
+			if (BotBridge.Active)
+			{
+				// Bot bridge: analog move like the mobile thumbstick, fire from the trainer.
+				inputInfo.fire = BotBridge.Fire;
+				moveDirection = BotBridge.Move;
+				inputInfo.moving = moveDirection.x != 0f || moveDirection.z != 0f;
+			}
+			else
+			{
 			if (Input.GetButton("Fire1") && Screen.lockCursor)
 			{
 				inputInfo.fire = true;
@@ -230,6 +239,7 @@ public class InputController
 				inputInfo.fire = false;
 			}
 			moveDirection = KeyboardInput();
+			}
 		}
 		else
 		{

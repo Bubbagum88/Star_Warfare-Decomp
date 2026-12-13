@@ -274,8 +274,8 @@ public class ThirdPersonStandardCameraScript : MonoBehaviour
 		float num2 = player.InputController.CameraRotation.y;
 		if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
 		{
-			num = Screen.lockCursor ? Input.GetAxis("Mouse X") : 0f;
-			num2 = Screen.lockCursor ? Input.GetAxis("Mouse Y") : 0f;
+			num = BotBridge.Active ? BotBridge.Look.x : (Screen.lockCursor ? Input.GetAxis("Mouse X") : 0f);
+			num2 = BotBridge.Active ? BotBridge.Look.y : (Screen.lockCursor ? Input.GetAxis("Mouse Y") : 0f);
 		}
 		if (Time.timeScale != 0f)
 		{
