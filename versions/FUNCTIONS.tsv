@@ -3079,60 +3079,60 @@ MeteorGeneratoerScript	Update	1	0x1bf774	ok	0x29ce5c	ok	yes	versions/v2.97/src/A
 MeteorScript	.ctor	1	0x1bf9b8	ok	0x29d2ec	ok	yes	versions/v2.97/src/Assembly-CSharp/MeteorScript.cs	implicit
 MeteorScript	Start	1	0x1bf9c0	ok	0x29d2f4	ok	yes	versions/v2.97/src/Assembly-CSharp/MeteorScript.cs	yes
 MeteorScript	Update	1	0x1bfa54	ok	0x29d480	ok	yes	versions/v2.97/src/Assembly-CSharp/MeteorScript.cs	yes
-MiniJSON	.cctor	1	0x191598	ok	0x2a1588	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	implicit
-MiniJSON	.cctor	2		missing	0xb12fc0	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	implicit
-MiniJSON	.ctor	1	0x191590	ok	0x29e588	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	implicit
-MiniJSON	.ctor	2		missing	0xb0ffc0	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	implicit
-MiniJSON	eatWhitespace	1	0x192dd8	ok	0x2a05e0	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	eatWhitespace	2		missing	0xb12018	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	getLastErrorIndex	1	0x19224c	ok	0x29f334	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	getLastErrorIndex	2		missing	0xb10d6c	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	getLastErrorSnippet	1	0x1922b0	ok	0x29f3c0	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	getLastErrorSnippet	2		missing	0xb10df8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	getLastIndexOfNumber	1	0x192e60	ok	0x2a06b8	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	getLastIndexOfNumber	2		missing	0xb120f0	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	jsonDecode	1	0x19162c	ok	0x29e590	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	jsonDecode	2		missing	0xb0ffc8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	jsonEncode	1	0x191994	ok	0x29ead4	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	jsonEncode	2		missing	0xb1050c	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	lastDecodeSuccessful	1	0x1921dc	ok	0x29f29c	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	lastDecodeSuccessful	2		missing	0xb10cd4	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	lookAhead	1	0x1927e0	ok	0x29fd1c	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	lookAhead	2		missing	0xb11754	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	nextToken	1	0x192574	ok	0x29f8b0	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	nextToken	2		missing	0xb112e8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseArray	1	0x192b64	ok	0x2a02b0	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseArray	2		missing	0xb11ce8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseNumber	1	0x192cd4	ok	0x2a04c4	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseNumber	2		missing	0xb11efc	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseObject	1	0x1923e4	ok	0x29f5fc	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseObject	2		missing	0xb11034	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseString	1	0x192848	ok	0x29fdb0	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseString	2		missing	0xb117e8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseValue	1	0x191728	ok	0x29e740	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	parseValue	2		missing	0xb10178	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeArray	1	0x193350	ok	0x2a0d24	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeArray	2		missing	0xb1275c	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeDictionary	1	0x1937a8	ok	0x2a1248	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeDictionary	2		missing	0xb12c80	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeNumber	1	0x193bc0	ok	0x2a14c8	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeNumber	2		missing	0xb12f00	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeObject	1	0x192fec	ok	0x2a09b0	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeObject	2		missing	0xb123e8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeObjectOrArray	1	0x192ed0	ok	0x2a0790	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeObjectOrArray	2		missing	0xb121c8	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeString	1	0x1934ac	ok	0x2a0e9c	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeString	2		missing	0xb128d4	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeValue	1	0x191a3c	ok	0x29eba8	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJSON	serializeValue	2		missing	0xb105e0	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJSON.cs	yes
-MiniJsonExtensions	arrayListFromJson	1	0x193d04	ok	0x2a1748	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	arrayListFromJson	2		missing	0xb13180	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	hashtableFromJson	1	0x193da8	ok	0x2a1814	ok	no	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	hashtableFromJson	2		missing	0xb1324c	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	toJson	1	0x193c44	ok	0x2a1648	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	toJson	2	0x193ca4	ok	0x2a16c8	ok	yes	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	toJson	3		missing	0xb13080	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
-MiniJsonExtensions	toJson	4		missing	0xb13100	ok	n/a	versions/v2.97/src/Assembly-CSharp-firstpass/MiniJsonExtensions.cs	yes
+MiniJSON	.cctor	1	0x191598	ok	0x2a1588	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	implicit
+MiniJSON	.cctor	2		missing	0xb12fc0	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	implicit
+MiniJSON	.ctor	1	0x191590	ok	0x29e588	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	implicit
+MiniJSON	.ctor	2		missing	0xb0ffc0	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	implicit
+MiniJSON	eatWhitespace	1	0x192dd8	ok	0x2a05e0	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	eatWhitespace	2		missing	0xb12018	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	getLastErrorIndex	1	0x19224c	ok	0x29f334	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	getLastErrorIndex	2		missing	0xb10d6c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	getLastErrorSnippet	1	0x1922b0	ok	0x29f3c0	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	getLastErrorSnippet	2		missing	0xb10df8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	getLastIndexOfNumber	1	0x192e60	ok	0x2a06b8	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	getLastIndexOfNumber	2		missing	0xb120f0	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	jsonDecode	1	0x19162c	ok	0x29e590	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	jsonDecode	2		missing	0xb0ffc8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	jsonEncode	1	0x191994	ok	0x29ead4	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	jsonEncode	2		missing	0xb1050c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	lastDecodeSuccessful	1	0x1921dc	ok	0x29f29c	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	lastDecodeSuccessful	2		missing	0xb10cd4	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	lookAhead	1	0x1927e0	ok	0x29fd1c	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	lookAhead	2		missing	0xb11754	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	nextToken	1	0x192574	ok	0x29f8b0	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	nextToken	2		missing	0xb112e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseArray	1	0x192b64	ok	0x2a02b0	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseArray	2		missing	0xb11ce8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseNumber	1	0x192cd4	ok	0x2a04c4	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseNumber	2		missing	0xb11efc	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseObject	1	0x1923e4	ok	0x29f5fc	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseObject	2		missing	0xb11034	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseString	1	0x192848	ok	0x29fdb0	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseString	2		missing	0xb117e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseValue	1	0x191728	ok	0x29e740	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	parseValue	2		missing	0xb10178	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeArray	1	0x193350	ok	0x2a0d24	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeArray	2		missing	0xb1275c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeDictionary	1	0x1937a8	ok	0x2a1248	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeDictionary	2		missing	0xb12c80	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeNumber	1	0x193bc0	ok	0x2a14c8	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeNumber	2		missing	0xb12f00	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeObject	1	0x192fec	ok	0x2a09b0	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeObject	2		missing	0xb123e8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeObjectOrArray	1	0x192ed0	ok	0x2a0790	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeObjectOrArray	2		missing	0xb121c8	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeString	1	0x1934ac	ok	0x2a0e9c	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeString	2		missing	0xb128d4	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeValue	1	0x191a3c	ok	0x29eba8	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJSON	serializeValue	2		missing	0xb105e0	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJSON.cs	yes
+MiniJsonExtensions	arrayListFromJson	1	0x193d04	ok	0x2a1748	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	arrayListFromJson	2		missing	0xb13180	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	hashtableFromJson	1	0x193da8	ok	0x2a1814	ok	no	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	hashtableFromJson	2		missing	0xb1324c	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	toJson	1	0x193c44	ok	0x2a1648	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	toJson	2	0x193ca4	ok	0x2a16c8	ok	yes	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	toJson	3		missing	0xb13080	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
+MiniJsonExtensions	toJson	4		missing	0xb13100	ok	n/a	versions/v2.97/src/Assembly-CSharp/MiniJsonExtensions.cs	yes
 MithrilDropInfo	.ctor	1	0x157df8	ok	0x2a18e0	ok	no	versions/v2.97/src/Assembly-CSharp/MithrilDropInfo.cs	implicit
 MithrilRewardsScript	.cctor	1	0x196f1c	ok		missing	n/a	versions/v2.97/src/Assembly-CSharp/MithrilRewardsScript.cs	implicit
 MithrilRewardsScript	.ctor	1	0x196f14	ok	0x2a18e8	ok	yes	versions/v2.97/src/Assembly-CSharp/MithrilRewardsScript.cs	implicit
