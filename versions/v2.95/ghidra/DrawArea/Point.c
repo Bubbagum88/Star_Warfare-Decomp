@@ -1,0 +1,211 @@
+// DrawArea - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// UnityEngine_Vector3_o DrawArea__Point (DrawArea_o* __this, UnityEngine_Vector3_o p, const MethodInfo* method);
+// RVA 0x80488
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+UnityEngine_Vector3 DrawArea::Point(DrawArea *__this,UnityEngine_Vector3 p,void *method)
+
+{
+  UnityEngine_Vector3 UVar1;
+  UnityEngine_Vector3 a;
+  UnityEngine_Vector3 a_00;
+  UnityEngine_Vector3 v;
+  UnityEngine_Vector3 v_00;
+  UnityEngine_Color c;
+  undefined8 uVar2;
+  UnityEngine_Vector3 UVar3;
+  undefined8 uVar4;
+  UnityEngine_Camera *method_00;
+  UnityEngine_Camera *__this_00;
+  undefined4 uVar5;
+  undefined4 extraout_r1;
+  undefined4 in_r2;
+  undefined4 extraout_r2;
+  undefined4 in_r3;
+  undefined4 extraout_r3;
+  void *pvVar6;
+  undefined4 extraout_s0;
+  float fVar7;
+  undefined4 extraout_s0_00;
+  undefined4 extraout_s0_01;
+  undefined4 extraout_s0_02;
+  undefined4 extraout_s0_03;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  undefined4 extraout_s1_03;
+  undefined4 extraout_s1_04;
+  undefined4 extraout_s1_05;
+  float extraout_s2;
+  float extraout_s2_00;
+  undefined4 extraout_s2_01;
+  float extraout_s2_02;
+  float extraout_s2_03;
+  float extraout_s2_04;
+  undefined4 extraout_s3;
+  undefined4 extraout_s3_00;
+  undefined4 extraout_s3_01;
+  undefined4 extraout_s3_02;
+  float d;
+  float d_00;
+  undefined4 extraout_s3_03;
+  float extraout_s3_04;
+  undefined4 extraout_s5;
+  undefined8 uVar8;
+  undefined8 extraout_d2;
+  undefined8 extraout_d2_00;
+  undefined4 extraout_s7;
+  undefined8 uVar9;
+  UnityEngine_Vector3 b;
+  UnityEngine_Vector3 b_00;
+  UnityEngine_Vector3 b_01;
+  UnityEngine_Vector3 b_02;
+  void *apvStack_d4 [3];
+  void *apvStack_c8 [3];
+  undefined4 uStack_bc;
+  undefined4 *puStack_b8;
+  DrawArea *pDStack_b4;
+  UnityEngine_Camera *pUStack_b0;
+  undefined4 uStack_ac;
+  undefined4 *puStack_a8;
+  void *pvStack_a0;
+  undefined1 *puStack_9c;
+  undefined4 uStack_98;
+  undefined4 uStack_94;
+  undefined4 uStack_90;
+  void *pvStack_8c;
+  void *pvStack_88;
+  undefined4 uStack_84;
+  undefined1 auStack_80 [8];
+  undefined4 uStack_78;
+  undefined4 uStack_74;
+  void *pvStack_70;
+  void *pvStack_6c;
+  undefined1 auStack_68 [8];
+  undefined4 uStack_60;
+  undefined1 auStack_5c [8];
+  undefined4 uStack_54;
+  undefined1 auStack_50 [8];
+  undefined4 uStack_48;
+  undefined1 auStack_44 [8];
+  undefined4 uStack_3c;
+  undefined4 uStack_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  
+  method_00 = UnityEngine.Camera::get_main((void *)0x0,(void *)0x0);
+  uVar9 = FloatVectorSub(CONCAT44(extraout_s7,*(undefined4 *)((int)method + 0x30)),
+                         CONCAT44(extraout_s1,*(undefined4 *)((int)method + 0x24)),2,0x20);
+  uVar2 = FloatVectorSub(CONCAT44(in_r3,in_r3),
+                         CONCAT44(extraout_s1,*(undefined4 *)((int)method + 0x24)),2,0x20);
+  uVar8 = FloatVectorSub(CONCAT44(extraout_s5,*(undefined4 *)((int)method + 0x2c)),
+                         CONCAT44(extraout_s3,*(undefined4 *)((int)method + 0x20)),2,0x20);
+  uVar4 = FloatVectorSub(CONCAT44(in_r2,in_r2),
+                         CONCAT44(extraout_s3,*(undefined4 *)((int)method + 0x20)),2,0x20);
+  uStack_28 = 0;
+  uStack_2c = 0;
+  uStack_24 = 0;
+  uStack_94 = 0;
+  UVar3.y = (float)(int)((ulonglong)uVar2 >> 0x20);
+  UVar3.x = (float)uVar2 / (float)uVar9;
+  UVar3.z = (float)uVar4;
+  UnityEngine.Vector3::_ctor
+            (UVar3,(float)((ulonglong)uVar4 >> 0x20),(float)uVar4 / (float)uVar8,
+             (float)((ulonglong)uVar8 >> 0x20),&uStack_2c);
+  uStack_90 = *(undefined4 *)((int)method + 8);
+  pvStack_8c = *(void **)((int)method + 0xc);
+  pvStack_88 = *(void **)((int)method + 0x10);
+  uStack_94 = *(undefined4 *)((int)method + 0x1c);
+  uStack_84 = 0;
+  b.y = (undefined4)extraout_d2;
+  b.x = (float)extraout_s3_00;
+  b.z = (float)((ulonglong)extraout_d2 >> 0x20);
+  a.y = (float)extraout_s1_00;
+  a.x = (float)extraout_s0;
+  a.z = extraout_s2;
+  UVar3 = UnityEngine.Vector3::op_Subtraction(&uStack_38,a,b,(void *)0x0);
+  uStack_94 = uStack_24;
+  uStack_90 = uStack_38;
+  pvStack_8c = (void *)uStack_34;
+  pvStack_88 = (void *)uStack_30;
+  uStack_84 = 0;
+  b_00.y = (undefined4)b._4_8_;
+  b_00.x = (float)extraout_s3_01;
+  b_00.z = (float)((ulonglong)b._4_8_ >> 0x20);
+  UVar3 = UnityEngine.Vector3::Scale(auStack_44,UVar3,b_00,(void *)0x0);
+  uStack_90 = *(undefined4 *)((int)method + 8);
+  pvStack_8c = *(void **)((int)method + 0xc);
+  pvVar6 = *(void **)((int)method + 0x10);
+  uStack_94 = uStack_3c;
+  uStack_84 = 0;
+  b_01.y = (undefined4)b_00._4_8_;
+  b_01.x = (float)extraout_s3_02;
+  b_01.z = (float)((ulonglong)b_00._4_8_ >> 0x20);
+  pvStack_88 = pvVar6;
+  UnityEngine.Vector3::op_Addition(auStack_50,UVar3,b_01,(void *)0x0);
+  UnityEngine.Vector3::get_forward(auStack_5c,(void *)0x0);
+  __this_00 = UnityEngine.Camera::get_main((void *)0x0,(void *)0x0);
+  if (__this_00 != (UnityEngine_Camera *)0x0) {
+    fVar7 = UnityEngine.Camera::get_nearClipPlane(__this_00,(void *)0x0);
+    uStack_94 = uStack_54;
+    pvStack_8c = (void *)0x0;
+    a_00.y = (float)extraout_s1_01;
+    a_00.x = fVar7;
+    a_00.z = extraout_s2_00;
+    UVar3 = UnityEngine.Vector3::op_Multiply(auStack_68,a_00,d,(void *)0x0);
+    uStack_94 = uStack_60;
+    uStack_90 = 0x3f8ccccd;
+    pvStack_8c = (void *)0x0;
+    UVar3 = UnityEngine.Vector3::op_Multiply(&uStack_74,UVar3,d_00,(void *)0x0);
+    uStack_94 = uStack_48;
+    uStack_90 = uStack_74;
+    pvStack_8c = pvStack_70;
+    pvStack_88 = pvStack_6c;
+    uStack_84 = 0;
+    b_02.y = (undefined4)extraout_d2_00;
+    b_02.x = (float)extraout_s3_03;
+    b_02.z = (float)((ulonglong)extraout_d2_00 >> 0x20);
+    UVar3 = UnityEngine.Vector3::op_Addition(auStack_80,UVar3,b_02,(void *)0x0);
+    pvVar6 = pvStack_70;
+    if (method_00 != (UnityEngine_Camera *)0x0) {
+      uStack_94 = uStack_78;
+      uStack_90 = 0;
+      UVar3 = UnityEngine.Camera::ScreenToWorldPoint((UnityEngine_Camera *)__this,UVar3,method_00);
+      return UVar3;
+    }
+  }
+  uVar5 = func_0x00e899f0();
+  uStack_98 = 0x845db;
+  uStack_ac = 0;
+  c.g = (float)extraout_s1_02;
+  c.r = (float)extraout_s0_00;
+  c.b = (float)extraout_s2_01;
+  c.a = extraout_s3_04;
+  pDStack_b4 = __this;
+  pUStack_b0 = method_00;
+  puStack_a8 = &uStack_90;
+  pvStack_a0 = pvVar6;
+  puStack_9c = auStack_44 + 0x3c;
+  UnityEngine.GL::Color((void *)0x0,c,pvStack_88);
+  func_0x00e97d5c(&uStack_bc,4,uVar5);
+  (*(code *)*puStack_b8)(apvStack_c8,uStack_bc,extraout_r1,extraout_r2,extraout_r3,puStack_b8);
+  v.y = (float)extraout_s1_03;
+  v.x = (float)extraout_s0_01;
+  v.z = extraout_s2_02;
+  UnityEngine.GL::Vertex((void *)0x0,v,apvStack_c8[0]);
+  func_0x00e97d5c(&uStack_bc,4,uVar5);
+  (*(code *)*puStack_b8)(apvStack_d4,uStack_bc,uStack_94,uStack_90,pvStack_8c,puStack_b8);
+  v_00.y = (float)extraout_s1_04;
+  v_00.x = (float)extraout_s0_02;
+  v_00.z = extraout_s2_03;
+  UnityEngine.GL::Vertex((void *)0x0,v_00,apvStack_d4[0]);
+  UVar1.y = (float)extraout_s1_05;
+  UVar1.x = (float)extraout_s0_03;
+  UVar1.z = extraout_s2_04;
+  return UVar1;
+}

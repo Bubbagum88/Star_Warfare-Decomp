@@ -1,0 +1,15 @@
+// LightBow - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void LightBow___ctor (LightBow_o* __this, const MethodInfo* method);
+// RVA 0xbbae8
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void LightBow::_ctor(LightBow *__this,void *method)
+
+{
+  __this->rocketFlySpeed = 22.0;
+  Weapon::_ctor((Weapon *)__this,(void *)0x0);
+  __this->maxCapacity = 9999;
+  __this-><IsSelectedForBattle>k__BackingField = false;
+  return;
+}

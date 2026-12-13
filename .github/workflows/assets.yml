@@ -39,7 +39,8 @@ jobs:
           python tools/assets/scenes.py "$RUNNER_TEMP/data" versions/v2.97/data/scenes
 
       - name: Commit outputs to main
-        if: always()
+        # Not on cancel: a cancelled run must never commit half-written output.
+        if: success() || failure()
         env:
           COMMIT_MESSAGE: Level colliders
         run: tools/commit_outputs.sh

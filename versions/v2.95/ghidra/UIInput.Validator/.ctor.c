@@ -1,0 +1,14 @@
+// UIInput.Validator - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void UIInput_Validator___ctor (UIInput_Validator_o* __this, Il2CppObject* object, intptr_t method, const MethodInfo* method);
+// RVA 0x4d7f8
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UIInput.Validator::_ctor(UIInput_Validator *__this,void *object,void *method,void *method_3)
+
+{
+  __this->method_ptr = *(void **)method;
+  __this->m_target = object;
+  __this->method = method;
+  return;
+}

@@ -1,0 +1,33 @@
+// SendVSTimeRequest - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// System_Byte_array* SendVSTimeRequest__GetBytes (SendVSTimeRequest_o* __this, const MethodInfo* method);
+// RVA 0x1aec4c
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * SendVSTimeRequest::GetBytes(SendVSTimeRequest *__this,void *method)
+
+{
+  undefined4 uVar1;
+  BytesBuffer *__this_00;
+  float f;
+  
+  if (cRam0141e050 == '\x01') {
+    uVar1 = *(undefined4 *)PTR_DAT_0127e77c;
+  }
+  else {
+    uVar1 = func_0x00e8e7f8(0x2de);
+    *(undefined4 *)PTR_DAT_0127e77c = uVar1;
+    method = (void *)0x1;
+    cRam0141e050 = '\x01';
+  }
+  __this_00 = (BytesBuffer *)func_0x00e919f4(uVar1,method);
+  BytesBuffer::_ctor(__this_00,10,(void *)0x0);
+  if (__this_00 == (BytesBuffer *)0x0) {
+    func_0x00e899f0();
+  }
+  BytesBuffer::AddByte(__this_00,0x85,(void *)0x0);
+  BytesBuffer::AddByte(__this_00,8,(void *)0x0);
+  BytesBuffer::AddInt(__this_00,__this->channelID,(void *)0x0);
+  BytesBuffer::AddFloat(__this_00,f,(void *)__this->time);
+  return __this_00->bytes;
+}

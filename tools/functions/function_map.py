@@ -32,7 +32,9 @@ def digest(path):
     out = []
     for call, field, num in TOKEN.findall(t):
         if call and not SKIP.search(call):
-            out.append('C:' + call)
+            # Generic instantiations are folded under arbitrary type arguments (List<Cookie> vs
+            # List<GUILayoutEntry> for the same code), so compare generic calls without their arguments.
+            out.append('C:' + re.sub(r'<[^:]*?>', '<>', call))
         elif field and field not in ('klass', 'monitor', 'fields', 'static_fields', 'vtable', 'rgctx_data'):
             out.append('F:' + field)
         elif num:

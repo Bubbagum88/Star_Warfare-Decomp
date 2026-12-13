@@ -1,0 +1,11 @@
+// DragonNormalAttackState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void DragonNormalAttackState___ctor (DragonNormalAttackState_o* __this, const MethodInfo* method);
+// RVA 0x139b30
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void DragonNormalAttackState::_ctor(DragonNormalAttackState *__this,void *method)
+
+{
+  return;
+}

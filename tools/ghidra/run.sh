@@ -18,21 +18,22 @@ fi
 tmp=$(mktemp -d); mkdir -p "$tmp/proj"
 label="$(jq -r '.version + " (" + .platform + ", IL2CPP armv7)"' "$d/meta.json")"
 python3 "$root/tools/ghidra/game_classes.py" "$dump" > "$tmp/classes.txt"
-rm -rf "$out/ghidra"; mkdir -p "$out/ghidra"
+new="$tmp/ghidra"; mkdir -p "$new"
 
 "$GHIDRA_HOME/support/analyzeHeadless" "$tmp/proj" sw \
   -import "$bin" -noanalysis \
   -scriptPath "$root/tools/ghidra" \
-  -postScript ApplyIl2CppNames.java "$json" "$tmp/classes.txt" "$out/ghidra" "$dump" "$label" \
-  -deleteProject 2>&1 | tee "$out/ghidra/headless.log"
+  -postScript ApplyIl2CppNames.java "$json" "$tmp/classes.txt" "$new" "$dump" "$label" \
+  -deleteProject 2>&1 | tee "$new/headless.log"
 
-if [ -f "$out/ghidra/INDEX.tsv" ] && grep -q "decompiled ok:" "$out/ghidra/headless.log"; then
-  python3 "$root/tools/functions/split_ghidra.py" "$out/ghidra"
-  echo "$stamp" > "$out/ghidra/.stamp"
-  # Keep only the script's own lines in the committed log.
-  grep -E "ApplyIl2CppNames|methods:|instruction set|TMode|disassembled|functions created|types:|signatures:|decompiled ok|ERROR|Exception" "$out/ghidra/headless.log" > "$tmp/log" || true
-  mv "$tmp/log" "$out/ghidra/headless.log"
+if [ -f "$new/INDEX.tsv" ] && grep -q "decompiled ok:" "$new/headless.log"; then
+  python3 "$root/tools/functions/split_ghidra.py" "$new"
+  grep -E "ApplyIl2CppNames|methods:|instruction set|TMode|disassembled|functions created|types:|signatures:|decompiled ok|ERROR|Exception" "$new/headless.log" > "$tmp/log" || true
+  mv "$tmp/log" "$new/headless.log"
+  echo "$stamp" > "$new/.stamp"
+  # Swap in the new output only now that the pass succeeded.
+  rm -rf "$out/ghidra"; mv "$new" "$out/ghidra"
 else
-  echo "::error::Ghidra pass failed for $v (see versions/$v/ghidra/headless.log)"
-  tail -n 300 "$out/ghidra/headless.log" > "$tmp/log"; mv "$tmp/log" "$out/ghidra/headless.log"
+  echo "::error::Ghidra pass failed for $v; keeping the previous output (log: versions/$v/ghidra/headless.failed.log)"
+  mkdir -p "$out/ghidra"; tail -n 300 "$new/headless.log" > "$out/ghidra/headless.failed.log"
 fi

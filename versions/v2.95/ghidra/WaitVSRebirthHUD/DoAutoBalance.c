@@ -1,0 +1,12 @@
+// WaitVSRebirthHUD - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void WaitVSRebirthHUD__DoAutoBalance (WaitVSRebirthHUD_o* __this, const MethodInfo* method);
+// RVA 0x21b570
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void WaitVSRebirthHUD::DoAutoBalance(WaitVSRebirthHUD *__this,void *method)
+
+{
+  __this->mIsAutoBalanced = true;
+  return;
+}

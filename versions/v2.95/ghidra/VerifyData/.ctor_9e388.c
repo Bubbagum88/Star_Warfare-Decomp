@@ -1,0 +1,19 @@
+// VerifyData - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void VerifyData___ctor (VerifyData_o* __this, int32_t gunId, int32_t gunDataId, float realValue, float verifyValue, const MethodInfo* method);
+// RVA 0x9e388
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void VerifyData::_ctor(VerifyData *__this,int gunId,int gunDataId,float realValue,float verifyValue,
+                      void *method)
+
+{
+  float in_stack_00000000;
+  
+  System.Object::_ctor(__this,(void *)0x0);
+  __this->mId = (short)gunId + 300;
+  __this->mType = (byte)gunDataId;
+  __this->mRealValue = (float)method;
+  __this->mVerifyValue = in_stack_00000000;
+  return;
+}

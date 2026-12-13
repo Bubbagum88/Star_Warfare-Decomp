@@ -1,0 +1,19 @@
+// UISliderProps - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void UISliderProps__SetClipRect (UISliderProps_o* __this, UnityEngine_Rect_o clip, const MethodInfo* method);
+// RVA 0x92fc0
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UISliderProps::SetClipRect(UISliderProps *__this,UnityEngine_Rect clip,void *method)
+
+{
+  float in_r2;
+  float in_r3;
+  float in_stack_00000000;
+  
+  (__this->m_showRect).m_XMin = (float)method;
+  (__this->m_showRect).m_YMin = in_r2;
+  (__this->m_showRect).m_Width = in_r3;
+  (__this->m_showRect).m_Height = in_stack_00000000;
+  return;
+}

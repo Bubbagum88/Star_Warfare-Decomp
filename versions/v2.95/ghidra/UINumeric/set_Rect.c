@@ -1,0 +1,182 @@
+// UINumeric - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void UINumeric__set_Rect (UINumeric_o* __this, UnityEngine_Rect_o value, const MethodInfo* method);
+// RVA 0x85ec8
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void UINumeric::set_Rect(UINumeric *__this,UnityEngine_Rect value,void *method)
+
+{
+  UnityEngine_Vector2 position;
+  UnityEngine_Rect __this_00;
+  UnityEngine_Rect __this_01;
+  UnityEngine_Rect __this_02;
+  UnityEngine_Rect __this_03;
+  UnityEngine_Rect __this_04;
+  UnityEngine_Rect __this_05;
+  UnityEngine_Rect __this_06;
+  UnityEngine_Rect __this_07;
+  UnityEngine_Rect __this_08;
+  UnityEngine_Rect __this_09;
+  UnityEngine_Rect __this_10;
+  UnityEngine_Vector2 UVar1;
+  undefined4 extraout_r0;
+  undefined4 extraout_r0_00;
+  undefined4 extraout_r0_01;
+  undefined4 extraout_r0_02;
+  undefined4 extraout_r0_03;
+  undefined4 extraout_r0_04;
+  undefined4 extraout_r0_05;
+  undefined4 extraout_r0_06;
+  undefined4 extraout_r0_07;
+  undefined4 extraout_r0_08;
+  undefined4 extraout_r0_09;
+  undefined4 extraout_s0;
+  float fVar2;
+  float extraout_s0_00;
+  float extraout_s0_01;
+  undefined4 extraout_s1;
+  undefined4 extraout_s1_00;
+  undefined4 extraout_s1_01;
+  undefined4 extraout_s1_02;
+  float extraout_s1_03;
+  undefined4 extraout_s1_04;
+  undefined4 extraout_s1_05;
+  undefined4 extraout_s1_06;
+  undefined4 extraout_s1_07;
+  undefined4 extraout_s1_08;
+  float extraout_s1_09;
+  undefined4 extraout_s2;
+  undefined4 extraout_s2_00;
+  undefined4 extraout_s2_01;
+  undefined4 extraout_s2_02;
+  undefined4 extraout_s2_03;
+  undefined4 extraout_s2_04;
+  undefined4 extraout_s2_05;
+  undefined4 extraout_s2_06;
+  float x;
+  undefined4 extraout_s2_07;
+  undefined4 extraout_s2_08;
+  float extraout_s3;
+  float extraout_s3_00;
+  float extraout_s3_01;
+  float extraout_s3_02;
+  float extraout_s3_03;
+  float extraout_s3_04;
+  float extraout_s3_05;
+  float extraout_s3_06;
+  float y;
+  float extraout_s3_07;
+  float extraout_s3_08;
+  float fVar3;
+  undefined8 unaff_d9;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  void *pvStack_58;
+  undefined4 uStack_54;
+  void *apvStack_50 [4];
+  
+  uStack_54 = 0;
+  pvStack_58 = (void *)0x0;
+  apvStack_50[0] = method;
+  UIImage::set_Rect((UIImage *)__this,value,method);
+  __this_00.m_YMin = (float)extraout_s1;
+  __this_00.m_XMin = (float)extraout_s0;
+  __this_00.m_Width = (float)extraout_s2;
+  __this_00.m_Height = extraout_s3;
+  fVar2 = UnityEngine.Rect::get_x(__this_00,apvStack_50);
+  __this_01.m_YMin = (float)extraout_s1_00;
+  __this_01.m_XMin = fVar2;
+  __this_01.m_Width = (float)extraout_s2_00;
+  __this_01.m_Height = extraout_s3_00;
+  fVar2 = UnityEngine.Rect::get_width(__this_01,apvStack_50);
+  __this_02.m_YMin = (float)extraout_s1_01;
+  __this_02.m_XMin = fVar2;
+  __this_02.m_Width = (float)extraout_s2_01;
+  __this_02.m_Height = extraout_s3_01;
+  fVar2 = UnityEngine.Rect::get_y(__this_02,apvStack_50);
+  __this_03.m_YMin = (float)extraout_s1_02;
+  __this_03.m_XMin = fVar2;
+  __this_03.m_Width = (float)extraout_s2_02;
+  __this_03.m_Height = extraout_s3_02;
+  UnityEngine.Rect::get_height(__this_03,apvStack_50);
+  uVar5 = FloatVectorMult(CONCAT44(extraout_r0_00,extraout_r0_00),0x3f0000003f000000,2,0x20);
+  uVar4 = FloatVectorMult(CONCAT44(extraout_r0_02,extraout_r0_02),0x3f0000003f000000,2,0x20);
+  UVar1 = (UnityEngine_Vector2)FloatVectorAdd(CONCAT44(extraout_r0,extraout_r0),uVar5,2);
+  uVar4 = FloatVectorAdd(CONCAT44(extraout_r0_01,extraout_r0_01),uVar4,2);
+  UnityEngine.Vector2::_ctor(UVar1,(float)uVar4,(float)((ulonglong)uVar4 >> 0x20),&pvStack_58);
+  if (__this->m_AlignStyle == 2) {
+    __this_07.m_YMin = extraout_s1_03;
+    __this_07.m_XMin = extraout_s0_00;
+    __this_07.m_Width = (float)extraout_s2_03;
+    __this_07.m_Height = extraout_s3_03;
+    fVar2 = UnityEngine.Rect::get_x(__this_07,apvStack_50);
+    __this_08.m_YMin = (float)extraout_s1_04;
+    __this_08.m_XMin = fVar2;
+    __this_08.m_Width = (float)extraout_s2_04;
+    __this_08.m_Height = extraout_s3_04;
+    fVar2 = UnityEngine.Rect::get_width(__this_08,apvStack_50);
+    fVar3 = __this->m_width;
+    __this_09.m_YMin = (float)extraout_s1_05;
+    __this_09.m_XMin = fVar2;
+    __this_09.m_Width = (float)extraout_s2_05;
+    __this_09.m_Height = extraout_s3_05;
+    fVar2 = UnityEngine.Rect::get_y(__this_09,apvStack_50);
+    __this_10.m_YMin = (float)extraout_s1_06;
+    __this_10.m_XMin = fVar2;
+    __this_10.m_Width = (float)extraout_s2_06;
+    __this_10.m_Height = extraout_s3_06;
+    UnityEngine.Rect::get_height(__this_10,apvStack_50);
+    uVar4 = FloatVectorMult(CONCAT44((int)((ulonglong)unaff_d9 >> 0x20),fVar3),0x3f0000003f000000,2,
+                            0x20);
+    uVar6 = FloatVectorAdd(CONCAT44(extraout_r0_03,extraout_r0_03),
+                           CONCAT44(extraout_r0_04,extraout_r0_04),2);
+    uVar5 = FloatVectorMult(CONCAT44(extraout_r0_06,extraout_r0_06),0x3f0000003f000000,2,0x20);
+    uVar4 = FloatVectorSub(uVar6,uVar4,2,0x20);
+    fVar2 = (float)uVar4;
+    fVar3 = (float)((ulonglong)uVar4 >> 0x20);
+    uVar4 = FloatVectorAdd(CONCAT44(extraout_r0_05,extraout_r0_05),uVar5,2);
+    x = (float)uVar4;
+    y = (float)((ulonglong)uVar4 >> 0x20);
+  }
+  else {
+    fVar2 = extraout_s0_00;
+    fVar3 = extraout_s1_03;
+    if (__this->m_AlignStyle != 0) goto LAB_0008a012;
+    __this_04.m_YMin = extraout_s1_03;
+    __this_04.m_XMin = extraout_s0_00;
+    __this_04.m_Width = (float)extraout_s2_03;
+    __this_04.m_Height = extraout_s3_03;
+    fVar2 = UnityEngine.Rect::get_x(__this_04,apvStack_50);
+    fVar3 = __this->m_width;
+    __this_05.m_YMin = (float)extraout_s1_07;
+    __this_05.m_XMin = fVar2;
+    __this_05.m_Width = (float)extraout_s2_07;
+    __this_05.m_Height = extraout_s3_07;
+    fVar2 = UnityEngine.Rect::get_y(__this_05,apvStack_50);
+    __this_06.m_YMin = (float)extraout_s1_08;
+    __this_06.m_XMin = fVar2;
+    __this_06.m_Width = (float)extraout_s2_08;
+    __this_06.m_Height = extraout_s3_08;
+    UnityEngine.Rect::get_height(__this_06,apvStack_50);
+    uVar4 = FloatVectorMult(CONCAT44(0x3f000000,fVar3),0x3f0000003f000000,2,0x20);
+    uVar5 = FloatVectorMult(CONCAT44(extraout_r0_09,extraout_r0_09),0x3f0000003f000000,2,0x20);
+    uVar4 = FloatVectorAdd(CONCAT44(extraout_r0_07,extraout_r0_07),uVar4,2);
+    fVar2 = (float)uVar4;
+    fVar3 = (float)((ulonglong)uVar4 >> 0x20);
+    uVar4 = FloatVectorAdd(CONCAT44(extraout_r0_08,extraout_r0_08),uVar5,2);
+    x = (float)uVar4;
+    y = (float)((ulonglong)uVar4 >> 0x20);
+  }
+  UVar1.y = fVar3;
+  UVar1.x = fVar2;
+  UnityEngine.Vector2::_ctor(UVar1,x,y,&pvStack_58);
+  fVar2 = extraout_s0_01;
+  fVar3 = extraout_s1_09;
+LAB_0008a012:
+  position.y = fVar3;
+  position.x = fVar2;
+  UIControlVisible::SetSpritePosition((UIControlVisible *)__this,0,position,pvStack_58);
+  return;
+}

@@ -1,0 +1,11 @@
+// UserState - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// int16_t UserState__GetCompletedLevelId (UserState_o* __this, const MethodInfo* method);
+// RVA 0x164fd0
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+short UserState::GetCompletedLevelId(UserState *__this,void *method)
+
+{
+  return __this->completedLevelId;
+}

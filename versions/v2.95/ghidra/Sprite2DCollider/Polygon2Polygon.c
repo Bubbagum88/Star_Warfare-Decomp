@@ -1,0 +1,13 @@
+// Sprite2DCollider - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// bool Sprite2DCollider__Polygon2Polygon (Il2CppObject* __this, Sprite2D_o* sprite1, Sprite2D_o* sprite2, UnityEngine_Vector2_o* collide_position, const MethodInfo* method);
+// RVA 0xf4038
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+bool Sprite2DCollider::Polygon2Polygon
+               (void *__this,Sprite2D *sprite1,Sprite2D *sprite2,
+               UnityEngine_Vector2 *collide_position,void *method)
+
+{
+  return false;
+}

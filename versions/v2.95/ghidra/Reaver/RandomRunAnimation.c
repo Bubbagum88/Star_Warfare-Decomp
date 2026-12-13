@@ -1,0 +1,26 @@
+// Reaver - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void Reaver__RandomRunAnimation (Reaver_o* __this, const MethodInfo* method);
+// RVA 0x12b2a8
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void Reaver::RandomRunAnimation(Reaver *__this,void *method)
+
+{
+  int iVar1;
+  
+  if (cRam0141d2ec == '\x01') {
+    iVar1 = *(int *)PTR_DAT_0127c980;
+  }
+  else {
+    iVar1 = func_0x00e8e7f8(0xc2);
+    *(int *)PTR_DAT_0127c980 = iVar1;
+    cRam0141d2ec = '\x01';
+  }
+  if (((*(byte *)(iVar1 + 0xad) & 1) != 0) && (*(int *)(iVar1 + 0x60) == 0)) {
+    func_0x00e97f1c();
+    iVar1 = *(int *)PTR_DAT_0127c980;
+  }
+  __this->runAnimationName = *(void **)(*(int *)(iVar1 + 0x50) + 0x5c);
+  return;
+}

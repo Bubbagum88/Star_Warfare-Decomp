@@ -1,0 +1,12 @@
+// GameUIScript.<Start>c__Iterator14 - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// Il2CppObject* GameUIScript__Start_c__Iterator14__System_Collections_IEnumerator_get_Current (GameUIScript__Start_c__Iterator14_o* __this, const MethodInfo* method);
+// RVA 0x216364
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void * GameUIScript.<Start>c__Iterator14::System_Collections_IEnumerator_get_Current
+                 (void *__this,void *method)
+
+{
+  return *(void **)((int)__this + 0xc);
+}

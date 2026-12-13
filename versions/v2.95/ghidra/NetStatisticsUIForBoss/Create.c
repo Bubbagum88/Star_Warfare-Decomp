@@ -1,0 +1,3710 @@
+// NetStatisticsUIForBoss - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// void NetStatisticsUIForBoss__Create (NetStatisticsUIForBoss_o* __this, const MethodInfo* method);
+// RVA 0x23f1a0
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+void NetStatisticsUIForBoss::Create(NetStatisticsUIForBoss *__this,void *method)
+
+{
+  undefined1 auVar1 [16];
+  void **ppvVar2;
+  undefined *puVar3;
+  undefined *puVar4;
+  undefined *puVar5;
+  undefined *puVar6;
+  undefined *puVar7;
+  char cVar8;
+  byte bVar9;
+  bool bVar10;
+  undefined4 uVar11;
+  Res2DManager *pRVar12;
+  void *pvVar13;
+  UnityEngine_Transform *pUVar14;
+  GameApp *pGVar15;
+  GameWorld *__this_00;
+  int iVar16;
+  Player *pPVar17;
+  Player *pPVar18;
+  undefined4 extraout_r0;
+  Player *extraout_r0_00;
+  Player *extraout_r0_01;
+  undefined4 extraout_r0_02;
+  undefined4 extraout_r0_03;
+  Player *extraout_r0_04;
+  NetStatisticsUIForBoss *extraout_r0_05;
+  Player *extraout_r0_06;
+  undefined4 extraout_r0_07;
+  Player *extraout_r0_08;
+  undefined4 extraout_r0_09;
+  Player *extraout_r0_10;
+  void *pvVar19;
+  System_String *pSVar20;
+  Player *extraout_r0_11;
+  undefined4 extraout_r0_12;
+  Player *extraout_r0_13;
+  Player *extraout_r0_14;
+  undefined4 extraout_r0_15;
+  Player *extraout_r0_16;
+  Player *extraout_r0_17;
+  undefined4 extraout_r0_18;
+  Player *extraout_r0_19;
+  Rank *pRVar21;
+  UserState *__this_01;
+  UIMarquee *pUVar22;
+  void *method_00;
+  Player *extraout_r0_20;
+  float x;
+  int extraout_r0_21;
+  UIDialog *pUVar23;
+  Player *extraout_r0_22;
+  NetStatisticsUIForBoss *extraout_r0_23;
+  Player *extraout_r0_24;
+  undefined4 extraout_r0_25;
+  UIStateManager *pUVar24;
+  FrUIText *pFVar25;
+  int iVar26;
+  void *method_01;
+  void *method_02;
+  void *method_03;
+  void *method_04;
+  void *extraout_r2;
+  void *extraout_r2_00;
+  void *extraout_r2_01;
+  void *extraout_r2_02;
+  void *extraout_r2_03;
+  void *extraout_r2_04;
+  void *extraout_r2_05;
+  void *extraout_r2_06;
+  void *method_05;
+  UIManager *extraout_r2_07;
+  UIManager *pUVar27;
+  UIManager *extraout_r2_08;
+  UIManager *extraout_r2_09;
+  UIManager *extraout_r2_10;
+  UIManager *extraout_r2_11;
+  UIManager *extraout_r2_12;
+  UIManager *extraout_r2_13;
+  UIManager *extraout_r2_14;
+  UIManager *extraout_r2_15;
+  UIManager *extraout_r2_16;
+  UIManager *extraout_r2_17;
+  UIManager *extraout_r2_18;
+  UIManager *extraout_r2_19;
+  UIManager *extraout_r2_20;
+  UIManager *extraout_r2_21;
+  UIManager *extraout_r2_22;
+  UIManager *extraout_r2_23;
+  UIManager *extraout_r2_24;
+  UIManager *extraout_r2_25;
+  UIManager *extraout_r2_26;
+  UIManager *extraout_r2_27;
+  UIManager *extraout_r2_28;
+  UIManager *extraout_r2_29;
+  UIManager *extraout_r2_30;
+  UIManager *extraout_r2_31;
+  UIManager *extraout_r2_32;
+  UIManager *extraout_r2_33;
+  UIManager *extraout_r2_34;
+  UIManager *extraout_r2_35;
+  UIManager *extraout_r2_36;
+  UIManager *extraout_r2_37;
+  UIManager *extraout_r2_38;
+  UIManager *extraout_r2_39;
+  UIManager *extraout_r2_40;
+  UIManager *extraout_r2_41;
+  UIManager *extraout_r2_42;
+  UIManager *extraout_r2_43;
+  UIManager *extraout_r2_44;
+  UIManager *extraout_r2_45;
+  UIManager *extraout_r2_46;
+  void *extraout_r2_47;
+  void *extraout_r2_48;
+  UIManager *extraout_r2_49;
+  UIManager *extraout_r2_50;
+  UIManager *extraout_r2_51;
+  UIManager *extraout_r2_52;
+  void *method_06;
+  void *method_07;
+  void *method_08;
+  undefined4 extraout_r2_53;
+  void *method_09;
+  void *method_10;
+  void *method_11;
+  void *method_12;
+  undefined8 *extraout_r3;
+  Player *pPVar28;
+  UIImage *pUVar29;
+  MessageBoxUI *pMVar30;
+  undefined4 *__this_02;
+  Player *unaff_r5;
+  Player *pPVar31;
+  code *pcVar32;
+  undefined4 *puVar33;
+  Player *unaff_r6;
+  Player *unaff_r8;
+  Player *pPVar34;
+  NetStatisticsUIForBoss *pNVar35;
+  bool *pbVar36;
+  Player *unaff_r11;
+  Player *pPVar37;
+  float extraout_s0;
+  UnityEngine_Rect UVar38;
+  float extraout_s0_00;
+  undefined1 extraout_var [12];
+  undefined1 extraout_var_00 [12];
+  undefined1 extraout_var_01 [12];
+  undefined1 extraout_var_02 [12];
+  undefined1 extraout_var_03 [12];
+  undefined1 extraout_var_04 [12];
+  UnityEngine_Rect __this_03;
+  undefined1 extraout_var_05 [12];
+  UnityEngine_Rect __this_04;
+  undefined1 extraout_var_06 [12];
+  UnityEngine_Rect __this_05;
+  undefined1 extraout_var_07 [12];
+  UnityEngine_Rect __this_06;
+  float extraout_s0_01;
+  undefined1 extraout_var_08 [12];
+  UnityEngine_Rect __this_07;
+  undefined1 extraout_var_09 [12];
+  undefined1 extraout_var_10 [12];
+  undefined1 extraout_var_11 [12];
+  UnityEngine_Rect __this_08;
+  undefined1 extraout_var_12 [12];
+  UnityEngine_Rect __this_09;
+  undefined1 extraout_var_13 [12];
+  UnityEngine_Rect __this_10;
+  undefined1 extraout_var_14 [12];
+  UnityEngine_Rect __this_11;
+  float extraout_s0_02;
+  undefined1 auVar39 [16];
+  undefined1 extraout_var_15 [12];
+  UnityEngine_Rect __this_12;
+  float extraout_s0_03;
+  undefined1 extraout_var_16 [12];
+  undefined1 extraout_var_17 [12];
+  undefined1 extraout_var_18 [12];
+  undefined1 extraout_var_19 [12];
+  undefined1 extraout_var_20 [12];
+  UnityEngine_Rect __this_13;
+  undefined1 extraout_var_21 [12];
+  UnityEngine_Rect __this_14;
+  undefined1 extraout_var_22 [12];
+  UnityEngine_Rect __this_15;
+  undefined1 extraout_var_23 [12];
+  UnityEngine_Rect __this_16;
+  float extraout_s0_04;
+  undefined1 extraout_var_24 [12];
+  UnityEngine_Rect __this_17;
+  float extraout_s0_05;
+  undefined1 extraout_var_25 [12];
+  undefined1 extraout_var_26 [12];
+  undefined1 extraout_var_27 [12];
+  undefined1 extraout_var_28 [12];
+  undefined1 extraout_var_29 [12];
+  UnityEngine_Rect __this_18;
+  undefined1 extraout_var_30 [12];
+  UnityEngine_Rect __this_19;
+  undefined1 extraout_var_31 [12];
+  UnityEngine_Rect __this_20;
+  undefined1 extraout_var_32 [12];
+  UnityEngine_Rect __this_21;
+  float extraout_s0_06;
+  undefined1 extraout_var_33 [12];
+  UnityEngine_Rect __this_22;
+  float extraout_s0_07;
+  undefined1 extraout_var_34 [12];
+  undefined1 extraout_var_35 [12];
+  undefined1 extraout_var_36 [12];
+  undefined1 extraout_var_37 [12];
+  undefined1 extraout_var_38 [12];
+  UnityEngine_Rect __this_23;
+  undefined1 extraout_var_39 [12];
+  UnityEngine_Rect __this_24;
+  undefined1 extraout_var_40 [12];
+  UnityEngine_Rect __this_25;
+  undefined1 extraout_var_41 [12];
+  UnityEngine_Rect __this_26;
+  float extraout_s0_08;
+  undefined1 extraout_var_42 [12];
+  UnityEngine_Rect __this_27;
+  float extraout_s0_09;
+  undefined1 extraout_var_43 [12];
+  undefined1 extraout_var_44 [12];
+  undefined1 extraout_var_45 [12];
+  undefined1 extraout_var_46 [12];
+  undefined1 extraout_var_47 [12];
+  UnityEngine_Rect __this_28;
+  undefined1 extraout_var_48 [12];
+  UnityEngine_Rect __this_29;
+  undefined1 extraout_var_49 [12];
+  UnityEngine_Rect __this_30;
+  undefined1 extraout_var_50 [12];
+  UnityEngine_Rect __this_31;
+  undefined1 extraout_var_51 [12];
+  UnityEngine_Rect __this_32;
+  undefined1 extraout_var_52 [12];
+  UnityEngine_Rect __this_33;
+  undefined1 extraout_var_53 [12];
+  UnityEngine_Rect __this_34;
+  undefined1 extraout_var_54 [12];
+  UnityEngine_Rect __this_35;
+  undefined1 extraout_var_55 [12];
+  UnityEngine_Rect __this_36;
+  undefined1 extraout_var_56 [12];
+  undefined1 auVar40 [16];
+  undefined1 extraout_var_57 [12];
+  undefined1 auVar41 [16];
+  UnityEngine_Color color;
+  undefined1 auVar42 [16];
+  UnityEngine_Rect __this_37;
+  undefined1 extraout_var_58 [12];
+  undefined1 extraout_var_59 [12];
+  undefined1 extraout_var_60 [12];
+  undefined1 auVar44 [12];
+  undefined1 auVar43 [16];
+  float left;
+  float left_00;
+  float left_01;
+  float left_02;
+  float left_03;
+  float left_04;
+  float left_05;
+  float width;
+  float left_06;
+  float top;
+  float top_00;
+  float top_01;
+  float top_02;
+  float top_03;
+  float top_04;
+  float top_05;
+  float top_06;
+  float width_00;
+  float width_01;
+  float width_02;
+  float width_03;
+  float width_04;
+  float width_05;
+  float width_06;
+  float width_07;
+  float height;
+  float height_00;
+  float height_01;
+  float height_02;
+  float height_03;
+  float height_04;
+  float height_05;
+  float height_06;
+  undefined1 auVar45 [16];
+  undefined8 unaff_d10;
+  undefined8 unaff_d11;
+  undefined8 unaff_d12;
+  undefined8 unaff_d13;
+  undefined8 unaff_d14;
+  undefined8 uVar46;
+  undefined8 uVar47;
+  int iStackY_538;
+  undefined4 *puStackY_534;
+  undefined4 *puStackY_530;
+  int iStackY_52c;
+  Timer ***pppTStackY_528;
+  undefined4 uStackY_524;
+  undefined4 *puStackY_520;
+  undefined4 *puStackY_51c;
+  undefined4 uStackY_518;
+  undefined4 uStackY_514;
+  undefined4 uStackY_510;
+  undefined4 uStackY_50c;
+  undefined4 uStackY_508;
+  undefined4 uStackY_504;
+  undefined4 uStackY_500;
+  undefined4 uStackY_4fc;
+  undefined4 uStackY_4f8;
+  undefined4 uStackY_4f4;
+  undefined4 uStackY_4f0;
+  undefined4 uStackY_4ec;
+  void *pvStackY_4e8;
+  undefined4 *puStackY_4e4;
+  UnityEngine_GameObject *pUStackY_4e0;
+  Player *pPStackY_4dc;
+  UnityEngine_CharacterController *pUStackY_4d8;
+  undefined1 auStackY_4d4 [4];
+  Player *pPStackY_4d0;
+  undefined *puStackY_4bc;
+  undefined *puStackY_4b8;
+  Timer ***pppTStackY_4b4;
+  UnityEngine_GameObject *pUStackY_4b0;
+  undefined1 *puStackY_4ac;
+  undefined8 uStackY_4a0;
+  undefined8 uStackY_498;
+  undefined8 uStackY_490;
+  undefined8 uStackY_488;
+  undefined8 uStackY_480;
+  undefined8 uStackY_478;
+  undefined8 uStackY_470;
+  Timer **ppTStackY_448;
+  int iStackY_444;
+  float fStackY_440;
+  undefined4 *puStackY_43c;
+  undefined8 uStackY_438;
+  Player *pPStackY_430;
+  NetStatisticsUIForBoss *pNStackY_42c;
+  Player *pPStackY_428;
+  Player *pPStackY_424;
+  Player *pPStackY_420;
+  Player *pPStackY_41c;
+  Timer *pTStackY_418;
+  Timer *pTStackY_414;
+  int iStack_3c0;
+  Player *pPStack_3bc;
+  int iStack_3b8;
+  void *apvStack_3a8 [3];
+  NetStatisticsUIForBoss *pNStack_39c;
+  undefined1 auStack_398 [32];
+  undefined1 auStack_378 [32];
+  undefined1 auStack_358 [32];
+  undefined1 auStack_338 [32];
+  undefined1 auStack_318 [32];
+  undefined1 auStack_2f8 [28];
+  Player *pPStack_2dc;
+  undefined1 auStack_2d8 [32];
+  UnityEngine_Rect UStack_2b8;
+  undefined1 auStack_2a8 [32];
+  UnityEngine_Rect UStack_288;
+  undefined1 auStack_278 [32];
+  UnityEngine_Rect UStack_258;
+  undefined1 auStack_248 [32];
+  UnityEngine_Rect UStack_228;
+  UnitUI UStack_218;
+  undefined1 auStack_200 [32];
+  UnityEngine_Rect UStack_1e0;
+  UnitUI UStack_1d0;
+  undefined8 uStack_1b8;
+  undefined1 auStack_1b0 [32];
+  undefined1 auStack_190 [32];
+  undefined1 auStack_170 [32];
+  UnityEngine_Rect UStack_150;
+  undefined8 uStack_140;
+  undefined8 uStack_138;
+  undefined8 uStack_130;
+  undefined8 uStack_128;
+  undefined8 uStack_120;
+  undefined8 uStack_118;
+  undefined8 uStack_110;
+  undefined8 uStack_108;
+  undefined8 uStack_100;
+  undefined8 uStack_f8;
+  undefined8 uStack_f0;
+  undefined8 uStack_e8;
+  undefined8 uStack_e0;
+  undefined8 uStack_d8;
+  undefined8 uStack_d0;
+  undefined8 uStack_c8;
+  undefined8 uStack_c0;
+  undefined8 uStack_b8;
+  undefined8 uStack_b0;
+  undefined8 uStack_a8;
+  undefined8 uStack_a0;
+  undefined8 uStack_98;
+  undefined8 uStack_90;
+  undefined8 uStack_88;
+  undefined8 auStack_80 [2];
+  void *pvStack_70;
+  Timer *pTStack_6c;
+  UnityEngine_GameObject *pUStack_68;
+  UnityEngine_Transform *pUStack_64;
+  
+  pPVar28 = (Player *)0x141eabc;
+  if (cRam0141eabc == '\0') {
+    uVar11 = func_0x00e8e7f8(0x132);
+    *(undefined4 *)PTR_DAT_0127ca38 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x147);
+    *(undefined4 *)PTR_DAT_0127d3a0 = uVar11;
+    uVar11 = func_0x00e8e7f8(0xd6);
+    *(undefined4 *)PTR_DAT_0127cb44 = uVar11;
+    uVar11 = func_0x00e8e7f8(0xcd);
+    *(undefined4 *)PTR_DAT_0127cb14 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x37e);
+    *(undefined4 *)PTR_DAT_0127ef94 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x123);
+    *(undefined4 *)PTR_DAT_0127ccd8 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x437);
+    *(undefined4 *)PTR_DAT_0127f594 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x392);
+    *(undefined4 *)PTR_DAT_0127d3ac = uVar11;
+    uVar11 = func_0x00e8e7f8(0x438);
+    *(undefined4 *)PTR_DAT_0127f584 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x439);
+    *(undefined4 *)PTR_DAT_0127f588 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x43a);
+    *(undefined4 *)PTR_DAT_0127f590 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x3dc);
+    *(undefined4 *)PTR_DAT_0127ee70 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x391);
+    *(undefined4 *)PTR_DAT_0127ef78 = uVar11;
+    uVar11 = func_0x00e8e7f8(0x148);
+    *(undefined4 *)PTR_DAT_0127d224 = uVar11;
+    uVar11 = func_0x00e8f1d0(0x49d);
+    method = PTR_DAT_0127d408;
+    *(undefined4 *)PTR_DAT_0127d408 = uVar11;
+    cRam0141eabc = '\x01';
+  }
+  auVar45 = (undefined1  [16])0x0;
+  auStack_80[0]._0_4_ = (UnityEngine_CharacterController *)0x0;
+  auStack_80[0]._4_4_ = 0;
+  auStack_80[1]._0_1_ = 0;
+  auStack_80[1]._1_3_ = 0;
+  auStack_80[1]._4_4_ = (Weapon *)0x0;
+  uStack_90._0_4_ = (void *)0x0;
+  uStack_90._4_4_ = (void *)0x0;
+  uStack_88._0_4_ = (UnityEngine_GameObject *)0x0;
+  uStack_88._4_4_ = (UnityEngine_Transform *)0x0;
+  uStack_a0._0_4_ = (UnityEngine_Transform *)0x0;
+  uStack_a0._4_4_ = (UnityEngine_Transform *)0x0;
+  uStack_98._0_4_ = (UnityEngine_Transform *)0x0;
+  uStack_98._4_4_ = (void *)0x0;
+  uStack_b0._0_4_ = (void *)0x0;
+  uStack_b0._4_4_ = (Timer *)0x0;
+  uStack_a8._0_4_ = (PlayerSkill *)0x0;
+  uStack_a8._4_4_ = 0.0;
+  uStack_c0._0_1_ = 0;
+  uStack_c0._1_3_ = 0;
+  uStack_c0._4_4_ = 0;
+  uStack_b8._0_4_ = (UnityEngine_GameObject *)0x0;
+  uStack_b8._4_4_ = (void *)0x0;
+  uStack_d0._0_4_ = (void *)0x0;
+  uStack_d0._4_4_ = (Timer *)0x0;
+  uStack_c8._0_4_ = (UserState *)0x0;
+  uStack_c8._4_4_ = 0.0;
+  uStack_e0._0_4_ = (UnityEngine_CharacterController *)0x0;
+  uStack_e0._4_4_ = 0;
+  uStack_d8._0_1_ = 0;
+  uStack_d8._1_3_ = 0;
+  uStack_d8._4_4_ = (Weapon *)0x0;
+  uStack_f0._0_4_ = (void *)0x0;
+  uStack_f0._4_4_ = (void *)0x0;
+  uStack_e8._0_4_ = (UnityEngine_GameObject *)0x0;
+  uStack_e8._4_4_ = (UnityEngine_Transform *)0x0;
+  uStack_100._0_4_ = (AlphaAnimationScript *)0x0;
+  uStack_100._4_4_ = (UVOffsetScript *)0x0;
+  uStack_f8._0_4_ = (void *)0x0;
+  uStack_f8._4_4_ = (void *)0x0;
+  uStack_110._0_4_ = (Timer *)0x0;
+  uStack_110._4_1_ = false;
+  uStack_110._5_1_ = false;
+  uStack_110._6_2_ = 0;
+  uStack_108._0_4_ = (UnityEngine_GameObject *)0x0;
+  uStack_108._4_4_ = (UnityEngine_GameObject *)0x0;
+  uStack_120._0_4_ = (Timer *)0x0;
+  uStack_120._4_4_ = 0;
+  uStack_118._0_1_ = false;
+  uStack_118._1_3_ = 0;
+  uStack_118._4_4_ = (Timer *)0x0;
+  uStack_130._0_4_ = (Timer *)0x0;
+  uStack_130._4_4_ = (Timer *)0x0;
+  uStack_128._0_4_ = (Timer *)0x0;
+  uStack_128._4_4_ = (Timer *)0x0;
+  uStack_140._0_4_ = 0.0;
+  uStack_140._4_4_ = (void *)0x0;
+  uStack_138._0_1_ = false;
+  uStack_138._1_1_ = false;
+  uStack_138._2_2_ = 0;
+  uStack_138._4_4_ = 0;
+  UStack_150.m_XMin = 0.0;
+  UStack_150.m_YMin = 0.0;
+  UStack_150.m_Width = 0.0;
+  UStack_150.m_Height = 0.0;
+  NetStatisticsUIBase::Create((NetStatisticsUIBase *)__this,method);
+  pRVar12 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+  if (pRVar12 != (Res2DManager *)0x0) {
+    pPVar28 = pRVar12->vUI;
+  }
+  pNVar35 = __this;
+  if (pRVar12 != (Res2DManager *)0x0 && pPVar28 != (Player *)0x0) {
+    if (pPVar28->playerTransform < (UnityEngine_Transform *)0x10) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pPVar34 = (Player *)pPVar28->speedBooth;
+    pRVar12 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+    if (pRVar12 != (Res2DManager *)0x0) {
+      pPVar28 = pRVar12->vUI;
+    }
+    unaff_r8 = pPVar34;
+    if (pRVar12 != (Res2DManager *)0x0 && pPVar28 != (Player *)0x0) {
+      if (pPVar28->playerTransform < (UnityEngine_Transform *)0x1c) {
+        func_0x00e89b48();
+        func_0x00e89944();
+      }
+      pPVar37 = (Player *)pPVar28->pickupCash;
+      pRVar12 = Res2DManager::GetInstance((void *)0x0,(void *)0x0);
+      pvVar13 = (void *)0x0;
+      if (pRVar12 != (Res2DManager *)0x0) {
+        pvVar13 = pRVar12->vUI;
+      }
+      unaff_r11 = pPVar37;
+      if (pRVar12 != (Res2DManager *)0x0 && pvVar13 != (void *)0x0) {
+        if (*(uint *)((int)pvVar13 + 0xc) < 0x17) {
+          func_0x00e89b48();
+          func_0x00e89944();
+        }
+        uVar11 = *(undefined4 *)PTR_DAT_0127ca38;
+        func_0x00e87108(uVar11);
+        pPVar28 = (Player *)func_0x00e860a0(uVar11,2);
+        if (pPVar28 != (Player *)0x0) {
+          pUVar14 = pPVar28->playerTransform;
+          if (pUVar14 == (UnityEngine_Transform *)0x0) {
+            func_0x00e89b48();
+            func_0x00e89944();
+            pUVar14 = pPVar28->playerTransform;
+          }
+          *(undefined1 *)&((UnityEngine_Rect *)&pPVar28->cc)->m_XMin = 0x15;
+          if (pUVar14 < (UnityEngine_Transform *)0x2) {
+            func_0x00e89b48();
+            func_0x00e89944();
+          }
+          puVar5 = PTR_DAT_0127d3a0;
+          *(undefined1 *)((int)&((UnityEngine_Rect *)&pPVar28->cc)->m_XMin + 1) = 0x16;
+          unaff_r5 = (Player *)func_0x00e919f4(*(undefined4 *)puVar5);
+          unaff_r6 = (Player *)0x0;
+          UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0);
+          __this->rankingTitleImg = (UIImage *)unaff_r5;
+          if (unaff_r5 != (Player *)0x0) {
+            UIImage::AddObject((UIImage *)unaff_r5,(UnitUI *)pPVar34,7,pPVar28,(void *)0x0);
+            pUVar29 = __this->rankingTitleImg;
+            pPVar28 = (Player *)0x0;
+            if (pUVar29 != (UIImage *)0x0) {
+              UVar38 = UIImage::GetObjectRect((UIImage *)(auStack_170 + 0x10),pUVar29);
+              UIImage::set_Rect(pUVar29,UVar38,(void *)auStack_170._16_4_);
+              pPVar28 = (Player *)func_0x00e919f4(*(undefined4 *)puVar5);
+              UIImage::_ctor((UIImage *)pPVar28,(void *)0x0);
+              __this->bossTitleImg = (UIImage *)pPVar28;
+              unaff_r5 = (Player *)0x0;
+              if (__this->userState != (UserState *)0x0) {
+                bVar9 = UserState::GetNetStage(__this->userState,(void *)0x0);
+                unaff_r6 = (Player *)PTR_DAT_0127cb44;
+                if (((*(byte *)(*(int *)PTR_DAT_0127cb44 + 0xad) & 1) != 0) &&
+                   (*(int *)(*(int *)PTR_DAT_0127cb44 + 0x60) == 0)) {
+                  func_0x00e97f1c();
+                }
+                unaff_r5 = (Player *)(uint)bVar9;
+                if (pPVar28 != (Player *)0x0) {
+                  unaff_r11 = (Player *)0x0;
+                  UIImage::AddObject((UIImage *)pPVar28,(UnitUI *)pPVar34,7,
+                                     (int)(uint)bVar9 +
+                                     (0x3a - *(int *)(*(int *)(*(int *)unaff_r6 + 0x50) + 0x50)),
+                                     (void *)0x0);
+                  pUVar29 = __this->bossTitleImg;
+                  pPVar28 = (Player *)0x0;
+                  unaff_r5 = (Player *)__this;
+                  if (pUVar29 != (UIImage *)0x0) {
+                    UVar38 = UIImage::GetObjectRect((UIImage *)auStack_170,pUVar29);
+                    UIImage::set_Rect(pUVar29,UVar38,(void *)auStack_170._0_4_);
+                    pUVar29 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar5);
+                    UIImage::_ctor(pUVar29,(void *)0x0);
+                    __this->monsterTitleImg = pUVar29;
+                    pPVar28 = (Player *)0x0;
+                    if (pUVar29 != (UIImage *)0x0) {
+                      UIImage::AddObject(pUVar29,(UnitUI *)pPVar34,7,0x40,(void *)0x0);
+                      pUVar29 = __this->monsterTitleImg;
+                      pPVar28 = (Player *)0x0;
+                      unaff_r5 = (Player *)0x0;
+                      if (pUVar29 != (UIImage *)0x0) {
+                        UVar38 = UIImage::GetObjectRect((UIImage *)(auStack_190 + 0x10),pUVar29);
+                        UIImage::set_Rect(pUVar29,UVar38,(void *)auStack_190._16_4_);
+                        pUVar29 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar5);
+                        UIImage::_ctor(pUVar29,(void *)0x0);
+                        __this->pickupTitleImg = pUVar29;
+                        pPVar28 = (Player *)0x0;
+                        if (pUVar29 != (UIImage *)0x0) {
+                          UIImage::AddObject(pUVar29,(UnitUI *)pPVar34,7,0x42,(void *)0x0);
+                          pUVar29 = __this->pickupTitleImg;
+                          pPVar28 = (Player *)0x0;
+                          unaff_r5 = (Player *)0x0;
+                          if (pUVar29 != (UIImage *)0x0) {
+                            UVar38 = UIImage::GetObjectRect((UIImage *)auStack_190,pUVar29);
+                            UIImage::set_Rect(pUVar29,UVar38,(void *)auStack_190._0_4_);
+                            pUVar29 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar5);
+                            UIImage::_ctor(pUVar29,(void *)0x0);
+                            __this->bonusTitleImg = pUVar29;
+                            pPVar28 = (Player *)0x0;
+                            if (pUVar29 != (UIImage *)0x0) {
+                              pPVar31 = (Player *)0x0;
+                              UIImage::AddObject(pUVar29,(UnitUI *)pPVar34,7,0x1a,(void *)0x0);
+                              pPVar28 = (Player *)__this->bonusTitleImg;
+                              unaff_r5 = pPVar31;
+                              if (pPVar28 != (Player *)0x0) {
+                                UVar38 = UIImage::GetObjectRect
+                                                   ((UIImage *)(auStack_1b0 + 0x10),pPVar28);
+                                UIImage::set_Rect((UIImage *)pPVar28,UVar38,
+                                                  (void *)auStack_1b0._16_4_);
+                                if (__this->players != (void *)0x0) {
+                                  func_0x00e97d5c(&pvStack_70,0x17);
+                                  (*pTStack_6c->klass)(pvStack_70);
+                                  Sort(__this,__this->player,method_02);
+                                  puVar3 = PTR_DAT_0127cb14;
+                                  if (((*(byte *)(*(int *)PTR_DAT_0127cb14 + 0xad) & 1) != 0) &&
+                                     (*(int *)(*(int *)PTR_DAT_0127cb14 + 0x60) == 0)) {
+                                    func_0x00e97f1c();
+                                  }
+                                  pGVar15 = GameApp::GetInstance((void *)0x0,(void *)0x0);
+                                  unaff_r11 = (Player *)puVar3;
+                                  if (pGVar15 != (GameApp *)0x0) {
+                                    __this_00 = GameApp::GetGameWorld(pGVar15,(void *)0x0);
+                                    if (__this_00 != (GameWorld *)0x0) {
+                                      pPVar28 = GameWorld::GetRemotePlayers(__this_00,(void *)0x0);
+                                      if (pPVar28 == (Player *)0x0) goto LAB_00245902;
+                                      unaff_r6 = (Player *)&pvStack_70;
+                                      pPVar31 = (Player *)0x0;
+                                      while( true ) {
+                                        func_0x00e97d5c(unaff_r6,0x14,pPVar28);
+                                        iVar16 = (*pTStack_6c->klass)(pvStack_70);
+                                        if (iVar16 <= (int)pPVar31) break;
+                                        func_0x00e97d5c(unaff_r6,0x1f,pPVar28);
+                                        pPVar17 = (Player *)(*pTStack_6c->klass)(pvStack_70,pPVar31)
+                                        ;
+                                        Sort(__this,pPVar17,method_03);
+                                        pPVar31 = (Player *)((int)&pPVar31->klass + 1);
+                                      }
+                                    }
+                                    unaff_r5 = pPVar31;
+                                    if (__this->players != (void *)0x0) {
+                                      func_0x00e97d5c(&pvStack_70,0x14);
+                                      pPVar17 = (Player *)(*pTStack_6c->klass)(pvStack_70);
+                                      unaff_r6 = pPVar17;
+                                      if (__this->players != (void *)0x0) {
+                                        pPVar28 = (Player *)&pvStack_70;
+                                        pPVar31 = (Player *)0x0;
+                                        pPStack_3bc = (Player *)0x0;
+                                        do {
+                                          func_0x00e97d5c(pPVar28,0x14);
+                                          iVar16 = (*pTStack_6c->klass)(pvStack_70);
+                                          if (iVar16 <= (int)pPVar31) goto LAB_00243750;
+                                          unaff_r5 = pPVar31;
+                                          if (__this->players == (void *)0x0) goto LAB_00245902;
+                                          func_0x00e97d5c(pPVar28,0x1f);
+                                          pPVar18 = (Player *)
+                                                    (*pTStack_6c->klass)(pvStack_70,pPVar31);
+                                          AddExtraBonus(__this,pPVar18,method_04);
+                                          if (__this->players == (void *)0x0) goto LAB_00245902;
+                                          func_0x00e97d5c(pPVar28,0x1f);
+                                          pPVar18 = (Player *)
+                                                    (*pTStack_6c->klass)(pvStack_70,pPVar31);
+                                          if (pPVar18 == __this->player) {
+                                            pPStack_3bc = pPVar31;
+                                          }
+                                          pPVar31 = (Player *)((int)&pPVar31->klass + 1);
+                                        } while (__this->players != (void *)0x0);
+                                      }
+                                      func_0x00e899f0();
+LAB_00243750:
+                                      unaff_r5 = pPVar31;
+                                      if (pPVar34 != (Player *)0x0) {
+                                        UnitUI::GetModulePositionRect
+                                                  ((UnitUI *)auStack_1b0,(int)pPVar34,0,7,
+                                                   (void *)0x1f);
+                                        puVar7 = PTR_DAT_0127ef94;
+                                        auStack_80[0] = auStack_1b0._0_8_;
+                                        auStack_80[1] = auStack_1b0._8_8_;
+                                        uVar11 = *(undefined4 *)PTR_DAT_0127ef94;
+                                        func_0x00e87108(uVar11);
+                                        unaff_r6 = (Player *)func_0x00e860a0(uVar11,pPVar17);
+                                        __this->rankingImg = unaff_r6;
+                                        pPVar28 = pPVar17;
+                                        if ((int)pPVar17 < 1) {
+LAB_002438e0:
+                                          pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                          unaff_r5 = pPVar31;
+                                          if (pPVar37 != (Player *)0x0) {
+                                            UnitUI::GetModulePositionRect
+                                                      (&UStack_1d0,(int)pPVar37,0,0,(void *)0x0);
+                                            uStack_90 = UStack_1d0._0_8_;
+                                            uStack_88 = UStack_1d0._8_8_;
+                                            uVar11 = *(undefined4 *)puVar7;
+                                            func_0x00e87108(uVar11);
+                                            pPVar28 = (Player *)func_0x00e860a0(uVar11,pPVar17);
+                                            __this->playerFlagImg = pPVar28;
+                                            puVar4 = PTR_DAT_0127ccd8;
+                                            if ((int)pPVar17 < 1) {
+LAB_00243c0e:
+                                              unaff_r11 = (Player *)0x0;
+                                              UnitUI::GetModulePositionRect
+                                                        (&UStack_218,(int)pPVar34,0,7,(void *)0x1b);
+                                              uStack_a0 = UStack_218._0_8_;
+                                              uStack_98 = UStack_218._8_8_;
+                                              uVar11 = *(undefined4 *)puVar7;
+                                              func_0x00e87108(uVar11);
+                                              unaff_r6 = (Player *)func_0x00e860a0(uVar11,pPVar17);
+                                              __this->bossCashBGImg = unaff_r6;
+                                              unaff_r8 = (Player *)__this;
+                                              if ((int)pPVar17 < 1) {
+LAB_00243d76:
+                                                puVar6 = PTR_DAT_0127f594;
+                                                uVar11 = *(undefined4 *)PTR_DAT_0127f594;
+                                                func_0x00e87108(uVar11);
+                                                pPVar28 = (Player *)func_0x00e860a0(uVar11,pPVar17);
+                                                __this->bossCashNum = pPVar28;
+                                                puVar4 = PTR_DAT_0127d3ac;
+                                                pNVar35 = (NetStatisticsUIForBoss *)PTR_DAT_0127ccd8
+                                                ;
+                                                if ((int)pPVar17 < 1) {
+LAB_00243f12:
+                                                  UnitUI::GetModulePositionRect
+                                                            ((UnitUI *)auStack_248,(int)pPVar34,0,7,
+                                                             (void *)0x1c);
+                                                  uStack_b0 = auStack_248._0_8_;
+                                                  uStack_a8 = auStack_248._8_8_;
+                                                  uVar11 = *(undefined4 *)puVar7;
+                                                  func_0x00e87108(uVar11);
+                                                  unaff_r6 = (Player *)
+                                                             func_0x00e860a0(uVar11,pPVar17);
+                                                  __this->monsterCashBGImg = unaff_r6;
+                                                  if ((int)pPVar17 < 1) {
+LAB_00244072:
+                                                    uVar11 = *(undefined4 *)puVar6;
+                                                    func_0x00e87108(uVar11);
+                                                    pPVar28 = (Player *)
+                                                              func_0x00e860a0(uVar11,pPVar17);
+                                                    __this->monsterCashNum = pPVar28;
+                                                    puVar4 = PTR_DAT_0127d3ac;
+                                                    pNVar35 = (NetStatisticsUIForBoss *)
+                                                              PTR_DAT_0127ccd8;
+                                                    if ((int)pPVar17 < 1) {
+LAB_00244202:
+                                                      UnitUI::GetModulePositionRect
+                                                                ((UnitUI *)auStack_278,(int)pPVar34,
+                                                                 0,7,(void *)0x1d);
+                                                      uStack_c0 = auStack_278._0_8_;
+                                                      uStack_b8 = auStack_278._8_8_;
+                                                      uVar11 = *(undefined4 *)puVar7;
+                                                      func_0x00e87108(uVar11);
+                                                      unaff_r6 = (Player *)
+                                                                 func_0x00e860a0(uVar11,pPVar17);
+                                                      __this->pickupCashBGImg = unaff_r6;
+                                                      if ((int)pPVar17 < 1) {
+LAB_00244362:
+                                                        uVar11 = *(undefined4 *)puVar6;
+                                                        func_0x00e87108(uVar11);
+                                                        pPVar28 = (Player *)
+                                                                  func_0x00e860a0(uVar11,pPVar17);
+                                                        __this->pickupCashNum = pPVar28;
+                                                        puVar4 = PTR_DAT_0127d3ac;
+                                                        pNVar35 = (NetStatisticsUIForBoss *)
+                                                                  PTR_DAT_0127ccd8;
+                                                        if ((int)pPVar17 < 1) {
+LAB_002444f2:
+                                                          UnitUI::GetModulePositionRect
+                                                                    ((UnitUI *)auStack_2a8,
+                                                                     (int)pPVar34,0,7,(void *)0x1e);
+                                                          uStack_d0 = auStack_2a8._0_8_;
+                                                          uStack_c8 = auStack_2a8._8_8_;
+                                                          uVar11 = *(undefined4 *)puVar7;
+                                                          func_0x00e87108(uVar11);
+                                                          unaff_r6 = (Player *)
+                                                                     func_0x00e860a0(uVar11,pPVar17)
+                                                          ;
+                                                          __this->bonusBGImg = unaff_r6;
+                                                          if ((int)pPVar17 < 1) {
+LAB_00244652:
+                                                            uVar11 = *(undefined4 *)puVar6;
+                                                            func_0x00e87108(uVar11);
+                                                            unaff_r5 = (Player *)
+                                                                       func_0x00e860a0(uVar11,
+                                                  pPVar17);
+                                                  __this->bonusNum = unaff_r5;
+                                                  puVar6 = PTR_DAT_0127d3ac;
+                                                  puVar4 = PTR_DAT_0127ccd8;
+                                                  if ((int)pPVar17 < 1) {
+LAB_00244812:
+                                                    pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                    pPVar28 = (Player *)__this->userState;
+                                                    if (pPVar28 != (Player *)0x0) {
+                                                      iVar16 = UserState::GetExp((UserState *)
+                                                                                 pPVar28,(void *)0x0
+                                                                                );
+                                                      pRVar21 = UserState::GetRank((UserState *)
+                                                                                   pPVar28,iVar16,
+                                                                                   (void *)0x0);
+                                                      __this_01 = (UserState *)0x0;
+                                                      if (pRVar21 != (Rank *)0x0) {
+                                                        __this->curRank = (uint)pRVar21->rankID;
+                                                        __this_01 = __this->userState;
+                                                      }
+                                                      if (pRVar21 != (Rank *)0x0 &&
+                                                          __this_01 != (UserState *)0x0) {
+                                                        pPVar28 = UserState::GetRankList
+                                                                            (__this_01,(void *)0x0);
+                                                        if (__this->userState != (UserState *)0x0) {
+                                                          unaff_r5 = (Player *)
+                                                                     UserState::GetExp(__this->
+                                                  userState,(void *)0x0);
+                                                  if (__this->player != (Player *)0x0) {
+                                                    iVar16 = Player::GetExp(__this->player,
+                                                                            (void *)0x0);
+                                                    unaff_r5 = (Player *)
+                                                               ((int)&unaff_r5->klass + iVar16);
+                                                    __this->totalExp = (int)unaff_r5;
+                                                    if (pPVar28 != (Player *)0x0) {
+                                                      func_0x00e97d5c(&pvStack_70,0x14,pPVar28);
+                                                      unaff_r6 = (Player *)
+                                                                 (*pTStack_6c->klass)(pvStack_70);
+                                                      func_0x00e97d5c(&pvStack_70,0x1f,pPVar28);
+                                                      iVar16 = (*pTStack_6c->klass)
+                                                                         (pvStack_70,
+                                                                          &unaff_r6[-1].
+                                                                                                                                                      
+                                                  <SniperAttack>k__BackingField);
+                                                  if (iVar16 != 0) {
+                                                    unaff_r11 = (Player *)0x0;
+                                                    iVar16 = UnityEngine.Mathf::Min
+                                                                       ((void *)0x0,(int)unaff_r5,
+                                                                        *(int *)(iVar16 + 0xc),
+                                                                        (void *)0x0);
+                                                    __this->totalExp = iVar16;
+                                                    pUVar29 = (UIImage *)
+                                                              func_0x00e919f4(*(undefined4 *)puVar5)
+                                                    ;
+                                                    UIImage::_ctor(pUVar29,(void *)0x0);
+                                                    __this->cashImg = pUVar29;
+                                                    pPVar28 = (Player *)0x0;
+                                                    unaff_r6 = (Player *)__this;
+                                                    if (pUVar29 != (UIImage *)0x0) {
+                                                      pNVar35 = (NetStatisticsUIForBoss *)0x3;
+                                                      UIImage::AddObject(pUVar29,(UnitUI *)pPVar34,7
+                                                                         ,0x2b,3,(void *)0x0);
+                                                      pUVar29 = __this->cashImg;
+                                                      pPVar28 = (Player *)0x0;
+                                                      if (pUVar29 != (UIImage *)0x0) {
+                                                        unaff_r11 = (Player *)0x0;
+                                                        UVar38 = UIImage::GetObjectRect
+                                                                           ((UIImage *)auStack_2d8,
+                                                                            pUVar29);
+                                                        UIImage::set_Rect(pUVar29,UVar38,
+                                                                          (void *)auStack_2d8._0_4_)
+                                                        ;
+                                                        pPVar28 = *(Player **)puVar7;
+                                                        func_0x00e87108(pPVar28);
+                                                        unaff_r5 = (Player *)
+                                                                   func_0x00e860a0(pPVar28,3);
+                                                        __this->cashMarqueeImg = unaff_r5;
+                                                        pNVar35 = (NetStatisticsUIForBoss *)0x4;
+                                                        while( true ) {
+                                                          unaff_r6 = (Player *)
+                                                                     func_0x00e919f4(*(undefined4 *)
+                                                                                      puVar5);
+                                                          UIImage::_ctor((UIImage *)unaff_r6,
+                                                                         (void *)0x0);
+                                                          if (unaff_r5 == (Player *)0x0) break;
+                                                          pPVar28 = (Player *)&pNVar35[-1].soundFreq
+                                                          ;
+                                                          if (unaff_r5->playerTransform <= pPVar28)
+                                                          {
+                                                            func_0x00e89b48();
+                                                            func_0x00e89944();
+                                                          }
+                                                          if ((unaff_r6 != (Player *)0x0) &&
+                                                             (iVar16 = func_0x00e87760(*(undefined4
+                                                                                         *)((int)
+                                                  unaff_r5->klass + 0x18),unaff_r6->klass),
+                                                  iVar16 == 0)) goto LAB_00245906;
+                                                  (&unaff_r5->klass)[(int)pNVar35] = unaff_r6;
+                                                  unaff_r5 = __this->cashMarqueeImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if (unaff_r5->playerTransform <= pPVar28) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  ppvVar2 = &unaff_r5->klass;
+                                                  if (ppvVar2[(int)pNVar35] == (UIImage *)0x0)
+                                                  break;
+                                                  unaff_r5 = (Player *)
+                                                             ((int)&pNVar35->continueBtn + 2);
+                                                  UIImage::AddObject(ppvVar2[(int)pNVar35],
+                                                                     (UnitUI *)pPVar34,7,
+                                                                     (int)unaff_r5,(void *)0x0);
+                                                  pPVar28 = __this->cashMarqueeImg;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  unaff_r5 = (Player *)&pNVar35[-1].soundFreq;
+                                                  unaff_r6 = pPVar28;
+                                                  if (pPVar28->playerTransform <= unaff_r5) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                    unaff_r6 = __this->cashMarqueeImg;
+                                                    if (unaff_r6 == (Player *)0x0) break;
+                                                  }
+                                                  if (unaff_r6->playerTransform <= unaff_r5) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&unaff_r6->klass)[(int)pNVar35] ==
+                                                      (void *)0x0) break;
+                                                  UVar38 = UIImage::GetObjectRect
+                                                                     ((UIImage *)
+                                                                      (auStack_2f8 + 0x10),
+                                                                      (&unaff_r6->klass)
+                                                                      [(int)pNVar35]);
+                                                  pPVar37 = pPStack_2dc;
+                                                  if ((&pPVar28->klass)[(int)pNVar35] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::set_Rect((&pPVar28->klass)[(int)pNVar35],
+                                                                    UVar38,(void *)auStack_2f8.
+                                                                                   _16_4_);
+                                                  if (2 < (int)((int)&pNVar35[-1].soundFreq + 1)) {
+                                                    pPVar28 = *(Player **)puVar7;
+                                                    func_0x00e87108(pPVar28);
+                                                    unaff_r5 = (Player *)func_0x00e860a0(pPVar28,9);
+                                                    pNVar35 = (NetStatisticsUIForBoss *)0x4;
+                                                    __this->cashMarqueeMaskImg = unaff_r5;
+                                                    unaff_r11 = (Player *)0x0;
+                                                    goto LAB_00244a3a;
+                                                  }
+                                                  unaff_r5 = __this->cashMarqueeImg;
+                                                  pNVar35 = (NetStatisticsUIForBoss *)
+                                                            ((int)&pNVar35->klass + 1);
+                                                  pPVar28 = pPVar37;
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  else {
+                                                    unaff_r11 = (Player *)0x4;
+                                                    while( true ) {
+                                                      pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                      pPVar28 = (Player *)
+                                                                func_0x00e919f4(*(undefined4 *)
+                                                                                 puVar6);
+                                                      UINumeric::_ctor((UINumeric *)pPVar28,
+                                                                       (void *)0x0);
+                                                      if (unaff_r5 == (Player *)0x0) break;
+                                                      unaff_r6 = (Player *)
+                                                                 ((int)&unaff_r11[-1].
+                                                                                                                                                
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((pPVar28 != (Player *)0x0) &&
+                                                     (iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                                ((int)unaff_r5->
+                                                                                      klass + 0x18),
+                                                                               pPVar28->klass),
+                                                     iVar16 == 0)) goto LAB_00245906;
+                                                  (&unaff_r5->klass)[(int)unaff_r11] = pPVar28;
+                                                  pPVar28 = __this->bonusNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::set_AlignStyle
+                                                            ((&pPVar28->klass)[(int)unaff_r11],1,
+                                                             (void *)0x0);
+                                                  pNVar35 = __this->bonusNum;
+                                                  if (pNVar35 == (NetStatisticsUIForBoss *)0x0)
+                                                  break;
+                                                  if (pNVar35->player <= unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if (__this->players == (void *)0x0) break;
+                                                  func_0x00e97d5c(&pvStack_70,0x1f);
+                                                  pPVar37 = (Player *)
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r6);
+                                                  if ((pPVar37 == (Player *)0x0) ||
+                                                     (unaff_r5 = (Player *)
+                                                                 Player::GetBounsCash
+                                                                           (pPVar37,(void *)0x0),
+                                                     __this->players == (void *)0x0)) break;
+                                                  func_0x00e97d5c(&pvStack_70,0x1f);
+                                                  pPVar37 = (Player *)
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r6);
+                                                  if (pPVar37 == (Player *)0x0) break;
+                                                  pPVar28 = (Player *)
+                                                            Player::GetPickupCash
+                                                                      (pPVar37,(void *)0x0);
+                                                  pvVar19 = *(void **)puVar4;
+                                                  pvVar13 = extraout_r2_05;
+                                                  if (((*(byte *)((int)pvVar19 + 0xad) & 1) != 0) &&
+                                                     (*(int *)((int)pvVar19 + 0x60) == 0)) {
+                                                    pvVar19 = (void *)func_0x00e97f1c();
+                                                    pvVar13 = extraout_r2_06;
+                                                  }
+                                                  pSVar20 = UIConstant::FormatNum
+                                                                      (pvVar19,(int)&unaff_r5->klass
+                                                                               + (int)&pPVar28->
+                                                  klass,pvVar13);
+                                                  ppvVar2 = &pNVar35->klass;
+                                                  if (ppvVar2[(int)unaff_r11] == (UINumeric *)0x0)
+                                                  break;
+                                                  pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                  UINumeric::SetNumeric
+                                                            (ppvVar2[(int)unaff_r11],
+                                                             (UnitUI *)pPVar34,3,pSVar20,(void *)0x0
+                                                            );
+                                                  pPVar28 = __this->bonusNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  unaff_r5 = __this->bonusBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (void *)0x0) break;
+                                                  UVar38 = UIImage::get_Rect((UIImage *)
+                                                                             (auStack_2d8 + 0x10),
+                                                                             (&unaff_r5->klass)
+                                                                             [(int)unaff_r11]);
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::set_Rect((&pPVar28->klass)
+                                                                      [(int)unaff_r11],UVar38,
+                                                                      (void *)auStack_2d8._16_4_);
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&unaff_r11[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00244812;
+                                                  unaff_r5 = __this->bonusNum;
+                                                  unaff_r11 = (Player *)((int)&unaff_r11->klass + 1)
+                                                  ;
+                                                  }
+                                                  }
+                                                  }
+                                                  else {
+                                                    pPVar37 = (Player *)0x4;
+                                                    iStack_3b8 = 0;
+                                                    while( true ) {
+                                                      pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                      unaff_r5 = (Player *)
+                                                                 func_0x00e919f4(*(undefined4 *)
+                                                                                  puVar5);
+                                                      __this_27.m_YMin =
+                                                           (float)extraout_var_42._0_4_;
+                                                      __this_27.m_Width =
+                                                           (float)extraout_var_42._4_4_;
+                                                      __this_27.m_Height =
+                                                           (float)extraout_var_42._8_4_;
+                                                      __this_27.m_XMin = extraout_s0_08;
+                                                      UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0
+                                                                    );
+                                                      pPVar28 = pPVar37;
+                                                      if (unaff_r6 == (Player *)0x0) break;
+                                                      unaff_r11 = (Player *)
+                                                                  ((int)&pPVar37[-1].
+                                                                                                                                                  
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)unaff_r6->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_27.m_XMin = (float)func_0x00e89944();
+                                                    __this_27.m_YMin = (float)extraout_var_43._0_4_;
+                                                    __this_27.m_Width = (float)extraout_var_43._4_4_
+                                                    ;
+                                                    __this_27.m_Height =
+                                                         (float)extraout_var_43._8_4_;
+                                                  }
+                                                  if (unaff_r5 != (Player *)0x0) {
+                                                    iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                              ((int)unaff_r6->klass
+                                                                              + 0x18),unaff_r5->
+                                                                                      klass);
+                                                    __this_27.m_YMin = (float)extraout_var_44._0_4_;
+                                                    __this_27.m_Width = (float)extraout_var_44._4_4_
+                                                    ;
+                                                    __this_27.m_Height =
+                                                         (float)extraout_var_44._8_4_;
+                                                    __this_27.m_XMin = extraout_s0_09;
+                                                    if (iVar16 == 0) goto LAB_00245906;
+                                                  }
+                                                  (&unaff_r6->klass)[(int)pPVar37] = unaff_r5;
+                                                  unaff_r5 = __this->bonusBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_27.m_XMin = (float)func_0x00e89944();
+                                                    __this_27.m_YMin = (float)extraout_var_45._0_4_;
+                                                    __this_27.m_Width = (float)extraout_var_45._4_4_
+                                                    ;
+                                                    __this_27.m_Height =
+                                                         (float)extraout_var_45._8_4_;
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::AddObject((&unaff_r5->klass)
+                                                                     [(int)pPVar37],
+                                                                     (UnitUI *)pPVar34,7,0x1e,
+                                                                     (void *)0x0);
+                                                  pNVar35 = __this->bonusBGImg;
+                                                  unaff_r5 = pPVar37;
+                                                  if (pNVar35 == (NetStatisticsUIForBoss *)0x0)
+                                                  break;
+                                                  if (pNVar35->player <= unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_27.m_XMin = (float)func_0x00e89944();
+                                                    __this_27.m_YMin = (float)extraout_var_46._0_4_;
+                                                    __this_27.m_Width = (float)extraout_var_46._4_4_
+                                                    ;
+                                                    __this_27.m_Height =
+                                                         (float)extraout_var_46._8_4_;
+                                                  }
+                                                  __this_28.m_XMin =
+                                                       UnityEngine.Rect::get_x(__this_27,&uStack_d0)
+                                                  ;
+                                                  __this_28.m_YMin = (float)extraout_var_47._0_4_;
+                                                  __this_28.m_Width = (float)extraout_var_47._4_4_;
+                                                  __this_28.m_Height = (float)extraout_var_47._8_4_;
+                                                  __this_29.m_XMin =
+                                                       UnityEngine.Rect::get_y(__this_28,&uStack_d0)
+                                                  ;
+                                                  __this_29.m_YMin = (float)extraout_var_48._0_4_;
+                                                  __this_29.m_Width = (float)extraout_var_48._4_4_;
+                                                  __this_29.m_Height = (float)extraout_var_48._8_4_;
+                                                  uVar46 = FixedToFP(CONCAT44(iStack_3b8,iStack_3b8)
+                                                                     ,0,0,0,0x20);
+                                                  unaff_d10 = FloatVectorSub(CONCAT44(extraout_r0_18
+                                                                                      ,
+                                                  extraout_r0_18),uVar46,2,0x20);
+                                                  __this_30.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_29,&uStack_d0);
+                                                  __this_30.m_YMin = (float)extraout_var_49._0_4_;
+                                                  __this_30.m_Width = (float)extraout_var_49._4_4_;
+                                                  __this_30.m_Height = (float)extraout_var_49._8_4_;
+                                                  __this_31.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (__this_30,&uStack_d0);
+                                                  __this_31.m_YMin = (float)extraout_var_50._0_4_;
+                                                  __this_31.m_Width = (float)extraout_var_50._4_4_;
+                                                  __this_31.m_Height = (float)extraout_var_50._8_4_;
+                                                  pPVar28 = (Player *)0x0;
+                                                  UStack_2b8._0_8_ = auVar45._0_8_;
+                                                  UStack_2b8._8_8_ = auVar45._8_8_;
+                                                  UnityEngine.Rect::_ctor
+                                                            (__this_31,left_04,top_04,width_05,
+                                                             height_04,&UStack_2b8);
+                                                  unaff_r6 = extraout_r0_19;
+                                                  unaff_r11 = extraout_r0_17;
+                                                  if ((&pNVar35->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::set_Rect((&pNVar35->klass)[(int)pPVar37],
+                                                                    __this_31,
+                                                                    (void *)UStack_2b8.m_XMin);
+                                                  unaff_r6 = extraout_r0_19;
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&pPVar37[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00244652;
+                                                  unaff_r6 = __this->bonusBGImg;
+                                                  pPVar37 = (Player *)((int)&pPVar37->klass + 1);
+                                                  iStack_3b8 = iStack_3b8 + 0x3c;
+                                                  }
+                                                  }
+                                                  }
+                                                  else {
+                                                    unaff_r11 = (Player *)0x4;
+                                                    while( true ) {
+                                                      unaff_r5 = (Player *)
+                                                                 func_0x00e919f4(*(undefined4 *)
+                                                                                  puVar4);
+                                                      UINumeric::_ctor((UINumeric *)unaff_r5,
+                                                                       (void *)0x0);
+                                                      if (pPVar28 == (Player *)0x0) break;
+                                                      unaff_r6 = (Player *)
+                                                                 ((int)&unaff_r11[-1].
+                                                                                                                                                
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((unaff_r5 != (Player *)0x0) &&
+                                                     (iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                                ((int)pPVar28->klass
+                                                                                + 0x18),unaff_r5->
+                                                                                        klass),
+                                                     iVar16 == 0)) goto LAB_00245906;
+                                                  (&pPVar28->klass)[(int)unaff_r11] = unaff_r5;
+                                                  pPVar28 = __this->pickupCashNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::set_AlignStyle
+                                                            ((&pPVar28->klass)[(int)unaff_r11],1,
+                                                             (void *)0x0);
+                                                  unaff_r5 = __this->pickupCashNum;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if (__this->players == (void *)0x0) break;
+                                                  func_0x00e97d5c(&pvStack_70,0x1f);
+                                                  pPVar37 = (Player *)
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r6);
+                                                  if (pPVar37 == (Player *)0x0) break;
+                                                  pPVar28 = (Player *)
+                                                            Player::GetBossMithril
+                                                                      (pPVar37,(void *)0x0);
+                                                  pvVar19 = pNVar35->klass;
+                                                  pvVar13 = extraout_r2_03;
+                                                  if (((*(byte *)((int)pvVar19 + 0xad) & 1) != 0) &&
+                                                     (*(int *)((int)pvVar19 + 0x60) == 0)) {
+                                                    pvVar19 = (void *)func_0x00e97f1c();
+                                                    pvVar13 = extraout_r2_04;
+                                                  }
+                                                  pSVar20 = UIConstant::FormatNum
+                                                                      (pvVar19,(int)pPVar28,pvVar13)
+                                                  ;
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::SetNumeric
+                                                            ((&unaff_r5->klass)[(int)unaff_r11],
+                                                             (UnitUI *)pPVar34,3,pSVar20,(void *)0x0
+                                                            );
+                                                  pPVar28 = __this->pickupCashNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  unaff_r5 = __this->pickupCashBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (void *)0x0) break;
+                                                  UVar38 = UIImage::get_Rect((UIImage *)
+                                                                             (auStack_2a8 + 0x10),
+                                                                             (&unaff_r5->klass)
+                                                                             [(int)unaff_r11]);
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  unaff_r6 = (Player *)0x0;
+                                                  UINumeric::set_Rect((&pPVar28->klass)
+                                                                      [(int)unaff_r11],UVar38,
+                                                                      (void *)auStack_2a8._16_4_);
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&unaff_r11[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_002444f2;
+                                                  pPVar28 = __this->pickupCashNum;
+                                                  unaff_r11 = (Player *)((int)&unaff_r11->klass + 1)
+                                                  ;
+                                                  }
+                                                  }
+                                                  }
+                                                  else {
+                                                    pPVar37 = (Player *)0x4;
+                                                    iStack_3b8 = 0;
+                                                    while( true ) {
+                                                      pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                      unaff_r5 = (Player *)
+                                                                 func_0x00e919f4(*(undefined4 *)
+                                                                                  puVar5);
+                                                      __this_22.m_YMin =
+                                                           (float)extraout_var_33._0_4_;
+                                                      __this_22.m_Width =
+                                                           (float)extraout_var_33._4_4_;
+                                                      __this_22.m_Height =
+                                                           (float)extraout_var_33._8_4_;
+                                                      __this_22.m_XMin = extraout_s0_06;
+                                                      UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0
+                                                                    );
+                                                      pPVar28 = pPVar37;
+                                                      if (unaff_r6 == (Player *)0x0) break;
+                                                      unaff_r11 = (Player *)
+                                                                  ((int)&pPVar37[-1].
+                                                                                                                                                  
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)unaff_r6->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_22.m_XMin = (float)func_0x00e89944();
+                                                    __this_22.m_YMin = (float)extraout_var_34._0_4_;
+                                                    __this_22.m_Width = (float)extraout_var_34._4_4_
+                                                    ;
+                                                    __this_22.m_Height =
+                                                         (float)extraout_var_34._8_4_;
+                                                  }
+                                                  if (unaff_r5 != (Player *)0x0) {
+                                                    iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                              ((int)unaff_r6->klass
+                                                                              + 0x18),unaff_r5->
+                                                                                      klass);
+                                                    __this_22.m_YMin = (float)extraout_var_35._0_4_;
+                                                    __this_22.m_Width = (float)extraout_var_35._4_4_
+                                                    ;
+                                                    __this_22.m_Height =
+                                                         (float)extraout_var_35._8_4_;
+                                                    __this_22.m_XMin = extraout_s0_07;
+                                                    if (iVar16 == 0) goto LAB_00245906;
+                                                  }
+                                                  (&unaff_r6->klass)[(int)pPVar37] = unaff_r5;
+                                                  unaff_r5 = __this->pickupCashBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_22.m_XMin = (float)func_0x00e89944();
+                                                    __this_22.m_YMin = (float)extraout_var_36._0_4_;
+                                                    __this_22.m_Width = (float)extraout_var_36._4_4_
+                                                    ;
+                                                    __this_22.m_Height =
+                                                         (float)extraout_var_36._8_4_;
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::AddObject((&unaff_r5->klass)
+                                                                     [(int)pPVar37],
+                                                                     (UnitUI *)pPVar34,7,0x1d,
+                                                                     (void *)0x0);
+                                                  pNVar35 = __this->pickupCashBGImg;
+                                                  unaff_r5 = pPVar37;
+                                                  if (pNVar35 == (NetStatisticsUIForBoss *)0x0)
+                                                  break;
+                                                  if (pNVar35->player <= unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_22.m_XMin = (float)func_0x00e89944();
+                                                    __this_22.m_YMin = (float)extraout_var_37._0_4_;
+                                                    __this_22.m_Width = (float)extraout_var_37._4_4_
+                                                    ;
+                                                    __this_22.m_Height =
+                                                         (float)extraout_var_37._8_4_;
+                                                  }
+                                                  __this_23.m_XMin =
+                                                       UnityEngine.Rect::get_x(__this_22,&uStack_c0)
+                                                  ;
+                                                  __this_23.m_YMin = (float)extraout_var_38._0_4_;
+                                                  __this_23.m_Width = (float)extraout_var_38._4_4_;
+                                                  __this_23.m_Height = (float)extraout_var_38._8_4_;
+                                                  __this_24.m_XMin =
+                                                       UnityEngine.Rect::get_y(__this_23,&uStack_c0)
+                                                  ;
+                                                  __this_24.m_YMin = (float)extraout_var_39._0_4_;
+                                                  __this_24.m_Width = (float)extraout_var_39._4_4_;
+                                                  __this_24.m_Height = (float)extraout_var_39._8_4_;
+                                                  uVar46 = FixedToFP(CONCAT44(iStack_3b8,iStack_3b8)
+                                                                     ,0,0,0,0x20);
+                                                  unaff_d10 = FloatVectorSub(CONCAT44(extraout_r0_15
+                                                                                      ,
+                                                  extraout_r0_15),uVar46,2,0x20);
+                                                  __this_25.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_24,&uStack_c0);
+                                                  __this_25.m_YMin = (float)extraout_var_40._0_4_;
+                                                  __this_25.m_Width = (float)extraout_var_40._4_4_;
+                                                  __this_25.m_Height = (float)extraout_var_40._8_4_;
+                                                  __this_26.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (__this_25,&uStack_c0);
+                                                  __this_26.m_YMin = (float)extraout_var_41._0_4_;
+                                                  __this_26.m_Width = (float)extraout_var_41._4_4_;
+                                                  __this_26.m_Height = (float)extraout_var_41._8_4_;
+                                                  UStack_288._0_8_ = auVar45._0_8_;
+                                                  UStack_288._8_8_ = auVar45._8_8_;
+                                                  UnityEngine.Rect::_ctor
+                                                            (__this_26,left_03,top_03,width_04,
+                                                             height_03,&UStack_288);
+                                                  pPVar28 = (Player *)0x0;
+                                                  unaff_r6 = extraout_r0_16;
+                                                  unaff_r11 = extraout_r0_14;
+                                                  if ((&pNVar35->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::set_Rect((&pNVar35->klass)[(int)pPVar37],
+                                                                    __this_26,
+                                                                    (void *)UStack_288.m_XMin);
+                                                  unaff_r6 = extraout_r0_16;
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&pPVar37[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00244362;
+                                                  unaff_r6 = __this->pickupCashBGImg;
+                                                  pPVar37 = (Player *)((int)&pPVar37->klass + 1);
+                                                  iStack_3b8 = iStack_3b8 + 0x3c;
+                                                  }
+                                                  }
+                                                  }
+                                                  else {
+                                                    unaff_r11 = (Player *)0x4;
+                                                    while( true ) {
+                                                      unaff_r5 = (Player *)
+                                                                 func_0x00e919f4(*(undefined4 *)
+                                                                                  puVar4);
+                                                      UINumeric::_ctor((UINumeric *)unaff_r5,
+                                                                       (void *)0x0);
+                                                      if (pPVar28 == (Player *)0x0) break;
+                                                      unaff_r6 = (Player *)
+                                                                 ((int)&unaff_r11[-1].
+                                                                                                                                                
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((unaff_r5 != (Player *)0x0) &&
+                                                     (iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                                ((int)pPVar28->klass
+                                                                                + 0x18),unaff_r5->
+                                                                                        klass),
+                                                     iVar16 == 0)) goto LAB_00245906;
+                                                  (&pPVar28->klass)[(int)unaff_r11] = unaff_r5;
+                                                  pPVar28 = __this->monsterCashNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::set_AlignStyle
+                                                            ((&pPVar28->klass)[(int)unaff_r11],1,
+                                                             (void *)0x0);
+                                                  unaff_r5 = __this->monsterCashNum;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if (__this->players == (void *)0x0) break;
+                                                  func_0x00e97d5c(&pvStack_70,0x1f);
+                                                  pPVar37 = (Player *)
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r6);
+                                                  if (pPVar37 == (Player *)0x0) break;
+                                                  pPVar28 = (Player *)
+                                                            Player::GetMonsterCash
+                                                                      (pPVar37,(void *)0x0);
+                                                  pvVar19 = pNVar35->klass;
+                                                  pvVar13 = extraout_r2_01;
+                                                  if (((*(byte *)((int)pvVar19 + 0xad) & 1) != 0) &&
+                                                     (*(int *)((int)pvVar19 + 0x60) == 0)) {
+                                                    pvVar19 = (void *)func_0x00e97f1c();
+                                                    pvVar13 = extraout_r2_02;
+                                                  }
+                                                  pSVar20 = UIConstant::FormatNum
+                                                                      (pvVar19,(int)pPVar28,pvVar13)
+                                                  ;
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::SetNumeric
+                                                            ((&unaff_r5->klass)[(int)unaff_r11],
+                                                             (UnitUI *)pPVar34,3,pSVar20,(void *)0x0
+                                                            );
+                                                  pPVar28 = __this->monsterCashNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  unaff_r5 = __this->monsterCashBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (void *)0x0) break;
+                                                  UVar38 = UIImage::get_Rect((UIImage *)
+                                                                             (auStack_278 + 0x10),
+                                                                             (&unaff_r5->klass)
+                                                                             [(int)unaff_r11]);
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  unaff_r6 = (Player *)0x0;
+                                                  UINumeric::set_Rect((&pPVar28->klass)
+                                                                      [(int)unaff_r11],UVar38,
+                                                                      (void *)auStack_278._16_4_);
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&unaff_r11[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00244202;
+                                                  pPVar28 = __this->monsterCashNum;
+                                                  unaff_r11 = (Player *)((int)&unaff_r11->klass + 1)
+                                                  ;
+                                                  }
+                                                  }
+                                                  }
+                                                  else {
+                                                    pPVar37 = (Player *)0x4;
+                                                    iStack_3b8 = 0;
+                                                    while( true ) {
+                                                      pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                      unaff_r5 = (Player *)
+                                                                 func_0x00e919f4(*(undefined4 *)
+                                                                                  puVar5);
+                                                      __this_17.m_YMin =
+                                                           (float)extraout_var_24._0_4_;
+                                                      __this_17.m_Width =
+                                                           (float)extraout_var_24._4_4_;
+                                                      __this_17.m_Height =
+                                                           (float)extraout_var_24._8_4_;
+                                                      __this_17.m_XMin = extraout_s0_04;
+                                                      UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0
+                                                                    );
+                                                      pPVar28 = pPVar37;
+                                                      if (unaff_r6 == (Player *)0x0) break;
+                                                      unaff_r11 = (Player *)
+                                                                  ((int)&pPVar37[-1].
+                                                                                                                                                  
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)unaff_r6->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_17.m_XMin = (float)func_0x00e89944();
+                                                    __this_17.m_YMin = (float)extraout_var_25._0_4_;
+                                                    __this_17.m_Width = (float)extraout_var_25._4_4_
+                                                    ;
+                                                    __this_17.m_Height =
+                                                         (float)extraout_var_25._8_4_;
+                                                  }
+                                                  if (unaff_r5 != (Player *)0x0) {
+                                                    iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                              ((int)unaff_r6->klass
+                                                                              + 0x18),unaff_r5->
+                                                                                      klass);
+                                                    __this_17.m_YMin = (float)extraout_var_26._0_4_;
+                                                    __this_17.m_Width = (float)extraout_var_26._4_4_
+                                                    ;
+                                                    __this_17.m_Height =
+                                                         (float)extraout_var_26._8_4_;
+                                                    __this_17.m_XMin = extraout_s0_05;
+                                                    if (iVar16 == 0) goto LAB_00245906;
+                                                  }
+                                                  (&unaff_r6->klass)[(int)pPVar37] = unaff_r5;
+                                                  unaff_r5 = __this->monsterCashBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_17.m_XMin = (float)func_0x00e89944();
+                                                    __this_17.m_YMin = (float)extraout_var_27._0_4_;
+                                                    __this_17.m_Width = (float)extraout_var_27._4_4_
+                                                    ;
+                                                    __this_17.m_Height =
+                                                         (float)extraout_var_27._8_4_;
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::AddObject((&unaff_r5->klass)
+                                                                     [(int)pPVar37],
+                                                                     (UnitUI *)pPVar34,7,0x1c,
+                                                                     (void *)0x0);
+                                                  pNVar35 = __this->monsterCashBGImg;
+                                                  unaff_r5 = pPVar37;
+                                                  if (pNVar35 == (NetStatisticsUIForBoss *)0x0)
+                                                  break;
+                                                  if (pNVar35->player <= unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_17.m_XMin = (float)func_0x00e89944();
+                                                    __this_17.m_YMin = (float)extraout_var_28._0_4_;
+                                                    __this_17.m_Width = (float)extraout_var_28._4_4_
+                                                    ;
+                                                    __this_17.m_Height =
+                                                         (float)extraout_var_28._8_4_;
+                                                  }
+                                                  __this_18.m_XMin =
+                                                       UnityEngine.Rect::get_x(__this_17,&uStack_b0)
+                                                  ;
+                                                  __this_18.m_YMin = (float)extraout_var_29._0_4_;
+                                                  __this_18.m_Width = (float)extraout_var_29._4_4_;
+                                                  __this_18.m_Height = (float)extraout_var_29._8_4_;
+                                                  __this_19.m_XMin =
+                                                       UnityEngine.Rect::get_y(__this_18,&uStack_b0)
+                                                  ;
+                                                  __this_19.m_YMin = (float)extraout_var_30._0_4_;
+                                                  __this_19.m_Width = (float)extraout_var_30._4_4_;
+                                                  __this_19.m_Height = (float)extraout_var_30._8_4_;
+                                                  uVar46 = FixedToFP(CONCAT44(iStack_3b8,iStack_3b8)
+                                                                     ,0,0,0,0x20);
+                                                  unaff_d10 = FloatVectorSub(CONCAT44(extraout_r0_12
+                                                                                      ,
+                                                  extraout_r0_12),uVar46,2,0x20);
+                                                  __this_20.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_19,&uStack_b0);
+                                                  __this_20.m_YMin = (float)extraout_var_31._0_4_;
+                                                  __this_20.m_Width = (float)extraout_var_31._4_4_;
+                                                  __this_20.m_Height = (float)extraout_var_31._8_4_;
+                                                  __this_21.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (__this_20,&uStack_b0);
+                                                  __this_21.m_YMin = (float)extraout_var_32._0_4_;
+                                                  __this_21.m_Width = (float)extraout_var_32._4_4_;
+                                                  __this_21.m_Height = (float)extraout_var_32._8_4_;
+                                                  UStack_258._0_8_ = auVar45._0_8_;
+                                                  UStack_258._8_8_ = auVar45._8_8_;
+                                                  UnityEngine.Rect::_ctor
+                                                            (__this_21,left_02,top_02,width_03,
+                                                             height_02,&UStack_258);
+                                                  pPVar28 = (Player *)0x0;
+                                                  unaff_r6 = extraout_r0_13;
+                                                  unaff_r11 = extraout_r0_11;
+                                                  if ((&pNVar35->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::set_Rect((&pNVar35->klass)[(int)pPVar37],
+                                                                    __this_21,
+                                                                    (void *)UStack_258.m_XMin);
+                                                  unaff_r6 = extraout_r0_13;
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&pPVar37[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00244072;
+                                                  unaff_r6 = __this->monsterCashBGImg;
+                                                  pPVar37 = (Player *)((int)&pPVar37->klass + 1);
+                                                  iStack_3b8 = iStack_3b8 + 0x3c;
+                                                  }
+                                                  }
+                                                }
+                                                else {
+                                                  unaff_r11 = (Player *)0x4;
+                                                  while( true ) {
+                                                    unaff_r5 = (Player *)
+                                                               func_0x00e919f4(*(undefined4 *)puVar4
+                                                                              );
+                                                    UINumeric::_ctor((UINumeric *)unaff_r5,
+                                                                     (void *)0x0);
+                                                    if (pPVar28 == (Player *)0x0) break;
+                                                    unaff_r6 = (Player *)
+                                                               ((int)&unaff_r11[-1].
+                                                                                                                                            
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((unaff_r5 != (Player *)0x0) &&
+                                                     (iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                                ((int)pPVar28->klass
+                                                                                + 0x18),unaff_r5->
+                                                                                        klass),
+                                                     iVar16 == 0)) goto LAB_00245906;
+                                                  (&pPVar28->klass)[(int)unaff_r11] = unaff_r5;
+                                                  pPVar28 = __this->bossCashNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::set_AlignStyle
+                                                            ((&pPVar28->klass)[(int)unaff_r11],1,
+                                                             (void *)0x0);
+                                                  unaff_r5 = __this->bossCashNum;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if (__this->players == (void *)0x0) break;
+                                                  func_0x00e97d5c(&pvStack_70,0x1f);
+                                                  pPVar37 = (Player *)
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r6);
+                                                  if (pPVar37 == (Player *)0x0) break;
+                                                  pPVar28 = (Player *)
+                                                            Player::GetBossCash(pPVar37,(void *)0x0)
+                                                  ;
+                                                  pvVar19 = pNVar35->klass;
+                                                  pvVar13 = extraout_r2;
+                                                  if (((*(byte *)((int)pvVar19 + 0xad) & 1) != 0) &&
+                                                     (*(int *)((int)pvVar19 + 0x60) == 0)) {
+                                                    pvVar19 = (void *)func_0x00e97f1c();
+                                                    pvVar13 = extraout_r2_00;
+                                                  }
+                                                  pSVar20 = UIConstant::FormatNum
+                                                                      (pvVar19,(int)pPVar28,pvVar13)
+                                                  ;
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  UINumeric::SetNumeric
+                                                            ((&unaff_r5->klass)[(int)unaff_r11],
+                                                             (UnitUI *)pPVar34,3,pSVar20,(void *)0x0
+                                                            );
+                                                  pPVar28 = __this->bossCashNum;
+                                                  if (pPVar28 == (Player *)0x0) break;
+                                                  if ((Player *)pPVar28->playerTransform <= unaff_r6
+                                                     ) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  unaff_r5 = __this->bossCashBGImg;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      unaff_r6) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&unaff_r5->klass)[(int)unaff_r11] ==
+                                                      (void *)0x0) break;
+                                                  UVar38 = UIImage::get_Rect((UIImage *)
+                                                                             (auStack_248 + 0x10),
+                                                                             (&unaff_r5->klass)
+                                                                             [(int)unaff_r11]);
+                                                  if ((&pPVar28->klass)[(int)unaff_r11] ==
+                                                      (UINumeric *)0x0) break;
+                                                  unaff_r6 = (Player *)0x0;
+                                                  UINumeric::set_Rect((&pPVar28->klass)
+                                                                      [(int)unaff_r11],UVar38,
+                                                                      (void *)auStack_248._16_4_);
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&unaff_r11[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00243f12;
+                                                  pPVar28 = __this->bossCashNum;
+                                                  unaff_r11 = (Player *)((int)&unaff_r11->klass + 1)
+                                                  ;
+                                                  }
+                                                }
+                                              }
+                                              else {
+                                                pPVar37 = (Player *)0x4;
+                                                pPStack_3bc = (Player *)0x0;
+                                                while( true ) {
+                                                  pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                                  unaff_r5 = (Player *)
+                                                             func_0x00e919f4(*(undefined4 *)puVar5);
+                                                  __this_12.m_YMin = (float)extraout_var_15._0_4_;
+                                                  __this_12.m_Width = (float)extraout_var_15._4_4_;
+                                                  __this_12.m_Height = (float)extraout_var_15._8_4_;
+                                                  __this_12.m_XMin = extraout_s0_02;
+                                                  UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0);
+                                                  pPVar28 = pPVar37;
+                                                  if (unaff_r6 == (Player *)0x0) break;
+                                                  unaff_r11 = (Player *)
+                                                              ((int)&pPVar37[-1].
+                                                                                                                                          
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                  if ((Player *)unaff_r6->playerTransform <=
+                                                      unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_12.m_XMin = (float)func_0x00e89944();
+                                                    __this_12.m_YMin = (float)extraout_var_16._0_4_;
+                                                    __this_12.m_Width = (float)extraout_var_16._4_4_
+                                                    ;
+                                                    __this_12.m_Height =
+                                                         (float)extraout_var_16._8_4_;
+                                                  }
+                                                  if (unaff_r5 != (Player *)0x0) {
+                                                    iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                              ((int)unaff_r6->klass
+                                                                              + 0x18),unaff_r5->
+                                                                                      klass);
+                                                    __this_12.m_YMin = (float)extraout_var_17._0_4_;
+                                                    __this_12.m_Width = (float)extraout_var_17._4_4_
+                                                    ;
+                                                    __this_12.m_Height =
+                                                         (float)extraout_var_17._8_4_;
+                                                    __this_12.m_XMin = extraout_s0_03;
+                                                    if (iVar16 == 0) goto LAB_00245906;
+                                                  }
+                                                  (&unaff_r6->klass)[(int)pPVar37] = unaff_r5;
+                                                  pvVar13 = __this->bossCashBGImg;
+                                                  unaff_r5 = (Player *)0x0;
+                                                  if (pvVar13 == (void *)0x0) break;
+                                                  if (*(Player **)((int)pvVar13 + 0xc) <= unaff_r11)
+                                                  {
+                                                    func_0x00e89b48();
+                                                    __this_12.m_XMin = (float)func_0x00e89944();
+                                                    __this_12.m_YMin = (float)extraout_var_18._0_4_;
+                                                    __this_12.m_Width = (float)extraout_var_18._4_4_
+                                                    ;
+                                                    __this_12.m_Height =
+                                                         (float)extraout_var_18._8_4_;
+                                                  }
+                                                  pUVar29 = *(UIImage **)
+                                                             ((int)pvVar13 + (int)pPVar37 * 4);
+                                                  unaff_r5 = pPVar37;
+                                                  if (pUVar29 == (UIImage *)0x0) break;
+                                                  UIImage::AddObject(pUVar29,(UnitUI *)pPVar34,7,
+                                                                     0x1b,(void *)0x0);
+                                                  pNVar35 = __this->bossCashBGImg;
+                                                  if (pNVar35 == (NetStatisticsUIForBoss *)0x0)
+                                                  break;
+                                                  if (pNVar35->player <= unaff_r11) {
+                                                    func_0x00e89b48();
+                                                    __this_12.m_XMin = (float)func_0x00e89944();
+                                                    __this_12.m_YMin = (float)extraout_var_19._0_4_;
+                                                    __this_12.m_Width = (float)extraout_var_19._4_4_
+                                                    ;
+                                                    __this_12.m_Height =
+                                                         (float)extraout_var_19._8_4_;
+                                                  }
+                                                  __this_13.m_XMin =
+                                                       UnityEngine.Rect::get_x(__this_12,&uStack_a0)
+                                                  ;
+                                                  __this_13.m_YMin = (float)extraout_var_20._0_4_;
+                                                  __this_13.m_Width = (float)extraout_var_20._4_4_;
+                                                  __this_13.m_Height = (float)extraout_var_20._8_4_;
+                                                  __this_14.m_XMin =
+                                                       UnityEngine.Rect::get_y(__this_13,&uStack_a0)
+                                                  ;
+                                                  __this_14.m_YMin = (float)extraout_var_21._0_4_;
+                                                  __this_14.m_Width = (float)extraout_var_21._4_4_;
+                                                  __this_14.m_Height = (float)extraout_var_21._8_4_;
+                                                  uVar46 = FixedToFP(CONCAT44(pPStack_3bc,
+                                                                              pPStack_3bc),0,0,0,
+                                                                     0x20);
+                                                  unaff_d10 = FloatVectorSub(CONCAT44(extraout_r0_09
+                                                                                      ,
+                                                  extraout_r0_09),uVar46,2,0x20);
+                                                  __this_15.m_XMin =
+                                                       UnityEngine.Rect::get_width
+                                                                 (__this_14,&uStack_a0);
+                                                  __this_15.m_YMin = (float)extraout_var_22._0_4_;
+                                                  __this_15.m_Width = (float)extraout_var_22._4_4_;
+                                                  __this_15.m_Height = (float)extraout_var_22._8_4_;
+                                                  __this_16.m_XMin =
+                                                       UnityEngine.Rect::get_height
+                                                                 (__this_15,&uStack_a0);
+                                                  __this_16.m_YMin = (float)extraout_var_23._0_4_;
+                                                  __this_16.m_Width = (float)extraout_var_23._4_4_;
+                                                  __this_16.m_Height = (float)extraout_var_23._8_4_;
+                                                  UStack_228._0_8_ = auVar45._0_8_;
+                                                  UStack_228._8_8_ = auVar45._8_8_;
+                                                  UnityEngine.Rect::_ctor
+                                                            (__this_16,left_01,top_01,width_02,
+                                                             height_01,&UStack_228);
+                                                  pPVar28 = (Player *)0x0;
+                                                  unaff_r6 = extraout_r0_10;
+                                                  unaff_r11 = extraout_r0_08;
+                                                  if ((&pNVar35->klass)[(int)pPVar37] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::set_Rect((&pNVar35->klass)[(int)pPVar37],
+                                                                    __this_16,
+                                                                    (void *)UStack_228.m_XMin);
+                                                  unaff_r6 = extraout_r0_10;
+                                                  if ((int)pPVar17 <=
+                                                      (int)((int)&pPVar37[-1].
+                                                                                                                                    
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                  goto LAB_00243d76;
+                                                  unaff_r6 = __this->bossCashBGImg;
+                                                  pPVar37 = (Player *)((int)&pPVar37->klass + 1);
+                                                  pPStack_3bc = (Player *)((int)pPStack_3bc + 0x3c);
+                                                }
+                                              }
+                                            }
+                                            else {
+                                              unaff_r8 = (Player *)0x4;
+                                              unaff_d10._0_4_ = (UnityEngine_Transform *)0x42200000;
+                                              unaff_d12._0_4_ = (void *)0xc1200000;
+                                              unaff_d12._4_4_ = (void *)0xc1200000;
+                                              unaff_d14._0_4_ = 0x3fc00000;
+                                              unaff_d14._4_4_ = 0x3fc00000;
+                                              iStack_3c0 = 0;
+                                              while( true ) {
+                                                unaff_r11 = (Player *)0x0;
+                                                unaff_r5 = (Player *)
+                                                           func_0x00e919f4(*(undefined4 *)puVar5);
+                                                UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0);
+                                                if (pPVar28 == (Player *)0x0) break;
+                                                pNVar35 = (NetStatisticsUIForBoss *)
+                                                          ((int)&unaff_r8[-1].
+                                                                                                                                  
+                                                  <LastAttackTimeShared>k__BackingField + 1);
+                                                if ((NetStatisticsUIForBoss *)
+                                                    pPVar28->playerTransform <= pNVar35) {
+                                                  func_0x00e89b48();
+                                                  func_0x00e89944();
+                                                }
+                                                if ((unaff_r5 != (Player *)0x0) &&
+                                                   (iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                              ((int)pPVar28->klass +
+                                                                              0x18),unaff_r5->klass)
+                                                   , iVar16 == 0)) goto LAB_00245906;
+                                                (&pPVar28->klass)[(int)unaff_r8] = unaff_r5;
+                                                pPVar28 = __this->playerFlagImg;
+                                                if (pPVar28 == (Player *)0x0) break;
+                                                if ((NetStatisticsUIForBoss *)
+                                                    pPVar28->playerTransform <= pNVar35) {
+                                                  func_0x00e89b48();
+                                                  func_0x00e89944();
+                                                }
+                                                if (__this->players == (void *)0x0) break;
+                                                func_0x00e97d5c(&pvStack_70,0x1f);
+                                                pPVar31 = (Player *)
+                                                          (*pTStack_6c->klass)(pvStack_70,pNVar35);
+                                                if (pPVar31 == (Player *)0x0) break;
+                                                bVar9 = Player::GetSeatID(pPVar31,(void *)0x0);
+                                                if ((&pPVar28->klass)[(int)unaff_r8] ==
+                                                    (UIImage *)0x0) break;
+                                                UIImage::AddObject((&pPVar28->klass)[(int)unaff_r8],
+                                                                   (UnitUI *)pPVar37,0,(uint)bVar9,
+                                                                   (void *)0x0);
+                                                unaff_r5 = __this->playerFlagImg;
+                                                if (unaff_r5 == (Player *)0x0) break;
+                                                if ((NetStatisticsUIForBoss *)
+                                                    unaff_r5->playerTransform <= pNVar35) {
+                                                  func_0x00e89b48();
+                                                  func_0x00e89944();
+                                                }
+                                                iVar16 = *(int *)puVar4;
+                                                if (((*(byte *)(iVar16 + 0xad) & 1) != 0) &&
+                                                   (*(int *)(iVar16 + 0x60) == 0)) {
+                                                  func_0x00e97f1c();
+                                                  iVar16 = *(int *)puVar4;
+                                                }
+                                                if (__this->players == (void *)0x0) break;
+                                                unaff_r6 = *(Player **)
+                                                            (*(int *)(iVar16 + 0x50) + 0x254);
+                                                func_0x00e97d5c(&pvStack_70,0x1f);
+                                                pPVar31 = (Player *)
+                                                          (*pTStack_6c->klass)(pvStack_70,pNVar35);
+                                                __this_07.m_YMin = (float)extraout_var_08._0_4_;
+                                                __this_07.m_Width = (float)extraout_var_08._4_4_;
+                                                __this_07.m_Height = (float)extraout_var_08._8_4_;
+                                                __this_07.m_XMin = extraout_s0_01;
+                                                if (pPVar31 == (Player *)0x0) break;
+                                                bVar9 = Player::GetSeatID(pPVar31,(void *)0x0);
+                                                pPVar28 = (Player *)(uint)bVar9;
+                                                if (unaff_r6 == (Player *)0x0) break;
+                                                if ((Player *)unaff_r6->playerTransform <= pPVar28)
+                                                {
+                                                  func_0x00e89b48();
+                                                  __this_07.m_XMin = (float)func_0x00e89944();
+                                                  __this_07.m_YMin = (float)extraout_var_09._0_4_;
+                                                  __this_07.m_Width = (float)extraout_var_09._4_4_;
+                                                  __this_07.m_Height = (float)extraout_var_09._8_4_;
+                                                }
+                                                if ((&unaff_r5->klass)[(int)unaff_r8] ==
+                                                    (UIImage *)0x0) break;
+                                                unaff_r6 = (Player *)
+                                                           (&unaff_r6->klass + (int)pPVar28 * 4);
+                                                unaff_r11 = (Player *)0x0;
+                                                pPVar28 = (Player *)unaff_r6->weapon;
+                                                UIImage::SetColor((&unaff_r5->klass)[(int)unaff_r8],
+                                                                  (UnityEngine_Color)__this_07,
+                                                                  (void *)((UnityEngine_Rect *)
+                                                                          &unaff_r6->cc)->m_XMin);
+                                                unaff_r5 = __this->playerFlagImg;
+                                                if (unaff_r5 == (Player *)0x0) break;
+                                                if ((NetStatisticsUIForBoss *)
+                                                    unaff_r5->playerTransform <= pNVar35) {
+                                                  func_0x00e89b48();
+                                                  __this_07.m_XMin = (float)func_0x00e89944();
+                                                  __this_07.m_YMin = (float)extraout_var_10._0_4_;
+                                                  __this_07.m_Width = (float)extraout_var_10._4_4_;
+                                                  __this_07.m_Height = (float)extraout_var_10._8_4_;
+                                                }
+                                                __this_08.m_XMin =
+                                                     UnityEngine.Rect::get_x(__this_07,auStack_80);
+                                                __this_08.m_YMin = (float)extraout_var_11._0_4_;
+                                                __this_08.m_Width = (float)extraout_var_11._4_4_;
+                                                __this_08.m_Height = (float)extraout_var_11._8_4_;
+                                                uVar46 = FixedToFP(CONCAT44(iStack_3c0,iStack_3c0),0
+                                                                   ,0,0,0x20);
+                                                unaff_d13 = FloatVectorAdd(CONCAT44(extraout_r0_02,
+                                                                                    extraout_r0_02),
+                                                                           unaff_d10,2);
+                                                __this_09.m_XMin =
+                                                     UnityEngine.Rect::get_y(__this_08,auStack_80);
+                                                __this_09.m_YMin = (float)extraout_var_12._0_4_;
+                                                __this_09.m_Width = (float)extraout_var_12._4_4_;
+                                                __this_09.m_Height = (float)extraout_var_12._8_4_;
+                                                unaff_r6 = (Player *)&uStack_90;
+                                                uVar47 = FloatVectorAdd(CONCAT44(extraout_r0_03,
+                                                                                 extraout_r0_03),
+                                                                        0xc1200000c1200000,2);
+                                                unaff_d11 = FloatVectorSub(uVar47,uVar46,2,0x20);
+                                                __this_10.m_XMin =
+                                                     UnityEngine.Rect::get_width(__this_09,unaff_r6)
+                                                ;
+                                                __this_10.m_YMin = (float)extraout_var_13._0_4_;
+                                                __this_10.m_Width = (float)extraout_var_13._4_4_;
+                                                __this_10.m_Height = (float)extraout_var_13._8_4_;
+                                                __this_11.m_XMin =
+                                                     UnityEngine.Rect::get_height
+                                                               (__this_10,unaff_r6);
+                                                __this_11.m_YMin = (float)extraout_var_14._0_4_;
+                                                __this_11.m_Width = (float)extraout_var_14._4_4_;
+                                                __this_11.m_Height = (float)extraout_var_14._8_4_;
+                                                UStack_1e0._0_8_ = auVar45._0_8_;
+                                                UStack_1e0._8_8_ = auVar45._8_8_;
+                                                UnityEngine.Rect::_ctor
+                                                          (__this_11,left_00,top_00,width_01,
+                                                           height_00,&UStack_1e0);
+                                                pPVar28 = extraout_r0_04;
+                                                pNVar35 = extraout_r0_05;
+                                                if ((&unaff_r5->klass)[(int)unaff_r8] ==
+                                                    (UIImage *)0x0) break;
+                                                pNVar35 = (NetStatisticsUIForBoss *)
+                                                          UStack_1e0.m_Height;
+                                                UIImage::set_Rect((&unaff_r5->klass)[(int)unaff_r8],
+                                                                  __this_11,
+                                                                  (void *)UStack_1e0.m_XMin);
+                                                if ((int)unaff_r8 - (int)pPStack_3bc == 4) {
+                                                  unaff_r5 = __this->playerFlagImg;
+                                                  pPVar28 = (Player *)0x4;
+                                                  if (unaff_r5 == (Player *)0x0) break;
+                                                  pPVar28 = unaff_r5;
+                                                  if ((Player *)unaff_r5->playerTransform <=
+                                                      pPStack_3bc) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                    pPVar28 = __this->playerFlagImg;
+                                                    if (pPVar28 == (Player *)0x0) break;
+                                                  }
+                                                  if ((Player *)pPVar28->playerTransform <=
+                                                      pPStack_3bc) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  if ((&pPVar28->klass)[(int)unaff_r8] ==
+                                                      (void *)0x0) break;
+                                                  UVar38 = UIImage::get_Rect((UIImage *)
+                                                                             (auStack_200 + 0x10),
+                                                                             (&pPVar28->klass)
+                                                                             [(int)unaff_r8]);
+                                                  uStack_100 = auStack_200._16_8_;
+                                                  uStack_f8 = auStack_200._24_8_;
+                                                  UnityEngine.Rect::get_width(UVar38,&uStack_100);
+                                                  unaff_r6 = __this->playerFlagImg;
+                                                  pPVar28 = extraout_r0_06;
+                                                  if (unaff_r6 == (Player *)0x0) break;
+                                                  if ((Player *)unaff_r6->playerTransform <=
+                                                      pPStack_3bc) {
+                                                    func_0x00e89b48();
+                                                    func_0x00e89944();
+                                                  }
+                                                  pPVar28 = extraout_r0_06;
+                                                  if ((&unaff_r6->klass)[(int)unaff_r8] ==
+                                                      (void *)0x0) break;
+                                                  unaff_d11._4_4_ = extraout_r0_06;
+                                                  unaff_d11._0_4_ =
+                                                       (IK1JointAnalytic *)extraout_r0_06;
+                                                  UVar38 = UIImage::get_Rect((UIImage *)auStack_200,
+                                                                             (&unaff_r6->klass)
+                                                                             [(int)unaff_r8]);
+                                                  uStack_110 = auStack_200._0_8_;
+                                                  uStack_108 = auStack_200._8_8_;
+                                                  UnityEngine.Rect::get_height(UVar38,&uStack_110);
+                                                  auVar39._0_8_ =
+                                                       (UnityEngine_Vector2)
+                                                       FloatVectorMult(unaff_d11,0x3fc000003fc00000,
+                                                                       2,0x20);
+                                                  unaff_r11 = (Player *)0x0;
+                                                  auVar39._8_8_ =
+                                                       FloatVectorMult(CONCAT44(extraout_r0_07,
+                                                                                extraout_r0_07),
+                                                                       0x3fc000003fc00000,2,0x20);
+                                                  UStack_218.sDibInfo = (void *)0x0;
+                                                  UStack_218.vModule = (void *)0x0;
+                                                  UnityEngine.Vector2::_ctor
+                                                            (auVar39._0_8_,(float)auVar39._8_8_,
+                                                             (float)((ulonglong)auVar39._8_8_ >>
+                                                                    0x20),&UStack_218.vModule);
+                                                  pPVar28 = (Player *)auStack_200;
+                                                  if ((&unaff_r5->klass)[(int)unaff_r8] ==
+                                                      (UIImage *)0x0) break;
+                                                  UIImage::SetSize((&unaff_r5->klass)[(int)unaff_r8]
+                                                                   ,auVar39._0_8_,UStack_218.vModule
+                                                                  );
+                                                }
+                                                if ((int)pPVar17 <=
+                                                    (int)((int)&unaff_r8[-1].
+                                                                                                                                
+                                                  <LastAttackTimeShared>k__BackingField + 2))
+                                                goto LAB_00243c0e;
+                                                unaff_r8 = (Player *)((int)&unaff_r8->klass + 1);
+                                                iStack_3c0 = iStack_3c0 + 0x3c;
+                                                pPVar28 = __this->playerFlagImg;
+                                              }
+                                            }
+                                          }
+                                        }
+                                        else {
+                                          unaff_r8 = (Player *)0x4;
+                                          pPVar31 = (Player *)0x0;
+                                          while( true ) {
+                                            pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                                            unaff_r5 = (Player *)
+                                                       func_0x00e919f4(*(undefined4 *)puVar5);
+                                            UVar38.m_YMin = (float)extraout_var._0_4_;
+                                            UVar38.m_Width = (float)extraout_var._4_4_;
+                                            UVar38.m_Height = (float)extraout_var._8_4_;
+                                            UVar38.m_XMin = extraout_s0;
+                                            UIImage::_ctor((UIImage *)unaff_r5,(void *)0x0);
+                                            unaff_r11 = pPVar31;
+                                            if (unaff_r6 == (Player *)0x0) break;
+                                            pPVar28 = (Player *)
+                                                      ((int)&unaff_r8[-1].
+                                                             <LastAttackTimeShared>k__BackingField +
+                                                      1);
+                                            if ((Player *)unaff_r6->playerTransform <= pPVar28) {
+                                              func_0x00e89b48();
+                                              UVar38.m_XMin = (float)func_0x00e89944();
+                                              UVar38.m_YMin = (float)extraout_var_00._0_4_;
+                                              UVar38.m_Width = (float)extraout_var_00._4_4_;
+                                              UVar38.m_Height = (float)extraout_var_00._8_4_;
+                                            }
+                                            if (unaff_r5 != (Player *)0x0) {
+                                              iVar16 = func_0x00e87760(*(undefined4 *)
+                                                                        ((int)unaff_r6->klass + 0x18
+                                                                        ),unaff_r5->klass);
+                                              UVar38.m_YMin = (float)extraout_var_01._0_4_;
+                                              UVar38.m_Width = (float)extraout_var_01._4_4_;
+                                              UVar38.m_Height = (float)extraout_var_01._8_4_;
+                                              UVar38.m_XMin = extraout_s0_00;
+                                              if (iVar16 == 0) goto LAB_00245906;
+                                            }
+                                            (&unaff_r6->klass)[(int)unaff_r8] = unaff_r5;
+                                            unaff_r5 = __this->rankingImg;
+                                            if (unaff_r5 == (Player *)0x0) break;
+                                            if ((Player *)unaff_r5->playerTransform <= pPVar28) {
+                                              func_0x00e89b48();
+                                              UVar38.m_XMin = (float)func_0x00e89944();
+                                              UVar38.m_YMin = (float)extraout_var_02._0_4_;
+                                              UVar38.m_Width = (float)extraout_var_02._4_4_;
+                                              UVar38.m_Height = (float)extraout_var_02._8_4_;
+                                            }
+                                            if ((&unaff_r5->klass)[(int)unaff_r8] == (UIImage *)0x0)
+                                            break;
+                                            UIImage::AddObject((&unaff_r5->klass)[(int)unaff_r8],
+                                                               (UnitUI *)pPVar34,7,
+                                                               (int)&unaff_r8->field_0x1b,
+                                                               (void *)0x0);
+                                            pNVar35 = __this->rankingImg;
+                                            unaff_r5 = (Player *)&unaff_r8->field_0x1b;
+                                            if (pNVar35 == (NetStatisticsUIForBoss *)0x0) break;
+                                            if (pNVar35->player <=
+                                                (Player *)
+                                                ((int)&unaff_r8[-1].
+                                                       <LastAttackTimeShared>k__BackingField + 1)) {
+                                              func_0x00e89b48();
+                                              UVar38.m_XMin = (float)func_0x00e89944();
+                                              UVar38.m_YMin = (float)extraout_var_03._0_4_;
+                                              UVar38.m_Width = (float)extraout_var_03._4_4_;
+                                              UVar38.m_Height = (float)extraout_var_03._8_4_;
+                                            }
+                                            __this_03.m_XMin =
+                                                 UnityEngine.Rect::get_x(UVar38,auStack_80);
+                                            __this_03.m_YMin = (float)extraout_var_04._0_4_;
+                                            __this_03.m_Width = (float)extraout_var_04._4_4_;
+                                            __this_03.m_Height = (float)extraout_var_04._8_4_;
+                                            __this_04.m_XMin =
+                                                 UnityEngine.Rect::get_y(__this_03,auStack_80);
+                                            __this_04.m_YMin = (float)extraout_var_05._0_4_;
+                                            __this_04.m_Width = (float)extraout_var_05._4_4_;
+                                            __this_04.m_Height = (float)extraout_var_05._8_4_;
+                                            uVar46 = FixedToFP(CONCAT44(pPVar31,pPVar31),0,0,0,0x20)
+                                            ;
+                                            unaff_d10 = FloatVectorSub(CONCAT44(extraout_r0,
+                                                                                extraout_r0),uVar46,
+                                                                       2,0x20);
+                                            __this_05.m_XMin =
+                                                 UnityEngine.Rect::get_width(__this_04,auStack_80);
+                                            __this_05.m_YMin = (float)extraout_var_06._0_4_;
+                                            __this_05.m_Width = (float)extraout_var_06._4_4_;
+                                            __this_05.m_Height = (float)extraout_var_06._8_4_;
+                                            __this_06.m_XMin =
+                                                 UnityEngine.Rect::get_height(__this_05,auStack_80);
+                                            __this_06.m_YMin = (float)extraout_var_07._0_4_;
+                                            __this_06.m_Width = (float)extraout_var_07._4_4_;
+                                            __this_06.m_Height = (float)extraout_var_07._8_4_;
+                                            unaff_r11 = (Player *)0x0;
+                                            UStack_1d0._16_8_ = auVar45._0_8_;
+                                            uStack_1b8 = auVar45._8_8_;
+                                            UnityEngine.Rect::_ctor
+                                                      (__this_06,left,top,width_00,height,
+                                                       &UStack_1d0.vModule);
+                                            pPVar28 = extraout_r0_01;
+                                            unaff_r5 = pPVar31;
+                                            unaff_r6 = extraout_r0_00;
+                                            if ((&pNVar35->klass)[(int)unaff_r8] == (UIImage *)0x0)
+                                            break;
+                                            UIImage::set_Rect((&pNVar35->klass)[(int)unaff_r8],
+                                                              __this_06,UStack_1d0.vModule);
+                                            pPVar28 = extraout_r0_01;
+                                            unaff_r6 = extraout_r0_00;
+                                            if ((int)pPVar17 <=
+                                                (int)((int)&unaff_r8[-1].
+                                                            <LastAttackTimeShared>k__BackingField +
+                                                     2)) goto LAB_002438e0;
+                                            pPVar31 = (Player *)&pPVar31->defentScript;
+                                            unaff_r8 = (Player *)((int)&unaff_r8->klass + 1);
+                                            unaff_r6 = __this->rankingImg;
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  goto LAB_00245902;
+LAB_00244a3a:
+  unaff_r6 = (Player *)func_0x00e919f4(*(undefined4 *)puVar5);
+  UIImage::_ctor((UIImage *)unaff_r6,(void *)0x0);
+  if (unaff_r5 == (Player *)0x0) goto LAB_00245902;
+  pPVar28 = (Player *)&pNVar35[-1].soundFreq;
+  if (unaff_r5->playerTransform <= pPVar28) {
+    func_0x00e89b48();
+    func_0x00e89944();
+  }
+  if ((unaff_r6 != (Player *)0x0) &&
+     (iVar16 = func_0x00e87760(*(undefined4 *)((int)unaff_r5->klass + 0x18),unaff_r6->klass),
+     iVar16 == 0)) goto LAB_00245906;
+  (&unaff_r5->klass)[(int)pNVar35] = unaff_r6;
+  unaff_r5 = __this->cashMarqueeMaskImg;
+  if (unaff_r5 == (Player *)0x0) goto LAB_00245902;
+  if (unaff_r5->playerTransform <= pPVar28) {
+    func_0x00e89b48();
+    func_0x00e89944();
+  }
+  ppvVar2 = &unaff_r5->klass;
+  if (ppvVar2[(int)pNVar35] == (UIImage *)0x0) goto LAB_00245902;
+  unaff_r5 = (Player *)&pNVar35->field_0x2d;
+  UIImage::AddObject(ppvVar2[(int)pNVar35],(UnitUI *)pPVar34,7,(int)unaff_r5,(void *)0x0);
+  pPVar28 = __this->cashMarqueeMaskImg;
+  if (pPVar28 == (Player *)0x0) goto LAB_00245902;
+  unaff_r5 = (Player *)&pNVar35[-1].soundFreq;
+  unaff_r6 = pPVar28;
+  if (pPVar28->playerTransform <= unaff_r5) {
+    func_0x00e89b48();
+    func_0x00e89944();
+    unaff_r6 = __this->cashMarqueeMaskImg;
+    if (unaff_r6 == (Player *)0x0) goto LAB_00245902;
+  }
+  if (unaff_r6->playerTransform <= unaff_r5) {
+    func_0x00e89b48();
+    func_0x00e89944();
+  }
+  if ((&unaff_r6->klass)[(int)pNVar35] == (void *)0x0) goto LAB_00245902;
+  UVar38 = UIImage::GetObjectRect((UIImage *)auStack_2f8,(&unaff_r6->klass)[(int)pNVar35]);
+  uVar11 = auStack_2f8._12_4_;
+  if ((&pPVar28->klass)[(int)pNVar35] == (UIImage *)0x0) goto LAB_00245902;
+  UIImage::set_Rect((&pPVar28->klass)[(int)pNVar35],UVar38,(void *)auStack_2f8._0_4_);
+  if (8 < (int)((int)&pNVar35[-1].soundFreq + 1)) {
+    uVar11 = *(undefined4 *)PTR_DAT_0127f584;
+    func_0x00e87108(uVar11);
+    pvVar13 = (void *)func_0x00e860a0(uVar11,9);
+    unaff_r8 = (Player *)0x0;
+    __this->marqueeNum = pvVar13;
+    UnitUI::GetModulePositionRect((UnitUI *)(auStack_318 + 0x10),(int)pPVar34,0,1,(void *)0x0);
+    puVar4 = PTR_DAT_0127f590;
+    puVar7 = PTR_DAT_0127f588;
+    unaff_d10._0_4_ = (UnityEngine_Transform *)0x40a00000;
+    unaff_d10._4_4_ = (void *)0x40a00000;
+    pNVar35 = (NetStatisticsUIForBoss *)0x0;
+    uStack_e0 = auStack_318._16_8_;
+    uStack_d8 = auStack_318._24_8_;
+    unaff_d12._0_4_ = (void *)0x41200000;
+    unaff_d12._4_4_ = (void *)0x41200000;
+    pPVar28 = (Player *)(auStack_318 + 0x10);
+    goto LAB_00244b7c;
+  }
+  unaff_r5 = __this->cashMarqueeMaskImg;
+  pNVar35 = (NetStatisticsUIForBoss *)((int)&pNVar35->klass + 1);
+  pPVar28 = (Player *)uVar11;
+  goto LAB_00244a3a;
+  while( true ) {
+    if ((NetStatisticsUIForBoss *)unaff_r6->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    if ((unaff_r5 != (Player *)0x0) &&
+       (iVar16 = func_0x00e87760(*(undefined4 *)((int)unaff_r6->klass + 0x18),unaff_r5->klass),
+       iVar16 == 0)) goto LAB_00245906;
+    (&((UnityEngine_Rect *)&unaff_r6->cc)->m_XMin)[(int)pNVar35] = (float)unaff_r5;
+    unaff_r5 = __this->marqueeNum;
+    if (unaff_r5 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r5->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pUVar22 = (UIMarquee *)(&((UnityEngine_Rect *)&unaff_r5->cc)->m_XMin)[(int)pNVar35];
+    pPVar28 = (Player *)__this;
+    if (pUVar22 == (UIMarquee *)0x0) goto LAB_002458fe;
+    unaff_r11 = (Player *)0x0;
+    UIMarquee::Create(pUVar22,(UnitUI *)pPVar34,(void *)0x0);
+    do {
+      unaff_r5 = (Player *)func_0x00e919f4(*(undefined4 *)puVar4);
+      UIMarquee.UINumIcon::_ctor((UIMarquee_UINumIcon *)unaff_r5,(void *)0x0);
+      unaff_r6 = (Player *)func_0x00e919f4(*(undefined4 *)puVar5);
+      UIImage::_ctor((UIImage *)unaff_r6,(void *)0x0);
+      if (unaff_r5 != (Player *)0x0) {
+        unaff_r5->defentScript = unaff_r6;
+      }
+      if (unaff_r5 == (Player *)0x0 || unaff_r6 == (Player *)0x0) goto LAB_002458fe;
+      UIImage::AddObject((UIImage *)unaff_r6,(UnitUI *)pPVar34,1,(int)unaff_r11,(void *)0x0);
+      unaff_r6 = unaff_r5->defentScript;
+      if (unaff_r6 == (Player *)0x0) goto LAB_002458fe;
+      UVar38 = UIImage::GetObjectRect((UIImage *)auStack_318,unaff_r6);
+      UIImage::set_Rect((UIImage *)unaff_r6,UVar38,(void *)auStack_318._0_4_);
+      UIControl::set_Visible((UIControl *)unaff_r5,false,(void *)0x0);
+      UIControl::set_Enable((UIControl *)unaff_r5,false,(void *)0x0);
+      if (unaff_r5->defentScript == (void *)0x0) goto LAB_002458fe;
+      UVar38 = UIImage::get_Rect((UIImage *)(auStack_338 + 0x10),unaff_r5->defentScript);
+      UIMarquee.UINumIcon::set_Rect
+                ((UIMarquee_UINumIcon *)unaff_r5,UVar38,(void *)auStack_338._16_4_);
+      unaff_r6 = __this->marqueeNum;
+      if (unaff_r6 == (Player *)0x0) goto LAB_002458fe;
+      if ((NetStatisticsUIForBoss *)unaff_r6->playerTransform <= pNVar35) {
+        func_0x00e89b48();
+        func_0x00e89944();
+      }
+      if ((&((UnityEngine_Rect *)&unaff_r6->cc)->m_XMin)[(int)pNVar35] == 0.0) goto LAB_002458fe;
+      func_0x00e97d5c(&pvStack_70,0x11);
+      (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+      unaff_r11 = (Player *)((int)&unaff_r11->klass + 1);
+    } while ((int)unaff_r11 < 10);
+    pPVar37 = __this->marqueeNum;
+    unaff_r11 = pPVar37;
+    if (pPVar37 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)pPVar37->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    unaff_r5 = __this->cashMarqueeMaskImg;
+    if (unaff_r5 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r5->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pvVar13 = (void *)(&((UnityEngine_Rect *)&unaff_r5->cc)->m_XMin)[(int)pNVar35];
+    if (pvVar13 == (void *)0x0) goto LAB_002458fe;
+    UVar38 = UIImage::get_Rect((UIImage *)auStack_338,pvVar13);
+    uStack_120 = auStack_338._0_8_;
+    uStack_118 = auStack_338._8_8_;
+    UnityEngine.Rect::get_x(UVar38,&uStack_120);
+    unaff_r5 = __this->cashMarqueeMaskImg;
+    if (unaff_r5 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r5->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pvVar13 = (void *)(&((UnityEngine_Rect *)&unaff_r5->cc)->m_XMin)[(int)pNVar35];
+    if (pvVar13 == (void *)0x0) goto LAB_002458fe;
+    UVar38 = UIImage::get_Rect((UIImage *)(auStack_358 + 0x10),pvVar13);
+    uStack_130 = auStack_358._16_8_;
+    uStack_128 = auStack_358._24_8_;
+    UnityEngine.Rect::get_y(UVar38,&uStack_130);
+    unaff_r6 = __this->cashMarqueeMaskImg;
+    unaff_r5 = extraout_r0_20;
+    if (unaff_r6 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r6->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pvVar13 = (void *)(&((UnityEngine_Rect *)&unaff_r6->cc)->m_XMin)[(int)pNVar35];
+    unaff_r5 = extraout_r0_20;
+    if (pvVar13 == (void *)0x0) goto LAB_002458fe;
+    UVar38 = UIImage::get_Rect((UIImage *)auStack_358,pvVar13);
+    uStack_140 = auStack_358._0_8_;
+    uStack_138 = auStack_358._8_8_;
+    UnityEngine.Rect::get_width(UVar38,&uStack_140);
+    unaff_r11 = __this->cashMarqueeMaskImg;
+    unaff_r5 = extraout_r0_20;
+    unaff_r6 = (Player *)auStack_358;
+    if (unaff_r11 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r11->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pvVar13 = (void *)(&((UnityEngine_Rect *)&unaff_r11->cc)->m_XMin)[(int)pNVar35];
+    unaff_r5 = extraout_r0_20;
+    unaff_r6 = extraout_r0_20;
+    if (pvVar13 == (void *)0x0) goto LAB_002458fe;
+    UVar38 = UIImage::get_Rect((UIImage *)(auStack_378 + 0x10),pvVar13);
+    UStack_150._0_8_ = auStack_378._16_8_;
+    UStack_150._8_8_ = auStack_378._24_8_;
+    UnityEngine.Rect::get_height(UVar38,&UStack_150);
+    pUVar22 = (UIMarquee *)(&((UnityEngine_Rect *)&pPVar37->cc)->m_XMin)[(int)pNVar35];
+    unaff_r5 = (Player *)(auStack_378 + 0x10);
+    unaff_r6 = extraout_r0_20;
+    unaff_r11 = (Player *)__this;
+    if (pUVar22 == (UIMarquee *)0x0) goto LAB_002458fe;
+    __this_32._8_8_ = extraout_var_51._4_8_;
+    __this_32.m_YMin = x;
+    __this_32.m_XMin = x;
+    UIMarquee::SetClipRect(pUVar22,x,x,extraout_var_51._4_4_,extraout_var_51._8_4_,method_00);
+    UnityEngine.Rect::get_height(__this_32,&uStack_e0);
+    unaff_r5 = __this->marqueeNum;
+    unaff_d14._4_4_ = extraout_r0_21;
+    unaff_d14._0_4_ = extraout_r0_21;
+    unaff_r6 = extraout_r0_20;
+    if (unaff_r5 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r5->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pUVar22 = (UIMarquee *)(&((UnityEngine_Rect *)&unaff_r5->cc)->m_XMin)[(int)pNVar35];
+    unaff_r6 = extraout_r0_20;
+    if (pUVar22 == (UIMarquee *)0x0) goto LAB_002458fe;
+    uVar46 = FloatVectorAdd(unaff_d14,0x40a0000040a00000,2);
+    uVar47 = FloatVectorMult(uVar46,0x4120000041200000,2,0x20);
+    UIMarquee::SetMarquee
+              (pUVar22,(float)uVar46,(float)((ulonglong)uVar46 >> 0x20),(float)uVar47,(void *)0x0);
+    unaff_r5 = __this->marqueeNum;
+    unaff_r6 = extraout_r0_20;
+    if (unaff_r5 == (Player *)0x0) goto LAB_002458fe;
+    if ((NetStatisticsUIForBoss *)unaff_r5->playerTransform <= pNVar35) {
+      func_0x00e89b48();
+      func_0x00e89944();
+    }
+    pUVar22 = (UIMarquee *)(&((UnityEngine_Rect *)&unaff_r5->cc)->m_XMin)[(int)pNVar35];
+    unaff_r6 = extraout_r0_20;
+    if (pUVar22 == (UIMarquee *)0x0) goto LAB_002458fe;
+    UIMarquee::SetSelection(pUVar22,0,(void *)0x0);
+    pNVar35 = (NetStatisticsUIForBoss *)((int)&pNVar35->klass + 1);
+    if (8 < (int)pNVar35) break;
+LAB_00244b7c:
+    unaff_r6 = __this->marqueeNum;
+    unaff_r5 = (Player *)func_0x00e919f4(*(undefined4 *)puVar7);
+    UIMarquee::_ctor((UIMarquee *)unaff_r5,(void *)0x0);
+    unaff_r11 = (Player *)__this;
+    if (unaff_r6 == (Player *)0x0) goto LAB_002458fe;
+  }
+  unaff_r6 = extraout_r0_20;
+  if (__this->userState != (UserState *)0x0) {
+    unaff_r8 = (Player *)UserState::GetCash(__this->userState,(void *)0x0);
+    unaff_r6 = extraout_r0_20;
+    if (__this->player != (Player *)0x0) {
+      unaff_r5 = (Player *)Player::GetBossCash(__this->player,(void *)0x0);
+      unaff_r6 = extraout_r0_20;
+      if (__this->player != (Player *)0x0) {
+        unaff_r6 = (Player *)Player::GetMonsterCash(__this->player,(void *)0x0);
+        if (__this->player != (Player *)0x0) {
+          pPVar28 = (Player *)Player::GetBounsCash(__this->player,(void *)0x0);
+          if (__this->player != (Player *)0x0) {
+            iVar16 = Player::GetPickupCash(__this->player,(void *)0x0);
+            iVar16 = (int)&pPVar28->klass +
+                     (int)&unaff_r6->klass + iVar16 + (int)&unaff_r8->klass + (int)&unaff_r5->klass;
+            __this->totalCash = iVar16;
+            iVar16 = UnityEngine.Mathf::Min((void *)0x0,iVar16,999999999,(void *)0x0);
+            __this->totalCash = iVar16;
+            if (__this->userState != (UserState *)0x0) {
+              pPVar28 = (Player *)UserState::GetMithril(__this->userState,(void *)0x0);
+              if (__this->player != (Player *)0x0) {
+                iVar16 = Player::GetBossMithril(__this->player,(void *)0x0);
+                iVar16 = (int)&pPVar28->klass + iVar16;
+                __this->totalMithril = iVar16;
+                iVar16 = UnityEngine.Mathf::Min((void *)0x0,iVar16,999999999,(void *)0x0);
+                __this->totalMithril = iVar16;
+                pUVar29 = (UIImage *)func_0x00e919f4(*(undefined4 *)puVar5);
+                UIImage::_ctor(pUVar29,(void *)0x0);
+                __this->congratulationImg = pUVar29;
+                unaff_r5 = (Player *)PTR_DAT_0127ee70;
+                if (((*(byte *)(*(int *)PTR_DAT_0127ee70 + 0xad) & 1) != 0) &&
+                   (*(int *)(*(int *)PTR_DAT_0127ee70 + 0x60) == 0)) {
+                  func_0x00e97f1c();
+                }
+                pPVar28 = (Player *)0x0;
+                if (pUVar29 != (UIImage *)0x0) {
+                  UIImage::AddObject(pUVar29,(UnitUI *)pPVar34,6,
+                                     (void *)**(undefined4 **)(*(int *)unaff_r5 + 0x50),(void *)0x0)
+                  ;
+                  pPVar28 = (Player *)__this->congratulationImg;
+                  unaff_r5 = (Player *)0x0;
+                  if (pPVar28 != (Player *)0x0) {
+                    UVar38 = UIImage::GetObjectRect((UIImage *)auStack_378,pPVar28);
+                    UIImage::set_Rect((UIImage *)pPVar28,UVar38,(void *)auStack_378._0_4_);
+                    if (__this->congratulationImg != (UIImage *)0x0) {
+                      pNVar35 = (NetStatisticsUIForBoss *)0x0;
+                      UIControl::set_Visible
+                                ((UIControl *)__this->congratulationImg,false,(void *)0x0);
+                      UnitUI::GetModulePositionRect
+                                ((UnitUI *)(auStack_398 + 0x10),(int)pPVar34,0,6,(void *)0x2);
+                      unaff_r6 = (Player *)__this->stateMgr;
+                      pUVar23 = (UIDialog *)func_0x00e919f4(*(undefined4 *)PTR_DAT_0127ef78);
+                      UIPanelX::_ctor((UIPanelX *)pUVar23,(void *)0x0);
+                      pUVar23->stateMgr = (UIStateManager *)unaff_r6;
+                      pUVar23->mButtonNum = 0;
+                      __this->newsTxt = pUVar23;
+                      pPVar28 = (Player *)0x0;
+                      unaff_r5 = pPVar34;
+                      unaff_r8 = (Player *)0x2;
+                      if (pUVar23 != (UIDialog *)0x0) {
+                        UIDialog::Create(pUVar23,method_01);
+                        UVar38 = UnitUI::GetModulePositionRect
+                                           ((UnitUI *)auStack_398,(int)pPVar34,0,6,(void *)0x2);
+                        uStack_f0 = auStack_398._0_8_;
+                        uStack_e8 = auStack_398._8_8_;
+                        pPVar28 = (Player *)__this->newsTxt;
+                        __this_33.m_XMin = UnityEngine.Rect::get_x(UVar38,(Player *)&uStack_f0);
+                        __this_33.m_YMin = (float)extraout_var_52._0_4_;
+                        __this_33.m_Width = (float)extraout_var_52._4_4_;
+                        __this_33.m_Height = (float)extraout_var_52._8_4_;
+                        __this_34.m_XMin = UnityEngine.Rect::get_y(__this_33,(Player *)&uStack_f0);
+                        __this_34.m_YMin = (float)extraout_var_53._0_4_;
+                        __this_34.m_Width = (float)extraout_var_53._4_4_;
+                        __this_34.m_Height = (float)extraout_var_53._8_4_;
+                        __this_35.m_XMin =
+                             UnityEngine.Rect::get_width(__this_34,(Player *)&uStack_f0);
+                        __this_35.m_YMin = (float)extraout_var_54._0_4_;
+                        __this_35.m_Width = (float)extraout_var_54._4_4_;
+                        __this_35.m_Height = (float)extraout_var_54._8_4_;
+                        UnityEngine.Rect::get_height(__this_35,(Player *)&uStack_f0);
+                        unaff_r5 = (Player *)&uStack_f0;
+                        unaff_r6 = extraout_r0_24;
+                        unaff_r8 = extraout_r0_22;
+                        pNVar35 = extraout_r0_23;
+                        if (pPVar28 != (Player *)0x0) {
+                          unaff_r5 = (Player *)&pvStack_70;
+                          __this_36._8_8_ = extraout_var_55._4_8_;
+                          __this_36.m_YMin = (float)extraout_r0_25;
+                          __this_36.m_XMin = (float)extraout_r0_25;
+                          pvStack_70 = auVar45._0_4_;
+                          pTStack_6c = auVar45._4_4_;
+                          _pUStack_68 = auVar45._8_8_;
+                          UnityEngine.Rect::_ctor
+                                    (__this_36,left_05,top_05,width_06,height_05,unaff_r5);
+                          pPVar28->ikSolver = pvStack_70;
+                          pPVar28->powerObj = pTStack_6c;
+                          pPVar28->powerTimer = pUStack_68;
+                          pPVar28->powerCDTimer = pUStack_64;
+                          unaff_r6 = extraout_r0_24;
+                          unaff_r8 = extraout_r0_22;
+                          if (__this->newsTxt != (UIDialog *)0x0) {
+                            func_0x00e97d5c(&pvStack_70,0xd);
+                            (*pTStack_6c->klass)(pvStack_70);
+                            unaff_r6 = extraout_r0_24;
+                            unaff_r8 = extraout_r0_22;
+                            if (__this->newsTxt != (UIDialog *)0x0) {
+                              UIDialog::SetBlock(__this->newsTxt,false,method_05);
+                              unaff_r6 = extraout_r0_24;
+                              unaff_r8 = extraout_r0_22;
+                              if (__this->navigationBar != (NavigationBarUI *)0x0) {
+                                NavigationBarUI::SetDisabledForBackBtn
+                                          (__this->navigationBar,(void *)0x0);
+                                pUVar24 = __this->stateMgr;
+                                pUVar27 = extraout_r2_07;
+                                if (pUVar24 != (UIStateManager *)0x0) {
+                                  pUVar27 = pUVar24->m_UIManager;
+                                }
+                                unaff_r6 = extraout_r0_24;
+                                unaff_r8 = extraout_r0_22;
+                                if (pUVar24 != (UIStateManager *)0x0 && pUVar27 != (UIManager *)0x0)
+                                {
+                                  pPVar28 = (Player *)__this->shadowImg;
+                                  func_0x00e97d5c(&pvStack_70,6);
+                                  (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                  pUVar24 = __this->stateMgr;
+                                  pUVar27 = extraout_r2_08;
+                                  if (pUVar24 != (UIStateManager *)0x0) {
+                                    pUVar27 = pUVar24->m_UIManager;
+                                  }
+                                  unaff_r6 = extraout_r0_24;
+                                  unaff_r8 = extraout_r0_22;
+                                  if (pUVar24 != (UIStateManager *)0x0 &&
+                                      pUVar27 != (UIManager *)0x0) {
+                                    pPVar28 = (Player *)__this->navigationBar;
+                                    func_0x00e97d5c(&pvStack_70,6);
+                                    (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                    pUVar24 = __this->stateMgr;
+                                    pUVar27 = extraout_r2_09;
+                                    if (pUVar24 != (UIStateManager *)0x0) {
+                                      pUVar27 = pUVar24->m_UIManager;
+                                    }
+                                    unaff_r6 = extraout_r0_24;
+                                    unaff_r8 = extraout_r0_22;
+                                    if (pUVar24 != (UIStateManager *)0x0 &&
+                                        pUVar27 != (UIManager *)0x0) {
+                                      pPVar28 = (Player *)__this->statisticsImg;
+                                      func_0x00e97d5c(&pvStack_70,6);
+                                      (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                      pUVar24 = __this->stateMgr;
+                                      pUVar27 = extraout_r2_10;
+                                      if (pUVar24 != (UIStateManager *)0x0) {
+                                        pUVar27 = pUVar24->m_UIManager;
+                                      }
+                                      unaff_r6 = extraout_r0_24;
+                                      unaff_r8 = extraout_r0_22;
+                                      if (pUVar24 != (UIStateManager *)0x0 &&
+                                          pUVar27 != (UIManager *)0x0) {
+                                        pPVar28 = (Player *)__this->statisticsBGImg;
+                                        func_0x00e97d5c(&pvStack_70,6);
+                                        (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                        pUVar24 = __this->stateMgr;
+                                        pUVar27 = extraout_r2_11;
+                                        if (pUVar24 != (UIStateManager *)0x0) {
+                                          pUVar27 = pUVar24->m_UIManager;
+                                        }
+                                        unaff_r6 = extraout_r0_24;
+                                        unaff_r8 = extraout_r0_22;
+                                        if (pUVar24 != (UIStateManager *)0x0 &&
+                                            pUVar27 != (UIManager *)0x0) {
+                                          pPVar28 = (Player *)__this->skipBtn;
+                                          func_0x00e97d5c(&pvStack_70,6);
+                                          (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                          pUVar24 = __this->stateMgr;
+                                          pUVar27 = extraout_r2_12;
+                                          if (pUVar24 != (UIStateManager *)0x0) {
+                                            pUVar27 = pUVar24->m_UIManager;
+                                          }
+                                          unaff_r6 = extraout_r0_24;
+                                          unaff_r8 = extraout_r0_22;
+                                          if (pUVar24 != (UIStateManager *)0x0 &&
+                                              pUVar27 != (UIManager *)0x0) {
+                                            pPVar28 = (Player *)__this->continueBtn;
+                                            func_0x00e97d5c(&pvStack_70,6);
+                                            (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                            pUVar24 = __this->stateMgr;
+                                            pUVar27 = extraout_r2_13;
+                                            if (pUVar24 != (UIStateManager *)0x0) {
+                                              pUVar27 = pUVar24->m_UIManager;
+                                            }
+                                            unaff_r6 = extraout_r0_24;
+                                            unaff_r8 = extraout_r0_22;
+                                            if (pUVar24 != (UIStateManager *)0x0 &&
+                                                pUVar27 != (UIManager *)0x0) {
+                                              pPVar28 = (Player *)__this->rankingTitleImg;
+                                              func_0x00e97d5c(&pvStack_70,6);
+                                              (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                              pUVar24 = __this->stateMgr;
+                                              pUVar27 = extraout_r2_14;
+                                              if (pUVar24 != (UIStateManager *)0x0) {
+                                                pUVar27 = pUVar24->m_UIManager;
+                                              }
+                                              unaff_r6 = extraout_r0_24;
+                                              unaff_r8 = extraout_r0_22;
+                                              if (pUVar24 != (UIStateManager *)0x0 &&
+                                                  pUVar27 != (UIManager *)0x0) {
+                                                pPVar28 = (Player *)__this->bossTitleImg;
+                                                func_0x00e97d5c(&pvStack_70,6);
+                                                (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                                pUVar24 = __this->stateMgr;
+                                                pUVar27 = extraout_r2_15;
+                                                if (pUVar24 != (UIStateManager *)0x0) {
+                                                  pUVar27 = pUVar24->m_UIManager;
+                                                }
+                                                unaff_r6 = extraout_r0_24;
+                                                unaff_r8 = extraout_r0_22;
+                                                if (pUVar24 != (UIStateManager *)0x0 &&
+                                                    pUVar27 != (UIManager *)0x0) {
+                                                  pPVar28 = (Player *)__this->monsterTitleImg;
+                                                  func_0x00e97d5c(&pvStack_70,6);
+                                                  (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                                  pUVar24 = __this->stateMgr;
+                                                  pUVar27 = extraout_r2_16;
+                                                  if (pUVar24 != (UIStateManager *)0x0) {
+                                                    pUVar27 = pUVar24->m_UIManager;
+                                                  }
+                                                  unaff_r6 = extraout_r0_24;
+                                                  unaff_r8 = extraout_r0_22;
+                                                  if (pUVar24 != (UIStateManager *)0x0 &&
+                                                      pUVar27 != (UIManager *)0x0) {
+                                                    pPVar28 = (Player *)__this->pickupTitleImg;
+                                                    func_0x00e97d5c(&pvStack_70,6);
+                                                    (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                                    pUVar24 = __this->stateMgr;
+                                                    pUVar27 = extraout_r2_17;
+                                                    if (pUVar24 != (UIStateManager *)0x0) {
+                                                      pUVar27 = pUVar24->m_UIManager;
+                                                    }
+                                                    unaff_r6 = extraout_r0_24;
+                                                    unaff_r8 = extraout_r0_22;
+                                                    if (pUVar24 != (UIStateManager *)0x0 &&
+                                                        pUVar27 != (UIManager *)0x0) {
+                                                      pPVar28 = (Player *)__this->bonusTitleImg;
+                                                      func_0x00e97d5c(&pvStack_70,6);
+                                                      (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                                      unaff_r6 = __this->rankingImg;
+                                                      unaff_r8 = extraout_r0_22;
+                                                      if (unaff_r6 != (Player *)0x0) {
+                                                        pNVar35 = (NetStatisticsUIForBoss *)
+                                                                  &unaff_r6->cc;
+                                                        unaff_r8 = (Player *)&pvStack_70;
+                                                        pUVar27 = extraout_r2_18;
+                                                        for (pPVar28 = (Player *)0x0;
+                                                            (int)pPVar28 <
+                                                            (int)unaff_r6->playerTransform;
+                                                            pPVar28 = (Player *)
+                                                                      ((int)&pPVar28->klass + 1)) {
+                                                          if ((Player *)unaff_r6->playerTransform <=
+                                                              pPVar28) {
+                                                            func_0x00e89b48();
+                                                            func_0x00e89944();
+                                                            pUVar27 = extraout_r2_20;
+                                                          }
+                                                          pUVar24 = __this->stateMgr;
+                                                          if (pUVar24 != (UIStateManager *)0x0) {
+                                                            pUVar27 = pUVar24->m_UIManager;
+                                                          }
+                                                          if (pUVar24 == (UIStateManager *)0x0 ||
+                                                              pUVar27 == (UIManager *)0x0)
+                                                          goto LAB_002458fe;
+                                                          unaff_r5 = (Player *)
+                                                                     (&((UnityEngine_Rect *)pNVar35)
+                                                                       ->m_XMin)[(int)pPVar28];
+                                                          func_0x00e97d5c(unaff_r8,6);
+                                                          (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+                                                          pUVar27 = extraout_r2_19;
+                                                        }
+                                                        unaff_r6 = __this->playerFlagImg;
+                                                        if (unaff_r6 != (Player *)0x0) {
+                                                          pNVar35 = (NetStatisticsUIForBoss *)
+                                                                    &unaff_r6->cc;
+                                                          unaff_r8 = (Player *)&pvStack_70;
+                                                          for (pPVar28 = (Player *)0x0;
+                                                              (int)pPVar28 <
+                                                              (int)unaff_r6->playerTransform;
+                                                              pPVar28 = (Player *)
+                                                                        ((int)&pPVar28->klass + 1))
+                                                          {
+                                                            if ((Player *)unaff_r6->playerTransform
+                                                                <= pPVar28) {
+                                                              func_0x00e89b48();
+                                                              func_0x00e89944();
+                                                              pUVar27 = extraout_r2_22;
+                                                            }
+                                                            pUVar24 = __this->stateMgr;
+                                                            if (pUVar24 != (UIStateManager *)0x0) {
+                                                              pUVar27 = pUVar24->m_UIManager;
+                                                            }
+                                                            if (pUVar24 == (UIStateManager *)0x0 ||
+                                                                pUVar27 == (UIManager *)0x0)
+                                                            goto LAB_002458fe;
+                                                            unaff_r5 = (Player *)
+                                                                       (&((UnityEngine_Rect *)
+                                                                         pNVar35)->m_XMin)
+                                                                       [(int)pPVar28];
+                                                            func_0x00e97d5c(unaff_r8,6);
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r5);
+                                                            pUVar27 = extraout_r2_21;
+                                                          }
+                                                          unaff_r6 = __this->bossCashBGImg;
+                                                          if (unaff_r6 != (Player *)0x0) {
+                                                            pNVar35 = (NetStatisticsUIForBoss *)
+                                                                      &unaff_r6->cc;
+                                                            unaff_r8 = (Player *)&pvStack_70;
+                                                            for (pPVar28 = (Player *)0x0;
+                                                                (int)pPVar28 <
+                                                                (int)unaff_r6->playerTransform;
+                                                                pPVar28 = (Player *)
+                                                                          ((int)&pPVar28->klass + 1)
+                                                                ) {
+                                                              if ((Player *)
+                                                                  unaff_r6->playerTransform <=
+                                                                  pPVar28) {
+                                                                func_0x00e89b48();
+                                                                func_0x00e89944();
+                                                                pUVar27 = extraout_r2_24;
+                                                              }
+                                                              pUVar24 = __this->stateMgr;
+                                                              if (pUVar24 != (UIStateManager *)0x0)
+                                                              {
+                                                                pUVar27 = pUVar24->m_UIManager;
+                                                              }
+                                                              if (pUVar24 == (UIStateManager *)0x0
+                                                                  || pUVar27 == (UIManager *)0x0)
+                                                              goto LAB_002458fe;
+                                                              unaff_r5 = (Player *)
+                                                                         (&((UnityEngine_Rect *)
+                                                                           pNVar35)->m_XMin)
+                                                                         [(int)pPVar28];
+                                                              func_0x00e97d5c(unaff_r8,6);
+                                                              (*pTStack_6c->klass)
+                                                                        (pvStack_70,unaff_r5);
+                                                              pUVar27 = extraout_r2_23;
+                                                            }
+                                                            unaff_r6 = __this->bossCashNum;
+                                                            if (unaff_r6 != (Player *)0x0) {
+                                                              pNVar35 = (NetStatisticsUIForBoss *)
+                                                                        &unaff_r6->cc;
+                                                              unaff_r8 = (Player *)&pvStack_70;
+                                                              for (pPVar28 = (Player *)0x0;
+                                                                  (int)pPVar28 <
+                                                                  (int)unaff_r6->playerTransform;
+                                                                  pPVar28 = (Player *)
+                                                                            ((int)&pPVar28->klass +
+                                                                            1)) {
+                                                                if ((Player *)
+                                                                    unaff_r6->playerTransform <=
+                                                                    pPVar28) {
+                                                                  func_0x00e89b48();
+                                                                  func_0x00e89944();
+                                                                  pUVar27 = extraout_r2_26;
+                                                                }
+                                                                pUVar24 = __this->stateMgr;
+                                                                if (pUVar24 != (UIStateManager *)0x0
+                                                                   ) {
+                                                                  pUVar27 = pUVar24->m_UIManager;
+                                                                }
+                                                                if (pUVar24 == (UIStateManager *)0x0
+                                                                    || pUVar27 == (UIManager *)0x0)
+                                                                goto LAB_002458fe;
+                                                                unaff_r5 = (Player *)
+                                                                           (&((UnityEngine_Rect *)
+                                                                             pNVar35)->m_XMin)
+                                                                           [(int)pPVar28];
+                                                                func_0x00e97d5c(unaff_r8,6);
+                                                                (*pTStack_6c->klass)
+                                                                          (pvStack_70,unaff_r5);
+                                                                pUVar27 = extraout_r2_25;
+                                                              }
+                                                              unaff_r6 = __this->monsterCashBGImg;
+                                                              if (unaff_r6 != (Player *)0x0) {
+                                                                pNVar35 = (NetStatisticsUIForBoss *)
+                                                                          &unaff_r6->cc;
+                                                                unaff_r8 = (Player *)&pvStack_70;
+                                                                for (pPVar28 = (Player *)0x0;
+                                                                    (int)pPVar28 <
+                                                                    (int)unaff_r6->playerTransform;
+                                                                    pPVar28 = (Player *)
+                                                                              ((int)&pPVar28->klass
+                                                                              + 1)) {
+                                                                  if ((Player *)
+                                                                      unaff_r6->playerTransform <=
+                                                                      pPVar28) {
+                                                                    func_0x00e89b48();
+                                                                    func_0x00e89944();
+                                                                    pUVar27 = extraout_r2_28;
+                                                                  }
+                                                                  pUVar24 = __this->stateMgr;
+                                                                  if (pUVar24 !=
+                                                                      (UIStateManager *)0x0) {
+                                                                    pUVar27 = pUVar24->m_UIManager;
+                                                                  }
+                                                                  if (pUVar24 ==
+                                                                      (UIStateManager *)0x0 ||
+                                                                      pUVar27 == (UIManager *)0x0)
+                                                                  goto LAB_002458fe;
+                                                                  unaff_r5 = (Player *)
+                                                                             (&((UnityEngine_Rect *)
+                                                                               pNVar35)->m_XMin)
+                                                                             [(int)pPVar28];
+                                                                  func_0x00e97d5c(unaff_r8,6);
+                                                                  (*pTStack_6c->klass)
+                                                                            (pvStack_70,unaff_r5);
+                                                                  pUVar27 = extraout_r2_27;
+                                                                }
+                                                                unaff_r6 = __this->monsterCashNum;
+                                                                if (unaff_r6 != (Player *)0x0) {
+                                                                  pNVar35 = (NetStatisticsUIForBoss
+                                                                             *)&unaff_r6->cc;
+                                                                  unaff_r8 = (Player *)&pvStack_70;
+                                                                  for (pPVar28 = (Player *)0x0;
+                                                                      (int)pPVar28 <
+                                                                      (int)unaff_r6->playerTransform
+                                                                      ; pPVar28 = (Player *)
+                                                                                  ((int)&pPVar28->
+                                                  klass + 1)) {
+                                                    if ((Player *)unaff_r6->playerTransform <=
+                                                        pPVar28) {
+                                                      func_0x00e89b48();
+                                                      func_0x00e89944();
+                                                      pUVar27 = extraout_r2_30;
+                                                    }
+                                                    pUVar24 = __this->stateMgr;
+                                                    if (pUVar24 != (UIStateManager *)0x0) {
+                                                      pUVar27 = pUVar24->m_UIManager;
+                                                    }
+                                                    if (pUVar24 == (UIStateManager *)0x0 ||
+                                                        pUVar27 == (UIManager *)0x0)
+                                                    goto LAB_002458fe;
+                                                    unaff_r5 = (Player *)
+                                                               (&((UnityEngine_Rect *)pNVar35)->
+                                                                 m_XMin)[(int)pPVar28];
+                                                    func_0x00e97d5c(unaff_r8,6);
+                                                    (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+                                                    pUVar27 = extraout_r2_29;
+                                                  }
+                                                  unaff_r6 = __this->pickupCashBGImg;
+                                                  if (unaff_r6 != (Player *)0x0) {
+                                                    pNVar35 = (NetStatisticsUIForBoss *)
+                                                              &unaff_r6->cc;
+                                                    unaff_r8 = (Player *)&pvStack_70;
+                                                    for (pPVar28 = (Player *)0x0;
+                                                        (int)pPVar28 <
+                                                        (int)unaff_r6->playerTransform;
+                                                        pPVar28 = (Player *)
+                                                                  ((int)&pPVar28->klass + 1)) {
+                                                      if ((Player *)unaff_r6->playerTransform <=
+                                                          pPVar28) {
+                                                        func_0x00e89b48();
+                                                        func_0x00e89944();
+                                                        pUVar27 = extraout_r2_32;
+                                                      }
+                                                      pUVar24 = __this->stateMgr;
+                                                      if (pUVar24 != (UIStateManager *)0x0) {
+                                                        pUVar27 = pUVar24->m_UIManager;
+                                                      }
+                                                      if (pUVar24 == (UIStateManager *)0x0 ||
+                                                          pUVar27 == (UIManager *)0x0)
+                                                      goto LAB_002458fe;
+                                                      unaff_r5 = (Player *)
+                                                                 (&((UnityEngine_Rect *)pNVar35)->
+                                                                   m_XMin)[(int)pPVar28];
+                                                      func_0x00e97d5c(unaff_r8,6);
+                                                      (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+                                                      pUVar27 = extraout_r2_31;
+                                                    }
+                                                    unaff_r6 = __this->pickupCashNum;
+                                                    if (unaff_r6 != (Player *)0x0) {
+                                                      pNVar35 = (NetStatisticsUIForBoss *)
+                                                                &unaff_r6->cc;
+                                                      unaff_r8 = (Player *)&pvStack_70;
+                                                      for (pPVar28 = (Player *)0x0;
+                                                          (int)pPVar28 <
+                                                          (int)unaff_r6->playerTransform;
+                                                          pPVar28 = (Player *)
+                                                                    ((int)&pPVar28->klass + 1)) {
+                                                        if ((Player *)unaff_r6->playerTransform <=
+                                                            pPVar28) {
+                                                          func_0x00e89b48();
+                                                          func_0x00e89944();
+                                                          pUVar27 = extraout_r2_34;
+                                                        }
+                                                        pUVar24 = __this->stateMgr;
+                                                        if (pUVar24 != (UIStateManager *)0x0) {
+                                                          pUVar27 = pUVar24->m_UIManager;
+                                                        }
+                                                        if (pUVar24 == (UIStateManager *)0x0 ||
+                                                            pUVar27 == (UIManager *)0x0)
+                                                        goto LAB_002458fe;
+                                                        unaff_r5 = (Player *)
+                                                                   (&((UnityEngine_Rect *)pNVar35)->
+                                                                     m_XMin)[(int)pPVar28];
+                                                        func_0x00e97d5c(unaff_r8,6);
+                                                        (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+                                                        pUVar27 = extraout_r2_33;
+                                                      }
+                                                      unaff_r6 = __this->bonusBGImg;
+                                                      if (unaff_r6 != (Player *)0x0) {
+                                                        pNVar35 = (NetStatisticsUIForBoss *)
+                                                                  &unaff_r6->cc;
+                                                        unaff_r8 = (Player *)&pvStack_70;
+                                                        for (pPVar28 = (Player *)0x0;
+                                                            (int)pPVar28 <
+                                                            (int)unaff_r6->playerTransform;
+                                                            pPVar28 = (Player *)
+                                                                      ((int)&pPVar28->klass + 1)) {
+                                                          if ((Player *)unaff_r6->playerTransform <=
+                                                              pPVar28) {
+                                                            func_0x00e89b48();
+                                                            func_0x00e89944();
+                                                            pUVar27 = extraout_r2_36;
+                                                          }
+                                                          pUVar24 = __this->stateMgr;
+                                                          if (pUVar24 != (UIStateManager *)0x0) {
+                                                            pUVar27 = pUVar24->m_UIManager;
+                                                          }
+                                                          if (pUVar24 == (UIStateManager *)0x0 ||
+                                                              pUVar27 == (UIManager *)0x0)
+                                                          goto LAB_002458fe;
+                                                          unaff_r5 = (Player *)
+                                                                     (&((UnityEngine_Rect *)pNVar35)
+                                                                       ->m_XMin)[(int)pPVar28];
+                                                          func_0x00e97d5c(unaff_r8,6);
+                                                          (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+                                                          pUVar27 = extraout_r2_35;
+                                                        }
+                                                        unaff_r6 = __this->bonusNum;
+                                                        if (unaff_r6 != (Player *)0x0) {
+                                                          pNVar35 = (NetStatisticsUIForBoss *)
+                                                                    &unaff_r6->cc;
+                                                          unaff_r8 = (Player *)&pvStack_70;
+                                                          for (pPVar28 = (Player *)0x0;
+                                                              (int)pPVar28 <
+                                                              (int)unaff_r6->playerTransform;
+                                                              pPVar28 = (Player *)
+                                                                        ((int)&pPVar28->klass + 1))
+                                                          {
+                                                            if ((Player *)unaff_r6->playerTransform
+                                                                <= pPVar28) {
+                                                              func_0x00e89b48();
+                                                              func_0x00e89944();
+                                                              pUVar27 = extraout_r2_38;
+                                                            }
+                                                            pUVar24 = __this->stateMgr;
+                                                            if (pUVar24 != (UIStateManager *)0x0) {
+                                                              pUVar27 = pUVar24->m_UIManager;
+                                                            }
+                                                            if (pUVar24 == (UIStateManager *)0x0 ||
+                                                                pUVar27 == (UIManager *)0x0)
+                                                            goto LAB_002458fe;
+                                                            unaff_r5 = (Player *)
+                                                                       (&((UnityEngine_Rect *)
+                                                                         pNVar35)->m_XMin)
+                                                                       [(int)pPVar28];
+                                                            func_0x00e97d5c(unaff_r8,6);
+                                                            (*pTStack_6c->klass)
+                                                                      (pvStack_70,unaff_r5);
+                                                            pUVar27 = extraout_r2_37;
+                                                          }
+                                                          pUVar24 = __this->stateMgr;
+                                                          if (pUVar24 != (UIStateManager *)0x0) {
+                                                            pUVar27 = pUVar24->m_UIManager;
+                                                          }
+                                                          if (pUVar24 != (UIStateManager *)0x0 &&
+                                                              pUVar27 != (UIManager *)0x0) {
+                                                            pPVar28 = (Player *)__this->cashImg;
+                                                            func_0x00e97d5c(&pvStack_70,6);
+                                                            (*pTStack_6c->klass)(pvStack_70,pPVar28)
+                                                            ;
+                                                            unaff_r6 = __this->cashMarqueeImg;
+                                                            if (unaff_r6 != (Player *)0x0) {
+                                                              pNVar35 = (NetStatisticsUIForBoss *)
+                                                                        &unaff_r6->cc;
+                                                              unaff_r8 = (Player *)&pvStack_70;
+                                                              pUVar27 = extraout_r2_39;
+                                                              for (pPVar28 = (Player *)0x0;
+                                                                  (int)pPVar28 <
+                                                                  (int)unaff_r6->playerTransform;
+                                                                  pPVar28 = (Player *)
+                                                                            ((int)&pPVar28->klass +
+                                                                            1)) {
+                                                                if ((Player *)
+                                                                    unaff_r6->playerTransform <=
+                                                                    pPVar28) {
+                                                                  func_0x00e89b48();
+                                                                  func_0x00e89944();
+                                                                  pUVar27 = extraout_r2_41;
+                                                                }
+                                                                pUVar24 = __this->stateMgr;
+                                                                if (pUVar24 != (UIStateManager *)0x0
+                                                                   ) {
+                                                                  pUVar27 = pUVar24->m_UIManager;
+                                                                }
+                                                                if (pUVar24 == (UIStateManager *)0x0
+                                                                    || pUVar27 == (UIManager *)0x0)
+                                                                goto LAB_002458fe;
+                                                                unaff_r5 = (Player *)
+                                                                           (&((UnityEngine_Rect *)
+                                                                             pNVar35)->m_XMin)
+                                                                           [(int)pPVar28];
+                                                                func_0x00e97d5c(unaff_r8,6);
+                                                                (*pTStack_6c->klass)
+                                                                          (pvStack_70,unaff_r5);
+                                                                pUVar27 = extraout_r2_40;
+                                                              }
+                                                              unaff_r6 = __this->marqueeNum;
+                                                              if (unaff_r6 != (Player *)0x0) {
+                                                                pNVar35 = (NetStatisticsUIForBoss *)
+                                                                          &unaff_r6->cc;
+                                                                unaff_r8 = (Player *)&pvStack_70;
+                                                                for (pPVar28 = (Player *)0x0;
+                                                                    (int)pPVar28 <
+                                                                    (int)unaff_r6->playerTransform;
+                                                                    pPVar28 = (Player *)
+                                                                              ((int)&pPVar28->klass
+                                                                              + 1)) {
+                                                                  if ((Player *)
+                                                                      unaff_r6->playerTransform <=
+                                                                      pPVar28) {
+                                                                    func_0x00e89b48();
+                                                                    func_0x00e89944();
+                                                                    pUVar27 = extraout_r2_43;
+                                                                  }
+                                                                  pUVar24 = __this->stateMgr;
+                                                                  if (pUVar24 !=
+                                                                      (UIStateManager *)0x0) {
+                                                                    pUVar27 = pUVar24->m_UIManager;
+                                                                  }
+                                                                  if (pUVar24 ==
+                                                                      (UIStateManager *)0x0 ||
+                                                                      pUVar27 == (UIManager *)0x0)
+                                                                  goto LAB_002458fe;
+                                                                  unaff_r5 = (Player *)
+                                                                             (&((UnityEngine_Rect *)
+                                                                               pNVar35)->m_XMin)
+                                                                             [(int)pPVar28];
+                                                                  func_0x00e97d5c(unaff_r8,6);
+                                                                  (*pTStack_6c->klass)
+                                                                            (pvStack_70,unaff_r5);
+                                                                  pUVar27 = extraout_r2_42;
+                                                                }
+                                                                unaff_r6 = __this->
+                                                  cashMarqueeMaskImg;
+                                                  if (unaff_r6 != (Player *)0x0) {
+                                                    pNVar35 = (NetStatisticsUIForBoss *)
+                                                              &unaff_r6->cc;
+                                                    unaff_r8 = (Player *)&pvStack_70;
+                                                    for (pPVar28 = (Player *)0x0;
+                                                        (int)pPVar28 <
+                                                        (int)unaff_r6->playerTransform;
+                                                        pPVar28 = (Player *)
+                                                                  ((int)&pPVar28->klass + 1)) {
+                                                      if ((Player *)unaff_r6->playerTransform <=
+                                                          pPVar28) {
+                                                        func_0x00e89b48();
+                                                        func_0x00e89944();
+                                                        pUVar27 = extraout_r2_45;
+                                                      }
+                                                      pUVar24 = __this->stateMgr;
+                                                      if (pUVar24 != (UIStateManager *)0x0) {
+                                                        pUVar27 = pUVar24->m_UIManager;
+                                                      }
+                                                      if (pUVar24 == (UIStateManager *)0x0 ||
+                                                          pUVar27 == (UIManager *)0x0)
+                                                      goto LAB_002458fe;
+                                                      unaff_r5 = (Player *)
+                                                                 (&((UnityEngine_Rect *)pNVar35)->
+                                                                   m_XMin)[(int)pPVar28];
+                                                      func_0x00e97d5c(unaff_r8,6);
+                                                      (*pTStack_6c->klass)(pvStack_70,unaff_r5);
+                                                      pUVar27 = extraout_r2_44;
+                                                    }
+                                                    pUVar24 = __this->stateMgr;
+                                                    if (pUVar24 != (UIStateManager *)0x0) {
+                                                      pUVar27 = pUVar24->m_UIManager;
+                                                    }
+                                                    if (pUVar24 != (UIStateManager *)0x0 &&
+                                                        pUVar27 != (UIManager *)0x0) {
+                                                      pPVar28 = (Player *)__this->congratulationImg;
+                                                      func_0x00e97d5c(&pvStack_70,6);
+                                                      (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                                      pUVar24 = __this->stateMgr;
+                                                      pUVar27 = extraout_r2_46;
+                                                      if (pUVar24 != (UIStateManager *)0x0) {
+                                                        pUVar27 = pUVar24->m_UIManager;
+                                                      }
+                                                      if (pUVar24 != (UIStateManager *)0x0 &&
+                                                          pUVar27 != (UIManager *)0x0) {
+                                                        pUVar23 = __this->newsTxt;
+                                                        func_0x00e97d5c(&pvStack_70,6);
+                                                        (*pTStack_6c->klass)(pvStack_70,pUVar23);
+                                                        pFVar25 = (FrUIText *)
+                                                                  func_0x00e919f4(*(undefined4 *)
+                                                                                   PTR_DAT_0127d224)
+                                                        ;
+                                                        auVar40._12_4_ = 0;
+                                                        auVar40._0_12_ = extraout_var_56;
+                                                        auVar40 = auVar40 << 0x20;
+                                                        FrUIText::_ctor(pFVar25,(void *)0x0);
+                                                        __this->tipsTxt = pFVar25;
+                                                        pPVar28 = (Player *)0x0;
+                                                        if (pFVar25 != (FrUIText *)0x0) {
+                                                          FrUIText::set_AlignStyle
+                                                                    (pFVar25,0,(void *)0x0);
+                                                          unaff_r5 = (Player *)PTR_DAT_0127ccd8;
+                                                          pFVar25 = __this->tipsTxt;
+                                                          pvVar19 = *(void **)PTR_DAT_0127ccd8;
+                                                          pvVar13 = extraout_r2_47;
+                                                          if (((*(byte *)((int)pvVar19 + 0xad) & 1)
+                                                               != 0) &&
+                                                             (*(int *)((int)pvVar19 + 0x60) == 0)) {
+                                                            pvVar19 = (void *)func_0x00e97f1c();
+                                                            auVar1._12_4_ = 0;
+                                                            auVar1._0_12_ = extraout_var_57;
+                                                            auVar40 = auVar1 << 0x20;
+                                                            pvVar13 = extraout_r2_48;
+                                                          }
+                                                          pSVar20 = UIConstant::GetMessage
+                                                                              (pvVar19,0x25,pvVar13)
+                                                          ;
+                                                          pPVar28 = (Player *)0x0;
+                                                          unaff_r8 = (Player *)__this;
+                                                          if (pFVar25 != (FrUIText *)0x0) {
+                                                            unaff_r11 = (Player *)0x0;
+                                                            unaff_d10._0_4_ =
+                                                                 (UnityEngine_Transform *)0xc32f0000
+                                                            ;
+                                                            unaff_d10._4_4_ = (void *)0x40a00000;
+                                                            iVar16 = *(int *)(*(int *)unaff_r5 +
+                                                                             0x50);
+                                                            auVar41._4_12_ = auVar40._4_12_;
+                                                            auVar41._0_4_ =
+                                                                 *(undefined4 *)(iVar16 + 8);
+                                                            color._8_8_ = auVar40._8_8_;
+                                                            color._0_8_ = FloatVectorAdd(auVar41.
+                                                  _0_8_,0x40a00000c32f0000,2);
+                                                  unaff_r6 = *(Player **)(iVar16 + 0x178);
+                                                  FrUIText::Set(pFVar25,*(System_String **)
+                                                                         PTR_DAT_0127d408,pSVar20,
+                                                                color,width,
+                                                                *(void **)(iVar16 + 0x174));
+                                                  pNVar35 = (NetStatisticsUIForBoss *)0x42a00000;
+                                                  pPVar28 = (Player *)__this->tipsTxt;
+                                                  auVar42._4_12_ = color._4_12_;
+                                                  auVar42._0_4_ =
+                                                       *(undefined4 *)
+                                                        (*(int *)(*(int *)unaff_r5 + 0x50) + 8);
+                                                  __this_37._8_8_ = color._8_8_;
+                                                  __this_37._0_8_ =
+                                                       FloatVectorAdd(auVar42._0_8_,
+                                                                      0x40a00000c32f0000,2);
+                                                  apvStack_3a8._0_8_ = auVar45._0_8_;
+                                                  register0x00000348 = auVar45._8_8_;
+                                                  UnityEngine.Rect::_ctor
+                                                            (__this_37,left_06,top_06,width_07,
+                                                             height_06,apvStack_3a8);
+                                                  if (pPVar28 != (Player *)0x0) {
+                                                    pNVar35 = pNStack_39c;
+                                                    FrUIText::set_Rect((FrUIText *)pPVar28,__this_37
+                                                                       ,apvStack_3a8[0]);
+                                                    unaff_r5 = (Player *)__this;
+                                                    if (__this->player != (Player *)0x0) {
+                                                      iVar16 = Player::GetBossMithril
+                                                                         (__this->player,(void *)0x0
+                                                                         );
+                                                      unaff_r6 = (Player *)puVar3;
+                                                      if (__this->tipsTxt != (FrUIText *)0x0) {
+                                                        UIControl::set_Visible
+                                                                  ((UIControl *)__this->tipsTxt,
+                                                                   0 < iVar16,(void *)0x0);
+                                                        pUVar24 = __this->stateMgr;
+                                                        pUVar27 = extraout_r2_49;
+                                                        if (pUVar24 != (UIStateManager *)0x0) {
+                                                          pUVar27 = pUVar24->m_UIManager;
+                                                        }
+                                                        if (pUVar24 != (UIStateManager *)0x0 &&
+                                                            pUVar27 != (UIManager *)0x0) {
+                                                          pPVar28 = (Player *)__this->tipsTxt;
+                                                          func_0x00e97d5c(&pvStack_70,6);
+                                                          (*pTStack_6c->klass)(pvStack_70,pPVar28);
+                                                          pUVar24 = __this->stateMgr;
+                                                          pUVar27 = extraout_r2_50;
+                                                          if (pUVar24 != (UIStateManager *)0x0) {
+                                                            pUVar27 = pUVar24->m_UIPopupManager;
+                                                          }
+                                                          if (pUVar24 != (UIStateManager *)0x0 &&
+                                                              pUVar27 != (UIManager *)0x0) {
+                                                            pMVar30 = __this->msgUI;
+                                                            func_0x00e97d5c(&pvStack_70,6);
+                                                            (*pTStack_6c->klass)(pvStack_70,pMVar30)
+                                                            ;
+                                                            pPVar28 = (Player *)__this->ipadImg;
+                                                            pUVar27 = extraout_r2_51;
+                                                            if (pPVar28 != (Player *)0x0) {
+                                                              pUVar24 = __this->stateMgr;
+                                                              if (pUVar24 != (UIStateManager *)0x0)
+                                                              {
+                                                                pUVar27 = pUVar24->m_UIPopupManager;
+                                                              }
+                                                              if (pUVar24 == (UIStateManager *)0x0
+                                                                  || pUVar27 == (UIManager *)0x0)
+                                                              goto LAB_002458fe;
+                                                              func_0x00e97d5c(&pvStack_70,6);
+                                                              (*pTStack_6c->klass)
+                                                                        (pvStack_70,pPVar28);
+                                                              pUVar27 = extraout_r2_52;
+                                                            }
+                                                            SetBossCashVisible(__this,false,pUVar27)
+                                                            ;
+                                                            SetMonsterCashVisible
+                                                                      (__this,false,method_06);
+                                                            SetPickupCashVisible
+                                                                      (__this,false,method_07);
+                                                            SetBonusVisible(__this,false,method_08);
+                                                            if (__this->userState !=
+                                                                (UserState *)0x0) {
+                                                              UserState::UnLockEquip
+                                                                        (__this->userState,
+                                                                         (void *)0x0);
+                                                              if (__this->userState !=
+                                                                  (UserState *)0x0) {
+                                                                UserState::SetCash(__this->userState
+                                                                                   ,__this->
+                                                  totalCash,(void *)0x0);
+                                                  if (__this->userState != (UserState *)0x0) {
+                                                    UserState::SetExp(__this->userState,
+                                                                      __this->totalExp,(void *)0x0);
+                                                    if (__this->userState != (UserState *)0x0) {
+                                                      UserState::SetMithril
+                                                                (__this->userState,
+                                                                 __this->totalMithril,(void *)0x0);
+                                                      if (((*(byte *)(*(int *)puVar3 + 0xad) & 1) !=
+                                                           0) && (*(int *)(*(int *)puVar3 + 0x60) ==
+                                                                  0)) {
+                                                        func_0x00e97f1c();
+                                                      }
+                                                      pGVar15 = GameApp::GetInstance
+                                                                          ((void *)0x0,(void *)0x0);
+                                                      if (pGVar15 != (GameApp *)0x0) {
+                                                        GameApp::Save(pGVar15,(void *)0x0);
+                                                        return;
+                                                      }
+                                                    }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_002458fe:
+  func_0x00e899f0();
+LAB_00245902:
+  func_0x00e899f0();
+LAB_00245906:
+  func_0x00e89c8c();
+  uVar46 = func_0x00237844();
+  pPVar34 = (Player *)((ulonglong)uVar46 >> 0x20);
+  iVar16 = (int)uVar46;
+  *extraout_r3 = uVar46;
+  *(undefined4 *)(extraout_r3 + 1) = extraout_r2_53;
+  *(undefined8 **)((int)extraout_r3 + 0xc) = extraout_r3;
+  *(Player **)(extraout_r3 + 2) = unaff_r5;
+  pTStackY_414 = (Timer *)0x24590f;
+  uStackY_438 = auVar45._0_8_;
+  pPStackY_430 = unaff_r8;
+  pNStackY_42c = pNVar35;
+  pPStackY_428 = unaff_r11;
+  pPStackY_424 = pPVar28;
+  pPStackY_420 = unaff_r5;
+  pPStackY_41c = unaff_r6;
+  pTStackY_418 = (Timer *)(auStack_80 + 0xf);
+  if (*(int *)(iVar16 + 0x34) != 0) {
+    func_0x00e97d5c(&fStackY_440,0x14);
+    pNVar35 = (NetStatisticsUIForBoss *)(*(code *)*puStackY_43c)(fStackY_440);
+    if (pNVar35 == (NetStatisticsUIForBoss *)0x0) {
+      if (*(int *)(iVar16 + 0x34) != 0) {
+        func_0x00e97d5c(&fStackY_440,0x16);
+        (*(code *)*puStackY_43c)(fStackY_440,pPVar34);
+        return;
+      }
+    }
+    else {
+      iVar26 = GetTotalCash(pNVar35,pPVar34,method_09);
+      auVar45._4_4_ = iVar26;
+      auVar45._0_4_ = iVar26;
+      if (*(int *)(iVar16 + 0x34) != 0) {
+        func_0x00e97d5c(&fStackY_440,0x14);
+        unaff_r6 = (Player *)(*(code *)*puStackY_43c)(fStackY_440);
+        if (*(int *)(iVar16 + 0x34) != 0) {
+          func_0x00e97d5c(&fStackY_440,0x1f);
+          pNVar35 = (NetStatisticsUIForBoss *)(*(code *)*puStackY_43c)(fStackY_440,0);
+          iVar26 = GetTotalCash(pNVar35,(Player *)pNVar35,method_10);
+          if (*(int *)(iVar16 + 0x34) != 0) {
+            auVar45._0_8_ = FixedToFP(auVar45._0_8_,0,0,0,0x20);
+            uVar46 = FixedToFP(CONCAT44(iVar26,iVar26),0,0,0,0x20);
+            if ((float)uVar46 <= (float)auVar45._0_8_) {
+              func_0x00e97d5c(&fStackY_440,0x1d);
+              (*(code *)*puStackY_43c)(fStackY_440,0,pPVar34);
+              return;
+            }
+            pPVar28 = (Player *)&unaff_r6[-1].<SniperAttack>k__BackingField;
+            func_0x00e97d5c(&fStackY_440,0x1f);
+            pNVar35 = (NetStatisticsUIForBoss *)(*(code *)*puStackY_43c)(fStackY_440,pPVar28);
+            iVar26 = GetTotalCash(pNVar35,(Player *)pNVar35,method_11);
+            uVar46 = FixedToFP(CONCAT44(iVar26,iVar26),0,0,0,0x20);
+            if (auVar45._0_4_ <= (float)uVar46) {
+              if (*(int *)(iVar16 + 0x34) != 0) {
+                func_0x00e97d5c(&fStackY_440,0x1d);
+                pcVar32 = (code *)*puStackY_43c;
+                goto LAB_00245a90;
+              }
+            }
+            else {
+              if ((int)pPVar28 < 2) {
+                unaff_r6 = (Player *)0x0;
+              }
+              else {
+                pPVar37 = (Player *)0x0;
+                pbVar36 = (bool *)pPVar28;
+                do {
+                  if (*(int *)(iVar16 + 0x34) == 0) goto LAB_00245aa2;
+                  unaff_r6 = (Player *)((int)pbVar36 / 2);
+                  func_0x00e97d5c(&fStackY_440,0x1f);
+                  pNVar35 = (NetStatisticsUIForBoss *)(*(code *)*puStackY_43c)(fStackY_440,unaff_r6)
+                  ;
+                  iVar26 = GetTotalCash(pNVar35,(Player *)pNVar35,method_12);
+                  uVar46 = FixedToFP(CONCAT44(iVar26,iVar26),0,0,0,0x20);
+                  if (auVar45._0_4_ == (float)uVar46) break;
+                  if ((float)uVar46 <= auVar45._0_4_) {
+                    pPVar28 = unaff_r6;
+                  }
+                  else {
+                    pPVar37 = unaff_r6;
+                  }
+                  pbVar36 = (bool *)((int)&pPVar28->klass + (int)&pPVar37->klass);
+                  unaff_r6 = pPVar37;
+                } while (1 < (int)pPVar28 - (int)pPVar37);
+              }
+              if (*(int *)(iVar16 + 0x34) != 0) {
+                func_0x00e97d5c(&fStackY_440,0x1d);
+                unaff_r6 = (Player *)((int)&unaff_r6->klass + 1);
+                pcVar32 = (code *)*puStackY_43c;
+LAB_00245a90:
+                (*pcVar32)(fStackY_440,unaff_r6,pPVar34);
+                return;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+LAB_00245aa2:
+  _pUStackY_4e0 = func_0x00e899f0();
+  cVar8 = cRam0141eacc;
+  iStackY_444 = 0x245aa7;
+  uStackY_4a0 = auVar45._0_8_;
+  uStackY_498 = auVar45._8_8_;
+  puStackY_4ac = (undefined1 *)&puStackY_520;
+  __this_02 = (undefined4 *)0x141eacc;
+  puStackY_4bc = PTR____gxx_personality_sj0_0127c070;
+  puStackY_4b8 = &UNK_0125b914;
+  pUStackY_4b0 = (UnityEngine_GameObject *)&UNK_00245c43;
+  pppTStackY_4b4 = &ppTStackY_448;
+  uStackY_490 = unaff_d10;
+  uStackY_488 = unaff_d11;
+  uStackY_480 = unaff_d12;
+  uStackY_478 = unaff_d13;
+  uStackY_470 = unaff_d14;
+  ppTStackY_448 = &pTStackY_418;
+  __Unwind_SjLj_Register(auStackY_4d4);
+  if (cVar8 == '\0') {
+    pPStackY_4d0 = (Player *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(0x43b);
+    *(undefined4 *)PTR_DAT_0127d1d4 = uVar11;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(7);
+    *(undefined4 *)PTR_DAT_0127c314 = uVar11;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    uVar11 = func_0x00e8e7f8(0x3dc);
+    *(undefined4 *)PTR_DAT_0127ee70 = uVar11;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    uVar11 = func_0x00e8e864(0x8000023a);
+    *(undefined4 *)PTR_DAT_0127d2a8 = uVar11;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    uVar11 = func_0x00e8e864(0x8000023b);
+    *(undefined4 *)PTR_DAT_0127d188 = uVar11;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    uVar11 = func_0x00e8e864(0x8000023c);
+    *(undefined4 *)PTR_DAT_0127d13c = uVar11;
+    cRam0141eacc = '\x01';
+  }
+  uStackY_4f4 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+  uStackY_4f0 = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+  uStackY_4ec = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+  puVar33 = &uStackY_4f8;
+  uStackY_4f8 = 0;
+  if (pUStackY_4e0[3].monitor != (void *)0x0) {
+    __this_02 = &uStackY_508;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    System.Collections.Generic.List<Cookie>::GetEnumerator(__this_02,pUStackY_4e0[3].monitor);
+    pUStackY_4d8 = (UnityEngine_CharacterController *)0x0;
+    uStackY_4f8 = uStackY_508;
+    uStackY_4f4 = uStackY_504;
+    uStackY_4f0 = uStackY_500;
+    uStackY_4ec = uStackY_4fc;
+    puStackY_520 = (undefined4 *)PTR_DAT_0127d13c;
+    puStackY_51c = (undefined4 *)PTR_DAT_0127d188;
+    while( true ) {
+      pPStackY_4d0 = (Player *)0x3;
+      bVar10 = System.Collections.Generic.List.Enumerator<GUILayoutEntry>::MoveNext
+                         (&uStackY_4f8,(void *)*puStackY_520);
+      if (!bVar10) break;
+      pPStackY_4d0 = (Player *)0x4;
+      pPVar28 = (Player *)
+                System.Collections.Generic.List.Enumerator<GUILayoutEntry>::get_Current
+                          (&uStackY_4f8,(void *)*puStackY_51c);
+      if (pPVar28 == (Player *)0x0) {
+        pPStackY_4d0 = (Player *)0x1;
+        pPVar28 = (Player *)func_0x00e899f0();
+      }
+      pPStackY_4d0 = (Player *)0x2;
+      iVar16 = Player::GetMonsterCash(pPVar28,(void *)0x0);
+      pUStackY_4d8 = (UnityEngine_CharacterController *)((int)&pUStackY_4d8->klass + iVar16);
+    }
+    pPVar34 = (Player *)0x0;
+    puVar33 = (undefined4 *)0x1;
+    unaff_r6 = (Player *)0xffffffff;
+    uStackY_518 = uStackY_4f8;
+    uStackY_514 = uStackY_4f4;
+    uStackY_510 = uStackY_4f0;
+    uStackY_50c = uStackY_4ec;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    iVar16 = func_0x00e91990(*(undefined4 *)PTR_DAT_0127d1d4);
+    if (iVar16 == 0) goto LAB_00245df0;
+    pPStackY_4d0 = (Player *)0xffffffff;
+    func_0x00e97d9c(&pvStackY_4e8,0,*(undefined4 *)PTR_DAT_0127c314);
+    pPStackY_4d0 = (Player *)0xffffffff;
+    (*(code *)*puStackY_4e4)(pvStackY_4e8);
+    __this_02 = (undefined4 *)0x1;
+    if (pUStackY_4e0[3].monitor != (void *)0x0) {
+      __this_02 = (undefined4 *)0x0;
+      unaff_r6 = (Player *)0x10;
+      puVar33 = (undefined4 *)0xffffffff;
+      pPVar34 = (Player *)&pvStackY_4e8;
+      do {
+        pPStackY_4d0 = (Player *)0xffffffff;
+        func_0x00e97d5c(pPVar34,0x14);
+        pPStackY_4d0 = (Player *)0xffffffff;
+        iVar16 = (*(code *)*puStackY_4e4)(pvStackY_4e8);
+        if (iVar16 <= (int)__this_02) {
+LAB_00245dc2:
+          __Unwind_SjLj_Unregister(auStackY_4d4);
+          return;
+        }
+        if (pUStackY_4e0[3].monitor == (void *)0x0) break;
+        pPStackY_4d0 = (Player *)0xffffffff;
+        func_0x00e97d5c(pPVar34,0x1f);
+        pPStackY_4d0 = (Player *)0xffffffff;
+        pPVar28 = (Player *)(*(code *)*puStackY_4e4)(pvStackY_4e8,__this_02);
+        if (pPVar28 == pPStackY_4dc) {
+          if (pPStackY_4dc != (Player *)0x0) {
+            pPStackY_4d0 = (Player *)0xffffffff;
+            auVar44 = extraout_var_58;
+            pPVar34 = (Player *)Player::GetBounsCash(pPStackY_4dc,(void *)0x0);
+            puVar5 = PTR_DAT_0127ee70;
+            iVar16 = *(int *)PTR_DAT_0127ee70;
+            if (((*(byte *)(iVar16 + 0xad) & 1) != 0) && (*(int *)(iVar16 + 0x60) == 0)) {
+              pPStackY_4d0 = (Player *)0xffffffff;
+              func_0x00e97f1c();
+              iVar16 = *(int *)puVar5;
+              auVar44 = extraout_var_59;
+            }
+            iVar16 = *(int *)(*(int *)(iVar16 + 0x50) + 0xc);
+            puVar33 = (undefined4 *)0x0;
+            if (iVar16 != 0) {
+              if (*(undefined4 **)(iVar16 + 0xc) <= __this_02) {
+                pPStackY_4d0 = (Player *)0xffffffff;
+                func_0x00e89b48();
+                pPStackY_4d0 = (Player *)0xffffffff;
+                func_0x00e89944();
+                auVar44 = extraout_var_60;
+              }
+              uVar46 = FixedToFP(CONCAT44(pPVar34,pPVar34),0,0,0,0x20);
+              uVar47 = FixedToFP(CONCAT44(pUStackY_4d8,pUStackY_4d8),0,0,0,0x20);
+              auVar43._0_4_ = *(undefined4 *)((int)&unaff_r6->klass + iVar16);
+              auVar43._4_12_ = auVar44;
+              pPStackY_4d0 = (Player *)0xffffffff;
+              uVar47 = FloatVectorMult(uVar47,auVar43._0_8_,2,0x20);
+              uVar46 = FloatVectorAdd(uVar46,uVar47,2);
+              uVar46 = FPToFixed(uVar46,0,0,3,0x20);
+              Player::SetBounsCash(pPStackY_4dc,(int)uVar46,(void *)0x0);
+              goto LAB_00245dc2;
+            }
+          }
+          break;
+        }
+        unaff_r6 = (Player *)&unaff_r6->monitor;
+        __this_02 = (undefined4 *)((int)__this_02 + 1);
+      } while (pUStackY_4e0[3].monitor != (void *)0x0);
+    }
+  }
+  pPStackY_4d0 = (Player *)0xffffffff;
+  func_0x00e899f0();
+LAB_00245df0:
+  pPStackY_4d0 = unaff_r6;
+  func_0x00e899f0();
+  pPStackY_4d0 = (Player *)0xffffffff;
+  func_0x00237844(pPVar34);
+  pPStackY_4d0 = (Player *)0xffffffff;
+  iVar16 = __Unwind_SjLj_Resume();
+  iStackY_538 = iVar16 << 4;
+  iStackY_52c = iVar16 << 9;
+  uStackY_524 = 0x245e0d;
+  puStackY_534 = __this_02;
+  puStackY_530 = puVar33;
+  pppTStackY_528 = &ppTStackY_448;
+  if (cRam0141eda8 == '\0') {
+    uVar11 = func_0x00e8e7f8(0xd,iStackY_538,(int)*(short *)((int)&unaff_r6->klass + iVar16));
+    *(undefined4 *)PTR_DAT_0127c318 = uVar11;
+    uVar11 = func_0x00e8e7f8(1);
+    *(undefined4 *)PTR_DAT_0127c380 = uVar11;
+    uVar11 = func_0x00e8f1d0(0x4b4);
+    cRam0141eda8 = '\x01';
+    *(undefined4 *)PTR_DAT_0127f0ac = uVar11;
+  }
+  pvVar13 = (void *)func_0x00e91990(*(undefined4 *)PTR_DAT_0127c318,&iStackY_538);
+  if (((*(byte *)(*(int *)PTR_DAT_0127c380 + 0xad) & 1) != 0) &&
+     (*(int *)(*(int *)PTR_DAT_0127c380 + 0x60) == 0)) {
+    func_0x00e97f1c();
+  }
+  System.String::Format((void *)0x0,*(System_String **)PTR_DAT_0127f0ac,pvVar13,(void *)0x0);
+  return;
+}

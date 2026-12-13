@@ -53,11 +53,12 @@ jobs:
           done
 
       - name: Rebuild the cross-version function map
-        if: always()
+        if: success() || failure()
         run: python3 tools/functions/function_map.py .
 
       - name: Commit outputs to main
-        if: always()
+        # Not on cancel: a cancelled run must never commit half-written output.
+        if: success() || failure()
         env:
           COMMIT_MESSAGE: Ghidra outputs
         run: tools/commit_outputs.sh

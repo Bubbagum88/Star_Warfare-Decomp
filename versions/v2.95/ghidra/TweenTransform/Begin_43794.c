@@ -1,0 +1,17 @@
+// TweenTransform - Star Warfare: Alien Invasion 2.95 (iOS, IL2CPP armv7)
+// TweenTransform_o* TweenTransform__Begin (Il2CppObject* __this, UnityEngine_GameObject_o* go, float duration, UnityEngine_Transform_o* to, const MethodInfo* method);
+// RVA 0x43794
+
+/* WARNING: Unknown calling convention -- yet parameter storage is locked */
+
+TweenTransform *
+TweenTransform::Begin
+          (void *__this,UnityEngine_GameObject *go,float duration,UnityEngine_Transform *to,
+          void *method)
+
+{
+  TweenTransform *pTVar1;
+  
+  pTVar1 = Begin(__this,go,duration,to,(UnityEngine_Transform *)0x0,method);
+  return pTVar1;
+}
