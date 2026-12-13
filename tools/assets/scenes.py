@@ -105,7 +105,7 @@ def extract(sf, out, lname, root_name=None):
         tt = {}
         for pid, o in objs.items():
             tname = o.type.name
-            if tname in ('GameObject', 'Transform') or tname in COLLIDERS:
+            if tname in ('GameObject', 'Transform', 'MeshFilter') or tname in COLLIDERS:
                 try:
                     tt[pid] = (tname, o.read_typetree(), o)
                 except Exception as e:
@@ -208,6 +208,59 @@ def extract(sf, out, lname, root_name=None):
                                        max(wv[a][1], wv[b][1], wv[c][1])))
             colliders.append(rec)
 
+        # Visible geometry (MeshFilter meshes) in world space, to compare against the collision objects:
+        # a clip is wherever the visible model and its (often simplified) collider disagree.
+        visuals, vis_lines, vvbase, vis2d = [], [], 1, []
+        for pid, (t, d, o) in tt.items():
+            if t != 'MeshFilter':
+                continue
+            gpid = d['m_GameObject']['m_PathID']
+            if keep is not None and gpid not in keep:
+                continue
+            g = go.get(gpid, {})
+            tpid = tf_of_go.get(gpid)
+            if not tpid:
+                continue
+            m = world_of(tpid)
+            try:
+                ref = getattr(o.read(), 'm_Mesh', None)
+                pid_ = getattr(ref, 'm_PathID', getattr(ref, 'path_id', 0)) if ref is not None else 0
+                target = (ref.deref() if hasattr(ref, 'deref') else ref.get_obj()) if pid_ else None
+                if target is None:
+                    continue
+                v, f, mname = mesh_tris(target)
+            except Exception as e:
+                log.append(f'MeshFilter {path_of(gpid)}: {e}')
+                continue
+            if not v:
+                continue
+            wv = [apply(m, p_) for p_ in v]
+            xs = [p_[0] for p_ in wv]; ys = [p_[1] for p_ in wv]; zs = [p_[2] for p_ in wv]
+            visuals.append(dict(path=path_of(gpid), mesh=mname, layer=g.get('m_Layer'), active=g.get('m_IsActive'),
+                                vertices=len(v), triangles=len(f),
+                                world_bounds=dict(min=[min(xs), min(ys), min(zs)], max=[max(xs), max(ys), max(zs)])))
+            if root_name:
+                vis_lines.append(f'o {path_of(gpid)}'.replace(' ', '_'))
+                vis_lines += [f'v {x:.4f} {y:.4f} {z:.4f}' for x, y, z in wv]
+                vis_lines += [f'f {a + vvbase} {b + vvbase} {c + vvbase}' for a, b, c in f]
+                vvbase += len(wv)
+            if len(f) < 20000:
+                for a, b, c in f:
+                    vis2d.append([(wv[a][0], wv[a][2]), (wv[b][0], wv[b][2]), (wv[c][0], wv[c][2])])
+        json.dump(visuals, open(os.path.join(out, 'visuals.json'), 'w'), indent=1)
+        if vis_lines:
+            open(os.path.join(out, 'visuals.obj'), 'w').write('\n'.join(vis_lines) + '\n')
+        if tris2d and vis2d:
+            import matplotlib
+            matplotlib.use('Agg')
+            import matplotlib.pyplot as plt
+            from matplotlib.collections import PolyCollection
+            fig, ax = plt.subplots(figsize=(12, 12), dpi=110)
+            ax.add_collection(PolyCollection([t_[0] for t_ in tris2d], facecolors='#4c9be8', edgecolors='none', alpha=0.55))
+            ax.add_collection(PolyCollection(vis2d, facecolors='none', edgecolors='#d62728', linewidths=0.15))
+            ax.autoscale(); ax.set_aspect('equal')
+            ax.set_title(f'{lname}: colliders (blue fill) vs visible meshes (red outline), top-down')
+            fig.savefig(os.path.join(out, 'overlay.png'), bbox_inches='tight'); plt.close(fig)
         json.dump(dict(level=lname, roots=roots, colliders=colliders), open(os.path.join(out, 'colliders.json'), 'w'), indent=1)
         open(os.path.join(out, 'colliders.obj'), 'w').write('\n'.join(obj_lines) + '\n')
 
