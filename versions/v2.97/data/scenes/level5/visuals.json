@@ -1,0 +1,3822 @@
+[
+ {
+  "path": "SC01/MPZ_OOObject07",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -448.2727746665151,
+    -152.5344322134229,
+    -801.1978227459634
+   ],
+   "max": [
+    435.79753816689004,
+    159.47175406465635,
+    -16.0854302575944
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object07Object12",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -105.16399160133105,
+    -145.68965055383214,
+    1.0590118936506645
+   ],
+   "max": [
+    206.23041820354965,
+    187.91676383442473,
+    297.790454147613
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_016",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -86.20999037746438,
+    -148.83069370249473,
+    -88.22417559825334
+   ],
+   "max": [
+    279.19154423944104,
+    184.77569972039035,
+    267.06285577307403
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_015",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -123.03586941333262,
+    -148.09168022684494,
+    -20.006543367587387
+   ],
+   "max": [
+    207.45876385613084,
+    185.51471893432046,
+    295.7704118833139
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_19",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -42.26515138595026,
+    -106.04555205216057,
+    -164.40623288188394
+   ],
+   "max": [
+    209.69329612400284,
+    129.54805369421817,
+    94.19844598412091
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_18",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -42.71314943282526,
+    -106.04555205216057,
+    -163.7151318076652
+   ],
+   "max": [
+    209.24529807712784,
+    129.54805369421817,
+    94.88954705833966
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_17",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -46.34107912032526,
+    -106.04555205216057,
+    -159.0624218467277
+   ],
+   "max": [
+    205.61736838962784,
+    129.54805369421817,
+    99.54225701927716
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_16",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -50.36817872970026,
+    -106.04555205216057,
+    -150.2563915732902
+   ],
+   "max": [
+    201.59026878025284,
+    129.54805369421817,
+    108.34828729271466
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_15",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -79.97257218292833,
+    -150.19982974922112,
+    -220.4538912596206
+   ],
+   "max": [
+    276.80686271033613,
+    183.40656475656385,
+    145.7367572874758
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_14",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -9.707201178410035,
+    -149.61148042487622,
+    -135.7520594248986
+   ],
+   "max": [
+    307.6167404979412,
+    183.99491411013742,
+    196.27837407110397
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_012",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -114.62758468367352,
+    -150.40985136531455,
+    -275.7601360905095
+   ],
+   "max": [
+    228.04035049440014,
+    183.19656733715655,
+    54.29226843764823
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_011",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -120.52552088654224,
+    -149.66304781683746,
+    -282.2548991539659
+   ],
+   "max": [
+    210.12030761556377,
+    183.9433557451683,
+    33.67422511307365
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_010",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -110.73419523461914,
+    -149.53675623365353,
+    -290.46347288686957
+   ],
+   "max": [
+    200.13735576538085,
+    184.06963401966564,
+    5.750041936403108
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_009",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -119.58176374658203,
+    -148.3367712063403,
+    -320.83189253408636
+   ],
+   "max": [
+    191.28978725341796,
+    185.26961904697887,
+    -24.61837771081369
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_008",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -174.14795392749352,
+    -148.66981180034824,
+    -333.29465170951056
+   ],
+   "max": [
+    143.27257701302608,
+    184.93656629040552,
+    -30.58311881041724
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_entry_003",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -117.71285200341796,
+    -144.7449194950671,
+    -282.93113474447455
+   ],
+   "max": [
+    193.15869899658202,
+    188.86147075825207,
+    13.282380078798127
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_entry_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -132.00073957666015,
+    -144.28508491941403,
+    -268.64913420278754
+   ],
+   "max": [
+    178.87081142333983,
+    189.32130533390514,
+    27.56438062048514
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_006",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -80.89810929230333,
+    -150.19982974922112,
+    -216.8047213377456
+   ],
+   "max": [
+    275.88132560096113,
+    183.40656475656385,
+    149.3859272093508
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_007",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -70.10095166525805,
+    -149.61147588508123,
+    -206.00929515046178
+   ],
+   "max": [
+    282.70374117609435,
+    183.9948900716397,
+    157.76659893717897
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_005",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -199.98362578108112,
+    -149.61149522388817,
+    -234.99095898901476
+   ],
+   "max": [
+    156.1611131434075,
+    183.99492334022256,
+    108.04182540878469
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_entry_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -143.92217779382324,
+    -147.2088996929736,
+    -253.23782019216742
+   ],
+   "max": [
+    166.94937320617674,
+    186.39749056034557,
+    42.975694631105256
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_003",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -153.25214719995117,
+    -148.95249004789304,
+    -250.52146582205023
+   ],
+   "max": [
+    157.61940380004881,
+    184.65390020542614,
+    45.69204900122244
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -184.22729444726562,
+    -148.47997303434323,
+    -249.9667249162885
+   ],
+   "max": [
+    126.64425655273436,
+    185.12641721897594,
+    46.24678990698416
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -201.14538371544012,
+    -148.33676063983873,
+    -260.5813966698958
+   ],
+   "max": [
+    135.13033388336447,
+    185.26962216806845,
+    61.040131791980954
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object40",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -189.5785479567871,
+    -150.0500518841357,
+    -325.1378713091108
+   ],
+   "max": [
+    121.29300304321288,
+    183.55633836918346,
+    -28.924356485838103
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_106",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -189.02193784936523,
+    -149.38456399866055,
+    -328.28343634206976
+   ],
+   "max": [
+    121.84961315063475,
+    184.22182625465862,
+    -32.06992151879709
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object39",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -221.2115337435027,
+    6.3578662861499025,
+    -144.0273314190169
+   ],
+   "max": [
+    102.84408839382667,
+    302.5713718661499,
+    181.91792147154396
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object39Q",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -233.81136656120114,
+    5.2265605915698155,
+    -125.03658616127254
+   ],
+   "max": [
+    99.7949967072519,
+    301.4400661715698,
+    185.83496831993835
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object39",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -240.92156553581052,
+    15.346497534624014,
+    -63.88772141517879
+   ],
+   "max": [
+    92.68479773264252,
+    311.560003114624,
+    246.9838330660321
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object39R",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -191.58710813834958,
+    8.485525130144033,
+    -61.19862687172176
+   ],
+   "max": [
+    142.01925513010346,
+    304.69903071014403,
+    249.67292760948914
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object39G",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -127.52350187614255,
+    17.9661722172412,
+    -166.17624222816707
+   ],
+   "max": [
+    206.0828613923105,
+    314.1796777972412,
+    144.69531225304382
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object38",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -135.03625081796883,
+    15.930150030961904,
+    -159.87626238795966
+   ],
+   "max": [
+    200.72729477062887,
+    312.1436556109619,
+    141.9151369897907
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object37",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -125.51813841178708,
+    16.91200542341796,
+    -209.19125687660457
+   ],
+   "max": [
+    208.08822485666596,
+    313.12551100341796,
+    101.68029760460632
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object36",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -155.1425837540318,
+    14.905581473222654,
+    -195.6986218609262
+   ],
+   "max": [
+    179.491083166573,
+    311.11908705322264,
+    111.72709014240536
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object35",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -158.0287346309265,
+    10.154737471452634,
+    -215.98787520200398
+   ],
+   "max": [
+    147.3709086817433,
+    306.3682430514526,
+    119.12390906928258
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object34",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -191.0986361534863,
+    11.32033824812499,
+    -215.9015916544366
+   ],
+   "max": [
+    142.50772711496674,
+    307.533843828125,
+    94.96996282677429
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object32",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -205.9417070708478,
+    14.836491583696287,
+    -210.0521411656263
+   ],
+   "max": [
+    127.66463283191078,
+    311.0499971636963,
+    100.81947919629226
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object27",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -233.05328703239255,
+    16.316102026811514,
+    -218.01249634804012
+   ],
+   "max": [
+    100.55307623606049,
+    312.5296076068115,
+    92.85905813317078
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_YG1",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -193.80167723014645,
+    -5.095559121259774,
+    -91.46348893226863
+   ],
+   "max": [
+    139.80468603830658,
+    291.1179464587402,
+    219.40806554894226
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_105",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -226.07816681692134,
+    -124.83157236183382,
+    -64.18741443247289
+   ],
+   "max": [
+    130.18951426088734,
+    208.7748188460041,
+    301.7589672699813
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object33",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.36341863415134,
+    -165.3707984182769,
+    -75.85758059912794
+   ],
+   "max": [
+    181.90093021429846,
+    188.18991242222916,
+    284.7554521446466
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object31",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -267.25967978260326,
+    -125.87551694618111,
+    -140.35426323616633
+   ],
+   "max": [
+    82.78123742989771,
+    226.61884306363436,
+    200.628098475307
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object30",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -179.96270811654344,
+    -146.90186786612117,
+    -242.05337728957136
+   ],
+   "max": [
+    130.90884534479312,
+    186.70449977177975,
+    54.16011410709693
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_104",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -229.2031961493096,
+    -149.3869230444289,
+    38.3078294132539
+   ],
+   "max": [
+    122.27614533008307,
+    184.21949862027722,
+    376.0053457615724
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_103",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -317.72992778628674,
+    -143.2494141076234,
+    -87.60721925313018
+   ],
+   "max": [
+    8.88660851727684,
+    190.35700226341447,
+    252.62584199716588
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_102",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -321.0273864349684,
+    -143.2494131539491,
+    -97.55479005391143
+   ],
+   "max": [
+    5.5891498685952,
+    190.3570032170888,
+    242.67827119638463
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object14",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -162.6518266718627,
+    -148.57147267998522,
+    44.54051783227365
+   ],
+   "max": [
+    148.21969668846944,
+    185.03488148951584,
+    340.7540326555463
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_101",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -171.03714137485036,
+    -147.35308889092272,
+    38.315423990720916
+   ],
+   "max": [
+    139.83438198548177,
+    186.25326527857834,
+    334.5289388139936
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Plane02",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -127.52350187614255,
+    17.9661722172412,
+    -166.17624222816707
+   ],
+   "max": [
+    206.0828613923105,
+    314.1796777972412,
+    144.69531225304382
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object12",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -177.95906210168457,
+    -146.83952160306882,
+    -310.07957129080023
+   ],
+   "max": [
+    132.91248889831542,
+    186.76686865025036,
+    -13.866056467527557
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object14",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -175.7576193831787,
+    -148.99944134183835,
+    -326.92124609548773
+   ],
+   "max": [
+    135.11393161682128,
+    184.60694891148083,
+    -30.707731272215057
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object09",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -166.01092863305664,
+    -148.6488503975482,
+    -324.25363974172797
+   ],
+   "max": [
+    144.86062236694335,
+    184.957539855771,
+    -28.04012491845529
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object09",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.35076856835937,
+    -146.26610298582028,
+    -324.25363974172797
+   ],
+   "max": [
+    140.5207824316406,
+    187.3402872674989,
+    -28.04012491845529
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object06",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -125.59235716088867,
+    -149.9621045155139,
+    -287.7339907129499
+   ],
+   "max": [
+    185.27919383911131,
+    183.6442857378053,
+    8.479524110322785
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object06",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -177.33250761254882,
+    -148.95238371320676,
+    -274.0999188860151
+   ],
+   "max": [
+    133.53904338745116,
+    184.65400654011242,
+    22.1135959372576
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object05",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -165.94370222314453,
+    -148.79364653058957,
+    -270.46164564687933
+   ],
+   "max": [
+    144.92784877685546,
+    184.8127437227296,
+    25.751869176393342
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object05 1",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -168.02955961450195,
+    -146.29172344633054,
+    -270.46164564687933
+   ],
+   "max": [
+    142.84199138549803,
+    187.31466680698864,
+    25.751869176393342
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object05",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -179.81259489282226,
+    -147.1603304905505,
+    -304.82419352133
+   ],
+   "max": [
+    131.05895610717772,
+    186.44605976276867,
+    -8.610678698057342
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object04",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.18489313348388,
+    -142.2881643337817,
+    -268.5434651811811
+   ],
+   "max": [
+    150.6866578665161,
+    191.31822591953747,
+    27.670049642091584
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object03",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -171.4111132644043,
+    -148.86109037824582,
+    -285.5722232301923
+   ],
+   "max": [
+    139.4604377355957,
+    184.74529987507336,
+    10.641291593080354
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object03 1",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -116.07908582910156,
+    -144.79902477689694,
+    -261.60441641409125
+   ],
+   "max": [
+    194.79246517089842,
+    188.80736547642223,
+    34.60909840918143
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object03",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -166.66911649926757,
+    -145.7378713650317,
+    -277.35863737661566
+   ],
+   "max": [
+    144.2024345007324,
+    187.86851888828747,
+    18.854877446657014
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object02",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -136.78049421533203,
+    -149.32035489507626,
+    -296.9946995218488
+   ],
+   "max": [
+    174.09105678466796,
+    184.2860353582429,
+    -0.7811846985761397
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object19",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -119.61302519067382,
+    -146.84827728696774,
+    -259.2987962206098
+   ],
+   "max": [
+    191.25852580932616,
+    186.75811296635143,
+    36.91471860266287
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object16",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -175.69394985917788,
+    -150.06694080996292,
+    -243.14492572356318
+   ],
+   "max": [
+    189.9487652722019,
+    183.53943952358316,
+    112.55844304360176
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object16_",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -153.46487570747078,
+    -148.99944134184062,
+    -315.08443588672594
+   ],
+   "max": [
+    157.4067027296024,
+    184.60694891148222,
+    -18.870917223842895
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object15",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -159.45906424745178,
+    -148.9744470877261,
+    -301.65538267690863
+   ],
+   "max": [
+    151.4124867525482,
+    184.63194316559307,
+    -5.441867853635954
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object14",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -159.4590640090332,
+    -146.6533257526965,
+    -305.3594537218305
+   ],
+   "max": [
+    151.41248699096678,
+    186.95306450062267,
+    -9.14593889855783
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object11",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.95659780725097,
+    -148.94857712217282,
+    -256.6228566606733
+   ],
+   "max": [
+    145.914953192749,
+    184.65781313114636,
+    39.5906581625994
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object01",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -179.21201277001953,
+    -149.79227455087613,
+    -315.5196786363813
+   ],
+   "max": [
+    131.65953822998046,
+    183.81411570244305,
+    -19.30616381310861
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object13",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -112.705657484375,
+    -150.38607473798703,
+    -283.5357070406171
+   ],
+   "max": [
+    198.165893515625,
+    183.22031551533215,
+    12.677807782655549
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object10",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -126.61042356713867,
+    -148.23654551931332,
+    -290.24040846426215
+   ],
+   "max": [
+    184.26112743286131,
+    185.36984473400585,
+    5.97310635901053
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object08",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -111.87984987265432,
+    -145.01147417046062,
+    -305.9602176477422
+   ],
+   "max": [
+    251.85209019309116,
+    188.59492786192357,
+    46.781986809616456
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object05",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -117.8132014296875,
+    -144.56086750455808,
+    -272.8195901354047
+   ],
+   "max": [
+    193.0583495703125,
+    189.0455227487611,
+    23.39392468786795
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object04",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -130.09926176293945,
+    -144.8382761044116,
+    -261.5806794603559
+   ],
+   "max": [
+    180.77228923706053,
+    188.76811414890759,
+    34.63283536291678
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object03",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -173.4969697020874,
+    -148.20170469709348,
+    -285.5722232301923
+   ],
+   "max": [
+    137.37458129791258,
+    185.4046855562257,
+    10.641291593080354
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Object02",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -112.0041193984375,
+    -145.10986347623776,
+    -274.9274640520307
+   ],
+   "max": [
+    198.8674316015625,
+    188.4965267770814,
+    21.286050771241975
+   ]
+  }
+ },
+ {
+  "path": "SC01/Mountain_118",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -79.83563273862848,
+    -149.22221143853463,
+    -223.68307958270088
+   ],
+   "max": [
+    286.13418356569935,
+    184.38425530720198,
+    138.53427255028092
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_Mountain_049",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -125.72322797998046,
+    -144.87315578885983,
+    -268.13141684133734
+   ],
+   "max": [
+    185.14832302001952,
+    188.73323446445934,
+    28.082097981935334
+   ]
+  }
+ },
+ {
+  "path": "SC01/enclosure_12",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.60421562417602,
+    -148.42498035856198,
+    -290.6912011643144
+   ],
+   "max": [
+    143.26733537582396,
+    185.1814098947572,
+    5.522313658958269
+   ]
+  }
+ },
+ {
+  "path": "SC01/shandian_A02",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 12,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -159.44546395763015,
+    -148.38238354154538,
+    -293.7879147966596
+   ],
+   "max": [
+    151.42608704236983,
+    185.2240067117738,
+    2.4256000266130693
+   ]
+  }
+ },
+ {
+  "path": "SC01/shandian_A01",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 12,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.61392164453125,
+    -148.38238354154538,
+    -293.7769284685346
+   ],
+   "max": [
+    143.25762935546874,
+    185.2240067117738,
+    2.4365863547380693
+   ]
+  }
+ },
+ {
+  "path": "SC01/Object17",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -183.9650568984375,
+    -150.0500518841357,
+    -309.41872458059515
+   ],
+   "max": [
+    126.90649410156249,
+    183.55633836918346,
+    -13.205209757322478
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_100",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -181.88273191674804,
+    -149.95510508247327,
+    -324.72143606741156
+   ],
+   "max": [
+    128.98881908325194,
+    183.6512851708459,
+    -28.507921244138885
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_ludeng_A03",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -124.48057127221679,
+    -144.07279415555905,
+    -259.3696771105024
+   ],
+   "max": [
+    186.3909797277832,
+    189.53359609776012,
+    36.843837712770295
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Ludeng_13",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -120.75306654199218,
+    -144.1985590023608,
+    -265.8717122514936
+   ],
+   "max": [
+    190.1184844580078,
+    189.40783125095837,
+    30.341802571779084
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_070",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.5943031333313,
+    -147.64566441007565,
+    -297.52919392187323
+   ],
+   "max": [
+    150.2772478666687,
+    185.96072584324352,
+    -1.3156790986005538
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_067",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -156.79682946427917,
+    -148.01839633413266,
+    -315.4295449693891
+   ],
+   "max": [
+    154.0747215357208,
+    185.58799391918652,
+    -19.216030146116424
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_066",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -162.5034883044586,
+    -147.60627551504086,
+    -310.76948408682074
+   ],
+   "max": [
+    148.36806269554137,
+    186.0001147382783,
+    -14.555969263548064
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_064",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -161.1025445483551,
+    -145.54394550748776,
+    -310.8852906664106
+   ],
+   "max": [
+    149.76900645164488,
+    188.0624447458314,
+    -14.671775843137908
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_063",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.99407625421142,
+    -147.60627551504086,
+    -297.4886017282697
+   ],
+   "max": [
+    142.87747474578856,
+    186.0001147382783,
+    -1.2750869049970381
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_062",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 12,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -163.52526068910217,
+    -150.43104095884274,
+    -296.6384563883039
+   ],
+   "max": [
+    147.3462903108978,
+    183.17534929447643,
+    -0.4249415650312178
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_061",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -163.93259120210266,
+    -148.28517241903256,
+    -290.416882558653
+   ],
+   "max": [
+    146.93895979789733,
+    185.3212178342866,
+    5.796632264619661
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_058",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.82777834161377,
+    -147.60627551504086,
+    -293.9893265207502
+   ],
+   "max": [
+    146.04377265838622,
+    186.0001147382783,
+    2.224188302522493
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_057",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -161.25798583253479,
+    -148.33223028608273,
+    -293.6248789270612
+   ],
+   "max": [
+    149.6135651674652,
+    185.27415996723644,
+    2.588635896211458
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_056",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -166.39605951531982,
+    -148.32994480558347,
+    -293.6248789270612
+   ],
+   "max": [
+    144.47549148468016,
+    185.2764454477357,
+    2.588635896211458
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_055",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 12,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -163.9626700900421,
+    -150.42952366300534,
+    -288.01930241186346
+   ],
+   "max": [
+    146.90888090995787,
+    183.17686659031384,
+    8.194212411409211
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_054",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.81632662042236,
+    -148.28517241903256,
+    -288.58928207952704
+   ],
+   "max": [
+    143.05522437957762,
+    185.3212178342866,
+    7.624232743745638
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_053",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.42814779504394,
+    -143.73509617277097,
+    -308.8104443987104
+   ],
+   "max": [
+    140.44340320495604,
+    189.8712940805482,
+    -12.596929575437713
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_052",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -177.9342494033203,
+    -144.7876088184924,
+    -315.6012101610395
+   ],
+   "max": [
+    132.93730159667967,
+    188.81878143482678,
+    -19.387695337766814
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_051",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.1673331282959,
+    -145.18516846128415,
+    -322.7239499529096
+   ],
+   "max": [
+    140.7042178717041,
+    188.42122179203503,
+    -26.51043512963693
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_047",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -178.07538938745117,
+    -147.66174836584042,
+    -325.05925039846625
+   ],
+   "max": [
+    132.79616161254881,
+    185.94464188747875,
+    -28.845735575193572
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_046",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -179.73266172631836,
+    -147.64566441007565,
+    -315.48153166372504
+   ],
+   "max": [
+    131.13888927368163,
+    185.96072584324352,
+    -19.26801684045236
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_044",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -178.76847410424804,
+    -149.51902313657712,
+    -275.20634512502875
+   ],
+   "max": [
+    132.10307689575194,
+    184.08736711674206,
+    21.007169698243928
+   ]
+  }
+ },
+ {
+  "path": "SC01/enclosure_004",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -168.4416899033713,
+    -149.9580610902933,
+    -260.1013070456314
+   ],
+   "max": [
+    178.87613838566014,
+    183.64835954479906,
+    75.28255780524404
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_041",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -176.82355070336914,
+    -148.28517241903256,
+    -278.9704328020307
+   ],
+   "max": [
+    134.04800029663085,
+    185.3212178342866,
+    17.243082021241975
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_040",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -174.07134866937255,
+    -148.28517241903256,
+    -270.4939408739301
+   ],
+   "max": [
+    136.80020233062743,
+    185.3212178342866,
+    25.71957394934256
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_039",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.92903948052978,
+    -148.28517241903256,
+    -286.358065648863
+   ],
+   "max": [
+    139.9425115194702,
+    185.3212178342866,
+    9.8554491744097
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_038",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.42986726983642,
+    -148.29321451612424,
+    -284.91278652746405
+   ],
+   "max": [
+    140.44168373016356,
+    185.31317573719494,
+    11.300728295808625
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_037",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.07893419488525,
+    -148.28517241903256,
+    -289.781498952696
+   ],
+   "max": [
+    150.79261680511473,
+    185.3212178342866,
+    6.432015870576692
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_036",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -159.46490359529113,
+    -148.28517241903256,
+    -280.6493878801557
+   ],
+   "max": [
+    151.40664740470885,
+    185.3212178342866,
+    15.564126943116975
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_035",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.25167536958313,
+    -149.30171258874844,
+    -283.4571614702436
+   ],
+   "max": [
+    150.61987563041686,
+    184.30467766457073,
+    12.756353353029084
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_034",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.25167536958313,
+    -149.30171246953915,
+    -274.90595297414984
+   ],
+   "max": [
+    150.61987563041686,
+    184.30467778378002,
+    21.307561849122834
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_033",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -158.7176270507202,
+    -146.7865192455859,
+    -274.98766569692816
+   ],
+   "max": [
+    152.15392394927977,
+    186.81987100773327,
+    21.225849126344514
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_032",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -158.85087299569702,
+    -148.28517241903256,
+    -271.5172772844526
+   ],
+   "max": [
+    152.02067800430297,
+    185.3212178342866,
+    24.6962375388201
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_031",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -156.33427477105712,
+    -148.28517241903256,
+    -269.74832586843695
+   ],
+   "max": [
+    154.53727622894286,
+    185.3212178342866,
+    26.465188954835725
+   ]
+  }
+ },
+ {
+  "path": "SC01/PZ_room_030",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.968539717041,
+    -148.28517241903256,
+    -269.9559636553022
+   ],
+   "max": [
+    145.90301128295897,
+    185.3212178342866,
+    26.25755116797049
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_029",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.27033496125793,
+    -148.28517241903256,
+    -267.29814772207465
+   ],
+   "max": [
+    146.60121603874205,
+    185.3212178342866,
+    28.91536710119803
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_028",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -163.65630412324523,
+    -148.28517241903256,
+    -264.6934724291059
+   ],
+   "max": [
+    147.21524687675475,
+    185.3212178342866,
+    31.52004239416678
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_027",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -159.65814042314148,
+    -148.28517241903256,
+    -264.07944349844183
+   ],
+   "max": [
+    151.2134105768585,
+    185.3212178342866,
+    32.13407132483084
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_026",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -161.02632785066223,
+    -146.78651876874875,
+    -263.62426237661566
+   ],
+   "max": [
+    149.84522314933776,
+    186.81987148457043,
+    32.589252446657014
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_025",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -157.85559106095886,
+    -146.78651876874875,
+    -263.62426237661566
+   ],
+   "max": [
+    153.01595993904112,
+    186.81987148457043,
+    32.589252446657014
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_024",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -173.70467424615478,
+    -149.30171258874844,
+    -271.87258200247015
+   ],
+   "max": [
+    137.1668767538452,
+    184.30467766457073,
+    24.34093282080252
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_023",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -178.66889333947753,
+    -146.78651876874875,
+    -282.4919915636274
+   ],
+   "max": [
+    132.20265766052245,
+    186.81987148457043,
+    13.721523259645295
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_022",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -178.66889333947753,
+    -146.78651876874875,
+    -273.15196661550726
+   ],
+   "max": [
+    132.20265766052245,
+    186.81987148457043,
+    23.061548207765412
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_021",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.34756994470214,
+    -141.67586632200192,
+    -293.46737579900946
+   ],
+   "max": [
+    146.52398105529784,
+    191.93052393131725,
+    2.7461390242632158
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_020",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -163.21251464112854,
+    -145.7599751515002,
+    -279.4808965166303
+   ],
+   "max": [
+    147.65903635887145,
+    187.84641510181896,
+    16.732618306642365
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_019",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -174.3433480285034,
+    -145.7599765820117,
+    -278.4668984850141
+   ],
+   "max": [
+    136.52820297149657,
+    187.8464136713075,
+    17.746616338258576
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_018",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.4636604808197,
+    -145.7599751515002,
+    -267.6728959520551
+   ],
+   "max": [
+    150.40789051918028,
+    187.84641510181896,
+    28.54061887121756
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_21",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -157.8843650840149,
+    -150.40328015514325,
+    -264.2311978777143
+   ],
+   "max": [
+    152.9871859159851,
+    183.20311009817593,
+    31.98231694555838
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_020",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -161.474780323349,
+    -149.50493116804074,
+    -265.28992323476996
+   ],
+   "max": [
+    149.396770676651,
+    184.10145908527844,
+    30.923591588502717
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_017",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -166.66911649926757,
+    -144.78724880643796,
+    -277.35863737661566
+   ],
+   "max": [
+    144.2024345007324,
+    188.81914144688122,
+    18.854877446657014
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_019",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -157.62753224595642,
+    -149.77553899713467,
+    -271.9078336199018
+   ],
+   "max": [
+    153.24401875404357,
+    183.8308512561845,
+    24.30568120337088
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_018",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -175.0213322661743,
+    -149.77553899713467,
+    -252.3348355730268
+   ],
+   "max": [
+    135.85021873382567,
+    183.8308512561845,
+    43.87867925024588
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_016",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -117.32560682519531,
+    -145.1512643856616,
+    -327.5280309160444
+   ],
+   "max": [
+    193.54594417480467,
+    188.45512586765759,
+    -31.314516092771697
+   ]
+  }
+ },
+ {
+  "path": "SC01/wall_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -126.67696714624023,
+    -148.11988730855893,
+    -312.5881600816938
+   ],
+   "max": [
+    184.19458385375975,
+    185.48650294476025,
+    -16.37464525842111
+   ]
+  }
+ },
+ {
+  "path": "SC01/wall_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -106.24344587548828,
+    -137.5634033245654,
+    -293.03694014150824
+   ],
+   "max": [
+    204.6281051245117,
+    196.04298692875378,
+    3.1765746817644365
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_015",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -155.56360435708618,
+    -149.9766211671443,
+    -268.7998700578901
+   ],
+   "max": [
+    155.3079466429138,
+    183.6297690861749,
+    27.4136447653826
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_014",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -157.97599506600952,
+    -149.5184586805911,
+    -313.5421739061567
+   ],
+   "max": [
+    152.89555593399047,
+    184.08793157272808,
+    -17.328659082884002
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_014",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -168.9992423079834,
+    -147.8001477284045,
+    -286.1602030237409
+   ],
+   "max": [
+    141.8723086920166,
+    185.80624252491467,
+    10.05331179953177
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_013",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -175.64995432122802,
+    -147.69803185888242,
+    -296.8847065408918
+   ],
+   "max": [
+    135.22159667877196,
+    185.90835839443676,
+    -0.6711917176191085
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_012",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.45103216394043,
+    -141.18428440519284,
+    -309.15382628042425
+   ],
+   "max": [
+    140.42051883605956,
+    192.42210584812634,
+    -12.94031145715158
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_011",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -166.8420395873413,
+    -142.2881643337817,
+    -277.3671861131879
+   ],
+   "max": [
+    144.02951141265868,
+    191.31822591953747,
+    18.846328710084748
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_010",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -291.91688787234693,
+    -147.70893683063264,
+    -213.57961414728777
+   ],
+   "max": [
+    73.36164872896826,
+    185.89744291351624,
+    150.03808094913788
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_009",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -197.65101957543945,
+    -147.36895294614743,
+    -286.4164171655866
+   ],
+   "max": [
+    113.22053142456053,
+    186.23743730717175,
+    9.797097657686066
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_008",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -190.56941175683593,
+    -147.38721175619077,
+    -315.0537019212934
+   ],
+   "max": [
+    120.30213924316405,
+    186.2191784971284,
+    -18.84018709802072
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_007",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -190.67880583032226,
+    -147.5636598629565,
+    -282.4741778810712
+   ],
+   "max": [
+    120.19274516967772,
+    186.04273039036266,
+    13.739336942201447
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_006",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -187.76327848657226,
+    -147.56366081663083,
+    -276.90061049062933
+   ],
+   "max": [
+    123.10827251342772,
+    186.04272943668835,
+    19.312904332643342
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_005",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -196.5704150222168,
+    -147.56366177030515,
+    -271.2206654985639
+   ],
+   "max": [
+    114.30113597778319,
+    186.04272848301403,
+    24.99284932470877
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_004",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -193.02349043115234,
+    -147.36894913145017,
+    -293.63833813268866
+   ],
+   "max": [
+    117.84806056884764,
+    186.237441121869,
+    2.5751766905840165
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_007",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -191.6990199111328,
+    -150.17585797735165,
+    -288.5268249948713
+   ],
+   "max": [
+    119.17253108886717,
+    183.43053227596752,
+    7.686689828401399
+   ]
+  }
+ },
+ {
+  "path": "SC01/enclosure_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -189.91468000634765,
+    -150.0813726944537,
+    -286.2705545862409
+   ],
+   "max": [
+    120.95687099365233,
+    183.52501755886547,
+    9.94296023703177
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_006",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -193.2699656508789,
+    -149.14112468191098,
+    -286.02785639364447
+   ],
+   "max": [
+    117.60158534912108,
+    184.4652655714082,
+    10.185658429628205
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_005",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -178.73886251672363,
+    -149.77553899713467,
+    -279.95781569082465
+   ],
+   "max": [
+    132.13268848327635,
+    183.8308512561845,
+    16.25569913244803
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_004",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.38461232408142,
+    -149.48766429849576,
+    -292.11794571478094
+   ],
+   "max": [
+    150.48693867591857,
+    184.11872595482342,
+    4.095569108491731
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -158.85270858033752,
+    -149.50297661252927,
+    -316.7702889879438
+   ],
+   "max": [
+    152.01884241966246,
+    184.1034136407899,
+    -20.55677416467111
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -153.9155569098816,
+    -150.0767882032008,
+    -315.53261046011175
+   ],
+   "max": [
+    156.9559940901184,
+    183.52960205011837,
+    -19.31909563683908
+   ]
+  }
+ },
+ {
+  "path": "SC01/door_006",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -159.4590640090332,
+    -148.9744470877261,
+    -309.0635247667524
+   ],
+   "max": [
+    151.41248699096678,
+    184.63194316559307,
+    -12.850009943479705
+   ]
+  }
+ },
+ {
+  "path": "SC01/door_005",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -169.4516358397827,
+    -147.65388269849728,
+    -297.6907368143293
+   ],
+   "max": [
+    141.41991516021727,
+    185.9525075548219,
+    -1.4772219910566085
+   ]
+  }
+ },
+ {
+  "path": "SC01/door_004",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -178.29575491174316,
+    -147.65388269849728,
+    -304.4733567674848
+   ],
+   "max": [
+    132.57579608825682,
+    185.9525075548219,
+    -8.259841944212127
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_003",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -183.40844679101562,
+    -149.38456399866055,
+    -312.56429152090277
+   ],
+   "max": [
+    127.46310420898436,
+    184.22182625465862,
+    -16.350776697630096
+   ]
+  }
+ },
+ {
+  "path": "SC01/door_003",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -174.69060373529052,
+    -148.64884992071103,
+    -324.25363974172797
+   ],
+   "max": [
+    136.18094726470946,
+    184.95754033260815,
+    -28.04012491845529
+   ]
+  }
+ },
+ {
+  "path": "SC01/door_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -175.58282709344482,
+    -148.86109037824582,
+    -285.5722232301923
+   ],
+   "max": [
+    135.28872390655516,
+    184.74529987507336,
+    10.641291593080354
+   ]
+  }
+ },
+ {
+  "path": "SC01/door_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.11541700585937,
+    -148.79364653058957,
+    -270.46164564687933
+   ],
+   "max": [
+    140.7561339941406,
+    184.8127437227296,
+    25.751869176393342
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -171.03715563043212,
+    -147.35312958188962,
+    -254.65029196340765
+   ],
+   "max": [
+    139.83439536956786,
+    186.25326067142956,
+    41.56322285986502
+   ]
+  }
+ },
+ {
+  "path": "SC01/room_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -162.65184092744445,
+    -148.57151337095212,
+    -253.5951123674604
+   ],
+   "max": [
+    148.21971007255553,
+    185.03487688236706,
+    42.61840245581229
+   ]
+  }
+ },
+ {
+  "path": "SC01/container_004",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -135.77384116852616,
+    -149.19874169971197,
+    -313.30541644414126
+   ],
+   "max": [
+    204.4764967834351,
+    184.40763530957034,
+    13.334929073969015
+   ]
+  }
+ },
+ {
+  "path": "SC01/container_003",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -135.09776422564033,
+    -149.67751962127826,
+    -306.6969483164487
+   ],
+   "max": [
+    199.13008974886236,
+    183.92884931716225,
+    12.847013586966554
+   ]
+  }
+ },
+ {
+  "path": "SC01/container_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -72.78314294618632,
+    -149.22152933819078,
+    -230.74734972306499
+   ],
+   "max": [
+    278.87088493348443,
+    184.38486155686047,
+    132.2049220690449
+   ]
+  }
+ },
+ {
+  "path": "SC01/container_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -133.89857435449218,
+    -149.22153873868893,
+    -295.39768414098944
+   ],
+   "max": [
+    176.9729766455078,
+    184.38485151463024,
+    0.8158306822832353
+   ]
+  }
+ },
+ {
+  "path": "SC01/entry_013",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -87.64329605412708,
+    -149.83328954193863,
+    -251.58055263588986
+   ],
+   "max": [
+    277.49149220089913,
+    183.7731169422602,
+    112.24650345354394
+   ]
+  }
+ },
+ {
+  "path": "SC01/Mountain_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -200.40154171032933,
+    -148.33677492330605,
+    -259.4066353220837
+   ],
+   "max": [
+    137.92428754386805,
+    185.2696266669975,
+    64.63092281201935
+   ]
+  }
+ },
+ {
+  "path": "SC01/Mountain_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.69541883691406,
+    -148.66982860990476,
+    -333.78513769705023
+   ],
+   "max": [
+    143.17613216308592,
+    184.93656164341442,
+    -37.57162287377756
+   ]
+  }
+ },
+ {
+  "path": "SC01/light_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.44549895271004,
+    -146.57967062421977,
+    -286.11307663379625
+   ],
+   "max": [
+    143.42607948436313,
+    187.02671962910307,
+    10.100442029086794
+   ]
+  }
+ },
+ {
+  "path": "SC01/light_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -168.11823321326912,
+    -146.57967062421977,
+    -284.83332437931017
+   ],
+   "max": [
+    142.75334522380405,
+    187.02671962910307,
+    11.380194283572878
+   ]
+  }
+ },
+ {
+  "path": "SC01/Ludeng_005",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -153.46487570747078,
+    -148.99944134184062,
+    -315.08443588672594
+   ],
+   "max": [
+    157.4067027296024,
+    184.60694891148222,
+    -18.870917223842895
+   ]
+  }
+ },
+ {
+  "path": "SC01/Ludeng_004",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.95183372720336,
+    -148.99944134183835,
+    -326.92124609548773
+   ],
+   "max": [
+    145.91971727279662,
+    184.60694891148083,
+    -30.707731272215057
+   ]
+  }
+ },
+ {
+  "path": "SC01/Ludeng_003",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -175.7576193831787,
+    -148.99944134183835,
+    -326.92124609548773
+   ],
+   "max": [
+    135.11393161682128,
+    184.60694891148083,
+    -30.707731272215057
+   ]
+  }
+ },
+ {
+  "path": "SC01/Ludeng_002",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -179.13496351464843,
+    -149.51727242895078,
+    -304.82419352133
+   ],
+   "max": [
+    131.73658748535155,
+    184.0891178243684,
+    -8.610678698057342
+   ]
+  }
+ },
+ {
+  "path": "SC01/Ludeng_001",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -177.33078718408203,
+    -149.51727242895078,
+    -273.2255940874311
+   ],
+   "max": [
+    133.54076381591796,
+    184.0891178243684,
+    22.987920735841584
+   ]
+  }
+ },
+ {
+  "path": "SC01/ground",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 12,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -157.06263613923645,
+    -150.64718846358966,
+    -292.5157833536359
+   ],
+   "max": [
+    153.80891486076354,
+    182.95920178972952,
+    3.697731469636751
+   ]
+  }
+ },
+ {
+  "path": "SC01/Cone01",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 22,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -165.2377619765625,
+    -156.17475719877194,
+    -274.5943799455854
+   ],
+   "max": [
+    145.6337890234375,
+    177.43163305454723,
+    21.619134877687287
+   ]
+  }
+ },
+ {
+  "path": "SC01/box_22",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 9,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -167.0582194350586,
+    -149.77553899713467,
+    -288.267317815611
+   ],
+   "max": [
+    143.8133315649414,
+    183.8308512561845,
+    7.946197007661653
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object12114",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -160.83323192819213,
+    -148.89879508443784,
+    -283.5529933412763
+   ],
+   "max": [
+    150.03831907180785,
+    184.70759516888134,
+    12.66052148199637
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object12113",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -161.5371592067108,
+    -147.72334881254147,
+    -293.57808117468085
+   ],
+   "max": [
+    149.33439179328917,
+    185.8830414407777,
+    2.635433648591829
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object12111",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -126.5274233840332,
+    -146.29918594785642,
+    -303.82505087454047
+   ],
+   "max": [
+    184.34412761596678,
+    187.30720430546276,
+    -7.61153605126779
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object12115",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -164.95183372720336,
+    -148.99944134183835,
+    -326.92124609548773
+   ],
+   "max": [
+    145.91971727279662,
+    184.60694891148083,
+    -30.707731272215057
+   ]
+  }
+ },
+ {
+  "path": "SC01/MPZ_Object12112",
+  "mesh": "Combined Mesh (root: scene)",
+  "layer": 0,
+  "active": true,
+  "vertices": 11734,
+  "triangles": 7939,
+  "world_bounds": {
+   "min": [
+    -170.42814779504394,
+    -144.8803274197192,
+    -308.8104443987104
+   ],
+   "max": [
+    140.44340320495604,
+    188.72606283359997,
+    -12.596929575437713
+   ]
+  }
+ },
+ {
+  "path": "Main Camera/Screen_DeadBlood",
+  "mesh": "Plane01",
+  "layer": 0,
+  "active": true,
+  "vertices": 4,
+  "triangles": 2,
+  "world_bounds": {
+   "min": [
+    -24.682147445647658,
+    -0.4061569260119171,
+    -35.838073692677085
+   ],
+   "max": [
+    8.699219681463552,
+    28.524906051259382,
+    -15.129190936562427
+   ]
+  }
+ },
+ {
+  "path": "Main Camera/Screen_Blood",
+  "mesh": "Plane01",
+  "layer": 0,
+  "active": true,
+  "vertices": 4,
+  "triangles": 2,
+  "world_bounds": {
+   "min": [
+    -24.68214764419688,
+    -0.4061568410831118,
+    -35.83807330929159
+   ],
+   "max": [
+    8.699219880012775,
+    28.52490596633058,
+    -15.129191319947925
+   ]
+  }
+ },
+ {
+  "path": "CameraFade",
+  "mesh": "Plane01",
+  "layer": 0,
+  "active": true,
+  "vertices": 4,
+  "triangles": 2,
+  "world_bounds": {
+   "min": [
+    -5.0,
+    19995.0,
+    0.0
+   ],
+   "max": [
+    5.0,
+    20005.0,
+    0.0
+   ]
+  }
+ }
+]

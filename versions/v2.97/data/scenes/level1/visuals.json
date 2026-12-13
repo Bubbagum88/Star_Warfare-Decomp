@@ -1,0 +1,42 @@
+[
+ {
+  "path": "Main Camera/Rect",
+  "mesh": "Plane01",
+  "layer": 0,
+  "active": true,
+  "vertices": 4,
+  "triangles": 2,
+  "world_bounds": {
+   "min": [
+    -3.5000001192092896,
+    0.9999996641028588,
+    7.499999664102859
+   ],
+   "max": [
+    2.5000001192092896,
+    1.0000003358971412,
+    12.500000335897141
+   ]
+  }
+ },
+ {
+  "path": "CameraFade",
+  "mesh": "Plane01",
+  "layer": 0,
+  "active": true,
+  "vertices": 4,
+  "triangles": 2,
+  "world_bounds": {
+   "min": [
+    -5.0,
+    9994.0,
+    0.0
+   ],
+   "max": [
+    5.0,
+    10004.0,
+    0.0
+   ]
+  }
+ }
+]
