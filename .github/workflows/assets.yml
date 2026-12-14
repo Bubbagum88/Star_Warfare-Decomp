@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["inputs/v2.97/obb/**", "tools/assets/scenes.py", ".github/workflows/assets.yml"]
+    paths: ["inputs/v2.97/obb/**", "tools/assets/scenes.py", "tools/assets/ui_textures.py", ".github/workflows/assets.yml"]
 
 permissions:
   contents: write
@@ -37,6 +37,9 @@ jobs:
         run: |
           pip install --quiet UnityPy matplotlib
           python tools/assets/scenes.py "$RUNNER_TEMP/data" versions/v2.97/data/scenes
+
+      - name: Export UI textures (stage names are images)
+        run: python tools/assets/ui_textures.py "$RUNNER_TEMP/data" versions/v2.97/data/ui
 
       - name: Commit outputs to main
         # Not on cancel: a cancelled run must never commit half-written output.

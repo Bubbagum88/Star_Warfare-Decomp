@@ -47,9 +47,9 @@ than gravity cancels it. Test in the editor on the Fire in the Hole and Lair roc
 - **Boss fights happen in separate arena prefabs**, not the level scene: `GameWorld.CreateBossLevel` instantiates
   Resources `Level/Boss1`..`Level/Boss6`. `Boss4` = Double Rages (MainMantis + AssistMantis), player spawned at
   (-3, 0.3, -3). Both Double Rages clips (#1 pillar, #2/#3 mithril rock) are in `bosses/Boss4`.
-- Map files identified so far: `level12` = **Crazy Carnival** (snow effect, carousel ring); `level11` likely
-  **Lair** (`flytower`/`brokentower` = the beacon tower). Exact stage→map names come from the wave data
-  (`EnemySpawnScript`: dataID = stage × 6 + sub-stage), still to decode.
+- Stage → scene → file mapping (from `StageChoiseUI.StartGame` and the wave tables) is in `versions/v2.97/data/scenes/INDEX.md`: `level10` = **Fire in the Hole** (stage 5; also the Double Rages boss stage 11),
+  `level12` = **Crazy Carnival** (stage 7), `level11` probably **Lair** (stage 6). SantaMachine (stage 13) uses the `Boss6` arena,
+  and `level21` (`ChrisTree`) is the multiplayer Christmas map.
 
 ### Why rounded colliders get climbed (worked from the movement code)
 
