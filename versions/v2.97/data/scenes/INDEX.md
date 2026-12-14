@@ -4,6 +4,8 @@ OBB `levelK` = build scene K+1 (Level1..Level8 = level5..level12, Level13..Level
 
 Boss arenas (`bosses/BossN`) are the Resources prefabs `Level/BossN` that GameWorld instantiates for boss fights: Boss4 = Double Rages (MainMantis + AssistMantis).
 
+Which stage loads which file, with the in-game map names: see [STAGES.md](STAGES.md).
+
 | file | colliders | by type | root objects |
 |---|---|---|---|
 | level0 | 0 |  | CameraFade, IAP, Main Camera, MenuCamera, MithrilRewards, Popup |
