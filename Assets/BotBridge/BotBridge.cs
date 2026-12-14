@@ -5,9 +5,11 @@
 //   -botFps <n>          fixed simulation rate via Time.captureFramerate (default 30): deltaTime is
 //                        1/fps no matter how fast frames really run, so training runs faster than real time
 // Protocol: one JSON object per line, each answered by one observation line.
-//   {"cmd":"reset","stage":0,"sub":0}                  load solo stage (0-7), sub-stage (0-5; 5 = survival)
-//   {"cmd":"step","move":[x,z],"look":[h,v],"fire":true,"frames":4}
-//                                                       hold those inputs for N frames, then observe
+//   {"cmd":"reset","stage":0,"sub":0,"seed":7}         load solo stage (0-7 campaign, sub-stage 0-5, 5 = survival;
+//                                                       8-13 boss stages), seeding UnityEngine.Random if seed >= 0
+//   {"cmd":"step","move":[x,z],"look":[h,v],"fire":true,"bag":-1,"frames":4}
+//                                                       hold those inputs for N frames, then observe;
+//                                                       bag >= 0 switches to that weapon-bag slot first
 //   {"cmd":"obs"}                                      observe now
 //   {"cmd":"quit"}
 using System;
@@ -34,7 +36,18 @@ public class BotBridge : MonoBehaviour
         public float[] look;
         public bool fire;
         public int frames = 1;
+        public int seed = -1;
+        public int bag = -1;
     }
+
+    // Terrain sensing: a ring of horizontal rays around the player at two heights, in the player's facing frame.
+    public const int RAY_DIRS = 16;
+    public static readonly float[] RAY_HEIGHTS = { 0.5f, 2.0f };
+    public const float RAY_RANGE = 30f;
+
+    // Wave progress, written by EnemySpawnScript.
+    public static int Round;
+    public static int TotalRounds;
 
     public static bool Active { get; private set; }
     public static Vector3 Move = Vector3.zero;   // local x (strafe), z (forward), each -1..1
@@ -51,6 +64,9 @@ public class BotBridge : MonoBehaviour
     private bool loadPending;
     private int frame;
     private bool menuReady;
+    private int pendingSeed = -1;
+    private readonly Dictionary<string, int> lastEnemyHp = new Dictionary<string, int>();
+    private int lastPlayerHp = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Boot()
@@ -134,6 +150,15 @@ public class BotBridge : MonoBehaviour
         }
         if (loadPending && scene.name.StartsWith("Level"))
         {
+            // Seed before any Start() runs, so enemy spawns and AI rolls repeat for the same seed.
+            if (pendingSeed >= 0)
+            {
+                UnityEngine.Random.InitState(pendingSeed);
+            }
+            Round = 0;
+            TotalRounds = 0;
+            lastEnemyHp.Clear();
+            lastPlayerHp = -1;
             // Let the level's GameWorld finish setting up before the first observation.
             StartCoroutine(AfterLevelLoad());
         }
@@ -201,6 +226,7 @@ public class BotBridge : MonoBehaviour
                     Send("{\"error\":\"game not at StartMenu yet\"}");
                     return;
                 }
+                pendingSeed = r.seed;
                 StartStage(r.stage, r.sub);
                 break;
             case "step":
@@ -209,6 +235,10 @@ public class BotBridge : MonoBehaviour
                     : Vector3.zero;
                 Look = (r.look != null && r.look.Length >= 2) ? new Vector2(r.look[0], r.look[1]) : Vector2.zero;
                 Fire = r.fire;
+                if (r.bag >= 0)
+                {
+                    SwitchBag(r.bag);
+                }
                 framesLeft = Mathf.Max(1, r.frames);
                 break;
             case "obs":
@@ -223,24 +253,53 @@ public class BotBridge : MonoBehaviour
         }
     }
 
-    // Mirrors StageChoiseUI.StartGame for a solo stage.
+    private void SwitchBag(int bag)
+    {
+        try
+        {
+            LocalPlayer p = GameApp.GetInstance().GetGameWorld().GetPlayer();
+            if (p != null && bag < GameApp.GetInstance().GetUserState().GetBagNum())
+            {
+                p.ChangeWeaponInBag(bag);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.Log("[BotBridge] weapon switch failed: " + e.Message);
+        }
+    }
+
+    // Mirrors StageChoiseUI.StartGame for a solo stage, including the boss-stage scene remap.
     private void StartStage(int stage, int sub)
     {
-        stage = Mathf.Clamp(stage, 0, Global.TOTAL_STAGE - 1);
+        stage = Mathf.Clamp(stage, 0, Global.TOTAL_STAGE + Global.TOTAL_BOSS_STAGE - 1);
         sub = Mathf.Clamp(sub, 0, Global.TOTAL_SUB_STAGE - 1);
         Move = Vector3.zero;
         Look = Vector2.zero;
         Fire = false;
         GameApp.GetInstance().GetUserState().SetStage((byte)stage);
         GameApp.GetInstance().GetUserState().SetSubStage((byte)sub);
-        GameApp.GetInstance().GetGameMode().ModePlay = (sub == Global.TOTAL_SUB_STAGE - 1) ? Mode.Survival : Mode.CamPain;
+        int mapId = stage;
+        if (stage < Global.TOTAL_STAGE)
+        {
+            GameApp.GetInstance().GetGameMode().ModePlay = (sub == Global.TOTAL_SUB_STAGE - 1) ? Mode.Survival : Mode.CamPain;
+        }
+        else
+        {
+            GameApp.GetInstance().GetGameMode().ModePlay = Mode.Boss;
+            int b = stage - Global.TOTAL_STAGE;
+            if (b == 0) mapId = 2;
+            else if (b == 1) mapId = 4;
+            else if (b == 2) mapId = 3;
+            else if (b == 3) mapId = 5;
+        }
         GameObject music = GameObject.Find("MenuMusic");
         if (music != null)
         {
             Destroy(music);
         }
         loadPending = true;
-        Application.LoadLevel("Level" + (stage + 1));
+        Application.LoadLevel("Level" + (mapId + 1));
     }
 
     private string Observe()
@@ -278,14 +337,57 @@ public class BotBridge : MonoBehaviour
         sb.Append(",\"player\":{\"pos\":").Append(V(t.position));
         sb.Append(",\"yaw\":").Append(F(t.eulerAngles.y));
         sb.Append(",\"hp\":").Append(player.Hp).Append(",\"max_hp\":").Append(player.MaxHp);
+        UserState us = GameApp.GetInstance().GetUserState();
         Weapon w = player.GetWeapon();
         if (w != null)
         {
-            sb.Append(",\"weapon\":\"").Append(Esc(w.Name)).Append("\",\"ammo\":").Append(w.BulletCount);
+            sb.Append(",\"weapon\":\"").Append(Esc(w.Name)).Append("\",\"gun_id\":").Append(w.GunID);
+            sb.Append(",\"ammo\":").Append(w.BulletCount).Append(",\"bag\":").Append(us.GetWeaponBagIndex(w));
         }
+        sb.Append(",\"bags\":[");
+        for (int i = 0; i < us.GetBagNum(); i++)
+        {
+            Weapon bw = us.GetWeaponInBag(i);
+            if (i > 0)
+            {
+                sb.Append(',');
+            }
+            sb.Append(bw == null ? -1 : bw.GunID);
+        }
+        sb.Append(']');
+        // Ground: distance straight down to the floor/walls (how high the player stands, e.g. on a rock).
+        RaycastHit hit;
+        int mask = (1 << PhysicsLayer.WALL) | (1 << PhysicsLayer.TRANSPARENT_WALL) | (1 << PhysicsLayer.FLOOR);
+        Vector3 origin = t.position + Vector3.up * 0.5f;
+        sb.Append(",\"ground\":").Append(Physics.Raycast(origin, Vector3.down, out hit, 50f, mask) ? F(hit.distance - 0.5f) : "-1");
+        sb.Append(",\"rays\":[");
+        for (int h = 0; h < RAY_HEIGHTS.Length; h++)
+        {
+            for (int d = 0; d < RAY_DIRS; d++)
+            {
+                Vector3 dir = Quaternion.Euler(0f, t.eulerAngles.y + 360f * d / RAY_DIRS, 0f) * Vector3.forward;
+                float dist = Physics.Raycast(t.position + Vector3.up * RAY_HEIGHTS[h], dir, out hit, RAY_RANGE, mask) ? hit.distance : RAY_RANGE;
+                if (h > 0 || d > 0)
+                {
+                    sb.Append(',');
+                }
+                sb.Append(F(dist));
+            }
+        }
+        sb.Append(']');
+        int hp = (int)player.Hp;
+        int taken = lastPlayerHp >= 0 ? Mathf.Max(0, lastPlayerHp - hp) : 0;
+        int healed = lastPlayerHp >= 0 ? Mathf.Max(0, hp - lastPlayerHp) : 0;
+        lastPlayerHp = hp;
+        sb.Append(",\"damage_taken\":").Append(taken).Append(",\"healed\":").Append(healed);
         sb.Append('}');
+        sb.Append(",\"progress\":{\"round\":").Append(Round).Append(",\"total_rounds\":").Append(TotalRounds);
+        sb.Append(",\"spawned\":").Append(world.EnemyID).Append(",\"total_enemies\":").Append(world.TotalEnemyCount).Append('}');
         sb.Append(",\"enemies\":[");
         bool first = true;
+        int dealt = 0;
+        int kills = 0;
+        Dictionary<string, int> nowHp = new Dictionary<string, int>();
         Hashtable enemies = world.GetEnemies();
         if (enemies != null)
         {
@@ -302,12 +404,34 @@ public class BotBridge : MonoBehaviour
                 }
                 first = false;
                 sb.Append("{\"id\":\"").Append(Esc(Convert.ToString(e.Key))).Append('"');
-                sb.Append(",\"type\":\"").Append(en.EnemyType).Append('"');
+                sb.Append(",\"type\":\"").Append(en.EnemyType).Append("\",\"type_id\":").Append((int)en.EnemyType);
+                string key = Convert.ToString(e.Key);
+                int ehp = (int)en.HP;
+                nowHp[key] = ehp;
+                int prev;
+                if (lastEnemyHp.TryGetValue(key, out prev))
+                {
+                    dealt += Mathf.Max(0, prev - ehp);
+                }
                 sb.Append(",\"pos\":").Append(V(en.GetPosition()));
                 sb.Append(",\"hp\":").Append(en.HP).Append(",\"max_hp\":").Append(en.MaxHP).Append('}');
             }
         }
-        sb.Append("]}");
+        // Enemies that vanished since the last observation died: count their remaining HP as damage dealt.
+        foreach (KeyValuePair<string, int> kv in lastEnemyHp)
+        {
+            if (!nowHp.ContainsKey(kv.Key))
+            {
+                dealt += Mathf.Max(0, kv.Value);
+                kills++;
+            }
+        }
+        lastEnemyHp.Clear();
+        foreach (KeyValuePair<string, int> kv in nowHp)
+        {
+            lastEnemyHp[kv.Key] = kv.Value;
+        }
+        sb.Append("],\"damage_dealt\":").Append(dealt).Append(",\"kills\":").Append(kills).Append('}');
         return sb.ToString();
     }
 

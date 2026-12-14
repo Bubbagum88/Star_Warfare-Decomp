@@ -269,6 +269,7 @@ public class EnemySpawnScript : MonoBehaviour
 		int repeatIndex = 0;
 		int roundNum = 0;
 		int enemyLeft4 = 0;
+		BotBridge.TotalRounds = totalRound;
 		int totalCount = spawnItems.Count;
 		GameApp.GetInstance().GetGameWorld().TotalEnemyCount = totalCount;
 		while (true)
@@ -287,6 +288,7 @@ public class EnemySpawnScript : MonoBehaviour
 					GameObject enemyPrefab = null;
 					Transform grave = null;
 					EnemySpawnItem spawnItem = spawnItems[indexID];
+					BotBridge.Round = (survival ? repeatIndex * totalRound : 0) + spawnItem.Round;
 					if (survival)
 					{
 						roundNum = repeatIndex * totalRound + spawnItem.Round;

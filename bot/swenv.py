@@ -1,7 +1,6 @@
 """Gymnasium environment over the Star Warfare bot bridge (see bot/README.md, docs/trainer-design.md on main).
 
-One env = one game process started with `-bot -botPort <port>`. Observation layout follows trainer-design.md;
-terrain raycasts, weapon switching, wave index and seeds wait on the bridge additions listed there.
+One env = one game process started with `-bot -botPort <port>`. Observation layout follows trainer-design.md.
 """
 import json, math, socket
 import numpy as np
@@ -10,7 +9,9 @@ from gymnasium import spaces
 
 K_ENEMIES = 16
 N_ENEMY_TYPES = 32          # one-hot slots for EnemyType ids
-SELF_DIM = 6                # hp frac, ammo (scaled), weapon id (scaled), height, sin yaw, cos yaw
+N_RAYS = 32                 # BotBridge.RAY_DIRS x RAY_HEIGHTS
+RAY_RANGE = 30.0
+SELF_DIM = 9 + N_RAYS       # hp, ammo, gun id, bag, ground height, sin/cos yaw, round progress, spawn progress, rays
 ENEMY_DIM = 6 + N_ENEMY_TYPES  # mask, rel x, rel z, rel y, dist, hp frac, type one-hot
 VIEW = 60.0                 # distance scale (world units)
 
@@ -45,8 +46,8 @@ class StarWarfareEnv(gym.Env):
         self.frame_skip, self.max_steps, self.turn_scale = frame_skip, max_steps, turn_scale
         self.exploit_zones = exploit_zones or []   # [(xmin, xmax, zmin, zmax, ymin)] -> "clean" policy
         self.observation_space = spaces.Box(-np.inf, np.inf, (SELF_DIM + K_ENEMIES * ENEMY_DIM,), np.float32)
-        # move x, move z, turn rate, fire (>0 = fire)
-        self.action_space = spaces.Box(-1.0, 1.0, (4,), np.float32)
+        # move x, move z, turn rate, fire (>0 = fire), next weapon (>0.5 = switch to the next bag slot)
+        self.action_space = spaces.Box(-1.0, 1.0, (5,), np.float32)
 
     # --- observation -------------------------------------------------
     def _encode(self, o):
@@ -54,8 +55,14 @@ class StarWarfareEnv(gym.Env):
         pos = p.get('pos') or [0, 0, 0]
         yaw = math.radians(p.get('yaw', 0.0))
         c, s = math.cos(yaw), math.sin(yaw)
+        prog = o.get('progress') or {}
+        rays = (p.get('rays') or [RAY_RANGE] * N_RAYS)[:N_RAYS]
+        rays = rays + [RAY_RANGE] * (N_RAYS - len(rays))
         me = [p.get('hp', 0) / max(p.get('max_hp', 1), 1), p.get('ammo', 0) / 100.0,
-              p.get('weapon', 0) / 50.0, pos[1] / 10.0, math.sin(yaw), math.cos(yaw)]
+              p.get('gun_id', 0) / 50.0, p.get('bag', 0) / 4.0, max(p.get('ground', 0), 0) / 10.0,
+              math.sin(yaw), math.cos(yaw),
+              prog.get('round', 0) / max(prog.get('total_rounds', 1), 1),
+              prog.get('spawned', 0) / max(prog.get('total_enemies', 1), 1)] + [r / RAY_RANGE for r in rays]
         rows = []
         for e in o.get('enemies', []):
             ep = e['pos']
@@ -64,7 +71,7 @@ class StarWarfareEnv(gym.Env):
             rx, rz = c * dx - s * dz, s * dx + c * dz
             d = math.hypot(dx, dz)
             onehot = [0.0] * N_ENEMY_TYPES
-            t = int(e.get('type', 0))
+            t = int(e.get('type_id', 0))
             if 0 <= t < N_ENEMY_TYPES:
                 onehot[t] = 1.0
             rows.append((d, [1.0, rx / VIEW, rz / VIEW, dy / VIEW, d / VIEW,
@@ -73,11 +80,6 @@ class StarWarfareEnv(gym.Env):
         flat = [v for _, r in rows[:K_ENEMIES] for v in r]
         flat += [0.0] * (K_ENEMIES * ENEMY_DIM - len(flat))
         return np.asarray(me + flat, np.float32)
-
-    def _totals(self, o):
-        p = o.get('player') or {}
-        enemy_hp = sum(e.get('hp', 0) for e in o.get('enemies', []))
-        return p.get('hp', 0), max(p.get('max_hp', 1), 1), enemy_hp, len(o.get('enemies', []))
 
     def _in_exploit_zone(self, o):
         pos = (o.get('player') or {}).get('pos')
@@ -90,28 +92,34 @@ class StarWarfareEnv(gym.Env):
     def reset(self, seed=None, options=None):
         super().reset(seed=seed)
         opts = options or {}
+        self.bag = 0
         msg = dict(cmd='reset', stage=opts.get('stage', self.stage), sub=opts.get('sub_stage', self.sub_stage))
         if seed is not None:
             msg['seed'] = int(seed)   # used once the bridge supports it
         o = self.bridge.call(**msg)
         while not o.get('in_level'):
             o = self.bridge.call(cmd='step', frames=self.frame_skip)
+        self._bags = (o.get('player') or {}).get('bags') or []
+        self.bag = (o.get('player') or {}).get('bag', 0)
         self.steps = 0
-        self.last = self._totals(o)
         return self._encode(o), {'raw': o}
 
     def step(self, action):
         a = np.clip(np.asarray(action, np.float32), -1, 1)
+        bag = -1
+        if a[4] > 0.5:
+            slots = [i for i, g in enumerate(self._bags) if g >= 0] or [0]
+            nxt = slots[(slots.index(self.bag) + 1) % len(slots)] if self.bag in slots else slots[0]
+            bag = nxt
         o = self.bridge.call(cmd='step', move=[float(a[0]), float(a[1])],
                              look=[float(a[2]) * self.turn_scale, 0.0], fire=bool(a[3] > 0),
-                             frames=self.frame_skip)
-        hp, max_hp, enemy_hp, n_enemies = self._totals(o)
-        php, _, penemy_hp, pn = self.last
-        # Damage dealt: enemy HP removed; when an enemy dies its HP leaves the sum, which also counts it as damage.
-        dealt = max(penemy_hp - enemy_hp, 0.0)
-        taken = max(php - hp, 0.0)
-        kills = max(pn - n_enemies, 0)
-        r = 0.01 * dealt - 1.0 * taken / max_hp + 0.1 * kills - 0.001
+                             bag=bag, frames=self.frame_skip)
+        p = o.get('player') or {}
+        self._bags = p.get('bags') or []
+        self.bag = p.get('bag', self.bag)
+        max_hp = max(p.get('max_hp', 1), 1)
+        r = (0.01 * o.get('damage_dealt', 0) - 1.0 * p.get('damage_taken', 0) / max_hp
+             + 0.1 * o.get('kills', 0) - 0.001)
         terminated = bool(o.get('done'))
         if terminated:
             r += 10.0 if o.get('won') else -5.0
@@ -120,7 +128,6 @@ class StarWarfareEnv(gym.Env):
             terminated = True
         self.steps += 1
         truncated = self.steps >= self.max_steps and not terminated
-        self.last = (hp, max_hp, enemy_hp, n_enemies)
         return self._encode(o), float(r), terminated, truncated, {'raw': o}
 
     def close(self):
