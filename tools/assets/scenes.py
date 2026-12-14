@@ -315,6 +315,7 @@ for n in range(1, 7):
 with open(os.path.join(out_root, 'INDEX.md'), 'w') as fh:
     fh.write('# Level colliders (2.97)\n\nOBB `levelK` = build scene K+1 (Level1..Level8 = level5..level12, Level13..Level21 = level13..level21).\n\n')
     fh.write('Boss arenas (`bosses/BossN`) are the Resources prefabs `Level/BossN` that GameWorld instantiates for boss fights: Boss4 = Double Rages (MainMantis + AssistMantis).\n\n')
+    fh.write('Which stage loads which file, with the in-game map names: see [STAGES.md](STAGES.md).\n\n')
     fh.write('| file | colliders | by type | root objects |\n|---|---|---|---|\n')
     for l, n, c, r in index:
         fh.write(f'| {l} | {n} | {", ".join(f"{k} {v}" for k, v in sorted(c.items()))} | {r} |\n')
